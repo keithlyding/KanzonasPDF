@@ -222,13 +222,39 @@ def _area(lines):
     return box
 
 
-def _read_area(page, area):
+def _read_area(page, area, lines=()):
     """The letters around area as MuPDF reads them with their drawing styles, and the thin
     straight drawings nearby: ({(char, x, y, size): (row, index)} by each letter's origin, where
     row is the letters of one size on that baseline in order along it, each [char, flags,
     shear, a0, a1]; the drawings). (MuPDF splits a line where its letters' style changes:
-    the letters are put in order along their baseline again.)"""
+    the letters are put in order along their baseline again.) lines: the lines to be read,
+    whose letters left out of the styled reading are read again (_fill_left_out)."""
     tp, flags = te.page_textpage(page, _FLAGS, clip=area)
+    rows = _rows(tp)
+    found = _found(rows)
+    if lines and not _all_read(found, lines):
+        _fill_left_out(page, area, rows)
+        found = _found(rows)
+    thick = [e for row in rows.values() for e in row if e[1] & _FILLED and e[1] & _STROKED]
+    if thick:
+        # filled and outlined: thickened only when outlined in its own color with a real
+        # stroke (not an outline effect, not a hairline)
+        strokes = _strokes(page)
+        for e in thick:
+            got = strokes.get((e[0], round(e[6], 1), round(e[7], 1)))
+            if got is None:
+                e[1] &= ~_STROKED
+            else:
+                e.append(got)               # (stroke width, stroke color)
+    d = page.get_text("dict", flags=flags, textpage=tp)
+    vecs = [b for b in d["blocks"] if b.get("type") == 3 and b.get("isrect", True)
+            and b.get("alpha", 255)]
+    return found, vecs
+
+
+def _rows(tp):
+    """The letters of TextPage tp, one row for each size on each baseline: {(dx, dy, base,
+    size): [[char, flags, shear, a0, a1, at, x, y]]}."""
     rows = {}
     for b in tp.this:
         if b.m_internal.type != 0:
@@ -255,8 +281,13 @@ def _read_area(page, area):
                 rows.setdefault(key, []).append(
                     [char, c.flags, (vx * dx + vy * dy) / h, min(a0, a1), max(a0, a1),
                      ox * dx + oy * dy, ox, oy])
+    return rows
+
+
+def _found(rows):
+    """{(char, x, y, size): (row, index)} of each letter of rows (_rows), and each row by
+    its key, the rows put in order along their baseline."""
     found = {}
-    thick = []
     for rk, row in rows.items():
         row.sort(key=lambda e: e[5])
         found[("row",) + rk] = row      # (and each row by its key: _span_entries_along)
@@ -264,22 +295,34 @@ def _read_area(page, area):
             # (by size too: a copy of a line in another size starting at the same point, its
             # letters taken for this one's. Nightly battery, issue #135, seed 2026112603)
             found.setdefault((e[0], round(e[6], 1), round(e[7], 1), rk[3]), (row, i))
-            if e[1] & _FILLED and e[1] & _STROKED:
-                thick.append(e)
-    if thick:
-        # filled and outlined: thickened only when outlined in its own color with a real
-        # stroke (not an outline effect, not a hairline)
-        strokes = _strokes(page)
-        for e in thick:
-            got = strokes.get((e[0], round(e[6], 1), round(e[7], 1)))
-            if got is None:
-                e[1] &= ~_STROKED
-            else:
-                e.append(got)               # (stroke width, stroke color)
-    d = page.get_text("dict", flags=flags, textpage=tp)
-    vecs = [b for b in d["blocks"] if b.get("type") == 3 and b.get("isrect", True)
-            and b.get("alpha", 255)]
-    return found, vecs
+    return found
+
+
+def _all_read(found, lines):
+    """Every letter of lines is in found (_found)."""
+    for ln in lines:
+        for s in ln["spans"]:
+            if any(e is None and not ch.isspace()
+                   for ch, e in zip(s["text"], _span_entries(s, found, ln["dir"]))):
+                return False
+    return True
+
+
+def _fill_left_out(page, area, rows):
+    """Put into rows (_rows) the letters around area that MuPDF's styled reading left out:
+    a letter drawn over the same letter is taken for a bold one's second stroke and dropped,
+    even where the two differ in size. A line written again over a smaller copy of its
+    words lost most of its dots that way, and read back not underlined (nightly battery,
+    issue #135, seed 2026112801). Read again without styles, a letter is put back where its
+    row has no same letter near it (a bold one's second stroke stays out)."""
+    tp, _flags = te.page_textpage(page, _FLAGS & ~pymupdf.TEXT_COLLECT_STYLES &
+                                  ~pymupdf.TEXT_COLLECT_VECTORS, clip=area)
+    for rk, plain in _rows(tp).items():
+        row = rows.setdefault(rk, [])
+        near = 0.25 * rk[3]
+        for e in plain:
+            if not any(x[0] == e[0] and abs(x[5] - e[5]) < near for x in row):
+                row.append(e)
 
 
 def _strokes(page):
@@ -573,7 +616,7 @@ def read_paragraph(page, lines):
     text = te.paragraph_text(lines)
     main_span = te.paragraph_layout(lines)["span"]
     try:
-        found, vecs = _read_area(page, _area(lines))
+        found, vecs = _read_area(page, _area(lines), lines)
         used, decor, out = set(), [], []
         infos = [_line_info(ln, found) for ln in lines]
         for got in _decorate_lines(list(zip(lines, infos)), vecs, used, found):
@@ -608,7 +651,7 @@ def read_line(page, line):
     """Styled(text, keys, decor, main) of one line, its text exactly line_text(line)."""
     text = te.line_text(line)
     try:
-        found, vecs = _read_area(page, _area([line]))
+        found, vecs = _read_area(page, _area([line]), [line])
         info = _line_info(line, found)
         used = set()
         decor = _decorate(line, info, vecs, used, found) + \
@@ -627,7 +670,7 @@ def read_lines(page, lines):
     if not lines:
         return []
     try:
-        found, vecs = _read_area(page, _area(lines))
+        found, vecs = _read_area(page, _area(lines), lines)
     except Exception:
         return [_uniform(te.line_text(ln), te.main_span(ln)) for ln in lines]
     used, out = set(), []

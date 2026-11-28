@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.4
+
+**Fixed**
+- Underline, strikethrough and the other text styles given in Properties to the page's own text read back right where the same words lie on top of themselves in a smaller size, such as two rows of leader dots in a table of contents. Before, the restyled text could show as not underlined and stay selected as the other row.
+
+## 1.17.4 (es)
+
+**Correcciones**
+- El subrayado, el tachado y los demás estilos dados en Propiedades al texto propio de la página se leen bien donde las mismas palabras están encima de sí mismas en un tamaño menor, como dos filas de puntos guía en un índice. Antes, el texto cambiado podía aparecer sin subrayar y quedar seleccionada la otra fila.
+
+## 1.17.4 (it)
+
+**Correzioni**
+- Sottolineato, barrato e gli altri stili dati in Proprietà al testo della pagina si rileggono bene dove le stesse parole stanno sopra sé stesse in una dimensione minore, come due file di puntini guida in un indice. Prima, il testo modificato poteva risultare non sottolineato e restare selezionata l'altra fila.
+
 ## 1.17.3
 
 **Fixed**
