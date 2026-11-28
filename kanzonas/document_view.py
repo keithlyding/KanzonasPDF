@@ -10061,6 +10061,13 @@ class DocumentView(QScrollArea):
                         # reads the rest of it in that text's line)
                         hits = hits or [(r, h) for r, h in near if text_edit.line_text(h).strip()
                                         and words.startswith(text_edit.line_text(h).strip())]
+                        # (of its new size: the same words lying there in another size were
+                        # on the page before too, as was the restyled line when only its
+                        # underline changed. A leader of dots on a smaller one was selected
+                        # again as that: nightly battery, issue #135, seed 2026112801)
+                        grown = text_edit.main_span(ln)["size"] * ratio[id(it)]
+                        hits = [x for x in hits if abs(text_edit.main_span(x[1])["size"] - grown)
+                                < max(0.3, 0.05 * grown)] or hits
                         got = next((x for x in hits if _line_key(x[1]) not in before),
                                    hits[-1] if hits else None)
                         if got is not None:

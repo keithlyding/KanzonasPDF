@@ -233,6 +233,55 @@ class OnACopyOfItself(unittest.TestCase):
         self.assertEqual((got["underline"], got["fontsize"]), (True, 14.5))
 
 
+    def test_restyled_text_on_a_smaller_copy_of_its_words_reads_back(self):
+        # (two leaders of dots on one baseline from the same spot, one 12 pt and one 8 pt:
+        # the restyled 12 pt one was selected again as the 8 pt one, its words the same and
+        # both of them on the page before, and read back not underlined. Nightly battery,
+        # issue #135, seed 2026112801 step 1618)
+        from kanzonas.document_view import DocumentView
+        d = pymupdf.open()
+        p = d.new_page()
+        dots = " ." * 40
+        p.insert_text((48.6, 86.7), dots, fontsize=12)
+        p.insert_text((48.6, 86.7), dots, fontsize=8)
+        path = os.path.join(tempfile.mkdtemp(), "leaders.pdf")
+        d.save(path)
+        v = DocumentView(path)
+        self.addCleanup(v.close_doc)
+        self.addCleanup(setattr, v, "dirty", False)
+        big = [it for it in v.text_objects(0)
+               if [round(text_edit.main_span(ln)["size"]) for _r, ln in it["lines"]] == [12]]
+        self.assertEqual(len(big), 1)
+        v.select_objects(0, big)
+        v.style_text_objects({"underline": True})
+        lines = [ln for _r, ln in v.obj_sel[1][0]["lines"]]
+        self.assertEqual([round(text_edit.main_span(ln)["size"]) for ln in lines], [12])
+        self.assertTrue(v.object_text_style()["underline"])
+
+    def test_restyled_leader_on_a_smaller_one_is_selected_again(self):
+        # (the battery's page: a 12 pt leader of dots on the baseline of an 8 pt one with a
+        # title in it. Restyled, the page read the 8 pt one's dots as a line of their own,
+        # not there before, and that was selected again: it read back not underlined.
+        # Nightly battery, issue #135, seed 2026112801 step 1618)
+        from kanzonas.document_view import DocumentView
+        path = os.path.join(tempfile.mkdtemp(), "leaders.pdf")
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures",
+                               "leader_on_a_smaller_copy.pdf"), "rb") as f, \
+                open(path, "wb") as out:
+            out.write(f.read())
+        v = DocumentView(path)
+        self.addCleanup(v.close_doc)
+        self.addCleanup(setattr, v, "dirty", False)
+        big = [it for it in v.text_objects(0)
+               if [(round(text_edit.main_span(ln)["size"]), len(text_edit.line_text(ln)))
+                   for _r, ln in it["lines"]] == [(12, 131)]]
+        self.assertEqual(len(big), 1)
+        v.select_objects(0, big)
+        v.style_text_objects({"underline": True})
+        lines = [ln for _r, ln in v.obj_sel[1][0]["lines"]]
+        self.assertEqual([round(text_edit.main_span(ln)["size"]) for ln in lines], [12])
+        self.assertTrue(v.object_text_style()["underline"])
+
 class OnABigSheet(unittest.TestCase):
     def test_400_labels_made_bold_quickly(self):
         # (each line read on its own walked the whole drawing: 8.7 s here, 1.0 s read once)
