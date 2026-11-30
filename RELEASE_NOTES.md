@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.5
+
+**Fixed**
+- Updated PyMuPDF, the library that reads and writes PDFs, to version 2.2, with its fixes for damaged and unusual files.
+
+## 1.17.5 (es)
+
+**Correcciones**
+- Actualizada PyMuPDF, la biblioteca que lee y escribe los PDF, a la versión 2.2, con sus correcciones para archivos dañados o poco comunes.
+
+## 1.17.5 (it)
+
+**Correzioni**
+- Aggiornata PyMuPDF, la libreria che legge e scrive i PDF, alla versione 2.2, con le sue correzioni per file danneggiati o insoliti.
+
 ## 1.17.4
 
 **Fixed**
