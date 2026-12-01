@@ -12016,7 +12016,13 @@ class DocumentView(QScrollArea):
                         if x.field_name == name.strip())
                 for x in made:
                     self.distinct_on_state(self.doc, x, n)
+        rev = self.revision
         self.modify(do, [index])
+        if self.revision != rev:
+            # the new field selected, as a markup just drawn is: Delete takes it away again
+            # (the owner, 1 Dec 2026: a signature field just placed didn't go with Delete)
+            self.select_field_at(index, pymupdf.Point((rect.x0 + rect.x1) / 2,
+                                                      (rect.y0 + rect.y1) / 2))
 
     @staticmethod
     def distinct_on_state(doc, xref, n):

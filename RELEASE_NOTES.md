@@ -12,17 +12,17 @@ see the English.
 ## 1.17.10
 
 **Fixed**
-- A form field, a signature field too, can be deleted with any tool: right-click it > Delete field. Before, only a form tool could, so a signature field placed with the Select tool seemed impossible to remove.
+- A form field just placed, a signature field too, is selected, so the Delete key takes it away again; and any field can be deleted with any tool: right-click it > Delete field. Before, a field just placed wasn't selected, so Delete did nothing.
 
 ## 1.17.10 (es)
 
 **Correcciones**
-- Un campo de formulario, también un campo de firma, se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Antes solo podía hacerlo una herramienta de formulario, así que un campo de firma parecía imposible de quitar con la herramienta Seleccionar.
+- Un campo de formulario recién colocado, también un campo de firma, queda seleccionado, así que la tecla Supr lo vuelve a quitar; y cualquier campo se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Antes, un campo recién colocado no quedaba seleccionado y Supr no hacía nada.
 
 ## 1.17.10 (it)
 
 **Correzioni**
-- Un campo modulo, anche un campo firma, si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Prima poteva farlo solo uno strumento modulo, quindi un campo firma sembrava impossibile da rimuovere con lo strumento Seleziona.
+- Un campo modulo appena inserito, anche un campo firma, resta selezionato, quindi il tasto Canc lo toglie di nuovo; e qualsiasi campo si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Prima un campo appena inserito non era selezionato e Canc non faceva nulla.
 
 ## 1.17.9
 

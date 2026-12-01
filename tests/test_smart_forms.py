@@ -1158,3 +1158,18 @@ class WithMainFeatures(Quiet):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JustPlaced(Quiet):
+    def test_delete_takes_away_a_field_just_placed(self):
+        # (the owner, 1 Dec 2026: "I am unable to delete a signature field once placed. I was
+        # using the delete key": a field just made wasn't selected, so Delete did nothing)
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        v = self.open(lambda d: d.new_page())
+        v.set_tool("f_sign")
+        v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+        self.assertEqual([w.field_type_string for w in v.doc[0].widgets()], ["Signature"])
+        self.assertIsNotNone(v.selected_field())
+        QTest.keyClick(v, Qt.Key_Delete)
+        self.assertEqual(list(v.doc[0].widgets()), [])
