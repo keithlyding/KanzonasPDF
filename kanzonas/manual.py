@@ -1421,7 +1421,8 @@ in one go; a group with groups inside still has those after one Ungroup.</li>
 to select everything entirely inside it (Ctrl+drag adds to the selection). In CAD drawings one
 "shape" is often many separate lines, so a box is the quickest way to grab it.</li>
 <li>Drag the selection to move it. The shapes follow the pointer (they are not an empty box),
-and the page itself changes only when you let go, so a large group stays quick to drag. Let go
+and text moves as itself, leaving its old spot empty, so it doesn't look copied while you drag;
+the page itself changes only when you let go, so a large group stays quick to drag. Let go
 over another page and it moves there (its outline shows where it lands); markups dragged with
 Select do the same.
 Drag a corner handle to resize it, keeping its proportions
@@ -1483,10 +1484,16 @@ takes a moment while the page is read.</li>
 goes and type (Enter finishes, Shift+Enter starts a new line). The text is written into the page
 itself, like Acrobat's Add Text: PDF viewers can't change it, and Edit text changes it later.
 Pick the font (any installed font, plus Bold and Italic), size and color in Properties. The
-<b>Font size</b> can also be changed while you type: the text shows at the new size right away.
+<b>Font size</b> and the <b>Font</b> can also be changed while you type: they change the words
+selected in the box, or all of them when none are, and show right away; your next text starts
+in the tool's own font and size again.
 The style buttons above the box style single words, as in Edit text (see <b>Bold, italic,
 underline and color for single words</b> below). The box is as wide as what you type,
-growing and shrinking with it. Drag a side handle of the box to make it
+growing and shrinking with it, and see-through: the page's lines, text and markups under it
+show, so you can line the words up with them (Edit text's box too, with the text being edited
+taken off the page under it while you type). Text typed enlarged (below) is in a white box, as
+is Edit text's on a drawing sheet heavy enough to take a moment to draw (there, text dragged with
+Edit objects moves as its outline, and stays put until you let go). Drag a side handle of the box to make it
 narrower, and the words wrap to its width. Only the letters used are stored in the
 file.
 <br><b>Small text when zoomed out</b> (a drawing sheet seen whole): text that would be too small
@@ -1538,7 +1545,7 @@ in the page itself, see <a href="#kinds">Markup or page content</a>), and <b>Lar
 so they don't run into the line above). Press a button again to take the style off; a style all the
 selected words have shows pressed. With nothing selected, the button sets the style of what you
 type next. <b>Bold</b>, <b>Italic</b>, <b>Underline</b>, <b>Strikethrough</b>, <b>Font size</b>,
-<b>Text color</b> and <b>Text background</b> in Properties do the same while the box is open: they change the selected words, which stay
+<b>Text color</b> and <b>Text background</b> (and, with Add text, <b>Font</b>) in Properties do the same while the box is open: they change the selected words, which stay
 selected, or all the text in the box when nothing is selected, and Properties shows the style of
 the selected words. They don't change the tool's own settings for the next text. Text typed next to a word takes
 that word's style; text typed into an empty box takes the paragraph's main style.

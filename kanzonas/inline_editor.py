@@ -207,7 +207,8 @@ class InlineEditor(QFrame):
         self.text = QTextEdit()
         self.text.setAcceptRichText(False)          # (pasted text takes the style there)
         # a hint ("sans" / "serif" / "mono") from the line edited, or a family picked in Properties
-        f = QFont(_HINT.get(family, family))
+        # (Add text's words have their font in their style: the box's own font too)
+        f = QFont(_HINT.get(base.family or family, base.family or family))
         f.setPixelSize(max(6, int(round(pixel_size * self._mag))))
         f.setBold(bool(base.bold))
         self.text.setFont(f)
@@ -217,8 +218,9 @@ class InlineEditor(QFrame):
         self.text.setLineWrapMode(QTextEdit.WidgetWidth)
         self.text.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.text.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        # white like the page, so the line reads as edited in place (it covers the old text);
-        # black text whatever the theme (the dark theme's palette text is light)
+        # white like the page, so the line reads as edited in place (it covers the old text),
+        # until see_through; black text whatever the theme (the dark theme's palette text is
+        # light)
         self.text.setStyleSheet("background: white; color: black;")
         self._fill(runs if runs is not None else [(text, base)])
         self.text.installEventFilter(self)
@@ -259,6 +261,13 @@ class InlineEditor(QFrame):
             self.text.selectAll()
         self._format_moved(self.text.currentCharFormat())
 
+    def see_through(self):
+        """The box shows the page under it instead of white: the words are typed where they
+        go, over the page's lines and other text, to line them up (the owner, 1 Dec 2026).
+        The text being edited is taken off the page under it by the page (kz_cover)."""
+        self.text.setStyleSheet("QTextEdit { background: transparent; color: black; }")
+        self.text.viewport().setAutoFillBackground(False)
+
     def enlarged(self):
         """The text is shown bigger than it will be on the page (it would be too small to
         read at this zoom), with a true-size preview at its spot."""
@@ -297,7 +306,9 @@ class InlineEditor(QFrame):
     def format_for(self, style):
         """The character format showing a text_styles.Style on screen."""
         fmt = QTextCharFormat()
-        if self._hint and self._hint not in _HINT:
+        if style.family:
+            family = _HINT.get(style.family, style.family)  # (Add text's words: their font)
+        elif self._hint and self._hint not in _HINT:
             family = self._hint             # (a family picked in Properties)
         else:
             family = screen_family(style, self._hint if not style.font else None)
@@ -451,7 +462,12 @@ class InlineEditor(QFrame):
         fmts = [p[2] for p in parts] if a != b else [self.text.currentCharFormat()]
         sts = [self.style_of(f) for f in fmts] or [self.base]
         first = sts[0]
-        return {"bold": all(st.bold for st in sts), "italic": all(st.italic for st in sts),
+        more = {}
+        if getattr(self, "kz_tool", None) == "addtext":
+            # (Add text's words each have a font of their own: "" Helvetica)
+            more["font"] = first.family
+        return {**more, "bold": all(st.bold for st in sts),
+                "italic": all(st.italic for st in sts),
                 "underline": all(st.underline for st in sts),
                 "strike": all(st.strike for st in sts),
                 "text_back": ("#%06x" % first.back) if first.back >= 0 else "",
@@ -461,8 +477,11 @@ class InlineEditor(QFrame):
     def apply_format(self, key, value):
         """A change made in Properties while editing: to the selected words, or to all the
         text when nothing is selected (key: "bold", "italic", "underline", "strike",
-        "fontsize", "text_color", "text_back": "" for none)."""
-        if key == "text_back":
+        "fontsize", "text_color", "text_back": "" for none, "font": Add text's, "" for
+        Helvetica)."""
+        if key == "font":
+            self._restyle(lambda st: st._replace(family=value or ""), whole=True)
+        elif key == "text_back":
             c = QColor(value) if value else None
             back = _color_int(c) if c is not None and c.isValid() else -1
             self._restyle(lambda st: st._replace(back=back), whole=True)

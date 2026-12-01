@@ -3151,13 +3151,13 @@ class MainWindow(QMainWindow):
         shown = getattr(self, "_editor_shown", None)
         if ed is not None and shown is not None:
             # while the box is open, Bold, Italic, Underline, Strikethrough, the size and the
-            # color change its selected words (all its text when none are selected), not the
-            # tool's settings
+            # color (and Add text's font) change its selected words (all its text when none
+            # are selected), not the tool's settings
             changed = [k for k in shown if k in props and props[k] != shown[k]]
             for k in changed:
                 ed.apply_format(k, props[k])
             saved = dict(annotations.tool_props(self.tool))
-            if props.get("font", saved.get("font")) != saved.get("font"):
+            if "font" not in shown and props.get("font", saved.get("font")) != saved.get("font"):
                 saved["font"] = props.get("font") or ""     # (a font: the whole box, as before)
                 annotations.set_tool_props(self.tool, saved)
                 v.text_tool_props_changed()
