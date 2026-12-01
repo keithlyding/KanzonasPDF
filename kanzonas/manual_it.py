@@ -2095,7 +2095,7 @@ con un contorno blu; i campi obbligatori ricevono un contorno rosso. L'ombreggia
 <li><b>Creare:</b> menu Moduli: campo di testo, casella di controllo, pulsante di opzione, elenco a discesa, campo firma,
 campo sigla. Un <b>campo sigla</b> funziona come un campo firma: chi compila il
 modulo ci fa clic per apporvi la propria sigla salvata. Fai doppio clic su un campo (con uno strumento modulo), oppure
-fai clic su di esso con il tasto destro, per aprire le sue Proprietà campo. Nella scheda Moduli della barra multifunzione, il gruppo <b>Moduli intelligenti</b>
+fai clic su di esso con il tasto destro, per aprire le sue Proprietà campo. Un campo appena inserito resta selezionato: <b>Canc</b> lo toglie di nuovo. Con lo strumento Seleziona un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma; la Mano firma con un clic. Anche Modifica oggetti e la modalità mouse CAD selezionano un campo con un clic. Per <b>eliminare un campo</b>, fai clic su di esso con il tasto destro &gt; <b>Elimina campo</b> (con qualsiasi strumento, anche un campo firma), oppure selezionalo con uno strumento modulo e premi Canc. Nella scheda Moduli della barra multifunzione, il gruppo <b>Moduli intelligenti</b>
 contiene Rileva campi, Proprietà campo, Ordine di tabulazione e Verifica obbligatori (i comandi descritti sotto).</li>
 <li><b>Rileva campi modulo...</b> (menu Moduli, o clic con il tasto destro sulla pagina con uno strumento modulo) trova
 dove vanno i campi in un modulo piatto: un PDF senza campi, o uno scansionato dopo Riconosci testo

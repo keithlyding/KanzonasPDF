@@ -880,7 +880,9 @@ class Menus(Quiet):
                                          Qt.RightButton, Qt.RightButton, Qt.NoModifier),
                              pw.to_pdf(far))
         self.assertNotIn("Field properties...", hand)
-        self.assertEqual(shown[0], ["Field properties...", "Set tab order..."])
+        # (Delete field with Select too: a signature field can't be selected there, and it had
+        # no other way to go; the owner, 1 Dec 2026)
+        self.assertEqual(shown[0], ["Field properties...", "Set tab order...", "Delete field"])
         self.assertEqual(shown[1], ["Field properties...", "Set tab order...", "Delete field"])
         # (after Back and Forward, which lead the page's right-click menu since 1.15.10)
         rest = [t for t in shown[2] if t and t not in ("&Back", "For&ward")]
@@ -1156,3 +1158,56 @@ class WithMainFeatures(Quiet):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JustPlaced(Quiet):
+    def test_delete_takes_away_a_field_just_placed(self):
+        # (the owner, 1 Dec 2026: "I am unable to delete a signature field once placed. I was
+        # using the delete key": a field just made wasn't selected, so Delete did nothing)
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        v = self.open(lambda d: d.new_page())
+        v.set_tool("f_sign")
+        v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+        self.assertEqual([w.field_type_string for w in v.doc[0].widgets()], ["Signature"])
+        self.assertIsNotNone(v.selected_field())
+        QTest.keyClick(v, Qt.Key_Delete)
+        self.assertEqual(list(v.doc[0].widgets()), [])
+
+    def test_select_clicks_a_signature_field_to_select_it_and_double_clicks_to_sign(self):
+        # (the owner: "I couldn't even select it to delete it": with Select a click signed it)
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        v = self.open(lambda d: d.new_page())
+        v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+        v.clear_selection()
+        v.set_tool("select")
+        pw = v.pages[0]
+        at = pw.to_screen(pymupdf.Rect(170, 120, 170, 120)).topLeft().toPoint()
+        with mock.patch.object(DocumentView, "fill_field") as fill:
+            QTest.mouseClick(pw, Qt.LeftButton, Qt.NoModifier, at)
+            self.assertFalse(fill.called)                       # (not signed)
+            self.assertIsNotNone(v.selected_field())
+            QTest.mouseDClick(pw, Qt.LeftButton, Qt.NoModifier, at)
+            self.assertTrue(fill.called)                        # (a double-click signs)
+        v.select_field_at(0, pymupdf.Point(170, 120))
+        QTest.keyClick(v, Qt.Key_Delete)
+        self.assertEqual(list(v.doc[0].widgets()), [])
+
+    def test_edit_objects_and_cad_mode_select_a_field_for_delete(self):
+        # (the owner: "Even with cad mouse, I couldn't ... I can select it but still can't
+        # delete it": a click there selected nothing, so Delete did nothing)
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        for cad in (False, True):
+            v = self.open(lambda d: d.new_page(), name="f%d.pdf" % cad)
+            v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+            v.clear_selection()
+            v.set_tool("editobjects")
+            v.cad_select = cad
+            pw = v.pages[0]
+            at = pw.to_screen(pymupdf.Rect(170, 120, 170, 120)).topLeft().toPoint()
+            QTest.mouseClick(pw, Qt.LeftButton, Qt.NoModifier, at)
+            self.assertIsNotNone(v.selected_field(), cad)
+            QTest.keyClick(v, Qt.Key_Delete)
+            self.assertEqual(list(v.doc[0].widgets()), [], cad)

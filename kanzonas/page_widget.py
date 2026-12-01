@@ -1836,6 +1836,12 @@ class PageWidget(QWidget):
                     self._obj_edit = {"mode": hid, "start": pos, "preview": None}
                     return
         item = self.view.object_at(self.index, pdf)
+        if item is None and not ctrl_held(e) and not self.view.read_only and \
+                self.view.widget_at(self.index, pdf) is not None:
+            # a form field (a signature field...): selected, so Delete takes it away
+            self.view.clear_object_selection()
+            self.view.select_field_at(self.index, pdf)
+            return
         if item is None:
             # drag a box from empty space: select everything inside it
             if not ctrl_held(e):
@@ -2322,8 +2328,8 @@ class PageWidget(QWidget):
             menu.addAction(tr("Remove link"), lambda: v.remove_link_at(self.index, pdf))
 
     def _field_menu(self, e, pdf):
-        """Right-click on a form field: its properties, the tab order (and, with a form
-        tool, Delete field). False (no menu) when there's no field there."""
+        """Right-click on a form field: its properties, the tab order and Delete field.
+        False (no menu) when there's no field there."""
         from PySide6.QtWidgets import QMenu
         v = self.view
         xref = v.widget_at(self.index, pdf)
@@ -2339,9 +2345,10 @@ class PageWidget(QWidget):
                        lambda: v.edit_field_properties(self.index, xref))
         if hasattr(win, "set_tab_order"):
             menu.addAction(tr("Set tab order..."), win.set_tab_order)
-        if v.tool in FORM_TOOLS:
-            menu.addSeparator()
-            menu.addAction(tr("Delete field"), lambda: v.delete_field(self.index, xref))
+        # (with any tool: a signature field can't be selected with Select, and it had no
+        # other way to go; the owner, 1 Dec 2026)
+        menu.addSeparator()
+        menu.addAction(tr("Delete field"), lambda: v.delete_field(self.index, xref))
         menu.exec(e.globalPosition().toPoint())
         return True
 
@@ -2717,6 +2724,13 @@ class PageWidget(QWidget):
 
         if tool in ("hand", "select") and not self.view.read_only:
             xref = self.view.widget_at(self.index, pdf)
+            if xref is not None and tool == "select" and self.view.is_signature_field(
+                    self.index, xref):
+                # Select: a click selects a signature (initials) field, Delete takes it away
+                # and a double-click signs it (the owner, 1 Dec 2026: "I couldn't even select
+                # it to delete it"); the Hand signs with a click
+                self.view.select_field_at(self.index, pdf)
+                return
             if xref is not None:            # fill in a form field
                 self.view.clear_selection()
                 self.view.fill_field(self.index, xref)
@@ -3482,6 +3496,12 @@ class PageWidget(QWidget):
             if xref is not None:
                 self.view.edit_field_properties(self.index, xref)
             return
+        if self.view.tool == "select" and not self.view.read_only:
+            xref = self.view.widget_at(self.index, self.to_pdf(e.position()))
+            if xref is not None and self.view.is_signature_field(self.index, xref):
+                self.view.clear_selection()
+                self.view.fill_field(self.index, xref)      # (a click selected it: sign it)
+                return
         if self.view.tool == "dot":
             if self._placed_dot:
                 # the first click placed this dot, which stays selected as drawn (1.11): the

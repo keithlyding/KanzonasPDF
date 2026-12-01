@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.10
+
+**Fixed**
+- A form field just placed, a signature field too, is selected, so the Delete key takes it away again; and any field can be deleted with any tool: right-click it > Delete field. With the Select tool, a click selects a signature or initials field (Delete takes it away) and a double-click signs it. Edit objects and the CAD mouse mode select a field with a click too. Before, none of them selected it, so it couldn't be deleted.
+
+## 1.17.10 (es)
+
+**Correcciones**
+- Un campo de formulario recién colocado, también un campo de firma, queda seleccionado, así que la tecla Supr lo vuelve a quitar; y cualquier campo se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma. Editar objetos y el modo de mouse CAD también seleccionan un campo con un clic. Antes, ninguno lo seleccionaba, así que no se podía eliminar.
+
+## 1.17.10 (it)
+
+**Correzioni**
+- Un campo modulo appena inserito, anche un campo firma, resta selezionato, quindi il tasto Canc lo toglie di nuovo; e qualsiasi campo si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Con lo strumento Seleziona, un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma. Anche Modifica oggetti e la modalità mouse CAD selezionano un campo con un clic. Prima nessuno lo selezionava, quindi non si poteva eliminare.
+
 ## 1.17.9
 
 **New**
