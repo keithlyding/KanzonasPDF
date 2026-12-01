@@ -291,6 +291,12 @@ The owner sets this list; nothing below is promised until it's here.
    Foundation application was declined as too new; see CODE_SIGNING_POLICY.md).
 
 ## Standing decisions
+- **Edit text selects like PowerPoint** (owner, 1 Dec: "If I click on text box. Just the text
+  box is selected. I can move it or copy it with a single click or a single click and hold. I
+  have to double click the selected text box to edit it"). With the Edit text tool a click
+  selects the page's text as one piece (its paragraph, or all Add text wrote in one go), a press
+  and drag moves it, Copy, Cut, Paste, Duplicate and Delete work on it as with Edit objects,
+  and a double-click (Alt+double-click: one line) opens it to type in (1.17.8).
 - **Main doesn't run the tests again for files its pull request already tested** (owner,
   23 Nov: "do your efficiency changes"). A pull request squash-merged after main was merged
   into it gives main exactly the files of its last commit, whose build ran every regression

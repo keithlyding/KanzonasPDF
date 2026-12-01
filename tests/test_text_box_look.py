@@ -148,6 +148,8 @@ class SeeThroughBox(Fixture):
         self.w.set_tool("edittext")
         pump()
         self.click(150, 294)
+        QTest.mouseDClick(self.pw, Qt.LeftButton, Qt.NoModifier, self.at(150, 294))
+        pump()
         ed = self.v._inline
         self.assertIsNotNone(ed)
         ed.text.selectAll()

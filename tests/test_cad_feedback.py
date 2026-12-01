@@ -125,6 +125,7 @@ class TextOnTheCadTab(CadWindow):
         self.split().defaultAction().trigger()
         self.assertEqual(self.w.tool, "edittext")
         QTest.mouseClick(self.page, Qt.LeftButton, Qt.NoModifier, self.at(330, 494))
+        QTest.mouseDClick(self.page, Qt.LeftButton, Qt.NoModifier, self.at(330, 494))
         APP.processEvents()
         ed = self.v._inline
         self.assertIsNotNone(ed)

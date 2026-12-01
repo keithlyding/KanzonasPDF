@@ -94,7 +94,10 @@ class Fixture(unittest.TestCase):
         self.w.set_tool("edittext")
         pump()
         wd = next(x for x in self.v.doc[0].get_text("words") if x[4] == word)
-        self.click_page(self.pw.to_screen(pymupdf.Rect(wd[:4])).center().toPoint())
+        at = self.pw.to_screen(pymupdf.Rect(wd[:4])).center().toPoint()
+        self.click_page(at)                             # (a click selects the text,
+        QTest.mouseDClick(self.pw, Qt.LeftButton, Qt.NoModifier, at)  # a double edits it)
+        pump()
         self.assertIsNotNone(self.v._inline)
         return self.v._inline
 

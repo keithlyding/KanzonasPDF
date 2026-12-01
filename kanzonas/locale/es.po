@@ -1212,8 +1212,8 @@ msgid "Moved the line (Ctrl+Z undoes it)"
 msgstr "Se movió la línea (Ctrl+Z lo deshace)"
 
 #: document_view.py:3271
-msgid "Editing the paragraph: the words rewrap as you type. Alt+click edits a single line."
-msgstr "Editando el párrafo: las palabras se reajustan mientras escribe. Alt+clic edita una sola línea."
+msgid "Editing the paragraph: the words rewrap as you type. Alt+double-click edits a single line."
+msgstr "Editando el párrafo: las palabras se reajustan mientras escribe. Alt+doble clic edita una sola línea."
 
 #: document_view.py:3312
 msgid "The paragraph wasn't changed."
@@ -1228,8 +1228,8 @@ msgid "The paragraph grew and now overlaps text below it. Ctrl+Z undoes it; drag
 msgstr "El párrafo creció y ahora se superpone al texto de abajo. Ctrl+Z lo deshace; arrastre un lado del cuadro para ensancharlo y que quede más corto."
 
 #: document_view.py:3333
-msgid "Paragraph rewritten (Ctrl+Z undoes it). Alt+click edits a single line."
-msgstr "Párrafo reescrito (Ctrl+Z lo deshace). Alt+clic edita una sola línea."
+msgid "Paragraph rewritten (Ctrl+Z undoes it). Alt+double-click edits a single line."
+msgstr "Párrafo reescrito (Ctrl+Z lo deshace). Alt+doble clic edita una sola línea."
 
 #: document_view.py:3344
 msgid "No text there. Click on a line of text to edit it."
@@ -1832,8 +1832,8 @@ msgid "Pan the page (H)"
 msgstr "Desplazar la página (H)"
 
 #: main_window.py:77
-msgid "Edit existing text: click a line of text (Ctrl+E)"
-msgstr "Editar el texto existente: haga clic en una línea de texto (Ctrl+E)"
+msgid "Edit existing text: click text to select it, double-click to type in it (Ctrl+E)"
+msgstr "Editar el texto existente: haga clic en el texto para seleccionarlo y doble clic para escribir en él (Ctrl+E)"
 
 #: main_window.py:78
 msgid "Highlight text"
@@ -10610,11 +10610,11 @@ msgid "The current page's tags numbered in reading order over the page: drag the
 msgstr "Las etiquetas de la página actual numeradas en orden de lectura sobre la página: arrástrelas para cambiarlo"
 
 # Edit text on text Add text wrote (one block); page text copied with Edit objects
-msgid "Editing the text you added: all of it, as one block. Alt+click edits a single line."
-msgstr "Editando el texto que agregó: todo, como un solo bloque. Alt+clic edita una sola línea."
+msgid "Editing the text you added: all of it, as one block. Alt+double-click edits a single line."
+msgstr "Editando el texto que agregó: todo, como un solo bloque. Alt+doble clic edita una sola línea."
 
-msgid "Text rewritten (Ctrl+Z undoes it). Alt+click edits a single line."
-msgstr "Texto reescrito (Ctrl+Z lo deshace). Alt+clic edita una sola línea."
+msgid "Text rewritten (Ctrl+Z undoes it). Alt+double-click edits a single line."
+msgstr "Texto reescrito (Ctrl+Z lo deshace). Alt+doble clic edita una sola línea."
 
 msgid "The text wasn't changed."
 msgstr "El texto no se cambió."

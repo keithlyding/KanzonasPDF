@@ -1218,8 +1218,8 @@ msgid "Moved the line (Ctrl+Z undoes it)"
 msgstr "Riga spostata (Ctrl+Z annulla)"
 
 #: document_view.py:3271
-msgid "Editing the paragraph: the words rewrap as you type. Alt+click edits a single line."
-msgstr "Modifica del paragrafo: le parole vanno a capo mentre scrivi. Alt+clic modifica una sola riga."
+msgid "Editing the paragraph: the words rewrap as you type. Alt+double-click edits a single line."
+msgstr "Modifica del paragrafo: le parole vanno a capo mentre scrivi. Alt+doppio clic modifica una sola riga."
 
 #: document_view.py:3312
 msgid "The paragraph wasn't changed."
@@ -1234,8 +1234,8 @@ msgid "The paragraph grew and now overlaps text below it. Ctrl+Z undoes it; drag
 msgstr "Il paragrafo si è allungato e ora si sovrappone al testo sottostante. Ctrl+Z annulla; trascina un lato del riquadro per allargarlo e accorciare il paragrafo."
 
 #: document_view.py:3333
-msgid "Paragraph rewritten (Ctrl+Z undoes it). Alt+click edits a single line."
-msgstr "Paragrafo riscritto (Ctrl+Z annulla). Alt+clic modifica una sola riga."
+msgid "Paragraph rewritten (Ctrl+Z undoes it). Alt+double-click edits a single line."
+msgstr "Paragrafo riscritto (Ctrl+Z annulla). Alt+doppio clic modifica una sola riga."
 
 #: document_view.py:3344
 msgid "No text there. Click on a line of text to edit it."
@@ -1838,8 +1838,8 @@ msgid "Pan the page (H)"
 msgstr "Sposta la pagina (H)"
 
 #: main_window.py:77
-msgid "Edit existing text: click a line of text (Ctrl+E)"
-msgstr "Modifica il testo esistente: fai clic su una riga di testo (Ctrl+E)"
+msgid "Edit existing text: click text to select it, double-click to type in it (Ctrl+E)"
+msgstr "Modifica il testo esistente: fai clic sul testo per selezionarlo, doppio clic per scriverci (Ctrl+E)"
 
 #: main_window.py:78
 msgid "Highlight text"
@@ -10612,11 +10612,11 @@ msgid "The current page's tags numbered in reading order over the page: drag the
 msgstr "I tag della pagina corrente numerati in ordine di lettura sulla pagina: trascinali per cambiarlo"
 
 # Edit text on text Add text wrote (one block); page text copied with Edit objects
-msgid "Editing the text you added: all of it, as one block. Alt+click edits a single line."
-msgstr "Modifica del testo che hai aggiunto: tutto, come un unico blocco. Alt+clic modifica una sola riga."
+msgid "Editing the text you added: all of it, as one block. Alt+double-click edits a single line."
+msgstr "Modifica del testo che hai aggiunto: tutto, come un unico blocco. Alt+doppio clic modifica una sola riga."
 
-msgid "Text rewritten (Ctrl+Z undoes it). Alt+click edits a single line."
-msgstr "Testo riscritto (Ctrl+Z annulla). Alt+clic modifica una sola riga."
+msgid "Text rewritten (Ctrl+Z undoes it). Alt+double-click edits a single line."
+msgstr "Testo riscritto (Ctrl+Z annulla). Alt+doppio clic modifica una sola riga."
 
 msgid "The text wasn't changed."
 msgstr "Il testo non è stato modificato."

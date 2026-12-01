@@ -30,6 +30,9 @@ from . import spaces
 from .page_widget import PageWidget
 
 PAGE_GAP = 12
+# tools whose selection is the page's own content (Edit objects; Edit text, the text it
+# selects with a click): Copy, Cut, Paste and Duplicate work on it as page content
+OBJECT_TOOLS = ("editobjects", "edittext")
 SPREAD_GAP = 6          # between the two pages of a spread (View > Page layout > Two pages)
 # View > Page layout: one page at a time, pages one under the other, two side by side (one
 # spread at a time), two side by side one under the other
@@ -3540,7 +3543,7 @@ class DocumentView(QScrollArea):
             return "text"
         items = self.selected_objects()
         texts = [it for it in items if it["kind"] == "text"]
-        if self.tool == "editobjects" and items and len(texts) == len(items) and \
+        if self.tool in OBJECT_TOOLS and items and len(texts) == len(items) and \
                 self.selection is None:
             # the page's own text, with its styles: pasted as page text (and as plain text
             # into other programs)
@@ -3549,7 +3552,7 @@ class DocumentView(QScrollArea):
             if payload is not None:
                 clip.put("pagetext", payload, added_text.plain(payload["blocks"]))
                 return "pagetext"
-        if self.tool == "editobjects" and items:
+        if self.tool in OBJECT_TOOLS and items:
             # the page's own pictures and shapes (and text, and in CAD mode the markups
             # selected with them): pasted as page content, here or in another document;
             # other programs get a picture of them
@@ -3785,7 +3788,7 @@ class DocumentView(QScrollArea):
         if not self.modify(do, [index]) or "origins" not in made:
             return False
         self._fonts_added = True
-        if self.tool == "editobjects":
+        if self.tool in OBJECT_TOOLS:
             self._select_written_text(index, made["origins"])
         if not self._pasted_text_message(made["missing"]):
             self.statusMessage.emit(tr("Text pasted into the page (Ctrl+Z undoes it). Edit "
@@ -3895,7 +3898,7 @@ class DocumentView(QScrollArea):
             objs = self.content_objects(index)
             again = [it for it in (objs.items if objs else [])
                      if it.get("obj", {}).get("start", -1) >= made["start"]]
-        if self.tool == "editobjects":
+        if self.tool in OBJECT_TOOLS:
             self._select_written_text(index, made["origins"], again)
         if made["xrefs"]:
             self._set_selection(index, made["xrefs"])
@@ -4210,8 +4213,8 @@ class DocumentView(QScrollArea):
                                      "text": tr("Pasted image")}, select=True)
                 return "image"
         text = cb.text()
-        if text.strip() and self.tool == "editobjects":
-            # Edit objects works on the page itself: text from another program goes into
+        if text.strip() and self.tool in OBJECT_TOOLS:
+            # Edit objects (and Edit text) work on the page itself: text from another program goes into
             # the page, in Add text's font, size and color
             del page
             return "pagetext" if self.paste_page_text(index, pt, self._plain_payload(text)) \
@@ -7726,7 +7729,7 @@ class DocumentView(QScrollArea):
         self._hook_editor(ed)
         self._see_through(ed, w, [ln for _r, ln in lines])
         self.statusMessage.emit(tr("Editing the text you added: all of it, as one block. "
-                                   "Alt+click edits a single line."))
+                                   "Alt+double-click edits a single line."))
 
         def finished():
             self._inline = None
@@ -7772,7 +7775,7 @@ class DocumentView(QScrollArea):
                                            "Ctrl+Z undoes it; drag a side of the box to "
                                            "change its width."))
                 return
-            self.statusMessage.emit(tr("Text rewritten (Ctrl+Z undoes it). Alt+click edits a "
+            self.statusMessage.emit(tr("Text rewritten (Ctrl+Z undoes it). Alt+double-click edits a "
                                        "single line."))
         ed.committed.connect(done)
         ed.canceled.connect(finished)
@@ -7842,7 +7845,7 @@ class DocumentView(QScrollArea):
         self._hook_editor(ed)
         self._see_through(ed, w, lines)
         self.statusMessage.emit(tr("Editing the paragraph: the words rewrap as you type. "
-                                   "Alt+click edits a single line."))
+                                   "Alt+double-click edits a single line."))
 
         def finished():
             self._inline = None
@@ -7906,7 +7909,7 @@ class DocumentView(QScrollArea):
                                            "it. Ctrl+Z undoes it; drag a side of the box "
                                            "wider to keep it shorter."))
                 return
-            self.statusMessage.emit(tr("Paragraph rewritten (Ctrl+Z undoes it). Alt+click "
+            self.statusMessage.emit(tr("Paragraph rewritten (Ctrl+Z undoes it). Alt+double-click "
                                        "edits a single line."))
         ed.committed.connect(done)
         ed.canceled.connect(finished)
@@ -7931,7 +7934,7 @@ class DocumentView(QScrollArea):
 
     def edit_text_at(self, index, pt, one_line=False):
         """Edit text tool, click: edit the paragraph there (words rewrap), or, with
-        one_line (Alt+click), a scanned page, sideways text or a lone line, just the line."""
+        one_line (Alt+double-click), a scanned page, sideways text or a lone line, just the line."""
         self.commit_pending()          # finish the edit already in progress first
         if not self.allowed(pymupdf.PDF_PERM_MODIFY):
             self.modify(lambda: None, [index])      # says why, before any typing

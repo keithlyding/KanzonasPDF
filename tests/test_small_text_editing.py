@@ -136,6 +136,7 @@ class SmallText(Fixture):
         r = pymupdf.Rect(wd[:4])
         click = self.pw.to_screen(pymupdf.Rect(r.x0 + 0.2, r.y0, r.x0 + 0.2, r.y1))
         QTest.mouseClick(self.pw, Qt.LeftButton, Qt.NoModifier, click.center().toPoint())
+        QTest.mouseDClick(self.pw, Qt.LeftButton, Qt.NoModifier, click.center().toPoint())
         pump()
         ed = self.v._inline
         self.assertTrue(ed.enlarged())

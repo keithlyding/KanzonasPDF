@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.8
+
+**New**
+- Edit text now works like text boxes in PowerPoint: a click selects the text as one piece, pressing and dragging moves it, and Copy, Cut, Paste, Duplicate and Delete work on it (also from the right-click menu). Double-click the text to type in it (Alt+double-click edits one line).
+
+## 1.17.8 (es)
+
+**Novedades**
+- Editar texto ahora funciona como los cuadros de texto de PowerPoint: un clic selecciona el texto como una sola pieza, presionar y arrastrar lo mueve, y Copiar, Cortar, Pegar, Duplicar y Eliminar funcionan con él (también desde el menú contextual). Haga doble clic en el texto para escribir en él (Alt+doble clic edita una línea).
+
+## 1.17.8 (it)
+
+**Novità**
+- Modifica testo ora funziona come le caselle di testo di PowerPoint: un clic seleziona il testo come un unico pezzo, premere e trascinare lo sposta, e Copia, Taglia, Incolla, Duplica ed Elimina funzionano su di esso (anche dal menu del pulsante destro). Fai doppio clic sul testo per scriverci (Alt+doppio clic modifica una riga).
+
 ## 1.17.7
 
 **Fixed**
