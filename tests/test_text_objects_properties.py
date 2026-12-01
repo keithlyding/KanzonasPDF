@@ -282,6 +282,35 @@ class OnACopyOfItself(unittest.TestCase):
         self.assertEqual([round(text_edit.main_span(ln)["size"]) for ln in lines], [12])
         self.assertTrue(v.object_text_style()["underline"])
 
+class InABoldFontOfItsOwn(unittest.TestCase):
+    def test_bold_taken_off_text_in_an_embedded_bold_font_reads_back_off(self):
+        # (text in an embedded bold font whose family has no regular in the PDF or on the
+        # computer was written again in that bold font, and bold off read back on. Nightly
+        # battery, issue #139, seed 2026113002 step 849)
+        from kanzonas.document_view import DocumentView
+        d = pymupdf.open()
+        p = d.new_page()
+        p.insert_font(fontname="F1", fontbuffer=pymupdf.Font("hebo").buffer)
+        p.insert_text((72, 100), "foxtrot echo", fontname="F1", fontsize=12)
+        path = os.path.join(tempfile.mkdtemp(), "bold.pdf")
+        d.save(path)
+        v = DocumentView(path)
+        self.addCleanup(v.close_doc)
+        self.addCleanup(setattr, v, "dirty", False)
+        its = [it for it in v.text_objects(0)
+               if any(text_edit.line_text(ln) == "foxtrot echo" for _r, ln in it["lines"])]
+        self.assertEqual(len(its), 1)
+        v.select_objects(0, its)
+        self.assertTrue(v.object_text_style()["bold"])
+        # (no regular Nimbus Sans installed: on a computer that has one, it's written in it)
+        from unittest import mock
+        with mock.patch.object(text_edit, "_system_fonts", return_value={}):
+            v.style_text_objects({"bold": False})
+        self.assertFalse(v.object_text_style()["bold"])
+        self.assertEqual([text_edit.line_text(ln) for _r, ln in text_edit.text_lines(v.doc[0])],
+                         ["foxtrot echo"])
+
+
 class OnABigSheet(unittest.TestCase):
     def test_400_labels_made_bold_quickly(self):
         # (each line read on its own walked the whole drawing: 8.7 s here, 1.0 s read once)

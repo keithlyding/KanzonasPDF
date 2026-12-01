@@ -819,6 +819,15 @@ def resolve(page, st, text, family=None):
         v = _variant(page, st.font, b, i, text)
         if v is not None:
             return Font(v[0], v[1], v[2], False, False), text
+        if (nb and not b) or (ni and not i):
+            # bold (italic) taken off a bold (italic) font with no regular of its family at
+            # hand: the font itself can only thicken and slant, so the built-in family's own
+            # style writes it (written in its own bold font, bold off read back on: nightly
+            # battery, issue #139, seed 2026113002)
+            if te._winansi_ok(text):
+                name = _base14_for(st, b, i)
+                return Font(name, pymupdf.Font(name), None, False, False), text
+            return _resolve_family(page, None, b, i, text, st)
     found, text = te._font_for(page, span, text)
     if found is None:
         name = _base14_for(st, b, i)        # the built-in family's own bold / italic
