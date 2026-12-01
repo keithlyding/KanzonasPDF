@@ -1982,6 +1982,7 @@ class Battery:
         boxes = [pymupdf.Rect(it["rect"]) + (-1, -1, 1, 1) for it in picked
                  if it["kind"] != "text"] if inside else []
         out = collections.Counter()
+        straddling = []
         for r, ln in text_edit.text_lines(self.v.doc[i]):
             if (text_edit.line_text(ln), round(r.x0), round(r.y0)) in mine or \
                     any(b.contains(r) for b in boxes) or any(
@@ -1990,7 +1991,23 @@ class Battery:
                         abs(jb - text_edit._baseline(ln)) < 0.3 for jr, jd, jb in joined):
                 continue
             out.update(c for c in text_edit.line_text(ln) if not c.isspace())
-        return out
+            if any(b.intersects(r) for b in boxes):
+                straddling.append(pymupdf.Rect(r) + (-0.5, -0.5, 0.5, 0.5))
+        if straddling:
+            # a line read across a picked group's edge: its letters inside the group's box are
+            # the group's (flattened Count markers side by side read as one line, "17 18 1924":
+            # deleting the 17 takes its "17", issue #139)
+            for b in self.v.doc[i].get_text("rawdict")["blocks"]:
+                for ln in b.get("lines", ()):
+                    for sp in ln["spans"]:
+                        for ch in sp["chars"]:
+                            q = pymupdf.Rect(ch["bbox"])
+                            mid = pymupdf.Point((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2)
+                            if not ch["c"].isspace() and out[ch["c"]] > 0 and \
+                                    any(bx.contains(mid) for bx in boxes) and \
+                                    any(sr.contains(mid) for sr in straddling):
+                                out[ch["c"]] -= 1
+        return +out
 
     def all_letters(self, i):
         """Every letter of page i's text, wherever it's drawn (past the page's edges too):
