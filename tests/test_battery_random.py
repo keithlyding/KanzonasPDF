@@ -151,6 +151,33 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class MarkersReadAsOneLine(Quiet):
+    def test_a_deleted_markers_number_isnt_counted_lost(self):
+        # (issue #139, seed 2026113003 --tagged step 1495, seen only on GitHub's machines:
+        # flattened Count markers side by side read as one line,
+        # "17 18 1924"; deleting the 17's group took its "17", which the check counted as
+        # text that wasn't picked, since the line isn't inside the group's box)
+        v = self.view()
+        for k in range(4):
+            v.place_count(0, pymupdf.Point(110 + 9 * k, 290))
+        v.flatten([0], widgets=False)
+        from kanzonas import text_edit
+        lines = [text_edit.line_text(ln) for _r, ln in text_edit.text_lines(v.doc[0])]
+        self.assertIn("1 2 3 4", lines)                 # (one line)
+        groups = sorted((it for it in v.content_objects(0).items if it["kind"] == "group"),
+                        key=lambda it: it["rect"].x0)
+        b = battery_random.Battery(self.path("out"), 0, 1)
+        b.v = v
+        picked = [groups[0]]
+        others = b.other_letters(0, picked, inside=True)
+        self.assertEqual(others["1"], 1)    # ("Page 1"'s, not the deleted group's own number)
+        v.select_objects(0, picked)
+        v.delete_objects()
+        b.check_letters(0, others)                      # (raises Failed when wrong)
+        self.assertIn("2 3 4", [text_edit.line_text(ln).strip()
+                                for _r, ln in text_edit.text_lines(v.doc[0])])
+
+
 class RefusedEditsKeepRedo(Quiet):
     """1.9 (random battery, seed 5, step 1282): Edit objects on shapes and text together, on a
     page with redaction marks not applied yet. The shapes were deleted (or moved, turned)
