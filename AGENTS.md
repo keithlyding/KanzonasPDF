@@ -75,13 +75,21 @@ feature, and update it when a decision changes or a piece of work lands.
    update box shows them to people updating; the build fails without them.
 
 ## Before pushing
-- `QT_QPA_PLATFORM=offscreen python -m kanzonas --selftest selftest.log` must exit 0.
-- `QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -p "test_*.py" -t .` must pass
+Every push runs the whole unit suite and the self-test on Windows, Linux and macOS, so before
+pushing run only what the change touches, and let the builds run the rest (the owner, 1 Dec
+2026: "conserve usage"). A pull request merges only when those builds are green (GitHub's
+auto-merge, turned on when it's opened, does it).
+- The test files for what changed:
+  `QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -p "test_<area>*.py" -t .`
   (`-t .` loads `tests/__init__.py`, which tears Qt down in order at exit; without it the
-  process can crash after reporting OK).
+  process can crash after reporting OK). The whole suite, `-p "test_*.py"`, when the change
+  reaches across the app.
+- `QT_QPA_PLATFORM=offscreen python -m kanzonas --selftest selftest.log` (it must exit 0) for
+  changes to start-up, menus, the manual or anything with a speed budget.
 - For CAD-related changes: `python tests/cad_samples.py DIR` then `python tests/cad_battery.py DIR`.
 - For changes to editing, undo/redo or anything `DocumentView.modify` runs (and after a
-  PyMuPDF update): `python tests/battery_random.py DIR --ops 2000 --seed S` with a few seeds.
+  PyMuPDF update): `python tests/battery_random.py DIR --ops 2000 --seed S` with one seed (a
+  few after a PyMuPDF update; the nightly runs five more on main).
   Thousands of random edits through the app's own steps, with undo, redo and saves mixed in,
   checking after every step that an undo gives back exactly the document from before and a
   redo the one after, that the view draws what the document holds, and that Save and open
