@@ -1412,7 +1412,8 @@ de una vez; un grupo con grupos dentro sigue teniéndolos después de un Desagru
 para seleccionar todo lo que esté completamente dentro de él (Ctrl+arrastrar agrega a la selección). En los dibujos de CAD, una
 "forma" suele ser muchas líneas separadas, así que un cuadro es la manera más rápida de tomarla.</li>
 <li>Arrastre la selección para moverla. Las formas siguen al puntero (no son un cuadro vacío),
-y la página en sí solo cambia cuando suelta el botón, así que un grupo grande se sigue arrastrando con rapidez. Si
+y el texto se mueve tal cual y deja vacío su lugar anterior, para que no parezca copiado mientras lo arrastra;
+la página en sí solo cambia cuando suelta el botón, así que un grupo grande se sigue arrastrando con rapidez. Si
 la suelta sobre otra página, se mueve allí (su contorno muestra dónde queda); las marcas arrastradas con Seleccionar
 hacen lo mismo.
 Arrastre un controlador de esquina para cambiar su tamaño conservando sus proporciones
@@ -1472,10 +1473,16 @@ tarda un momento mientras se lee la página.</li>
 el texto y escriba (Enter termina, Shift+Enter empieza una línea nueva). El texto se escribe en la propia
 página, como Agregar texto de Acrobat: los visores de PDF no pueden cambiarlo, y Editar texto lo cambia más adelante.
 Elija la fuente (cualquier fuente instalada, además de Negrita y Cursiva), el tamaño y el color en Propiedades. El
-<b>Tamaño de fuente</b> también se puede cambiar mientras escribe: el texto se muestra en el tamaño nuevo de inmediato.
+<b>Tamaño de fuente</b> y la <b>Fuente</b> también se pueden cambiar mientras escribe: cambian las palabras
+seleccionadas en el cuadro, o todas cuando no hay ninguna seleccionada, y se ven de inmediato; el texto siguiente vuelve
+a empezar con la fuente y el tamaño propios de la herramienta.
 Los botones de estilo sobre el cuadro dan estilo a palabras sueltas, como en Editar texto (vea <b>Negrita, cursiva,
 subrayado y color para palabras sueltas</b> más abajo). El cuadro es tan ancho como lo que escribe, y crece y
-se estrecha con ello. Arrastre un controlador lateral del cuadro para hacerlo más
+se estrecha con ello, y es transparente: las líneas, el texto y las marcas de la página que hay debajo se ven, para que
+pueda alinear las palabras con ellos (también el cuadro de Editar texto, que quita de la página bajo el cuadro el texto
+que se está editando mientras escribe). El texto que se escribe ampliado (más abajo) va en un cuadro blanco, igual que el
+de Editar texto en un plano tan pesado que tarda un momento en dibujarse (allí, el texto arrastrado con Editar objetos
+se mueve como su contorno y se queda en su sitio hasta que suelta el botón). Arrastre un controlador lateral del cuadro para hacerlo más
 estrecho, y las palabras se ajustan a su ancho. Solo se guardan en el archivo las letras que se usan.
 <br><b>Texto pequeño con la vista alejada</b> (un plano visto entero): el texto que sería demasiado pequeño para leerse
 con ese zoom, con Agregar texto o Editar texto, se escribe ampliado en un cuadro justo debajo de su lugar, y una vista
@@ -1526,7 +1533,7 @@ pequeño</b> (Ctrl+[), de un punto en un punto (una línea con palabras más gra
 necesitan, para que no se monten sobre la de arriba). Presione de nuevo un botón para quitar el estilo; un estilo que tienen todas las
 palabras seleccionadas se ve presionado. Sin nada seleccionado, el botón fija el estilo de lo que escriba a
 continuación. La <b>Negrita</b>, la <b>Cursiva</b>, el <b>Subrayado</b>, el <b>Tachado</b>, el <b>Tamaño de
-fuente</b>, el <b>Color del texto</b> y el <b>Fondo del texto</b> de Propiedades hacen lo mismo mientras el cuadro está abierto: cambian las palabras seleccionadas, que
+fuente</b>, el <b>Color del texto</b> y el <b>Fondo del texto</b> (y, con Agregar texto, la <b>Fuente</b>) de Propiedades hacen lo mismo mientras el cuadro está abierto: cambian las palabras seleccionadas, que
 siguen seleccionadas, o todo el texto del cuadro cuando no hay nada seleccionado, y Propiedades muestra el estilo de
 las palabras seleccionadas. No cambian los ajustes propios de la herramienta para el texto siguiente. El texto escrito junto a una palabra toma
 el estilo de esa palabra; el texto escrito en un cuadro vacío toma el estilo principal del párrafo.

@@ -1293,6 +1293,10 @@ class PageWidget(QWidget):
         self._paint_snap_mark(p)
         ed = self.view._inline
         if ed is not None and ed.parentWidget() is self:
+            cover = getattr(ed, "kz_cover", None)
+            if cover is not None:
+                # (the text being edited taken off the page under its see-through box)
+                p.drawPixmap(cover[1].topLeft(), cover[0])
             ed.paint_preview(p)             # (small text typed enlarged: where it goes)
 
     def _paint_outside(self, p, exposed):
@@ -1919,6 +1923,92 @@ class PageWidget(QWidget):
         gp.end()
         ed["ghost_pm"] = QPixmap.fromImage(img)
         ed["ghost_rect"] = src
+        if ed.get("mode") == "move":
+            self._lift_text(ed, items, src)
+
+    LIFT_MAX_LINES = 400        # (more selected text than this: only its outline moves)
+
+    def _lift_text(self, ed, items, src):
+        """Selected text being dragged: the text itself is the picture that moves, and its
+        old spot shows the page without it, so it doesn't look copied until it's dropped
+        (the owner, 1 Dec 2026)."""
+        lines = [ln for it in items if it["kind"] == "text" for _r, ln in it["lines"]]
+        got = self.text_pictures(lines, src)
+        if got is not None:
+            ed["lift"] = got
+
+    def text_pictures(self, lines, src=None):
+        """(the text's pixels, its spot's pixels without it, where both go on the widget) for
+        these lines of the page's text as shown now: pictures of the text's own pixels only,
+        transparent elsewhere, so what lies under or around it (lines, markups) stays as it
+        is. src: the area of the widget to look in (around the lines when None). None when
+        it can't be done (too much text, a page this can't copy or render)."""
+        if not lines or len(lines) > self.LIFT_MAX_LINES:
+            return None
+        if self.view._render_cost(self.index) >= HEAVY_S:
+            # (a heavy sheet: taking the text off a copy and drawing it twice would hold up
+            # the drag or the box for a noticeable time; shown as before)
+            return None
+        if src is None:
+            box = pymupdf.Rect()
+            for ln in lines:
+                box |= pymupdf.Rect(ln["bbox"])
+            src = self.to_screen(box).adjusted(-4, -4, 4, 4)
+        import numpy as np
+        from . import text_edit
+        v = self.view
+        o = self.offset()
+        z = v.zoom
+        dpr = self.devicePixelRatioF()
+        # the spot in the page's displayed coordinates (as rendered, its turn included)
+        clip = pymupdf.Rect((src.left() - o.x()) / z, (src.top() - o.y()) / z,
+                            (src.right() - o.x()) / z, (src.bottom() - o.y()) / z)
+        m = pymupdf.Matrix(z * dpr, z * dpr)
+        try:
+            # (a copy of the page with the text taken out, as Delete takes it out)
+            tmp = pymupdf.open()
+            tmp.insert_pdf(v.doc, from_page=self.index, to_page=self.index)
+            gone = tmp[0]
+            for ln in lines:
+                for r in text_edit.removal_bands(ln):
+                    gone.add_redact_annot(r, fill=False)
+            gone.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE,
+                                  graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+                                  text=pymupdf.PDF_REDACT_TEXT_REMOVE)
+            pm = v.doc[self.index].get_pixmap(matrix=m, clip=clip, annots=False)
+            pm_gone = gone.get_pixmap(matrix=m, clip=clip, annots=False)
+            tmp.close()
+        except Exception:
+            return None     # (a page this can't copy or render: shown as before)
+        if (pm.width, pm.height) != (pm_gone.width, pm_gone.height) or pm.n != 3:
+            return None
+        h, w = pm.height, pm.width
+        if v.night_mode:
+            a = _night_array(pm.samples_mv, w, h, pm.stride)
+            b = _night_array(pm_gone.samples_mv, w, h, pm_gone.stride)
+        else:
+            a = np.frombuffer(pm.samples_mv, np.uint8)[: h * pm.stride].reshape(
+                h, pm.stride)[:, : w * 3].reshape(h, w, 3)
+            b = np.frombuffer(pm_gone.samples_mv, np.uint8)[: h * pm_gone.stride].reshape(
+                h, pm_gone.stride)[:, : w * 3].reshape(h, w, 3)
+        ink = np.any(a != b, axis=2)
+        if not ink.any():
+            return None
+
+        def picture(rgb):
+            # the text's pixels, transparent elsewhere (32-bit ARGB, as Qt keeps it)
+            out = np.zeros((h, w, 4), np.uint8)
+            out[..., 0] = rgb[..., 2]
+            out[..., 1] = rgb[..., 1]
+            out[..., 2] = rgb[..., 0]
+            out[..., 3] = np.where(ink, 255, 0)
+            img = QImage(out.data, w, h, w * 4, QImage.Format_ARGB32).copy()
+            pix = QPixmap.fromImage(img)
+            pix.setDevicePixelRatio(dpr)
+            return pix
+        # where the pixmaps sit on the widget (whole device pixels of the clip)
+        at = QRectF(o.x() + pm.x / dpr, o.y() + pm.y / dpr, w / dpr, h / dpr)
+        return picture(a), picture(b), at
 
     def _paint_object_ghost(self, p, ed, page):
         if "ghost_pm" not in ed:
@@ -1942,6 +2032,11 @@ class PageWidget(QWidget):
             return
         bounds = ed.get("bounds_rect")
         src = ed.get("ghost_rect")
+        lift = ed.get("lift")
+        if lift is not None and preview is not None and bounds is not None:
+            text, spot, at = lift
+            p.drawPixmap(at.topLeft(), spot)        # (its old spot, without it)
+            p.drawPixmap(at.topLeft() + (preview.topLeft() - bounds.topLeft()), text)
         if (pm is not None and not pm.isNull() and bounds is not None and src is not None
                 and bounds.width() > 0 and bounds.height() > 0
                 and preview is not None and preview.width() > 0 and preview.height() > 0):

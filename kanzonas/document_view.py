@@ -7724,6 +7724,7 @@ class DocumentView(QScrollArea):
         ed.kz_tool, ed.kz_line_size = "edittext", size
         self._inline = ed
         self._hook_editor(ed)
+        self._see_through(ed, w, [ln for _r, ln in lines])
         self.statusMessage.emit(tr("Editing the text you added: all of it, as one block. "
                                    "Alt+click edits a single line."))
 
@@ -7839,6 +7840,7 @@ class DocumentView(QScrollArea):
         ed.kz_tool, ed.kz_line_size = "edittext", size
         self._inline = ed
         self._hook_editor(ed)
+        self._see_through(ed, w, lines)
         self.statusMessage.emit(tr("Editing the paragraph: the words rewrap as you type. "
                                    "Alt+click edits a single line."))
 
@@ -8015,6 +8017,9 @@ class DocumentView(QScrollArea):
         ed.kz_tool, ed.kz_line_size = "edittext", size
         self._inline = ed
         self._hook_editor(ed)
+        if upright and not scan:
+            # (a scanned line's letters are the picture's: they can't be taken off it)
+            self._see_through(ed, w, [line])
 
         def finished():
             self._inline = None
@@ -8182,11 +8187,14 @@ class DocumentView(QScrollArea):
         from . import text_styles
         start = text_styles.add_style(family, props.get("bold"), props.get("italic"), size,
                                       annotations.to_rgb(props.get("text_color")) or (0, 0, 0))
+        # (the font is each word's own, in its style: one picked in Properties while typing
+        # changes the words selected, or all of them)
         ed = InlineEditor(w, w.to_screen(disp * page.derotation_matrix), "",
-                          family or "sans", size * self.zoom, zoom=self.zoom, base=start)
+                          "sans", size * self.zoom, zoom=self.zoom, base=start)
         ed.kz_tool = "addtext"
         self._inline = ed
         self._hook_editor(ed)
+        self._see_through(ed, w)
 
         def done(text, dx, dy, wrap_px):
             self._inline = None
@@ -8219,10 +8227,13 @@ class DocumentView(QScrollArea):
             font = used.get("font") or ""
             if font.startswith("KZ"):
                 self._fonts_added = True
-            if family and not font.startswith("KZF") and font:
+            # (the font most of it is in: one picked in Properties while typing, or the tool's)
+            shown = text_styles.main_style(*text_styles.keys_of(runs)).family if runs \
+                else family
+            if shown and not font.startswith("KZF") and font:
                 self.statusMessage.emit(tr("{font} isn't installed in that style or lacks "
                                            "some of these characters; used a standard font.")
-                                        .format(font=family))
+                                        .format(font=shown))
             elif font:
                 self.statusMessage.emit(tr("Text added to the page. Edit text changes it; "
                                            "Ctrl+Z undoes it."))
@@ -8233,6 +8244,25 @@ class DocumentView(QScrollArea):
         """Font size chosen for Edit text in Properties (points), or None = keep each
         line's own size."""
         return float(annotations.tool_props("edittext").get("fontsize") or 0) or None
+
+    def _see_through(self, ed, w, lines=()):
+        """Add text and Edit text type in a see-through box over the page (its lines, text
+        and markups show under it, to line the words up with them); the text being edited
+        is taken off the picture of the page under it while the box is open. A box typed
+        enlarged (small text zoomed out) stays white, as does one whose old text can't be
+        taken off the picture (see PageWidget.text_pictures)."""
+        if ed.enlarged():
+            return
+        if lines:
+            got = w.text_pictures(lines)
+            if got is None:
+                return
+            ed.kz_cover = (got[1], got[2])
+        ed.see_through()
+        # (the page drawn again without the cover once the box closes, moved or not)
+        ed.committed.connect(lambda *_a: w.update())
+        ed.canceled.connect(w.update)
+        w.update()
 
     def _hook_editor(self, ed):
         """Properties follows the style of the words selected in the box (and changes them)."""

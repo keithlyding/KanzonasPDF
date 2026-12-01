@@ -9,6 +9,33 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.7
+
+**Fixed**
+- Add text: a font picked in Properties while you type now changes the words in the box (the selected ones, or all of them), and the text is written in it. Before, the text kept the font the box opened with.
+- Text moved with Edit objects now moves as itself while you drag it, and its old spot is empty. Before, an empty outline moved and the text stayed behind until you let go, so it looked copied.
+
+**New**
+- The Add text and Edit text boxes are see-through: the page's lines and text under them show while you type, so you can line the words up. Edit text hides the words being changed under its box.
+
+## 1.17.7 (es)
+
+**Correcciones**
+- Agregar texto: una fuente elegida en Propiedades mientras escribe ahora cambia las palabras del cuadro (las seleccionadas, o todas) y el texto se escribe con ella. Antes, el texto conservaba la fuente con la que se abrió el cuadro.
+- El texto movido con Editar objetos ahora se mueve tal cual mientras lo arrastra, y su lugar anterior queda vacío. Antes se movía un contorno vacío y el texto se quedaba atrás hasta soltarlo, como si se hubiera copiado.
+
+**Novedades**
+- Los cuadros de Agregar texto y Editar texto son transparentes: las líneas y el texto de la página debajo se ven mientras escribe, para alinear las palabras. Editar texto oculta bajo su cuadro las palabras que se están cambiando.
+
+## 1.17.7 (it)
+
+**Correzioni**
+- Aggiungi testo: un carattere scelto in Proprietà mentre si scrive ora cambia le parole nel riquadro (quelle selezionate, o tutte) e il testo viene scritto con quel carattere. Prima il testo manteneva il carattere con cui si era aperto il riquadro.
+- Il testo spostato con Modifica oggetti ora si sposta così com'è mentre lo si trascina, e il suo punto di partenza resta vuoto. Prima si spostava un contorno vuoto e il testo restava indietro finché non lo si rilasciava, come se fosse copiato.
+
+**Novità**
+- I riquadri di Aggiungi testo e Modifica testo sono trasparenti: le linee e il testo della pagina sotto si vedono mentre si scrive, per allineare le parole. Modifica testo nasconde sotto il riquadro le parole che si stanno cambiando.
+
 ## 1.17.6
 
 **Fixed**

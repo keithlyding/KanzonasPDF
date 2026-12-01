@@ -1416,7 +1416,8 @@ in una volta sola; un gruppo con gruppi al suo interno li conserva ancora dopo u
 per selezionare tutto ciò che vi è interamente contenuto (Ctrl+trascinamento aggiunge alla selezione). Nei disegni CAD una
 "forma" è spesso composta da molte linee separate, quindi un riquadro è il modo più rapido per prenderla.</li>
 <li>Trascina la selezione per spostarla. Le forme seguono il puntatore (non sono un riquadro vuoto),
-e la pagina cambia solo quando rilasci, così anche un gruppo grande resta veloce da trascinare. Rilasciala
+e il testo si sposta così com'è lasciando vuoto il suo punto di partenza, così non sembra copiato mentre lo trascini;
+la pagina cambia solo quando rilasci, così anche un gruppo grande resta veloce da trascinare. Rilasciala
 su un'altra pagina e si sposta lì (il contorno mostra dove arriva); le annotazioni trascinate con
 Seleziona fanno lo stesso.
 Trascina una maniglia d'angolo per ridimensionarla mantenendo le proporzioni
@@ -1475,10 +1476,16 @@ richiede un attimo mentre la pagina viene letta.</li>
 in cui va il testo e scrivi (Invio termina, Shift+Invio inizia una nuova riga). Il testo viene scritto nella pagina
 stessa, come Aggiungi testo di Acrobat: i visualizzatori PDF non possono cambiarlo, e Modifica testo lo cambia in seguito.
 Scegli il font (qualsiasi font installato, più Grassetto e Corsivo), la dimensione e il colore in Proprietà. Anche la
-<b>Dimensione carattere</b> si può cambiare mentre scrivi: il testo appare subito nella nuova dimensione.
+<b>Dimensione carattere</b> e il <b>Carattere</b> si possono cambiare mentre scrivi: cambiano le parole selezionate
+nella casella, o tutte quando nessuna è selezionata, e si vedono subito; il testo successivo riparte con il carattere e
+la dimensione propri dello strumento.
 I pulsanti di stile sopra la casella applicano lo stile a singole parole, come in Modifica testo (vedi <b>Grassetto, corsivo,
 sottolineato e colore per singole parole</b> più avanti). La casella è larga quanto il testo che scrivi,
-e si allarga e si restringe con esso. Trascina una maniglia laterale della casella per renderla
+e si allarga e si restringe con esso, ed è trasparente: le linee, il testo e le annotazioni della pagina sotto di essa si
+vedono, per allineare le parole (anche la casella di Modifica testo, che toglie dalla pagina sotto la casella il testo
+che stai modificando mentre scrivi). Il testo scritto ingrandito (più avanti) è in una casella bianca, come quello di
+Modifica testo su una tavola così pesante da richiedere un attimo per essere disegnata (lì il testo trascinato con
+Modifica oggetti si sposta come il suo contorno e resta al suo posto finché non rilasci). Trascina una maniglia laterale della casella per renderla
 più stretta: le parole vanno a capo alla sua larghezza. Nel file vengono salvate solo le lettere
 usate.
 <br><b>Testo piccolo con lo zoom ridotto</b> (una tavola vista per intero): il testo che a quello zoom sarebbe troppo piccolo
@@ -1530,7 +1537,7 @@ piccolo</b> (Ctrl+[), un punto alla volta (una riga con parole più grandi scend
 così non si sovrappongono alla riga sopra). Premi di nuovo un pulsante per togliere lo stile; uno stile che hanno tutte
 le parole selezionate appare premuto. Senza nulla di selezionato, il pulsante imposta lo stile di ciò che
 scrivi dopo. <b>Grassetto</b>, <b>Corsivo</b>, <b>Sottolinea</b>, <b>Barrato</b>, <b>Dimensione carattere</b>,
-<b>Colore testo</b> e <b>Sfondo del testo</b> in Proprietà fanno lo stesso mentre la casella è aperta: cambiano le parole selezionate, che restano
+<b>Colore testo</b> e <b>Sfondo del testo</b> (e, con Aggiungi testo, il <b>Carattere</b>) in Proprietà fanno lo stesso mentre la casella è aperta: cambiano le parole selezionate, che restano
 selezionate, o tutto il testo della casella quando non c'è nulla di selezionato, e Proprietà mostra lo stile
 delle parole selezionate. Non cambiano le impostazioni dello strumento per il testo successivo. Il testo scritto accanto a una parola prende
 lo stile di quella parola; il testo scritto in una casella vuota prende lo stile principale del paragrafo.
