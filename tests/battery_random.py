@@ -1700,6 +1700,7 @@ class Battery:
         v.select_objects(i, pick)
         what = self.rnd.choice(["move", "move", "rotate", "delete"])
         others = self.other_letters(i, pick, inside=what == "delete")
+        before = self.lines_seen(i)
         if what == "move":
             v.move_objects(v.selected_objects_rect() + (lambda d: (d, d * 0.5, d, d * 0.5))(
                 self.rnd.uniform(-40, 40)))
@@ -1708,7 +1709,14 @@ class Battery:
         else:
             v.delete_objects()
         v.clear_object_selection()
-        self.check_letters(i, others)
+        try:
+            self.check_letters(i, others)
+        except Failed as e:
+            # (what was done, to what, and the lines before and after: a failure seen only
+            # on GitHub's machines can be read from the log, issue #139)
+            raise Failed("%s\n  %s of %s (page turned %d)\n  lines before: %s\n  lines after: %s" % (
+                e, what, [(it["kind"], [round(c, 1) for c in it["rect"]]) for it in pick],
+                v.doc[i].rotation, before, self.lines_seen(i)))
 
     def op_group_objects(self):
         """Arrange > Group / Ungroup on the page's own lines, shapes, pictures and groups
@@ -1994,6 +2002,12 @@ class Battery:
         # (a text page read with no clip: get_text's own clip still stops at the page's edges)
         text = page.get_text("text", textpage=page.get_textpage(clip=pymupdf.INFINITE_RECT()))
         return collections.Counter(c for c in text if not c.isspace())
+
+    def lines_seen(self, i):
+        """[(text, box)] of page i's lines of text, for a failure's message."""
+        from kanzonas import text_edit
+        return [(text_edit.line_text(ln), [round(c, 1) for c in ln["bbox"]])
+                for _r, ln in text_edit.text_lines(self.v.doc[i])]
 
     def check_letters(self, i, before, anywhere=False):
         """Every letter of the text that wasn't picked is still on the page (anywhere: in

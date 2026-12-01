@@ -91,7 +91,7 @@ jobs:
             echo '```'
             log=battery-out/battery_random.log
             if grep -q '^FAIL' "$log" 2>/dev/null; then
-              grep -A12 '^FAIL' "$log" | head -80
+              grep -A16 '^FAIL' "$log" | head -90
             elif [ -f "$log" ]; then
               tail -40 "$log"           # (stopped without a FAIL line: a crash or the time limit)
             else
