@@ -1784,8 +1784,8 @@ dibujo, las marcas, los vínculos y los campos de formulario se quedan exactamen
 nuevo es página en blanco. Es página real: lo que ponga ahí (comentarios, u otros planos pegados con Capturar área para
 formar un solo plano combinado) se ve en cualquier programa de PDF y se imprime. Ctrl+Z lo deshace; <b>Recortar
 páginas</b> vuelve a quitar el espacio. Una página puede medir como máximo 200 pulgadas por lado (el límite de PDF).</li>
-<li><b>Tamaño de la lista de páginas:</b> arrastre el borde del panel Páginas para hacerlo tan estrecho como quiera; las
-miniaturas se reducen para caber (el botón de bloqueo indica entonces solo Bloqueado / Desbloqueado). Las pestañas que no caben
+<li><b>Tamaño de la lista de páginas:</b> arrastre el borde del panel Páginas para hacerlo más ancho o más estrecho: las
+miniaturas crecen y se reducen con él, dibujadas nítidas en su nuevo tamaño (hasta 600 píxeles de ancho; tan estrechas como quiera, cuando el botón de bloqueo indica solo Bloqueado / Desbloqueado). Las pestañas que no caben
 se desplazan lateralmente.</li>
 <li><b>Bloqueo del orden de las páginas:</b> el botón de bloqueo encima de las miniaturas (bloqueado de forma predeterminada) protege
 el orden de las páginas: mientras está bloqueado, nada mueve, agrega ni quita páginas, ya sea arrastrando,
