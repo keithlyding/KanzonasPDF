@@ -113,8 +113,10 @@ class DeleteText(Base):
         v.set_tool("edittext")
         w = v.pages[0]
         pos = w.to_screen_pt(pymupdf.Point(110, 196))
+        # (the text's menu, as with Edit objects: Delete takes what's selected, the text
+        # right-clicked)
         with menu_answer(lambda menu: next(
-                a for a in menu.actions() if a.text() == "Delete text").trigger()):
+                a for a in menu.actions() if a.text().startswith("Delete")).trigger()):
             w.mousePressEvent(QMouseEvent(QEvent.MouseButtonPress, pos, w.mapToGlobal(pos),
                                           Qt.RightButton, Qt.RightButton, Qt.NoModifier))
         self.assertEqual(texts(v.doc[0]), [("Other text stays", 11.0)])

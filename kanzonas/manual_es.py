@@ -815,7 +815,7 @@ revisión (con sus autores y fechas); una copia se pega sin ellos.</li>
 <li><b>Duplicar</b> (Ctrl+D): aparecen copias de las marcas seleccionadas ligeramente desplazadas, seleccionadas
 para que pueda arrastrarlas a su lugar. En la lista de páginas, Ctrl+D duplica las páginas seleccionadas; con la
 herramienta Editar objetos, el texto, las imágenes y las formas de la página seleccionados.</li>
-<li><b>El texto propio de la página</b> (herramienta Editar objetos): seleccione texto y use <b>Copiar</b> (Ctrl+C),
+<li><b>El texto propio de la página</b> (herramienta Editar objetos o Editar texto): seleccione texto (un clic) y use <b>Copiar</b> (Ctrl+C),
 <b>Cortar</b> (Ctrl+X) o <b>Duplicar</b> (Ctrl+D), con las teclas, el menú Edición o el menú contextual.
 <b>Pegar</b> (Ctrl+V) lo escribe en la página donde está el mouse, en cualquier página o en otro documento abierto,
 como lo hace Agregar texto: con su fuente (incrustada con él, así que se ve igual donde el otro documento no la
@@ -1490,28 +1490,37 @@ previa a su tamaño real, con un contorno discontinuo fino, muestra exactamente 
 mover el texto; la vista previa lo sigue. Lo que escribe
 Agregar texto se recuerda como un solo bloque: Editar texto lo vuelve a abrir entero (vea <b>Editar el texto que
 agregó</b> más abajo).</li>
-<li><b>Editar el texto que agregó:</b> con la herramienta Editar texto, haga clic en cualquier línea del texto escrito
+<li><b>Seleccionar, mover y copiar texto con Editar texto</b> (como los cuadros de texto de PowerPoint): un
+<b>clic</b> en el texto lo selecciona como una sola pieza, su párrafo o todo lo que Agregar texto escribió de una vez,
+con un contorno alrededor, y Propiedades muestra su fuente, su tamaño y su estilo (cambiados allí, cambian el texto
+seleccionado). <b>Presione sobre él y arrastre</b> para moverlo: el propio texto sigue al puntero y su lugar anterior
+queda vacío. <b>Copiar</b> (Ctrl+C), <b>Cortar</b> (Ctrl+X), <b>Pegar</b> (Ctrl+V, donde está el mouse),
+<b>Duplicar</b> (Ctrl+D) y <b>Eliminar</b> funcionan con él como en Editar objetos (vea Copiar, cortar y pegar),
+también desde el menú contextual. Ctrl+clic agrega texto a la selección, un recuadro arrastrado desde un espacio vacío
+selecciona el texto que queda dentro, y Escape o un clic en un espacio vacío la quita. Un <b>doble clic</b> abre el
+texto para escribir en él (vea más abajo); clic con el botón derecho &gt; <b>Editar texto</b> hace lo mismo.</li>
+<li><b>Editar el texto que agregó:</b> con la herramienta Editar texto, haga doble clic en cualquier línea del texto escrito
 con Agregar texto (o pegado con Editar objetos): se abre entero, en un cuadro del ancho al que se ajustan sus palabras
 (tan ancho como sus líneas cuando no se ajustaban), con sus saltos de línea (Shift+Enter) y cada palabra con su
 propio estilo, el cursor en la palabra en la que hizo clic. Presione Enter y se vuelve a escribir como un solo bloque
 desde donde empezaba, ajustado al mismo ancho: editarlo una y otra vez, guardar y volver a abrir el archivo no lo
-mueven. Arrastre un controlador lateral para cambiar el ancho, o el contorno para moverlo. Alt+clic sigue editando
+mueven. Arrastre un controlador lateral para cambiar el ancho, o el contorno para moverlo. Alt+doble clic sigue editando
 una línea. El texto agregado con KanzonasPDF 1.9 o anterior, o con otros programas, se edita como antes (un párrafo
 o una línea). Movido con Editar objetos, sigue siendo un solo bloque; una censura aplicada sobre algunas de sus
 palabras convierte el resto en texto normal de la página.</li>
-<li><b>Cambiar la fuente o el tamaño de una línea:</b> con la herramienta Editar texto, haga clic en la línea: Propiedades
-muestra el estilo del texto donde está el cursor. Cambie allí el <b>Tamaño de fuente</b>, la <b>Negrita</b> o la
+<li><b>Cambiar la fuente o el tamaño de una línea:</b> con la herramienta Editar texto, haga doble clic en la línea: Propiedades
+muestra el estilo del texto donde está el cursor (o haga un solo clic, y Propiedades lo cambia todo). Cambie allí el <b>Tamaño de fuente</b>, la <b>Negrita</b> o la
 <b>Cursiva</b> y se aplica a las palabras seleccionadas en el cuadro (siguen seleccionadas), o a todo su texto
 cuando no hay nada seleccionado; presione Enter, cambiando el texto o no. Una fuente elegida allí se aplica a toda
-la línea. La elección se aplica solo a esa línea: la siguiente línea en la que
-haga clic vuelve a conservar su propia fuente y su propio tamaño (Mantener la fuente de la línea / Mantener el tamaño de la línea). Una fuente o un
-tamaño elegidos antes de hacer clic en una línea se aplican a esa línea.</li>
-<li><b>Eliminar texto:</b> con la herramienta Editar texto, haga clic con el botón derecho en el texto &gt; <b>Eliminar texto</b>, o
+la línea. La elección se aplica solo a esa línea: la siguiente línea que
+abra vuelve a conservar su propia fuente y su propio tamaño (Mantener la fuente de la línea / Mantener el tamaño de la línea). Una fuente o un
+tamaño elegidos antes de abrir una línea se aplican a esa línea.</li>
+<li><b>Eliminar texto:</b> con la herramienta Editar texto, haga clic en el texto y presione Supr (o clic con el botón derecho &gt; <b>Eliminar</b>), o
 selecciónelo con la herramienta Editar objetos y presione Supr (vea más arriba). Desaparece todo el párrafo, todas
 las líneas que Agregar texto escribió de una vez; las imágenes y las líneas que tiene debajo se quedan. Ctrl+Z lo recupera.</li>
 <li><b>Editar un párrafo:</b> con la herramienta Editar texto (Ctrl+E), el contorno discontinuo bajo el
-puntero muestra lo que edita un clic: un párrafo entero o una línea (mantenga presionada Alt para una línea).
-Haga clic en cualquier lugar de un párrafo: el párrafo entero se abre en un cuadro de su ancho con el cursor en la palabra en la que hizo clic, y a medida que
+puntero muestra lo que edita un doble clic: un párrafo entero o una línea (mantenga presionada Alt para una línea).
+Haga doble clic en cualquier lugar de un párrafo: el párrafo entero se abre en un cuadro de su ancho con el cursor en la palabra en la que hizo clic, y a medida que
 escribe, las palabras se reajustan, como en Word. Presione Enter y el párrafo se vuelve a escribir con su fuente, su tamaño,
 su color y su interlineado, y conserva su alineación (izquierda, derecha, centrada o justificada) y una
 primera línea con sangría o con sangría francesa (la de un párrafo numerado). Una palabra dividida con un guion al final de una línea se vuelve a unir cuando el diccionario
@@ -1559,8 +1568,8 @@ y cuadros; una columna junto a otra columna; un título (su tamaño es distinto 
 que tiene debajo); los elementos de lista, cada uno por separado (también una lista de elementos de una línea cuyas viñetas están
 dibujadas, donde cada línea es una oración independiente); el texto escaneado y el texto de lado, y las páginas
 giradas.</li>
-<li><b>Editar una línea:</b> haga <b>Alt+clic</b> en una línea para editar solo esa línea, incluso dentro de un
-párrafo. <b>Presione sobre una línea y arrastre</b> para moverla (su texto y su fuente se quedan como están,
+<li><b>Editar una línea:</b> haga <b>Alt+doble clic</b> en una línea para editar solo esa línea, incluso dentro de un
+párrafo. <b>Presione sobre el texto y arrastre</b> para moverlo (su párrafo, como lo selecciona un clic; su texto y su fuente se quedan como están,
 también el estilo y el subrayado de cada palabra).
 Al editar una línea, el cursor va donde
 hizo clic, y la línea recibe un contorno discontinuo con controladores, como un objeto seleccionado. Escriba el
@@ -2684,7 +2693,7 @@ Desplazamiento automático.</li>
 <tr><th>Tecla</th><th>Acción</th></tr>
 <tr><td>V / H</td><td>Seleccionar / Mano</td></tr>
 <tr><td>Barra espaciadora (mantenida) y arrastrar</td><td>Mover la página, con cualquier herramienta</td></tr>
-<tr><td>Ctrl+E</td><td>Editar texto (clic: el párrafo; Alt+clic: una línea)</td></tr>
+<tr><td>Ctrl+E</td><td>Editar texto (clic: seleccionar el párrafo; doble clic: editarlo; Alt+doble clic: una línea)</td></tr>
 <tr><td>Ctrl+B / Ctrl+I / Ctrl+U (al editar texto)</td><td>Negrita / Cursiva / Subrayado de las palabras seleccionadas</td></tr>
 <tr><td>Ctrl+] / Ctrl+[ (al editar texto)</td><td>Texto más grande / más pequeño (las palabras seleccionadas, de un punto en un punto)</td></tr>
 <tr><td>Ctrl+B (cuando no edita texto)</td><td>Agregar marcador en la vista actual</td></tr>

@@ -434,7 +434,6 @@ class PageWidget(QWidget):
         self._snap_guides = []      # ("x" | "y", widget coordinate): a dragged box lined up
         self._obj_hover = None      # Edit objects: picture under the mouse
         self._obj_edit = None       # Edit objects: dragging / resizing the selected picture
-        self._text_move = None      # Edit text: a line being dragged to a new place
         self._sig_drag = None       # signature / initials: press point while sizing
         self._sig_now = None
         self._shape_press = None    # shape tools: (position, time) of the press (cad_draw.py)
@@ -1256,7 +1255,7 @@ class PageWidget(QWidget):
             else:
                 p.drawRect(QRectF(a, b).normalized())
 
-        if tool == "editobjects":
+        if tool in ("editobjects", "edittext"):
             self._paint_objects(p, page)
         self._paint_link_borders(p)
         if tool == "link":
@@ -1266,13 +1265,6 @@ class PageWidget(QWidget):
             for r, _ln in self.view.links(self.index):
                 p.drawRect(self.shown_rect(r))
             p.setBrush(Qt.NoBrush)
-
-        tm = self._text_move
-        if tm is not None and tm["now"] is not None and tm["pix"] is not None:
-            d = tm["now"] - tm["start"]
-            p.drawPixmap(tm["box"].topLeft() + d, tm["pix"])
-            p.setPen(QPen(QColor(0, 120, 215), 1, Qt.DashLine))
-            p.drawRect(tm["box"].translated(d))
 
         if self._hover is not None and tool == "edittext":
             p.setPen(QPen(QColor(0, 120, 215), 1, Qt.DashLine))
@@ -1859,6 +1851,31 @@ class PageWidget(QWidget):
         self._obj_edit = {"mode": "move", "start": pos, "preview": None}
         self.update()
 
+    def _edit_text_press(self, e, pos, pdf):
+        """Edit text works as text boxes do in PowerPoint (the owner, 1 Dec 2026): a click
+        selects the text under it as one piece (its paragraph, or all Add text wrote in one
+        go), a press and drag moves it, and Copy, Cut, Paste, Duplicate and Delete work on it
+        as with Edit objects; a double-click types in it (mouseDoubleClickEvent). A press off
+        text clears the selection and drags a box selecting the text inside it."""
+        v = self.view
+        item = v.object_at(self.index, pdf)
+        if item is not None and item["kind"] != "text":
+            item = None         # (a picture, a shape, or a group holding the text: not here)
+        if item is None:
+            if not ctrl_held(e):
+                v.clear_object_selection()
+            self._obj_edit = {"mode": "box", "start": pos, "now": None, "preview": None,
+                              "add": ctrl_held(e)}
+            self.update()
+            return
+        if ctrl_held(e):
+            v.select_objects(self.index, [item], add=True)
+            return
+        if item["n"] not in {it["n"] for it in self._objects_here()}:
+            v.select_objects(self.index, [item])
+        self._obj_edit = {"mode": "move", "start": pos, "preview": None}
+        self.update()
+
     def _objects_preview(self, pos, free=False, snap=False):
         """The selection's new box on screen while dragging (a move snapped: _snap_box, to
         markups and to the page's drawing but its points where the dragged objects were:
@@ -2160,8 +2177,10 @@ class PageWidget(QWidget):
                 return
             q = QRectF(ed["start"], pos).normalized()
             box = pymupdf.Rect(self.to_pdf(q.topLeft()), self.to_pdf(q.bottomRight())).normalize()
-            self.view.select_objects(self.index, self.view.objects_in(self.index, box),
-                                     add=ed.get("add", False))
+            found = self.view.objects_in(self.index, box)
+            if self.view.tool == "edittext":
+                found = [it for it in found if it["kind"] == "text"]    # (Edit text: text)
+            self.view.select_objects(self.index, found, add=ed.get("add", False))
             return
         if ed["mode"] == "move" and ed["preview"] is not None and \
                 self._dropped_elsewhere(e, ed["start"]):
@@ -2217,6 +2236,12 @@ class PageWidget(QWidget):
         menu = QMenu(self)
         menu.setToolTipsVisible(True)       # (Group grayed says why)
         self._nav_actions(menu)
+        if self.view.tool == "edittext":
+            def edit():
+                self.view.clear_object_selection()
+                self.view.edit_text_at(self.index, pdf)
+            menu.addAction(tr("Edit text"), edit)           # (as a double-click does)
+            menu.addSeparator()
         a = menu.addAction(tr("Copy picture"), self.view.copy_picture)
         a.setEnabled(one_pic)
         a = menu.addAction(tr("Save picture as..."), self.view.save_picture)
@@ -2610,7 +2635,7 @@ class PageWidget(QWidget):
         """Something being drawn, placed or moved here, that may reach past the page."""
         v = self.view
         return bool(self._drag_start is not None or self._edit is not None or self._poly or
-                    self._ink or self._obj_edit is not None or self._text_move is not None or
+                    self._ink or self._obj_edit is not None or
                     self._sig_drag is not None or self._ghost is not None or
                     getattr(self, "_cad_down", None) is not None or
                     getattr(self, "_cad_resize", None) is not None or
@@ -2663,6 +2688,14 @@ class PageWidget(QWidget):
                                           v.annot_at(self.index, pdf) is not None)
             if (on_markup or not self._objects_menu(e, pdf)) and v.cad_select and \
                     not self._poly and self._edit is None:
+                self._content_menu(e, pdf)
+            return
+        if e.button() == Qt.RightButton and self.view.tool == "edittext" and \
+                not self._poly and self._edit is None:
+            # (on text: its menu as with Edit objects, the text selected, Edit text first)
+            pdf = self.to_pdf(e.position())
+            item = self.view.object_at(self.index, pdf)
+            if item is None or item["kind"] != "text" or not self._objects_menu(e, pdf):
                 self._content_menu(e, pdf)
             return
         if e.button() == Qt.RightButton and not self._poly and self._edit is None:
@@ -2791,16 +2824,8 @@ class PageWidget(QWidget):
                 self._hot_ink = True        # (CAD mode: a click starts it, the next ends it)
                 cad_grips.hold(self)
         elif tool == "edittext":
-            # click a line to type in it; press on it and drag to move it (like Acrobat)
             self._hover = None
-            self.update()
-            rect = self.view.text_line_rect(self.index, pdf)
-            if rect is None:
-                self.view.edit_text_at(self.index, pdf)     # says there's no text there
-            else:
-                self._text_move = {"start": pos, "pdf": pdf, "rect": rect, "now": None,
-                                   "one_line": alt_held(e),
-                                   "pix": None}
+            self._edit_text_press(e, pos, pdf)
         elif tool == "addtext":
             self.view.add_text_at(self.index, pdf)
         elif tool in ("note", "attach"):
@@ -3137,8 +3162,13 @@ class PageWidget(QWidget):
                 self._objects_hover(pos)
                 return
             if tool == "edittext":
-                # outline what a click edits: the paragraph, or the line with Alt
+                # outline what a click selects (a double-click edits): the paragraph, or the
+                # line with Alt; the four-way arrow over it (it can be dragged)
                 r = self.view.text_target_rect(self.index, self.to_pdf(pos), alt_held(e))
+                if r is not None:
+                    self.setCursor(Qt.SizeAllCursor)
+                else:
+                    self.unsetCursor()
                 if r != self._hover:
                     self._hover = r
                     self.update()
@@ -3161,16 +3191,6 @@ class PageWidget(QWidget):
         elif self._sig_drag is not None:
             self._sig_now = pos
             self.update()
-        elif self._text_move is not None:
-            tm = self._text_move
-            if tm["now"] is not None or (pos - tm["start"]).manhattanLength() >= 4:
-                if tm["pix"] is None:
-                    # a picture of the line as it looks now, slid with the pointer
-                    tm["box"] = self.to_screen(tm["rect"]).adjusted(-2, -2, 2, 2)
-                    tm["pix"] = self.grab(tm["box"].toAlignedRect())
-                tm["now"] = pos
-                self.setCursor(Qt.SizeAllCursor)
-                self.update()
         elif self._obj_edit is not None or self._edit is not None:
             self._edit_move(e, pos)
         elif self._text_sel is not None:
@@ -3318,17 +3338,6 @@ class PageWidget(QWidget):
         if self._cad_down is not None:
             cad_select.release(self, e, pos)
             return
-        if self._text_move is not None:
-            tm, self._text_move = self._text_move, None
-            self.unsetCursor()
-            self.update()
-            if tm["now"] is None:
-                # a click edits the paragraph; Alt+click just the line
-                self.view.edit_text_at(self.index, tm["pdf"], one_line=tm.get("one_line", False))
-            else:
-                a, b = self.to_pdf(tm["start"]), self.to_pdf(pos)
-                self.view.move_text_line(self.index, tm["pdf"], (b.x - a.x, b.y - a.y))
-            return
         if tool == "hand" or getattr(self, "_space_drag", False):
             self._space_drag = False
             self.view.end_pan()
@@ -3440,6 +3449,14 @@ class PageWidget(QWidget):
         if cad_select.double_click(self, e):
             return                          # (CAD selection: taken as a click, see there)
         cad_select.cancel(self.view)        # (a double-click selects a word: no box after it)
+        if self.view.tool == "edittext" and e.button() == Qt.LeftButton:
+            # (a click selects the text, a double-click types in it: Alt+double-click, the
+            # line only)
+            self._obj_edit = None
+            self.view.clear_object_selection()
+            self.view.edit_text_at(self.index, self.to_pdf(e.position()),
+                                   one_line=alt_held(e))
+            return
         if self.view.tool == "m_dim":
             # two quick clicks are two of its points (a click on the last point adds none)
             pos = e.position()

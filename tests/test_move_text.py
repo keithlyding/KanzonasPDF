@@ -39,7 +39,8 @@ class MoveText(unittest.TestCase):
         ev = QMouseEvent(kind, pos, pw.mapToGlobal(pos), btn,
                          btn if kind != QEvent.MouseButtonRelease else Qt.NoButton, Qt.NoModifier)
         {QEvent.MouseButtonPress: pw.mousePressEvent, QEvent.MouseMove: pw.mouseMoveEvent,
-         QEvent.MouseButtonRelease: pw.mouseReleaseEvent}[kind](ev)
+         QEvent.MouseButtonRelease: pw.mouseReleaseEvent,
+         QEvent.MouseButtonDblClick: pw.mouseDoubleClickEvent}[kind](ev)
 
     def test_drag_moves_the_line(self):
         v = self.view()
@@ -55,13 +56,21 @@ class MoveText(unittest.TestCase):
         self.assertAlmostEqual(after.y0 - before.y0, 50 / v.zoom, delta=1.5)
         self.assertIsNone(v._inline)
 
-    def test_click_opens_the_line_for_typing(self):
+    def test_click_selects_the_text_and_a_double_click_opens_it_for_typing(self):
+        # (as text boxes in PowerPoint: the owner, 1 Dec 2026)
         v = self.view()
         pw = v.pages[0]
         s = pw.to_screen_pt(F.Point(80, 96))
         self.mouse(pw, QEvent.MouseButtonPress, s)
         self.mouse(pw, QEvent.MouseButtonRelease, s)
+        self.assertIsNone(v._inline)
+        sel = v.selected_objects()
+        self.assertEqual(len(sel), 1)
+        self.assertEqual(sel[0]["kind"], "text")
+        self.mouse(pw, QEvent.MouseButtonDblClick, s)
+        self.mouse(pw, QEvent.MouseButtonRelease, s)
         self.assertIsNotNone(v._inline)
+        self.assertEqual(v.selected_objects(), [])
         self.assertEqual(v._inline.text.textCursor().selectedText(), "")   # cursor, no selection
 
     def test_outline_moves_and_handles_rewrap_in_place(self):

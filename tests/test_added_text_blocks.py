@@ -111,14 +111,19 @@ class Fixture(unittest.TestCase):
         pw = self.v.pages[index]
         return pw.to_screen(pymupdf.Rect(pt, pt)).topLeft().toPoint()
 
-    def click(self, pt, index=0, mods=Qt.NoModifier):
-        QTest.mouseClick(self.v.pages[index], Qt.LeftButton, mods, self.screen(pt, index))
+    def click(self, pt, index=0, mods=Qt.NoModifier, double=False):
+        """A click at pt (double: a double-click, as Edit text opens text to type in)."""
+        if double:
+            QTest.mouseClick(self.v.pages[index], Qt.LeftButton, mods, self.screen(pt, index))
+            QTest.mouseDClick(self.v.pages[index], Qt.LeftButton, mods, self.screen(pt, index))
+        else:
+            QTest.mouseClick(self.v.pages[index], Qt.LeftButton, mods, self.screen(pt, index))
         pump()
 
-    def click_word(self, word, index=0, nth=0):
+    def click_word(self, word, index=0, nth=0, double=False):
         wd = [x for x in self.v.doc[index].get_text("words") if x[4] == word][nth]
         c = pymupdf.Point((wd[0] + wd[2]) / 2, (wd[1] + wd[3]) / 2)
-        self.click(c, index)
+        self.click(c, index, double=double)
         return c
 
     def add(self, parts, at=(80, 120), width=None, index=0):
@@ -145,7 +150,7 @@ class Fixture(unittest.TestCase):
     def edit_word(self, word, index=0):
         self.w.set_tool("edittext")
         pump()
-        self.click_word(word, index)
+        self.click_word(word, index, double=True)      # (a click selects it, a double edits)
         self.assertIsNotNone(self.v._inline)
         return self.v._inline
 

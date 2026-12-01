@@ -839,7 +839,7 @@ box still reads upright. A markup that is cut and pasted keeps its replies and r
 <li><b>Duplicate</b> (Ctrl+D): copies of the selected markups appear slightly offset, selected
 so you can drag them into place. In the page list, Ctrl+D duplicates the selected pages; with
 the Edit objects tool, the selected text, pictures and shapes of the page.</li>
-<li><b>The page's own text</b> (Edit objects tool): select text and <b>Copy</b> (Ctrl+C),
+<li><b>The page's own text</b> (Edit objects or Edit text tool): select text (a click) and <b>Copy</b> (Ctrl+C),
 <b>Cut</b> (Ctrl+X) or <b>Duplicate</b> (Ctrl+D), from the keys, the Edit menu or the right-click
 menu. <b>Paste</b> (Ctrl+V) writes it into the page where the mouse is, on any page or in another
 open document, as Add text does: with its font (embedded with it, so it shows the same where the
@@ -1501,29 +1501,39 @@ to read at the zoom, with Add text or Edit text, is typed enlarged in a box just
 spot, and a preview at its true size, in a thin dashed outline, shows exactly where it goes.
 Drag the box to move the text; the preview follows. What Add text writes is remembered as one block: Edit text opens all of it again (see
 <b>Edit text you added</b> below).</li>
-<li><b>Edit text you added:</b> with the Edit text tool, click any line of text written with
+<li><b>Select, move and copy text with Edit text</b> (as text boxes in PowerPoint): a
+<b>click</b> on text selects it as one piece, its paragraph or everything Add text wrote in
+one go, with an outline around it, and Properties shows its font, size and style (changed there,
+it changes the selected text). <b>Press on it and drag</b> to move it: the text itself follows
+the pointer and its old spot is empty. <b>Copy</b> (Ctrl+C), <b>Cut</b> (Ctrl+X),
+<b>Paste</b> (Ctrl+V, where the mouse is), <b>Duplicate</b> (Ctrl+D) and <b>Delete</b> work on
+it as with Edit objects (see Copy, cut and paste), also from the right-click menu. Ctrl+click
+adds text to the selection, a box dragged from empty space selects the text inside it, and
+Escape or a click on empty space clears it. A <b>double-click</b> opens the text to type in it
+(see below); right-click &gt; <b>Edit text</b> does the same.</li>
+<li><b>Edit text you added:</b> with the Edit text tool, double-click any line of text written with
 Add text (or pasted with Edit objects): all of it opens, in a box of the width its words wrap
 to (as wide as its lines when they didn't wrap), with its line breaks (Shift+Enter) and each
 word in its own style, the cursor on the word you clicked. Press Enter and it's written back as
 one block from where it started, wrapped to the same width: editing it again and again, saving
 and opening the file again don't move it. Drag a side handle to change the width, or the
-outline to move it. Alt+click still edits one line. Text added with KanzonasPDF 1.9 or before,
+outline to move it. Alt+double-click still edits one line. Text added with KanzonasPDF 1.9 or before,
 or by other programs, is edited as before (a paragraph, or a line). Moved with Edit objects, it
 stays one block; a redaction applied over some of its words makes the rest ordinary text of
 the page.</li>
-<li><b>Change a line's font or size:</b> with the Edit text tool, click the line: Properties
-shows the style of the text at the cursor. Change the <b>Font size</b>, <b>Bold</b> or
+<li><b>Change a line's font or size:</b> with the Edit text tool, double-click the line: Properties
+shows the style of the text at the cursor (or click it once, and Properties changes all of it). Change the <b>Font size</b>, <b>Bold</b> or
 <b>Italic</b> there and it applies to the words selected in the box (they stay selected), or to
 all its text when nothing is selected; press Enter, with or without changing the text. A font
 picked there applies to the whole line. The choice applies to that line only: the next line you
-click keeps its own font and size again (Keep the line's font / Keep the line's size). A font or
-size picked before clicking a line applies to that line.</li>
-<li><b>Delete text:</b> with the Edit text tool, right-click the text &gt; <b>Delete text</b>, or
-select it with the Edit objects tool and press Delete (see below). The whole paragraph goes, all
+open keeps its own font and size again (Keep the line's font / Keep the line's size). A font or
+size picked before opening a line applies to that line.</li>
+<li><b>Delete text:</b> with the Edit text tool, click the text and press Delete (or right-click it
+&gt; <b>Delete</b>), or select it with the Edit objects tool and press Delete (see below). The whole paragraph goes, all
 the lines Add text wrote in one go; pictures and lines under it stay. Ctrl+Z brings it back.</li>
 <li><b>Edit a paragraph:</b> with the Edit text tool (Ctrl+E), the dashed outline under the
-pointer shows what a click edits: a whole paragraph, or one line (hold Alt for one line).
-Click anywhere in a paragraph: the whole paragraph opens in a box of its width with the cursor on the word you clicked, and as you
+pointer shows what a double-click edits: a whole paragraph, or one line (hold Alt for one line).
+Double-click anywhere in a paragraph: the whole paragraph opens in a box of its width with the cursor on the word you clicked, and as you
 type the words rewrap, as in Word. Press Enter and the paragraph is rewritten in its font, size,
 color and line spacing, and keeps its alignment (left, right, centered or justified) and a
 first line set in (an indent) or set out (a numbered paragraph's hanging indent). A word split by a hyphen at a line's end is joined again when the dictionary
@@ -1571,9 +1581,9 @@ and schedule cells; a column next to another column; a heading (its size differs
 under it); list items, each on its own (also a list of one-line items whose bullets are
 drawn, where every line is a sentence of its own); scanned and sideways text, and rotated
 pages.</li>
-<li><b>Edit one line:</b> <b>Alt+click</b> a line to edit just that line, even inside a
-paragraph. <b>Press on a line and drag</b> to move it (its text and font stay as they are,
-each word's style and underline too).
+<li><b>Edit one line:</b> <b>Alt+double-click</b> a line to edit just that line, even inside a
+paragraph. <b>Press on text and drag</b> to move it (its paragraph, as a click selects it; its
+text and font stay as they are, each word's style and underline too).
 Editing a line: the cursor goes where you
 clicked, and the line gets a dashed outline with handles, like a selected object. Type the
 change; drag the outline to move the text, drag a handle to change the width the text wraps
@@ -2654,7 +2664,7 @@ scroll speed.</li>
 <tr><th>Key</th><th>Action</th></tr>
 <tr><td>V / H</td><td>Select / Hand</td></tr>
 <tr><td>Space (hold) and drag</td><td>Move the page, with any tool</td></tr>
-<tr><td>Ctrl+E</td><td>Edit text (click: the paragraph; Alt+click: one line)</td></tr>
+<tr><td>Ctrl+E</td><td>Edit text (click: select the paragraph; double-click: edit it; Alt+double-click: one line)</td></tr>
 <tr><td>Ctrl+B / Ctrl+I / Ctrl+U (editing text)</td><td>Bold / Italic / Underline the selected words</td></tr>
 <tr><td>Ctrl+] / Ctrl+[ (editing text)</td><td>Larger / smaller text (the selected words, a point at a time)</td></tr>
 <tr><td>Ctrl+B (not editing text)</td><td>Add bookmark at current view</td></tr>

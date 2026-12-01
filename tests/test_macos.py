@@ -323,7 +323,7 @@ class Manual(unittest.TestCase):
         self.assertIn("<td>Cmd+Q</td><td>Quit (KanzonasPDF menu)</td>", t)
         self.assertIn("<td>Cmd+Shift+H / U / X</td>", t)
         self.assertIn("<td>Option (while drawing or dragging)</td>", t)
-        self.assertIn("Option+click", t)
+        self.assertIn("Option+double-click", t)     # (Edit text's one line: a mouse action)
         self.assertNotIn("menu bar", t)
         # the rest of the manual is the same
         rest = manual.for_mac(manual.MANUAL).replace(t, "")

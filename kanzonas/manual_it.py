@@ -822,7 +822,7 @@ di testo resta comunque dritta. Un'annotazione tagliata e incollata mantiene le 
 <li><b>Duplica</b> (Ctrl+D): le copie delle annotazioni selezionate compaiono leggermente spostate, selezionate
 così puoi trascinarle al loro posto. Nell'elenco delle pagine, Ctrl+D duplica le pagine selezionate; con
 lo strumento Modifica oggetti, il testo, le immagini e le forme selezionati della pagina.</li>
-<li><b>Il testo della pagina</b> (strumento Modifica oggetti): seleziona il testo e usa <b>Copia</b> (Ctrl+C),
+<li><b>Il testo della pagina</b> (strumento Modifica oggetti o Modifica testo): seleziona il testo (un clic) e usa <b>Copia</b> (Ctrl+C),
 <b>Taglia</b> (Ctrl+X) o <b>Duplica</b> (Ctrl+D), con i tasti, dal menu Modifica o dal menu
 contestuale. <b>Incolla</b> (Ctrl+V) lo scrive nella pagina dove si trova il mouse, su qualsiasi pagina o in un altro
 documento aperto, come fa Aggiungi testo: con il suo carattere (incorporato insieme al testo, così appare uguale anche se
@@ -1493,29 +1493,38 @@ da leggere, con Aggiungi testo o Modifica testo, si scrive ingrandito in una cas
 posizione, e un'anteprima nella dimensione reale, con un sottile contorno tratteggiato, mostra esattamente dove va.
 Trascina la casella per spostare il testo; l'anteprima la segue. Ciò che scrive Aggiungi testo viene ricordato come un unico blocco: Modifica testo lo riapre tutto (vedi
 <b>Modifica il testo che hai aggiunto</b> più avanti).</li>
-<li><b>Modifica il testo che hai aggiunto:</b> con lo strumento Modifica testo, fai clic su una riga qualsiasi di testo scritto con
+<li><b>Seleziona, sposta e copia il testo con Modifica testo</b> (come le caselle di testo di PowerPoint): un
+<b>clic</b> sul testo lo seleziona come un unico pezzo, il suo paragrafo o tutto ciò che Aggiungi testo ha scritto in una
+volta, con un contorno intorno, e Proprietà mostra il suo carattere, la dimensione e lo stile (cambiati lì, cambiano il
+testo selezionato). <b>Premi sul testo e trascina</b> per spostarlo: il testo stesso segue il puntatore e il suo punto di
+partenza resta vuoto. <b>Copia</b> (Ctrl+C), <b>Taglia</b> (Ctrl+X), <b>Incolla</b> (Ctrl+V, dove si trova il mouse),
+<b>Duplica</b> (Ctrl+D) ed <b>Elimina</b> funzionano su di esso come con Modifica oggetti (vedi Copia, taglia e incolla),
+anche dal menu del pulsante destro. Ctrl+clic aggiunge testo alla selezione, un riquadro trascinato da uno spazio vuoto
+seleziona il testo al suo interno, ed Esc o un clic su uno spazio vuoto la annulla. Un <b>doppio clic</b> apre il testo
+per scriverci (vedi sotto); pulsante destro &gt; <b>Modifica testo</b> fa lo stesso.</li>
+<li><b>Modifica il testo che hai aggiunto:</b> con lo strumento Modifica testo, fai doppio clic su una riga qualsiasi di testo scritto con
 Aggiungi testo (o incollato con Modifica oggetti): si apre tutto, in una casella larga quanto la misura a cui vanno a capo
 le sue parole (larga quanto le sue righe se non andavano a capo), con le sue interruzioni di riga (Shift+Invio) e ogni
 parola con il proprio stile, e il cursore sulla parola su cui hai fatto clic. Premi Invio e viene riscritto come
 un unico blocco dal punto in cui iniziava, a capo alla stessa larghezza: modificarlo più volte, salvare
 e riaprire il file non lo spostano. Trascina una maniglia laterale per cambiare la larghezza, o il
-contorno per spostarlo. Alt+clic modifica ancora una sola riga. Il testo aggiunto con KanzonasPDF 1.9 o versioni precedenti,
+contorno per spostarlo. Alt+doppio clic modifica ancora una sola riga. Il testo aggiunto con KanzonasPDF 1.9 o versioni precedenti,
 o con altri programmi, si modifica come prima (un paragrafo o una riga). Se lo sposti con Modifica oggetti,
 resta un unico blocco; un oscuramento applicato su alcune sue parole trasforma il resto in normale testo
 della pagina.</li>
-<li><b>Cambia il font o la dimensione di una riga:</b> con lo strumento Modifica testo, fai clic sulla riga: Proprietà
-mostra lo stile del testo nel punto del cursore. Cambia lì <b>Dimensione carattere</b>, <b>Grassetto</b> o
+<li><b>Cambia il font o la dimensione di una riga:</b> con lo strumento Modifica testo, fai doppio clic sulla riga: Proprietà
+mostra lo stile del testo nel punto del cursore (oppure fai un solo clic, e Proprietà lo cambia tutto). Cambia lì <b>Dimensione carattere</b>, <b>Grassetto</b> o
 <b>Corsivo</b> e la modifica si applica alle parole selezionate nella casella (che restano selezionate), oppure a
 tutto il testo quando non c'è nulla di selezionato; premi Invio, che tu abbia cambiato il testo o no. Un font
-scelto lì si applica a tutta la riga. La scelta vale solo per quella riga: la riga successiva su cui
-fai clic riprende il proprio font e la propria dimensione (Mantieni il carattere della riga / Mantieni la dimensione della riga). Un font o
-una dimensione scelti prima di fare clic su una riga si applicano a quella riga.</li>
-<li><b>Elimina testo:</b> con lo strumento Modifica testo, fai clic con il pulsante destro sul testo &gt; <b>Elimina testo</b>, oppure
+scelto lì si applica a tutta la riga. La scelta vale solo per quella riga: la riga successiva che
+apri riprende il proprio font e la propria dimensione (Mantieni il carattere della riga / Mantieni la dimensione della riga). Un font o
+una dimensione scelti prima di aprire una riga si applicano a quella riga.</li>
+<li><b>Elimina testo:</b> con lo strumento Modifica testo, fai clic sul testo e premi Canc (o pulsante destro &gt; <b>Elimina</b>), oppure
 selezionalo con lo strumento Modifica oggetti e premi Canc (vedi sotto). Sparisce l'intero paragrafo, tutte
 le righe che Aggiungi testo ha scritto in una volta; immagini e linee sotto di esso restano. Ctrl+Z lo ripristina.</li>
 <li><b>Modifica un paragrafo:</b> con lo strumento Modifica testo (Ctrl+E), il contorno tratteggiato sotto il
-puntatore mostra cosa modifica un clic: un intero paragrafo o una sola riga (tieni premuto Alt per una riga).
-Fai clic in un punto qualsiasi di un paragrafo: l'intero paragrafo si apre in una casella della sua larghezza con il cursore sulla parola su cui hai fatto clic, e mentre
+puntatore mostra cosa modifica un doppio clic: un intero paragrafo o una sola riga (tieni premuto Alt per una riga).
+Fai doppio clic in un punto qualsiasi di un paragrafo: l'intero paragrafo si apre in una casella della sua larghezza con il cursore sulla parola su cui hai fatto clic, e mentre
 scrivi le parole vanno di nuovo a capo, come in Word. Premi Invio e il paragrafo viene riscritto con il suo font, la dimensione,
 il colore e l'interlinea, e mantiene l'allineamento (a sinistra, a destra, centrato o giustificato) e una
 prima riga rientrata (un rientro) o sporgente (il rientro sporgente di un paragrafo numerato). Una parola divisa da un trattino a fine riga viene riunita quando il dizionario
@@ -1563,8 +1572,8 @@ e di abachi; una colonna accanto a un'altra colonna; un titolo (la sua dimension
 sotto); le voci di elenco, ciascuna a sé (anche un elenco di voci di una riga i cui punti elenco sono
 disegnati, dove ogni riga è una frase a sé); testo scansionato e testo girato di lato, e pagine
 ruotate.</li>
-<li><b>Modifica una sola riga:</b> fai <b>Alt+clic</b> su una riga per modificare solo quella riga, anche dentro un
-paragrafo. <b>Premi su una riga e trascina</b> per spostarla (testo e font restano come sono,
+<li><b>Modifica una sola riga:</b> fai <b>Alt+doppio clic</b> su una riga per modificare solo quella riga, anche dentro un
+paragrafo. <b>Premi sul testo e trascina</b> per spostarlo (il suo paragrafo, come lo seleziona un clic; testo e font restano come sono,
 così come lo stile e la sottolineatura di ogni parola).
 Durante la modifica di una riga: il cursore va dove hai
 fatto clic, e la riga riceve un contorno tratteggiato con maniglie, come un oggetto selezionato. Scrivi la
@@ -2668,7 +2677,7 @@ velocità dello Scorrimento automatico.</li>
 <tr><th>Tasto</th><th>Azione</th></tr>
 <tr><td>V / H</td><td>Seleziona / Mano</td></tr>
 <tr><td>Barra spaziatrice (tenuta premuta) e trascina</td><td>Sposta la pagina, con qualsiasi strumento</td></tr>
-<tr><td>Ctrl+E</td><td>Modifica testo (clic: il paragrafo; Alt+clic: una riga)</td></tr>
+<tr><td>Ctrl+E</td><td>Modifica testo (clic: seleziona il paragrafo; doppio clic: modificalo; Alt+doppio clic: una riga)</td></tr>
 <tr><td>Ctrl+B / Ctrl+I / Ctrl+U (durante la modifica del testo)</td><td>Grassetto / Corsivo / Sottolineato per le parole selezionate</td></tr>
 <tr><td>Ctrl+] / Ctrl+[ (durante la modifica del testo)</td><td>Testo più grande / più piccolo (le parole selezionate, un punto alla volta)</td></tr>
 <tr><td>Ctrl+B (fuori dalla modifica del testo)</td><td>Aggiungi segnalibro alla vista corrente</td></tr>

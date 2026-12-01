@@ -78,7 +78,7 @@ TOOLS = [  # (id, label, shortcut, tooltip)
     ("select", tr("Select"), "V", tr("Select: drag across text to select it (Ctrl+C copies); click an annotation "
                                      "to move, resize or restyle it (V)")),
     ("hand", tr("Hand"), "H", tr("Pan the page (H)")),
-    ("edittext", tr("Edit text"), "Ctrl+E", tr("Edit existing text: click a line of text (Ctrl+E)")),
+    ("edittext", tr("Edit text"), "Ctrl+E", tr("Edit existing text: click text to select it, double-click to type in it (Ctrl+E)")),
     ("highlight", tr("Highlight"), "Ctrl+Shift+H", tr("Highlight text")),
     ("underline", tr("Underline"), "Ctrl+Shift+U", tr("Underline text")),
     ("strikeout", tr("Strike"), "Ctrl+Shift+X", tr("Strike out text (Ctrl+Shift+X)")),
@@ -7341,7 +7341,7 @@ class MainWindow(QMainWindow):
         v = self.view()
         if v is None:
             return
-        if op == "dup" and not self.thumbs.hasFocus() and v.tool == "editobjects" and \
+        if op == "dup" and not self.thumbs.hasFocus() and v.tool in ("editobjects", "edittext") and \
                 v.obj_sel is not None:
             if not v.duplicate_objects():
                 self.statusBar().showMessage(tr("Nothing was duplicated"), 3000)
