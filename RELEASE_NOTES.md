@@ -12,17 +12,17 @@ see the English.
 ## 1.17.10
 
 **Fixed**
-- A form field just placed, a signature field too, is selected, so the Delete key takes it away again; and any field can be deleted with any tool: right-click it > Delete field. With the Select tool, a click selects a signature or initials field (Delete takes it away) and a double-click signs it. Before, a click there signed it, so it couldn't be selected or deleted.
+- A form field just placed, a signature field too, is selected, so the Delete key takes it away again; and any field can be deleted with any tool: right-click it > Delete field. With the Select tool, a click selects a signature or initials field (Delete takes it away) and a double-click signs it. Edit objects and the CAD mouse mode select a field with a click too. Before, none of them selected it, so it couldn't be deleted.
 
 ## 1.17.10 (es)
 
 **Correcciones**
-- Un campo de formulario recién colocado, también un campo de firma, queda seleccionado, así que la tecla Supr lo vuelve a quitar; y cualquier campo se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma. Antes, un clic allí lo firmaba, así que no se podía seleccionar ni eliminar.
+- Un campo de formulario recién colocado, también un campo de firma, queda seleccionado, así que la tecla Supr lo vuelve a quitar; y cualquier campo se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma. Editar objetos y el modo de mouse CAD también seleccionan un campo con un clic. Antes, ninguno lo seleccionaba, así que no se podía eliminar.
 
 ## 1.17.10 (it)
 
 **Correzioni**
-- Un campo modulo appena inserito, anche un campo firma, resta selezionato, quindi il tasto Canc lo toglie di nuovo; e qualsiasi campo si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Con lo strumento Seleziona, un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma. Prima un clic lì lo firmava, quindi non si poteva selezionare né eliminare.
+- Un campo modulo appena inserito, anche un campo firma, resta selezionato, quindi il tasto Canc lo toglie di nuovo; e qualsiasi campo si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Con lo strumento Seleziona, un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma. Anche Modifica oggetti e la modalità mouse CAD selezionano un campo con un clic. Prima nessuno lo selezionava, quindi non si poteva eliminare.
 
 ## 1.17.9
 

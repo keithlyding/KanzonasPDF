@@ -1836,6 +1836,12 @@ class PageWidget(QWidget):
                     self._obj_edit = {"mode": hid, "start": pos, "preview": None}
                     return
         item = self.view.object_at(self.index, pdf)
+        if item is None and not ctrl_held(e) and not self.view.read_only and \
+                self.view.widget_at(self.index, pdf) is not None:
+            # a form field (a signature field...): selected, so Delete takes it away
+            self.view.clear_object_selection()
+            self.view.select_field_at(self.index, pdf)
+            return
         if item is None:
             # drag a box from empty space: select everything inside it
             if not ctrl_held(e):

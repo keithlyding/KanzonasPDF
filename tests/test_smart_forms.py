@@ -1193,3 +1193,21 @@ class JustPlaced(Quiet):
         v.select_field_at(0, pymupdf.Point(170, 120))
         QTest.keyClick(v, Qt.Key_Delete)
         self.assertEqual(list(v.doc[0].widgets()), [])
+
+    def test_edit_objects_and_cad_mode_select_a_field_for_delete(self):
+        # (the owner: "Even with cad mouse, I couldn't ... I can select it but still can't
+        # delete it": a click there selected nothing, so Delete did nothing)
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        for cad in (False, True):
+            v = self.open(lambda d: d.new_page(), name="f%d.pdf" % cad)
+            v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+            v.clear_selection()
+            v.set_tool("editobjects")
+            v.cad_select = cad
+            pw = v.pages[0]
+            at = pw.to_screen(pymupdf.Rect(170, 120, 170, 120)).topLeft().toPoint()
+            QTest.mouseClick(pw, Qt.LeftButton, Qt.NoModifier, at)
+            self.assertIsNotNone(v.selected_field(), cad)
+            QTest.keyClick(v, Qt.Key_Delete)
+            self.assertEqual(list(v.doc[0].widgets()), [], cad)
