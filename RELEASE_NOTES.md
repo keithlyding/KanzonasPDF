@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.6
+
+**Fixed**
+- Taking Bold (or Italic) off the page's own text in Properties now works when the text is written in a bold (italic) font that has no regular version on the computer. Before, the text stayed bold.
+
+## 1.17.6 (es)
+
+**Correcciones**
+- Quitar la negrita (o la cursiva) del texto propio de la página en Propiedades ahora funciona cuando el texto está escrito en una fuente negrita (cursiva) que no tiene versión normal en el equipo. Antes, el texto seguía en negrita.
+
+## 1.17.6 (it)
+
+**Correzioni**
+- Togliere il grassetto (o il corsivo) dal testo della pagina in Proprietà ora funziona quando il testo è scritto in un font grassetto (corsivo) che non ha una versione normale sul computer. Prima, il testo restava in grassetto.
+
 ## 1.17.5
 
 **Fixed**
