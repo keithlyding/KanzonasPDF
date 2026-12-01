@@ -1173,3 +1173,23 @@ class JustPlaced(Quiet):
         self.assertIsNotNone(v.selected_field())
         QTest.keyClick(v, Qt.Key_Delete)
         self.assertEqual(list(v.doc[0].widgets()), [])
+
+    def test_select_clicks_a_signature_field_to_select_it_and_double_clicks_to_sign(self):
+        # (the owner: "I couldn't even select it to delete it": with Select a click signed it)
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        v = self.open(lambda d: d.new_page())
+        v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+        v.clear_selection()
+        v.set_tool("select")
+        pw = v.pages[0]
+        at = pw.to_screen(pymupdf.Rect(170, 120, 170, 120)).topLeft().toPoint()
+        with mock.patch.object(DocumentView, "fill_field") as fill:
+            QTest.mouseClick(pw, Qt.LeftButton, Qt.NoModifier, at)
+            self.assertFalse(fill.called)                       # (not signed)
+            self.assertIsNotNone(v.selected_field())
+            QTest.mouseDClick(pw, Qt.LeftButton, Qt.NoModifier, at)
+            self.assertTrue(fill.called)                        # (a double-click signs)
+        v.select_field_at(0, pymupdf.Point(170, 120))
+        QTest.keyClick(v, Qt.Key_Delete)
+        self.assertEqual(list(v.doc[0].widgets()), [])

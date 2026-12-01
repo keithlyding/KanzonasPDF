@@ -11470,6 +11470,11 @@ class DocumentView(QScrollArea):
         return next((x for (x0, y0, x1, y1), x in boxes
                      if x0 <= px <= x1 and y0 <= py <= y1), None)
 
+    def is_signature_field(self, index, xref):
+        """Whether the field is a signature (or initials) field."""
+        w = self.doc[index].load_widget(xref)
+        return w is not None and w.field_type == pymupdf.PDF_WIDGET_TYPE_SIGNATURE
+
     def fill_field(self, index, xref):
         self._set_field_focus(index, xref)
         page = self.doc[index]

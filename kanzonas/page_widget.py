@@ -2718,6 +2718,13 @@ class PageWidget(QWidget):
 
         if tool in ("hand", "select") and not self.view.read_only:
             xref = self.view.widget_at(self.index, pdf)
+            if xref is not None and tool == "select" and self.view.is_signature_field(
+                    self.index, xref):
+                # Select: a click selects a signature (initials) field, Delete takes it away
+                # and a double-click signs it (the owner, 1 Dec 2026: "I couldn't even select
+                # it to delete it"); the Hand signs with a click
+                self.view.select_field_at(self.index, pdf)
+                return
             if xref is not None:            # fill in a form field
                 self.view.clear_selection()
                 self.view.fill_field(self.index, xref)
@@ -3483,6 +3490,12 @@ class PageWidget(QWidget):
             if xref is not None:
                 self.view.edit_field_properties(self.index, xref)
             return
+        if self.view.tool == "select" and not self.view.read_only:
+            xref = self.view.widget_at(self.index, self.to_pdf(e.position()))
+            if xref is not None and self.view.is_signature_field(self.index, xref):
+                self.view.clear_selection()
+                self.view.fill_field(self.index, xref)      # (a click selected it: sign it)
+                return
         if self.view.tool == "dot":
             if self._placed_dot:
                 # the first click placed this dot, which stays selected as drawn (1.11): the

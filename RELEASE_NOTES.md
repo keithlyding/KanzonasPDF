@@ -12,17 +12,17 @@ see the English.
 ## 1.17.10
 
 **Fixed**
-- A form field just placed, a signature field too, is selected, so the Delete key takes it away again; and any field can be deleted with any tool: right-click it > Delete field. Before, a field just placed wasn't selected, so Delete did nothing.
+- A form field just placed, a signature field too, is selected, so the Delete key takes it away again; and any field can be deleted with any tool: right-click it > Delete field. With the Select tool, a click selects a signature or initials field (Delete takes it away) and a double-click signs it. Before, a click there signed it, so it couldn't be selected or deleted.
 
 ## 1.17.10 (es)
 
 **Correcciones**
-- Un campo de formulario recién colocado, también un campo de firma, queda seleccionado, así que la tecla Supr lo vuelve a quitar; y cualquier campo se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Antes, un campo recién colocado no quedaba seleccionado y Supr no hacía nada.
+- Un campo de formulario recién colocado, también un campo de firma, queda seleccionado, así que la tecla Supr lo vuelve a quitar; y cualquier campo se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma. Antes, un clic allí lo firmaba, así que no se podía seleccionar ni eliminar.
 
 ## 1.17.10 (it)
 
 **Correzioni**
-- Un campo modulo appena inserito, anche un campo firma, resta selezionato, quindi il tasto Canc lo toglie di nuovo; e qualsiasi campo si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Prima un campo appena inserito non era selezionato e Canc non faceva nulla.
+- Un campo modulo appena inserito, anche un campo firma, resta selezionato, quindi il tasto Canc lo toglie di nuovo; e qualsiasi campo si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Con lo strumento Seleziona, un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma. Prima un clic lì lo firmava, quindi non si poteva selezionare né eliminare.
 
 ## 1.17.9
 
