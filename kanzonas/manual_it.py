@@ -1785,8 +1785,8 @@ disegno, le annotazioni, i collegamenti e i campi modulo restano esattamente dov
 è pagina bianca. È pagina vera: ciò che ci metti (commenti, o altre tavole incollate con Cattura area per formare un
 unico disegno combinato) si vede in qualsiasi programma PDF e viene stampato. Ctrl+Z lo annulla; <b>Ritaglia
 pagine</b> toglie di nuovo lo spazio. Una pagina può misurare al massimo 200 pollici per lato (il limite del PDF).</li>
-<li><b>Dimensione dell'elenco pagine:</b> trascina il bordo del pannello Pagine per restringerlo quanto vuoi; le
-miniature si riducono per adattarsi (il pulsante del lucchetto mostra allora solo Bloccato / Sbloccato). Le schede che non ci stanno
+<li><b>Dimensione dell'elenco pagine:</b> trascina il bordo del pannello Pagine per allargarlo o restringerlo: le
+miniature crescono e si riducono con esso, disegnate nitide nella nuova dimensione (fino a 600 pixel di larghezza; strette quanto vuoi, quando il pulsante del lucchetto mostra solo Bloccato / Sbloccato). Le schede che non ci stanno
 scorrono di lato.</li>
 <li><b>Blocco dell'ordine delle pagine:</b> il pulsante del lucchetto sopra le miniature (bloccato per impostazione predefinita) protegge
 l'ordine delle pagine: finché è bloccato, nulla sposta, aggiunge o rimuove pagine, che sia il trascinamento,

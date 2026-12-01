@@ -7307,13 +7307,29 @@ class MainWindow(QMainWindow):
         area.setFrameShape(QScrollArea.NoFrame)
         return area
 
+    THUMB_MAX = 600             # px: the widest a thumbnail gets, with the Pages panel wide
+
     def _fit_thumbs(self):
-        """Thumbnails shrink with the Pages panel (they're drawn at 120 x 160 and scaled down)."""
+        """Thumbnails grow and shrink with the Pages panel's width (the owner, 1 Dec 2026),
+        from 36 to THUMB_MAX pixels wide; ones drawn smaller than now shown are drawn again
+        (_thumb_step), the rest scaled down."""
         w = self.thumbs.viewport().width() - 34          # room for the page number
-        w = max(36, min(120, w))
+        w = max(36, min(self.THUMB_MAX, w))
         if self.thumbs.iconSize().width() != w:
             self.thumbs.setIconSize(QSize(w, w * 4 // 3))
-        self._thumb_timer.start()           # (other rows may be in view now)
+        self._thumb_timer.start()           # (other rows, or bigger ones, to draw)
+
+    def _thumb_px(self):
+        """How wide thumbnails are drawn now (device pixels): the width shown, in steps of 40
+        so a panel being dragged wider doesn't draw them again at every pixel; 120 at least."""
+        w = self.thumbs.iconSize().width() * self.thumbs.devicePixelRatioF()
+        return max(120, int(-(-w // 40) * 40))
+
+    @staticmethod
+    def _thumb_area(entry):
+        """Pixels a kept thumbnail holds (an entry drawn before 1.17.9 or unknown: 120 x 160)."""
+        w = entry[2] if entry is not None and len(entry) > 2 else 120
+        return w * w * 4 // 3
 
     def _on_thumb_moved(self, *_):
         """Thumbnail dragged: apply the new order to the PDF after Qt finishes the drop (it
@@ -7445,8 +7461,11 @@ class MainWindow(QMainWindow):
     _thumb_blank = None
 
     def _blank_thumb(self):
+        """A white page for a row not drawn yet, as big as a thumbnail gets: Qt doesn't
+        enlarge an icon, and the rows all take the first row's height (uniform sizes), so a
+        smaller blank made the rows change height as they were drawn, and the list moved."""
         if self._thumb_blank is None:
-            blank = QPixmap(120, 160)
+            blank = QPixmap(self.THUMB_MAX, self.THUMB_MAX * 4 // 3)
             blank.fill(Qt.white)
             self._thumb_blank = QIcon(blank)
         return self._thumb_blank
@@ -7540,14 +7559,8 @@ class MainWindow(QMainWindow):
             self._thumb_timer.stop()
             return
         cache = v.thumb_icons
-        todo = []
-        for r in self._thumb_rows():
-            x = self.thumbs.item(r).data(Qt.UserRole)
-            got = cache.get(x)
-            if got is None or not got[1]:
-                todo.append((r, x))
-            else:
-                cache.move_to_end(x)            # (in view: kept longest)
+        px = self._thumb_px()
+        todo = self._thumb_todo(cache, px)
         start = time.monotonic()
         while todo and time.monotonic() - start < self.THUMB_BUDGET:
             r, x = todo.pop(0)
@@ -7556,18 +7569,34 @@ class MainWindow(QMainWindow):
                 self._rebuild_thumbs()          # (the list no longer matches the pages)
                 return
             page = v.doc[i]
-            s = min(120 / page.rect.width, 160 / page.rect.height)
+            s = min(px / page.rect.width, px * 4 / 3 / page.rect.height)
             # (from the page's render on screen when it has one: a heavy sheet isn't
             # rendered again just for its thumbnail)
             from .page_widget import thumbnail
             icon = QIcon(QPixmap.fromImage(thumbnail(v, i, s)))
-            cache[x] = [icon, True]
+            cache[x] = [icon, True, px]
             cache.move_to_end(x)
             self.thumbs.item(r).setIcon(icon)
         self._thumb_queue = [r for r, _x in todo]
         if not todo:
-            self._thumb_timer.stop()
             self._trim_thumbs(v)
+            # (thumbnails set can move the rows by one: a row come into view since is drawn
+            # on the next turn, not left blank)
+            if not self._thumb_todo(cache, px):
+                self._thumb_timer.stop()
+
+    def _thumb_todo(self, cache, px):
+        """[(row, page xref)] of the rows in view and around them still to draw at px wide
+        (the others are marked as used last, so they're kept longest)."""
+        todo = []
+        for r in self._thumb_rows():
+            x = self.thumbs.item(r).data(Qt.UserRole)
+            got = cache.get(x)
+            if got is None or not got[1] or len(got) < 3 or got[2] < px:
+                todo.append((r, x))
+            else:
+                cache.move_to_end(x)            # (in view: kept longest)
+        return todo
 
     def _trim_other_thumbs(self, v):
         """Ten long documents open kept 400 thumbnails each: the other documents' oldest go
@@ -7583,27 +7612,40 @@ class MainWindow(QMainWindow):
                 if isinstance(o, DocumentView) and o is not v and o not in views and \
                         getattr(o, "thumb_icons", None) and not o.doc.is_closed:
                     views.append(o)
-        total = len(getattr(v, "thumb_icons", None) or ()) + sum(len(o.thumb_icons) for o in views)
+        # (counted in pixels: THUMB_KEEP_ALL thumbnails of 120 x 160, fewer of bigger ones)
+        budget = self.THUMB_KEEP_ALL * 120 * 160
+        area = self._thumb_area
+        total = sum(area(e) for e in (getattr(v, "thumb_icons", None) or {}).values()) + \
+            sum(area(e) for o in views for e in o.thumb_icons.values())
         for o in views:
-            if total <= self.THUMB_KEEP_ALL:
+            if total <= budget:
                 break
             cache = o.thumb_icons
-            drop = min(len(cache), total - self.THUMB_KEEP_ALL)
-            for x in list(cache)[:drop]:    # (least recently in view first)
-                del cache[x]
-            total -= drop
+            for x in list(cache):           # (least recently in view first)
+                if total <= budget:
+                    break
+                total -= area(cache.pop(x))
 
     def _trim_thumbs(self, v):
-        """Keep at most THUMB_KEEP thumbnails of a document: the ones least recently in view
-        go (their rows show a blank page until they're in view again)."""
+        """Keep at most THUMB_KEEP thumbnails' worth of a document's (120 x 160 pixels each, so
+        fewer bigger ones): the ones least recently in view go (their rows show a blank page
+        until they're in view again)."""
         self._trim_other_thumbs(v)
         cache = v.thumb_icons
-        extra = len(cache) - self.THUMB_KEEP
-        if extra <= 0:
+        area = self._thumb_area
+        budget = self.THUMB_KEEP * 120 * 160
+        total = sum(area(e) for e in cache.values())
+        if total <= budget:
             return
         t = self.thumbs
         keep = {t.item(r).data(Qt.UserRole) for r in self._thumb_rows()}
-        for x in [x for x in cache if x not in keep][:extra]:
+        gone = []
+        for x in [x for x in cache if x not in keep]:
+            if total <= budget:
+                break
+            total -= area(cache[x])
+            gone.append(x)
+        for x in gone:
             del cache[x]
             r = self._thumb_index.get(x)
             if v is self._thumbs_of and r is not None and r < t.count() and \

@@ -815,6 +815,47 @@ class Thumbnails(unittest.TestCase):
         self.assertTrue(self.drawn)
         self.check_list(v)
 
+    def test_they_grow_and_shrink_with_the_panel(self):
+        from PySide6.QtCore import Qt
+        # (the owner, 1 Dec 2026: "When making the pages panel wider, the pages need to grow
+        # and also shrink when making it smaller"; before, they stopped at 120 pixels wide)
+        v = self.open("a.pdf", 12)
+        w = self.w
+        w.resizeDocks([w.dock], [520], Qt.Horizontal)
+        self.settle()
+        wide = w.thumbs.iconSize().width()
+        self.assertGreater(wide, 300)
+        self.assertEqual(w.thumbs.iconSize().height(), wide * 4 // 3)
+        px = w._thumb_px()
+        self.assertGreaterEqual(px, wide)
+        for r in w._visible_thumb_rows():               # drawn sharp at that size
+            got = v.thumb_icons[w.thumbs.item(r).data(Qt.UserRole)]
+            self.assertGreaterEqual(got[2], px)
+            img = got[0].pixmap(max(got[0].availableSizes(), key=lambda z: z.width()))
+            rect = v.doc[r].rect
+            fit = min(px / rect.width, px * 4 / 3 / rect.height)    # (its page in px x 4/3 px)
+            self.assertAlmostEqual(img.width(), rect.width * fit, delta=2)
+        w.resizeDocks([w.dock], [140], Qt.Horizontal)
+        self.settle()
+        self.assertLess(w.thumbs.iconSize().width(), 120)       # and back down
+        self.assertLessEqual(w.thumbs.iconSize().width() + 34,
+                             w.thumbs.viewport().width())
+
+    def test_bigger_ones_count_more_against_the_keep(self):
+        from PySide6.QtCore import Qt
+        v = self.open("a.pdf", 30)
+        w = self.w
+        w.resizeDocks([w.dock], [520], Qt.Horizontal)
+        w.THUMB_KEEP = 40                   # (40 of 120 x 160: a few of these big ones)
+        for row in (10, 20, 29):
+            w.thumbs.scrollToItem(w.thumbs.item(row))
+            self.settle()
+        area = sum(w._thumb_area(e) for e in v.thumb_icons.values())
+        kept_rows = {w.thumbs.item(r).data(Qt.UserRole) for r in w._thumb_rows()}
+        extra = sum(w._thumb_area(e) for x, e in v.thumb_icons.items() if x in kept_rows)
+        self.assertLessEqual(area, max(40 * 120 * 160, extra))
+        self.assertLess(len(v.thumb_icons), 30)
+
     def test_at_most_thumb_keep_per_document(self):
         v = self.open("a.pdf", 200)
         self.w.THUMB_KEEP = 30

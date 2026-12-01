@@ -1798,8 +1798,9 @@ exactly where they are on the page; the new space is white page. It's real page:
 there (comments, or other sheets pasted in with Capture area to make one combined plan) shows
 in every PDF program and prints. Ctrl+Z undoes it; <b>Crop pages</b> takes the space off again.
 A page can be at most 200 inches on a side (PDF's limit).</li>
-<li><b>Page list size:</b> drag the Pages panel's edge to make it as narrow as you like; the
-thumbnails shrink to fit (the lock button then just reads Locked / Unlocked). Tabs that don't fit
+<li><b>Page list size:</b> drag the Pages panel's edge to make it wider or narrower: the
+thumbnails grow and shrink with it, drawn sharp at their new size (up to 600 pixels wide; as
+narrow as you like, when the lock button just reads Locked / Unlocked). Tabs that don't fit
 scroll sideways.</li>
 <li><b>Page order lock:</b> the lock button above the thumbnails (locked by default) protects
 the page order: while it's locked, nothing moves, adds or removes pages, whether by dragging,

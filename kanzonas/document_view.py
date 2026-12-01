@@ -1030,7 +1030,7 @@ class DocumentView(QScrollArea):
         self.horizontalScrollBar().valueChanged.connect(self._rulers_update)
         self.verticalScrollBar().valueChanged.connect(self._rulers_update)
         self.zoomChanged.connect(self._rulers_update)
-        self.thumb_icons = OrderedDict()   # page xref -> [QIcon, still current] (page list)
+        self.thumb_icons = OrderedDict()   # page xref -> [QIcon, still current, px wide] (page list)
         import weakref
         if DocumentView._views is None:
             DocumentView._views = weakref.WeakSet()

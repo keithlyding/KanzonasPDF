@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.9
+
+**New**
+- The page thumbnails in the Pages panel now grow when you make the panel wider (up to 600 pixels wide, drawn sharp at their new size) and shrink when you make it narrower. Before, they stopped growing at a small size.
+
+## 1.17.9 (es)
+
+**Novedades**
+- Las miniaturas del panel Páginas ahora crecen al ensanchar el panel (hasta 600 píxeles de ancho, dibujadas nítidas en su nuevo tamaño) y se reducen al estrecharlo. Antes dejaban de crecer en un tamaño pequeño.
+
+## 1.17.9 (it)
+
+**Novità**
+- Le miniature del pannello Pagine ora crescono quando allarghi il pannello (fino a 600 pixel di larghezza, disegnate nitide nella nuova dimensione) e si riducono quando lo restringi. Prima smettevano di crescere a una dimensione piccola.
+
 ## 1.17.8
 
 **New**
