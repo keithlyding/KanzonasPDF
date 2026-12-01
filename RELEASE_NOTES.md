@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.10
+
+**Fixed**
+- A form field, a signature field too, can be deleted with any tool: right-click it > Delete field. Before, only a form tool could, so a signature field placed with the Select tool seemed impossible to remove.
+
+## 1.17.10 (es)
+
+**Correcciones**
+- Un campo de formulario, también un campo de firma, se puede eliminar con cualquier herramienta: clic derecho en él > Eliminar campo. Antes solo podía hacerlo una herramienta de formulario, así que un campo de firma parecía imposible de quitar con la herramienta Seleccionar.
+
+## 1.17.10 (it)
+
+**Correzioni**
+- Un campo modulo, anche un campo firma, si può eliminare con qualsiasi strumento: clic con il tasto destro > Elimina campo. Prima poteva farlo solo uno strumento modulo, quindi un campo firma sembrava impossibile da rimuovere con lo strumento Seleziona.
+
 ## 1.17.9
 
 **New**

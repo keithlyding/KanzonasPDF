@@ -2322,8 +2322,8 @@ class PageWidget(QWidget):
             menu.addAction(tr("Remove link"), lambda: v.remove_link_at(self.index, pdf))
 
     def _field_menu(self, e, pdf):
-        """Right-click on a form field: its properties, the tab order (and, with a form
-        tool, Delete field). False (no menu) when there's no field there."""
+        """Right-click on a form field: its properties, the tab order and Delete field.
+        False (no menu) when there's no field there."""
         from PySide6.QtWidgets import QMenu
         v = self.view
         xref = v.widget_at(self.index, pdf)
@@ -2339,9 +2339,10 @@ class PageWidget(QWidget):
                        lambda: v.edit_field_properties(self.index, xref))
         if hasattr(win, "set_tab_order"):
             menu.addAction(tr("Set tab order..."), win.set_tab_order)
-        if v.tool in FORM_TOOLS:
-            menu.addSeparator()
-            menu.addAction(tr("Delete field"), lambda: v.delete_field(self.index, xref))
+        # (with any tool: a signature field can't be selected with Select, and it had no
+        # other way to go; the owner, 1 Dec 2026)
+        menu.addSeparator()
+        menu.addAction(tr("Delete field"), lambda: v.delete_field(self.index, xref))
         menu.exec(e.globalPosition().toPoint())
         return True
 

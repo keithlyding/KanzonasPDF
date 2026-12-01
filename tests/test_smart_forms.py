@@ -880,7 +880,9 @@ class Menus(Quiet):
                                          Qt.RightButton, Qt.RightButton, Qt.NoModifier),
                              pw.to_pdf(far))
         self.assertNotIn("Field properties...", hand)
-        self.assertEqual(shown[0], ["Field properties...", "Set tab order..."])
+        # (Delete field with Select too: a signature field can't be selected there, and it had
+        # no other way to go; the owner, 1 Dec 2026)
+        self.assertEqual(shown[0], ["Field properties...", "Set tab order...", "Delete field"])
         self.assertEqual(shown[1], ["Field properties...", "Set tab order...", "Delete field"])
         # (after Back and Forward, which lead the page's right-click menu since 1.15.10)
         rest = [t for t in shown[2] if t and t not in ("&Back", "For&ward")]
