@@ -22,7 +22,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QDialog,
                                QFileDialog, QFormLayout, QHBoxLayout, QInputDialog, QLabel,
                                QListWidget, QListWidgetItem, QMessageBox, QProgressBar,
-                               QPushButton, QRadioButton, QVBoxLayout)
+                               QPushButton, QRadioButton, QVBoxLayout, QWidget)
 
 from . import paths
 from . import scan_net as net
@@ -110,6 +110,8 @@ class ScanDialog(QDialog):
         self._open = open_scanner or scanners.open_scanner
         self._add = add_by_address or scanners.add_by_address
         self.devices, self.printers, self.log = [], [], []
+        self.groups = []                # the printers listed: [[Device]], best way first
+        self.route = {}                 # printer (scanners.group_id) -> the way chosen (key)
         self.caps = {}                  # device key -> Caps
         self.pages = []
         self.scanner = None             # the protocol object scanning now
@@ -357,24 +359,112 @@ class ScanDialog(QDialog):
                          "report), or Watch a folder... if the printer scans to a folder.")
                       .format(tried="; ".join(scanners.tried_list())))
 
+    def _worked(self):
+        """printer -> the way its last scan went through (remembered between sessions)."""
+        try:
+            got = json.loads(paths.stored_str(self.settings, "scan_worked", "") or "{}")
+        except ValueError:
+            got = {}
+        return got if isinstance(got, dict) else {}
+
+    def recommended(self, group):
+        """The way to recommend for a printer: the one its last scan went through, else the
+        usual best (scanners.ROUTE_ORDER: AirScan, WSD, Windows' driver, SANE)."""
+        from . import scanners
+        worked = self._worked().get(scanners.group_id(group))
+        return next((d for d in group if d.key() == worked), group[0])
+
     def _fill_list(self, select=None):
+        """One row per printer (the owner, 2 Dec 2026: the Dell was listed three times, once
+        per way to reach it): its name and address, and a dropdown of the ways to it with
+        "(recommended)" on the best; a printer found one way shows that way in words."""
+        from . import scanners
+        self.groups = scanners.printer_groups(self.devices)
         self.list.blockSignals(True)
         self.list.clear()
-        for d in self.devices:
-            it = QListWidgetItem(d.label())
-            it.setToolTip(d.address)
-            it.setData(Qt.UserRole, d.key())
-            self.list.addItem(it)
+        row = 0 if self.groups else -1
+        for r, group in enumerate(self.groups):
+            gid = scanners.group_id(group)
+            keys = [d.key() for d in group]
+            if select in keys:
+                self.route[gid] = select
+                row = r
+            elif self.route.get(gid) not in keys:
+                self.route[gid] = self.recommended(group).key()
+            self._add_row(r, group, gid)
         self.list.blockSignals(False)
-        keys = [d.key() for d in self.devices]
-        row = keys.index(select) if select in keys else (0 if keys else -1)
         self.list.setCurrentRow(row)
         if row >= 0 and self.list.currentRow() == row:
             self._device_changed()
 
+    def _add_row(self, r, group, gid):
+        from . import scanners
+        first = group[0]
+        name = next((d.name for d in group if d.protocol == "escl"), first.name)
+        host = next((d.host for d in group if d.host), "")
+        it = QListWidgetItem()
+        it.setData(Qt.UserRole, gid)
+        it.setToolTip("\n".join("%s: %s" % (scanners.route_label(d.protocol), d.address)
+                                for d in group))
+        row = QWidget()
+        lay = QHBoxLayout(row)
+        lay.setContentsMargins(4, 1, 4, 1)
+        label = QLabel(name + ("   " + host if host else ""))
+        label.setTextInteractionFlags(Qt.NoTextInteraction)
+        label.setAttribute(Qt.WA_TransparentForMouseEvents)
+        lay.addWidget(label, 1)
+        best = self.recommended(group).key()
+
+        def way(d):
+            return scanners.route_label(d.protocol) + (
+                " " + tr("(recommended)") if d.key() == best and len(group) > 1 else "")
+        if len(group) > 1:
+            box = QComboBox()
+            box.setObjectName("route")
+            for d in group:
+                box.addItem(way(d), d.key())
+            box.setCurrentIndex(max(0, box.findData(self.route[gid])))
+            box.setToolTip(tr("How to reach this printer: if one way doesn't work, another "
+                              "may"))
+            box.activated.connect(lambda _i, b=box, g=gid: self._route_chosen(g, b.currentData()))
+            lay.addWidget(box)
+        else:
+            way_label = QLabel(way(first))
+            way_label.setAttribute(Qt.WA_TransparentForMouseEvents)
+            lay.addWidget(way_label)
+        it.setData(Qt.AccessibleTextRole, "%s, %s" % (label.text().strip(), way(
+            next(d for d in group if d.key() == self.route[gid]))))
+        it.setSizeHint(row.sizeHint())
+        self.list.addItem(it)
+        self.list.setItemWidget(it, row)
+
+    def _route_chosen(self, gid, key):
+        """A way picked in a printer's dropdown: that printer is selected, through that way."""
+        self.route[gid] = key
+        rows = [r for r in range(self.list.count())
+                if self.list.item(r).data(Qt.UserRole) == gid]
+        if not rows:
+            return
+        if self.list.currentRow() != rows[0]:
+            self.list.setCurrentRow(rows[0])        # (asks it what it can do)
+        else:
+            self._device_changed()
+
+    def route_box(self, row):
+        """The ways dropdown of a printer's row (None: found one way only)."""
+        it = self.list.item(row)
+        w = self.list.itemWidget(it) if it is not None else None
+        return w.findChild(QComboBox, "route") if w is not None else None
+
     def device(self):
+        """The chosen printer, through the way chosen for it."""
+        from . import scanners
         row = self.list.currentRow()
-        return self.devices[row] if 0 <= row < len(self.devices) else None
+        if not 0 <= row < len(self.groups):
+            return None
+        group = self.groups[row]
+        key = self.route.get(scanners.group_id(group))
+        return next((d for d in group if d.key() == key), group[0])
 
     def add_address(self):
         text, ok = QInputDialog.getText(
@@ -515,6 +605,20 @@ class ScanDialog(QDialog):
             return
         self._say(tr("Scanned {n} page(s). Scan more pages, or click Done to put them in a "
                      "document.").format(n=len(self.pages)))
+        self._worked_now()
+
+    def _worked_now(self):
+        """The way this printer just scanned through is the one recommended next time."""
+        from . import scanners
+        d = self.device()
+        group = next((g for g in self.groups if d in g), None) if d is not None else None
+        if group is None or len(group) < 2:
+            return
+        worked = self._worked()
+        if worked.get(scanners.group_id(group)) == d.key():
+            return
+        worked[scanners.group_id(group)] = d.key()
+        self.settings.setValue("scan_worked", json.dumps(dict(list(worked.items())[-20:])))
 
     def cancel_scan(self):
         if self.scanner is not None:
