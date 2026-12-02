@@ -287,8 +287,8 @@ The owner sets this list; nothing below is promised until it's here.
    to AI tools or paste them into notes and wikis. PyMuPDF's companion `pymupdf4llm` does the
    conversion (AGPL, as PyMuPDF; imported only when used, as the other exports). For text
    documents; drawings have little to give, scanned pages need OCR first.
-3. **Code signing** for the Windows downloads, once the project qualifies again (a SignPath
-   Foundation application was declined as too new; see CODE_SIGNING_POLICY.md).
+3. **Code signing** for the Windows downloads: done in 1.17.16 (Azure Artifact Signing; see
+   CODE_SIGNING_POLICY.md). A macOS signature waits for an Apple Developer account.
 
 ## Standing decisions
 - **Edit text selects like PowerPoint** (owner, 1 Dec: "If I click on text box. Just the text
