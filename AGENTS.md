@@ -77,8 +77,9 @@ feature, and update it when a decision changes or a piece of work lands.
 ## Before pushing
 Every push runs the whole unit suite and the self-test on Windows, Linux and macOS, so before
 pushing run only what the change touches, and let the builds run the rest (the owner, 1 Dec
-2026: "conserve usage"). A pull request merges only when those builds are green (GitHub's
-auto-merge, turned on when it's opened, does it).
+2026: "conserve usage"). A pull request merges only when those builds are green: check once
+they're done, then merge (GitHub's auto-merge doesn't wait for them here, main requires no
+checks: it merged 1.17.10 before its builds ended).
 - The test files for what changed:
   `QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -p "test_<area>*.py" -t .`
   (`-t .` loads `tests/__init__.py`, which tears Qt down in order at exit; without it the

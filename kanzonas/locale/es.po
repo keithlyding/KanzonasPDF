@@ -12105,3 +12105,9 @@ msgstr "Apunte hacia donde va, luego escriba la distancia como un número (o 12'
 
 msgid "Move to where the text ends, click there (Escape or a right-click cancels)"
 msgstr "Mueva hasta donde termina el texto y haga clic ahí (Escape o un clic derecho cancela)"
+
+msgid "{n} form field"
+msgstr "{n} campo de formulario"
+
+msgid "{n} form fields"
+msgstr "{n} campos de formulario"

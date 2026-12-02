@@ -579,19 +579,29 @@ def pick(w, region, crossing, remove):
             v._set_selection(w.index, [x for x in mine if x not in marks])
     elif marks:
         v._set_selection(w.index, mine + [x for x in marks if x not in mine])
+    # form fields: one shown selected when nothing else is, all of them gone with Delete
+    fields = v.cad_fields_in(w.index, region, crossing)
+    if remove:
+        v.cad_fields = tuple(f for f in v.cad_fields if f[0] != w.index or f[1] not in fields)
+    else:
+        v.take_fields(w.index, fields, add=True)
     say(v)
 
 
 def say(v):
     """The status bar: what CAD mode's selection holds now, and what to do with it."""
     objs = len(v.obj_sel[1]) if v.obj_sel is not None else 0
-    marks = len(v.selected_xrefs())
-    if not objs and not marks:
+    fields = len(v.cad_fields)
+    marks = len(v.selected_xrefs()) if not (v.selected_model or {}).get("kind") == "field" \
+        else 0
+    if not objs and not marks and not fields:
         return
     what = ", ".join(x for x in (
         (tr("{n} object") if objs == 1 else tr("{n} objects")).format(n=objs) if objs else "",
         (tr("{n} markup") if marks == 1 else tr("{n} markups")).format(n=marks) if marks
-        else "") if x)
+        else "",
+        (tr("{n} form field") if fields == 1 else tr("{n} form fields")).format(n=fields)
+        if fields else "") if x)
     v.statusMessage.emit(tr("Selected {what}: type a command (M move, CO copy, RO rotate...) "
                             "or press Delete; Shift+click takes out, Escape clears").format(
                                 what=what))
