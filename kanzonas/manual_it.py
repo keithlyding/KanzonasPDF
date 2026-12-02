@@ -59,7 +59,8 @@ prima di creare le sessioni di riconoscimento.</p>
 <ul>
 <li><b>Aprire un PDF:</b> File &gt; Apri (Ctrl+O), trascina un file sulla finestra oppure scegline uno in
 File &gt; Apri recenti. Ogni file si apre in una propria scheda, alla pagina e con lo zoom in cui l'avevi lasciato (la
-scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui). Se
+scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui). La freccia
+all'estremità destra delle schede elenca tutti i documenti aperti: scegline uno per mostrarlo, per quanti ce ne siano. Se
 KanzonasPDF è già aperto, un PDF aperto da Esplora file, da un'e-mail o da un browser si apre in una nuova scheda
 al suo interno e la finestra passa in primo piano (ripristinata se era ridotta a icona). Se apri un file
 già aperto passi alla sua scheda; se il file è cambiato sul disco da quando è stato aperto, la scheda

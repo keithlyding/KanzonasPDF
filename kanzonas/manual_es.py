@@ -62,7 +62,8 @@ antes de crear las sesiones de reconocimiento.</p>
 <ul>
 <li><b>Abrir un PDF:</b> Archivo &gt; Abrir (Ctrl+O), arrastre un archivo a la ventana o elija uno en
 Archivo &gt; Abrir recientes. Cada archivo se abre en su propia pestaña, en la página y con el zoom con que lo dejó (la
-pestaña de delante tiene una línea azul arriba; los nombres de las demás se ven un poco más tenues). Si
+pestaña de delante tiene una línea azul arriba; los nombres de las demás se ven un poco más tenues). La flecha del
+extremo derecho de las pestañas muestra la lista de todos los documentos abiertos: elija uno para verlo, por muchos que haya. Si
 KanzonasPDF ya está abierto, un PDF que se abre desde el Explorador, un correo electrónico o un navegador se abre en una nueva pestaña
 en él, y la ventana pasa al frente (se restaura si estaba minimizada). Abrir un archivo que
 ya está abierto cambia a su pestaña; si el archivo cambió en el disco desde que se abrió, la pestaña

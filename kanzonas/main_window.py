@@ -656,6 +656,17 @@ class MainWindow(QMainWindow):
         self.tabs.currentChanged.connect(self._on_tab_changed)
         self.tabs.tabBar().setContextMenuPolicy(Qt.CustomContextMenu)
         self.tabs.tabBar().customContextMenuRequested.connect(self._tab_menu)
+        # the open documents in a list, beside the tabs: one click to any of them, however
+        # many are open (issue #150, as PDF-XChange's)
+        self.tab_list_btn = QToolButton()
+        self.tab_list_btn.setArrowType(Qt.DownArrow)
+        self.tab_list_btn.setAutoRaise(True)
+        self.tab_list_btn.setPopupMode(QToolButton.InstantPopup)
+        self.tab_list_btn.setToolTip(tr("Open documents: pick one to show it"))
+        tab_list = QMenu(self.tab_list_btn)
+        tab_list.aboutToShow.connect(lambda m=tab_list: self._fill_tab_list(m))
+        self.tab_list_btn.setMenu(tab_list)
+        self.tabs.setCornerWidget(self.tab_list_btn, Qt.TopRightCorner)
         self.setCentralWidget(self.tabs)
 
         self._build_sidebar()
@@ -3337,6 +3348,7 @@ class MainWindow(QMainWindow):
             text = tr("{n} of {total}").format(n=n, total=f"{total}+" if searching else total)
         self.find_count.setText(text)
         self.find_count.setVisible(bool(text))
+        self._refit_ribbon_corner()
         for b in (self.find_prev_btn, self.find_next_btn):
             b.setEnabled(total > 0)
 
@@ -6606,6 +6618,33 @@ class MainWindow(QMainWindow):
         self._apply_ui_mode()
         self._apply_icons()
 
+    def _fill_tab_list(self, menu):
+        """The tab list's menu: every open document, the one shown checked."""
+        menu.clear()
+        cur = self.tabs.currentIndex()
+        for i in range(self.tabs.count()):
+            a = menu.addAction(self.tabs.tabText(i).replace("&", "&&"))
+            a.setToolTip(self.tabs.tabToolTip(i))
+            a.setCheckable(True)
+            a.setChecked(i == cur)
+            a.triggered.connect(lambda _=False, i=i: self.tabs.setCurrentIndex(i))
+        menu.setToolTipsVisible(True)
+
+    def _refit_ribbon_corner(self):
+        """Lay the ribbon's tab row out again for what its right corner holds now (the Find
+        box, its match count and arrows): Qt sizes a corner widget only when the ribbon
+        lays itself out, so after the window was maximized, or the count grew, the arrows
+        could be cut off until the next resize (issue #150)."""
+        import shiboken6
+        r = getattr(self, "ribbon", None)
+        if r is not None and shiboken6.isValid(r):
+            QApplication.sendEvent(r, QEvent(QEvent.LayoutRequest))
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() == QEvent.WindowStateChange:
+            QTimer.singleShot(0, self._refit_ribbon_corner)     # (maximized, restored)
+
     def _place_quick(self, ribbon):
         """Ribbon: zoom and page boxes go to the status bar, Find to the tab row, and the
         top toolbar row disappears. Classic: everything back in the top toolbar."""
@@ -6620,6 +6659,7 @@ class MainWindow(QMainWindow):
             sb.addPermanentWidget(self.zoom_group)
             self.ribbon_right.layout().insertWidget(0, self.find_group)
             self.search.setFixedWidth(170)
+            QTimer.singleShot(0, self._refit_ribbon_corner)
         elif not ribbon and not in_tb:
             sb.removeWidget(self.zoom_group)
             sb.removeWidget(self.nav_group)

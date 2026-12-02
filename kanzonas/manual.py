@@ -70,7 +70,8 @@ telemetry before creating recognition sessions.</p>
 <ul>
 <li><b>Open a PDF:</b> File &gt; Open (Ctrl+O), drag a file onto the window, or pick one from
 File &gt; Open recent. Each file opens in its own tab, at the page and zoom you left it (the tab
-in front has a blue line along its top; the others' names are a little dimmer). When
+in front has a blue line along its top; the others' names are a little dimmer). The arrow at the
+right end of the tabs lists every open document: pick one to show it, however many are open. When
 KanzonasPDF is already open, a PDF opened from Explorer, an e-mail or a browser opens as a new tab
 in it, and the window comes to the front (restored if it was minimized). Opening a file that's
 already open switches to its tab; if the file has changed on disk since it was opened, the tab
