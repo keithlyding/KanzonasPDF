@@ -360,10 +360,27 @@ class Workflow(unittest.TestCase):
         self.assertEqual(self.jobs["publish"]["permissions"],
                          {"contents": "write", "actions": "read", "id-token": "write",
                           "attestations": "write"})
-        for job in ("build", "linux", "macos"):
+        for job in ("linux", "macos"):
             perms = self.jobs[job].get("permissions") or {}
             self.assertNotIn("id-token", perms, job)
             self.assertNotIn("attestations", perms, job)
+        # the Windows build job signs the programs and the setup (Azure Artifact Signing): it
+        # gets a GitHub sign-in token for Azure, nothing more, and Azure trusts that token only
+        # from the code-signing environment, which only main and v* tags take; every other build
+        # takes unsigned-build (no secrets) and skips each Azure step
+        self.assertEqual(self.jobs["build"]["permissions"], {"contents": "read", "id-token": "write"})
+        env = self.jobs["build"]["environment"]
+        self.assertIn("'code-signing'", env)
+        self.assertIn("'unsigned-build'", env)
+        self.assertIn("github.ref == 'refs/heads/main'", env)
+        self.assertIn("startsWith(github.ref, 'refs/tags/v')", env)
+        self.assertEqual(self.jobs["build"]["env"]["SIGN"],
+                         "${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}")
+        azure = [s for s in self.jobs["build"]["steps"]
+                 if str(s.get("uses", "")).startswith(("azure/login@", "azure/artifact-signing-action@"))]
+        self.assertEqual(len(azure), 4)
+        for s in azure:
+            self.assertEqual(s.get("if"), "env.SIGN == 'true'", s.get("name"))
 
     def test_a_push_to_main_never_cancels_a_release_halfway(self):
         # the release is made and its files uploaded one by one: cancelled in between, it
