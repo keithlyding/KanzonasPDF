@@ -12175,3 +12175,6 @@ msgstr "{n} campo modulo"
 
 msgid "{n} form fields"
 msgstr "{n} campi modulo"
+
+msgid "Open documents: pick one to show it"
+msgstr "Documenti aperti: scegline uno per mostrarlo"
