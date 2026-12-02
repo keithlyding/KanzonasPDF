@@ -77,7 +77,7 @@ vuota crea un nuovo PDF allo stesso modo, e Inserisci pagine da file crea un nuo
 dai file che scegli. Quando tra i file ci sono immagini, Inserisci pagine da file offre <b>Rendi le immagini
 ricercabili (riconoscimento del testo, OCR)</b>, come Crea PDF da immagini (la stessa scelta,
 ricordata): sulle pagine create dalle immagini il testo viene riconosciuto una volta inserite.</li>
-<li><b>Salva:</b> Ctrl+S. <b>Salva con nome:</b> Ctrl+Shift+S. (Per una copia d'archivio, vedi Salva come PDF/A
+<li><b>Salva:</b> Ctrl+S (in grigio quando non c'è niente da salvare: nessuna modifica dall'ultimo salvataggio). <b>Salva con nome:</b> Ctrl+Shift+S. (Per una copia d'archivio, vedi Salva come PDF/A
 in Strumenti per i documenti.) Se salvi con il nome di un file aperto in un'altra
 scheda, quel file viene sostituito e quella scheda si chiude (chiedendo prima se ha modifiche non salvate); lo stesso vale
 per Estrai pagine, Combina file e le copie salvate da Comprimi, Marca temporale e firma digitale,

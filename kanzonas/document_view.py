@@ -921,6 +921,9 @@ class DocumentView(QScrollArea):
     # (InlineEditor.shown_format), or None when the box closes
     editorFormat = Signal(object)
     historyChanged = Signal()       # an undo or redo done: what can be undone / redone now
+    # a box to type in opened or closed on a page (Add text, Edit text, a form field): what's
+    # typed there isn't in the document yet, but Save applies it, so Save is offered meanwhile
+    pendingChanged = Signal()
     pageLayoutChanged = Signal()    # View > Page layout changed (the menu's tick follows)
     pointerMoved = Signal()         # the pointer's place on a page (pointer_pos) changed
     linkAside = Signal(object)      # Ctrl+middle-click on a link to a page of this document:
@@ -3042,6 +3045,36 @@ class DocumentView(QScrollArea):
     # its last backup
     revision = 0
     _dirty = False
+
+    @property
+    def _inline(self):
+        """The open Add text / Edit text box (None when none is)."""
+        return self.__dict__.get("_inline_box")
+
+    @_inline.setter
+    def _inline(self, ed):
+        was = self.__dict__.get("_inline_box") is not None
+        self.__dict__["_inline_box"] = ed
+        if was != (ed is not None):
+            self.pendingChanged.emit()
+
+    @property
+    def _field_finish(self):
+        """Applies the value being typed in a form field (None when no field is open)."""
+        return self.__dict__.get("_field_finish_fn")
+
+    @_field_finish.setter
+    def _field_finish(self, fn):
+        was = self.__dict__.get("_field_finish_fn") is not None
+        self.__dict__["_field_finish_fn"] = fn
+        if was != (fn is not None):
+            self.pendingChanged.emit()
+
+    def has_unsaved(self):
+        """Whether Save has anything to do: changes not saved yet, a document never saved, or
+        text typed in a box on the page and not applied yet."""
+        return self.dirty or self.untitled or self._inline is not None or \
+            self._field_finish is not None
 
     @property
     def dirty(self):
@@ -11848,7 +11881,7 @@ class DocumentView(QScrollArea):
         ed.setFocus()
 
     field_focus = None      # (page, xref) of the form field Tab moved to / last filled
-    _field_finish = None    # saves the form field being typed in (see commit_pending)
+    # (_field_finish, a property above: saves the form field being typed in, see commit_pending)
 
     _field_order = None     # (_field_order_key() when read, [(page, xref)]), see field_order
 
