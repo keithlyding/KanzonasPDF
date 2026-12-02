@@ -12114,3 +12114,27 @@ msgstr "{n} campos de formulario"
 
 msgid "Open documents: pick one to show it"
 msgstr "Documentos abiertos: elija uno para verlo"
+
+msgid "{n} form field(s) pasted (Ctrl+Z undoes it)."
+msgstr "Se pegaron {n} campo(s) de formulario (Ctrl+Z lo deshace)."
+
+msgid "Network: AirScan (eSCL)"
+msgstr "Red: AirScan (eSCL)"
+
+msgid "Network: Windows (WSD)"
+msgstr "Red: Windows (WSD)"
+
+msgid "Windows driver (WIA)"
+msgstr "Controlador de Windows (WIA)"
+
+msgid "Linux driver (SANE)"
+msgstr "Controlador de Linux (SANE)"
+
+msgid "(recommended)"
+msgstr "(recomendado)"
+
+msgid "How to reach this printer: if one way doesn't work, another may"
+msgstr "Cómo llegar a esta impresora: si una forma no funciona, puede funcionar otra"
+
+msgid "Another way to this printer may work: pick it in the dropdown on its row."
+msgstr "Puede funcionar otra forma de llegar a esta impresora: elíjala en la lista desplegable de su fila."

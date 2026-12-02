@@ -12178,3 +12178,27 @@ msgstr "{n} campi modulo"
 
 msgid "Open documents: pick one to show it"
 msgstr "Documenti aperti: scegline uno per mostrarlo"
+
+msgid "{n} form field(s) pasted (Ctrl+Z undoes it)."
+msgstr "Campi modulo incollati: {n} (Ctrl+Z annulla)."
+
+msgid "Network: AirScan (eSCL)"
+msgstr "Rete: AirScan (eSCL)"
+
+msgid "Network: Windows (WSD)"
+msgstr "Rete: Windows (WSD)"
+
+msgid "Windows driver (WIA)"
+msgstr "Driver di Windows (WIA)"
+
+msgid "Linux driver (SANE)"
+msgstr "Driver di Linux (SANE)"
+
+msgid "(recommended)"
+msgstr "(consigliato)"
+
+msgid "How to reach this printer: if one way doesn't work, another may"
+msgstr "Come raggiungere questa stampante: se un modo non funziona, un altro può funzionare"
+
+msgid "Another way to this printer may work: pick it in the dropdown on its row."
+msgstr "Un altro modo per raggiungere questa stampante può funzionare: sceglilo nell'elenco a discesa della sua riga."

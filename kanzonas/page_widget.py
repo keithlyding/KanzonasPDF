@@ -1280,6 +1280,7 @@ class PageWidget(QWidget):
             p.drawPath(path)
 
         self._paint_selection(p, page)
+        self._paint_more_fields(p, page)
         if self.view._cad_cmd is not None:
             self.view._cad_cmd.paint(self, p)
         self._paint_snap_mark(p)
@@ -1835,13 +1836,16 @@ class PageWidget(QWidget):
                 if r.adjusted(-3, -3, 3, 3).contains(pos):
                     self._obj_edit = {"mode": hid, "start": pos, "preview": None}
                     return
-        item = self.view.object_at(self.index, pdf)
-        if item is None and not ctrl_held(e) and not self.view.read_only and \
-                self.view.widget_at(self.index, pdf) is not None:
-            # a form field (a signature field...): selected, so Delete takes it away
-            self.view.clear_object_selection()
-            self.view.select_field_at(self.index, pdf)
+        if not self.view.read_only and self.view.widget_at(self.index, pdf) is not None:
+            # a form field (a signature field...): selected, so Delete takes it away; with
+            # Ctrl, one more field selected (or one out), to line them up with Align. It's
+            # drawn over the page, so it comes before the page's text and shapes under it
+            # (a checkbox placed on a line of a Word form took the line)
+            if not ctrl_held(e):
+                self.view.clear_object_selection()
+            self.view.select_field_at(self.index, pdf, add=ctrl_held(e))
             return
+        item = self.view.object_at(self.index, pdf)
         if item is None:
             # drag a box from empty space: select everything inside it
             if not ctrl_held(e):
@@ -1856,6 +1860,24 @@ class PageWidget(QWidget):
             self.view.select_objects(self.index, [item])
         self._obj_edit = {"mode": "move", "start": pos, "preview": None}
         self.update()
+
+    def _paint_more_fields(self, p, page):
+        """The other form fields selected (a box or Ctrl+click took several): outlined."""
+        v = self.view
+        more = [x for i, x in v.cad_fields if i == self.index and (i, x) != v.selection]
+        if not more:
+            return
+        p.save()
+        p.setPen(QPen(QColor(0, 120, 215), 1.5, Qt.DashLine))
+        p.setBrush(Qt.NoBrush)
+        for x in more:
+            try:
+                r = page.load_widget(x).rect
+            except Exception:
+                continue        # (gone since: an undo, or a delete)
+            if r is not None:
+                p.drawRect(self.to_screen(r, page).adjusted(-2, -2, 2, 2))
+        p.restore()
 
     def _edit_text_press(self, e, pos, pdf):
         """Edit text works as text boxes do in PowerPoint (the owner, 1 Dec 2026): a click
@@ -2734,7 +2756,7 @@ class PageWidget(QWidget):
                 # Select: a click selects a signature (initials) field, Delete takes it away
                 # and a double-click signs it (the owner, 1 Dec 2026: "I couldn't even select
                 # it to delete it"); the Hand signs with a click
-                self.view.select_field_at(self.index, pdf)
+                self.view.select_field_at(self.index, pdf, add=ctrl_held(e))
                 return
             if xref is not None:            # fill in a form field
                 self.view.clear_selection()
@@ -2816,6 +2838,8 @@ class PageWidget(QWidget):
                     if r.adjusted(-3, -3, 3, 3).contains(pos):
                         self._edit = {"mode": hid, "start": pos, "model": model, "preview": None}
                         return
+            if ctrl_held(e) and self.view.select_field_at(self.index, pdf, add=True):
+                return                  # (Ctrl+click: one more field selected, or one out)
             if self.view.select_field_at(self.index, pdf):
                 self._edit = {"mode": "move", "start": pos, "model": self.view.selected_model,
                               "preview": None}

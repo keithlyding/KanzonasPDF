@@ -80,7 +80,7 @@ en blanco crea un PDF nuevo de la misma manera, e Insertar páginas desde archiv
 los archivos que elija. Cuando los archivos incluyen imágenes, Insertar páginas desde archivo ofrece <b>Hacer las imágenes
 buscables (reconocer texto, OCR)</b>, como Crear PDF desde imágenes (la misma opción, recordada): las páginas hechas a partir
 de imágenes reconocen su texto una vez insertadas.</li>
-<li><b>Guardar:</b> Ctrl+S. <b>Guardar como:</b> Ctrl+Shift+S. (Para una copia de archivo, vea
+<li><b>Guardar:</b> Ctrl+S (atenuado mientras no hay nada que guardar: ningún cambio desde la última vez que se guardó). <b>Guardar como:</b> Ctrl+Shift+S. (Para una copia de archivo, vea
 Guardar como PDF/A en Herramientas de documento.) Guardar como un archivo que está abierto en otra
 pestaña reemplaza ese archivo y cierra esa pestaña (y pregunta antes si tiene cambios sin guardar); lo mismo ocurre
 con Extraer páginas, Combinar archivos y las copias que guardan Comprimir, Sello de tiempo y la firma digital,
@@ -1998,10 +1998,13 @@ escaneo pide permitir que KanzonasPDF encuentre dispositivos en su red local: el
 </ul>
 <p>Para escanear:</p>
 <ul>
-<li>La ventana muestra los escáneres que encontró, cada uno con la forma de llegar a él (eSCL,
-WSD, WIA o SANE) y su dirección; una impresora encontrada de varias formas aparece una vez por
-cada una. Elija uno; el último escáner usado aparece y queda elegido. <b>Actualizar</b> busca
-de nuevo.</li>
+<li>La ventana muestra una vez cada impresora y escáner que encontró, con su dirección. Junto a
+uno encontrado de varias formas, una lista desplegable muestra las formas de llegar a él: Red:
+AirScan (eSCL), Red: Windows (WSD), Controlador de Windows (WIA), Controlador de Linux (SANE).
+<b>(recomendado)</b> marca la mejor: la forma por la que pasó su último escaneo; si no, AirScan,
+luego WSD y luego el controlador. Si una forma no funciona, elija otra allí (un error también
+lo dice). Una impresora encontrada de una sola forma muestra esa forma. Elija uno; el último
+escáner usado aparece y queda elegido. <b>Actualizar</b> busca de nuevo.</li>
 <li><b>Agregar por dirección...</b>: cuando su impresora no aparece (el Wi-Fi de invitados,
 algunos routers y las subredes distintas bloquean la búsqueda), escriba su dirección IP, que se
 ve en su panel o en su informe de configuración de red (por ejemplo 192.168.1.20). KanzonasPDF
@@ -2011,7 +2014,8 @@ documentos, ambas caras, si el escáner los tiene), el <b>Color</b> (Color, Esca
 Blanco y negro), la <b>Resolución</b> (la que ofrece el escáner; 300 ppp va bien para
 documentos y para el OCR) y el <b>Tamaño de página</b> (Carta, Oficio, A4 o lo más grande que
 permita el escáner). Se recuerdan para la próxima vez.</li>
-<li>Haga clic en <b>Escanear</b>. La ventana muestra el avance y <b>Cancelar</b> lo detiene.
+<li>Haga clic en <b>Escanear</b>. La ventana muestra el avance (tras unos segundos en una página, también cuánto tiempo
+lleva: una página a 600 ppp en color puede tardar unos minutos) y <b>Cancelar</b> lo detiene.
 Desde el alimentador de documentos se escanean todas las páginas que tenga. Luego <b>Escanear
 más páginas</b> agrega más (ponga la página siguiente en el vidrio, o el siguiente montón en el
 alimentador) y <b>Listo</b> las pone todas en un PDF.</li>
@@ -2110,13 +2114,19 @@ recorren los campos en el orden de tabulación de la página (si no se cambió c
 página por página, de arriba abajo, de izquierda a derecha tal como se muestra la página, también en una página
 girada). El campo actual recibe un contorno naranja; un campo de texto se abre para escribir (Tab avanza, Shift+Tab
 retrocede); en una casilla de verificación, un botón de opción, una lista desplegable o un campo de firma o de iniciales, presione
-<b>Espacio</b> o <b>Enter</b> para rellenarlo. Esc borra el contorno.</li>
+<b>Espacio</b> o <b>Enter</b> para rellenarlo. Esc borra el contorno. Tab recorre los
+campos con Seleccionar o la Mano aun después de un clic en un botón de la barra de herramientas o de la cinta.</li>
 <li><b>Resaltar campos de formulario</b> (menú Ver o Formularios, activado de forma predeterminada) sombrea de azul cada campo que se puede rellenar
 con un contorno azul; los campos obligatorios reciben un contorno rojo. El sombreado solo se ve en pantalla.</li>
 <li><b>Crear:</b> menú Formularios: campo de texto, casilla de verificación, botón de opción, lista desplegable, campo de firma,
 campo de iniciales. Un <b>campo de iniciales</b> funciona como un campo de firma: quien rellena el
 formulario hace clic en él para poner allí sus iniciales guardadas. Haga doble clic en un campo (con una herramienta de
-formulario), o haga clic derecho en él, para abrir sus Propiedades del campo. Un campo recién colocado queda seleccionado: <b>Supr</b> lo vuelve a quitar. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma; la Mano firma con un clic. Editar objetos y el modo de mouse CAD también seleccionan un campo con un clic, y un recuadro de selección (Seleccionar, Editar objetos, o un recuadro de ventana o de captura CAD o un lazo) toma los campos que abarca junto con lo demás (un recuadro o lazo CAD los resalta mientras se dibuja, como lo demás que toma): Supr los quita todos. Para <b>eliminar un campo</b>, haga clic derecho en él &gt; <b>Eliminar campo</b> (con cualquier herramienta, también un campo de firma), o selecciónelo con una herramienta de formulario y presione Supr. En la pestaña Formularios de la cinta, el grupo
+formulario), o haga clic derecho en él, para abrir sus Propiedades del campo. Un campo recién colocado queda seleccionado: <b>Supr</b> lo vuelve a quitar. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma; la Mano firma con un clic. Editar objetos y el modo de mouse CAD también seleccionan un campo con un clic (antes que el texto o el dibujo de la página debajo de él: el campo está encima), y un recuadro de selección (Seleccionar, Editar objetos, o un recuadro de ventana o de captura CAD o un lazo) toma los campos que abarca junto con lo demás (un recuadro o lazo CAD los resalta mientras se dibuja, como lo demás que toma): Supr los quita todos. <b>Ctrl+clic</b> en otro campo (con una herramienta de formulario, Editar
+objetos o el modo de mouse CAD) lo selecciona también, o lo saca de la selección; luego
+<b>Alinear</b> y <b>Distribuir</b> (Organizar) alinean los campos seleccionados. <b>Copiar</b>
+(Ctrl+C) y <b>Pegar</b> (Ctrl+V) crean campos nuevos de los mismos tipos y ajustes donde está el
+puntero, cada uno con un nombre propio (un botón de opción pegado se une a su grupo); <b>Cortar</b>
+(Ctrl+X) quita los campos. Para <b>eliminar un campo</b>, haga clic derecho en él &gt; <b>Eliminar campo</b> (con cualquier herramienta, también un campo de firma), o selecciónelo con una herramienta de formulario y presione Supr. En la pestaña Formularios de la cinta, el grupo
 <b>Formularios inteligentes</b> tiene Detectar campos, Propiedades del campo, Orden de tabulación y Revisar obligatorios (los
 comandos de abajo).</li>
 <li><b>Detectar campos de formulario...</b> (menú Formularios, o clic derecho en la página con una herramienta de

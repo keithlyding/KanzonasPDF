@@ -83,12 +83,13 @@ def press(w, e, pos, pdf, outside=False):
                 return
     if not outside:
         target = target_at(w, pos, pdf)
-        if target[1] is None and not remove and not v.read_only and \
-                v.widget_at(w.index, pdf) is not None:
-            # a form field (a signature field...) under nothing else: selected, so Delete
-            # takes it away (the owner, 1 Dec 2026: "Even with cad mouse, I couldn't")
+        if (target[1] is None or target[0] == "object") and not remove and \
+                not v.read_only and v.widget_at(w.index, pdf) is not None:
+            # a form field (a signature field...) under no markup: selected, so Delete takes
+            # it away (the owner, 1 Dec 2026: "Even with cad mouse, I couldn't"); drawn over
+            # the page, it comes before the page's text and shapes under it
             v.clear_object_selection()
-            v.select_field_at(w.index, pdf)
+            v.select_field_at(w.index, pdf, add=True)      # (CAD: clicks add)
             w._cad_down = {"ignore": True}
             return
     w._cad_down = {"start": pos, "pts": [pos], "dir": 0, "mode": None, "now": None,

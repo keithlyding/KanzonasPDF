@@ -9,6 +9,45 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.15
+
+**New**
+- Form fields: Ctrl+click selects more than one, and Align and Distribute line them up.
+- Copy and Paste work on form fields: Paste makes new fields of the same kind and settings where the mouse is (before, Copy took the page's content under the field instead). Cut removes them.
+- Scan: each printer is listed once, with a dropdown of the ways to reach it (AirScan, Windows' WSD, the Windows driver) and "(recommended)" on the best. The way your last scan worked is recommended next time.
+- Scan: a page that takes a while shows how long it has been going.
+- Save is grayed out while there's nothing to save.
+
+**Fixed**
+- Tab goes through a form's fields with the Hand or Select even after a click on a toolbar or ribbon button, and Space ticks the checkbox it reaches.
+- With Edit objects or the CAD mouse mode, a click on a form field lying on the page's text selects the field, not the text under it.
+
+## 1.17.15 (es)
+
+**Novedades**
+- Campos de formulario: Ctrl+clic selecciona más de uno, y Alinear y Distribuir los alinean.
+- Copiar y Pegar funcionan con los campos de formulario: Pegar crea campos nuevos del mismo tipo y con los mismos ajustes donde está el puntero (antes, Copiar tomaba el contenido de la página bajo el campo). Cortar los quita.
+- Escanear: cada impresora aparece una sola vez, con una lista desplegable de las formas de llegar a ella (AirScan, WSD de Windows, el controlador de Windows) y "(recomendado)" en la mejor. La forma con la que funcionó su último escaneo se recomienda la próxima vez.
+- Escanear: una página que tarda muestra cuánto tiempo lleva.
+- Guardar aparece atenuado mientras no hay nada que guardar.
+
+**Correcciones**
+- Tab recorre los campos de un formulario con la Mano o Seleccionar aun después de un clic en un botón de la barra de herramientas o de la cinta, y Espacio marca la casilla a la que llega.
+- Con Editar objetos o el modo de mouse CAD, un clic en un campo de formulario que está sobre el texto de la página selecciona el campo, no el texto de debajo.
+
+## 1.17.15 (it)
+
+**Novità**
+- Campi modulo: Ctrl+clic ne seleziona più di uno, e Allinea e Distribuisci li allineano.
+- Copia e Incolla funzionano sui campi modulo: Incolla crea campi nuovi dello stesso tipo e con le stesse impostazioni dove si trova il puntatore (prima Copia prendeva il contenuto della pagina sotto il campo). Taglia li toglie.
+- Scansione: ogni stampante compare una sola volta, con un elenco a discesa dei modi per raggiungerla (AirScan, WSD di Windows, il driver di Windows) e "(consigliato)" sul migliore. Il modo con cui ha funzionato l'ultima scansione viene consigliato la volta successiva.
+- Scansione: una pagina che richiede tempo mostra da quanto tempo dura.
+- Salva è in grigio quando non c'è niente da salvare.
+
+**Correzioni**
+- Tab scorre i campi di un modulo con la Mano o Seleziona anche dopo un clic su un pulsante della barra degli strumenti o della barra multifunzione, e Spazio spunta la casella raggiunta.
+- Con Modifica oggetti o la modalità mouse CAD, un clic su un campo modulo che sta sul testo della pagina seleziona il campo, non il testo sotto.
+
 ## 1.17.14
 
 **Fixed**

@@ -2122,6 +2122,12 @@ class MainWindow(QMainWindow):
             return v._source
         return v
 
+    def _update_save(self):
+        """Save is grayed out while the document shown has nothing to save (the owner, 2 Dec
+        2026: "When a document is saved, the save button should be grayed out")."""
+        v = self._doc_view()
+        self.a_save.setEnabled(v is not None and v.has_unsaved())
+
     def _update_ui(self):
         v = self.view()
         has = v is not None
@@ -2144,6 +2150,7 @@ class MainWindow(QMainWindow):
                   self.a_check_required, self.a_export_comments, self.a_import_comments,
                   self.a_summarize, *self.export_actions, *self.acc_actions.values()):
             a.setEnabled(has)
+        self._update_save()
         self.acc_actions["mark_decorative"].setEnabled(has and v.obj_sel is not None)
         for a in self.bookmark_actions:
             a.setEnabled(has)
@@ -2535,6 +2542,7 @@ class MainWindow(QMainWindow):
             (v.pageLayoutChanged, lambda: reading.sync(self)),    # (the shown one's ticks)
             (v.zoomChanged, lambda _: self._update_ui()),
             (v.documentChanged, self._on_doc_changed),
+            (v.pendingChanged, lambda v=v: self._update_save()),
             (v.structureChanged, self._on_structure_changed),
             (v.statusMessage, lambda m: self.statusBar().showMessage(m, 4000)),
             (v.searchChanged, self._on_search_changed),
@@ -3290,6 +3298,18 @@ class MainWindow(QMainWindow):
             if v is not None:
                 v.setFocus()
                 v.keyPressEvent(e)
+                return True
+        if t == QEvent.KeyPress and e.key() in (Qt.Key_Tab, Qt.Key_Backtab) and \
+                not e.modifiers() & ~Qt.ShiftModifier and self.isActiveWindow() and \
+                self._escape_goes_to_page():
+            # after a toolbar button or a ribbon tab took the keyboard focus, Tab still goes
+            # through the form's fields (Hand and Select) and Space fills a checkbox, as if the
+            # page had focus (the owner, 2 Dec 2026: Tab went through the ribbon's buttons)
+            v = self.view()
+            if v is not None and v.tool in ("hand", "select") and \
+                    v.next_field(back=e.key() == Qt.Key_Backtab or
+                                 bool(e.modifiers() & Qt.ShiftModifier)):
+                v.setFocus()
                 return True
         if t in (QEvent.ShortcutOverride, QEvent.KeyPress) and self.cad_typing(obj, e):
             if t == QEvent.ShortcutOverride:
