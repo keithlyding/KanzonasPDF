@@ -1604,7 +1604,9 @@ used are stored, so files stay small. The status bar tells you which font was us
 font has a symbol you typed or that came from the PDF (a minus sign, a diameter sign, an
 invisible narrow space...), a broader installed font such as Segoe UI is tried, then a look-alike
 is used (- for the minus sign, &Oslash; for the diameter sign, a normal space for an invisible
-one). Characters that can't be written at all, such as emoji, are named in a message, and
+one). A Word document's checkboxes and bullets in Wingdings stay what they are: written in
+Wingdings when it's installed, else as the same symbol in another font (&#10065; for its box),
+never as the letter Word stores them under (a "q"). Characters that can't be written at all, such as emoji, are named in a message, and
 nothing is changed. Text written right to left (Hebrew, Arabic) can't be edited, moved or
 added yet (it would come out in the wrong order): a message says so, and nothing is changed.
 A line on a

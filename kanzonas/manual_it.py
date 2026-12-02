@@ -1595,7 +1595,9 @@ usate, così i file restano piccoli. La barra di stato indica quale font è stat
 font ha un simbolo che hai scritto o che proveniva dal PDF (un segno meno, un simbolo di diametro, uno
 spazio stretto invisibile...), si prova un font installato più completo come Segoe UI, poi si usa un carattere simile
 (- per il segno meno, &Oslash; per il simbolo di diametro, uno spazio normale per uno
-invisibile). I caratteri che non si possono scrivere affatto, come le emoji, vengono indicati in un messaggio, e
+invisibile). Le caselle e gli elenchi puntati di un documento Word in Wingdings restano quello che sono: scritti in
+Wingdings se è installato, altrimenti come lo stesso simbolo in un altro carattere (&#10065; per la sua casella), mai
+come la lettera con cui Word li memorizza (una "q"). I caratteri che non si possono scrivere affatto, come le emoji, vengono indicati in un messaggio, e
 non viene cambiato nulla. Il testo scritto da destra a sinistra (ebraico, arabo) non si può ancora modificare, spostare o
 aggiungere (risulterebbe nell'ordine sbagliato): un messaggio lo segnala, e non viene cambiato nulla.
 Una riga di una
