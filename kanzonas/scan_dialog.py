@@ -16,6 +16,7 @@ import os
 import queue
 import sys
 import threading
+import time
 
 import pymupdf
 from PySide6.QtCore import Qt, QTimer
@@ -261,7 +262,29 @@ class ScanDialog(QDialog):
         s.setValue("scan_ocr", "true" if self.ocr.isChecked() else "false")
 
     def _say(self, text):
+        self._said = (text, time.monotonic())
         self.status.setText(text)
+
+    def _tick(self):
+        """While a scan runs, the time since its last news after the status ("Scanning page
+        2... 1:20"), so a slow page shows it's still going (the owner, 2 Dec 2026: a 600 dpi
+        color page from the feeder, with nothing moving on screen for minutes)."""
+        text, since = getattr(self, "_said", ("", 0.0))
+        if "scan" not in self._busy or not text:
+            return
+        secs = int(time.monotonic() - since)
+        shown = text if secs < 5 else "%s  %d:%02d" % (text, secs // 60, secs % 60)
+        if self.status.text() != shown:
+            self.status.setText(shown)
+
+    def _another_way(self, text):
+        """An error's words, plus where to try another way when the printer has one."""
+        d = self.device()
+        group = next((g for g in self.groups if d in g), None) if d is not None else None
+        if group is None or len(group) < 2:
+            return text
+        return text + " " + tr("Another way to this printer may work: pick it in the "
+                               "dropdown on its row.")
 
     def _update(self):
         scanning = "scan" in self._busy
@@ -307,6 +330,7 @@ class ScanDialog(QDialog):
             try:
                 ev = self._events.get_nowait()
             except queue.Empty:
+                self._tick()
                 return
             self._on_event(ev)
 
@@ -510,7 +534,7 @@ class ScanDialog(QDialog):
         self.trail = getattr(scanner, "trail", [])
         if what == "error":
             self.error = result
-            self._say(getattr(result, "message", str(result)))
+            self._say(self._another_way(getattr(result, "message", str(result))))
             return
         self.caps[key] = result
         self._scanners = getattr(self, "_scanners", {})
@@ -599,7 +623,8 @@ class ScanDialog(QDialog):
             ex = args[0]
             if not isinstance(ex, net.Canceled):
                 self.error = ex
-            self._say(getattr(ex, "message", str(ex)) if not isinstance(ex, net.Canceled) else
+            self._say(self._another_way(getattr(ex, "message", str(ex)))
+                      if not isinstance(ex, net.Canceled) else
                       tr("Canceled.") + (" " + tr("The pages scanned before are kept.")
                                          if self.pages else ""))
             return

@@ -94,16 +94,17 @@ def printer_groups(devices):
     (SANE) by the IP address in its device name; otherwise it stays a row of its own, as two
     printers of one model mustn't become one."""
     groups, by_host = [], {}
-    loose = []
-    for d in devices:
+    loose, first = [], {}           # first: id(group) -> where its first way was found
+    for k, d in enumerate(devices):
         if d.host:
             if d.host not in by_host:
                 by_host[d.host] = []
                 groups.append(by_host[d.host])
+                first[id(by_host[d.host])] = k
             by_host[d.host].append(d)
         else:
-            loose.append(d)
-    for d in loose:
+            loose.append((k, d))
+    for k, d in loose:
         match = []
         m = _HEX_TAIL.match(d.name)
         base, tail = (m.group(1).strip(), _hex(m.group(2))) if m else (d.name.strip(), "")
@@ -120,6 +121,8 @@ def printer_groups(devices):
             match[0].append(d)
         else:
             groups.append([d])
+            first[id(groups[-1])] = k
+    groups.sort(key=lambda g: first[id(g)])
     rank = {p: k for k, p in enumerate(ROUTE_ORDER)}
     return [sorted(g, key=lambda x: rank.get(x.protocol, len(rank))) for g in groups]
 
