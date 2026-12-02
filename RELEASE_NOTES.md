@@ -9,6 +9,30 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.13
+
+**New**
+- An arrow at the right end of the document tabs lists every open document: pick one to show it, however many are open (thanks @cloydcc-dev).
+
+**Fixed**
+- The ribbon's Find box: its up and down arrows could be cut off after the window was maximized, until it was resized again.
+
+## 1.17.13 (es)
+
+**Novedades**
+- Una flecha en el extremo derecho de las pestañas de documentos muestra la lista de todos los documentos abiertos: elija uno para verlo, por muchos que haya (gracias, @cloydcc-dev).
+
+**Correcciones**
+- El cuadro Buscar de la cinta: sus flechas de subir y bajar podían quedar cortadas después de maximizar la ventana, hasta volver a cambiar su tamaño.
+
+## 1.17.13 (it)
+
+**Novità**
+- Una freccia all'estremità destra delle schede dei documenti elenca tutti i documenti aperti: scegline uno per mostrarlo, per quanti ce ne siano (grazie, @cloydcc-dev).
+
+**Correzioni**
+- La casella Trova della barra multifunzione: le sue frecce su e giù potevano restare tagliate dopo aver ingrandito la finestra, fino al ridimensionamento successivo.
+
 ## 1.17.12
 
 **Fixed**

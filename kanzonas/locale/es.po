@@ -12111,3 +12111,6 @@ msgstr "{n} campo de formulario"
 
 msgid "{n} form fields"
 msgstr "{n} campos de formulario"
+
+msgid "Open documents: pick one to show it"
+msgstr "Documentos abiertos: elija uno para verlo"
