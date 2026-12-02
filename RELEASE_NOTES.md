@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.14
+
+**Fixed**
+- On a form made in Word, moving or editing text on a line with checkboxes could turn the boxes into the letter "q" and shift them over. The boxes stay boxes now.
+
+## 1.17.14 (es)
+
+**Correcciones**
+- En un formulario hecho en Word, mover o editar texto en una línea con casillas podía convertir las casillas en la letra "q" y desplazarlas. Ahora las casillas siguen siendo casillas.
+
+## 1.17.14 (it)
+
+**Correzioni**
+- In un modulo creato in Word, spostare o modificare il testo su una riga con caselle di controllo poteva trasformare le caselle nella lettera "q" e spostarle. Ora le caselle restano caselle.
+
 ## 1.17.13
 
 **New**
