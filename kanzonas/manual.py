@@ -2103,13 +2103,19 @@ go through the fields in the page's tab order (unless it was set otherwise with 
 page by page, top to bottom, left to right as the page is shown, also on a rotated page). The
 current field gets an orange outline; a text field opens for typing (Tab moves on, Shift+Tab
 goes back); for a checkbox, option button, dropdown, signature or initials field press
-<b>Space</b> or <b>Enter</b> to fill it in. Escape clears the outline.</li>
+<b>Space</b> or <b>Enter</b> to fill it in. Escape clears the outline. Tab goes through the
+fields with Select or the Hand even after a click on a toolbar or ribbon button.</li>
 <li><b>Highlight form fields</b> (View or Forms menu, on by default) shades every fillable field
 blue with a blue outline; required fields get a red outline. The shading is on screen only.</li>
 <li><b>Create:</b> Forms menu: text field, checkbox, option button, dropdown, signature field,
 initials field. An <b>initials field</b> works like a signature field: whoever fills in the
 form clicks it to put their saved initials there. Double-click a field (with a form tool), or
-right-click it, to open its Field properties. A field just placed is selected: <b>Delete</b> takes it away again. With the Select tool a click selects a signature or initials field (Delete takes it away) and a double-click signs it; the Hand signs with a click. Edit objects and the CAD mouse mode select a field with a click too, and a selection box (Select, Edit objects, or a CAD window or crossing box or lasso) takes the fields in it along with the rest (a CAD box or lasso lights them up as it's drawn, as it does what else it takes): Delete takes them all away. To <b>delete a field</b>, right-click it &gt;
+right-click it, to open its Field properties. A field just placed is selected: <b>Delete</b> takes it away again. With the Select tool a click selects a signature or initials field (Delete takes it away) and a double-click signs it; the Hand signs with a click. Edit objects and the CAD mouse mode select a field with a click too, and a selection box (Select, Edit objects, or a CAD window or crossing box or lasso) takes the fields in it along with the rest (a CAD box or lasso lights them up as it's drawn, as it does what else it takes): Delete takes them all away. <b>Ctrl+click</b> another field (with a form tool, Edit
+objects or the CAD mouse mode) to select it too, or to take it out of the selection; then
+<b>Align</b> and <b>Distribute</b> (Arrange) line the selected fields up. <b>Copy</b>
+(Ctrl+C) and <b>Paste</b> (Ctrl+V) make new fields of the same kinds and settings where the
+mouse is, each with a name of its own (a pasted option button joins its group); <b>Cut</b>
+(Ctrl+X) takes the fields away. To <b>delete a field</b>, right-click it &gt;
 <b>Delete field</b> (with any tool, a signature field too), or select it with a form tool and
 press Delete. On the ribbon's Forms tab, the <b>Smart forms</b>
 group has Detect fields, Field properties, Tab order and Check required (the commands below).</li>

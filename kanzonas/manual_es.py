@@ -2108,13 +2108,19 @@ recorren los campos en el orden de tabulación de la página (si no se cambió c
 página por página, de arriba abajo, de izquierda a derecha tal como se muestra la página, también en una página
 girada). El campo actual recibe un contorno naranja; un campo de texto se abre para escribir (Tab avanza, Shift+Tab
 retrocede); en una casilla de verificación, un botón de opción, una lista desplegable o un campo de firma o de iniciales, presione
-<b>Espacio</b> o <b>Enter</b> para rellenarlo. Esc borra el contorno.</li>
+<b>Espacio</b> o <b>Enter</b> para rellenarlo. Esc borra el contorno. Tab recorre los
+campos con Seleccionar o la Mano aun después de un clic en un botón de la barra de herramientas o de la cinta.</li>
 <li><b>Resaltar campos de formulario</b> (menú Ver o Formularios, activado de forma predeterminada) sombrea de azul cada campo que se puede rellenar
 con un contorno azul; los campos obligatorios reciben un contorno rojo. El sombreado solo se ve en pantalla.</li>
 <li><b>Crear:</b> menú Formularios: campo de texto, casilla de verificación, botón de opción, lista desplegable, campo de firma,
 campo de iniciales. Un <b>campo de iniciales</b> funciona como un campo de firma: quien rellena el
 formulario hace clic en él para poner allí sus iniciales guardadas. Haga doble clic en un campo (con una herramienta de
-formulario), o haga clic derecho en él, para abrir sus Propiedades del campo. Un campo recién colocado queda seleccionado: <b>Supr</b> lo vuelve a quitar. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma; la Mano firma con un clic. Editar objetos y el modo de mouse CAD también seleccionan un campo con un clic, y un recuadro de selección (Seleccionar, Editar objetos, o un recuadro de ventana o de captura CAD o un lazo) toma los campos que abarca junto con lo demás (un recuadro o lazo CAD los resalta mientras se dibuja, como lo demás que toma): Supr los quita todos. Para <b>eliminar un campo</b>, haga clic derecho en él &gt; <b>Eliminar campo</b> (con cualquier herramienta, también un campo de firma), o selecciónelo con una herramienta de formulario y presione Supr. En la pestaña Formularios de la cinta, el grupo
+formulario), o haga clic derecho en él, para abrir sus Propiedades del campo. Un campo recién colocado queda seleccionado: <b>Supr</b> lo vuelve a quitar. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma; la Mano firma con un clic. Editar objetos y el modo de mouse CAD también seleccionan un campo con un clic, y un recuadro de selección (Seleccionar, Editar objetos, o un recuadro de ventana o de captura CAD o un lazo) toma los campos que abarca junto con lo demás (un recuadro o lazo CAD los resalta mientras se dibuja, como lo demás que toma): Supr los quita todos. <b>Ctrl+clic</b> en otro campo (con una herramienta de formulario, Editar
+objetos o el modo de mouse CAD) lo selecciona también, o lo saca de la selección; luego
+<b>Alinear</b> y <b>Distribuir</b> (Organizar) alinean los campos seleccionados. <b>Copiar</b>
+(Ctrl+C) y <b>Pegar</b> (Ctrl+V) crean campos nuevos de los mismos tipos y ajustes donde está el
+puntero, cada uno con un nombre propio (un botón de opción pegado se une a su grupo); <b>Cortar</b>
+(Ctrl+X) quita los campos. Para <b>eliminar un campo</b>, haga clic derecho en él &gt; <b>Eliminar campo</b> (con cualquier herramienta, también un campo de firma), o selecciónelo con una herramienta de formulario y presione Supr. En la pestaña Formularios de la cinta, el grupo
 <b>Formularios inteligentes</b> tiene Detectar campos, Propiedades del campo, Orden de tabulación y Revisar obligatorios (los
 comandos de abajo).</li>
 <li><b>Detectar campos de formulario...</b> (menú Formularios, o clic derecho en la página con una herramienta de

@@ -12178,3 +12178,6 @@ msgstr "{n} campi modulo"
 
 msgid "Open documents: pick one to show it"
 msgstr "Documenti aperti: scegline uno per mostrarlo"
+
+msgid "{n} form field(s) pasted (Ctrl+Z undoes it)."
+msgstr "Campi modulo incollati: {n} (Ctrl+Z annulla)."

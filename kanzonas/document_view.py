@@ -3541,6 +3541,12 @@ class DocumentView(QScrollArea):
         if self.text_sel:
             QGuiApplication.clipboard().setText(self.selected_text())
             return "text"
+        fields = self.selected_fields()
+        if fields:
+            # form fields: pasted as new fields of the same kinds and settings (the owner,
+            # 2 Dec 2026: Copy took the page's content under them instead)
+            clip.put("fields", self._fields_payload(fields), "")
+            return "fields"
         items = self.selected_objects()
         texts = [it for it in items if it["kind"] == "text"]
         if self.tool in OBJECT_TOOLS and items and len(texts) == len(items) and \
@@ -4082,6 +4088,15 @@ class DocumentView(QScrollArea):
                     return "blocked"
         # (a markup cut and pasted keeps its replies and statuses: they were lost)
         what = self.copy(threads=True)
+        if what == "fields":
+            # (only the fields: what else is selected stays, as Copy took only them)
+            rev = self.revision
+            for index, xref in self.selected_fields():
+                self.then_in_same_step(rev, lambda i=index, x=xref: self.delete_field(i, x))
+            if self.revision != rev:
+                self.cad_fields = ()
+                self.clear_selection()
+            return what if self.revision != rev else "blocked"
         if what == "pagecontent":
             rev = self.revision
             self.delete_everything_selected()
@@ -4154,6 +4169,9 @@ class DocumentView(QScrollArea):
             if "xref" in made:
                 self.select_xref(index, made["xref"])
             return "image"
+        if kind == "fields":
+            del page
+            return "fields" if self.paste_fields(index, pt, payload) else None
         if kind == "pagetext":
             del page
             return "pagetext" if self.paste_page_text(index, pt, payload) else None
@@ -7280,6 +7298,12 @@ class DocumentView(QScrollArea):
         if self.obj_sel is not None and self.obj_sel[1] and index in (None, self.obj_sel[0]):
             index = self.obj_sel[0]
             out += [("object", it, None) for it in self.obj_sel[1]]
+        # form fields (selected with a box or Ctrl+click: the owner, 2 Dec 2026)
+        out = [o for o in out if not (o[0] == "markup" and o[1][1].get("kind") == "field")]
+        fields = [f for f in self.selected_fields() if index in (None, f[0])]
+        if fields:
+            index = fields[0][0]
+            out += [("field", x, None) for _i, x in fields if _i == index]
         if not out:
             return None, []
         page = self.doc[index]
@@ -7303,6 +7327,8 @@ class DocumentView(QScrollArea):
                         unit[2] |= box
                     continue
                 boxes.append((kind, key, box))
+            elif kind == "field":
+                boxes.append((kind, key, pymupdf.Rect(page.load_widget(key).rect) * rot))
             else:
                 boxes.append((kind, key, pymupdf.Rect(key["rect"]) * rot))
         # in the order they were selected (what was selected some other way, after an edit
@@ -7310,6 +7336,8 @@ class DocumentView(QScrollArea):
         self._note_picks()
 
         def when(b):
+            if b[0] == "field":
+                return float("inf")         # (in the order they were selected: kept so)
             if b[0] == "object":
                 return self._picked.get(("object", index, b[1]["n"]), float("inf"))
             keys = [k[0] for k in b[1]] if b[0] == "markups" else [b[1][0]]
@@ -7323,16 +7351,30 @@ class DocumentView(QScrollArea):
         page = self.doc[index]
         to_pdf = page.derotation_matrix
         o = pymupdf.Point(0, 0) * to_pdf
-        marks, objs = [], {}
+        marks, objs, fields = [], {}, []
         for kind, key, (dx, dy) in moves:
             d = pymupdf.Point(dx, dy) * to_pdf - o
-            if kind == "markup":
+            if kind == "field":
+                fields.append((key, d))
+            elif kind == "markup":
                 marks.append((key[0], annotations.moved(key[1], d)))
             elif kind == "markups":     # (a group: all of it by the same offset)
                 marks += [(x, annotations.moved(m, d)) for x, m in key]
             else:
                 objs[key["n"]] = (key, d)
         del page
+        if fields:
+            # (form fields: their boxes moved, in the same step as the rest)
+            keep = self.selected_fields()
+            rev = self.revision
+            self.then_in_same_step(rev, lambda: self._move_fields(index, fields))
+            if not marks and not objs:
+                self.statusMessage.emit(label)
+                self.cad_fields = tuple(keep)
+                return
+            if marks and not objs:
+                self.then_in_same_step(rev, lambda: self.commit_models(index, marks))
+                return
         if not objs:
             self.commit_models(index, marks)
             return
@@ -11998,6 +12040,92 @@ class DocumentView(QScrollArea):
                     "f_combo": "Dropdown", "f_sign": "Signature",
                     "f_initials": "Initials"}
 
+    # a form field's settings Copy keeps and Paste writes again (pymupdf.Widget attributes)
+    _FIELD_KEEP = ("field_type", "field_flags", "field_label", "border_color", "border_width",
+                   "border_dashes", "border_style", "fill_color", "text_color", "text_font",
+                   "text_fontsize", "text_maxlen", "text_format", "choice_values",
+                   "button_caption", "field_display", "script", "script_format",
+                   "script_change", "script_calc", "script_stroke")
+
+    def _fields_payload(self, fields):
+        """The selected form fields, for Copy: each one's settings and its box, its box from
+        the top left of all of them (as the page is shown) so Paste places them alike."""
+        out = []
+        for index, x in fields:
+            page = self.doc[index]
+            w = page.load_widget(x)
+            d = {k: getattr(w, k, None) for k in self._FIELD_KEEP}
+            d["name"] = w.field_name
+            d["rect"] = tuple(pymupdf.Rect(w.rect) * page.rotation_matrix)
+            d["value"] = w.field_value if w.field_type in (
+                pymupdf.PDF_WIDGET_TYPE_TEXT, pymupdf.PDF_WIDGET_TYPE_COMBOBOX,
+                pymupdf.PDF_WIDGET_TYPE_LISTBOX) else None
+            out.append(d)
+        x0 = min(d["rect"][0] for d in out)
+        y0 = min(d["rect"][1] for d in out)
+        for d in out:
+            r = d["rect"]
+            d["rect"] = (r[0] - x0, r[1] - y0, r[2] - x0, r[3] - y0)
+        return out
+
+    def paste_fields(self, index, pt, payload):
+        """Paste form fields copied with Copy: new fields of the same kinds and settings, their
+        top left where the mouse is, each with a name of its own (an option button keeps its
+        group: it's one more option in it), selected; one undo step."""
+        page = self.doc[index]
+        at = pymupdf.Point(pt) * page.rotation_matrix          # (as the page is shown)
+        to_pdf = page.derotation_matrix
+        rot = page.rotation
+        del page
+        made = []
+
+        def do():
+            pg = self.doc[index]
+            for d in payload:
+                w = pymupdf.Widget()
+                for k in self._FIELD_KEEP:
+                    if d.get(k) is not None:
+                        try:
+                            setattr(w, k, d[k])
+                        except Exception:
+                            pass    # (a setting this PyMuPDF doesn't take: left as made)
+                r = pymupdf.Rect(d["rect"]) + (at.x, at.y, at.x, at.y)
+                w.rect = (r * to_pdf).normalize()
+                if w.field_type == pymupdf.PDF_WIDGET_TYPE_RADIOBUTTON:
+                    w.field_name = d["name"]
+                    w.field_value = False
+                else:
+                    w.field_name = self._unique_name(self._field_prefix(d))
+                    if d.get("value") and w.field_type != pymupdf.PDF_WIDGET_TYPE_CHECKBOX:
+                        w.field_value = d["value"]
+                before = {x for x, *_ in pg.annot_xrefs()}
+                pg.add_widget(w)
+                new = [x for x, *_ in pg.annot_xrefs() if x not in before]
+                if rot:
+                    for x in new:
+                        self.doc.xref_set_key(x, "MK/R", str(rot))
+                        pg.load_widget(x).update()
+                made.extend(new)
+        rev = self.revision
+        self.modify(do, [index])
+        if self.revision == rev or not made:
+            return False
+        r = self.doc[index].load_widget(made[0]).rect
+        self.select_field_at(index, (r.tl + r.br) / 2)
+        self.cad_fields = tuple((index, x) for x in made)
+        self.statusMessage.emit(tr("{n} form field(s) pasted (Ctrl+Z undoes it).").format(
+            n=len(made)))
+        return True
+
+    def _field_prefix(self, d):
+        """The name a pasted field takes (Text1, Check2...), from its kind."""
+        t = d.get("field_type")
+        if t == pymupdf.PDF_WIDGET_TYPE_SIGNATURE:
+            return "Initials" if str(d.get("name", "")).startswith("Initials") else "Signature"
+        return {pymupdf.PDF_WIDGET_TYPE_TEXT: "Text", pymupdf.PDF_WIDGET_TYPE_CHECKBOX: "Check",
+                pymupdf.PDF_WIDGET_TYPE_COMBOBOX: "Dropdown",
+                pymupdf.PDF_WIDGET_TYPE_LISTBOX: "List"}.get(t, "Field")
+
     def _unique_name(self, prefix):
         names = {w.field_name for pg in self.doc for w in pg.widgets()}
         n = 1
@@ -12100,19 +12228,54 @@ class DocumentView(QScrollArea):
         if typ == "xref":
             doc.xref_set_key(int(parent.split()[0]), "V", "/Off")
 
-    def select_field_at(self, index, pt):
+    def select_field_at(self, index, pt, add=False):
+        """Select the form field at pt (add: with the fields selected already on the page,
+        Ctrl+click; a field selected already goes out). False when there's none there."""
         page = self.doc[index]
         w = self._widget_at(page, pt)
         if w is None:
             return False
+        fields = []
+        if add:
+            fields = [f for f in self.selected_fields() if f[0] == index]
+            if (index, w.xref) in fields:
+                fields.remove((index, w.xref))
+                if not fields:
+                    self.clear_selection()
+                    return True
+                w = page.load_widget(fields.pop()[1])     # (the last one left: shown selected)
         old = self.selection
         self.selection = (index, w.xref)
         self.selected_model = {"kind": "field", "rect": pymupdf.Rect(w.rect), "props": {},
                                "text": w.field_name}
+        self.cad_fields = tuple(fields + [(index, w.xref)]) if add else ()
         for i in {index, old[0] if old else index}:
             self.pages[i].update()
         self.selectionChanged.emit()
         return True
+
+    def _move_fields(self, index, fields):
+        """Move form fields' boxes: [(xref, offset in PDF points)], one step."""
+        def do():
+            pg = self.doc[index]
+            for x, d in fields:
+                w = pg.load_widget(x)
+                w.rect = pymupdf.Rect(w.rect) + (d.x, d.y, d.x, d.y)
+                w.update()
+        self.modify(do, [index])
+        if self.selected_model is not None and self.selected_model.get("kind") == "field":
+            w = self.doc[index].load_widget(self.selection[1])
+            self.selected_model = dict(self.selected_model, rect=pymupdf.Rect(w.rect))
+
+    def selected_fields(self):
+        """[(page, xref)] of the form fields selected: the one shown selected and the others a
+        selection box or Ctrl+click took."""
+        out = list(self.cad_fields)
+        sel = self.selected_field() if self.selected_model is not None and \
+            self.selected_model.get("kind") == "field" else None
+        if sel is not None and sel not in out:
+            out.append(sel)
+        return out
 
     def _commit_field(self, index, xref, model):
         def do():

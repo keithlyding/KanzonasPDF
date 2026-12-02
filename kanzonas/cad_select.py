@@ -88,7 +88,7 @@ def press(w, e, pos, pdf, outside=False):
             # a form field (a signature field...) under nothing else: selected, so Delete
             # takes it away (the owner, 1 Dec 2026: "Even with cad mouse, I couldn't")
             v.clear_object_selection()
-            v.select_field_at(w.index, pdf)
+            v.select_field_at(w.index, pdf, add=True)      # (CAD: clicks add)
             w._cad_down = {"ignore": True}
             return
     w._cad_down = {"start": pos, "pts": [pos], "dir": 0, "mode": None, "now": None,

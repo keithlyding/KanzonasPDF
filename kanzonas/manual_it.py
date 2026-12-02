@@ -2090,13 +2090,19 @@ scorrono i campi nell'ordine di tabulazione della pagina (se non è stato cambia
 pagina dopo pagina, dall'alto in basso, da sinistra a destra come viene mostrata la pagina, anche su una pagina ruotata). Il
 campo corrente riceve un contorno arancione; un campo di testo si apre per la digitazione (Tab va avanti, Shift+Tab
 torna indietro); per una casella di controllo, un pulsante di opzione, un elenco a discesa, un campo firma o un campo sigla premi
-<b>Spazio</b> o <b>Invio</b> per compilarlo. Esc toglie il contorno.</li>
+<b>Spazio</b> o <b>Invio</b> per compilarlo. Esc toglie il contorno. Tab scorre i campi con
+Seleziona o la Mano anche dopo un clic su un pulsante della barra degli strumenti o della barra multifunzione.</li>
 <li><b>Evidenzia campi modulo</b> (menu Visualizza o Moduli, attivo per impostazione predefinita) ombreggia di blu ogni campo compilabile
 con un contorno blu; i campi obbligatori ricevono un contorno rosso. L'ombreggiatura è solo sullo schermo.</li>
 <li><b>Creare:</b> menu Moduli: campo di testo, casella di controllo, pulsante di opzione, elenco a discesa, campo firma,
 campo sigla. Un <b>campo sigla</b> funziona come un campo firma: chi compila il
 modulo ci fa clic per apporvi la propria sigla salvata. Fai doppio clic su un campo (con uno strumento modulo), oppure
-fai clic su di esso con il tasto destro, per aprire le sue Proprietà campo. Un campo appena inserito resta selezionato: <b>Canc</b> lo toglie di nuovo. Con lo strumento Seleziona un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma; la Mano firma con un clic. Anche Modifica oggetti e la modalità mouse CAD selezionano un campo con un clic, e un riquadro di selezione (Seleziona, Modifica oggetti, o un riquadro finestra o interseca CAD o un lazo) prende i campi che contiene insieme al resto (un riquadro o lazo CAD li evidenzia mentre lo disegni, come il resto che prende): Canc li toglie tutti. Per <b>eliminare un campo</b>, fai clic su di esso con il tasto destro &gt; <b>Elimina campo</b> (con qualsiasi strumento, anche un campo firma), oppure selezionalo con uno strumento modulo e premi Canc. Nella scheda Moduli della barra multifunzione, il gruppo <b>Moduli intelligenti</b>
+fai clic su di esso con il tasto destro, per aprire le sue Proprietà campo. Un campo appena inserito resta selezionato: <b>Canc</b> lo toglie di nuovo. Con lo strumento Seleziona un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma; la Mano firma con un clic. Anche Modifica oggetti e la modalità mouse CAD selezionano un campo con un clic, e un riquadro di selezione (Seleziona, Modifica oggetti, o un riquadro finestra o interseca CAD o un lazo) prende i campi che contiene insieme al resto (un riquadro o lazo CAD li evidenzia mentre lo disegni, come il resto che prende): Canc li toglie tutti. <b>Ctrl+clic</b> su un altro campo (con uno strumento modulo, Modifica
+oggetti o la modalità mouse CAD) seleziona anche quello, o lo toglie dalla selezione; poi
+<b>Allinea</b> e <b>Distribuisci</b> (Disponi) allineano i campi selezionati. <b>Copia</b>
+(Ctrl+C) e <b>Incolla</b> (Ctrl+V) creano campi nuovi degli stessi tipi e impostazioni dove si trova il
+puntatore, ognuno con un nome suo (un pulsante di opzione incollato entra nel suo gruppo); <b>Taglia</b>
+(Ctrl+X) toglie i campi. Per <b>eliminare un campo</b>, fai clic su di esso con il tasto destro &gt; <b>Elimina campo</b> (con qualsiasi strumento, anche un campo firma), oppure selezionalo con uno strumento modulo e premi Canc. Nella scheda Moduli della barra multifunzione, il gruppo <b>Moduli intelligenti</b>
 contiene Rileva campi, Proprietà campo, Ordine di tabulazione e Verifica obbligatori (i comandi descritti sotto).</li>
 <li><b>Rileva campi modulo...</b> (menu Moduli, o clic con il tasto destro sulla pagina con uno strumento modulo) trova
 dove vanno i campi in un modulo piatto: un PDF senza campi, o uno scansionato dopo Riconosci testo

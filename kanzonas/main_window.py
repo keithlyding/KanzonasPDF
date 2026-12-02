@@ -3291,6 +3291,18 @@ class MainWindow(QMainWindow):
                 v.setFocus()
                 v.keyPressEvent(e)
                 return True
+        if t == QEvent.KeyPress and e.key() in (Qt.Key_Tab, Qt.Key_Backtab) and \
+                not e.modifiers() & ~Qt.ShiftModifier and self.isActiveWindow() and \
+                self._escape_goes_to_page():
+            # after a toolbar button or a ribbon tab took the keyboard focus, Tab still goes
+            # through the form's fields (Hand and Select) and Space fills a checkbox, as if the
+            # page had focus (the owner, 2 Dec 2026: Tab went through the ribbon's buttons)
+            v = self.view()
+            if v is not None and v.tool in ("hand", "select") and \
+                    v.next_field(back=e.key() == Qt.Key_Backtab or
+                                 bool(e.modifiers() & Qt.ShiftModifier)):
+                v.setFocus()
+                return True
         if t in (QEvent.ShortcutOverride, QEvent.KeyPress) and self.cad_typing(obj, e):
             if t == QEvent.ShortcutOverride:
                 e.accept()              # not a shortcut: the letter goes to the command line

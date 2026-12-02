@@ -12114,3 +12114,6 @@ msgstr "{n} campos de formulario"
 
 msgid "Open documents: pick one to show it"
 msgstr "Documentos abiertos: elija uno para verlo"
+
+msgid "{n} form field(s) pasted (Ctrl+Z undoes it)."
+msgstr "Se pegaron {n} campo(s) de formulario (Ctrl+Z lo deshace)."
