@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pymupdf  # noqa: E402
-from PySide6.QtCore import QPoint, Qt  # noqa: E402
+from PySide6.QtCore import QPoint, QPointF, Qt  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
@@ -189,14 +189,16 @@ class MovedText(Fixture):
         # (where the drag has it, snapped or not)
         ed = self.pw._obj_edit
         moved = ed["preview"].topLeft() - ed["bounds_rect"].topLeft()
-        mx, my = round(moved.x()), round(moved.y())
+        my = round(moved.y())
         self.assertGreater(my, 40)
-        # nothing left where it was (the selection outline moved with it), the words at
-        # the new spot
+        # nothing left where it was (the selection outline moved with it), the words where
+        # the drag has them (anywhere in the box they're shown in: earlier tests' zoom or
+        # snapping settings move them a little)
         self.assertFalse(any(dark(img, x0 + k, y0 + d) for k in range(0, 200)
                              for d in (-6, -3, 0)))
-        self.assertTrue(any(dark(img, x0 + mx + k, y0 + my + d) for k in range(0, 40)
-                            for d in (-6, -3, 0)))
+        box = ed["preview"].translated(QPointF(self.pw.mapTo(self.w, QPoint(0, 0)))).toRect()
+        self.assertTrue(any(dark(img, x, y) for x in range(box.left() + 2, box.right() - 2)
+                            for y in range(box.top() + 2, box.bottom() - 2, 2)))
         QTest.mouseRelease(self.pw, Qt.LeftButton, Qt.NoModifier, start + QPoint(dx, dy))
         pump(20)
         line = [s for s in self.spans() if s["text"].startswith("Existing")]

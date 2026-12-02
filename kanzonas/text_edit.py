@@ -1138,10 +1138,32 @@ def refuse_with_marks(page, deleting=False):
                             "editing its text."))
 
 
+# Wingdings' symbols as the PDF's text reads them (Word writes a checkbox as a Wingdings "q")
+# and the Unicode symbols they are, for writing them when no Wingdings can (issue: the owner,
+# 2 Dec 2026: boxes turned into "q" when a line of a Word form was rewritten)
+WINGDINGS = {"q": "\u2751", "r": "\u2752", "o": "\u25a1", "n": "\u25a0", "l": "\u25cf",
+             "m": "\u274d", "u": "\u25c6", "v": "\u2756", "\u00a7": "\u25aa", "\u00a8": "\u25fb",
+             "\u00fc": "\u2713", "\u00fb": "\u2717", "\u00fe": "\u2611", "\u00fd": "\u2612",
+             "\u00d8": "\u27a2", "x": "\u2612"}
+
+
+def _dingbats(span):
+    """The span is in a symbol font that writes its symbols under letters' codes."""
+    return _norm(span.get("font", "")).startswith(("wingdings", "webdings"))
+
+
 def _font_for(page, span, text):
     """(font for writing text like span, text): the span's own font when it can, otherwise
     the closest one; look-alikes replace symbols few fonts have (minus sign, diameter,
     invisible spaces, ligatures...). Raises ValueError when nothing can write it."""
+    if _dingbats(span):
+        # Wingdings' own symbols sit under U+F000 + the letter's code (its symbol table):
+        # the installed (or embedded) Wingdings writes them so; else their Unicode symbols
+        shifted = "".join(chr(0xF000 + ord(c)) if 0x20 < ord(c) < 0x100 else c for c in text)
+        try:
+            return _pick_font(page, span, shifted), shifted
+        except LookupError:
+            text = "".join(WINGDINGS.get(c, c) for c in text)
     try:
         return _pick_font(page, span, text), text
     except LookupError:
