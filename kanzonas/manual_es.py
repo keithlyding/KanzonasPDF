@@ -80,7 +80,7 @@ en blanco crea un PDF nuevo de la misma manera, e Insertar páginas desde archiv
 los archivos que elija. Cuando los archivos incluyen imágenes, Insertar páginas desde archivo ofrece <b>Hacer las imágenes
 buscables (reconocer texto, OCR)</b>, como Crear PDF desde imágenes (la misma opción, recordada): las páginas hechas a partir
 de imágenes reconocen su texto una vez insertadas.</li>
-<li><b>Guardar:</b> Ctrl+S. <b>Guardar como:</b> Ctrl+Shift+S. (Para una copia de archivo, vea
+<li><b>Guardar:</b> Ctrl+S (atenuado mientras no hay nada que guardar: ningún cambio desde la última vez que se guardó). <b>Guardar como:</b> Ctrl+Shift+S. (Para una copia de archivo, vea
 Guardar como PDF/A en Herramientas de documento.) Guardar como un archivo que está abierto en otra
 pestaña reemplaza ese archivo y cierra esa pestaña (y pregunta antes si tiene cambios sin guardar); lo mismo ocurre
 con Extraer páginas, Combinar archivos y las copias que guardan Comprimir, Sello de tiempo y la firma digital,

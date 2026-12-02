@@ -88,7 +88,7 @@ page starts a new PDF the same way, and Insert pages from file makes a new, unsa
 the files you choose. When the files include pictures, Insert pages from file offers <b>Make the
 pictures searchable (recognize text, OCR)</b>, as Create PDF from images does (the same choice,
 remembered): the pages made from pictures get their text recognized once they're in.</li>
-<li><b>Save:</b> Ctrl+S. <b>Save as:</b> Ctrl+Shift+S. (For an archival copy, see Save as PDF/A
+<li><b>Save:</b> Ctrl+S (grayed out while there's nothing to save: no changes since the last save). <b>Save as:</b> Ctrl+Shift+S. (For an archival copy, see Save as PDF/A
 in Document tools.) Saving as a file that's open in another
 tab replaces that file and closes that tab (asking first if it has unsaved changes); the same goes
 for Extract pages, Combine files and the copies saved by Compress, Timestamp and digital signing,
