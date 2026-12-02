@@ -12169,3 +12169,9 @@ msgstr "Punta nella direzione in cui deve andare, poi digita la distanza come nu
 
 msgid "Move to where the text ends, click there (Escape or a right-click cancels)"
 msgstr "Sposta il mouse fin dove finisce il testo e fai clic lì (Esc o un clic destro annulla)"
+
+msgid "{n} form field"
+msgstr "{n} campo modulo"
+
+msgid "{n} form fields"
+msgstr "{n} campi modulo"

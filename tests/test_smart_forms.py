@@ -1211,3 +1211,25 @@ class JustPlaced(Quiet):
             self.assertIsNotNone(v.selected_field(), cad)
             QTest.keyClick(v, Qt.Key_Delete)
             self.assertEqual(list(v.doc[0].widgets()), [], cad)
+
+    def test_a_cad_box_takes_form_fields_and_delete_removes_them(self):
+        # (the owner: "Cad mouse rectangle lassos do not select the signature form field")
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        from kanzonas import cad_select
+        from kanzonas.page_objects import Box
+        for crossing in (False, True):
+            v = self.open(lambda d: d.new_page(), name="b%d.pdf" % crossing)
+            v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+            v.create_field(0, "f_sign", pymupdf.Point(100, 200), pymupdf.Point(250, 240), False)
+            v.clear_selection()
+            v.set_tool("editobjects")
+            v.cad_select = True
+            box = pymupdf.Rect(150, 50, 400, 300) if crossing else pymupdf.Rect(80, 80, 300, 260)
+            cad_select.pick(v.pages[0], Box(box), crossing, False)
+            self.assertEqual(len(v.cad_fields), 2, crossing)
+            self.assertIsNotNone(v.selected_field())
+            QTest.keyClick(v, Qt.Key_Delete)
+            self.assertEqual(list(v.doc[0].widgets()), [], crossing)
+            v.undo()                                    # (one step brings both back)
+            self.assertEqual(len(list(v.doc[0].widgets())), 2, crossing)

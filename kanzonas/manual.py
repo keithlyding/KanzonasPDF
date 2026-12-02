@@ -2108,7 +2108,7 @@ blue with a blue outline; required fields get a red outline. The shading is on s
 <li><b>Create:</b> Forms menu: text field, checkbox, option button, dropdown, signature field,
 initials field. An <b>initials field</b> works like a signature field: whoever fills in the
 form clicks it to put their saved initials there. Double-click a field (with a form tool), or
-right-click it, to open its Field properties. A field just placed is selected: <b>Delete</b> takes it away again. With the Select tool a click selects a signature or initials field (Delete takes it away) and a double-click signs it; the Hand signs with a click. Edit objects and the CAD mouse mode select a field with a click too. To <b>delete a field</b>, right-click it &gt;
+right-click it, to open its Field properties. A field just placed is selected: <b>Delete</b> takes it away again. With the Select tool a click selects a signature or initials field (Delete takes it away) and a double-click signs it; the Hand signs with a click. Edit objects and the CAD mouse mode select a field with a click too, and a CAD window or crossing box (or lasso) takes the fields in it along with the rest: Delete takes them all away. To <b>delete a field</b>, right-click it &gt;
 <b>Delete field</b> (with any tool, a signature field too), or select it with a form tool and
 press Delete. On the ribbon's Forms tab, the <b>Smart forms</b>
 group has Detect fields, Field properties, Tab order and Check required (the commands below).</li>

@@ -6788,6 +6788,23 @@ class DocumentView(QScrollArea):
                     found.append(an.xref)
         return found
 
+    def cad_fields_in(self, index, region, crossing=False):
+        """The form fields (xrefs) a CAD region takes: entirely inside a window, touched by a
+        crossing one (a signature field placed on a drawing, the owner, 1 Dec 2026)."""
+        from .page_objects import Box, overlap
+        found = []
+        for w in self.doc[index].widgets():
+            r = pymupdf.Rect(w.rect)
+            if not overlap(r + (-1, -1, 1, 1), region.bounds):
+                continue
+            corners = [(r.x0, r.y0), (r.x1, r.y0), (r.x1, r.y1), (r.x0, r.y1), (r.x0, r.y0)]
+            if region.contains_rect(r) if isinstance(region, Box) else \
+                    region.contains_lines([corners]):
+                found.append(w.xref)
+            elif crossing:
+                found.append(w.xref)
+        return found
+
     def cad_preview(self, index, region, crossing=False, limit=3000):
         """What a CAD region would take if finished now, for the live highlight while it's
         drawn: (outlines [[Point...]], text rects) in page coordinates, at most limit
@@ -6902,7 +6919,10 @@ class DocumentView(QScrollArea):
         except Exception:
             return False
 
+    cad_fields = ()         # form fields a CAD box or lasso took: (page, xref)
+
     def clear_selection(self):
+        self.cad_fields = ()
         if self.selection is None:
             return
         old = self.selection
@@ -9896,7 +9916,10 @@ class DocumentView(QScrollArea):
             if self.revision == rev:
                 return                  # (asked about removing text, and canceled)
         if self.selection is not None:
+            fields = [f for f in self.cad_fields if f != self.selection]
             self.then_in_same_step(rev, self.delete_selected)
+            for index, xref in fields:     # (the other fields a CAD box took)
+                self.then_in_same_step(rev, lambda i=index, x=xref: self.delete_field(i, x))
 
     def delete_objects(self):
         from . import page_objects
