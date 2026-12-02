@@ -2187,6 +2187,11 @@ class PageWidget(QWidget):
             if self.view.tool == "edittext":
                 found = [it for it in found if it["kind"] == "text"]    # (Edit text: text)
             self.view.select_objects(self.index, found, add=ed.get("add", False))
+            if self.view.tool == "editobjects":
+                # (and the form fields inside it: Delete takes them away too)
+                self.view.take_fields(self.index, [w.xref for w in self.view.doc[self.index]
+                                                   .widgets() if box.contains(w.rect)],
+                                      add=ed.get("add", False))
             return
         if ed["mode"] == "move" and ed["preview"] is not None and \
                 self._dropped_elsewhere(e, ed["start"]):

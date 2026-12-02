@@ -581,15 +581,10 @@ def pick(w, region, crossing, remove):
         v._set_selection(w.index, mine + [x for x in marks if x not in mine])
     # form fields: one shown selected when nothing else is, all of them gone with Delete
     fields = v.cad_fields_in(w.index, region, crossing)
-    had = [f for f in v.cad_fields if f[0] == w.index]
     if remove:
-        keep = [f for f in had if f[1] not in fields]
+        v.cad_fields = tuple(f for f in v.cad_fields if f[0] != w.index or f[1] not in fields)
     else:
-        keep = had + [(w.index, x) for x in fields if (w.index, x) not in had]
-    if keep and v.selection is None and v.obj_sel is None:
-        r = v.doc[w.index].load_widget(keep[0][1]).rect
-        v.select_field_at(w.index, pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))
-    v.cad_fields = tuple(keep)
+        v.take_fields(w.index, fields, add=True)
     say(v)
 
 

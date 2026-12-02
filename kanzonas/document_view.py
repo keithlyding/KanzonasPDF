@@ -6884,7 +6884,20 @@ class DocumentView(QScrollArea):
             found = self.selected_xrefs() + [x for x in found if x not in self.selected_xrefs()]
         if found:
             self._set_selection(index, found)
-        return len(found)
+        fields = [w.xref for w in page.widgets() if box.contains(w.rect)]
+        self.take_fields(index, fields, add)
+        return len(found) + len(fields)
+
+    def take_fields(self, index, xrefs, add=False):
+        """Form fields a selection box took (with Select or Edit objects, the owner, 1 Dec
+        2026: a box didn't take a signature field): kept in cad_fields, the first one shown
+        selected when nothing else is; Delete takes them all away."""
+        had = [f for f in self.cad_fields if f[0] == index] if add else []
+        keep = had + [(index, x) for x in xrefs if (index, x) not in had]
+        if keep and self.selection is None and self.obj_sel is None:
+            r = self.doc[index].load_widget(keep[0][1]).rect
+            self.select_field_at(index, pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))
+        self.cad_fields = tuple(keep)
 
     def reveal(self, index, xref):
         """Scroll to an annotation and select it (used by the markups list). A locked one
@@ -9909,6 +9922,7 @@ class DocumentView(QScrollArea):
         """Delete what is selected: the drawing's objects and the markups (CAD mode selects
         both at once), as one undo step."""
         rev = self.revision
+        fields = list(self.cad_fields)      # (form fields a selection box took)
         if self.obj_sel is not None:
             if self.selection is not None and self._both_refused():
                 return
@@ -9916,10 +9930,10 @@ class DocumentView(QScrollArea):
             if self.revision == rev:
                 return                  # (asked about removing text, and canceled)
         if self.selection is not None:
-            fields = [f for f in self.cad_fields if f != self.selection]
+            fields = [f for f in fields if f != self.selection]
             self.then_in_same_step(rev, self.delete_selected)
-            for index, xref in fields:     # (the other fields a CAD box took)
-                self.then_in_same_step(rev, lambda i=index, x=xref: self.delete_field(i, x))
+        for index, xref in fields:
+            self.then_in_same_step(rev, lambda i=index, x=xref: self.delete_field(i, x))
 
     def delete_objects(self):
         from . import page_objects

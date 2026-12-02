@@ -1233,3 +1233,25 @@ class JustPlaced(Quiet):
             self.assertEqual(list(v.doc[0].widgets()), [], crossing)
             v.undo()                                    # (one step brings both back)
             self.assertEqual(len(list(v.doc[0].widgets())), 2, crossing)
+
+    def test_select_and_edit_objects_boxes_take_form_fields(self):
+        # (the owner: "Neither does regular lasso select")
+        from PySide6.QtCore import QPoint, Qt
+        from PySide6.QtTest import QTest
+        for tool in ("select", "editobjects"):
+            v = self.open(lambda d: d.new_page(), name="s%s.pdf" % tool)
+            v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+            v.create_field(0, "f_sign", pymupdf.Point(100, 200), pymupdf.Point(250, 240), False)
+            v.clear_selection()
+            v.set_tool(tool)
+            v.cad_select = False
+            pw = v.pages[0]
+            a = pw.to_screen(pymupdf.Rect(60, 60, 60, 60)).topLeft().toPoint()
+            b = pw.to_screen(pymupdf.Rect(320, 300, 320, 300)).topLeft().toPoint()
+            QTest.mousePress(pw, Qt.LeftButton, Qt.NoModifier, a)
+            for k in range(1, 6):
+                QTest.mouseMove(pw, a + (b - a) * k / 5)
+            QTest.mouseRelease(pw, Qt.LeftButton, Qt.NoModifier, b)
+            self.assertEqual(len(v.cad_fields), 2, tool)
+            QTest.keyClick(v, Qt.Key_Delete)
+            self.assertEqual(list(v.doc[0].widgets()), [], tool)

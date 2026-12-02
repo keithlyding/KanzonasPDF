@@ -12,17 +12,17 @@ see the English.
 ## 1.17.11
 
 **Fixed**
-- In the CAD mouse mode, a window or crossing box (or lasso) now takes the form fields in it, a signature field too, and Delete takes them away with the rest.
+- A selection box now takes the form fields in it, a signature field too, and Delete takes them away with the rest: with Select, with Edit objects, and in the CAD mouse mode (window or crossing box, or lasso).
 
 ## 1.17.11 (es)
 
 **Correcciones**
-- En el modo de mouse CAD, un recuadro de ventana o de captura (o un lazo) ahora toma los campos de formulario que abarca, también un campo de firma, y Supr los quita junto con lo demás.
+- Un recuadro de selección ahora toma los campos de formulario que abarca, también un campo de firma, y Supr los quita junto con lo demás: con Seleccionar, con Editar objetos y en el modo de mouse CAD (recuadro de ventana o de captura, o lazo).
 
 ## 1.17.11 (it)
 
 **Correzioni**
-- Nella modalità mouse CAD, un riquadro finestra o interseca (o un lazo) ora prende i campi modulo che contiene, anche un campo firma, e Canc li toglie insieme al resto.
+- Un riquadro di selezione ora prende i campi modulo che contiene, anche un campo firma, e Canc li toglie insieme al resto: con Seleziona, con Modifica oggetti e nella modalità mouse CAD (riquadro finestra o interseca, o lazo).
 
 ## 1.17.10
 
