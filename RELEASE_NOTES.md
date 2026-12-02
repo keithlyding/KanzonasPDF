@@ -9,6 +9,33 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.15
+
+**New**
+- Form fields: Ctrl+click selects more than one, and Align and Distribute line them up.
+- Copy and Paste work on form fields: Paste makes new fields of the same kind and settings where the mouse is (before, Copy took the page's content under the field instead). Cut removes them.
+
+**Fixed**
+- Tab goes through a form's fields with the Hand or Select even after a click on a toolbar or ribbon button, and Space ticks the checkbox it reaches.
+
+## 1.17.15 (es)
+
+**Novedades**
+- Campos de formulario: Ctrl+clic selecciona más de uno, y Alinear y Distribuir los alinean.
+- Copiar y Pegar funcionan con los campos de formulario: Pegar crea campos nuevos del mismo tipo y con los mismos ajustes donde está el puntero (antes, Copiar tomaba el contenido de la página bajo el campo). Cortar los quita.
+
+**Correcciones**
+- Tab recorre los campos de un formulario con la Mano o Seleccionar aun después de un clic en un botón de la barra de herramientas o de la cinta, y Espacio marca la casilla a la que llega.
+
+## 1.17.15 (it)
+
+**Novità**
+- Campi modulo: Ctrl+clic ne seleziona più di uno, e Allinea e Distribuisci li allineano.
+- Copia e Incolla funzionano sui campi modulo: Incolla crea campi nuovi dello stesso tipo e con le stesse impostazioni dove si trova il puntatore (prima Copia prendeva il contenuto della pagina sotto il campo). Taglia li toglie.
+
+**Correzioni**
+- Tab scorre i campi di un modulo con la Mano o Seleziona anche dopo un clic su un pulsante della barra degli strumenti o della barra multifunzione, e Spazio spunta la casella raggiunta.
+
 ## 1.17.14
 
 **Fixed**
