@@ -1987,9 +1987,13 @@ in seguito: Impostazioni di Sistema &gt; Privacy e sicurezza &gt; Rete locale).<
 </ul>
 <p>Per scansionare:</p>
 <ul>
-<li>La finestra elenca gli scanner trovati, ognuno con il modo in cui viene raggiunto (eSCL, WSD, WIA o
-SANE) e il suo indirizzo; una stampante trovata in più modi compare una volta per ciascuno. Scegline uno; l'ultimo
-scanner usato è elencato e già scelto per te. <b>Aggiorna</b> cerca di nuovo.</li>
+<li>La finestra elenca una volta ogni stampante e scanner trovati, con il loro indirizzo. Accanto a
+uno trovato in più modi, un elenco a discesa mostra i modi per raggiungerlo: Rete: AirScan (eSCL),
+Rete: Windows (WSD), Driver di Windows (WIA), Driver di Linux (SANE). <b>(consigliato)</b> indica
+il migliore: il modo usato dalla sua ultima scansione, altrimenti AirScan, poi WSD, poi il
+driver. Se un modo non funziona, scegline un altro lì (lo dice anche un errore). Una stampante
+trovata in un solo modo mostra quel modo. Scegline uno; l'ultimo scanner usato è elencato e già
+scelto per te. <b>Aggiorna</b> cerca di nuovo.</li>
 <li><b>Aggiungi per indirizzo...</b>: quando la stampante non viene trovata (le reti Wi-Fi ospiti, alcuni router e
 le sottoreti diverse bloccano il rilevamento), digita il suo indirizzo IP, mostrato sul suo pannello o nel rapporto
 di configurazione di rete (per esempio 192.168.1.20). KanzonasPDF prova prima eSCL, poi WSD.</li>
@@ -1998,7 +2002,9 @@ quando lo scanner li ha), il <b>Colore</b> (Colore, Scala di grigi, Bianco e ner
 la <b>Risoluzione</b> (quelle offerte dallo scanner; 300 dpi va bene per documenti e OCR) e le <b>Dimensioni
 pagina</b> (Letter, Legal, A4 o la più grande consentita dallo scanner). Vengono ricordate per la volta
 successiva.</li>
-<li>Fai clic su <b>Scansiona</b>. La finestra mostra l'avanzamento, e <b>Annulla</b> lo interrompe. Dall'alimentatore
+<li>Fai clic su <b>Scansiona</b>. La finestra mostra l'avanzamento (dopo qualche secondo su una pagina, anche da quanto tempo
+dura: una pagina a 600 dpi a colori può richiedere qualche minuto), e <b>Annulla</b> lo
+interrompe. Dall'alimentatore
 documenti viene scansionata ogni pagina presente. Poi <b>Scansiona altre pagine</b> ne aggiunge altre (metti la
 pagina successiva sul vetro, o la pila successiva nell'alimentatore), e <b>Fatto</b> le mette tutte in un
 PDF.</li>

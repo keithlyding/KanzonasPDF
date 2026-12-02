@@ -1998,10 +1998,13 @@ escaneo pide permitir que KanzonasPDF encuentre dispositivos en su red local: el
 </ul>
 <p>Para escanear:</p>
 <ul>
-<li>La ventana muestra los escáneres que encontró, cada uno con la forma de llegar a él (eSCL,
-WSD, WIA o SANE) y su dirección; una impresora encontrada de varias formas aparece una vez por
-cada una. Elija uno; el último escáner usado aparece y queda elegido. <b>Actualizar</b> busca
-de nuevo.</li>
+<li>La ventana muestra una vez cada impresora y escáner que encontró, con su dirección. Junto a
+uno encontrado de varias formas, una lista desplegable muestra las formas de llegar a él: Red:
+AirScan (eSCL), Red: Windows (WSD), Controlador de Windows (WIA), Controlador de Linux (SANE).
+<b>(recomendado)</b> marca la mejor: la forma por la que pasó su último escaneo; si no, AirScan,
+luego WSD y luego el controlador. Si una forma no funciona, elija otra allí (un error también
+lo dice). Una impresora encontrada de una sola forma muestra esa forma. Elija uno; el último
+escáner usado aparece y queda elegido. <b>Actualizar</b> busca de nuevo.</li>
 <li><b>Agregar por dirección...</b>: cuando su impresora no aparece (el Wi-Fi de invitados,
 algunos routers y las subredes distintas bloquean la búsqueda), escriba su dirección IP, que se
 ve en su panel o en su informe de configuración de red (por ejemplo 192.168.1.20). KanzonasPDF
@@ -2011,7 +2014,8 @@ documentos, ambas caras, si el escáner los tiene), el <b>Color</b> (Color, Esca
 Blanco y negro), la <b>Resolución</b> (la que ofrece el escáner; 300 ppp va bien para
 documentos y para el OCR) y el <b>Tamaño de página</b> (Carta, Oficio, A4 o lo más grande que
 permita el escáner). Se recuerdan para la próxima vez.</li>
-<li>Haga clic en <b>Escanear</b>. La ventana muestra el avance y <b>Cancelar</b> lo detiene.
+<li>Haga clic en <b>Escanear</b>. La ventana muestra el avance (tras unos segundos en una página, también cuánto tiempo
+lleva: una página a 600 ppp en color puede tardar unos minutos) y <b>Cancelar</b> lo detiene.
 Desde el alimentador de documentos se escanean todas las páginas que tenga. Luego <b>Escanear
 más páginas</b> agrega más (ponga la página siguiente en el vidrio, o el siguiente montón en el
 alimentador) y <b>Listo</b> las pone todas en un PDF.</li>

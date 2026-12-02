@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QBuffer, QByteArray, QIODevice  # noqa: E402
+from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt  # noqa: E402
 from PySide6.QtGui import QColor, QImage  # noqa: E402
 from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
@@ -1116,7 +1116,7 @@ class ScanWindow(unittest.TestCase):
     def test_scanned_pages_become_a_new_document(self):
         dlg = self.dialog()
         self.assertEqual(dlg.list.count(), 1)
-        self.assertIn("eSCL", dlg.list.item(0).text())
+        self.assertIn("eSCL", dlg.list.item(0).data(Qt.AccessibleTextRole))
         self.assertEqual([dlg.source.itemData(i) for i in range(dlg.source.count())],
                          ["platen", "feeder"])
         self.assertEqual(dlg.dpi.currentData(), 100)          # remembered

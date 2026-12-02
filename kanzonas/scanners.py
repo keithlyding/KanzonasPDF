@@ -76,6 +76,70 @@ def discover(cancel=None, log=None, window=2.5):
     return out, printers
 
 
+ROUTE_ORDER = ("escl", "wsd", "wia", "sane")     # the usual best way first
+
+_HEX_TAIL = re.compile(r"^(.*?)\s*\(((?:[0-9A-Fa-f]{2}[:-]?){3,6})\)\s*$")
+
+
+def _hex(text):
+    return re.sub(r"[^0-9A-F]", "", text.upper())
+
+
+def printer_groups(devices):
+    """[[Device]]: the ways to the same printer together (each group's best way first, in
+    ROUTE_ORDER), groups in the order their first way was found. Network ways go together by
+    IP address. A way with no address (Windows' WIA, SANE) joins a printer only when exactly
+    one matches it: by the hardware address Windows puts after the name ("Dell Color MFP
+    E525w (0D:C7:21)", which a WSD name such as DELL0DC721 also holds), by the same name, or
+    (SANE) by the IP address in its device name; otherwise it stays a row of its own, as two
+    printers of one model mustn't become one."""
+    groups, by_host = [], {}
+    loose, first = [], {}           # first: id(group) -> where its first way was found
+    for k, d in enumerate(devices):
+        if d.host:
+            if d.host not in by_host:
+                by_host[d.host] = []
+                groups.append(by_host[d.host])
+                first[id(by_host[d.host])] = k
+            by_host[d.host].append(d)
+        else:
+            loose.append((k, d))
+    for k, d in loose:
+        match = []
+        m = _HEX_TAIL.match(d.name)
+        base, tail = (m.group(1).strip(), _hex(m.group(2))) if m else (d.name.strip(), "")
+        if tail:
+            match = [g for g in groups if g and g[0].host and
+                     any(tail in _hex(x.name) or tail in _hex(x.address) for x in g)]
+        if not match:
+            match = [g for g in groups if g and g[0].host and
+                     any(x.name.strip().lower() == base.lower() for x in g)]
+        if not match and d.protocol == "sane":
+            match = [g for g in groups if g and g[0].host and
+                     re.search(r"(?<![\d.])" + re.escape(g[0].host) + r"(?![\d])", d.address)]
+        if len(match) == 1:
+            match[0].append(d)
+        else:
+            groups.append([d])
+            first[id(groups[-1])] = k
+    groups.sort(key=lambda g: first[id(g)])
+    rank = {p: k for k, p in enumerate(ROUTE_ORDER)}
+    return [sorted(g, key=lambda x: rank.get(x.protocol, len(rank))) for g in groups]
+
+
+def group_id(group):
+    """What a printer is remembered by: its IP address, else its one way's key."""
+    host = next((d.host for d in group if d.host), "")
+    return "host " + host if host else group[0].key()
+
+
+def route_label(protocol):
+    """A way to a printer, in words (the Scan window's dropdown)."""
+    return {"escl": tr("Network: AirScan (eSCL)"), "wsd": tr("Network: Windows (WSD)"),
+            "wia": tr("Windows driver (WIA)"), "sane": tr("Linux driver (SANE)")}.get(
+                protocol, protocol)
+
+
 def parse_address(text):
     """(host, eSCL URL typed or None) of what was typed: an IP address, a host name, or a
     URL."""

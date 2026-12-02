@@ -2000,9 +2000,13 @@ later: System Settings &gt; Privacy &amp; Security &gt; Local Network).</li>
 </ul>
 <p>To scan:</p>
 <ul>
-<li>The window lists the scanners it found, each with how it's reached (eSCL, WSD, WIA or
-SANE) and its address; a printer found more than one way is listed for each. Pick one; the last
-scanner used is listed and picked for you. <b>Refresh</b> looks again.</li>
+<li>The window lists each printer and scanner it found once, with its address. Beside one found
+more than one way, a dropdown lists the ways to reach it: Network: AirScan (eSCL), Network:
+Windows (WSD), Windows driver (WIA), Linux driver (SANE). <b>(recommended)</b> marks the best
+one: the way its last scan went through, else AirScan, then WSD, then the driver. If one way
+doesn't work, pick another there (an error says so too). A printer found one way shows that
+way instead. Pick one; the last scanner used is listed and picked for you. <b>Refresh</b> looks
+again.</li>
 <li><b>Add by address...</b>: when your printer isn't found (guest Wi-Fi, some routers and
 different subnets block discovery), type its IP address, shown on its panel or in its network
 configuration report (for example 192.168.1.20). KanzonasPDF tries eSCL first, then WSD.</li>
@@ -2011,7 +2015,9 @@ when the scanner has them), <b>Color</b> (Color, Grayscale, Black and white),
 <b>Resolution</b> (what the scanner offers; 300 dpi suits documents and OCR) and <b>Page
 size</b> (Letter, Legal, A4, or the largest the scanner allows). They're remembered for next
 time.</li>
-<li>Click <b>Scan</b>. The window shows its progress, and <b>Cancel</b> stops it. From the
+<li>Click <b>Scan</b>. The window shows its progress (after a few seconds on one page, also how
+long it has been going: a page at 600 dpi in color can take a few minutes), and <b>Cancel</b>
+stops it. From the
 document feeder, every page in it is scanned. Then <b>Scan more pages</b> adds more (put the
 next page on the glass, or the next stack in the feeder), and <b>Done</b> puts them all in a
 PDF.</li>
