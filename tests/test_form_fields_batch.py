@@ -142,6 +142,26 @@ class FormFields(unittest.TestCase):
         pump()
         self.assertEqual({round(r.y0, 1) for _t, r in self.widgets().values()}, {100.0})
 
+    def test_a_checkbox_on_a_line_of_text_is_picked_before_the_text(self):
+        # (a checkbox placed on a line of a Word form: with Edit objects, or the CAD mouse
+        # mode, a click in it took the line under it; the Mac's build found it, its window
+        # showing the page smaller, which widened the text's hit margin onto Check1)
+        add(self.v.doc[0], pymupdf.PDF_WIDGET_TYPE_CHECKBOX, (62, 110, 74, 122), "OnText")
+        self.v.modify(lambda: None, [0])
+        pump()
+        for cad in (False, True):
+            self.w.set_tool("editobjects")
+            self.v.cad_select = cad
+            self.v.clear_selection()
+            self.v.clear_object_selection()
+            pump()
+            QTest.mouseClick(self.pw, Qt.LeftButton, Qt.NoModifier, self.at(68, 116))
+            pump()
+            self.assertIsNone(self.v.obj_sel, cad)
+            sel = self.v.selected_fields()
+            self.assertEqual([self.v.doc[0].load_widget(x).field_name for _i, x in sel],
+                             ["OnText"], cad)
+
     def test_cut_takes_the_fields_away(self):
         self.ctrl_click_all()
         QTest.keyClick(self.v, Qt.Key_X, Qt.ControlModifier)

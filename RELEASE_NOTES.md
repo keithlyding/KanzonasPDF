@@ -20,6 +20,7 @@ see the English.
 
 **Fixed**
 - Tab goes through a form's fields with the Hand or Select even after a click on a toolbar or ribbon button, and Space ticks the checkbox it reaches.
+- With Edit objects or the CAD mouse mode, a click on a form field lying on the page's text selects the field, not the text under it.
 
 ## 1.17.15 (es)
 
@@ -32,6 +33,7 @@ see the English.
 
 **Correcciones**
 - Tab recorre los campos de un formulario con la Mano o Seleccionar aun después de un clic en un botón de la barra de herramientas o de la cinta, y Espacio marca la casilla a la que llega.
+- Con Editar objetos o el modo de mouse CAD, un clic en un campo de formulario que está sobre el texto de la página selecciona el campo, no el texto de debajo.
 
 ## 1.17.15 (it)
 
@@ -44,6 +46,7 @@ see the English.
 
 **Correzioni**
 - Tab scorre i campi di un modulo con la Mano o Seleziona anche dopo un clic su un pulsante della barra degli strumenti o della barra multifunzione, e Spazio spunta la casella raggiunta.
+- Con Modifica oggetti o la modalità mouse CAD, un clic su un campo modulo che sta sul testo della pagina seleziona il campo, non il testo sotto.
 
 ## 1.17.14
 

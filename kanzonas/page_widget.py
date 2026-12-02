@@ -1836,15 +1836,16 @@ class PageWidget(QWidget):
                 if r.adjusted(-3, -3, 3, 3).contains(pos):
                     self._obj_edit = {"mode": hid, "start": pos, "preview": None}
                     return
-        item = self.view.object_at(self.index, pdf)
-        if item is None and not self.view.read_only and \
-                self.view.widget_at(self.index, pdf) is not None:
+        if not self.view.read_only and self.view.widget_at(self.index, pdf) is not None:
             # a form field (a signature field...): selected, so Delete takes it away; with
-            # Ctrl, one more field selected (or one out), to line them up with Align
+            # Ctrl, one more field selected (or one out), to line them up with Align. It's
+            # drawn over the page, so it comes before the page's text and shapes under it
+            # (a checkbox placed on a line of a Word form took the line)
             if not ctrl_held(e):
                 self.view.clear_object_selection()
             self.view.select_field_at(self.index, pdf, add=ctrl_held(e))
             return
+        item = self.view.object_at(self.index, pdf)
         if item is None:
             # drag a box from empty space: select everything inside it
             if not ctrl_held(e):
