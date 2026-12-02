@@ -909,15 +909,26 @@ def resolve_all(page, text, keys, family=None):
                 f, t2 = resolve(page, k, "".join(chars), family)
         fonts[k] = f
         if t2 != "".join(chars):
-            swap[k] = True
+            swap[k] = _swapper(k, t2)
     if swap:
         t, ks = [], []
         for c, k in zip(text, keys):
-            r = te.LOOKALIKES.get(c, c) if k in swap else c
+            r = swap[k](c) if k in swap else c
             t.append(r)
             ks += [k] * len(r)
         text, keys = "".join(t), ks
     return fonts, text, keys
+
+
+def _swapper(k, written):
+    """How te._font_for changed the letters of style k's text (written: what it gave back),
+    one letter at a time: Wingdings' symbols under its symbol table's codes, or as the
+    Unicode symbols they are; look-alikes for symbols few fonts have."""
+    if any(0xF020 < ord(c) < 0xF100 for c in written) and te._dingbats({"font": k.font}):
+        return lambda c: chr(0xF000 + ord(c)) if 0x20 < ord(c) < 0x100 else c
+    if te._dingbats({"font": k.font}):
+        return lambda c: te.LOOKALIKES.get(te.WINGDINGS.get(c, c), te.WINGDINGS.get(c, c))
+    return lambda c: te.LOOKALIKES.get(c, c)
 
 
 def used_name(fonts, main):

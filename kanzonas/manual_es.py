@@ -1592,7 +1592,9 @@ que se usan, así que los archivos siguen siendo pequeños. La barra de estado l
 fuente tiene un símbolo que escribió o que venía del PDF (un signo menos, un signo de diámetro, un
 espacio estrecho invisible...), se prueba una fuente instalada más amplia como Segoe UI, y luego se usa un carácter parecido
 (- para el signo menos, &Oslash; para el signo de diámetro, un espacio normal para uno
-invisible). Los caracteres que no se pueden escribir de ninguna manera, como los emojis, se indican en un mensaje, y
+invisible). Las casillas y viñetas de un documento de Word en Wingdings siguen siendo lo que son: se escriben en
+Wingdings si está instalada, o como el mismo símbolo en otra fuente (&#10065; para su casilla), nunca como la letra
+con que Word las guarda (una "q"). Los caracteres que no se pueden escribir de ninguna manera, como los emojis, se indican en un mensaje, y
 no se cambia nada. El texto que se escribe de derecha a izquierda (hebreo, árabe) todavía no
 se puede editar, mover ni añadir (saldría en el orden equivocado): un mensaje lo dice, y no se
 cambia nada. Una línea de una
