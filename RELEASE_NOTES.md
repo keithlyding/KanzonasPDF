@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.12
+
+**Fixed**
+- In the CAD mouse mode, form fields (a signature field too) light up as a box or lasso is drawn, as the rest it takes does: a green crossing one lights a field it touches, a blue window one a field wholly inside it.
+
+## 1.17.12 (es)
+
+**Correcciones**
+- En el modo de mouse CAD, los campos de formulario (también un campo de firma) se resaltan mientras se dibuja un recuadro o lazo, como lo demás que toma: uno verde de captura resalta un campo que toca, uno azul de ventana un campo que queda entero dentro.
+
+## 1.17.12 (it)
+
+**Correzioni**
+- Nella modalità mouse CAD, i campi modulo (anche un campo firma) si evidenziano mentre disegni un riquadro o un lazo, come il resto che prende: uno verde interseca evidenzia un campo che tocca, uno blu finestra un campo interamente al suo interno.
+
 ## 1.17.11
 
 **Fixed**

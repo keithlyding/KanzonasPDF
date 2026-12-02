@@ -1255,3 +1255,27 @@ class JustPlaced(Quiet):
             self.assertEqual(len(v.cad_fields), 2, tool)
             QTest.keyClick(v, Qt.Key_Delete)
             self.assertEqual(list(v.doc[0].widgets()), [], tool)
+
+    def test_the_cad_highlight_shows_the_form_fields_a_box_or_lasso_takes(self):
+        # (the owner: "it doesn't light up properly with cad mouse when using the lasso": a
+        # green, crossing lasso lights a field it touches, a blue window only one inside it)
+        from kanzonas.page_objects import Box, Lasso
+        v = self.open(lambda d: d.new_page())
+        v.create_field(0, "f_sign", pymupdf.Point(100, 100), pymupdf.Point(250, 140), False)
+        v.clear_selection()
+        v.cad_select = True
+        r = v.doc[0].first_widget.rect
+
+        def lit(region, crossing):
+            out, _rects = v.cad_preview(0, region, crossing)
+            return any(abs(o[0].x - r.x0) < 0.01 and abs(o[0].y - r.y0) < 0.01 for o in out)
+        touching = Lasso([(200, 60), (300, 60), (300, 120), (200, 120)])     # (part of it)
+        around = Lasso([(80, 80), (300, 70), (320, 200), (90, 190)])         # (all of it)
+        apart = Lasso([(300, 60), (400, 60), (400, 120), (300, 120)])        # (none of it)
+        for tool in ("editobjects", "select"):
+            v.set_tool(tool)
+            self.assertTrue(lit(touching, True), tool)
+            self.assertFalse(lit(touching, False), tool)
+            self.assertTrue(lit(around, False), tool)
+            self.assertFalse(lit(apart, True), tool)
+            self.assertTrue(lit(Box(pymupdf.Rect(90, 90, 260, 150)), False), tool)

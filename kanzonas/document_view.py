@@ -6801,9 +6801,17 @@ class DocumentView(QScrollArea):
             if region.contains_rect(r) if isinstance(region, Box) else \
                     region.contains_lines([corners]):
                 found.append(w.xref)
-            elif crossing:
+            elif crossing and region.touches_rect(r):
                 found.append(w.xref)
         return found
+
+    def _field_preview_steps(self, index, region, crossing):
+        """The form fields part of cad_preview_steps: their boxes, as they'd be taken."""
+        page = self.doc[index]
+        rects = {w.xref: pymupdf.Rect(w.rect) for w in page.widgets()}
+        for x in self.cad_fields_in(index, region, crossing):
+            r = rects[x]
+            yield [[r.tl, r.tr, r.br, r.bl, r.tl]], []
 
     def cad_preview(self, index, region, crossing=False, limit=3000):
         """What a CAD region would take if finished now, for the live highlight while it's
@@ -6825,11 +6833,13 @@ class DocumentView(QScrollArea):
             for lines, _r in self._markup_preview_steps(index, region, crossing):
                 took = took or bool(lines)
                 yield lines, []
+            yield from self._field_preview_steps(index, region, crossing)
             if not took:
                 yield [], self.line_rects(self.cad_text(index, region, crossing))
             return
         from .page_objects import overlap
         yield from self._markup_preview_steps(index, region, crossing)    # (the markups too)
+        yield from self._field_preview_steps(index, region, crossing)     # (form fields)
         objs = self.content_objects(index)
         for it, taken in (objs.pick_steps(region, crossing) if objs is not None else ()):
             yield (self.object_lines(index, it) if taken else []), []
