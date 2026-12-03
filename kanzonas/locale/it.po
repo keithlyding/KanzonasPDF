@@ -2059,7 +2059,7 @@ msgstr "Modifica oggetti: fai clic su un'immagine o una forma che fa parte della
 
 #: main_window.py:135
 msgid "Ca&pture area"
-msgstr "&Cattura area"
+msgstr "Catt&ura area"
 
 #: main_window.py:136
 msgid "Capture: drag a box to copy that area; Ctrl+V pastes it here as sharp vector content, or as a picture into Word or email. Shift+P"
@@ -2067,14 +2067,14 @@ msgstr "Cattura: trascina un riquadro per copiare quell'area; Ctrl+V la incolla 
 
 #: main_window.py:138
 msgid "&Links"
-msgstr "&Collegamenti"
+msgstr "Co&llegamenti"
 
 #: main_window.py:139
 msgid "Links: drag a box over what should be clickable, then type a web address or choose a page; click a link to change or delete it"
 msgstr "Collegamenti: trascina un riquadro su ciò che deve essere cliccabile, poi digita un indirizzo web o scegli una pagina; fai clic su un collegamento per modificarlo o eliminarlo"
 
 #: main_window.py:141
-msgid "C&rop pages"
+msgid "Cr&op pages"
 msgstr "&Ritaglia pagine"
 
 #: main_window.py:142
@@ -12220,3 +12220,12 @@ msgstr "&Campi modulo"
 
 msgid "Pa&ge tools"
 msgstr "&Strumenti pagina"
+
+msgid "Already signed"
+msgstr "Già firmato"
+
+msgid "This field is already signed. Replace the signature?"
+msgstr "Questo campo è già firmato. Sostituire la firma?"
+
+msgid "This field already has initials. Replace them?"
+msgstr "Questo campo ha già una sigla. Sostituirla?"

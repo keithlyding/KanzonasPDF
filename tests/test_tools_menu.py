@@ -32,9 +32,25 @@ class ToolsMenu(unittest.TestCase):
         subs = [a.text() for a in top if a.menu() is not None]
         self.assertEqual(subs, ["&Markup", "&Shapes", "M&easure", "S&ign", "Fo&rm fields",
                                 "Pa&ge tools", "&Drawing"])
-        # (Alt+T, then one letter: each one leads to one place)
-        keys = [a.text()[a.text().index("&") + 1].lower() for a in top if "&" in a.text()]
-        self.assertEqual(len(keys), len(set(keys)), keys)
+
+    def test_letters_unique_in_each_language(self):
+        # (Alt+T, then one letter: each one leads to one place, in English, Spanish and Italian;
+        # the menu is built in English here, so each text is looked up in the catalogs)
+        from kanzonas import i18n
+
+        def menus(menu):
+            yield menu
+            for a in menu.actions():
+                if a.menu() is not None:
+                    yield from menus(a.menu())
+        for lang in ("en", "es", "it"):
+            catalog = {} if lang == "en" else i18n.load(lang)
+            for menu in menus(self.menu):
+                texts = [catalog.get(a.text(), a.text()) for a in menu.actions()
+                         if not a.isSeparator()]
+                keys = [t.replace("&&", "")[t.replace("&&", "").index("&") + 1].lower()
+                        for t in texts if "&" in t.replace("&&", "")]
+                self.assertEqual(len(keys), len(set(keys)), (lang, menu.title(), texts))
 
     def test_every_tool_once(self):
         seen = []

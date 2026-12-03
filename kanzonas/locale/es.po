@@ -2068,7 +2068,7 @@ msgid "Links: drag a box over what should be clickable, then type a web address 
 msgstr "Vínculos: arrastre un cuadro sobre lo que debe poder hacer clic y luego escriba una dirección web o elija una página; haga clic en un vínculo para cambiarlo o eliminarlo"
 
 #: main_window.py:141
-msgid "C&rop pages"
+msgid "Cr&op pages"
 msgstr "&Recortar páginas"
 
 #: main_window.py:142
@@ -12156,3 +12156,12 @@ msgstr "&Campos de formulario"
 
 msgid "Pa&ge tools"
 msgstr "Herramientas de &página"
+
+msgid "Already signed"
+msgstr "Ya firmado"
+
+msgid "This field is already signed. Replace the signature?"
+msgstr "Este campo ya está firmado. ¿Reemplazar la firma?"
+
+msgid "This field already has initials. Replace them?"
+msgstr "Este campo ya tiene iniciales. ¿Reemplazarlas?"

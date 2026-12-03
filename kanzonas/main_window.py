@@ -165,7 +165,7 @@ EXTRA_TOOLS = [  # tools reached from menus, not the toolbar
     ("link", tr("&Links"), "",
      tr("Links: drag a box over what should be clickable, then type a web address or choose a "
         "page; click a link to change or delete it")),
-    ("crop", tr("C&rop pages"), "",
+    ("crop", tr("Cr&op pages"), "",
      tr("Crop: drag a box around what to keep, then choose this page or all pages; Pages > "
         "Remove crop shows the whole page again")),
     ("redact", tr("&Redact (mark text or area)"), "Shift+R",
@@ -3894,12 +3894,21 @@ class MainWindow(QMainWindow):
         # an initials field (made with the Initials field tool, or named so by another app)
         kind = "initials" if "initial" in (w.field_name or "").lower() else "signature"
         rect = w.rect
+        # signed once: another click asks before signing it again (the owner, 3 Dec 2026)
+        old = v.field_signature(index, xref)
+        if old:
+            ask = tr("This field already has initials. Replace them?") if kind == "initials" \
+                else tr("This field is already signed. Replace the signature?")
+            if QMessageBox.question(self, tr("Already signed"), ask,
+                                    QMessageBox.Yes | QMessageBox.No,
+                                    QMessageBox.No) != QMessageBox.Yes:
+                return
         if kind not in self._sig_cache:
             png = signatures.get_image(self, kind)
             if png is None:
                 return
             self._cache_sig(kind, png)
-        v.place_signature(index, kind, field_rect=rect)
+        v.place_signature(index, kind, field_rect=rect, field=xref, replace=old)
 
     # ---- protection ----------------------------------------------------------------------
     PERMS = [  # (flag, label, allowed by default when restricting)
