@@ -910,7 +910,9 @@ bordo, e cosa <b>Mostra</b>: niente, il numero, un testo, oppure il numero e un 
 lì e il numero dall'altra parte. Oppure spunta <b>Numero dentro il punto</b> (il punto si allarga
 per contenerlo; su un punto pieno il colore del testo diventa bianco se era nero, e si può
 scegliere qualsiasi colore). Ogni nuovo punto prende il numero
-successivo al più alto del documento, e così le copie (Duplica, copia e incolla); per cambiare il
+successivo al più alto del documento, e così le copie (Duplica, copia e incolla) e i punti delle
+pagine copiate con Duplica pagine, o con Copia pagine e Incolla pagine dopo quelle selezionate (le
+pagine tagliate con Taglia pagine e incollate di nuovo tengono i loro numeri); per cambiare il
 numero di un punto, selezionalo e imposta <b>Numero</b>. Se il punto mostra un testo, lo scrivi
 dopo il clic (Annulla non mette niente); fai doppio clic su un punto per cambiarlo. Sulle pagine
 ruotate il numero e il testo restano dritti.</li>

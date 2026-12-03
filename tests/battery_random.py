@@ -2168,15 +2168,21 @@ class Battery:
 
     def op_duplicate_page(self):
         """Pages > Duplicate pages: the copy's Count markers take the next numbers of their
-        group (1.17.22), so no group repeats a number it didn't repeat before."""
-        from kanzonas import counts
+        group (1.17.22) and its numbered dots the next dot numbers (1.17.23), so no group, nor
+        the dots, repeats a number it didn't repeat before."""
+        from collections import Counter
+
+        from kanzonas import counts, dots
         v = self.v
         if v.doc.page_count >= 10:
             return self.op_delete_page()
 
         def repeats():
             found = counts.markers(v.doc)
-            return {g: set(counts.problems(found, g)[1]) for g in counts.summary(v.doc, found)[0]}
+            out = {g: set(counts.problems(found, g)[1]) for g in counts.summary(v.doc, found)[0]}
+            seen = Counter(n for _i, _x, n in dots.numbered(v.doc))
+            out["(dots)"] = {n for n, k in seen.items() if k > 1}
+            return out
         before = repeats()
         i = self.page()
         v.duplicate_pages([i])

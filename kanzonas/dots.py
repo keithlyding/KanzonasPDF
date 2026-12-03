@@ -91,6 +91,38 @@ def last_number(doc):
     return last
 
 
+def numbered(doc, pages=None):
+    """[(page index, xref, number)] of the document's dots (only on the page indices in
+    pages, when given), read from their KZProps as last_number does."""
+    out = []
+    for i in range(doc.page_count) if pages is None else pages:
+        for xref, annot_type, _name in doc.page_annot_xrefs(i):
+            if annot_type == pymupdf.PDF_ANNOT_CIRCLE:
+                n = stored_number(doc, xref)
+                if n:
+                    out.append((i, xref, n))
+    return out
+
+
+def numbered_on(found, new):
+    """{(page index, xref): its new number}: the dots in new ([(page, xref, number)], on pages
+    just duplicated or pasted), when one of their numbers is already among found (the
+    document's other dots) or used twice among them, numbered on from the highest of found, in
+    the order of their numbers (then page). Dots whose numbers are all free keep them (pages
+    cut and pasted back). Dots are one series, unlike Count markers' groups."""
+    taken = {n for _i, _x, n in found}
+    ns = [n for _i, _x, n in new]
+    if len(set(ns)) == len(ns) and not set(ns) & taken:
+        return {}
+    last = max(taken, default=0)
+    out = {}
+    for i, x, n in sorted(new, key=lambda t: (t[2], t[0])):
+        last += 1
+        if n != last:
+            out[(i, x)] = last
+    return out
+
+
 def parts(model):
     """[(text, place)]: what is written around the dot, place one of SIDES or "inside"."""
     p = model["props"]
