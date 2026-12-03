@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.22
+
+**Fixed**
+- Count markers on pages copied with Duplicate pages, or Copy pages and Paste pages after selected, take the next numbers of their group instead of repeating the numbers of the page they copy. Pages cut and pasted back keep their numbers.
+
+## 1.17.22 (es)
+
+**Correcciones**
+- Los marcadores de Conteo de las páginas copiadas con Duplicar páginas, o con Copiar páginas y Pegar páginas después de las seleccionadas, toman los siguientes números de su grupo en lugar de repetir los números de la página que copian. Las páginas cortadas y pegadas de nuevo conservan sus números.
+
+## 1.17.22 (it)
+
+**Correzioni**
+- Gli indicatori di Conteggio delle pagine copiate con Duplica pagine, o con Copia pagine e Incolla pagine dopo quelle selezionate, prendono i numeri successivi del loro gruppo invece di ripetere i numeri della pagina che copiano. Le pagine tagliate e incollate di nuovo tengono i loro numeri.
+
 ## 1.17.21
 
 **New**

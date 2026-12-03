@@ -1693,7 +1693,9 @@ numero successivo del nuovo gruppo), <b>Numero</b> (con Mantieni i numeri in ord
 suo gruppo salgono o scendono per fargli posto), Livello, colore e dimensione. Clic destro su un indicatore
 &gt; <b>Rinumera il gruppo</b> numera di nuovo il suo gruppo 1, 2, 3... senza buchi. Un indicatore di
 Conteggio copiato con Duplica (Ctrl+D) o con copia e incolla prende il numero successivo del suo
-gruppo. Un indicatore selezionato mostra un riquadro tratteggiato attorno a sé e al suo numero
+gruppo, e così gli indicatori delle pagine copiate con Duplica pagine, o con Copia pagine e Incolla
+pagine dopo quelle selezionate (le pagine tagliate con Taglia pagine e incollate di nuovo tengono i loro
+numeri, come le pagine di un altro documento i cui gruppi questo non ha). Un indicatore selezionato mostra un riquadro tratteggiato attorno a sé e al suo numero
 (trattini blu su bianco, così si vede anche su un indicatore blu).</li>
 <li><b>Trova simili</b> (scheda Misure, gruppo "Altro", e il menu Misure), come VisualSearch di Bluebeam:
 conta un simbolo al posto tuo. Scegli Trova simili e trascina un riquadro stretto attorno a un simbolo (un

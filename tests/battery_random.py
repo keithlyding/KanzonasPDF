@@ -1015,13 +1015,16 @@ class Battery:
         """Measure > Find similar (1.17, visual_search.py): a box around something on a page
         (a symbol, a word, part of a line), its matches on that page placed as Count markers of
         a group in one step. None may land where the group has one already, and each one placed
-        must be a new number of that group."""
+        must be a new number of that group: none the group had already, none twice. (The group
+        may hold repeats already, from a number typed twice or a file from another PDF viewer
+        (from a duplicated or pasted page before 1.17.22): Properties shows them and Renumber
+        fixes them; Find similar only numbers on from its highest.)"""
         from kanzonas import counts
         v = self.v
         i = self.page()
         a, b = self.box(i, 8, 60)
         group = self.rnd.choice(["Found 1", "Found 2"])
-        before = [(j, m) for j, _x, m in counts.markers(v.doc) if counts.group_of(m) == group]
+        before = [(j, x, m) for j, x, m in counts.markers(v.doc) if counts.group_of(m) == group]
         v.ask_find_similar = lambda groups, default: {
             "scope": "page", "group": group, "sensitivity": self.rnd.choice([0.85, 0.95]),
             "turned": self.rnd.random() < 0.3}
@@ -1034,17 +1037,18 @@ class Battery:
             raise Failed("page %d: Find similar didn't finish in a minute" % i)
         if v.revision == rev:
             return "none"
-        after = [(j, m) for j, _x, m in counts.markers(v.doc) if counts.group_of(m) == group]
-        nums = [m["n"] for _j, m in after]
-        if len(nums) != len(set(nums)):
+        after = [(j, x, m) for j, x, m in counts.markers(v.doc) if counts.group_of(m) == group]
+        had = {(j, x) for j, x, _m in before}
+        nums = [m["n"] for j, x, m in after if (j, x) not in had]
+        if len(nums) != len(set(nums)) or set(nums) & {m["n"] for _j, _x, m in before}:
             raise Failed("page %d: Find similar gave %s numbers twice" % (i, group))
-        old = {(j, round(m["points"][0].x), round(m["points"][0].y)) for j, m in before}
-        for j, m in after:
+        old = {(j, round(m["points"][0].x), round(m["points"][0].y)) for j, _x, m in before}
+        for j, _x, m in after:
             key = (j, round(m["points"][0].x), round(m["points"][0].y))
             if key in old:
                 continue
             if any(jj == j and abs(mm["points"][0] - m["points"][0]) < 1.0
-                   for jj, mm in before):
+                   for jj, _xx, mm in before):
                 raise Failed("page %d: Find similar counted a symbol of %s twice" % (j, group))
         return "edit"
 
@@ -2163,10 +2167,23 @@ class Battery:
         self.v.reorder_pages(order)
 
     def op_duplicate_page(self):
+        """Pages > Duplicate pages: the copy's Count markers take the next numbers of their
+        group (1.17.22), so no group repeats a number it didn't repeat before."""
+        from kanzonas import counts
         v = self.v
         if v.doc.page_count >= 10:
             return self.op_delete_page()
-        v.duplicate_pages([self.page()])
+
+        def repeats():
+            found = counts.markers(v.doc)
+            return {g: set(counts.problems(found, g)[1]) for g in counts.summary(v.doc, found)[0]}
+        before = repeats()
+        i = self.page()
+        v.duplicate_pages([i])
+        for g, nums in repeats().items():
+            if nums - before.get(g, set()):
+                raise Failed("page %d: Duplicate pages repeated %s numbers %s"
+                             % (i, g, sorted(nums - before.get(g, set()))))
 
     def op_crop(self):
         v = self.v

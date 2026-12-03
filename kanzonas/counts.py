@@ -32,11 +32,11 @@ def is_marker(doc, xref):
     return typ == "string" and '"m_count"' in val
 
 
-def markers(doc, groups=None):
+def markers(doc, groups=None, pages=None):
     """[(page index, xref, model)] of the document's Count markers (only those in groups,
-    when given), in page order."""
+    when given; only on the page indices in pages, when given), in page order."""
     out = []
-    for i in range(doc.page_count):
+    for i in range(doc.page_count) if pages is None else pages:
         page = doc[i]
         for a in annotations.each_annot(page, (pymupdf.PDF_ANNOT_CIRCLE,)):
             if not is_marker(doc, a.xref):
@@ -131,6 +131,37 @@ def renumbered(found, skip=()):
             if m.get("n") != k:
                 m = annotations.copy(m)
                 m["n"] = k
+                out.setdefault(i, []).append((x, m))
+    return out
+
+
+def numbered_on(found, new):
+    """{page index: [(xref, model)]}: the markers in new (on pages just duplicated or pasted)
+    of each group that would repeat a number, numbered on from the group's highest among
+    found (the document's other markers), in the order of their numbers (then page, then
+    place on the page). A group whose new numbers are all free keeps them (pages cut and
+    pasted back, or pasted from a document with other groups)."""
+    taken, last = {}, {}
+    for _i, _x, m in found:
+        g = group_of(m)
+        taken.setdefault(g, set()).add(m.get("n", 0))
+        last[g] = max(last.get(g, 0), m.get("n", 0))
+    by_group = {}
+    for i, x, m in new:
+        by_group.setdefault(group_of(m), []).append((i, x, m))
+    out = {}
+    for g, items in by_group.items():
+        ns = [m.get("n", 0) for _i, _x, m in items]
+        if len(set(ns)) == len(ns) and not set(ns) & taken.get(g, set()):
+            continue
+        items.sort(key=lambda t: (t[2].get("n", 0), t[0], t[2]["points"][0].y,
+                                  t[2]["points"][0].x))
+        n = last.get(g, 0)
+        for i, x, m in items:
+            n += 1
+            if m.get("n") != n:
+                m = annotations.copy(m)
+                m["n"] = n
                 out.setdefault(i, []).append((x, m))
     return out
 

@@ -1689,7 +1689,9 @@ clic en él con Seleccionar: su Grupo (toma el siguiente número del grupo nuevo
 los números en orden activado, los demás de su grupo suben o bajan para hacerle lugar), Capa, color y
 tamaño. Clic derecho en un marcador &gt; <b>Renumerar el grupo</b> numera su grupo de nuevo 1, 2, 3...
 sin huecos. Un marcador de Conteo copiado con Duplicar (Ctrl+D) o con copiar y pegar toma el siguiente
-número de su grupo. Un marcador seleccionado muestra un recuadro discontinuo alrededor de él y de su número
+número de su grupo, y también los marcadores de las páginas copiadas con Duplicar páginas, o con Copiar
+páginas y Pegar páginas después de las seleccionadas (las páginas cortadas con Cortar páginas y pegadas de
+nuevo conservan sus números, igual que las páginas de otro documento cuyos grupos este no tiene). Un marcador seleccionado muestra un recuadro discontinuo alrededor de él y de su número
 (trazos azules sobre blanco, para que se vea también sobre un marcador azul).</li>
 <li><b>Buscar similares</b> (pestaña Medir, grupo "Más", y el menú Medir), como VisualSearch de Bluebeam:
 cuenta un símbolo por usted. Elija Buscar similares y arrastre un cuadro ajustado alrededor de un símbolo (una
