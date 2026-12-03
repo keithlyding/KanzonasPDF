@@ -2213,6 +2213,13 @@ se define en Archivo &gt; Preferencias &gt; Usted.</li>
 <li><b>Firma o iniciales en varias páginas:</b> ponga sus iniciales (o su firma) en todas las páginas,
 en todas excepto la primera o la última, o en las páginas que indique, en el mismo lugar que la última que colocó
 o en una esquina.</li>
+<li><b>Firmando como</b> (menú y pestaña Proteger): cuando más de una persona firma en esta computadora
+(por ejemplo, usted y su cónyuge), cada una tiene su propia firma, iniciales y PIN. Firmando como muestra
+a todos: elija quién firma ahora, y Firmar, Iniciales, los campos de firma, Firma o iniciales en varias páginas
+y los marcadores de posición usan los de esa persona. <b>Agregar una persona...</b> pide un nombre y firma
+como ella; su firma y sus iniciales se configuran la primera vez que firme. <b>Personas y sus firmas...</b>
+abre Archivo &gt; Preferencias &gt; Usted. El botón de la pestaña Proteger muestra el nombre de quien
+firma. El PIN de cada persona se pide una vez cada vez que se inicia la aplicación.</li>
 <li><b>Agregar marcador de posición de firma:</b> arrastre cuadros donde deben ir las firmas o las iniciales
 (elija cuál en Propiedades). <b>Aplicar todos los marcadores de posición de firma</b> rellena luego cada uno
 con su firma o sus iniciales guardadas y la fecha.</li>
@@ -2650,6 +2657,10 @@ que no se puede usar (editada a mano, por ejemplo) se reemplaza por su valor pre
 impidiera que KanzonasPDF se inicie, se inicia con la configuración predeterminada, lo avisa y anota la
 anterior en settings-before-reset.txt, en la carpeta de datos.</li>
 <li><b>Usted:</b> el Nombre del autor de las marcas (que se registra en las marcas nuevas y aparece en los sellos), y
+Firmando como, la persona cuya firma e iniciales muestran las filas de abajo (Agregar... otra persona,
+Cambiar nombre... a la elegida, o Quitar... a esa persona con su firma e iniciales guardadas, tras su PIN si
+tiene uno; a la primera persona se le puede cambiar el nombre, pero no quitar; mientras no tenga nombre,
+muestra el Nombre del autor), y
 Configurar mi firma... / Configurar mis iniciales..., con la indicación de si cada una ya está guardada, y Cambiar PIN…
 para definir, cambiar o quitar el PIN que las protege (deje vacío el PIN nuevo para quitarlo), y
 el Ancho de la firma y el Ancho de las iniciales que se usan cuando hace clic para colocarlas, y el Formato de fecha

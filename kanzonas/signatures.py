@@ -1,8 +1,14 @@
-"""Saved signature and initials.
+"""Saved signature and initials, for each person signing on this computer.
 
 The images are stored in the user's app-data folder. With a PIN set they're encrypted
 (PBKDF2-derived key, SHAKE-256 keystream, HMAC check) so other people using the same
 Windows account can't simply copy the files and reuse them.
+
+Several people can keep theirs (the owner, 3 Dec 2026: "Both myself and my wife use the same
+home computer, and we would both need our signatures (and initials saved)"): each person has
+a signature, initials and PIN of their own, and the one signing is chosen with Signing as
+(Protect). The first person's files are the folder's own (as before there were people), each
+other person's are in a folder of their own.
 
 When placed, a signature is written into the page content as an image (plus the date),
 not as a movable annotation, so it can't be dragged or restyled like markup.
@@ -78,39 +84,131 @@ def _decrypt(pin, blob):
     return _xor_stream(k[:32], nonce, ct)
 
 
-def has_pin():
-    return bool(load_meta().get("pin_check"))
+# ---- people --------------------------------------------------------------------------
+FIRST = ""          # the first person's id: the files in the folder itself
 
 
-def _pin_ok(pin):
+def _others(meta):
+    return [p for p in meta.get("people", []) if isinstance(p, dict) and p.get("id")]
+
+
+def people():
+    """The ids of everyone with a signature here, the first person first."""
+    return [FIRST] + [p["id"] for p in _others(load_meta())]
+
+
+def current():
+    """The id of the person signing now (Signing as)."""
+    who = load_meta().get("signer", FIRST)
+    return who if who in people() else FIRST
+
+
+def set_current(who):
     meta = load_meta()
-    if not meta.get("pin_check"):
+    meta["signer"] = who
+    save_meta(meta)
+
+
+def _record(meta, who):
+    """Where who's name and PIN check are kept: the settings themselves for the first person,
+    else their entry in the list of people."""
+    if who == FIRST:
+        return meta
+    for p in _others(meta):
+        if p["id"] == who:
+            return p
+    raise KeyError(who)
+
+
+def name(who=None):
+    """The person's name; the first person's is the author name until they give one."""
+    who = current() if who is None else who
+    try:
+        n = _record(load_meta(), who).get("name", "")
+    except KeyError:
+        n = ""
+    if not n and who == FIRST:
+        from . import annotations
+        n = annotations.author()
+    return n or tr("Me")
+
+
+def add_person(person_name):
+    meta = load_meta()
+    who = "p" + secrets.token_hex(4)
+    meta.setdefault("people", []).append({"id": who, "name": person_name})
+    save_meta(meta)
+    return who
+
+
+def rename_person(who, person_name):
+    meta = load_meta()
+    _record(meta, who)["name"] = person_name
+    save_meta(meta)
+
+
+def remove_person(who):
+    """Forget a person (not the first) and delete their signature and initials."""
+    import shutil
+    if who == FIRST:
+        raise ValueError(who)
+    meta = load_meta()
+    meta["people"] = [p for p in _others(meta) if p["id"] != who]
+    if meta.get("signer") == who:
+        meta["signer"] = FIRST
+    save_meta(meta)
+    Session.pins.pop(who, None)
+    shutil.rmtree(os.path.join(_dir(), who), ignore_errors=True)
+
+
+def _who(who):
+    return current() if who is None else who
+
+
+def has_pin(who=None):
+    try:
+        return bool(_record(load_meta(), _who(who)).get("pin_check"))
+    except KeyError:
+        return False
+
+
+def _pin_ok(pin, who=None):
+    try:
+        check = _record(load_meta(), _who(who)).get("pin_check")
+    except KeyError:
+        return False
+    if not check:
         return True
     try:
-        _decrypt(pin, base64.b64decode(meta["pin_check"]))
+        _decrypt(pin, base64.b64decode(check))
         return True
     except ValueError:
         return False
 
 
 # ---- storage -----------------------------------------------------------------------
-def _path(kind):
-    return os.path.join(_dir(), kind + ".kzsig")
+def _path(kind, who=None):
+    who = _who(who)
+    if who == FIRST:
+        return os.path.join(_dir(), kind + ".kzsig")
+    folder = os.path.join(_dir(), who)
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, kind + ".kzsig")
 
 
-def exists(kind):
-    return os.path.exists(_path(kind))
+def exists(kind, who=None):
+    return os.path.exists(_path(kind, who))
 
 
-def store(kind, png_bytes, pin=None):
+def store(kind, png_bytes, pin=None, who=None):
     data = _encrypt(pin, png_bytes) if pin else png_bytes
-    with open(_path(kind), "wb") as f:
+    with open(_path(kind, who), "wb") as f:
         f.write(data)
 
 
-def load(kind, pin=None):
+def load(kind, pin=None, who=None):
     """PNG bytes, or raises ValueError('PIN required' / 'wrong PIN')."""
-    with open(_path(kind), "rb") as f:
+    with open(_path(kind, who), "rb") as f:
         blob = f.read()
     if blob.startswith(b"KZS1"):
         if not pin:
@@ -119,17 +217,19 @@ def load(kind, pin=None):
     return blob
 
 
-def set_pin(new_pin, old_pin=None):
-    """Re-encrypt stored images with a new PIN ('' removes the PIN)."""
-    images = {k: load(k, old_pin) for k in KINDS if exists(k)}
+def set_pin(new_pin, old_pin=None, who=None):
+    """Re-encrypt the person's stored images with a new PIN ('' removes the PIN)."""
+    who = _who(who)
+    images = {k: load(k, old_pin, who) for k in KINDS if exists(k, who)}
     meta = load_meta()
+    rec = _record(meta, who)
     if new_pin:
-        meta["pin_check"] = base64.b64encode(_encrypt(new_pin, b"ok")).decode()
+        rec["pin_check"] = base64.b64encode(_encrypt(new_pin, b"ok")).decode()
     else:
-        meta.pop("pin_check", None)
+        rec.pop("pin_check", None)
     save_meta(meta)
     for k, png in images.items():
-        store(k, png, new_pin or None)
+        store(k, png, new_pin or None, who)
 
 
 def date_format():
@@ -249,12 +349,17 @@ class DrawPad(QWidget):
 class SignatureSetup(QDialog):
     """Create / replace the saved signature or initials, choose date format, set a PIN."""
 
-    def __init__(self, parent, kind):
+    def __init__(self, parent, kind, who=None):
         super().__init__(parent)
         self.kind = kind
+        self.who = _who(who)
         initials = kind == "initials"
         self.setWindowTitle(tr("Set up your initials") if initials else tr("Set up your signature"))
         lay = QVBoxLayout(self)
+        if len(people()) > 1:           # (whose it is, when several people sign here)
+            whose = QLabel("<b>" + tr("Signing as {name}").format(name=_html(name(self.who)))
+                           + "</b>")
+            lay.addWidget(whose)
         lay.addWidget(QLabel(tr("Draw your initials below, or load a scan/photo of your wet "
                                 "initials (signed on white paper).") if initials else
                              tr("Draw your signature below, or load a scan/photo of your wet "
@@ -293,7 +398,7 @@ class SignatureSetup(QDialog):
 
         self.use_pin = QCheckBox(tr("Protect my signature and initials with a PIN "
                                     "(asked once each time the app starts)"))
-        self.use_pin.setChecked(has_pin())
+        self.use_pin.setChecked(has_pin(self.who))
         lay.addWidget(self.use_pin)
 
         btns = QHBoxLayout()
@@ -361,59 +466,71 @@ class SignatureSetup(QDialog):
                                     else tr("Draw or load your signature first."))
             return
         pin = None
+        who = self.who
         if self.use_pin.isChecked():
-            pin = ask_pin(self, tr("Enter your signature PIN") if has_pin() else
-                          tr("Choose a PIN for your signature and initials"))
+            pin = ask_pin(self, tr("Enter your signature PIN") if has_pin(who) else
+                          tr("Choose a PIN for your signature and initials"), who)
             if pin is None:
                 return
-            if has_pin() and not _pin_ok(pin):
+            if has_pin(who) and not _pin_ok(pin, who):
                 QMessageBox.warning(self, tr("Signature"), tr("Wrong PIN."))
                 return
-            if not has_pin():
+            if not has_pin(who):
                 try:
-                    set_pin(pin)
+                    set_pin(pin, who=who)
                 except ValueError:
                     QMessageBox.warning(self, tr("Signature"),
                                         tr("Existing images are protected by a different PIN."))
                     return
-        elif has_pin():
-            old = ask_pin(self, tr("Enter your current PIN to remove PIN protection"))
-            if old is None or not _pin_ok(old):
+        elif has_pin(who):
+            old = ask_pin(self, tr("Enter your current PIN to remove PIN protection"), who)
+            if old is None or not _pin_ok(old, who):
                 return
-            set_pin("", old)
-        store(self.kind, qimage_to_png(img), pin)
+            set_pin("", old, who)
+        store(self.kind, qimage_to_png(img), pin, who)
         self.png = qimage_to_png(img)
-        Session.pin = pin or Session.pin
+        if pin:
+            Session.pins[who] = pin
         self.accept()
 
 
-def ask_pin(parent, prompt):
+def _html(text):
+    from html import escape
+    return escape(text)
+
+
+def ask_pin(parent, prompt, who=None):
+    """The PIN typed, or None. With several people, the prompt names whose PIN it asks for."""
+    if len(people()) > 1:
+        prompt = name(who) + ": " + prompt
     pin, ok = QInputDialog.getText(parent, tr("Signature PIN"), prompt, QLineEdit.Password)
     return pin if ok and pin else None
 
 
 class Session:
-    """PIN remembered for this run of the app only (never written to disk)."""
-    pin = None
+    """Each person's PIN, remembered for this run of the app only (never written to disk)."""
+    pins = {}
 
 
-def get_image(parent, kind):
-    """PNG bytes of the saved signature/initials, asking for setup or the PIN as needed."""
-    if not exists(kind):
-        dlg = SignatureSetup(parent, kind)
+def get_image(parent, kind, who=None):
+    """PNG bytes of the person's saved signature/initials (the one signing now when who is
+    None), asking for setup or the PIN as needed."""
+    who = _who(who)
+    if not exists(kind, who):
+        dlg = SignatureSetup(parent, kind, who)
         if dlg.exec() != QDialog.Accepted:
             return None
         return dlg.png
     for _ in range(3):
         try:
-            return load(kind, Session.pin)
+            return load(kind, Session.pins.get(who), who)
         except ValueError:
             pin = ask_pin(parent, tr("Enter your PIN to use your initials") if kind == "initials"
-                          else tr("Enter your PIN to use your signature"))
+                          else tr("Enter your PIN to use your signature"), who)
             if pin is None:
                 return None
-            if _pin_ok(pin):
-                Session.pin = pin
+            if _pin_ok(pin, who):
+                Session.pins[who] = pin
             else:
                 QMessageBox.warning(parent, tr("Signature"), tr("Wrong PIN."))
     return None

@@ -112,6 +112,20 @@ def split_button(actions, large=False):
     return SplitButton(actions, large=large)
 
 
+def menu_button(action):
+    """A large ribbon button that opens the action's menu (Signing as: its face names the person
+    chosen)."""
+    w = QToolButton()
+    w.setDefaultAction(action)
+    w.setPopupMode(QToolButton.InstantPopup)
+    w.setAutoRaise(True)
+    w.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
+    w.setIconSize(QSize(LARGE_ICON, LARGE_ICON))
+    w.setMinimumWidth(44)
+    w.setFixedHeight(ROWS * SMALL_HEIGHT)
+    return w
+
+
 class Stack(list):
     """In a large group: these commands as small buttons stacked in one column (up to ROWS),
     beside the group's large buttons."""
