@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.18
+
+**Fixed**
+- Selecting on several pages: with Edit objects, the Select tool or the CAD mouse mode, what you selected on one page stays selected when you Ctrl+click or Ctrl+drag a box on another page (in CAD mode, a click or a box). It's outlined in dashed blue there. Delete deletes all of it at once, and one Undo brings it all back; moving, the arrow keys, Copy and Properties work on what's selected on the page you're on. A plain click or Escape starts over.
+
+## 1.17.18 (es)
+
+**Correcciones**
+- Seleccionar en varias páginas: con Editar objetos, la herramienta Seleccionar o el modo de mouse CAD, lo seleccionado en una página sigue seleccionado al hacer Ctrl+clic o arrastrar un cuadro con Ctrl en otra página (en el modo CAD, un clic o un cuadro). Allí se muestra con un contorno azul de trazos. Supr lo elimina todo a la vez, y un Deshacer lo devuelve todo; mover, las flechas, Copiar y Propiedades trabajan con lo seleccionado en la página en la que está. Un clic normal o Escape empieza de nuevo.
+
+## 1.17.18 (it)
+
+**Correzioni**
+- Selezionare su più pagine: con Modifica oggetti, lo strumento Seleziona o la modalità mouse CAD, ciò che hai selezionato in una pagina resta selezionato quando fai Ctrl+clic o trascini un riquadro con Ctrl in un'altra pagina (in modalità CAD, un clic o un riquadro). Lì appare con un contorno blu tratteggiato. Canc elimina tutto in una volta, e un Annulla riporta tutto; spostare, i tasti freccia, Copia e Proprietà lavorano su ciò che è selezionato nella pagina in cui ti trovi. Un clic normale o Esc ricomincia da capo.
+
 ## 1.17.17
 
 **New**

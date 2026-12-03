@@ -1288,6 +1288,7 @@ class PageWidget(QWidget):
 
         self._paint_selection(p, page)
         self._paint_more_fields(p, page)
+        self._paint_held(p, page)
         if self.view._cad_cmd is not None:
             self.view._cad_cmd.paint(self, p)
         self._paint_snap_mark(p)
@@ -1853,6 +1854,8 @@ class PageWidget(QWidget):
             self.view.select_field_at(self.index, pdf, add=ctrl_held(e))
             return
         item = self.view.object_at(self.index, pdf)
+        if ctrl_held(e):
+            self.view.hold_others(self.index)   # (what's selected on other pages stays)
         if item is None:
             # drag a box from empty space: select everything inside it
             if not ctrl_held(e):
@@ -1864,9 +1867,23 @@ class PageWidget(QWidget):
             self.view.select_objects(self.index, [item], add=True)
             return
         if item["n"] not in {it["n"] for it in self._objects_here()}:
+            self.view.drop_held()       # (a plain click: one page's selection again)
             self.view.select_objects(self.index, [item])
         self._obj_edit = {"mode": "move", "start": pos, "preview": None}
         self.update()
+
+    def _paint_held(self, p, page):
+        """What's held selected on this page while the selection goes on on another (a
+        selection across pages: DocumentView.hold_others): outlined."""
+        h = self.view.__dict__.get("_held", {}).get(self.index)
+        if not h:
+            return
+        p.save()
+        p.setPen(QPen(QColor(0, 120, 215), 1.5, Qt.DashLine))
+        p.setBrush(QColor(0, 120, 215, 30))
+        for r in h["boxes"]:
+            p.drawRect(self.to_screen(r, page).adjusted(-2, -2, 2, 2))
+        p.restore()
 
     def _paint_more_fields(self, p, page):
         """The other form fields selected (a box or Ctrl+click took several): outlined."""
@@ -1896,6 +1913,10 @@ class PageWidget(QWidget):
         item = v.object_at(self.index, pdf)
         if item is not None and item["kind"] != "text":
             item = None         # (a picture, a shape, or a group holding the text: not here)
+        if ctrl_held(e):
+            v.hold_others(self.index)       # (what's selected on other pages stays)
+        else:
+            v.drop_held()
         if item is None:
             if not ctrl_held(e):
                 v.clear_object_selection()
@@ -2953,10 +2974,11 @@ class PageWidget(QWidget):
         xref = self.view.annot_at(self.index, pdf)
         if xref is not None:
             if ctrl:
-                if self.view.selection is not None and self.view.selection[0] != self.index:
-                    self.view.clear_selection()
+                # (what's selected on other pages stays selected)
+                self.view.hold_others(self.index)
                 self.view.select_xref(self.index, xref, add=True)
                 return True
+            self.view.drop_held()
             if self.view.extra and self.view.selection[0] == self.index and \
                     xref in self.view.selected_xrefs():
                 group = [(x, m) for x, m in self.view.selected_models() if A.movable(m)]
@@ -3488,6 +3510,8 @@ class PageWidget(QWidget):
             if tool == "select" and mode == "box" and end_i == self.index:
                 # a box drawn from empty space selects the markups inside it
                 box = pymupdf.Rect(start_pt, self.to_pdf(b)).normalize()
+                if ctrl_held(e):
+                    self.view.hold_others(self.index)   # (other pages' selection stays)
                 if self.view.select_in_box(self.index, box, add=ctrl_held(e)) or ctrl_held(e):
                     return
             self.view.apply_text_span("select" if tool == "hand" else tool,
