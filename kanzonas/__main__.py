@@ -270,6 +270,8 @@ def main():
     app = QApplication(sys.argv)
     from . import gc_main
     gc_main.install()               # (Python's collector runs on this thread only)
+    from . import wheel_guard
+    wheel_guard.install()           # (the wheel scrolls; it doesn't change dropdowns)
     app.setApplicationName(APP_NAME)
     app.setOrganizationName(APP_NAME)
     if sys.platform.startswith("linux"):

@@ -627,6 +627,8 @@ class MainWindow(QMainWindow):
         super().__init__()
         from . import gc_main
         gc_main.install()           # (Python's collector runs on this thread only)
+        from . import wheel_guard
+        wheel_guard.install()       # (the wheel scrolls; it doesn't change dropdowns)
         self.setStatusBar(_StatusBar(self))
         from . import paths
         self.settings = paths.settings()

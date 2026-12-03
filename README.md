@@ -82,7 +82,9 @@ how most of the features below got here.
 
 **Fill in and sign**
 - Fill in forms, and create them (text fields, checkboxes, option buttons, dropdowns,
-  signature fields)
+  signature and initials fields): click a printed box or blank line and the field takes its
+  size, or let Detect form fields find where they belong on a flat or scanned form (forms made
+  in Word included)
 - Your signature and initials (drawn or scanned) and the date, placed anywhere or in a field
 - Digital signatures with a certificate, which prove the file hasn't changed since
 

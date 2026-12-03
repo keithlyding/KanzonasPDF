@@ -404,7 +404,9 @@ oppure <b>tieni premuta la barra spaziatrice e trascina</b> (entrambi funzionano
 mano mentre tieni premuta la barra spaziatrice, e rilasciandola torna lo strumento; uno spazio scritto in una casella di
 testo o in un campo resta uno spazio). <b>Shift+rotellina</b> scorre sempre a sinistra e a destra, in ogni modalità del
 mouse e anche quando uno scatto della rotellina altrimenti girerebbe pagina. Anche Shift+Left/Right scorre in
-orizzontale.</li>
+orizzontale. Sopra un elenco a discesa o una casella numerica con le frecce su e giù, in una finestra, un pannello o
+la barra multifunzione, la rotellina scorre ciò che li contiene e ne lascia stare il valore: fai clic, oppure usa i
+tasti freccia o le sue frecce, per cambiarlo.</li>
 <li><b>Modalità del mouse</b> (i primi tre pulsanti della scheda Home, <b>Seleziona</b>, <b>Mano</b> e
 <b>CAD</b>; il menu Visualizza; Preferenze &gt; Mouse): tre modi di lavorare, ognuno con le sue opzioni (vedi
 Preferenze più avanti).
@@ -2103,7 +2105,13 @@ Seleziona o la Mano anche dopo un clic su un pulsante della barra degli strument
 <li><b>Evidenzia campi modulo</b> (menu Visualizza o Moduli, attivo per impostazione predefinita) ombreggia di blu ogni campo compilabile
 con un contorno blu; i campi obbligatori ricevono un contorno rosso. L'ombreggiatura è solo sullo schermo.</li>
 <li><b>Creare:</b> menu Moduli: campo di testo, casella di controllo, pulsante di opzione, elenco a discesa, campo firma,
-campo sigla. Un <b>campo sigla</b> funziona come un campo firma: chi compila il
+campo sigla. Fai <b>clic</b> su ciò che il modulo ha stampato per la risposta e il campo ne prende la
+misura: una casella di controllo o un pulsante di opzione su un quadratino stampato o un carattere casella (anche le
+caselle di Word), un campo di testo, elenco a discesa, firma o sigla su una riga vuota (disegnata o scritta con
+trattini bassi: il campo vi si appoggia, per tutta la sua lunghezza, senza superare lo spazio che ha sopra) o in un
+riquadro o una cella di tabella vuoti. Mentre punti, un riquadro verde tratteggiato mostra cosa creerebbe un clic. Dove
+non c'è nulla di stampato, un clic crea un campo della misura solita, e <b>trascinando</b> se ne crea sempre uno
+esattamente della misura trascinata. Un <b>campo sigla</b> funziona come un campo firma: chi compila il
 modulo ci fa clic per apporvi la propria sigla salvata. Fai doppio clic su un campo (con uno strumento modulo), oppure
 fai clic su di esso con il tasto destro, per aprire le sue Proprietà campo. Un campo appena inserito resta selezionato: <b>Canc</b> lo toglie di nuovo. Con lo strumento Seleziona un clic seleziona un campo firma o iniziali (Canc lo toglie) e un doppio clic lo firma; la Mano firma con un clic. Anche Modifica oggetti e la modalità mouse CAD selezionano un campo con un clic (prima del testo o del disegno della pagina sotto di esso: il campo sta sopra), e un riquadro di selezione (Seleziona, Modifica oggetti, o un riquadro finestra o interseca CAD o un lazo) prende i campi che contiene insieme al resto (un riquadro o lazo CAD li evidenzia mentre lo disegni, come il resto che prende): Canc li toglie tutti. <b>Ctrl+clic</b> su un altro campo (con uno strumento modulo, Modifica
 oggetti o la modalità mouse CAD) seleziona anche quello, o lo toglie dalla selezione; poi
@@ -2117,12 +2125,14 @@ dove vanno i campi in un modulo piatto: un PDF senza campi, o uno scansionato do
 (OCR). Cerca righe vuote dopo un'etichetta ("Nome: ____", disegnate o scritte con trattini bassi) o
 con l'etichetta sotto, riquadri vuoti e celle di tabella accanto a un'etichetta o sotto un'intestazione di colonna
 (Q.tà 1, Q.tà 2, ...), riquadri con una piccola etichetta all'interno, e piccoli quadrati con un'etichetta
-accanto (caselle di controllo); un'etichetta "Firma" o "Sigla" crea un campo firma o un campo sigla
+accanto (caselle di controllo, anche quelle di un modulo fatto in Word, che sono lettere del font Wingdings), e
+righe senza un'etichetta propria subito sotto una riga che ha avuto un campo (la seconda riga di un indirizzo, le
+righe sotto "Descrivi..."), che prendono il nome da questa; un'etichetta "Firma" o "Sigla" crea un campo firma o un campo sigla
 e un'etichetta "Data" un campo data. Ogni campo prende il nome dalla sua etichetta. Prima di qualsiasi modifica,
 un elenco mostra ciò che è stato trovato (ogni elemento è indicato anche sulla pagina con un riquadro tratteggiato arancione): togli la spunta a ciò
 che non vuoi (Seleziona tutto / Deseleziona tutto), cambia un nome o un tipo, poi <b>Crea campi</b>
 li crea in un solo passaggio (Ctrl+Z annulla l'operazione). È prudente più che zelante: una riga o un riquadro senza
-etichetta vicina, il testo sottolineato, i filetti tra i paragrafi e il bordo della pagina vengono lasciati
+etichetta vicina, il testo sottolineato (anche un titolo), i filetti tra i paragrafi e il bordo della pagina vengono lasciati
 stare, quindi aggiungi con gli strumenti descritti sopra i campi che non ha trovato.</li>
 <li><b>Proprietà campo...</b> (menu Moduli, o clic con il tasto destro su un campo; prima seleziona il campo
 con uno strumento modulo, o raggiungilo con Tab). <i>Generale:</i> nome, descrizione comando (mostrata quando il puntatore si ferma sul
