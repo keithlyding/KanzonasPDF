@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.16
+
+**New**
+- The Windows program, its Explorer add-on and the setup are code-signed: Windows shows Keith Lyding as the publisher. SmartScreen may still warn for a while, until Windows has seen enough people run it safely.
+
+## 1.17.16 (es)
+
+**Novedades**
+- El programa para Windows, su complemento del Explorador y el instalador tienen firma de código: Windows muestra a Keith Lyding como editor. SmartScreen todavía puede advertir durante un tiempo, hasta que Windows haya visto que suficientes personas lo ejecutan sin problemas.
+
+## 1.17.16 (it)
+
+**Novità**
+- Il programma per Windows, la sua estensione di Esplora file e il programma di installazione hanno la firma del codice: Windows mostra Keith Lyding come editore. SmartScreen può ancora avvisare per un po', finché Windows non avrà visto abbastanza persone eseguirlo senza problemi.
+
 ## 1.17.15
 
 **New**

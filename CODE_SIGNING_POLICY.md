@@ -1,21 +1,26 @@
 # Code signing policy
 
-KanzonasPDF's downloads are **not code-signed yet**. A free certificate from the SignPath
-Foundation was applied for and declined (the project is too new and has too few users); a
-certificate will be bought or applied for again once the project has grown. Until then:
+From version 1.17.16 on, KanzonasPDF's Windows downloads are **code-signed** with a Public
+Trust certificate from Microsoft's Azure Artifact Signing, issued to Keith Lyding (the
+publisher Windows shows).
 
-- KanzonasPDF's Windows program (`KanzonasPDF.exe`), installer
-  (`KanzonasPDF-v<version>-setup.exe`), portable download (`KanzonasPDF-portable.zip`) and
-  PortableApps.com package are built from this repository's source code by the automated
-  GitHub Actions build (`.github/workflows/build-windows.yml`), never on a developer's own
-  computer, and only after the build's tests pass.
-- Every release lists the SHA-256 checksum of each download (in the release notes and in
+- What is signed: the Windows program (`KanzonasPDF.exe`), its Explorer add-on
+  (`KanzonasPDFShell.dll`) and the installer (`KanzonasPDF-v<version>-setup.exe`). The
+  portable download (`KanzonasPDF-portable.zip`) and the PortableApps.com package carry the
+  same signed program; the PortableApps.com package's own launcher and installer are not signed.
+- Signing happens only in the automated GitHub Actions build
+  (`.github/workflows/build-windows.yml`), never on a developer's own computer, and only for
+  builds of `main` and of release tags, after the build's tests pass. The build signs in to Azure
+  with a short-lived GitHub token (no stored password or key), and the certificate's private key
+  never leaves Microsoft's service. Every signature is timestamped and checked by the build.
+- Every release also lists the SHA-256 checksum of each download (in the release notes and in
   `SHA256SUMS.txt`), so a download can be checked against what the build produced.
-- Windows SmartScreen may warn the first time an unsigned program runs; the README says what
-  that means and when it's safe to continue.
+- Windows SmartScreen may still warn for a while after signing starts, until Windows has seen
+  enough people run the program safely; the README says what that means and when it's safe to
+  continue.
 
-When signing is in place, it will happen only from that automated build, and this policy will
-say which certificate is used.
+Versions before 1.17.16 are not signed. A free certificate from the SignPath Foundation was
+applied for and declined (the project was too new).
 
 ## Team roles
 

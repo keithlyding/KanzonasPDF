@@ -63,6 +63,16 @@ jobs:
     needs: tested
     if: ${{ !cancelled() }}
     runs-on: windows-latest
+    # (signing) only builds that publish take the code-signing environment and sign:
+    # main and v* tags, as the publish job. Every other build takes unsigned-build: no secrets, no rules, and
+    # Azure trusts no token from it (GitHub makes that environment on its first run). The
+    # job's permissions replace the workflow's.
+    environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'code-signing' || 'unsigned-build' }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SIGN: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
     outputs:
       version: ${{ steps.ver.outputs.version }}
     steps:
@@ -127,6 +137,54 @@ jobs:
             shell_ext/out/pdfs/preview.bmp
           if-no-files-found: ignore
 
+      # (signing) a fresh Azure sign-in right before each signing step: the GitHub OIDC token
+      # it trades in is short-lived, and a long build could outlast it. (Signing actions pinned
+      # to a commit, like the attestation action: they vouch for the downloads.)
+      - name: Sign in to Azure for code signing (OIDC, no stored password)
+        if: env.SIGN == 'true'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906  # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Sign the exe and the Explorer DLL (Artifact Signing)
+        if: env.SIGN == 'true'
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82  # v2.0.0
+        with:
+          endpoint: ${{ vars.ARTIFACT_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.ARTIFACT_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.ARTIFACT_SIGNING_PROFILE }}
+          files: |
+            ${{ github.workspace }}\dist\KanzonasPDF\KanzonasPDF.exe
+            ${{ github.workspace }}\dist\KanzonasPDF\KanzonasPDFShell.dll
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: KanzonasPDF
+          description-url: https://github.com/keithlyding/KanzonasPDF
+          # only the Azure CLI sign-in from the step before
+          exclude-environment-credential: true
+          exclude-workload-identity-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-cli-credential: false
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+
+      - name: Check the signatures
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: |
+          foreach ($f in @("dist\KanzonasPDF\KanzonasPDF.exe", "dist\KanzonasPDF\KanzonasPDFShell.dll")) {
+            $s = Get-AuthenticodeSignature $f
+            Write-Host "$f : $($s.Status), $($s.SignerCertificate.Subject)"
+            if ($s.Status -ne 'Valid') { throw "$f isn't validly signed: $($s.StatusMessage)" }
+          }
+
       - name: Smoke test (exe starts and opens a PDF)
         shell: pwsh
         run: |
@@ -179,6 +237,53 @@ jobs:
           if (-not (Test-Path $iscc)) { throw "Inno Setup isn't available" }
           & $iscc /DMyAppVersion=${{ steps.ver.outputs.version }} installer\KanzonasPDF.iss
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
+
+      # (signing) a fresh Azure sign-in right before each signing step: the GitHub OIDC token
+      # it trades in is short-lived, and a long build could outlast it. (Signing actions pinned
+      # to a commit, like the attestation action: they vouch for the downloads.)
+      - name: Sign in to Azure for code signing (OIDC, no stored password)
+        if: env.SIGN == 'true'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906  # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Sign the installer (Artifact Signing)
+        if: env.SIGN == 'true'
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82  # v2.0.0
+        with:
+          endpoint: ${{ vars.ARTIFACT_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.ARTIFACT_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.ARTIFACT_SIGNING_PROFILE }}
+          files: |
+            ${{ github.workspace }}\dist-installer\KanzonasPDF-v${{ steps.ver.outputs.version }}-setup.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: KanzonasPDF
+          description-url: https://github.com/keithlyding/KanzonasPDF
+          # only the Azure CLI sign-in from the step before
+          exclude-environment-credential: true
+          exclude-workload-identity-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-cli-credential: false
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+
+      - name: Check the signatures
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: |
+          foreach ($f in @("dist-installer\KanzonasPDF-v${{ steps.ver.outputs.version }}-setup.exe")) {
+            $s = Get-AuthenticodeSignature $f
+            Write-Host "$f : $($s.Status), $($s.SignerCertificate.Subject)"
+            if ($s.Status -ne 'Valid') { throw "$f isn't validly signed: $($s.StatusMessage)" }
+          }
 
       - name: Test updating (install an older version, then the new one over it, no uninstall)
         timeout-minutes: 20

@@ -144,10 +144,11 @@ forum) and, soon, through `winget` (the manifests are in [`packaging/winget`](pa
 
 ### "Windows protected your PC"
 
-KanzonasPDF isn't code-signed yet (see the [code signing policy](CODE_SIGNING_POLICY.md)), so
-Windows SmartScreen may warn you the first time you run it, simply because it doesn't recognize
-a new program yet. To run it anyway, click **More info**, then **Run anyway**. Even signed, a
-new program can see this warning for a while, until Windows has seen enough people run it safely.
+From 1.17.16 on, KanzonasPDF's Windows program and setup are code-signed, with Keith Lyding
+as the publisher (see the [code signing policy](CODE_SIGNING_POLICY.md)). Windows SmartScreen
+may still warn you the first time you run it, because a newly signed program can see this
+warning for a while, until Windows has seen enough people run it safely. To run it anyway,
+click **More info**, then **Run anyway**.
 
 Only do this with files downloaded from this project's
 [Releases page](https://github.com/keithlyding/KanzonasPDF/releases). Every release is built
