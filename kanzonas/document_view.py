@@ -11178,8 +11178,30 @@ class DocumentView(QScrollArea):
         w = self.SIG_WIDTH[kind]
         return pymupdf.Rect(p.x - w / 2, p.y - w * aspect / 2, p.x + w / 2, p.y + w * aspect / 2)
 
-    def place_signature(self, index, kind, pt=None, field_rect=None, box=None):
-        """Write the saved signature/initials (and today's date) into the page content."""
+    SIGNED_MARK = "KZSigned"    # on a signature field's widget: the picture it was signed with
+
+    def field_signature(self, index, xref):
+        """The page's own pictures signing signature field xref (their objects' numbers), []
+        when it isn't signed: the picture this app signed it with (the widget's KZSigned), or,
+        for one signed before that was kept, any picture lying in the field."""
+        page = self.doc[index]
+        try:
+            box = pymupdf.Rect(page.load_widget(xref).rect) + (-1, -1, 1, 1)
+        except Exception:
+            return []           # (not a field on this page any more)
+        kind, val = self.doc.xref_get_key(xref, self.SIGNED_MARK)
+        img = int(val.split()[0]) if kind == "xref" else None
+        objs = self.content_objects(index)
+        if objs is None:
+            return []
+        return [it["n"] for it in objs.items if it["kind"] == "picture" and
+                box.contains(pymupdf.Rect(it["rect"])) and (img is None or it["xref"] == img)]
+
+    def place_signature(self, index, kind, pt=None, field_rect=None, box=None, field=None,
+                        replace=()):
+        """Write the saved signature/initials (and today's date) into the page content.
+        field: the signature field's xref (it's marked signed); replace: the page objects
+        (field_signature) taken out first, in the same undo step."""
         if kind not in self.sig_images:
             return
         png, pm = self.sig_images[kind]
@@ -11195,8 +11217,16 @@ class DocumentView(QScrollArea):
             self._last_sig_spot = {}
         self._last_sig_spot[kind] = pymupdf.Rect(disp)
 
+        objs = self.content_objects(index) if replace else None
+
         def do():
-            self._draw_signature(self.doc[index], kind, disp, when)
+            from . import page_objects
+            pg = self.doc[index]
+            if replace and objs is not None:
+                page_objects.delete(pg, list(replace), objs)
+            img = self._draw_signature(pg, kind, disp, when)
+            if field is not None and img:
+                self.doc.xref_set_key(field, self.SIGNED_MARK, "%d 0 R" % img)
         # signing a signature field is filling in the form ("Filling in form fields and
         # signing" allows it); placing it anywhere else changes the page
         self.modify(do, [index], permission=pymupdf.PDF_PERM_FORM if field_rect is not None
@@ -11506,15 +11536,17 @@ class DocumentView(QScrollArea):
 
     # ---- multi-place signature & placeholders -------------------------------------------------
     def _draw_signature(self, pg, kind, disp, when=""):
+        """Returns the picture's xref."""
         png, _pm = self.sig_images[kind]
         img_rect = disp * pg.derotation_matrix
-        pg.insert_image(img_rect, stream=png, keep_proportion=True, rotate=pg.rotation,
-                        overlay=True)
+        img = pg.insert_image(img_rect, stream=png, keep_proportion=True, rotate=pg.rotation,
+                              overlay=True)
         if when:
             size = 9 if kind == "signature" else 7
             base = pymupdf.Point(disp.x0, disp.y1 + size + 1) * pg.derotation_matrix
             pg.insert_text(base, when, fontsize=size, fontname="helv",
                            color=(0.1, 0.1, 0.1), rotate=pg.rotation)
+        return img
 
     SIG_SPOTS = ["bottom right", "bottom left", "bottom center", "top right", "top left"]
 

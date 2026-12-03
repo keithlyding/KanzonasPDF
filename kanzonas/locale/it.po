@@ -12202,3 +12202,12 @@ msgstr "Come raggiungere questa stampante: se un modo non funziona, un altro pu�
 
 msgid "Another way to this printer may work: pick it in the dropdown on its row."
 msgstr "Un altro modo per raggiungere questa stampante può funzionare: sceglilo nell'elenco a discesa della sua riga."
+
+msgid "Already signed"
+msgstr "Già firmato"
+
+msgid "This field is already signed. Replace the signature?"
+msgstr "Questo campo è già firmato. Sostituire la firma?"
+
+msgid "This field already has initials. Replace them?"
+msgstr "Questo campo ha già una sigla. Sostituirla?"
