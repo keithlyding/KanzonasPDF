@@ -230,6 +230,39 @@ class Window(Folder):
         self.assertEqual(self.w.a_signer.iconText(), "Keith")
         self.assertEqual(dlg.signer.count(), 1)
 
+    def test_a_field_signed_by_one_and_replaced_by_the_other(self):
+        d = pymupdf.open()
+        p = d.new_page()
+        f = pymupdf.Widget()
+        f.field_type = pymupdf.PDF_WIDGET_TYPE_SIGNATURE
+        f.field_name = "Signature1"
+        f.rect = pymupdf.Rect(72, 200, 272, 240)
+        p.add_widget(f)
+        path = os.path.join(tempfile.mkdtemp(), "field.pdf")
+        d.save(path)
+        self.w.open_file(path)
+        pump()
+        v = self.w.view()
+        v._asked_protect = True             # (the "Protect signed document?" question)
+        xref = next(x.xref for x in v.doc[0].widgets())
+
+        def colors():
+            pix = v.doc[0].get_pixmap(clip=pymupdf.Rect(72, 200, 272, 240), annots=False)
+            return {pix.pixel(x, y) for x in range(0, pix.width, 3)
+                    for y in range(0, pix.height, 3)}
+        v.requestSignature.emit(0, xref)
+        pump()
+        self.assertIn((200, 0, 0), colors())
+        self.w.set_signer(self.wife)
+        with mock.patch("kanzonas.main_window.QMessageBox.question",
+                        return_value=QMessageBox.Yes) as asked:
+            v.requestSignature.emit(0, xref)
+            pump()
+        self.assertEqual(asked.call_count, 1)                # (signed already: asked first)
+        seen = colors()
+        self.assertIn((0, 0, 200), seen)
+        self.assertNotIn((200, 0, 0), seen)
+
     def test_the_manual_describes_the_commands(self):
         from kanzonas import manual
         self.assertEqual(manual.missing_from_manual(self.w), [])

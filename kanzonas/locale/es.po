@@ -12186,3 +12186,12 @@ msgstr "Yo"
 
 msgid "Signing as {name}"
 msgstr "Firmando como {name}"
+
+msgid "Already signed"
+msgstr "Ya firmado"
+
+msgid "This field is already signed. Replace the signature?"
+msgstr "Este campo ya está firmado. ¿Reemplazar la firma?"
+
+msgid "This field already has initials. Replace them?"
+msgstr "Este campo ya tiene iniciales. ¿Reemplazarlas?"
