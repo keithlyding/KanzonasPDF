@@ -156,7 +156,7 @@ oculta o muestra la barra de menús Archivo, Editar, Ver...; cuando está oculta
 de las pestañas de la cinta tiene todos los menús, y todos los métodos abreviados de teclado siguen funcionando. <b>Contraer cinta</b>
 (Ctrl+F1, o doble clic en una pestaña) muestra solo los nombres de las pestañas; haga clic en una pestaña para abrirla de nuevo. Desmarque
 Ver &gt; <b>Cinta (en lugar de barras de herramientas)</b> para usar las barras de herramientas compactas clásicas (el zoom, el número de página
-y Buscar vuelven entonces a la barra de herramientas superior). Los menús siempre tienen todos los comandos.</li>
+y Buscar vuelven entonces a la barra de herramientas superior). Los menús siempre tienen todos los comandos. El menú <b>Herramientas</b> tiene todas las herramientas: primero Seleccionar, Mano, Editar texto, Agregar texto y Editar objetos, y las demás en submenús por tipo: Marcas, Formas, Medir, Firmar, Campos de formulario, Herramientas de página y Dibujo.</li>
 <li><b>Franja de paneles:</b> los iconos del borde izquierdo abren los paneles Páginas, Marcadores, Capas,
 Objetos, Conjuntos, Propiedades, Caja de herramientas y Lista de marcas, tantos a la vez como quiera; un icono
 iluminado es un panel a la vista. Haga clic de nuevo en un icono iluminado para cerrar su panel y tener más
@@ -1322,7 +1322,7 @@ y en otros programas de PDF) se lee como "OC n.º OC-4471, Fecha de pedido 26/10
 
 <h2 id="legends">Leyendas</h2>
 <ul>
-<li><b>Leyenda</b> (pestaña Marcas, Herramientas &gt; Leyenda; en la pestaña CAD bajo la flecha de
+<li><b>Leyenda</b> (pestaña Marcas, Herramientas &gt; Marcas &gt; Leyenda; en la pestaña CAD bajo la flecha de
 Sello), como en Bluebeam: haga clic donde va su esquina superior izquierda, o arrastre un cuadro
 para fijar su ancho (el texto toma el tamaño que cabe). Coloca un cuadro que lista los tipos de
 marcas usados: cada fila tiene una pequeña muestra dibujada con el estilo de esa marca (color,

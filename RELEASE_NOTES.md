@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.20
+
+**New**
+- The Tools menu is shorter: Select, Hand, Edit text, Add text and Edit objects stay at the top, and the other tools are grouped in submenus: Markup, Shapes, Measure, Sign, Form fields, Page tools and Drawing. Every tool keeps its shortcut, and the ribbon is unchanged.
+
+## 1.17.20 (es)
+
+**Novedades**
+- El menú Herramientas es más corto: Seleccionar, Mano, Editar texto, Agregar texto y Editar objetos siguen arriba, y las demás herramientas se agrupan en submenús: Marcas, Formas, Medir, Firmar, Campos de formulario, Herramientas de página y Dibujo. Cada herramienta mantiene su atajo, y la cinta no cambia.
+
+## 1.17.20 (it)
+
+**Novità**
+- Il menu Strumenti è più corto: Seleziona, Mano, Modifica testo, Aggiungi testo e Modifica oggetti restano in alto, e gli altri strumenti sono raggruppati in sottomenu: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Disegno. Ogni strumento mantiene la sua scorciatoia, e la barra multifunzione non cambia.
+
 ## 1.17.19
 
 **Fixed**

@@ -153,7 +153,7 @@ nasconde o mostra la barra dei menu File, Modifica, Visualizza...; quando è nas
 delle schede della barra multifunzione contiene tutti i menu, e tutte le scorciatoie da tastiera continuano a funzionare. <b>Comprimi barra multifunzione</b>
 (Ctrl+F1, o doppio clic su una scheda) mostra solo i nomi delle schede; fai clic su una scheda per riaprirla. Togli la spunta da
 Visualizza &gt; <b>Barra multifunzione (al posto delle barre degli strumenti)</b> per le classiche barre degli strumenti compatte (zoom, numero di pagina
-e Trova tornano allora nella barra degli strumenti superiore). I menu contengono sempre tutti i comandi.</li>
+e Trova tornano allora nella barra degli strumenti superiore). I menu contengono sempre tutti i comandi. Il menu <b>Strumenti</b> contiene tutti gli strumenti: prima Seleziona, Mano, Modifica testo, Aggiungi testo e Modifica oggetti, poi gli altri in sottomenu per tipo: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Disegno.</li>
 <li><b>Barra dei pannelli:</b> le icone sul bordo sinistro aprono i pannelli Pagine, Segnalibri, Livelli, Oggetti,
 Raccolte, Proprietà, Cassetta degli attrezzi ed Elenco annotazioni, quanti ne vuoi insieme; un'icona illuminata
 è un pannello visibile. Fai di nuovo clic su un'icona illuminata per chiudere il suo pannello e avere più spazio
@@ -1328,7 +1328,7 @@ e negli altri programmi PDF) è del tipo "N. ordine PO-4471, Data ordine 26/10/2
 
 <h2 id="legends">Legende</h2>
 <ul>
-<li><b>Legenda</b> (scheda Annotazioni, Strumenti &gt; Legenda; nella scheda CAD sotto la freccia di Timbro), come in
+<li><b>Legenda</b> (scheda Annotazioni, Strumenti &gt; Annotazioni &gt; Legenda; nella scheda CAD sotto la freccia di Timbro), come in
 Bluebeam: fai clic dove va il suo angolo in alto a sinistra, o trascina un riquadro per impostarne la larghezza (il testo viene
 dimensionato per adattarsi). Posiziona un riquadro che elenca i tipi di annotazioni usati: ogni riga ha un piccolo campione
 disegnato nello stile proprio di quell'annotazione (colore, spessore della linea, riempimento, nuvola, punta di freccia...), la sua etichetta (il
