@@ -4336,8 +4336,9 @@ class DocumentView(QScrollArea):
         copies_of: the indices of the pages here they copy (Duplicate pages), whose tags a
         tagged document's copies get copies of (tag_upkeep). Their Count markers that would
         repeat a number of their group here take the group's next numbers (the owner, 3 Dec
-        2026: duplicating a page "should give new markers")."""
-        from . import counts, links, measure
+        2026: duplicating a page "should give new markers"), and their numbered dots that
+        would repeat one the next dot numbers ("make Dots renumber on duplicated pages too")."""
+        from . import counts, dots, links, measure
         at = max(0, min(at, self.doc.page_count))
         n = {}
 
@@ -4345,16 +4346,26 @@ class DocumentView(QScrollArea):
             with pymupdf.open(stream=data, filetype="pdf") as other:
                 n["n"] = other.page_count
                 mine = {self.doc.page_xref(i) for i in range(self.doc.page_count)}
-                # (this document's markers read only when the pages bring some)
+                # (this document's markers and dots read only when the pages bring some)
                 found = counts.markers(self.doc) if counts.markers(other) else None
+                found_dots = dots.numbered(self.doc) if dots.last_number(other) else None
                 self.doc.insert_pdf(other, start_at=at, links=False)
+                new_pages = range(at, at + other.page_count)
+                plan = {}
                 if found is not None:
-                    plan = counts.numbered_on(
-                        found, counts.markers(self.doc, pages=range(at, at + other.page_count)))
-                    for i, changes in plan.items():
+                    plan = counts.numbered_on(found, counts.markers(self.doc, pages=new_pages))
+                if found_dots is not None:
+                    renumber = dots.numbered_on(found_dots, dots.numbered(self.doc, new_pages))
+                    for (i, x), n_ in renumber.items():
                         page = self.doc[i]
-                        annotations.replace_many(page, changes)
+                        m = annotations.read(page.load_annot(x))
                         del page
+                        m["props"]["n"] = n_
+                        plan.setdefault(i, []).append((x, m))
+                for i, changes in plan.items():
+                    page = self.doc[i]
+                    annotations.replace_many(page, changes)
+                    del page
                 measure.copy_scales(other, self.doc,
                                     [(k, at + k) for k in range(other.page_count)])
                 # links to pages that weren't copied work again when pasted back into the

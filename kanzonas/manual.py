@@ -925,7 +925,9 @@ what it <b>Shows</b>: nothing, its number, a text, or the number and a text. <b>
 them right of, below, left of or above the dot; with both, the text goes there and the number on
 the other side. Or tick <b>Number inside the dot</b> (the dot grows to hold it; on a filled dot
 the text color turns white when it was black, and any text color can be chosen). Each new dot takes the next number after the highest one in the document,
-and so do copies (Duplicate, copy and paste); to change a dot's number, select it and set
+and so do copies (Duplicate, copy and paste) and the dots on pages copied with Duplicate pages,
+or Copy pages and Paste pages after selected (pages cut with Cut pages and pasted back keep
+their numbers); to change a dot's number, select it and set
 <b>Number</b>. When the dot shows a text, you type it after the click (Cancel places nothing);
 double-click a dot to change it. On rotated pages the number and the text stay upright.</li>
 <li><b>Author name:</b> Edit &gt; Author name for markups. It's recorded on your markups and

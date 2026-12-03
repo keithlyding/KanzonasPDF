@@ -904,7 +904,9 @@ borde, y lo que <b>Muestra</b>: nada, su número, un texto, o el número y un te
 texto va ahí y el número al otro lado. O marque <b>Número dentro del punto</b> (el punto crece
 para contenerlo; en un punto relleno el color del texto pasa a blanco si era negro, y se puede
 elegir cualquier color). Cada punto nuevo toma el número
-siguiente al más alto del documento, y también las copias (Duplicar, copiar y pegar); para
+siguiente al más alto del documento, y también las copias (Duplicar, copiar y pegar) y los puntos de
+las páginas copiadas con Duplicar páginas, o con Copiar páginas y Pegar páginas después de las
+seleccionadas (las páginas cortadas con Cortar páginas y pegadas de nuevo conservan sus números); para
 cambiar el número de un punto, selecciónelo y fije <b>Número</b>. Si el punto muestra un texto, lo
 escribe después del clic (Cancelar no coloca nada); haga doble clic en un punto para cambiarlo. En
 las páginas giradas el número y el texto quedan derechos.</li>

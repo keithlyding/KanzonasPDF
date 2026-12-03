@@ -259,6 +259,55 @@ class Placing(unittest.TestCase):
         got = sorted((m["props"]["n"], m["text"]) for _i, m in self.dots_in(v))
         self.assertEqual(got, [(1, "A"), (2, "A"), (3, "A"), (4, "A")])
 
+    def by_page(self, v):
+        return sorted((i, round(m["points"][0].x), m["props"]["n"]) for i, m in self.dots_in(v))
+
+    def test_a_duplicated_page_numbers_on(self):
+        # (the owner, 3 Dec 2026: "make Dots renumber on duplicated pages too"; before, the
+        # copy repeated its page's numbers)
+        v = self.view()
+        self.use(v, show="both")
+        with mock.patch.object(dialogs, "get_text", return_value=("A", True)):
+            v.place_dot(0, P(100, 100))
+            v.place_dot(0, P(200, 100))
+            v.place_dot(1, P(100, 100))
+        before = self.by_page(v)
+        v.duplicate_pages([0])
+        after = self.by_page(v)
+        self.assertEqual(after, [(0, 100, 1), (0, 200, 2), (1, 100, 4), (1, 200, 5),
+                                 (2, 100, 3)])
+        self.assertEqual({m["text"] for _i, m in self.dots_in(v)}, {"A"})
+        v.undo()
+        self.assertEqual(self.by_page(v), before)
+        v.redo()
+        self.assertEqual(self.by_page(v), after)
+
+    def test_copied_and_pasted_and_with_count_markers(self):
+        v = self.view()
+        self.use(v, show="number")
+        v.place_dot(0, P(100, 100))
+        page = v.doc[0]
+        v.modify(lambda: A.write(page, {"kind": "m_count", "rect": pymupdf.Rect(),
+                                        "props": dict(A.DEFAULTS["m_count"]),
+                                        "points": [P(300, 100)], "n": 1}), [0])
+        del page
+        v.paste_pages(v.pages_bytes([0]), 2)
+        self.assertEqual(self.by_page(v), [(0, 100, 1), (2, 100, 2)])
+        from kanzonas import counts
+        self.assertEqual(sorted((i, m["n"]) for i, _x, m in counts.markers(v.doc)),
+                         [(0, 1), (2, 2)])
+
+    def test_cut_and_pasted_back_keeps_its_numbers(self):
+        v = self.view()
+        self.use(v, show="number")
+        v.place_dot(0, P(100, 100))
+        v.place_dot(1, P(100, 100))
+        v.place_dot(1, P(200, 100))
+        data = v.pages_bytes([1])
+        self.assertTrue(v.delete_pages([1]))
+        v.paste_pages(data, 0)
+        self.assertEqual(self.by_page(v), [(0, 100, 2), (0, 200, 3), (1, 100, 1)])
+
     def test_the_number_comes_from_dots_only(self):
         # Count markers and ellipses are Circles too: their numbers and boxes don't count,
         # and a dot whose stored style can't be read is skipped
