@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.19
+
+**Fixed**
+- A signature or initials field is signed once. Signing it again (a click with the Hand, a double-click with Select) asks whether to replace what's in it: Yes takes the old signature out and puts the new one in (one Undo brings the old one back), No leaves it as it is. Before, each click added another signature on top.
+
+## 1.17.19 (es)
+
+**Correcciones**
+- Un campo de firma o de iniciales se firma una vez. Firmarlo de nuevo (un clic con la Mano, un doble clic con Seleccionar) pregunta si reemplazar lo que tiene: Sí quita la firma anterior y pone la nueva (un Deshacer devuelve la anterior), No lo deja como está. Antes, cada clic agregaba otra firma encima.
+
+## 1.17.19 (it)
+
+**Correzioni**
+- Un campo firma o sigla si firma una volta. Firmarlo di nuovo (un clic con la Mano, un doppio clic con Seleziona) chiede se sostituire ciò che contiene: Sì toglie la firma vecchia e mette la nuova (un Annulla riporta quella vecchia), No lo lascia com'è. Prima, ogni clic aggiungeva un'altra firma sopra.
+
 ## 1.17.18
 
 **Fixed**

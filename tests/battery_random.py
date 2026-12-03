@@ -57,6 +57,7 @@ import sys
 import tempfile
 import time
 import traceback
+import zlib
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -242,9 +243,16 @@ class State:
 
     def __init__(self, view):
         data = view._snapshot()
-        self.bytes = canon(data)
-        self.digest = hashlib.sha1(self.bytes).hexdigest()
+        raw = canon(data)
+        self.digest = hashlib.sha1(raw).hexdigest()
+        # kept packed: every undo step keeps one, and only a mismatch writes it out (unpacked,
+        # 3-9 MB each, they took 7 GB by the end of seed 20261203's 2000 steps)
+        self._packed = zlib.compress(raw, 1)
         self.summary = summary(view.doc)
+
+    @property
+    def bytes(self):
+        return zlib.decompress(self._packed)
 
     def same(self, other):
         return self.digest == other.digest
