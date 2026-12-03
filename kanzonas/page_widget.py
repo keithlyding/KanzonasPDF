@@ -425,6 +425,7 @@ class PageWidget(QWidget):
         self._edit = None           # dragging a selected annotation
         self._cards = []            # [(QRectF, xref)] comment boxes drawn last paint
         self._ghost = None          # signature / stamp preview position (widget coords)
+        self._fit_hover = None      # (page rect) what a click with a form tool would fill
         self._poly = []             # polygon / polyline points so far (widget coords)
         self._poly_hover = None
         self._dim_press = None      # Dimension: where its first point was pressed (a drag)
@@ -1167,6 +1168,12 @@ class PageWidget(QWidget):
                 r = self.to_screen(wdg.rect, page)
                 p.drawRect(r)
                 p.drawText(r.adjusted(2, -14, 200, 0).topLeft() + QPointF(0, 11), wdg.field_name or "")
+        if self._fit_hover is not None and tool in FORM_TOOLS and self._drag_start is None:
+            # what a click fills: the printed box or line under the pointer
+            p.setPen(QPen(QColor(0, 140, 60), 1.5, Qt.DashLine))
+            p.setBrush(QColor(0, 160, 70, 40))
+            p.drawRect(self.to_screen(self._fit_hover, page))
+            p.setBrush(Qt.NoBrush)
         if self._drag_start is not None and self._drag_now is not None and tool in FORM_TOOLS:
             p.setPen(QPen(QColor(0, 90, 200), 1.5))
             p.setBrush(QColor(235, 242, 255, 160))
@@ -2832,6 +2839,7 @@ class PageWidget(QWidget):
                 self._dim_status()
             return
         if tool in FORM_TOOLS:
+            self._fit_hover = None
             model = self._selected_here()
             if model is not None and model["kind"] == "field":
                 for hid, r in self._handles(model).items():
@@ -3172,6 +3180,8 @@ class PageWidget(QWidget):
                 self._ghost = pos
                 self.update()
                 return
+            if tool in FORM_TOOLS:
+                self._form_hover(pos)
             if tool in SNAP_TOOLS and self._snapping(e):
                 old = self._snap_mark
                 pos = self._snap(pos, e)
@@ -3243,6 +3253,17 @@ class PageWidget(QWidget):
             self.update()
         elif self._ink:
             self._ink.append(pos)
+            self.update()
+
+    def _form_hover(self, pos):
+        """With a form tool, outline what a click there would fill (a printed checkbox, the
+        blank line or box under the pointer); nothing over a field already there."""
+        pdf = self.to_pdf(pos)
+        r = None
+        if self.view.widget_at(self.index, pdf) is None:
+            r = self.view.fit_field(self.index, pdf, self.view.tool)
+        if r != self._fit_hover:
+            self._fit_hover = r
             self.update()
 
     def _edit_move(self, e, pos):
@@ -3655,6 +3676,9 @@ class PageWidget(QWidget):
             self.update()
         if self._ghost is not None:
             self._ghost = None
+            self.update()
+        if self._fit_hover is not None:
+            self._fit_hover = None
             self.update()
         if self._hover is not None:
             self._hover = None
