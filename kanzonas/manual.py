@@ -164,7 +164,7 @@ hides or shows the File, Edit, View... menu bar; when it's hidden, the &#9776; b
 of the ribbon tabs has every menu, and all keyboard shortcuts still work. <b>Collapse ribbon</b>
 (Ctrl+F1, or double-click a tab) shows only the tab names; click a tab to open it again. Untick
 View &gt; <b>Ribbon (instead of toolbars)</b> for the classic compact toolbars (zoom, page number
-and Find then go back to the top toolbar). The menus always have every command.</li>
+and Find then go back to the top toolbar). The menus always have every command. The <b>Tools</b> menu lists every tool: Select, Hand, Edit text, Add text and Edit objects first, the others in submenus by kind: Markup, Shapes, Measure, Sign, Form fields, Page tools and Drawing.</li>
 <li><b>Panel strip:</b> the icons on the left edge open the Pages, Bookmarks, Layers, Objects,
 Sets, Properties, Tool chest and Markups list panels, as many at once as you like; a lit icon is
 a panel showing. Click a lit icon again to close its panel and get more room for the page (a
@@ -1333,7 +1333,7 @@ and other PDF programs) reads like "PO # PO-4471, Date ordered 10/26/2026".</li>
 
 <h2 id="legends">Legends</h2>
 <ul>
-<li><b>Legend</b> (Markup tab, Tools &gt; Legend; on the CAD tab under Stamp's arrow), as in
+<li><b>Legend</b> (Markup tab, Tools &gt; Markup &gt; Legend; on the CAD tab under Stamp's arrow), as in
 Bluebeam: click where its top-left corner goes, or drag a box to set its width (its text is
 sized to fit). It places a box listing the kinds of markups used: each row has a small sample
 drawn in that markup's own style (color, line width, fill, cloud, arrowhead...), its label (the

@@ -9,6 +9,36 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.21
+
+**New**
+- Signing as: more than one person can keep a signature here. Each person has their own signature, initials and PIN. Protect > Signing as (also a button on the Protect tab showing who signs) picks the person signing, and Sign, Initials, signature fields, Multi-place and placeholders use theirs. Add a person... adds someone; File > Preferences > You adds, renames and removes people. The signature and initials you already saved stay yours.
+
+## 1.17.21 (es)
+
+**Novedades**
+- Firmando como: más de una persona puede guardar su firma aquí. Cada persona tiene su propia firma, iniciales y PIN. Proteger > Firmando como (también un botón en la pestaña Proteger que muestra quién firma) elige a la persona que firma, y Firmar, Iniciales, los campos de firma, Firma o iniciales en varias páginas y los marcadores de posición usan los suyos. Agregar una persona... agrega a alguien; Archivo > Preferencias > Usted agrega, cambia el nombre y quita personas. La firma y las iniciales que ya guardó siguen siendo suyas.
+
+## 1.17.21 (it)
+
+**Novità**
+- Firma come: più di una persona può tenere qui la sua firma. Ogni persona ha la sua firma, la sua sigla e il suo PIN. Proteggi > Firma come (anche un pulsante nella scheda Proteggi che mostra chi firma) sceglie la persona che firma, e Firma, Sigla, i campi firma, Firma o sigla in più punti e i segnaposto usano i suoi. Aggiungi una persona... aggiunge qualcuno; File > Preferenze > Utente aggiunge, rinomina e rimuove le persone. La firma e la sigla che hai già salvato restano tue.
+
+## 1.17.20
+
+**New**
+- The Tools menu is shorter: Select, Hand, Edit text, Add text and Edit objects stay at the top, and the other tools are grouped in submenus: Markup, Shapes, Measure, Sign, Form fields, Page tools and Drawing. Every tool keeps its shortcut, and the ribbon is unchanged.
+
+## 1.17.20 (es)
+
+**Novedades**
+- El menú Herramientas es más corto: Seleccionar, Mano, Editar texto, Agregar texto y Editar objetos siguen arriba, y las demás herramientas se agrupan en submenús: Marcas, Formas, Medir, Firmar, Campos de formulario, Herramientas de página y Dibujo. Cada herramienta mantiene su atajo, y la cinta no cambia.
+
+## 1.17.20 (it)
+
+**Novità**
+- Il menu Strumenti è più corto: Seleziona, Mano, Modifica testo, Aggiungi testo e Modifica oggetti restano in alto, e gli altri strumenti sono raggruppati in sottomenu: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Disegno. Ogni strumento mantiene la sua scorciatoia, e la barra multifunzione non cambia.
+
 ## 1.17.19
 
 **Fixed**

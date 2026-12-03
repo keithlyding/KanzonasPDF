@@ -2044,8 +2044,8 @@ msgid "Add text: click where it goes and type; it's written into the page itself
 msgstr "Agregar texto: haga clic donde va y escriba; se escribe en la propia página (los visores de PDF no pueden cambiarlo; Editar texto sí). Fuente, tamaño y color en Propiedades. Shift+T"
 
 #: main_window.py:131
-msgid "Edit &objects"
-msgstr "&Editar objetos"
+msgid "Edit ob&jects"
+msgstr "Editar ob&jetos"
 
 #: main_window.py:132
 msgid "Edit objects: click a picture or shape that's part of the page (Ctrl+click or drag a box for several); drag to move, drag a handle to resize, Delete deletes, right-click to rotate. Shift+O"
@@ -2068,7 +2068,7 @@ msgid "Links: drag a box over what should be clickable, then type a web address 
 msgstr "Vínculos: arrastre un cuadro sobre lo que debe poder hacer clic y luego escriba una dirección web o elija una página; haga clic en un vínculo para cambiarlo o eliminarlo"
 
 #: main_window.py:141
-msgid "C&rop pages"
+msgid "Cr&op pages"
 msgstr "&Recortar páginas"
 
 #: main_window.py:142
@@ -12071,7 +12071,7 @@ msgid "Convert to drawing"
 msgstr "Convertir en dibujo"
 
 msgid "&Drawing"
-msgstr "&Dibujo"
+msgstr "Di&bujo"
 
 msgid "Drawing"
 msgstr "Dibujo"
@@ -12186,6 +12186,24 @@ msgstr "Yo"
 
 msgid "Signing as {name}"
 msgstr "Firmando como {name}"
+
+msgid "&Markup"
+msgstr "&Marcas"
+
+msgid "&Shapes"
+msgstr "&Formas"
+
+msgid "M&easure"
+msgstr "M&edir"
+
+msgid "S&ign"
+msgstr "F&irmar"
+
+msgid "Fo&rm fields"
+msgstr "&Campos de formulario"
+
+msgid "Pa&ge tools"
+msgstr "Herramientas de &página"
 
 msgid "Already signed"
 msgstr "Ya firmado"

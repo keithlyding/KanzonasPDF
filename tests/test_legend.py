@@ -456,7 +456,8 @@ class Placing(LegendCase):
         self.addCleanup(win.deleteLater)
         a = win.tool_actions["legend"]
         tools = [m for m in win.menuBar().actions() if m.text() == "&Tools"][0].menu()
-        self.assertIn(a, tools.actions())
+        markup = [m for m in tools.actions() if m.text() == "&Markup"][0].menu()
+        self.assertIn(a, markup.actions())          # (Tools > Markup > Legend)
         names = [win.ribbon.tabText(i) for i in range(win.ribbon.count())]
         markup = win.ribbon.widget(names.index("Markup"))
         self.assertTrue(any(b.defaultAction() is a for b in markup.findChildren(QToolButton)))

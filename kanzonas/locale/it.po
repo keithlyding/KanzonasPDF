@@ -2043,15 +2043,15 @@ msgstr "Cancella contenuto: trascina un riquadro; testo, immagini e linee della 
 
 #: main_window.py:128
 msgid "&Add text"
-msgstr "&Aggiungi testo"
+msgstr "Aggiungi &testo"
 
 #: main_window.py:129
 msgid "Add text: click where it goes and type; it's written into the page itself (PDF viewers can't change it; Edit text does). Font, size and color in Properties. Shift+T"
 msgstr "Aggiungi testo: fai clic dove va e digita; viene scritto nella pagina stessa (i visualizzatori PDF non possono modificarlo; Modifica testo sì). Carattere, dimensione e colore in Proprietà. Shift+T"
 
 #: main_window.py:131
-msgid "Edit &objects"
-msgstr "Modifica &oggetti"
+msgid "Edit ob&jects"
+msgstr "&Modifica oggetti"
 
 #: main_window.py:132
 msgid "Edit objects: click a picture or shape that's part of the page (Ctrl+click or drag a box for several); drag to move, drag a handle to resize, Delete deletes, right-click to rotate. Shift+O"
@@ -2059,7 +2059,7 @@ msgstr "Modifica oggetti: fai clic su un'immagine o una forma che fa parte della
 
 #: main_window.py:135
 msgid "Ca&pture area"
-msgstr "&Cattura area"
+msgstr "Catt&ura area"
 
 #: main_window.py:136
 msgid "Capture: drag a box to copy that area; Ctrl+V pastes it here as sharp vector content, or as a picture into Word or email. Shift+P"
@@ -2067,14 +2067,14 @@ msgstr "Cattura: trascina un riquadro per copiare quell'area; Ctrl+V la incolla 
 
 #: main_window.py:138
 msgid "&Links"
-msgstr "&Collegamenti"
+msgstr "Co&llegamenti"
 
 #: main_window.py:139
 msgid "Links: drag a box over what should be clickable, then type a web address or choose a page; click a link to change or delete it"
 msgstr "Collegamenti: trascina un riquadro su ciò che deve essere cliccabile, poi digita un indirizzo web o scegli una pagina; fai clic su un collegamento per modificarlo o eliminarlo"
 
 #: main_window.py:141
-msgid "C&rop pages"
+msgid "Cr&op pages"
 msgstr "&Ritaglia pagine"
 
 #: main_window.py:142
@@ -12250,6 +12250,24 @@ msgstr "Io"
 
 msgid "Signing as {name}"
 msgstr "Firma come {name}"
+
+msgid "&Markup"
+msgstr "A&nnotazioni"
+
+msgid "&Shapes"
+msgstr "&Forme"
+
+msgid "M&easure"
+msgstr "Mis&ure"
+
+msgid "S&ign"
+msgstr "F&irma"
+
+msgid "Fo&rm fields"
+msgstr "&Campi modulo"
+
+msgid "Pa&ge tools"
+msgstr "&Strumenti pagina"
 
 msgid "Already signed"
 msgstr "Già firmato"
