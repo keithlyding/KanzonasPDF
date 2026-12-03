@@ -554,16 +554,13 @@ def drop(v):
 def pick(w, region, crossing, remove):
     """Add what the region takes to the selection (or take it out)."""
     v = w.view
+    # (what's selected on other pages stays selected: DocumentView.hold_others)
+    v.hold_others(w.index)
     if v.tool == "select":
         v.cad_select_region(w.index, region, crossing, remove)
         return
     # Edit objects in CAD mode takes everything the region holds: the drawing's lines, text
-    # and pictures, and the markups drawn on it, in one selection (on one page)
-    if not remove:                      # (Shift on another page takes nothing out here)
-        if v.obj_sel is not None and v.obj_sel[0] != w.index:
-            v.clear_object_selection()
-        if v.selection is not None and v.selection[0] != w.index:
-            v.clear_selection()
+    # and pictures, and the markups drawn on it
     found = v.cad_objects(w.index, region, crossing)
     took = {it["n"] for it in found}
     have = w._objects_here()
@@ -595,6 +592,9 @@ def say(v):
     fields = len(v.cad_fields)
     marks = len(v.selected_xrefs()) if not (v.selected_model or {}).get("kind") == "field" \
         else 0
+    more_objs, more_marks = v.held_count()      # (on other pages)
+    objs += more_objs
+    marks += more_marks
     if not objs and not marks and not fields:
         return
     what = ", ".join(x for x in (
@@ -614,11 +614,7 @@ def toggle(w, kind, target, remove):
     if kind == "markup" and v.markup_locked(w.index, target):
         v.statusMessage.emit(v.locked_note())
         return
-    if v.tool == "editobjects" and not remove:      # (one selection, one page)
-        if v.obj_sel is not None and v.obj_sel[0] != w.index:
-            v.clear_object_selection()
-        if v.selection is not None and v.selection[0] != w.index:
-            v.clear_selection()
+    v.hold_others(w.index)      # (what's selected on other pages stays selected)
     if kind == "markup":
         have = v.selected_xrefs() if v.selection is not None and v.selection[0] == w.index \
             else []

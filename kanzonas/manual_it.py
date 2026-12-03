@@ -567,7 +567,7 @@ annulla con un solo Ctrl+Z. Tenere premuta la <b>rotellina</b> e trascinare spos
 <li><b>Fai clic</b> su un elemento per aggiungerlo alla selezione. <b>Shift+clic</b> lo toglie.
 <b>Esc</b> annulla l'intera selezione, anche subito dopo una lettera scritta per la riga di comando o un clic che ha
 iniziato un riquadro di selezione. Un clic su un punto vuoto del foglio mantiene la selezione. Un'annotazione sta
-sopra il disegno, quindi un clic su di essa prende l'annotazione. Un'annotazione bloccata non viene presa.</li>
+sopra il disegno, quindi un clic su di essa prende l'annotazione. Un'annotazione bloccata non viene presa. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi.</li>
 <li>I <b>tasti freccia</b> spostano di poco l'intera selezione, gli oggetti del disegno e le annotazioni insieme. Fai
 clic destro su un'annotazione per il suo menu, sugli oggetti del disegno per il loro.
 <b>Ridimensionamento:</b> una sola annotazione selezionata mostra le sue maniglie (gli angoli e i lati di un
@@ -778,7 +778,7 @@ nuvola) invece di spostare il contorno.</li>
 strumento Seleziona (Ctrl+trascinamento disegna sempre un riquadro di selezione). Ctrl+clic su un'annotazione
 trasformata in collegamento apre il collegamento; per quella, trascina invece un riquadro intorno. Trascina una
 qualsiasi annotazione selezionata per spostarle tutte; Canc le rimuove tutte; le modifiche in Proprietà si applicano a
-tutte.</li>
+tutte. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi. Un clic normale ricomincia da capo.</li>
 <li><b>Elimina:</b> Canc o Backspace, oppure clic destro sull'annotazione &gt; <b>Elimina</b>.
 <b>Modificare il testo di un commento:</b> fai doppio clic su di esso, oppure clic destro &gt; <b>Modifica testo...</b>.
 Misure, timbri, legende e segnaposto di firma mostrano un testo generato da ciò che sono, quindi
@@ -1415,7 +1415,7 @@ Modifica testo. Un gruppo che contiene solo un altro gruppo (come li scrivono mo
 in una volta sola; un gruppo con gruppi al suo interno li conserva ancora dopo un solo Separa.</li>
 <li><b>Più oggetti insieme:</b> Ctrl+clic aggiunge o toglie un oggetto, oppure trascina un riquadro partendo da uno spazio vuoto
 per selezionare tutto ciò che vi è interamente contenuto (Ctrl+trascinamento aggiunge alla selezione). Nei disegni CAD una
-"forma" è spesso composta da molte linee separate, quindi un riquadro è il modo più rapido per prenderla.</li>
+"forma" è spesso composta da molte linee separate, quindi un riquadro è il modo più rapido per prenderla. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi. Un clic normale ricomincia da capo.</li>
 <li>Trascina la selezione per spostarla. Le forme seguono il puntatore (non sono un riquadro vuoto),
 e il testo si sposta così com'è lasciando vuoto il suo punto di partenza, così non sembra copiato mentre lo trascini;
 la pagina cambia solo quando rilasci, così anche un gruppo grande resta veloce da trascinare. Rilasciala

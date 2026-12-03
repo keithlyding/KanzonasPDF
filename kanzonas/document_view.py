@@ -2576,8 +2576,10 @@ class DocumentView(QScrollArea):
         if structural or pages is None:
             self._clear_caches()
             self.markups_changed = None             # the markups list re-reads everything
+            self.drop_held()            # (what's held is numbered as the pages were)
         else:
             self._clear_page_caches(pages)
+            self.drop_held(pages)
             if self.markups_changed is not None:
                 self.markups_changed |= set(pages)
         was_dirty = self.dirty
@@ -2950,6 +2952,7 @@ class DocumentView(QScrollArea):
         self._history_step(self._redo, self._undo, 1)
 
     def _history_step(self, source, target, way):
+        self.drop_held()                # (the pages it was on may be other pages now)
         self._prune_history()
         if not source:
             return
@@ -6997,6 +7000,11 @@ class DocumentView(QScrollArea):
 
     def clear_selection(self):
         self.cad_fields = ()
+        self.drop_held()
+        self._drop_markups()
+
+    def _drop_markups(self):
+        """The markups unselected (what's held on other pages stays)."""
         if self.selection is None:
             return
         old = self.selection
@@ -7625,7 +7633,8 @@ class DocumentView(QScrollArea):
     def escape_selection(self):
         """Escape in CAD mode: everything selected (markups, the drawing's objects, text) is
         unselected. True if anything was."""
-        if self.obj_sel is None and not self.text_sel and self.selection is None:
+        if self.obj_sel is None and not self.text_sel and self.selection is None and \
+                not self.held:
             return False
         self.clear_object_selection()
         self.clear_text_selection()
@@ -7664,7 +7673,7 @@ class DocumentView(QScrollArea):
             drawing[0].update()
             return
         if e.key() in (Qt.Key_Delete, Qt.Key_Backspace) and (
-                self.selection is not None or self.obj_sel is not None):
+                self.selection is not None or self.obj_sel is not None or self.held):
             self.delete_everything_selected()
             return
         if e.key() == Qt.Key_Escape and self.cad_select and self.escape_selection():
@@ -9747,8 +9756,70 @@ class DocumentView(QScrollArea):
             self.statusMessage.emit(tr("Selected {what}: {how}").format(what=what, how=how))
 
     def clear_object_selection(self):
+        self.drop_held()
         if self.obj_sel is not None:
             self.select_objects(self.obj_sel[0], [])
+
+    # ---- a selection across pages ------------------------------------------------------------
+    # The selection lives on one page (obj_sel, selection: everything works on it); what was
+    # picked on other pages with an additive pick (Ctrl+click, a CAD click or box) stays
+    # selected there, held (the owner, 3 Dec 2026: "if I select across different pages, the
+    # old selections get unselected"). Delete deletes it with the rest, as one undo step; a
+    # pick on a page with something held takes it up again. A plain click elsewhere, Escape,
+    # an undo, or an edit of a page with something held lets it go.
+
+    @property
+    def held(self):
+        """{page index: {"objs": [objects], "marks": [xrefs], "boxes": [rects]}}."""
+        return self.__dict__.setdefault("_held", {})
+
+    def drop_held(self, pages=None):
+        """Let go of what's held (on these pages; all by default)."""
+        held = self.__dict__.get("_held")
+        if not held:
+            return
+        for i in (list(held) if pages is None else pages):
+            if held.pop(i, None) is not None and 0 <= i < len(self.pages):
+                self.pages[i].update()
+
+    def held_count(self):
+        """(objects, markups) held on other pages."""
+        return (sum(len(h["objs"]) for h in self.held.values()),
+                sum(len(h["marks"]) for h in self.held.values()))
+
+    def hold_others(self, index):
+        """Before an additive pick on page index: what's selected on another page is held
+        there, and what's held on page index is selected again (to add to)."""
+        held = self.held
+        if self.obj_sel is not None and self.obj_sel[0] != index:
+            i, items = self.obj_sel
+            h = held.setdefault(i, {"objs": [], "marks": [], "boxes": []})
+            h["objs"] = list(items)
+            h["boxes"] += [pymupdf.Rect(it["rect"]) for it in items]
+            self.select_objects(i, [])
+        if self.selection is not None and self.selection[0] != index:
+            i = self.selection[0]
+            h = held.setdefault(i, {"objs": [], "marks": [], "boxes": []})
+            h["marks"] = self.selected_xrefs()
+            for _x, m in self.selected_models():
+                try:
+                    h["boxes"].append(pymupdf.Rect(annotations.bounds(m)))
+                except Exception:
+                    continue    # (one that can't say its box: not outlined, still held)
+            self._drop_markups()
+        got = held.pop(index, None)
+        if got:
+            if got["objs"]:
+                have = self.obj_sel[1] if self.obj_sel is not None else []
+                known = {it["n"] for it in have}
+                self.select_objects(index, have + [it for it in got["objs"]
+                                                   if it["n"] not in known])
+            if got["marks"]:
+                have = self.selected_xrefs()
+                self._set_selection(index, have + [x for x in got["marks"] if x not in have])
+        for i in held:
+            if 0 <= i < len(self.pages):
+                self.pages[i].update()
 
     def _objects_edit(self, label, fn, keep=True, text_fn=None, links_fn=None,
                       links_first=False, takes_text=True):
@@ -10005,7 +10076,36 @@ class DocumentView(QScrollArea):
 
     def delete_everything_selected(self):
         """Delete what is selected: the drawing's objects and the markups (CAD mode selects
-        both at once), as one undo step."""
+        both at once), and what's held selected on other pages, as one undo step."""
+        held = dict(self.held)
+        self.held.clear()
+        rev = self.revision
+        objs_here = self.obj_sel is not None and bool(self.obj_sel[1])
+        self._delete_selected_here()
+        if self.revision == rev and objs_here:
+            self.held.update(held)      # (asked about removing text, and canceled: all stays)
+            return
+        for i in sorted(held):
+            if not 0 <= i < self.doc.page_count:
+                continue
+            h = held[i]
+
+            def one(i=i, h=h):
+                self.cad_fields = ()            # (the fields went with the first page's)
+                self.select_objects(i, h["objs"])
+                self._drop_markups()
+                if h["marks"]:
+                    self._set_selection(i, h["marks"])
+                self._delete_selected_here()
+            before = self.revision
+            self.then_in_same_step(rev, one)
+            if self.revision == before and h["objs"]:
+                break                   # (asked about removing text, and canceled)
+        for i in held:
+            if 0 <= i < len(self.pages):
+                self.pages[i].update()
+
+    def _delete_selected_here(self):
         rev = self.revision
         fields = list(self.cad_fields)      # (form fields a selection box took)
         if self.obj_sel is not None:

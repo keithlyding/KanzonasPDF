@@ -571,7 +571,7 @@ Mouse, CAD: desactive <b>Clic, mover, clic</b> para arrastrar en su lugar.)</p>
 <li>Haga <b>clic</b> en algo para agregarlo a la selección. <b>Shift+clic</b> lo quita. <b>Escape</b> borra toda la
 selección, también justo después de escribir una letra para la línea de comandos o de un clic que empezó un cuadro de
 selección. Hacer clic en el papel vacío conserva la selección. Una marca está encima del dibujo, así que un clic sobre ella
-toma la marca. Una marca bloqueada no se toma.</li>
+toma la marca. Una marca bloqueada no se toma. <b>En varias páginas:</b> lo seleccionado en una página sigue seleccionado (con un contorno azul de trazos) mientras agrega a la selección en otra; Supr lo elimina todo en un solo paso (un Deshacer lo devuelve todo), y los demás comandos (mover, las flechas, Copiar, Propiedades...) trabajan con lo seleccionado en la página en la que está.</li>
 <li>Las <b>teclas de flecha</b> desplazan toda la selección, los objetos del dibujo y las marcas juntos. Haga clic derecho en
 una marca para ver su propio menú, y en los objetos del dibujo para ver el suyo.
 <b>Cambiar el tamaño:</b> una marca seleccionada muestra sus propios controladores (las esquinas y los lados de un
@@ -771,7 +771,7 @@ habitación, un Conteo, otra nube) en lugar de mover el contorno.</li>
 <li><b>Varias marcas:</b> haga Ctrl+clic en cada una o arrastre un cuadro desde un espacio vacío con la herramienta
 Seleccionar (Ctrl+arrastrar siempre dibuja un cuadro de selección). Ctrl+clic en una marca convertida en vínculo abre el
 vínculo; en ese caso, arrastre un cuadro alrededor de ella. Arrastre cualquier marca seleccionada para moverlas todas;
-Supr las elimina todas; los cambios en Propiedades se aplican a todas ellas.</li>
+Supr las elimina todas; los cambios en Propiedades se aplican a todas ellas. <b>En varias páginas:</b> lo seleccionado en una página sigue seleccionado (con un contorno azul de trazos) mientras agrega a la selección en otra; Supr lo elimina todo en un solo paso (un Deshacer lo devuelve todo), y los demás comandos (mover, las flechas, Copiar, Propiedades...) trabajan con lo seleccionado en la página en la que está. Un clic normal empieza de nuevo.</li>
 <li><b>Eliminar:</b> Supr o Retroceso, o haga clic con el botón derecho en la marca &gt; <b>Eliminar</b>.
 <b>Editar el texto de un comentario:</b> haga doble clic en él, o haga clic con el botón derecho en él &gt; <b>Editar texto…</b>.
 Las mediciones, los sellos, las leyendas y los marcadores de posición de firma muestran un texto generado a partir de lo que son, así que
@@ -1411,7 +1411,7 @@ Editar texto. Un grupo que solo contiene otro grupo (como lo escriben muchos pro
 de una vez; un grupo con grupos dentro sigue teniéndolos después de un Desagrupar.</li>
 <li><b>Varios a la vez:</b> Ctrl+clic agrega o quita un objeto, o arrastre un cuadro desde un espacio vacío
 para seleccionar todo lo que esté completamente dentro de él (Ctrl+arrastrar agrega a la selección). En los dibujos de CAD, una
-"forma" suele ser muchas líneas separadas, así que un cuadro es la manera más rápida de tomarla.</li>
+"forma" suele ser muchas líneas separadas, así que un cuadro es la manera más rápida de tomarla. <b>En varias páginas:</b> lo seleccionado en una página sigue seleccionado (con un contorno azul de trazos) mientras agrega a la selección en otra; Supr lo elimina todo en un solo paso (un Deshacer lo devuelve todo), y los demás comandos (mover, las flechas, Copiar, Propiedades...) trabajan con lo seleccionado en la página en la que está. Un clic normal empieza de nuevo.</li>
 <li>Arrastre la selección para moverla. Las formas siguen al puntero (no son un cuadro vacío),
 y el texto se mueve tal cual y deja vacío su lugar anterior, para que no parezca copiado mientras lo arrastra;
 la página en sí solo cambia cuando suelta el botón, así que un grupo grande se sigue arrastrando con rapidez. Si
