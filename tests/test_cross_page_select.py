@@ -131,6 +131,21 @@ class CrossPage(unittest.TestCase):
         self.assertEqual(after, [(2, 1), (2, 1)])
         self.assertEqual(back, [(2, 2), (2, 2)])
 
+    def test_select_tool_ctrl_box_on_another_page(self):
+        self.v.set_tool("select")
+        self.v.cad_select = False
+        self.click(0, (100, 430))
+        self.mouse(1, "press", (50, 350), Qt.ControlModifier)
+        w = self.v.pages[1]
+        pos = QPointF(w.to_screen_pt(pymupdf.Point(450, 500)))
+        w.mouseMoveEvent(QMouseEvent(QEvent.MouseMove, pos, w.mapToGlobal(pos), Qt.NoButton,
+                                     Qt.LeftButton, Qt.ControlModifier))
+        self.mouse(1, "release", (450, 500), Qt.ControlModifier)
+        self.assertEqual(self.selected_everywhere(), 3)
+        after, back = self.check_delete_and_undo()
+        self.assertEqual(after, [(2, 1), (2, 0)])
+        self.assertEqual(back, [(2, 2), (2, 2)])
+
     def test_a_plain_click_or_escape_starts_over(self):
         self.v.set_tool("editobjects")
         self.v.cad_select = False

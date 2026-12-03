@@ -3489,6 +3489,8 @@ class PageWidget(QWidget):
             if tool == "select" and mode == "box" and end_i == self.index:
                 # a box drawn from empty space selects the markups inside it
                 box = pymupdf.Rect(start_pt, self.to_pdf(b)).normalize()
+                if ctrl_held(e):
+                    self.view.hold_others(self.index)   # (other pages' selection stays)
                 if self.view.select_in_box(self.index, box, add=ctrl_held(e)) or ctrl_held(e):
                     return
             self.view.apply_text_span("select" if tool == "hand" else tool,
