@@ -2214,6 +2214,13 @@ is set in File &gt; Preferences &gt; You.</li>
 <li><b>Multi-place signature or initials:</b> put your initials (or signature) on all pages,
 all but the first or last, or pages you list, in the same spot as the last one you placed
 or in a corner.</li>
+<li><b>Signing as</b> (Protect menu and tab): when more than one person signs on this computer
+(say, you and your spouse), each keeps their own signature, initials and PIN. Signing as lists
+everyone: pick who signs now, and Sign, Initials, signature fields, Multi-place and placeholders
+use that person's. <b>Add a person...</b> asks for a name and signs as them; their signature
+and initials are set up the first time they sign. <b>People and their signatures...</b> opens
+File &gt; Preferences &gt; You. The button on the Protect tab shows the name of the person
+signing. Each person's PIN is asked for once each time the app starts.</li>
 <li><b>Add signature placeholder:</b> drag boxes where signatures or initials should go
 (choose which in Properties). <b>Apply all signature placeholders</b> then fills every one
 with your saved signature or initials and the date.</li>
@@ -2627,6 +2634,10 @@ edited by hand, say) is replaced by its default. Should one still stop KanzonasP
 it starts with the default settings, says so, and lists the old ones in
 settings-before-reset.txt in the data folder.</li>
 <li><b>You:</b> the Author name for markups (recorded on new markups and shown on stamps), and
+Signing as, the person whose signature and initials the rows below show (Add... another
+person, Rename... the one chosen, or Remove... them with their saved signature and initials,
+after their PIN if they have one; the first person can be renamed but not removed; until
+renamed, they show the Author name), and
 Set up my signature... / Set up my initials... with whether each is saved yet, and Change PIN...
 to set, change or remove the PIN that protects them (leave the new PIN empty to remove it), and
 the Signature width and Initials width used when you click to place them, and the Date format
@@ -2926,7 +2937,9 @@ def missing_from_manual(window):
     def walk(menu):
         for a in menu.actions():
             if a.menu():
-                if english(a) != "open recent":      # the list of recent files
+                # (lists, not commands: the recent files; the people who sign, whose
+                # commands Add a person and People and their signatures the manual describes)
+                if english(a) not in ("open recent", "signing as"):
                     walk(a.menu())
                 continue
             if a.isSeparator() or not a.isEnabled() and not a.text():

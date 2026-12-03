@@ -2198,6 +2198,13 @@ si imposta in File &gt; Preferenze &gt; Utente.</li>
 <li><b>Firma o sigla in più punti:</b> metti la tua sigla (o la tua firma) su tutte le pagine,
 su tutte tranne la prima o l'ultima, o sulle pagine che indichi, nello stesso punto dell'ultima che hai posizionato
 o in un angolo.</li>
+<li><b>Firma come</b> (menu e scheda Proteggi): quando su questo computer firma più di una persona
+(per esempio tu e il tuo coniuge), ognuna ha la sua firma, la sua sigla e il suo PIN. Firma come
+elenca tutti: scegli chi firma ora, e Firma, Sigla, i campi firma, Firma o sigla in più punti e i
+segnaposto usano quelli di quella persona. <b>Aggiungi una persona...</b> chiede un nome e firma come
+lei; la sua firma e la sua sigla si impostano la prima volta che firma. <b>Persone e le loro firme...</b>
+apre File &gt; Preferenze &gt; Utente. Il pulsante nella scheda Proteggi mostra il nome di chi firma.
+Il PIN di ogni persona viene chiesto una volta a ogni avvio dell'applicazione.</li>
 <li><b>Aggiungi segnaposto firma:</b> trascina dei riquadri dove devono andare le firme o le sigle
 (scegli quale in Proprietà). <b>Applica tutti i segnaposto firma</b> poi li compila tutti
 con la firma o la sigla salvata e la data.</li>
@@ -2636,6 +2643,10 @@ esempio, modificata a mano) viene sostituita dal suo valore predefinito. Se una 
 il programma si avvia con le impostazioni predefinite, lo segnala ed elenca quelle precedenti in
 settings-before-reset.txt nella cartella data.</li>
 <li><b>Utente:</b> il Nome autore delle annotazioni (registrato nelle nuove annotazioni e mostrato nei timbri), e
+Firma come, la persona di cui le righe sotto mostrano firma e sigla (Aggiungi... un'altra persona,
+Rinomina... quella scelta, o Rimuovi... quella persona con la firma e la sigla salvate, dopo il suo PIN se
+ne ha uno; la prima persona si può rinominare ma non rimuovere; finché non ha un nome, mostra il Nome
+autore), e
 Configura la mia firma... / Configura la mia sigla..., con l'indicazione se ciascuna è già salvata, e Cambia PIN...
 per impostare, cambiare o rimuovere il PIN che le protegge (lascia vuoto il nuovo PIN per rimuoverlo), e
 la Larghezza firma e la Larghezza sigla usate quando fai clic per inserirle, e il Formato data

@@ -12138,3 +12138,51 @@ msgstr "Cómo llegar a esta impresora: si una forma no funciona, puede funcionar
 
 msgid "Another way to this printer may work: pick it in the dropdown on its row."
 msgstr "Puede funcionar otra forma de llegar a esta impresora: elíjala en la lista desplegable de su fila."
+
+msgid "Si&gning as"
+msgstr "Firmando co&mo"
+
+msgid "&Add a person..."
+msgstr "&Agregar una persona..."
+
+msgid "&People and their signatures..."
+msgstr "&Personas y sus firmas..."
+
+msgid "Add a person"
+msgstr "Agregar una persona"
+
+msgid "Name of the person who will sign:"
+msgstr "Nombre de la persona que firmará:"
+
+msgid "Signing as {name}: choose who signs, or add a person"
+msgstr "Firmando como {name}: elija quién firma, o agregue una persona"
+
+msgid "Signing as {name}. Their signature is set up the first time they sign."
+msgstr "Firmando como {name}. Su firma se configura la primera vez que firme."
+
+msgid "Who signs: each person has their own signature, initials and PIN (Protect > Signing as)"
+msgstr "Quién firma: cada persona tiene su propia firma, iniciales y PIN (Proteger > Firmando como)"
+
+msgid "Signing as:"
+msgstr "Firmando como:"
+
+msgid "Add..."
+msgstr "Agregar..."
+
+msgid "Remove..."
+msgstr "Quitar..."
+
+msgid "The first person can be renamed but not removed"
+msgstr "A la primera persona se le puede cambiar el nombre, pero no quitar"
+
+msgid "Forget this person and delete their signature and initials"
+msgstr "Olvidar a esta persona y eliminar su firma e iniciales"
+
+msgid "Forget {name} and delete their saved signature and initials from this computer?"
+msgstr "¿Olvidar a {name} y eliminar de esta computadora su firma e iniciales guardadas?"
+
+msgid "Me"
+msgstr "Yo"
+
+msgid "Signing as {name}"
+msgstr "Firmando como {name}"

@@ -648,7 +648,7 @@ class MainWindow(QMainWindow):
         mouse_modes.apply(self.settings)
         self.tool = mouse_modes.default_tool(mouse_modes.mode(self.settings))
         self._last_basic_tool = self.tool
-        self._sig_cache = {}            # kind -> png, for this run of the app only
+        self._sig_cache = {}            # (person, kind) -> png, for this run of the app only
 
         self.tabs = _Tabs(self)
         self.tabs.setTabsClosable(True)
@@ -1152,6 +1152,13 @@ class MainWindow(QMainWindow):
                                      tip=tr("Add a trusted timestamp from a time server: proves the "
                                             "file existed, unchanged, at that time"))
         self.a_multi_sign = self._act(tr("&Multi-place signature or initials..."), self.multi_place)
+        # who signs (the owner, 3 Dec 2026: he and his wife sign on the same computer): each
+        # person's signature, initials and PIN; the button names the one signing
+        self.signer_menu = QMenu(tr("Si&gning as"), self)
+        self.signer_menu.aboutToShow.connect(self._fill_signer_menu)
+        self.a_signer = self.signer_menu.menuAction()
+        self._fill_signer_menu()
+        self._show_signer()
         self.a_apply_placeholders = self._act(tr("&Apply all signature placeholders"),
                                               self.apply_placeholders)
         self.a_apply_sel_redact = self._act(tr("Apply &selected redactions"),
@@ -1768,6 +1775,7 @@ class MainWindow(QMainWindow):
         m = mb.addMenu(tr("&Protect"))
         m.addActions([self.tool_actions["signature"], self.tool_actions["initials"],
                       self.tool_actions["date"], self.a_multi_sign])
+        m.addMenu(self.signer_menu)
         # setting up (or replacing) your signature / initials lives in File > Preferences >
         # You: here it read like "add my signature to this document"
         m.addSeparator()
@@ -2552,8 +2560,10 @@ class MainWindow(QMainWindow):
         for sig, slot in conns:
             sig.connect(slot)
         v._kz_window_conns = conns
-        for kind, png in self._sig_cache.items():
-            v.set_sig_image(kind, png)
+        who = signatures.current()
+        for (person, kind), png in self._sig_cache.items():
+            if person == who:
+                v.set_sig_image(kind, png)
 
     def _disconnect_view(self, v):
         for sig, slot in getattr(v, "_kz_window_conns", []):
@@ -2962,12 +2972,9 @@ class MainWindow(QMainWindow):
 
     # ---- tools / search / pages --------------------------------------------
     def set_tool(self, tool):
-        if tool in ("signature", "initials") and tool not in self._sig_cache:
-            png = signatures.get_image(self, tool)
-            if png is None:
-                self.tool_actions[self.tool].setChecked(True)
-                return
-            self._cache_sig(tool, png)
+        if tool in ("signature", "initials") and not self._ensure_sig(tool):
+            self.tool_actions[self.tool].setChecked(True)
+            return
         if tool == "hand" and self._standard_mode():
             # (the owner, 18 Nov 2026: "When in select mode, the hand should not drag the page":
             # the Hand picked in Select mode is Select; the held wheel and Hand mode move it)
@@ -3837,9 +3844,62 @@ class MainWindow(QMainWindow):
 
     # ---- signing ---------------------------------------------------------------------
     def _cache_sig(self, kind, png):
-        self._sig_cache[kind] = png
+        """png is the signing person's signature or initials: keep it, and give it to this
+        window's documents (the ones that place another's)."""
+        self._sig_cache[(signatures.current(), kind)] = png
         for i in range(self.tabs.count()):
-            self.tabs.widget(i).set_sig_image(kind, png)
+            v = self.tabs.widget(i)
+            if v.sig_images.get(kind, (None,))[0] is not png:
+                v.set_sig_image(kind, png)
+
+    def _fill_signer_menu(self):
+        """Signing as: everyone with a signature here (the one signing checked), Add a person,
+        and the list in Preferences."""
+        m = self.signer_menu
+        m.clear()
+        who = signatures.current()
+        group = QActionGroup(m)
+        for person in signatures.people():
+            a = m.addAction(signatures.name(person).replace("&", "&&"))
+            a.setCheckable(True)
+            a.setChecked(person == who)
+            group.addAction(a)
+            a.triggered.connect(lambda _=False, p=person: self.set_signer(p))
+        m.addSeparator()
+        m.addAction(tr("&Add a person..."), self.add_signer)
+        m.addAction(tr("&People and their signatures..."), lambda: self.preferences("you"))
+
+    def _show_signer(self):
+        """The Signing as button names the person signing."""
+        person = signatures.name()
+        self.a_signer.setIconText(self.fontMetrics().elidedText(person, Qt.ElideRight, 110))
+        tip = tr("Signing as {name}: choose who signs, or add a person").format(name=person)
+        self.a_signer.setToolTip(tip)
+        self.a_signer.setStatusTip(tip)
+
+    def set_signer(self, who):
+        """Sign as another person, in every window."""
+        signatures.set_current(who)
+        for w in windows():
+            w._signer_changed(w is self)
+
+    def _signer_changed(self, here=True):
+        self._show_signer()
+        if self.tool in ("signature", "initials"):
+            # the tool on places the new person's (here: after their PIN, if any), or goes off
+            if not (here and self._ensure_sig(self.tool)):
+                self.set_tool(self._last_basic_tool)
+
+    def add_signer(self):
+        person, ok = QInputDialog.getText(self, tr("Add a person"),
+                                          tr("Name of the person who will sign:"))
+        person = person.strip()
+        if not ok or not person:
+            return
+        self.set_signer(signatures.add_person(person))
+        self.statusBar().showMessage(
+            tr("Signing as {name}. Their signature is set up the first time they sign.")
+            .format(name=person), 6000)
 
     def setup_signature(self, kind):
         dlg = signatures.SignatureSetup(self, kind)
@@ -3868,11 +3928,8 @@ class MainWindow(QMainWindow):
         # an initials field (made with the Initials field tool, or named so by another app)
         kind = "initials" if "initial" in (w.field_name or "").lower() else "signature"
         rect = w.rect
-        if kind not in self._sig_cache:
-            png = signatures.get_image(self, kind)
-            if png is None:
-                return
-            self._cache_sig(kind, png)
+        if not self._ensure_sig(kind):
+            return
         v.place_signature(index, kind, field_rect=rect)
 
     # ---- protection ----------------------------------------------------------------------
@@ -4196,12 +4253,14 @@ class MainWindow(QMainWindow):
         return sorted({p for p in out if 0 <= p < n})
 
     def _ensure_sig(self, kind):
-        """Make sure the saved signature / initials image is loaded (asks for the PIN)."""
-        if kind not in self._sig_cache:
+        """Make sure the signing person's saved signature / initials is loaded (asks for their
+        PIN) and is what this window's documents place."""
+        png = self._sig_cache.get((signatures.current(), kind))
+        if png is None:
             png = signatures.get_image(self, kind)
             if png is None:
                 return False
-            self._cache_sig(kind, png)
+        self._cache_sig(kind, png)
         return True
 
     def apply_placeholders(self):
@@ -6236,9 +6295,13 @@ class MainWindow(QMainWindow):
                 tr("Scroll wheel: one page per step when the whole page fits (zoom with Fit page)")
                 if action.isChecked() else tr("Scroll wheel: smooth scrolling"), 4000)
 
-    def preferences(self):
+    def preferences(self, section=None):
+        """File > Preferences; section "you" opens it at You (Signing as)."""
         from .preferences import PreferencesDialog
-        PreferencesDialog(self).exec()
+        dlg = PreferencesDialog(self)
+        if section == "you":
+            dlg.sections.setCurrentIndex(dlg.you_index)
+        dlg.exec()
 
     def _toggle_thin_lines(self):
         on = self.a_thin_lines.isChecked()
@@ -6378,11 +6441,12 @@ class MainWindow(QMainWindow):
         "a_chest": "toolbox-outline", "a_split": "view-split-vertical", "a_rulers": "ruler-square", "a_labels": "label-outline",
         "a_shortcuts": "keyboard-outline", "a_manual": "help-circle-outline", "a_palette": "console-line",
         "a_night": "weather-night", "a_to_drawing": "vector-arrange-below",
+        "a_signer": "account-switch-outline",
         "a_ribbon": "view-dashboard-outline", "a_collapse": "chevron-double-up", "a_group_names": "label-outline", "a_menu_bar": "menu",
     }
 
     def _build_ribbon(self):
-        from .ribbon import Ribbon, Stack, Icons, split_button
+        from .ribbon import Ribbon, Stack, Icons, split_button, menu_button
         t = self.tool_actions
         A_ = self.arrange_actions
         for attr, label in self.RIBBON_LABELS.items():
@@ -6478,7 +6542,8 @@ class MainWindow(QMainWindow):
             (tr("Manage"), "large", [self.a_delete_markups, self.a_flatten_markups]),
         ])
         r.add_tab(tr("Protect"), [
-            (tr("Sign"), "large", [t["signature"], t["initials"], t["date"], self.a_multi_sign]),
+            (tr("Sign"), "large", [t["signature"], t["initials"], t["date"], self.a_multi_sign,
+                                   menu_button(self.a_signer)]),
             (tr("Placeholders"), "small", [t["placeholder"], self.a_apply_placeholders]),
             (tr("Digital signatures"), "small", [self.a_digisign, self.a_timestamp,
                                                  self.a_sig_details, self.a_clear_sigs]),

@@ -127,10 +127,26 @@ class PreferencesDialog(QDialog):
         # You: name on markups, signature and initials
         from . import annotations
         page, form = self._tab(tabs, tr("You"))
+        self.you_index = tabs.list.count() - 1
         self.author = QLineEdit(annotations.author())
         self.author.setToolTip(tr("Recorded on new markups and shown on stamps (Edit > Author "
                                   "name for markups)"))
         form.addRow(tr("Author name for markups:"), self.author)
+        # the people who sign here: the rows below are the chosen one's (Protect > Signing as)
+        self.signer = QComboBox()
+        self.signer.setToolTip(tr("Who signs: each person has their own signature, initials "
+                                  "and PIN (Protect > Signing as)"))
+        self.signer.activated.connect(self._pick_signer)
+        row = QHBoxLayout()
+        row.addWidget(self.signer, 1)
+        for label, slot in ((tr("Add..."), self._add_signer), (tr("Rename..."), self._rename_signer),
+                            (tr("Remove..."), self._remove_signer)):
+            b = QPushButton(label)
+            b.clicked.connect(slot)
+            row.addWidget(b)
+            if slot == self._remove_signer:
+                self.remove_signer_btn = b
+        form.addRow(tr("Signing as:"), row)
         self._sig_rows = {}
         for kind, action in (("signature", win.a_setup_sig), ("initials", win.a_setup_init)):
             row = QHBoxLayout()
@@ -441,6 +457,16 @@ class PreferencesDialog(QDialog):
 
     def _sig_status(self):
         from . import signatures
+        self.signer.clear()
+        for person in signatures.people():
+            self.signer.addItem(signatures.name(person), person)
+        who = signatures.current()
+        self.signer.setCurrentIndex(max(0, self.signer.findData(who)))
+        # (the first person's files are the folder's own: they stay, renamed if need be)
+        self.remove_signer_btn.setEnabled(who != signatures.FIRST)
+        self.remove_signer_btn.setToolTip(
+            tr("The first person can be renamed but not removed") if who == signatures.FIRST
+            else tr("Forget this person and delete their signature and initials"))
         for kind, label in self._sig_rows.items():
             if not signatures.exists(kind):
                 label.setText(tr("Not set up yet"))
@@ -449,18 +475,65 @@ class PreferencesDialog(QDialog):
             else:
                 label.setText(tr("Saved"))
 
+    def _pick_signer(self, i):
+        self.win.set_signer(self.signer.itemData(i))
+        self._sig_status()
+
+    def _add_signer(self):
+        self.win.add_signer()
+        self._sig_status()
+
+    def _rename_signer(self):
+        from PySide6.QtWidgets import QInputDialog
+        from . import signatures
+        who = signatures.current()
+        new, ok = QInputDialog.getText(self, tr("Rename"), tr("Name of the person who will sign:"),
+                                       QLineEdit.Normal, signatures.name(who))
+        new = new.strip()
+        if not ok or not new:
+            return
+        signatures.rename_person(who, new)
+        from .main_window import windows
+        for w in windows():
+            w._show_signer()
+        self._sig_status()
+
+    def _remove_signer(self):
+        from . import signatures
+        who = signatures.current()
+        if who == signatures.FIRST:
+            return
+        person = signatures.name(who)
+        if QMessageBox.question(self, tr("Remove"),
+                                tr("Forget {name} and delete their saved signature and initials "
+                                   "from this computer?").format(name=person),
+                                QMessageBox.Yes | QMessageBox.No,
+                                QMessageBox.No) != QMessageBox.Yes:
+            return
+        if signatures.has_pin(who):     # (only the person themselves)
+            pin = signatures.ask_pin(self, tr("Current PIN:"), who)
+            if pin is None:
+                return
+            if not signatures._pin_ok(pin, who):
+                QMessageBox.warning(self, tr("Signature PIN"), tr("Wrong PIN."))
+                return
+        signatures.remove_person(who)
+        self.win.set_signer(signatures.FIRST)
+        self._sig_status()
+
     def _setup_sig(self, kind):
         self.win.setup_signature(kind)
         self._sig_status()
 
     def _change_pin(self):
         from . import signatures
+        who = signatures.current()
         old = None
-        if signatures.has_pin():
-            old = signatures.ask_pin(self, tr("Current PIN:"))
+        if signatures.has_pin(who):
+            old = signatures.ask_pin(self, tr("Current PIN:"), who)
             if old is None:
                 return
-            if not signatures._pin_ok(old):
+            if not signatures._pin_ok(old, who):
                 QMessageBox.warning(self, tr("Signature PIN"), tr("Wrong PIN."))
                 return
         from PySide6.QtWidgets import QInputDialog
@@ -477,12 +550,15 @@ class PreferencesDialog(QDialog):
                                                              "was changed."))
             return
         try:
-            signatures.set_pin(new, old)
+            signatures.set_pin(new, old, who)
         except Exception as e:
             QMessageBox.warning(self, tr("Signature PIN"),
                                 tr("Couldn't change the PIN:\n{error}").format(error=e))
             return
-        signatures.Session.pin = new or None
+        if new:
+            signatures.Session.pins[who] = new
+        else:
+            signatures.Session.pins.pop(who, None)
         self._sig_status()
         QMessageBox.information(self, tr("Signature PIN"),
                                 tr("PIN changed.") if new else tr("PIN removed."))
