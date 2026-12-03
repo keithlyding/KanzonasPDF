@@ -1016,8 +1016,9 @@ class Battery:
         (a symbol, a word, part of a line), its matches on that page placed as Count markers of
         a group in one step. None may land where the group has one already, and each one placed
         must be a new number of that group: none the group had already, none twice. (The group
-        may hold repeats already, from a duplicated or pasted page: Properties shows them and
-        Renumber fixes them; Find similar only numbers on from its highest.)"""
+        may hold repeats already, from a number typed twice or a file from another PDF viewer
+        (from a duplicated or pasted page before 1.17.22): Properties shows them and Renumber
+        fixes them; Find similar only numbers on from its highest.)"""
         from kanzonas import counts
         v = self.v
         i = self.page()
@@ -2166,10 +2167,23 @@ class Battery:
         self.v.reorder_pages(order)
 
     def op_duplicate_page(self):
+        """Pages > Duplicate pages: the copy's Count markers take the next numbers of their
+        group (1.17.22), so no group repeats a number it didn't repeat before."""
+        from kanzonas import counts
         v = self.v
         if v.doc.page_count >= 10:
             return self.op_delete_page()
-        v.duplicate_pages([self.page()])
+
+        def repeats():
+            found = counts.markers(v.doc)
+            return {g: set(counts.problems(found, g)[1]) for g in counts.summary(v.doc, found)[0]}
+        before = repeats()
+        i = self.page()
+        v.duplicate_pages([i])
+        for g, nums in repeats().items():
+            if nums - before.get(g, set()):
+                raise Failed("page %d: Duplicate pages repeated %s numbers %s"
+                             % (i, g, sorted(nums - before.get(g, set()))))
 
     def op_crop(self):
         v = self.v

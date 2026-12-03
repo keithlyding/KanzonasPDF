@@ -4334,8 +4334,10 @@ class DocumentView(QScrollArea):
     def paste_pages(self, data, at, copies_of=None):
         """Insert the PDF pages in data before page index at (== count: at the end).
         copies_of: the indices of the pages here they copy (Duplicate pages), whose tags a
-        tagged document's copies get copies of (tag_upkeep)."""
-        from . import links, measure
+        tagged document's copies get copies of (tag_upkeep). Their Count markers that would
+        repeat a number of their group here take the group's next numbers (the owner, 3 Dec
+        2026: duplicating a page "should give new markers")."""
+        from . import counts, links, measure
         at = max(0, min(at, self.doc.page_count))
         n = {}
 
@@ -4343,7 +4345,16 @@ class DocumentView(QScrollArea):
             with pymupdf.open(stream=data, filetype="pdf") as other:
                 n["n"] = other.page_count
                 mine = {self.doc.page_xref(i) for i in range(self.doc.page_count)}
+                # (this document's markers read only when the pages bring some)
+                found = counts.markers(self.doc) if counts.markers(other) else None
                 self.doc.insert_pdf(other, start_at=at, links=False)
+                if found is not None:
+                    plan = counts.numbered_on(
+                        found, counts.markers(self.doc, pages=range(at, at + other.page_count)))
+                    for i, changes in plan.items():
+                        page = self.doc[i]
+                        annotations.replace_many(page, changes)
+                        del page
                 measure.copy_scales(other, self.doc,
                                     [(k, at + k) for k in range(other.page_count)])
                 # links to pages that weren't copied work again when pasted back into the

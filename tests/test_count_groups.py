@@ -394,5 +394,83 @@ class Layers(Counting):
         self.assertEqual(self.v.count_layer, x)
 
 
+class PagesCopied(Counting):
+    """Pages duplicated or copied and pasted: their Count markers take the next numbers of
+    their group instead of repeating them (the owner, 3 Dec 2026: "Yes it should give new
+    markers"). Pages cut and pasted back, or from a document whose groups this one hasn't,
+    keep theirs. One undo step with the pages."""
+
+    def all(self):
+        """[(page, x, group, n)] of the document's markers."""
+        return sorted((i, round(m["points"][0].x), counts.group_of(m), m["n"])
+                      for i, _x, m in counts.markers(self.v.doc))
+
+    def test_a_duplicated_page_numbers_on(self):
+        self.place((0, 100), (0, 150), (1, 100))
+        self.v.duplicate_pages([0])
+        APP.processEvents()
+        self.assertEqual(self.numbers(), {(0, 100): 1, (0, 150): 2, (1, 100): 4,
+                                          (1, 150): 5, (2, 100): 3})
+        self.assertEqual(counts.problems(counts.markers(self.v.doc), counts.DEFAULT_GROUP),
+                         ([], []))
+
+    def test_undo_and_redo(self):
+        self.place((0, 100), (0, 150))
+        before = self.all()
+        self.v.duplicate_pages([0])
+        APP.processEvents()
+        after = self.all()
+        self.v.undo()
+        APP.processEvents()
+        self.assertEqual(self.v.doc.page_count, 2)
+        self.assertEqual(self.all(), before)
+        self.v.redo()
+        APP.processEvents()
+        self.assertEqual(self.all(), after)
+        self.assertEqual([n for *_r, n in after], [1, 2, 3, 4])
+
+    def test_two_pages_and_two_groups(self):
+        self.place((0, 100), (1, 100), (1, 150))
+        self.w.props.group.setCurrentText("Outlets")
+        self.w.props._emit()
+        APP.processEvents()
+        self.place((0, 300))
+        self.v.duplicate_pages([0, 1])
+        APP.processEvents()
+        self.assertEqual(self.all(), [
+            (0, 100, counts.DEFAULT_GROUP, 1), (0, 300, "Outlets", 1),
+            (1, 100, counts.DEFAULT_GROUP, 2), (1, 150, counts.DEFAULT_GROUP, 3),
+            (2, 100, counts.DEFAULT_GROUP, 4), (2, 300, "Outlets", 2),
+            (3, 100, counts.DEFAULT_GROUP, 5), (3, 150, counts.DEFAULT_GROUP, 6)])
+
+    def test_copied_and_pasted(self):
+        self.place((0, 100), (0, 150))
+        self.v.paste_pages(self.v.pages_bytes([0]), 2)
+        APP.processEvents()
+        self.assertEqual(self.numbers(), {(0, 100): 1, (0, 150): 2, (2, 100): 3,
+                                          (2, 150): 4})
+
+    def test_cut_and_pasted_back_keeps_its_numbers(self):
+        self.place((0, 100), (1, 100), (1, 150))
+        data = self.v.pages_bytes([1])
+        self.assertTrue(self.v.delete_pages([1]))
+        self.v.paste_pages(data, 0)
+        APP.processEvents()
+        self.assertEqual(self.numbers(), {(0, 100): 2, (0, 150): 3, (1, 100): 1})
+
+    def test_from_another_document_with_other_groups(self):
+        d = pymupdf.open()
+        pg = d.new_page()
+        annotations.write(pg, {"kind": "m_count", "rect": pymupdf.Rect(),
+                               "props": dict(annotations.DEFAULTS["m_count"], group="Doors"),
+                               "points": [P(100, 100)], "n": 7})
+        del pg
+        self.place((0, 100))
+        self.v.paste_pages(d.tobytes(), 1)
+        APP.processEvents()
+        self.assertEqual(self.numbers("Doors"), {(1, 100): 7})
+        self.assertEqual(self.numbers(), {(0, 100): 1})
+
+
 if __name__ == "__main__":
     unittest.main()

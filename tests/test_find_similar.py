@@ -167,24 +167,21 @@ class FindSimilar(Window):
         self.assertEqual(sorted(m["n"] for m in got), list(range(8, 20)))
         self.assertEqual({m["props"]["stroke"] for m in got}, {"#ff8800"})
 
-    def test_a_group_with_repeats_from_a_duplicated_page(self):
-        # (nightly battery, 3 Dec 2026, seed 2026120302: a page with the group's markers
-        # duplicated gives the group each number twice; Find similar numbers on from the
-        # highest and repeats none of them, and the repeats stay for Renumber to fix)
+    def test_a_group_with_repeats(self):
+        # (nightly battery, 3 Dec 2026, seed 2026120302: a group with each number twice, then
+        # from a duplicated page, since 1.17.22 from a number typed twice or another PDF
+        # viewer; Find similar numbers on from the highest and repeats none of them, and the
+        # repeats stay for Renumber to fix)
         pg = self.v.doc[0]
         self.v.modify(lambda: [A.write(pg, {"kind": "m_count", "rect": pymupdf.Rect(),
                                             "props": dict(A.DEFAULTS["m_count"],
                                                           group="Fixtures"),
-                                            "points": [P(500, 600 + 20 * k)], "n": k})
-                               for k in (1, 2, 3)], [0])
-        self.v.duplicate_pages([0])
+                                            "points": [P(500, 500 + 20 * k)], "n": n})
+                               for k, n in enumerate((1, 1, 2, 2, 3, 3))], [0])
         APP.processEvents()
-        before = sorted(m["n"] for _i, m in self.markers())
-        self.assertEqual(before, [1, 1, 2, 2, 3, 3])
         self.find()
-        new = sorted(m["n"] for i, m in self.markers() if i == 0)[3:]
+        new = sorted(m["n"] for i, m in self.markers() if i == 0)[6:]
         self.assertEqual(new, list(range(4, 16)))           # (the 12 found, after 3)
-        self.assertEqual(sorted(m["n"] for i, m in self.markers() if i == 1), [1, 2, 3])
         self.assertEqual(counts.problems(counts.markers(self.v.doc), "Fixtures"),
                          ([], [1, 2, 3]))
 

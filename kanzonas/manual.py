@@ -1702,7 +1702,9 @@ Select: its Group (it takes the next number of the new group), <b>Number</b> (wi
 numbers in order on, the others of its group move up or down to make room), Layer, color and
 size. Right-click a marker &gt; <b>Renumber group</b> numbers its group 1, 2, 3... again with
 no gaps. A Count marker copied with Duplicate (Ctrl+D) or copy and paste takes the next
-number of its group. A selected marker shows a dashed box around it and its number (blue
+number of its group, and so do the markers on pages copied with Duplicate pages, or with Copy
+pages and Paste pages after selected (pages cut with Cut pages and pasted back keep their
+numbers, and so do pages from another document whose groups this one doesn't have). A selected marker shows a dashed box around it and its number (blue
 dashes over white, so it shows on a blue marker too).</li>
 <li><b>Find similar</b> (Measure tab, "More" group, and the Measure menu), like Bluebeam's
 VisualSearch: counts a symbol for you. Pick Find similar and drag a box tightly around one
