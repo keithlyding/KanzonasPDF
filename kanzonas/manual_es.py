@@ -403,7 +403,9 @@ o <b>mantenga presionada la barra espaciadora y arrastre</b> (ambos funcionan co
 mano mientras mantiene la barra espaciadora, y al soltarla vuelve la herramienta; un espacio escrito en un cuadro de texto o
 en un campo sigue siendo un espacio). <b>Shift+rueda</b> siempre desplaza a la izquierda y a la derecha, en todos los
 modos del mouse y cuando un paso de la rueda pasaría de página. Shift+Left/Right también desplaza
-lateralmente.</li>
+lateralmente. Sobre una lista desplegable o un cuadro numérico con flechas arriba y abajo, en una ventana, un panel o
+la cinta, la rueda desplaza lo que lo contiene y deja su valor como está: haga clic en él, o use las teclas de flecha o
+sus flechas, para cambiarlo.</li>
 <li><b>Modo del mouse</b> (los tres primeros botones de la pestaña Inicio, <b>Seleccionar</b>, <b>Mano</b> y <b>CAD</b>;
 el menú Ver; Preferencias &gt; Mouse): tres maneras de trabajar, cada una con sus propias opciones (vea Preferencias más abajo).
 <ul>
@@ -2119,7 +2121,13 @@ campos con Seleccionar o la Mano aun después de un clic en un botón de la barr
 <li><b>Resaltar campos de formulario</b> (menú Ver o Formularios, activado de forma predeterminada) sombrea de azul cada campo que se puede rellenar
 con un contorno azul; los campos obligatorios reciben un contorno rojo. El sombreado solo se ve en pantalla.</li>
 <li><b>Crear:</b> menú Formularios: campo de texto, casilla de verificación, botón de opción, lista desplegable, campo de firma,
-campo de iniciales. Un <b>campo de iniciales</b> funciona como un campo de firma: quien rellena el
+campo de iniciales. Haga <b>clic</b> sobre lo que el formulario tiene impreso para la respuesta y el campo toma
+su tamaño: una casilla de verificación o un botón de opción sobre un cuadradito impreso o un carácter de casilla (también
+las casillas de Word), un campo de texto, lista desplegable, firma o iniciales sobre una línea en blanco (dibujada o
+escrita con guiones bajos: el campo se apoya en ella, a todo su largo, sin pasar del espacio que hay encima) o en un
+cuadro o una celda de tabla vacíos. Mientras señala, un cuadro verde discontinuo muestra lo que crearía un clic. Donde no
+hay nada impreso, un clic crea un campo del tamaño de siempre, y <b>arrastrando</b> se crea siempre uno exactamente del
+tamaño arrastrado. Un <b>campo de iniciales</b> funciona como un campo de firma: quien rellena el
 formulario hace clic en él para poner allí sus iniciales guardadas. Haga doble clic en un campo (con una herramienta de
 formulario), o haga clic derecho en él, para abrir sus Propiedades del campo. Un campo recién colocado queda seleccionado: <b>Supr</b> lo vuelve a quitar. Con la herramienta Seleccionar, un clic selecciona un campo de firma o de iniciales (Supr lo quita) y un doble clic lo firma; la Mano firma con un clic. Editar objetos y el modo de mouse CAD también seleccionan un campo con un clic (antes que el texto o el dibujo de la página debajo de él: el campo está encima), y un recuadro de selección (Seleccionar, Editar objetos, o un recuadro de ventana o de captura CAD o un lazo) toma los campos que abarca junto con lo demás (un recuadro o lazo CAD los resalta mientras se dibuja, como lo demás que toma): Supr los quita todos. <b>Ctrl+clic</b> en otro campo (con una herramienta de formulario, Editar
 objetos o el modo de mouse CAD) lo selecciona también, o lo saca de la selección; luego
@@ -2134,11 +2142,13 @@ formulario) encuentra dónde van los campos en un formulario plano: un PDF sin c
 Reconocer texto (OCR). Busca líneas en blanco después de una etiqueta ("Nombre: ____", dibujadas o escritas con guiones
 bajos) o con su etiqueta debajo, cuadros y celdas de tabla vacíos junto a una etiqueta o bajo un encabezado de columna
 (Cant. 1, Cant. 2, ...), cuadros con una etiqueta pequeña dentro, y cuadraditos con una etiqueta al lado (casillas de
-verificación); una etiqueta "Firma" o "Iniciales" crea un campo de firma o de iniciales, y una etiqueta "Fecha" un campo
+verificación, también las de un formulario hecho en Word, que son letras de la fuente Wingdings), y líneas sin
+etiqueta propia justo debajo de una línea que recibió un campo (la segunda línea de una dirección, las líneas bajo
+"Describa..."), que reciben el nombre de esta; una etiqueta "Firma" o "Iniciales" crea un campo de firma o de iniciales, y una etiqueta "Fecha" un campo
 de fecha. Cada campo recibe el nombre de su etiqueta. Antes de cambiar nada, una lista muestra lo encontrado (cada uno
 también en la página como un cuadro naranja discontinuo): desmarque lo que no quiera (Seleccionar todo / No
 seleccionar nada), cambie un nombre o un tipo, y <b>Crear campos</b> los crea en un solo paso (Ctrl+Z lo deshace). Es
-prudente antes que entusiasta: una línea o un cuadro sin etiqueta cerca, el texto subrayado, las líneas entre párrafos y
+prudente antes que entusiasta: una línea o un cuadro sin etiqueta cerca, el texto subrayado (también un encabezado), las líneas entre párrafos y
 el borde de la página se dejan como están, así que agregue con las herramientas de arriba cualquier campo que no haya
 encontrado.</li>
 <li><b>Propiedades del campo...</b> (menú Formularios, o clic derecho en un campo; seleccione antes el campo con una

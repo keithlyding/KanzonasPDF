@@ -9,6 +9,36 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.17
+
+**New**
+- Form fields fit what's printed: with a form tool, click a printed checkbox (Word's too) and the checkbox field takes its size; click a blank line, box or table cell and a text, dropdown, signature or initials field fills it. A green dashed box shows what a click will make. A drag still makes a field exactly the size you drag.
+- The mouse wheel no longer changes dropdowns or number boxes when you scroll over them: it scrolls the window, panel or ribbon they're in. Click them, or use the arrow keys, to change them.
+
+**Fixed**
+- Detect form fields: Create fields stopped with "code=8: invalid key in dict" when a field's name had an unclosed bracket (a label like "All to an entity (like a").
+- Detect form fields finds the checkboxes of forms made in Word, and the lines with no label of their own under a line it found (an address's second line, the lines of a description). It no longer puts fields over underlined headings, no longer takes "Initial" in "Name (Initial Sole)" as an initials field, gives a row of blanks one height, and names a field after the words on its own line.
+
+## 1.17.17 (es)
+
+**Novedades**
+- Los campos de formulario se ajustan a lo impreso: con una herramienta de formulario, haga clic en una casilla impresa (también las de Word) y la casilla toma su tamaño; haga clic en una línea en blanco, un cuadro o una celda de tabla y un campo de texto, lista desplegable, firma o iniciales la llena. Un cuadro verde discontinuo muestra lo que creará el clic. Arrastrando se sigue creando un campo exactamente del tamaño arrastrado.
+- La rueda del mouse ya no cambia las listas desplegables ni los cuadros numéricos al desplazarse sobre ellos: desplaza la ventana, el panel o la cinta que los contiene. Haga clic en ellos, o use las teclas de flecha, para cambiarlos.
+
+**Correcciones**
+- Detectar campos de formulario: Crear campos se detenía con "code=8: invalid key in dict" cuando el nombre de un campo tenía un paréntesis sin cerrar (una etiqueta como "All to an entity (like a").
+- Detectar campos de formulario encuentra las casillas de los formularios hechos en Word, y las líneas sin etiqueta propia bajo una línea que encontró (la segunda línea de una dirección, las líneas de una descripción). Ya no pone campos sobre encabezados subrayados, ya no toma "Initial" de "Name (Initial Sole)" como un campo de iniciales, da a una fila de espacios en blanco una sola altura y nombra cada campo según las palabras de su propia línea.
+
+## 1.17.17 (it)
+
+**Novità**
+- I campi modulo si adattano a ciò che è stampato: con uno strumento modulo, fai clic su una casella stampata (anche quelle di Word) e la casella di controllo ne prende la misura; fai clic su una riga vuota, un riquadro o una cella di tabella e un campo di testo, elenco a discesa, firma o sigla la riempie. Un riquadro verde tratteggiato mostra cosa creerà il clic. Trascinando si crea ancora un campo esattamente della misura trascinata.
+- La rotellina del mouse non cambia più gli elenchi a discesa o le caselle numeriche quando scorri sopra di essi: scorre la finestra, il pannello o la barra multifunzione che li contiene. Fai clic su di essi, o usa i tasti freccia, per cambiarli.
+
+**Correzioni**
+- Rileva campi modulo: Crea campi si fermava con "code=8: invalid key in dict" quando il nome di un campo aveva una parentesi non chiusa (un'etichetta come "All to an entity (like a").
+- Rileva campi modulo trova le caselle dei moduli fatti in Word, e le righe senza un'etichetta propria sotto una riga che ha trovato (la seconda riga di un indirizzo, le righe di una descrizione). Non mette più campi sui titoli sottolineati, non prende più "Initial" di "Name (Initial Sole)" per un campo sigla, dà a una fila di spazi vuoti una sola altezza e dà a ogni campo il nome delle parole sulla sua stessa riga.
+
 ## 1.17.16
 
 **New**

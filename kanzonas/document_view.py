@@ -3171,6 +3171,7 @@ class DocumentView(QScrollArea):
         self._reading_cache = {}       # page index -> reading_text blocks (Reading view, Read aloud)
         self._hit_cache = {}           # page index -> {what: (list, hit_index lookup)}
         self._card_cache = {}
+        self._fit_shapes = {}          # page index -> (stamp, form_detect.Shapes) (fit_field)
         self._legend_where = {}        # page index -> its legends' xrefs (legend.refresh)
         self._legend_sums = {}         # page index -> its markups counted (legend.page_summary)
         # markup xref -> (its object, what it adds to a legend): kept through any change, as
@@ -11682,15 +11683,20 @@ class DocumentView(QScrollArea):
         return None
 
     def widget_at(self, index, pt):
-        # cached boxes: this runs on every mouse move, and a big form has hundreds of fields
+        boxes = self._field_boxes(index)
+        px, py = pt.x, pt.y
+        return next((x for (x0, y0, x1, y1), x in boxes
+                     if x0 <= px <= x1 and y0 <= py <= y1), None)
+
+    def _field_boxes(self, index):
+        """[((x0, y0, x1, y1), xref)] of the page's fields, cached: this runs on every mouse
+        move (widget_at, a form tool's outline), and a big form has hundreds of fields."""
         key = ("fieldx", index)
         boxes = self._card_cache.get(key)
         if boxes is None:
             boxes = [(tuple(w.rect), w.xref) for w in self.doc[index].widgets()]
             self._card_cache[key] = boxes
-        px, py = pt.x, pt.y
-        return next((x for (x0, y0, x1, y1), x in boxes
-                     if x0 <= px <= x1 and y0 <= py <= y1), None)
+        return boxes
 
     def is_signature_field(self, index, xref):
         """Whether the field is a signature (or initials) field."""
@@ -12225,7 +12231,7 @@ class DocumentView(QScrollArea):
                 r = pymupdf.Rect(d["rect"]) + (at.x, at.y, at.x, at.y)
                 w.rect = (r * to_pdf).normalize()
                 if w.field_type == pymupdf.PDF_WIDGET_TYPE_RADIOBUTTON:
-                    w.field_name = d["name"]
+                    w.field_name = self._writable(d["name"])
                     w.field_value = False
                 else:
                     w.field_name = self._unique_name(self._field_prefix(d))
@@ -12259,6 +12265,14 @@ class DocumentView(QScrollArea):
                 pymupdf.PDF_WIDGET_TYPE_COMBOBOX: "Dropdown",
                 pymupdf.PDF_WIDGET_TYPE_LISTBOX: "List"}.get(t, "Field")
 
+    @staticmethod
+    def _writable(name):
+        """A field name PyMuPDF can add: it refuses one with a bracket that isn't closed
+        ("code=8: invalid key in dict": the owner's page 5, 3 Dec 2026, a label cut at
+        "(like a") and writes a backslash as another character. Those go; the rest stays."""
+        from .form_detect import _balanced
+        return _balanced(name.replace("\\", " ")).strip() or "Field"
+
     def _unique_name(self, prefix):
         names = {w.field_name for pg in self.doc for w in pg.widgets()}
         n = 1
@@ -12266,9 +12280,47 @@ class DocumentView(QScrollArea):
             n += 1
         return f"{prefix}{n}"
 
+    FIT_KIND = {"f_check": "check", "f_radio": "check", "f_text": "text", "f_combo": "text",
+                "f_sign": "signature", "f_initials": "initials"}
+
+    def fit_field(self, index, pt, tool):
+        """The box a field placed with a click at pt (page coordinates) fills: the printed box
+        character or square under it (checkbox, option button), or the blank line, box or
+        table cell it's on (the others); None where nothing is printed for it. The page's
+        lines and boxes are read once per change of the document."""
+        kind = self.FIT_KIND.get(tool)
+        if kind is None or self.read_only:
+            return None
+        from . import form_detect
+        cache = self.__dict__.setdefault("_fit_shapes", {})
+        # (an undo back to the saved state doesn't count as a change: the history does)
+        stamp = (self.revision, len(self._undo), len(self._redo), self.doc.page_count)
+        got = cache.get(index)
+        if got is None or got[0] != stamp:
+            try:
+                got = (stamp, form_detect.Shapes(self.doc[index]))
+            except Exception:
+                got = (stamp, None)     # (a page MuPDF can't read: nothing to fit)
+            if len(cache) > 8:
+                cache.clear()
+            cache[index] = got
+        if got[1] is None:
+            return None
+        have = [pymupdf.Rect(b) for b, _x in self._field_boxes(index)]
+        r = form_detect.fit(got[1], pt, kind, have)
+        if r is None or any(abs(r & h) > 0.5 * min(abs(r), abs(h)) for h in have
+                            if not (r & h).is_empty):
+            return None                 # (a field already there)
+        return r
+
     def create_field(self, index, tool, a, b, is_click):
         rect = pymupdf.Rect(a, b).normalize()
-        if tool in ("f_check", "f_radio"):
+        fitted = self.fit_field(index, a, tool) if is_click else None
+        if fitted is not None:
+            # (a click on a printed box or line: the field takes its size; the owner, 3 Dec
+            # 2026: "automatically size to an existing checkbox ... and line")
+            rect = fitted
+        elif tool in ("f_check", "f_radio"):
             rect = pymupdf.Rect(a.x - 7, a.y - 7, a.x + 7, a.y + 7) if is_click or rect.width < 6 \
                 else rect
         elif is_click or rect.width < 10 or rect.height < 8:
@@ -12285,6 +12337,7 @@ class DocumentView(QScrollArea):
                                             0 if groups else len(groups), True)
             if not ok or not name.strip():
                 return
+            name = self._writable(name.strip())
         elif tool == "f_combo":
             text, ok = dialogs.get_text(self, tr("Dropdown"), tr("Choices, one per line:"))
             if not ok:
@@ -12525,8 +12578,9 @@ class DocumentView(QScrollArea):
                     part = name[len(head) + 1:] if dot and name.startswith(head + ".") else name
                     self.doc.xref_set_key(fx, "T", pymupdf.get_pdf_str(part))
                 else:
-                    ww.field_name = name
-                    ww.update()
+                    # (written as a PDF string: PyMuPDF's own naming refuses a bracket
+                    # that isn't closed)
+                    self.doc.xref_set_key(fx, "T", pymupdf.get_pdf_str(name))
             if choices and is_choice and choices != old["choices"]:
                 ww = p.load_widget(xref)
                 ww.choice_values = choices
@@ -12774,8 +12828,8 @@ class DocumentView(QScrollArea):
         taken = {w.field_name for pg in self.doc for w in pg.widgets()}
         items = []
         for it in found:
-            name = (it.get("name") or "").strip() or self.FIELD_PREFIX[
-                self.DETECTED_TOOL.get(it["kind"], "f_text")]
+            name = self._writable((it.get("name") or "").strip() or self.FIELD_PREFIX[
+                self.DETECTED_TOOL.get(it["kind"], "f_text")])
             base, n = name, 2
             while name in taken:
                 name = "%s %d" % (base, n)

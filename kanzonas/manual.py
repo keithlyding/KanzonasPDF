@@ -414,7 +414,9 @@ or <b>hold Space and drag</b> (both work with any tool: the pointer is a hand wh
 held, and letting go of Space gives the tool back; a space typed in a text box or a field stays
 a space). <b>Shift+wheel</b> always scrolls left and right, in every mouse mode and
 when one wheel step would otherwise turn the page. Shift+Left/Right scrolls
-sideways too.</li>
+sideways too. Over a dropdown or a number box with up and down arrows, in a window, a panel or
+the ribbon, the wheel scrolls what it's in and leaves its value alone: click it, or use the
+arrow keys or its arrows, to change it.</li>
 <li><b>Mouse mode</b> (the first three buttons of the Home tab, <b>Select</b>, <b>Hand</b> and
 <b>CAD</b>; the View menu; Preferences &gt; Mouse): three ways to work, each with its own
 options (see Preferences below).
@@ -2116,7 +2118,13 @@ fields with Select or the Hand even after a click on a toolbar or ribbon button.
 <li><b>Highlight form fields</b> (View or Forms menu, on by default) shades every fillable field
 blue with a blue outline; required fields get a red outline. The shading is on screen only.</li>
 <li><b>Create:</b> Forms menu: text field, checkbox, option button, dropdown, signature field,
-initials field. An <b>initials field</b> works like a signature field: whoever fills in the
+initials field. <b>Click</b> on what the form has printed for the answer and the field takes
+its size: a checkbox or option button on a printed square or box character (also Word's
+checkboxes), a text, dropdown, signature or initials field on a blank line (drawn or typed as
+underscores: the field sits on it, its whole length, no taller than the room over it) or in an
+empty box or table cell. While you point, a green dashed box shows what a click would make.
+Where nothing is printed, a click makes a field of the usual size, and a <b>drag</b> always
+makes one exactly the size you drag. An <b>initials field</b> works like a signature field: whoever fills in the
 form clicks it to put their saved initials there. Double-click a field (with a form tool), or
 right-click it, to open its Field properties. A field just placed is selected: <b>Delete</b> takes it away again. With the Select tool a click selects a signature or initials field (Delete takes it away) and a double-click signs it; the Hand signs with a click. Edit objects and the CAD mouse mode select a field with a click too (before the page's text or drawing under it: the field lies on top), and a selection box (Select, Edit objects, or a CAD window or crossing box or lasso) takes the fields in it along with the rest (a CAD box or lasso lights them up as it's drawn, as it does what else it takes): Delete takes them all away. <b>Ctrl+click</b> another field (with a form tool, Edit
 objects or the CAD mouse mode) to select it too, or to take it out of the selection; then
@@ -2132,12 +2140,15 @@ where fields belong on a flat form: a PDF without fields, or a scanned one after
 (OCR). It looks for blank lines after a label ("Name: ____", drawn or typed as underscores) or
 with their label under them, empty boxes and table cells next to a label or under a column
 heading (Qty 1, Qty 2, ...), boxes with a small label inside, and small squares with a label
-beside them (checkboxes); a "Signature" or "Initials" label makes a signature or initials field
+beside them (checkboxes, also the boxes of a form made in Word, which are letters of the
+Wingdings font), and lines with no label of their own right under a line that got a field
+(an address's second line, the lines under "Please describe..."), which are named after it;
+a "Signature" or "Initials" label makes a signature or initials field
 and a "Date" label a date field. Each field is named after its label. Before anything changes
 a list shows what was found (each also shown on the page as an orange dashed box): untick what
 you don't want (Select all / Select none), change a name or kind, then <b>Create fields</b>
 makes them in one step (Ctrl+Z undoes it). It's careful rather than eager: a line or box with
-no label near it, underlined text, the rules between paragraphs and the page's border are left
+no label near it, underlined text (a heading too), the rules between paragraphs and the page's border are left
 alone, so add any field it missed with the tools above.</li>
 <li><b>Field properties...</b> (Forms menu, or right-click a field; select the field first
 with a form tool, or Tab to it). <i>General:</i> name, tooltip (shown when the pointer rests on
