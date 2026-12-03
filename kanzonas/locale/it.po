@@ -2043,15 +2043,15 @@ msgstr "Cancella contenuto: trascina un riquadro; testo, immagini e linee della 
 
 #: main_window.py:128
 msgid "&Add text"
-msgstr "&Aggiungi testo"
+msgstr "Aggiungi &testo"
 
 #: main_window.py:129
 msgid "Add text: click where it goes and type; it's written into the page itself (PDF viewers can't change it; Edit text does). Font, size and color in Properties. Shift+T"
 msgstr "Aggiungi testo: fai clic dove va e digita; viene scritto nella pagina stessa (i visualizzatori PDF non possono modificarlo; Modifica testo sì). Carattere, dimensione e colore in Proprietà. Shift+T"
 
 #: main_window.py:131
-msgid "Edit &objects"
-msgstr "Modifica &oggetti"
+msgid "Edit ob&jects"
+msgstr "&Modifica oggetti"
 
 #: main_window.py:132
 msgid "Edit objects: click a picture or shape that's part of the page (Ctrl+click or drag a box for several); drag to move, drag a handle to resize, Delete deletes, right-click to rotate. Shift+O"
@@ -12202,3 +12202,21 @@ msgstr "Come raggiungere questa stampante: se un modo non funziona, un altro pu�
 
 msgid "Another way to this printer may work: pick it in the dropdown on its row."
 msgstr "Un altro modo per raggiungere questa stampante può funzionare: sceglilo nell'elenco a discesa della sua riga."
+
+msgid "&Markup"
+msgstr "A&nnotazioni"
+
+msgid "&Shapes"
+msgstr "&Forme"
+
+msgid "M&easure"
+msgstr "Mis&ure"
+
+msgid "S&ign"
+msgstr "F&irma"
+
+msgid "Fo&rm fields"
+msgstr "&Campi modulo"
+
+msgid "Pa&ge tools"
+msgstr "&Strumenti pagina"

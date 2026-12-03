@@ -1,0 +1,65 @@
+"""The Tools menu (the owner, 3 Dec 2026: "The tools file menu is incredibly huge. Can we add
+some file menu drop downs and organize the tools better? It's almost overwhelming"): the
+everyday tools first, the rest in submenus by kind, and every tool still in it once.
+
+    QT_QPA_PLATFORM=offscreen python -m unittest tests.test_tools_menu
+"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+from PySide6.QtWidgets import QApplication  # noqa: E402
+
+APP = QApplication.instance() or QApplication([])
+
+from kanzonas.main_window import MainWindow  # noqa: E402
+
+
+class ToolsMenu(unittest.TestCase):
+    def setUp(self):
+        self.w = MainWindow()
+        self.addCleanup(self.w.deleteLater)
+        self.menu = [m for m in self.w.menuBar().actions() if m.text() == "&Tools"][0].menu()
+
+    def test_everyday_tools_first_then_submenus(self):
+        top = [a for a in self.menu.actions() if not a.isSeparator()]
+        self.assertLessEqual(len(top), 20)
+        self.assertEqual([a.text().replace("&", "") for a in top[:5]],
+                         ["Select", "Hand", "Edit text", "Add text", "Edit objects"])
+        subs = [a.text() for a in top if a.menu() is not None]
+        self.assertEqual(subs, ["&Markup", "&Shapes", "M&easure", "S&ign", "Fo&rm fields",
+                                "Pa&ge tools", "&Drawing"])
+        # (Alt+T, then one letter: each one leads to one place)
+        keys = [a.text()[a.text().index("&") + 1].lower() for a in top if "&" in a.text()]
+        self.assertEqual(len(keys), len(set(keys)), keys)
+
+    def test_every_tool_once(self):
+        seen = []
+
+        def walk(menu):
+            for a in menu.actions():
+                if a.menu() is not None:
+                    walk(a.menu())
+                elif not a.isSeparator():
+                    seen.append(a)
+        walk(self.menu)
+        for tid, a in self.w.tool_actions.items():
+            self.assertEqual(seen.count(a), 1, tid)
+
+    def test_where_some_are(self):
+        def sub(name):
+            return [a for a in self.menu.actions() if a.text() == name][0].menu().actions()
+        t = self.w.tool_actions
+        self.assertIn(t["legend"], sub("&Markup"))
+        self.assertIn(t["m_area"], sub("M&easure"))
+        self.assertIn(t["signature"], sub("S&ign"))
+        self.assertIn(t["f_check"], sub("Fo&rm fields"))
+        self.assertIn(t["crop"], sub("Pa&ge tools"))
+        self.assertIn(t["d_line"], sub("&Drawing"))
+
+
+if __name__ == "__main__":
+    unittest.main()

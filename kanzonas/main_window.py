@@ -155,7 +155,7 @@ EXTRA_TOOLS = [  # tools reached from menus, not the toolbar
     ("addtext", tr("&Add text"), "Shift+T",
      tr("Add text: click where it goes and type; it's written into the page itself (PDF viewers "
         "can't change it; Edit text does). Font, size and color in Properties. Shift+T")),
-    ("editobjects", tr("Edit &objects"), "Shift+O",
+    ("editobjects", tr("Edit ob&jects"), "Shift+O",
      tr("Edit objects: click a picture or shape that's part of the page (Ctrl+click or drag a box "
         "for several); drag to move, drag a handle to resize, Delete deletes, right-click to "
         "rotate. Shift+O")),
@@ -197,6 +197,19 @@ DRAW_TOOLS = [  # (id, label, tooltip)
     ("d_cloud", tr("Cloud"), tr("Revision cloud drawn into the page: drag a box")),
     ("d_ink", tr("Pen"), tr("Freehand pen, drawn into the page")),
 ]
+# the Tools menu: these tools first, then the others in submenus
+TOOLS_MENU_FIRST = ("select", "hand", "edittext", "addtext", "editobjects")
+TOOLS_MENU_GROUPS = (
+    (tr("&Markup"), ("highlight", "underline", "strikeout", "comment", "note", "textbox",
+                     "callout", "dot", "stamp", "image", "attach", "legend", "eraser")),
+    (tr("&Shapes"), ("rect", "ellipse", "circle", "cloud", "mask", "polygon", "line", "arrow",
+                     "polyline", "arc", "curve", "ink")),
+    (tr("M&easure"), tuple(t[0] for t in MEASURE_TOOLS)),
+    (tr("S&ign"), ("signature", "initials", "date", "placeholder")),
+    (tr("Fo&rm fields"), tuple(t[0] for t in FORM_TOOLS)),
+    (tr("Pa&ge tools"), ("crop", "erasecontent", "capture", "link", "redact")),
+)
+
 # what each tool makes, said first in its tooltip: a markup (on top of the page) or a change
 # to the page's own content (the owner, 22 Nov 2026: "there needs to be a way of
 # differentiating whether what's being edited and added is a markup vs a document change")
@@ -1700,12 +1713,25 @@ class MainWindow(QMainWindow):
         m.addSeparator()
         m.addActions([self.cad_actions[k] for k in ("align", "array", "trim")])
         m = mb.addMenu(tr("&Tools"))
-        drawn = [self.tool_actions[t[0]] for t in DRAW_TOOLS]
-        m.addActions([a for a in self.tool_group.actions() if a not in drawn])
+        # every tool, the everyday ones first and the rest in submenus by kind, as on the
+        # ribbon (the owner, 3 Dec 2026: 63 tools in one list was "almost overwhelming")
+        t = self.tool_actions
+        placed = []
+
+        def acts(ids):
+            got = [t[i] for i in ids if i in t]
+            placed.extend(got)
+            return got
+        m.addActions(acts(TOOLS_MENU_FIRST))
+        m.addSeparator()
+        for title, ids in TOOLS_MENU_GROUPS:
+            m.addMenu(title).addActions(acts(ids))
         dm = m.addMenu(tr("&Drawing"))
-        dm.addActions(drawn)
+        dm.addActions(acts([d[0] for d in DRAW_TOOLS]))
         dm.addSeparator()
         dm.addAction(self.a_to_drawing)
+        # (a tool in none of the groups is still listed)
+        m.addActions([a for a in self.tool_group.actions() if a not in placed])
         m.addSeparator()
         m.addAction(self.a_props)
         m.addSeparator()
