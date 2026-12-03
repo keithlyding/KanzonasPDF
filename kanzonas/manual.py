@@ -583,7 +583,7 @@ turn off <b>Click, move, click</b> to drag instead.)</p>
 <li><b>Click</b> something to add it to the selection. <b>Shift+click</b> takes it out.
 <b>Escape</b> clears the whole selection, also right after a letter typed for the command line or
 a click that started a selection box. Clicking empty paper keeps the selection. A markup lies
-on top of the drawing, so a click on it takes the markup. A locked markup isn't taken.</li>
+on top of the drawing, so a click on it takes the markup. A locked markup isn't taken. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on.</li>
 <li>The <b>arrow keys</b> nudge the whole selection, the drawing's objects and the markups
 together. Right-click a markup for its own menu, the drawing's objects for theirs.
 <b>Resizing:</b> one selected markup shows its own handles (a rectangle's corners and sides, a
@@ -797,7 +797,7 @@ room, a Count, another cloud) instead of moving the outline.</li>
 <li><b>Several markups:</b> Ctrl+click each one, or drag a box from empty space with the Select
 tool (Ctrl+drag always draws a selection box). Ctrl+click on a markup made a link opens the
 link; drag a box around that one instead. Drag any selected markup to move them all;
-Delete removes them all; Properties changes apply to all of them.</li>
+Delete removes them all; Properties changes apply to all of them. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on. A plain click starts over.</li>
 <li><b>Delete:</b> Delete or Backspace, or right-click the markup &gt; <b>Delete</b>.
 <b>Edit a comment's text:</b> double-click it, or right-click it &gt; <b>Edit text...</b>.
 Measurements, stamps, legends and signature placeholders show text made from what they are, so they
@@ -1422,7 +1422,7 @@ Edit text. A group holding just one other group (as many programs write them) is
 in one go; a group with groups inside still has those after one Ungroup.</li>
 <li><b>Several at once:</b> Ctrl+click adds or removes an object, or drag a box from empty space
 to select everything entirely inside it (Ctrl+drag adds to the selection). In CAD drawings one
-"shape" is often many separate lines, so a box is the quickest way to grab it.</li>
+"shape" is often many separate lines, so a box is the quickest way to grab it. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on. A plain click starts over.</li>
 <li>Drag the selection to move it. The shapes follow the pointer (they are not an empty box),
 and text moves as itself, leaving its old spot empty, so it doesn't look copied while you drag;
 the page itself changes only when you let go, so a large group stays quick to drag. Let go
