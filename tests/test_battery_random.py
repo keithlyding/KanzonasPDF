@@ -178,6 +178,35 @@ class MarkersReadAsOneLine(Quiet):
                                 for _r, ln in text_edit.text_lines(v.doc[0])])
 
 
+class TurnedOffThePage(Quiet):
+    def test_a_groups_own_text_goes_with_it(self):
+        # (issue #162, seed 2026120504 step 848, Windows: a flattened markup's group holding
+        # "Initial here" and another group, turned 90 degrees about their middle, left the
+        # page with its words; the check counted them as text that wasn't picked, lost)
+        v = self.view()
+        for rect, text in ((pymupdf.Rect(20, 700, 90, 730), "Initial here"),
+                           (pymupdf.Rect(20, 80, 90, 110), "Far")):
+            v._create(0, {"kind": "textbox", "props": v.tool_props("textbox"), "text": text,
+                          "rect": rect})
+        v.flatten([0], widgets=False)
+        groups = sorted((it for it in v.content_objects(0).items if it["kind"] == "group"),
+                        key=lambda it: it["rect"].y0)
+        picked = [groups[0], groups[-1]]
+        b = battery_random.Battery(self.path("out"), 0, 1)
+        b.v = v
+        others = b.other_letters(0, picked, inside=True)
+        everything = b.all_letters(0)
+        v.select_objects(0, picked)
+        v.rotate_objects(90)
+        from kanzonas import text_edit
+        on_page = " ".join(text_edit.line_text(ln) for _r, ln in text_edit.text_lines(v.doc[0]))
+        self.assertNotIn("Initial", on_page)            # (it went past the page's edge)
+        self.assertLess(min(it["rect"].x0 for it in v.content_objects(0).items
+                            if it["kind"] == "group"), 0)
+        b.check_letters(0, others)                      # (raises Failed when wrong)
+        b.check_letters(0, everything, anywhere=True)   # (its words are still in the page)
+
+
 class RefusedEditsKeepRedo(Quiet):
     """1.9 (random battery, seed 5, step 1282): Edit objects on shapes and text together, on a
     page with redaction marks not applied yet. The shapes were deleted (or moved, turned)

@@ -750,6 +750,28 @@ class History(Quiet):
         self.assertTrue(v.dirty)
         self.assertGreater(v.revision, rev)
 
+    def test_metadata_set_in_a_pdf_without_any_after_undo_and_redo(self):
+        # (issue #162's nightly run, seed 2026120504: the trailer isn't journaled, so right
+        # after an undo it still named the /Info the step had made and the undo took away;
+        # PyMuPDF read the metadata then, MuPDF said "cannot find object in xref", and the
+        # title read empty after a redo too)
+        d = pymupdf.open()
+        d.new_page()
+        path = self.path("no-info.pdf")
+        d.save(path)
+        v = DocumentView(path)
+        self.addCleanup(lambda: (setattr(v, "dirty", False), v.close_doc()))
+        self.assertEqual(v.doc.xref_get_key(-1, "Info")[0], "null")
+        v.modify(lambda: v.doc.set_metadata({"title": "Panel schedule"}), [])
+        self.assertEqual(v.doc.metadata["title"], "Panel schedule")
+        v.undo()
+        self.assertEqual(v.doc.metadata["title"], "")
+        self.assertEqual(v.doc.xref_get_key(-1, "Info")[0], "null")
+        v.redo()
+        self.assertEqual(v.doc.metadata["title"], "Panel schedule")
+        v.undo()
+        self.assertEqual(v.doc.metadata["title"], "")
+
     def test_steps_whose_entries_are_gone_are_dropped(self):
         v = self.view()
         rect_markup(v)

@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.24
+
+**Fixed**
+- Document properties (title, author, subject, keywords) read correctly after Undo and Redo. In a PDF that had none, a title set and then undone and redone read as empty.
+
+## 1.17.24 (es)
+
+**Correcciones**
+- Las propiedades del documento (título, autor, asunto, palabras clave) se leen bien después de Deshacer y Rehacer. En un PDF que no tenía ninguna, un título puesto, deshecho y rehecho se leía vacío.
+
+## 1.17.24 (it)
+
+**Correzioni**
+- Le proprietà del documento (titolo, autore, oggetto, parole chiave) si leggono bene dopo Annulla e Ripeti. In un PDF che non ne aveva, un titolo impostato, annullato e ripetuto si leggeva vuoto.
+
 ## 1.17.23
 
 **Fixed**

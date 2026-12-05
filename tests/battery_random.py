@@ -1711,7 +1711,12 @@ class Battery:
         pick = self.rnd.sample(pool, self.rnd.randint(1, min(3, len(pool))))
         v.select_objects(i, pick)
         what = self.rnd.choice(["move", "move", "rotate", "delete"])
-        others = self.other_letters(i, pick, inside=what == "delete")
+        # (the text of a picked group goes with it, also past the page's edges: issue #162,
+        # seed 2026120504 step 848, a group holding "Initial here" turned off the page; the
+        # text outside what was picked stays on the page, and a move or a turn keeps every
+        # letter of the page's content, wherever it's drawn)
+        others = self.other_letters(i, pick, inside=True)
+        everything = self.all_letters(i) if what != "delete" else None
         before = self.lines_seen(i)
         if what == "move":
             v.move_objects(v.selected_objects_rect() + (lambda d: (d, d * 0.5, d, d * 0.5))(
@@ -1723,6 +1728,7 @@ class Battery:
         v.clear_object_selection()
         try:
             self.check_letters(i, others)
+            self.check_letters(i, everything, anywhere=True)
         except Failed as e:
             # (what was done, to what, and the lines before and after: a failure seen only
             # on GitHub's machines can be read from the log, issue #139)
