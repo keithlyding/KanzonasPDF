@@ -714,10 +714,29 @@ class Journal:
         doc.InsertedImages = {}
         doc.FontInfos = []
         doc.Graftmaps = {}
+        if self._info_missing():
+            # (the trailer isn't journaled: it still names the /Info of the step just undone,
+            # which the undo took away, until DocumentView gives the trailer its keys back;
+            # set_trailer reads the metadata then. Read now, MuPDF reports the missing object
+            # and PyMuPDF keeps empty metadata: a title set in a PDF without one, undone and
+            # redone, read as empty. Issue #162's nightly run, seed 2026120504.)
+            return
+        self._read_doc()
+
+    def _read_doc(self):
         try:
-            doc.init_doc()          # (its outline and metadata, read once by PyMuPDF)
+            self.doc.init_doc()     # (its outline and metadata, read once by PyMuPDF)
         except Exception:
-            pass
+            pass  # (an outline or metadata MuPDF can't read: PyMuPDF keeps what it had)
+
+    def _info_missing(self):
+        """True when the trailer's /Info names an object the document doesn't have."""
+        try:
+            info = m.pdf_dict_get(m.pdf_trailer(self.pdf), m.pdf_new_name("Info"))
+            return bool(m.pdf_is_indirect(info)) and \
+                not m.pdf_object_exists(self.pdf, m.pdf_to_num(info))
+        except Exception:
+            return False            # (read as before: init_doc copes or keeps what it had)
 
     def measure(self):
         """Bytes the journal holds (its entries as MuPDF writes them out)."""
@@ -785,6 +804,10 @@ class Journal:
         keys not given."""
         doc = self.doc
         now = self.trailer()
+        changed = False
         for k in set(keys) | (set(now) if whole else set()):
             if now.get(k) != keys.get(k):
                 doc.xref_set_key(-1, k, keys.get(k) or "null")
+                changed = True
+        if changed:
+            self._read_doc()        # (its /Info, and so its metadata, may be another now)
