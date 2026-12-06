@@ -250,3 +250,84 @@ class RefusedEditsKeepRedo(Quiet):
     def test_turn(self):
         # (text isn't turned: refused before the edit starts, as it always was)
         self.run_refused(lambda v: v.rotate_objects(90), box=False)
+
+
+class GroupedRedactionMarks(Quiet):
+    # (issue #164, seed 2026120604 step 1552: two redaction marks grouped with Arrange >
+    # Group, then Flatten current page: "Edit failed: Annot is not bound to a page". A group
+    # hangs from its first markup by /IRT, and PyMuPDF's delete takes those for replies,
+    # deleting the second mark along with the first)
+
+    def marks(self, v):
+        return [x for x, k, *_ in v.doc[0].annot_xrefs() if k == pymupdf.PDF_ANNOT_REDACT]
+
+    def grouped(self, v, xrefs):
+        v._set_selection(0, list(xrefs))
+        self.assertTrue(v.group_selection())
+        v.clear_selection()
+
+    def square(self, v, rect):
+        before = {x for x, *_ in v.doc[0].annot_xrefs()}
+        v._create(0, {"kind": "rect", "props": v.tool_props("rect"), "rect": rect},
+                  select=False)
+        (x,) = [x for x, *_ in v.doc[0].annot_xrefs() if x not in before]
+        return x
+
+    def test_flatten_keeps_grouped_marks_in_their_group(self):
+        from PySide6.QtWidgets import QMessageBox
+        from kanzonas import annotations
+        v = self.view()
+        v.mark_redactions(0, [pymupdf.Rect(100, 300, 200, 340),
+                              pymupdf.Rect(100, 400, 200, 440)])
+        self.grouped(v, self.marks(v))
+        v.flatten([0], widgets=False)
+        QMessageBox.warning.assert_not_called()
+        first, second = self.marks(v)
+        self.assertIsNone(annotations.group_link(v.doc, first))
+        self.assertEqual(annotations.group_link(v.doc, second), first)
+        page = v.doc[0]
+        self.assertEqual(sorted(round(page.load_annot(x).rect.y0) for x in (first, second)),
+                         [300, 400])
+
+    def test_flatten_burns_in_a_markup_grouped_with_a_mark(self):
+        from PySide6.QtWidgets import QMessageBox
+        from kanzonas import annotations
+        v = self.view()
+        v.mark_redactions(0, [pymupdf.Rect(100, 300, 200, 340)])
+        (mark,) = self.marks(v)
+        sq = self.square(v, pymupdf.Rect(300, 500, 400, 560))
+        self.grouped(v, [mark, sq])                    # (the mark first: it has the group)
+
+        def edge():
+            # the page alone, without its markups, where the square's left side is
+            page = v.doc[0]
+            pix = page.get_pixmap(clip=pymupdf.Rect(296, 520, 304, 540), annots=False)
+            return pix.pixel(pix.width // 2, pix.height // 2)
+        self.assertEqual(edge(), (255, 255, 255))
+        v.flatten([0], widgets=False)
+        QMessageBox.warning.assert_not_called()
+        # (the square is burned into the page, not deleted with the mark as its "reply")
+        r, g, b = edge()
+        self.assertTrue(r > 150 and g < 100 and b < 100, (r, g, b))
+        (mark,) = self.marks(v)
+        self.assertIsNone(annotations.group_link(v.doc, mark))
+        self.assertEqual([k for _x, k, *_ in v.doc[0].annot_xrefs()
+                          if k == pymupdf.PDF_ANNOT_SQUARE], [])
+
+    def test_apply_selected_keeps_the_other_marks_groups(self):
+        from PySide6.QtWidgets import QMessageBox
+        from kanzonas import annotations
+        v = self.view()
+        v.mark_redactions(0, [pymupdf.Rect(100, 300, 200, 340),
+                              pymupdf.Rect(100, 400, 200, 440),
+                              pymupdf.Rect(100, 500, 200, 540)])
+        chosen, a, b = self.marks(v)
+        sq = self.square(v, pymupdf.Rect(300, 500, 400, 560))
+        self.grouped(v, [a, b, sq])
+        v._set_selection(0, [chosen])
+        self.assertEqual(v.apply_selected_redactions(), 1)
+        QMessageBox.warning.assert_not_called()
+        a, b = self.marks(v)
+        self.assertIsNone(annotations.group_link(v.doc, a))
+        self.assertEqual(annotations.group_link(v.doc, b), a)
+        self.assertEqual(annotations.group_link(v.doc, sq), a)

@@ -9,6 +9,24 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.25
+
+**Fixed**
+- Flatten no longer fails with "Edit failed" on a page with grouped redaction marks (Arrange > Group); the marks stay in their group. A markup grouped with a redaction mark is now flattened into the page instead of being deleted.
+- Apply selected redactions keeps the other marks in their groups.
+
+## 1.17.25 (es)
+
+**Correcciones**
+- Acoplar ya no falla con "No se pudo editar" en una página con marcas de censura agrupadas (Organizar > Agrupar); las marcas siguen en su grupo. Una marca agrupada con una marca de censura ahora se acopla a la página en lugar de borrarse.
+- Aplicar las censuras seleccionadas mantiene las demás marcas en sus grupos.
+
+## 1.17.25 (it)
+
+**Correzioni**
+- Appiattisci non fallisce più con "Modifica non riuscita" su una pagina con segni di oscuramento raggruppati (Disponi > Raggruppa); i segni restano nel loro gruppo. Un'annotazione raggruppata con un segno di oscuramento ora viene appiattita nella pagina invece di essere cancellata.
+- Applica gli oscuramenti selezionati mantiene gli altri segni nei loro gruppi.
+
 ## 1.17.24
 
 **Fixed**
