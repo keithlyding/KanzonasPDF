@@ -11578,13 +11578,15 @@ class DocumentView(QScrollArea):
                      for a in pg.annots() if a.xref in chosen
                      and a.info.get("content", "").startswith(self.REDACT_TAG)}
             self._scrub_terms(terms)
-            others = []
-            for an in list(pg.annots()):
-                if an.type[0] == pymupdf.PDF_ANNOT_REDACT and an.xref not in chosen:
-                    others.append(annotations.read(an))
-            for an in [a.xref for a in pg.annots()
-                       if a.type[0] == pymupdf.PDF_ANNOT_REDACT and a.xref not in chosen]:
-                pg.delete_annot(pg.load_annot(an))
+            other = [x for x, k, *_ in pg.annot_xrefs()
+                     if k == pymupdf.PDF_ANNOT_REDACT and x not in chosen]
+
+            def read(x):
+                an = pg.load_annot(x)
+                model = annotations.read(an)
+                del an
+                return model
+            others, groups = self._take_off_marks(pg, other, read)
             marks, hand = self._marks(pg)
             self._clear_under_marks(pg, marks, hand)
             from . import added_text, tag_upkeep
@@ -11592,8 +11594,9 @@ class DocumentView(QScrollArea):
             tag_upkeep.forget_under(pg, marks)
             redact_page(pg)
             forget_redacted(pg)
-            for m in others:                       # put the other marks back
-                annotations.write(pg, m)
+            # put the other marks back, in their groups
+            new = {x: annotations.write(pg, others[x]).xref for x in other}
+            self._back_in_groups(pg, groups, new)
             self._forget_removed_fields(fields)
             self._redraw_legends(*self._term_pattern(terms))
         self.clear_selection()
@@ -13343,32 +13346,72 @@ class DocumentView(QScrollArea):
 
     def _hold_redactions(self, pages):
         """Take the redaction marks off these pages for a moment, remembering each one's box
-        and dictionary. {page index: [(rect, [(key, PDF source)])]}."""
+        and dictionary, and the groups they were in. {page index: ([(xref, rect, [(key, PDF
+        source)])], {xref: its group's first markup})}."""
         held = {}
         for i in pages:
             page = self.doc[i]
-            # (page.annots(), not each_annot: that leaves the page in a reference cycle, kept
-            # loaded through the bake, so its list of markups would go stale)
-            marks = list(page.annots([pymupdf.PDF_ANNOT_REDACT]))
-            if not marks:
+            xrefs = [x for x, k, *_ in page.annot_xrefs() if k == pymupdf.PDF_ANNOT_REDACT]
+            if not xrefs:
                 continue
-            held[i] = [(pymupdf.Rect(a.rect), self._obj_keys(a.xref, self.MARK_SKIP))
-                       for a in marks]
-            for a in marks:
-                page.delete_annot(a)
+            rects = {}
+            for x in xrefs:
+                # (load_annot, not each_annot: that leaves the page in a reference cycle, kept
+                # loaded through the bake, so its list of markups would go stale)
+                a = page.load_annot(x)
+                rects[x] = pymupdf.Rect(a.rect)
+                del a
+            keys, groups = self._take_off_marks(
+                page, xrefs, read=lambda x: self._obj_keys(x, self.MARK_SKIP))
+            held[i] = ([(x, rects[x], keys[x]) for x in xrefs], groups)
         return held
 
     def _put_back_redactions(self, held):
-        """The marks _hold_redactions took, as they were (after Flatten current page: on the
-        page's new copy)."""
-        for i, marks in held.items():
+        """The marks _hold_redactions took, as they were, in their groups again (after
+        Flatten current page: on the page's new copy)."""
+        for i, (marks, left) in held.items():
             page = self.doc[i]
-            for rect, keys in marks:
+            new = {}
+            for x, rect, keys in marks:
                 a = page.add_redact_annot(rect)
+                new[x] = a.xref
                 for key, value in keys:
                     self.doc.xref_set_key(a.xref, key, value)
+                del a
+            self._back_in_groups(page, left, new)
 
-    MARK_SKIP = ("Type", "Subtype", "P", "Parent", "Popup", "IRT")
+    def _take_off_marks(self, page, xrefs, read):
+        """Delete these redaction marks from page, and only them. A group (Arrange > Group)
+        hangs from its first markup by /IRT, which PyMuPDF's delete takes for a reply and
+        deletes along with it (a second mark of the group then fails, "Annot is not bound to
+        a page": the nightly battery, seed 2026120604): a mark's group comes apart first.
+        read(xref) is called for each mark once out of its group (so what it gives holds
+        none of the group's keys). Returns {mark xref: read(xref)}, and {xref: its group's
+        first markup} for each markup taken out of a group, for _back_in_groups."""
+        doc = self.doc
+        gone = set(xrefs)
+        groups = {}
+        for x, *_ in page.annot_xrefs():
+            g = annotations.group_link(doc, x)
+            if g is not None and (x in gone or g in gone):
+                groups[x] = g
+                annotations.set_group_link(doc, x, None)
+        out = {x: read(x) for x in xrefs}
+        from . import pdf_speed
+        pdf_speed.delete_many(page, xrefs)
+        return out, groups
+
+    def _back_in_groups(self, page, groups, new):
+        """Put the markups _take_off_marks took out of their groups back in ({xref: group's
+        first markup}; new: {old mark xref: its xref now}). Whoever is no longer on the page
+        (burned in by Flatten, applied) leaves the group."""
+        on = {x for x, *_ in page.annot_xrefs()}
+        for x, g in groups.items():
+            x, g = new.get(x, x), new.get(g, g)
+            if x in on and g in on and x != g:
+                annotations.set_group_link(self.doc, x, g)
+
+    MARK_SKIP = ("Type", "Subtype", "P", "Parent", "Popup", "IRT", "RT")
 
     def reorder_pages(self, order, show=None):
         """Put the pages in this order (old page indices) as one undo step, then show old
