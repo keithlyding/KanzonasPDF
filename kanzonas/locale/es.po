@@ -17,6 +17,9 @@ msgstr "APROBADO"
 msgid "Add text"
 msgstr "Agregar texto"
 
+msgid "New text"
+msgstr "Texto nuevo"
+
 #: annotations.py:105 document_view.py:3348 main_window.py:77
 msgid "Edit text"
 msgstr "Editar texto"
@@ -1832,8 +1835,8 @@ msgid "Pan the page (H)"
 msgstr "Desplazar la página (H)"
 
 #: main_window.py:77
-msgid "Edit existing text: click text to select it, double-click to type in it (Ctrl+E)"
-msgstr "Editar el texto existente: haga clic en el texto para seleccionarlo y doble clic para escribir en él (Ctrl+E)"
+msgid "Edit and add text: click text to select it, double-click to type in it, click an empty spot to add text there (Ctrl+E)"
+msgstr "Editar y agregar texto: haga clic en el texto para seleccionarlo, doble clic para escribir en él, y clic en un lugar vacío para agregar texto allí (Ctrl+E)"
 
 #: main_window.py:78
 msgid "Highlight text"

@@ -99,22 +99,26 @@ class Tab(CadWindow):
 
 
 class TextOnTheCadTab(CadWindow):
-    """Edit text on the CAD tab (its face), with Add text under its arrow (asked for in
-    1.7.1), and both work with the CAD mouse."""
-    def split(self):
+    """Edit text on the CAD tab (Add text was under its arrow, asked for in 1.7.1; since the
+    owner's 8 Dec 2026 "I think we need just one option instead of two", Edit text adds text
+    too, with a click on an empty spot), and it works with the CAD mouse."""
+    def button(self):
         from PySide6.QtWidgets import QToolButton
         t = self.w.tool_actions
-        got = [b for b in self.w._cad_tab.findChildren(QToolButton) if b.menu() is not None
-               and t["edittext"] in b.menu().actions()]
+        got = [b for b in self.w._cad_tab.findChildren(QToolButton)
+               if b.defaultAction() is t["edittext"]]
         self.assertEqual(len(got), 1)
         return got[0]
 
-    def test_edit_text_is_the_face_and_add_text_is_under_the_arrow(self):
+    def test_edit_text_is_on_the_tab_and_add_text_is_gone(self):
         self.cad()
-        b = self.split()
+        b = self.button()
+        self.assertIsNone(b.menu())
+        from PySide6.QtWidgets import QToolButton
         t = self.w.tool_actions
-        self.assertIs(b.defaultAction(), t["edittext"])
-        self.assertEqual(b.menu().actions(), [t["edittext"], t["addtext"]])
+        self.assertFalse([x for x in self.w.findChildren(QToolButton)
+                          if x.defaultAction() is t["addtext"]
+                          or (x.menu() is not None and t["addtext"] in x.menu().actions())])
 
     def test_edit_text_opens_the_words_in_cad_mode(self):
         page = self.v.doc[0]
@@ -122,7 +126,7 @@ class TextOnTheCadTab(CadWindow):
         del page
         self.v._clear_page_caches([0])
         self.cad()
-        self.split().defaultAction().trigger()
+        self.button().defaultAction().trigger()
         self.assertEqual(self.w.tool, "edittext")
         QTest.mouseClick(self.page, Qt.LeftButton, Qt.NoModifier, self.at(330, 494))
         QTest.mouseDClick(self.page, Qt.LeftButton, Qt.NoModifier, self.at(330, 494))
@@ -131,10 +135,10 @@ class TextOnTheCadTab(CadWindow):
         self.assertIsNotNone(ed)
         self.assertIn("PUMP ROOM", ed.text.toPlainText())
 
-    def test_add_text_types_on_the_page_in_cad_mode(self):
+    def test_edit_text_types_new_text_on_an_empty_spot_in_cad_mode(self):
         self.cad()
-        self.split().menu().actions()[1].trigger()
-        self.assertEqual(self.w.tool, "addtext")
+        self.button().defaultAction().trigger()
+        self.assertEqual(self.w.tool, "edittext")
         QTest.mouseClick(self.page, Qt.LeftButton, Qt.NoModifier, self.at(200, 540))
         APP.processEvents()
         ed = self.v._inline

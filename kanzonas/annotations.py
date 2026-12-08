@@ -160,7 +160,7 @@ DEFAULTS = {
                "text_color": "#000000"},
 }
 # display names (Markups list, Properties, measurement text in the markup): never read back
-LABELS = {"addtext": tr("Add text"), "edittext": tr("Edit text"), "highlight": tr("Highlight"),
+LABELS = {"addtext": tr("New text"), "edittext": tr("Edit text"), "highlight": tr("Highlight"),
           "comment": tr("Comment"), "underline": tr("Underline"),
           "strikeout": tr("Strikeout"), "squiggly": tr("Squiggly"), "note": tr("Sticky note"),
           "textbox": tr("Text box"),

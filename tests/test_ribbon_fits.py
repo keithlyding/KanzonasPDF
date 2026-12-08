@@ -34,7 +34,7 @@ FONTS = ("Segoe UI", "Liberation Sans", "Arimo", "Arial")
 # group's arrow.)
 ON_TABS = {
     "Home": "a_actual a_cad_mouse a_fit_page a_fit_width a_mouse_hand a_mouse_standard a_zoom_in "
-            "a_zoom_out t:addtext t:attach t:capture t:comment t:editobjects t:edittext "
+            "a_zoom_out t:attach t:capture t:comment t:editobjects t:edittext "
             "t:erasecontent t:highlight t:image t:initials t:link t:note t:signature t:stamp "
             "t:strikeout t:textbox t:underline",
     "Markup": "a_chest a_props t:arc t:arrow t:attach t:callout t:circle t:cloud t:comment "
@@ -77,7 +77,7 @@ ON_TABS = {
     "CAD": "A:al_bottom A:al_hcenter A:al_left A:al_right A:al_top A:al_vmiddle A:dist_h "
            "A:dist_v A:z_back A:z_backward A:z_forward A:z_front a_snap_grid a_snap_objects "
            "a_snap_page c:align c:array c:copy c:delete c:mirror c:move c:rotate c:scale "
-           "c:trim t:addtext t:arc t:arrow t:callout t:circle t:cloud t:curve t:editobjects "
+           "c:trim t:arc t:arrow t:callout t:circle t:cloud t:curve t:editobjects "
            "t:edittext t:erasecontent t:image t:ink t:legend t:line t:m_angle t:m_area "
            "t:m_calibrate t:m_count t:m_dim t:m_length t:m_perimeter t:m_poly t:m_radius "
            "t:m_volume t:mask t:polygon t:polyline t:rect t:select t:space t:stamp t:textbox",
@@ -236,7 +236,7 @@ class RibbonFits(unittest.TestCase):
         large = [item[2] for group in home["groups"] for item in item_list(group)
                  if item[1] == 3]                           # Qt.ToolButtonTextUnderIcon
         for k in ("a_mouse_standard", "a_mouse_hand", "a_cad_mouse", "t:edittext",
-                  "t:addtext", "t:editobjects", "t:stamp", "t:image", "t:signature"):
+                  "t:editobjects", "t:stamp", "t:image", "t:signature"):
             self.assertIn(k, large)
 
 

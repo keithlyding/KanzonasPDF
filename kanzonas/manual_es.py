@@ -128,7 +128,7 @@ abiertos</b>). Cerrar una pestaña solo pregunta por ese documento.</li>
 Proteger, Formularios, Páginas, Imprimir y Ver. La pestaña <b>Marcas</b> solo tiene marcas: comentarios, notas, cuadros
 de texto, llamadas, sellos, leyendas, formas e iconos de archivos adjuntos. Las marcas siguen siendo editables en cualquier visor
 de PDF (Adobe Reader, navegadores) hasta que las acopla. Todo lo demás que agregue (imágenes,
-Agregar texto, firmas, iniciales, fechas) se escribe en la propia página, de modo que en un visor
+texto escrito con Editar texto, firmas, iniciales, fechas) se escribe en la propia página, de modo que en un visor
 se ve y se comporta como acoplado; Editar texto y Editar objetos (pestaña Inicio) siguen pudiendo cambiarlo aquí, como
 pueden hacerlo Acrobat y PDF-XChange. Abrir, guardar, imprimir, deshacer, rehacer, Atrás y Adelante están a la izquierda de las pestañas, y el
 cuadro Buscar (con su número de coincidencias y sus flechas arriba / abajo) está a su derecha. La barra inferior (barra de estado, abajo a la derecha) tiene la navegación de páginas (primera,
@@ -156,7 +156,7 @@ oculta o muestra la barra de menús Archivo, Editar, Ver...; cuando está oculta
 de las pestañas de la cinta tiene todos los menús, y todos los métodos abreviados de teclado siguen funcionando. <b>Contraer cinta</b>
 (Ctrl+F1, o doble clic en una pestaña) muestra solo los nombres de las pestañas; haga clic en una pestaña para abrirla de nuevo. Desmarque
 Ver &gt; <b>Cinta (en lugar de barras de herramientas)</b> para usar las barras de herramientas compactas clásicas (el zoom, el número de página
-y Buscar vuelven entonces a la barra de herramientas superior). Los menús siempre tienen todos los comandos. El menú <b>Herramientas</b> tiene todas las herramientas: primero Seleccionar, Mano, Editar texto, Agregar texto y Editar objetos, y las demás en submenús por tipo: Marcas, Formas, Medir, Firmar, Campos de formulario, Herramientas de página y Dibujo.</li>
+y Buscar vuelven entonces a la barra de herramientas superior). Los menús siempre tienen todos los comandos. El menú <b>Herramientas</b> tiene todas las herramientas: primero Seleccionar, Mano, Editar texto y Editar objetos, y las demás en submenús por tipo: Marcas, Formas, Medir, Firmar, Campos de formulario, Herramientas de página y Dibujo.</li>
 <li><b>Franja de paneles:</b> los iconos del borde izquierdo abren los paneles Páginas, Marcadores, Capas,
 Objetos, Conjuntos, Propiedades, Caja de herramientas y Lista de marcas, tantos a la vez como quiera; un icono
 iluminado es un panel a la vista. Haga clic de nuevo en un icono iluminado para cerrar su panel y tener más
@@ -293,7 +293,7 @@ desde cualquier carpeta, pero guarda la configuración en el equipo, como la ver
 <li><b>Menú de aplicaciones y aplicación predeterminada para PDF:</b> Archivo &gt; Preferencias &gt; General &gt; <b>Agregar KanzonasPDF al menú de aplicaciones y abrir los PDF con él</b> agrega una entrada de menú y un icono solo para su usuario (en ~/.local/share) y hace que KanzonasPDF abra los archivos PDF. Desmárquelo para quitarlos de nuevo; la aplicación que abría los PDF antes vuelve a ser la predeterminada. Si usted había creado una entrada de menú llamada kanzonaspdf.desktop, se aparta mientras está la de KanzonasPDF y vuelve cuando desmarca la opción. Algunos escritorios muestran la nueva entrada solo después de cerrar sesión y volver a iniciarla. Si mueve la AppImage, ábrala una vez desde su nuevo lugar y la entrada del menú la sigue.</li>
 <li><b>Actualizar:</b> <b>Actualizar ahora</b> (en el aviso de actualización o en Ayuda &gt; Buscar actualizaciones) descarga la nueva AppImage solo desde GitHub, comprueba que su sha256 coincida con el publicado con la versión, la pone en lugar del archivo anterior (mismo nombre y lugar, así que la entrada del menú y la aplicación predeterminada siguen funcionando), le pide que guarde los documentos abiertos, se cierra y abre la nueva versión. Si deja un documento abierto, la nueva versión se abrirá la próxima vez que abra KanzonasPDF. Si la AppImage está en una carpeta que usted no puede cambiar, se abre la página de la versión: descargue el nuevo archivo y reemplace el anterior usted mismo. Si inicia la AppImage con --appimage-extract-and-run, la nueva versión se inicia de la misma manera. Ejecutado desde el código fuente, KanzonasPDF solo avisa de las nuevas versiones.</li>
 <li><b>Sus archivos:</b> la configuración se guarda en ~/.config/KanzonasPDF/KanzonasPDF.conf; las firmas, las imágenes de sellos, su certificado y las copias de seguridad, en ~/.local/share/KanzonasPDF/KanzonasPDF (Preferencias &gt; General muestra ambos). Al cerrar sesión o apagar el equipo (o con Ctrl+C o al cerrar la terminal desde la que se inició KanzonasPDF) con cambios sin guardar se conservan copias de seguridad, que se ofrecen en el próximo inicio, como en Windows.</li>
-<li><b>Fuentes:</b> Agregar texto y Editar texto usan las fuentes instaladas para fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): las fuentes TrueType y OpenType se incrustan (también las colecciones TrueType, .ttc, como la mayoría de las fuentes chinas, japonesas y coreanas: la primera fuente del archivo); una fuente Type 1 no, y se usa Helvetica en su lugar. Sans Serif, Serif y Monospace usan la fuente que su sistema muestra para ellas.</li>
+<li><b>Fuentes:</b> Editar texto usa las fuentes instaladas para fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): las fuentes TrueType y OpenType se incrustan (también las colecciones TrueType, .ttc, como la mayoría de las fuentes chinas, japonesas y coreanas: la primera fuente del archivo); una fuente Type 1 no, y se usa Helvetica en su lugar. Sans Serif, Serif y Monospace usan la fuente que su sistema muestra para ellas.</li>
 <li><b>Diferencias con Windows:</b> la primera opción de Ver &gt; Tema es <b>Igual que el sistema</b> (el modo claro u oscuro del escritorio); la firma digital usa su certificado personal o un archivo .pfx/.p12 (no hay almacén de certificados de Windows); para imprimir hace falta una impresora configurada en el sistema (CUPS); las ventanas Abrir y Guardar son las del escritorio o las de Qt.</li>
 <li><b>Quitar:</b> desmarque la opción de Preferencias de arriba y luego elimine la AppImage. Para quitar también su configuración y sus archivos, elimine ~/.config/KanzonasPDF y ~/.local/share/KanzonasPDF.</li>
 </ul>
@@ -306,7 +306,7 @@ desde cualquier carpeta, pero guarda la configuración en el equipo, como la ver
 <li><b>Teclas:</b> donde este manual dice Ctrl, pulse Comando (&#8984;), y donde dice Alt, pulse Opción (&#8997;): Ctrl+S es Comando-S, Ctrl+clic es Comando-clic, Alt+clic es Opción-clic, Ctrl+rueda es Comando con la rueda del ratón. Los menús, la información sobre herramientas y la tabla de métodos abreviados de teclado de este manual muestran las teclas del Mac. Acerca de, Preferencias (Comando-K) y <b>Salir</b> (Comando-Q, que cierra todas las ventanas y pregunta por los cambios sin guardar) están en el menú KanzonasPDF, a la izquierda de Archivo. Reemplazar texto es Comando-Opción-F (Comando-H oculta la aplicación en un Mac). Para las teclas de función (F1 este manual, F11 modo CAD, F12 modo nocturno...) mantenga pulsada fn en la mayoría de los teclados de Mac; si macOS usa una tecla para sí mismo, cámbiela en Ver &gt; Métodos abreviados de teclado o en Ajustes del Sistema &gt; Teclado. La tecla Eliminar (&#9003;) elimina lo seleccionado.</li>
 <li><b>Actualizar:</b> KanzonasPDF le avisa cuando hay una nueva versión (Ayuda &gt; Buscar actualizaciones); en un Mac no se reemplaza a sí mismo. <b>Descargar</b> abre la página de la versión: descargue la nueva imagen de disco, arrastre KanzonasPDF a Aplicaciones y elija Reemplazar. Su configuración se conserva. Si macOS detiene la nueva versión, vuelva a permitirla con Abrir igualmente (arriba). De vez en cuando una versión no tiene descarga para Mac (GitHub no tenía un Mac libre para crearla); KanzonasPDF en un Mac solo le avisa de las versiones que la tienen, así que espera a la siguiente.</li>
 <li><b>Sus archivos:</b> la configuración se guarda en ~/Library/Preferences/com.kanzonaspdf.KanzonasPDF.plist; las firmas, las imágenes de sellos, su certificado y las copias de seguridad, en ~/Library/Application Support/KanzonasPDF/KanzonasPDF (Preferencias &gt; General muestra ambos).</li>
-<li><b>Fuentes:</b> Agregar texto y Editar texto usan las fuentes de /System/Library/Fonts, /Library/Fonts y su propia carpeta ~/Library/Fonts: las fuentes TrueType y OpenType y las colecciones TrueType (.ttc: la primera fuente del archivo) se incrustan; otros tipos (.dfont, Type 1) no, y se usa Helvetica en su lugar.</li>
+<li><b>Fuentes:</b> Editar texto usa las fuentes de /System/Library/Fonts, /Library/Fonts y su propia carpeta ~/Library/Fonts: las fuentes TrueType y OpenType y las colecciones TrueType (.ttc: la primera fuente del archivo) se incrustan; otros tipos (.dfont, Type 1) no, y se usa Helvetica en su lugar.</li>
 <li><b>Diferencias con Windows:</b> la primera opción de Ver &gt; Tema es <b>Igual que el sistema</b> (el aspecto claro u oscuro del Mac); la firma digital usa su certificado personal o un archivo .pfx/.p12 (no hay almacén de certificados de Windows y no se usa el llavero de macOS); la barra de menús está siempre en la parte superior de la pantalla, así que no se ofrece Ver &gt; Mostrar barra de menús; no hay versión portátil.</li>
 <li><b>Quitar:</b> arrastre KanzonasPDF desde Aplicaciones a la Papelera. Para quitar también su configuración y sus archivos, elimine los dos lugares de arriba.</li>
 </ul>
@@ -388,7 +388,7 @@ incluidos los vínculos que AutoCAD escribe en un conjunto de planos.</li>
 <li><b>Texto de vínculo nuevo:</b> con la herramienta <b>Vínculos</b> (pestaña Inicio &gt; Insertar, menú Herramientas), haga clic en
 una zona vacía del papel o arrastre un cuadro sobre ella: la opción <b>Escribir este texto en la página</b> de la ventana está marcada,
 y el texto muestra la dirección a medida que la escribe; si lo prefiere, escriba sus propias palabras en su lugar ("Nuestro
-sitio web"). El texto se escribe en la página, en azul y subrayado, con el tamaño de Agregar texto (o
+sitio web"). El texto se escribe en la página, en azul y subrayado, con el tamaño de Editar texto para el texto nuevo (o
 ajustado al cuadro), y el vínculo lo cubre exactamente. Arrastre un cuadro sobre lo que ya está en la página
 (un dibujo, un escaneo) para que esa zona sea interactiva sin escribir nada.</li>
 <li><b>Cambiar o quitar un vínculo:</b> haga clic con el botón derecho en él &gt; <b>Editar vínculo…</b> (a dónde lleva, su aspecto
@@ -650,9 +650,8 @@ de una letra escriben en la línea de comandos. <b>Medir</b>: Longitud (flecha: 
 Perímetro, Volumen, Conteo, Calibrar cinta métrica) y, debajo, Ajustar a objetos, Ajustar a la cuadrícula y Ajustar a
 la página como iconos (como en la barra de estado de AutoCAD; pase el mouse sobre uno para ver su nombre).
 <b>Editar</b>: Borrar contenido, Traer al frente (flecha: Traer adelante, Enviar atrás, Enviar al fondo), Alinear a la
-izquierda (flecha: las demás alineaciones, Distribuir horizontalmente y Distribuir verticalmente), Editar texto (flecha:
-Agregar texto): Editar texto cambia las palabras que ya están en la página, Agregar texto escribe texto nuevo en la
-página.</p>
+izquierda (flecha: las demás alineaciones, Distribuir horizontalmente y Distribuir verticalmente), Editar texto: cambia las
+palabras que ya están en la página, y un clic en un lugar vacío escribe texto nuevo en la página.</p>
 <p><b>La línea de comandos</b>, a lo largo de la parte inferior de la ventana en el modo CAD, funciona como la de AutoCAD.
 Simplemente empiece a escribir sobre el dibujo (no hace falta hacer clic antes en la línea) y presione <b>Enter</b> (la
 barra espaciadora solo escribe un espacio, como en "ajustar página"):</p>
@@ -749,7 +748,7 @@ cuadros de texto giran en cuartos de vuelta.</p>
 <li><b>Herramienta Seleccionar (V):</b> arrastre sobre el texto para seleccionarlo, incluso a través del espacio entre
 páginas (permanece resaltado; vea Copiar, cortar y pegar más abajo). Su puntero es la flecha, y el cursor de texto sobre
 el texto que un arrastre selecciona (no en el modo del mouse CAD, donde el puntero sigue siendo la cruz o la flecha: allí el cursor de
-texto solo aparece con las herramientas que trabajan con texto, Editar texto, Agregar texto, Resaltar y las demás marcas de
+texto solo aparece con las herramientas que trabajan con texto, Editar texto, Resaltar y las demás marcas de
 texto, Redactar, y en el cuadro donde escribe). Haga clic en una marca para seleccionarla; luego arrástrela
 para moverla, arrastre un controlador cuadrado para cambiar su tamaño o cambie su aspecto en el panel de propiedades.
 En el modo del mouse <b>CAD</b>, Seleccionar funciona como en AutoCAD: ventanas azules y recuadros de captura verdes, un
@@ -821,7 +820,7 @@ herramienta Editar objetos, el texto, las imágenes y las formas de la página s
 <li><b>El texto propio de la página</b> (herramienta Editar objetos o Editar texto): seleccione texto (un clic) y use <b>Copiar</b> (Ctrl+C),
 <b>Cortar</b> (Ctrl+X) o <b>Duplicar</b> (Ctrl+D), con las teclas, el menú Edición o el menú contextual.
 <b>Pegar</b> (Ctrl+V) lo escribe en la página donde está el mouse, en cualquier página o en otro documento abierto,
-como lo hace Agregar texto: con su fuente (incrustada con él, así que se ve igual donde el otro documento no la
+como el texto nuevo escrito con Editar texto: con su fuente (incrustada con él, así que se ve igual donde el otro documento no la
 tiene), su tamaño, su color, la negrita, la cursiva, el subrayado y el tachado, el ancho al que se ajusta y sus saltos
 de línea. Cada pieza pegada es luego un solo bloque para Editar texto (vea <b>Editar el texto que agregó</b>). Los
 otros programas reciben las palabras sin formato. También se copia el texto del PDF que no se agregó aquí: el texto
@@ -853,7 +852,8 @@ un grupo). Para colorear solo algunas palabras de una línea, use Editar texto y
 en Propiedades.</li>
 <li><b>Imágenes y texto de otros programas:</b> Pegar coloca una imagen copiada (p. ej., una captura de pantalla)
 como una marca de imagen, o un texto copiado como un cuadro de texto, donde está el mouse. Con la herramienta
-Editar objetos, el texto copiado va a la propia página, con la fuente, el tamaño y el color de Agregar texto.</li>
+Editar objetos, el texto copiado va a la propia página, con la fuente, el tamaño y el color de Editar texto para el texto
+nuevo.</li>
 <li><b>Páginas:</b> desbloquee la lista de páginas (botón de bloqueo encima de las miniaturas), seleccione miniaturas
 (Ctrl+clic agrega o quita una página, Shift+clic selecciona una serie de páginas) y luego haga clic con el botón derecho en cualquiera
 de las páginas seleccionadas (toda la selección sigue seleccionada) o use el menú Páginas:
@@ -877,7 +877,7 @@ Oculte los cuadros con Ver &gt; Mostrar cuadros de comentario.</li>
 es un comentario (una marca): cualquiera puede moverlo, editarlo o eliminarlo en cualquier visor de PDF hasta que se
 acopla. Su fuente puede ser Helvetica, Times o Courier (Propiedades > Fuente): son las fuentes que
 tiene todo visor de PDF, así que el comentario se ve igual en todas partes. Para escribir texto que forme parte de
-la página, use <b>Agregar texto</b> (más abajo).</li>
+la página, haga clic en un lugar vacío con <b>Editar texto</b> (más abajo).</li>
 <li><b>Llamada</b> (K): presione en el punto que señala y arrastre hasta donde va el texto.</li>
 <li><b>Más líneas guía en una llamada</b> (como Add Leader de Bluebeam): seleccione la llamada, haga clic con el
 botón derecho donde deba apuntar otra línea guía y elija <b>Agregar línea guía</b> (con clic derecho en su cuadro, la
@@ -919,7 +919,7 @@ las páginas giradas el número y el texto quedan derechos.</li>
 <li><b>Nombre del autor:</b> Editar &gt; Nombre del autor de las marcas. Se registra en sus marcas y
 se imprime en los sellos.</li>
 <li><b>Revisar ortografía</b> (menú Editar, activado al principio): mientras escribe un comentario, un cuadro de texto, un
-campo de formulario de varias líneas, o con Editar texto y Agregar texto, las palabras mal escritas se subrayan con una línea
+campo de formulario de varias líneas, o con Editar texto, las palabras mal escritas se subrayan con una línea
 ondulada roja (inglés estadounidense). Haga clic con el botón derecho en una para ver correcciones, o en <b>Agregar al
 diccionario</b> para que deje de marcarse (sus palabras se recuerdan). Si el clic cae justo
 al lado de la palabra, las correcciones son para la palabra donde está el cursor de texto. Las abreviaturas en mayúsculas
@@ -1114,7 +1114,7 @@ las herramientas de la pestaña Marcas, sellos, mediciones) quedan <b>encima de 
 pueden mover, ocultar, eliminar, poner en capas o acoplar, y la página de debajo queda como
 estaba; otros lectores de PDF las muestran como comentarios.</li>
 <li><b>El contenido de la página</b> es la propia página: su texto, sus líneas y sus imágenes.
-<b>Editar texto</b>, <b>Agregar texto</b>, <b>Editar objetos</b>, la herramienta <b>Imagen</b>,
+<b>Editar texto</b> (también el texto nuevo), <b>Editar objetos</b>, la herramienta <b>Imagen</b>,
 <b>Borrar contenido</b> y las herramientas de la pestaña <b>Dibujo</b> lo cambian. Lo que escriben forma parte de la página: todos los lectores
 lo muestran y lo imprimen, y no se puede ocultar ni quitar como una marca.</li>
 <li><b>Cómo saberlo:</b> el panel de propiedades muestra una etiqueta sobre su título, <b>Marca:
@@ -1135,7 +1135,7 @@ CAD) y Propiedades muestra su <b>Fuente</b>, <b>Tamaño de fuente</b>, <b>Negrit
 se vuelve a escribir en la página donde está, cada palabra conserva el resto de su estilo, en un
 solo paso que Deshacer revierte, y sigue seleccionado. Un tamaño o una fuente nuevos vuelven a ajustar un
 párrafo de varias líneas a su propio ancho, como Editar texto; una sola línea (una etiqueta), el texto de lado y los
-bloques de Agregar texto se escriben donde están, con sus líneas separadas (o juntas) tanto como crece (o se achica)
+bloques de texto que agregó se escriben donde están, con sus líneas separadas (o juntas) tanto como crece (o se achica)
 el tamaño. El texto en un ángulo que no es un cuarto de vuelta (una marca de agua en diagonal) no lleva subrayado,
 tachado ni fondo. Para cambiar palabras sueltas, edite el texto (Editar texto) y selecciónelas en el cuadro.</li>
 </ul>
@@ -1393,8 +1393,8 @@ zonas con relleno, trazos de CAD) que forman parte de la propia página, no sobr
 las marcas dibujadas encima: vea Modo CAD). Coloque el puntero sobre un objeto
 para verlo contorneado; haga clic para seleccionarlo. Las líneas se detectan a unos pocos píxeles; una forma con relleno
 se detecta en cualquier punto de su interior.</li>
-<li><b>Texto:</b> el texto propio de la página (lo que escribió Agregar texto y el texto del PDF) se selecciona
-párrafo a párrafo: haga clic en una palabra para seleccionar su párrafo; todo lo que Agregar texto escribió de una
+<li><b>Texto:</b> el texto propio de la página (el texto que agregó y el texto del PDF) se selecciona
+párrafo a párrafo: haga clic en una palabra para seleccionar su párrafo; todo lo que agregó de una
 vez se selecciona junto. Un cuadro de selección toma texto solo cuando no contiene imágenes ni formas
 (así, un cuadro alrededor de un detalle de un dibujo selecciona sus trazos, no sus rótulos); Ctrl+clic agrega texto
 a una selección. En el modo del mouse <b>CAD</b>, la selección funciona como en AutoCAD: una ventana azul (de izquierda a
@@ -1480,13 +1480,17 @@ tarda un momento mientras se lee la página.</li>
 
 <h2 id="edittext">Editar el texto propio del PDF</h2>
 <ul>
-<li>Herramienta <b>Agregar texto</b> (Shift+T; pestaña Inicio junto a Editar texto, menú Herramientas): haga clic donde va
-el texto y escriba (Enter termina, Shift+Enter empieza una línea nueva). El texto se escribe en la propia
-página, como Agregar texto de Acrobat: los visores de PDF no pueden cambiarlo, y Editar texto lo cambia más adelante.
-Elija la fuente (cualquier fuente instalada, además de Negrita y Cursiva), el tamaño y el color en Propiedades. El
+<li><b>Texto nuevo</b> (la herramienta <b>Editar texto</b>, Ctrl+E, pestaña Inicio: una sola herramienta cambia el
+texto de la página y le agrega texto, así que no hay que cambiar entre dos): <b>haga clic en un lugar vacío</b>
+y escriba (Enter termina, Shift+Enter empieza una línea nueva; un clic en otro lugar también termina). El texto se
+escribe en la propia página, como Agregar texto de Acrobat: los visores de PDF no pueden cambiarlo, y Editar texto lo
+cambia más adelante. Cuando hay texto seleccionado, un clic en un lugar vacío solo quita la selección; haga clic de
+nuevo para escribir allí. Con Editar texto elegido y ningún texto abierto, Propiedades muestra <b>Texto nuevo</b>:
+elija allí su fuente (cualquier fuente instalada, además de Negrita y Cursiva), su tamaño y su color. El
 <b>Tamaño de fuente</b> y la <b>Fuente</b> también se pueden cambiar mientras escribe: cambian las palabras
 seleccionadas en el cuadro, o todas cuando no hay ninguna seleccionada, y se ven de inmediato; el texto siguiente vuelve
-a empezar con la fuente y el tamaño propios de la herramienta.
+a empezar con la fuente y el tamaño de Texto nuevo. (Antes era una herramienta aparte,
+Agregar texto, Shift+T.)
 Los botones de estilo sobre el cuadro dan estilo a palabras sueltas, como en Editar texto (vea <b>Negrita, cursiva,
 subrayado y color para palabras sueltas</b> más abajo). El cuadro es tan ancho como lo que escribe, y crece y
 se estrecha con ello, y es transparente: las líneas, el texto y las marcas de la página que hay debajo se ven, para que
@@ -1496,22 +1500,23 @@ de Editar texto en un plano tan pesado que tarda un momento en dibujarse (allí,
 se mueve como su contorno y se queda en su sitio hasta que suelta el botón). Arrastre un controlador lateral del cuadro para hacerlo más
 estrecho, y las palabras se ajustan a su ancho. Solo se guardan en el archivo las letras que se usan.
 <br><b>Texto pequeño con la vista alejada</b> (un plano visto entero): el texto que sería demasiado pequeño para leerse
-con ese zoom, con Agregar texto o Editar texto, se escribe ampliado en un cuadro justo debajo de su lugar, y una vista
+con ese zoom, nuevo o editado, se escribe ampliado en un cuadro justo debajo de su lugar, y una vista
 previa a su tamaño real, con un contorno discontinuo fino, muestra exactamente dónde va. Arrastre el cuadro para
-mover el texto; la vista previa lo sigue. Lo que escribe
-Agregar texto se recuerda como un solo bloque: Editar texto lo vuelve a abrir entero (vea <b>Editar el texto que
+mover el texto; la vista previa lo sigue. El texto
+nuevo se recuerda como un solo bloque: Editar texto lo vuelve a abrir entero (vea <b>Editar el texto que
 agregó</b> más abajo).</li>
 <li><b>Seleccionar, mover y copiar texto con Editar texto</b> (como los cuadros de texto de PowerPoint): un
-<b>clic</b> en el texto lo selecciona como una sola pieza, su párrafo o todo lo que Agregar texto escribió de una vez,
+<b>clic</b> en el texto lo selecciona como una sola pieza, su párrafo o todo lo que agregó de una vez,
 con un contorno alrededor, y Propiedades muestra su fuente, su tamaño y su estilo (cambiados allí, cambian el texto
 seleccionado). <b>Presione sobre él y arrastre</b> para moverlo: el propio texto sigue al puntero y su lugar anterior
 queda vacío. <b>Copiar</b> (Ctrl+C), <b>Cortar</b> (Ctrl+X), <b>Pegar</b> (Ctrl+V, donde está el mouse),
 <b>Duplicar</b> (Ctrl+D) y <b>Eliminar</b> funcionan con él como en Editar objetos (vea Copiar, cortar y pegar),
 también desde el menú contextual. Ctrl+clic agrega texto a la selección, un recuadro arrastrado desde un espacio vacío
-selecciona el texto que queda dentro, y Escape o un clic en un espacio vacío la quita. Un <b>doble clic</b> abre el
+selecciona el texto que queda dentro, y Escape o un clic en un espacio vacío la quita (sin nada seleccionado, un clic allí escribe
+texto nuevo, arriba). Un <b>doble clic</b> abre el
 texto para escribir en él (vea más abajo); clic con el botón derecho &gt; <b>Editar texto</b> hace lo mismo.</li>
-<li><b>Editar el texto que agregó:</b> con la herramienta Editar texto, haga doble clic en cualquier línea del texto escrito
-con Agregar texto (o pegado con Editar objetos): se abre entero, en un cuadro del ancho al que se ajustan sus palabras
+<li><b>Editar el texto que agregó:</b> con la herramienta Editar texto, haga doble clic en cualquier línea del texto que
+agregó (o que pegó con Editar objetos): se abre entero, en un cuadro del ancho al que se ajustan sus palabras
 (tan ancho como sus líneas cuando no se ajustaban), con sus saltos de línea (Shift+Enter) y cada palabra con su
 propio estilo, el cursor en la palabra en la que hizo clic. Presione Enter y se vuelve a escribir como un solo bloque
 desde donde empezaba, ajustado al mismo ancho: editarlo una y otra vez, guardar y volver a abrir el archivo no lo
@@ -1524,11 +1529,11 @@ muestra el estilo del texto donde está el cursor (o haga un solo clic, y Propie
 <b>Cursiva</b> y se aplica a las palabras seleccionadas en el cuadro (siguen seleccionadas), o a todo su texto
 cuando no hay nada seleccionado; presione Enter, cambiando el texto o no. Una fuente elegida allí se aplica a toda
 la línea. La elección se aplica solo a esa línea: la siguiente línea que
-abra vuelve a conservar su propia fuente y su propio tamaño (Mantener la fuente de la línea / Mantener el tamaño de la línea). Una fuente o un
-tamaño elegidos antes de abrir una línea se aplican a esa línea.</li>
+abra vuelve a conservar su propia fuente y su propio tamaño (Mantener la fuente de la línea / Mantener el tamaño de la línea). (Elegidos
+antes de abrir una línea, una fuente o un tamaño son los de Texto nuevo, para el texto que agregue.)</li>
 <li><b>Eliminar texto:</b> con la herramienta Editar texto, haga clic en el texto y presione Supr (o clic con el botón derecho &gt; <b>Eliminar</b>), o
 selecciónelo con la herramienta Editar objetos y presione Supr (vea más arriba). Desaparece todo el párrafo, todas
-las líneas que Agregar texto escribió de una vez; las imágenes y las líneas que tiene debajo se quedan. Ctrl+Z lo recupera.</li>
+las líneas que agregó de una vez; las imágenes y las líneas que tiene debajo se quedan. Ctrl+Z lo recupera.</li>
 <li><b>Editar un párrafo:</b> con la herramienta Editar texto (Ctrl+E), el contorno discontinuo bajo el
 puntero muestra lo que edita un doble clic: un párrafo entero o una línea (mantenga presionada Alt para una línea).
 Haga doble clic en cualquier lugar de un párrafo: el párrafo entero se abre en un cuadro de su ancho con el cursor en la palabra en la que hizo clic, y a medida que
@@ -1545,7 +1550,7 @@ borde inferior de la página, la barra de estado lo indica (Ctrl+Z lo deshace). 
 durante la edición y el reajuste: su fuente, su tamaño, la negrita, la cursiva, el color, el subrayado y el
 tachado. El cuadro los muestra como en la página.</li>
 <li><b>Negrita, cursiva, subrayado y color para palabras sueltas:</b> mientras edita (un párrafo, una
-línea, o texto nuevo con Agregar texto), seleccione palabras y use los botones sobre el cuadro:
+línea, o texto nuevo), seleccione palabras y use los botones sobre el cuadro:
 <b>Negrita</b> (Ctrl+B), <b>Cursiva</b> (Ctrl+I), <b>Subrayado</b> (Ctrl+U),
 <b>Tachado</b>, <b>Color del texto</b>, <b>Fondo del texto</b> (ab: las palabras resaltadas en la propia
 página, vea <a href="#kinds">Marca o contenido de la página</a>), y <b>Texto más grande</b> (Ctrl+]) / <b>Texto más
@@ -1553,7 +1558,7 @@ pequeño</b> (Ctrl+[), de un punto en un punto (una línea con palabras más gra
 necesitan, para que no se monten sobre la de arriba). Presione de nuevo un botón para quitar el estilo; un estilo que tienen todas las
 palabras seleccionadas se ve presionado. Sin nada seleccionado, el botón fija el estilo de lo que escriba a
 continuación. La <b>Negrita</b>, la <b>Cursiva</b>, el <b>Subrayado</b>, el <b>Tachado</b>, el <b>Tamaño de
-fuente</b>, el <b>Color del texto</b> y el <b>Fondo del texto</b> (y, con Agregar texto, la <b>Fuente</b>) de Propiedades hacen lo mismo mientras el cuadro está abierto: cambian las palabras seleccionadas, que
+fuente</b>, el <b>Color del texto</b> y el <b>Fondo del texto</b> (y, para el texto nuevo, la <b>Fuente</b>) de Propiedades hacen lo mismo mientras el cuadro está abierto: cambian las palabras seleccionadas, que
 siguen seleccionadas, o todo el texto del cuadro cuando no hay nada seleccionado, y Propiedades muestra el estilo de
 las palabras seleccionadas. No cambian los ajustes propios de la herramienta para el texto siguiente. El texto escrito junto a una palabra toma
 el estilo de esa palabra; el texto escrito en un cuadro vacío toma el estilo principal del párrafo.
@@ -2519,7 +2524,7 @@ incrustadas.</li>
 hágalo cuando Comprobar accesibilidad no encuentre nada (si no, avisa).</li>
 </ul>
 <p><b>Editar un documento etiquetado.</b> Cada edición mantiene las etiquetas al día con las
-páginas, en el mismo paso de Ctrl+Z: el texto escrito con Agregar texto, pegado o reescrito con
+páginas, en el mismo paso de Ctrl+Z: el texto agregado, pegado o reescrito con
 Editar texto se etiqueta (un párrafo, en el orden de lectura donde lo muestra la página; un
 título, un elemento de lista o una celda de tabla reescritos siguen siendo lo que eran); una
 imagen movida con Editar objetos o en el modo CAD, también a otra página, conserva su figura y
@@ -2737,14 +2742,13 @@ Desplazamiento automático.</li>
 <tr><th>Tecla</th><th>Acción</th></tr>
 <tr><td>V / H</td><td>Seleccionar / Mano</td></tr>
 <tr><td>Barra espaciadora (mantenida) y arrastrar</td><td>Mover la página, con cualquier herramienta</td></tr>
-<tr><td>Ctrl+E</td><td>Editar texto (clic: seleccionar el párrafo; doble clic: editarlo; Alt+doble clic: una línea)</td></tr>
+<tr><td>Ctrl+E</td><td>Editar texto (clic: seleccionar el párrafo; doble clic: editarlo; Alt+doble clic: una línea; clic en un lugar vacío: texto nuevo)</td></tr>
 <tr><td>Ctrl+B / Ctrl+I / Ctrl+U (al editar texto)</td><td>Negrita / Cursiva / Subrayado de las palabras seleccionadas</td></tr>
 <tr><td>Ctrl+] / Ctrl+[ (al editar texto)</td><td>Texto más grande / más pequeño (las palabras seleccionadas, de un punto en un punto)</td></tr>
 <tr><td>Ctrl+B (cuando no edita texto)</td><td>Agregar marcador en la vista actual</td></tr>
 <tr><td>Ctrl+P</td><td>Imprimir (con vista previa)</td></tr>
 <tr><td>Ctrl+N</td><td>Nuevo PDF (página en blanco)</td></tr>
 <tr><td>Ctrl+W (o Ctrl+F4)</td><td>Cerrar pestaña (pregunta antes si tiene cambios sin guardar)</td></tr>
-<tr><td>Shift+T</td><td>Agregar texto (escrito en la página)</td></tr>
 <tr><td>Ctrl+K</td><td>Preferencias</td></tr>
 <tr><td>Ctrl+;</td><td>Fecha (la fecha de hoy donde hace clic)</td></tr>
 <tr><td>Shift+O</td><td>Editar objetos (las imágenes y formas propias de la página)</td></tr>

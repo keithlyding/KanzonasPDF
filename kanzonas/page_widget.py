@@ -1908,8 +1908,12 @@ class PageWidget(QWidget):
         selects the text under it as one piece (its paragraph, or all Add text wrote in one
         go), a press and drag moves it, and Copy, Cut, Paste, Duplicate and Delete work on it
         as with Edit objects; a double-click types in it (mouseDoubleClickEvent). A press off
-        text clears the selection and drags a box selecting the text inside it."""
+        text clears the selection and drags a box selecting the text inside it; a click there
+        (no drag) types new text at that spot, as Add text did (the owner, 8 Dec 2026: "it's a
+        pain going back and forth between add text and edit text"), unless it only clears a
+        selection."""
         v = self.view
+        had = bool(v.obj_sel) or v._inline is not None
         item = v.object_at(self.index, pdf)
         if item is not None and item["kind"] != "text":
             item = None         # (a picture, a shape, or a group holding the text: not here)
@@ -1921,7 +1925,7 @@ class PageWidget(QWidget):
             if not ctrl_held(e):
                 v.clear_object_selection()
             self._obj_edit = {"mode": "box", "start": pos, "now": None, "preview": None,
-                              "add": ctrl_held(e)}
+                              "add": ctrl_held(e), "had": had}
             self.update()
             return
         if ctrl_held(e):
@@ -2230,6 +2234,8 @@ class PageWidget(QWidget):
         self.update()
         if ed["mode"] == "box":
             if ed.get("now") is None:
+                if self.view.tool == "edittext" and not ed.get("add") and not ed.get("had"):
+                    self.view.add_text_at(self.index, self.to_pdf(ed["start"]))
                 return
             q = QRectF(ed["start"], pos).normalized()
             box = pymupdf.Rect(self.to_pdf(q.topLeft()), self.to_pdf(q.bottomRight())).normalize()
@@ -3547,7 +3553,13 @@ class PageWidget(QWidget):
         cad_select.cancel(self.view)        # (a double-click selects a word: no box after it)
         if self.view.tool == "edittext" and e.button() == Qt.LeftButton:
             # (a click selects the text, a double-click types in it: Alt+double-click, the
-            # line only)
+            # line only; off text, new text there, as a click: its second press closed the
+            # empty box the first click opened)
+            pdf = self.to_pdf(e.position())
+            if self.view.text_line_rect(self.index, pdf) is None:
+                self._obj_edit = None
+                self.view.add_text_at(self.index, pdf)
+                return
             self._obj_edit = None
             self.view.clear_object_selection()
             self.view.edit_text_at(self.index, self.to_pdf(e.position()),
