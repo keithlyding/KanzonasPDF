@@ -1368,22 +1368,21 @@ def fits_text(model):
     return model["kind"] in FIT_KINDS and bool(model["props"].get("fit"))
 
 
-def fitted_rect(page, model, pad=None):
-    """The box (model "rect") a text box or callout needs to show all of its text at its
-    width, as MuPDF lays it out (issue #90, as Bluebeam's callouts grow with their text):
-    the side its text starts from stays, the far one moves (the box's bottom, as shown, for
-    level text). Worked out by laying the text out in a scratch copy, a box as wide and very
-    tall, and reading where its letters went (about 2 ms). The box as it is when it has no
-    text or isn't as wide as one letter."""
+def _laid_out(page, model):
+    """(r, rr, tb, along_y, pad) for a text box or callout's text laid out as MuPDF lays it
+    out: r its box, rr that box in a scratch page made very long along its lines' stacking
+    (so all the text fits), tb the box of its letters there, along_y whether its lines stack
+    down the box (level text) or across it, pad its border and margin. None when it has no
+    text or isn't as wide as one letter. About 2 ms."""
     r = pymupdf.Rect(model["rect"])
     p = model["props"]
     text = model.get("text") or ""
     if not text.strip():
-        return r
+        return None
     t = (page.rotation + quarter(p)) % 360
     along_y = t in (0, 180)             # (the lines stack down the box, or across it)
     if (r.width if along_y else r.height) < 4:
-        return r
+        return None
     size = float(p.get("fontsize", 11) or 11)
     bw = float(p.get("width", 1) or 0) if to_rgb(p.get("stroke")) is not None else 0.0
     font = COMMENT_FONTS.get(p.get("font"), "helv") if model["kind"] == "textbox" else "helv"
@@ -1410,15 +1409,81 @@ def fitted_rect(page, model, pad=None):
     finally:
         d.close()
     if tb.is_empty:
-        return r
-    pad = bw + 3.0 if pad is None else pad
+        return None
+    return r, rr, tb, along_y, bw + 3.0
+
+
+def fitted_rect(page, model, pad=None, tight=False):
+    """The box (model "rect") a text box or callout needs to show all of its text at its
+    width, as MuPDF lays it out (issue #90, as Bluebeam's callouts grow with their text):
+    the side its text starts from stays, the far one moves (the box's bottom, as shown, for
+    level text). With tight, also as narrow as its longest line (Fit box to text): the lines
+    break where they did. The box as it is when it has no text or isn't as wide as one
+    letter."""
+    got = _laid_out(page, model)
+    if got is None:
+        return pymupdf.Rect(model["rect"])
+    r, rr, tb, along_y, own = got
+    pad = own if pad is None else pad
     if along_y:
         if tb.y0 - rr.y0 <= rr.y1 - tb.y1:          # (from the top down)
-            return pymupdf.Rect(r.x0, r.y0, r.x1, r.y0 + (tb.y1 - rr.y0) + pad)
-        return pymupdf.Rect(r.x0, r.y1 - (rr.y1 - tb.y0) - pad, r.x1, r.y1)
+            out = pymupdf.Rect(r.x0, r.y0, r.x1, r.y0 + (tb.y1 - rr.y0) + pad)
+        else:
+            out = pymupdf.Rect(r.x0, r.y1 - (rr.y1 - tb.y0) - pad, r.x1, r.y1)
+        if tight:
+            # its lines start from one side (left, or right turned upside down), as far in
+            # as the margin it keeps on the other: a point more, so none breaks again
+            if tb.x0 - rr.x0 <= rr.x1 - tb.x1:
+                out.x1 = min(r.x1, tb.x1 - rr.x0 + (tb.x0 - rr.x0) + 1 + r.x0)
+            else:
+                out.x0 = max(r.x0, r.x1 - (rr.x1 - tb.x0) - (rr.x1 - tb.x1) - 1)
+        return out
     if tb.x0 - rr.x0 <= rr.x1 - tb.x1:
-        return pymupdf.Rect(r.x0, r.y0, r.x0 + (tb.x1 - rr.x0) + pad, r.y1)
-    return pymupdf.Rect(r.x1 - (rr.x1 - tb.x0) - pad, r.y0, r.x1, r.y1)
+        out = pymupdf.Rect(r.x0, r.y0, r.x0 + (tb.x1 - rr.x0) + pad, r.y1)
+    else:
+        out = pymupdf.Rect(r.x1 - (rr.x1 - tb.x0) - pad, r.y0, r.x1, r.y1)
+    if tight:
+        if tb.y0 - rr.y0 <= rr.y1 - tb.y1:
+            out.y1 = min(r.y1, tb.y1 - rr.y0 + (tb.y0 - rr.y0) + 1 + r.y0)
+        else:
+            out.y0 = max(r.y0, r.y1 - (rr.y1 - tb.y0) - (rr.y1 - tb.y1) - 1)
+    return out
+
+
+def text_fitted_to_box(page, model):
+    """model with its font size the largest at which all its text shows in its box as it is
+    (Fit text to box), to a tenth of a point, between 1 and 400 points; model itself when it
+    has no text."""
+    if not (model.get("text") or "").strip():
+        return model
+    r = pymupdf.Rect(model["rect"])
+
+    def fits(size):
+        m = copy(model)
+        m["props"]["fontsize"] = size
+        got = _laid_out(page, m)
+        if got is None:
+            return True
+        _r, rr, tb, along_y, pad = got
+        if along_y:
+            # every line inside the box across (a word longer than it runs past), and all
+            # of them down it
+            return tb.width + 2 * (tb.x0 - rr.x0 if tb.x0 - rr.x0 <= rr.x1 - tb.x1
+                                   else rr.x1 - tb.x1) <= rr.width + 0.01 and \
+                fitted_rect(page, m).height <= r.height + 0.01
+        return tb.height + 2 * (tb.y0 - rr.y0 if tb.y0 - rr.y0 <= rr.y1 - tb.y1
+                                else rr.y1 - tb.y1) <= rr.height + 0.01 and \
+            fitted_rect(page, m).width <= r.width + 0.01
+    lo, hi = 1.0, 400.0
+    if not fits(lo):
+        lo = hi = 1.0
+    while hi - lo > 0.1:
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if fits(mid) else (lo, mid)
+    m = copy(model)
+    m["props"]["fontsize"] = round(int(lo * 10) / 10, 1)
+    m["props"]["fit"] = False           # (the box stays: the text follows it)
+    return m
 
 
 def fitted(page, model):

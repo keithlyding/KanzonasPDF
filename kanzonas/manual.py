@@ -912,10 +912,16 @@ draws the callout anew from its settings shows the first leader only.</li>
 <li><b>Text boxes and callouts fit their text:</b> the box keeps its width and is as tall as its
 text, wrapped in it, when it's made, when its text or font size changes and when you drag its
 side to make it wider or narrower. Drag its top or bottom (or a corner) to give it a height of
-your own: it then keeps that box. <b>Fit to text</b> (right-click) makes one as tall as its
-text again, and one made before this version, or by another program, follow its text from then
-on. It's the <b>Fit the box to its text</b> box in Properties, part of the tool's style (Set as
-Default keeps it), on at first.</li>
+your own: it then keeps that box. <b>Fit box to text</b> (right-click) shrinks or grows the box
+around its text: as tall as its text and as narrow as its longest line (the lines break where
+they did), and makes one made before this version, or by another program, follow its text from
+then on. <b>Fit text to box</b> (right-click) does the opposite: the box stays as it is and the
+text becomes as large as fits in it (its font size, to a tenth of a point). It's the <b>Fit the
+box to its text</b> box in Properties, part of the tool's style (Set as Default keeps it), on at
+first.</li>
+<li><b>Editing a text box's or callout's text:</b> double-click it with Select, or click it with
+the Text box or Callout tool (still picked after you draw one; a drag moves it): its text opens
+to change, and a box that fits its text follows it.</li>
 <li><b>Numbered dot</b> (B): each click places a dot with the next number (1, 2, 3...), to mark
 points in order, such as elevation points on a floor plan (to count items by group, with totals,
 use Count, below). While you place them, Properties shows the tool's settings, so a change there

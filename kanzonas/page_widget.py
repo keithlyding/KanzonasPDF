@@ -2476,8 +2476,10 @@ class PageWidget(QWidget):
                 # (drawing.py: shapes and lines drawn into the page, on its drawing layer)
                 menu.addAction(win.a_to_drawing)
             if v.can_fit_to_text():
-                # (issue #90) the box as tall as its text, and following it from then on
-                menu.addAction(tr("Fit to text"), v.fit_selected_to_text)
+                # (issue #90) the box around its text, and as tall as it from then on; or
+                # the text as large as fits in the box
+                menu.addAction(tr("Fit box to text"), v.fit_selected_to_text)
+                menu.addAction(tr("Fit text to box"), v.fit_selected_text_to_box)
             if not v.read_only and any(m["kind"] == "m_count" for _x, m in v.selected_models()):
                 # (issue #107) its group numbered 1, 2, 3... again, with no gaps
                 menu.addAction(tr("Renumber group"), v.renumber_selected_counts)
@@ -3482,7 +3484,7 @@ class PageWidget(QWidget):
             if A.fits_text(preview) and ed["mode"] in box_handles(QRectF()):
                 # a text box or callout resized (issue #90): a new width, its height
                 # follows the text; its height changed by hand, it keeps that box (and
-                # stops following its text: Right-click > Fit to text turns it on again)
+                # stops following its text: Right-click > Fit box to text turns it on again)
                 across = A.quarter(preview["props"]) in (90, 270)
                 sides = "lr" if across else "tb"
                 if any(c in sides for c in ed["mode"]):
@@ -3491,6 +3493,12 @@ class PageWidget(QWidget):
                 else:
                     preview = A.fitted(self.view.doc[self.index], preview)
             self.view.commit_model(self.index, self.view.selection[1], preview)
+        elif ed["mode"] == "move" and self.view.tool in ("textbox", "callout") and \
+                ed["model"]["kind"] in A.FIT_KINDS and self.view.selection is not None:
+            # a click (no drag) with the Text box or Callout tool on one edits its text (the
+            # owner, 8 Dec 2026: with the tool still picked after drawing one, a double-click
+            # on it made another box over it); a drag moves it
+            self.view.edit_annot_text(self.index, self.view.selection[1])
 
     def _text_release(self, e, pos):
         """The end of selecting (or marking up) text from the press (in CAD mode, the click

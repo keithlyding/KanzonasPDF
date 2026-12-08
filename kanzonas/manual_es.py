@@ -889,10 +889,16 @@ uno que vuelva a dibujar la llamada a partir de sus ajustes muestra solo la prim
 <li><b>Los cuadros de texto y las llamadas se ajustan a su texto:</b> el cuadro mantiene su ancho y es tan alto como
 su texto, que se ajusta dentro, al crearlo, al cambiar su texto o el tamaño de fuente y al arrastrar su lado para
 hacerlo más ancho o más angosto. Arrastre su borde superior o inferior (o una esquina) para darle una altura propia:
-entonces conserva ese cuadro. <b>Ajustar al texto</b> (botón derecho) vuelve a hacerlo tan alto como su texto, y hace
-que uno creado antes de esta versión, o con otro programa, siga a su texto desde entonces. Es la casilla
+entonces conserva ese cuadro. <b>Ajustar cuadro al texto</b> (botón derecho) agranda o achica el cuadro alrededor de su
+texto: tan alto como su texto y tan angosto como su línea más larga (las líneas se cortan donde se cortaban), y hace
+que uno creado antes de esta versión, o con otro programa, siga a su texto desde entonces. <b>Ajustar texto al
+cuadro</b> (botón derecho) hace lo contrario: el cuadro queda como está y el texto se hace tan grande como quepa en él
+(su tamaño de fuente, a la décima de punto). Es la casilla
 <b>Ajustar el cuadro a su texto</b> de Propiedades, parte del estilo de la herramienta (Establecer como
 predeterminado la guarda), activada al principio.</li>
+<li><b>Editar el texto de un cuadro de texto o una llamada:</b> haga doble clic en él con Seleccionar, o clic con la
+herramienta Cuadro de texto o Llamada (que sigue elegida después de dibujar uno; arrastrarlo lo mueve): su texto se
+abre para cambiarlo, y un cuadro ajustado a su texto lo sigue.</li>
 <li><b>Punto numerado</b> (B): cada clic coloca un punto con el número siguiente (1, 2, 3...), para
 marcar puntos en orden, por ejemplo cotas en un plano (para contar elementos por grupo, con
 totales, use Conteo, más abajo). Mientras los coloca, Propiedades muestra los ajustes de la

@@ -11428,8 +11428,8 @@ msgstr "Adatta il riquadro al testo"
 msgid "The box grows or shrinks to its text as you type or change the font size; its width stays, and the text wraps in it. Changing its height by hand turns this off."
 msgstr "Il riquadro si allarga o si riduce con il testo mentre scrivi o cambi la dimensione del carattere; la larghezza resta e il testo va a capo al suo interno. Cambiare l'altezza a mano disattiva questa opzione."
 
-msgid "Fit to text"
-msgstr "Adatta al testo"
+msgid "Fit box to text"
+msgstr "Adatta riquadro al testo"
 
 msgid "Fitted to the text (Ctrl+Z undoes it)"
 msgstr "Adattato al testo (Ctrl+Z annulla)"
@@ -12277,3 +12277,9 @@ msgstr "Questo campo è già firmato. Sostituire la firma?"
 
 msgid "This field already has initials. Replace them?"
 msgstr "Questo campo ha già una sigla. Sostituirla?"
+
+msgid "Fit text to box"
+msgstr "Adatta testo al riquadro"
+
+msgid "Text sized to fill the box (Ctrl+Z undoes it)"
+msgstr "Testo ridimensionato per riempire il riquadro (Ctrl+Z lo annulla)"

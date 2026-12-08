@@ -896,10 +896,16 @@ uno che ridisegna il richiamo dalle sue impostazioni mostra solo la prima.</li>
 <li><b>Le caselle di testo e i richiami si adattano al testo:</b> il riquadro mantiene la larghezza ed è alto
 quanto il suo testo, che va a capo al suo interno, quando lo crei, quando cambi il testo o la dimensione del
 carattere e quando trascini un suo lato per allargarlo o restringerlo. Trascina il bordo superiore o inferiore
-(o un angolo) per dargli un'altezza tua: da quel momento mantiene quel riquadro. <b>Adatta al testo</b> (clic
-destro) lo rende di nuovo alto quanto il suo testo, e fa sì che uno creato prima di questa versione, o con un
-altro programma, segua il suo testo da allora in poi. È la casella <b>Adatta il riquadro al testo</b> in
-Proprietà, parte dello stile dello strumento (Imposta come predefinito la conserva), attiva all'inizio.</li>
+(o un angolo) per dargli un'altezza tua: da quel momento mantiene quel riquadro. <b>Adatta riquadro al testo</b>
+(clic destro) allarga o restringe il riquadro attorno al testo: alto quanto il testo e stretto quanto la sua riga
+più lunga (le righe vanno a capo dove andavano), e fa sì che uno creato prima di questa versione, o con un altro
+programma, segua il suo testo da allora in poi. <b>Adatta testo al riquadro</b> (clic destro) fa il contrario: il
+riquadro resta com'è e il testo diventa grande quanto ci sta (la dimensione del carattere, al decimo di punto). È
+la casella <b>Adatta il riquadro al testo</b> in Proprietà, parte dello stile dello strumento (Imposta come
+predefinito la conserva), attiva all'inizio.</li>
+<li><b>Modificare il testo di una casella di testo o di un richiamo:</b> doppio clic con Seleziona, oppure un clic
+con lo strumento Casella di testo o Richiamo (che resta scelto dopo averne disegnato uno; trascinarlo lo
+sposta): il testo si apre per cambiarlo, e un riquadro adattato al testo lo segue.</li>
 <li><b>Punto numerato</b> (B): ogni clic mette un punto con il numero successivo (1, 2, 3...), per
 segnare punti in ordine, ad esempio quote su una pianta (per contare elementi per gruppo, con i
 totali, usa Conteggio, più avanti). Mentre li metti, Proprietà mostra le impostazioni dello
