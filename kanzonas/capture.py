@@ -1,135 +1,186 @@
-"""Capture area: the area is kept as what it is and pasted into the page itself as that. Lines
-and text stay lines and text (PDF drawing, sharp at any zoom and in print); a picture in it
-keeps only its pixels in the box, at its own resolution; a scanned sheet (a picture under the
-whole area) is taken as a picture of the area at the scan's resolution, with the markups on
-it still drawing. A picture of the area is also put on the clipboard for other programs."""
+"""Capture area: the area is kept as what it is and pasted into the page itself as that: lines,
+shapes and text stay lines, shapes and text (PDF drawing, sharp at any zoom and in print, an
+OCR layer over a scan included), pictures stay the pictures they are, in the same stacking
+order. A capture copies the pictures whole, as they are in the file, without decoding them (a
+600 dpi scan took most of a second to decode): pasted into the same document, the paste uses
+the very picture already in it (share: stored once, drawn from one copy); into another
+document, each is first cut to its pixels in the area (cut), so the rest of a scan isn't
+hidden in that file. A picture of the area is offered to other programs, drawn only when one
+asks for it (picture)."""
+
+import hashlib
+import re
 
 import pymupdf
 
 from . import pdfcoords
 
-PICTURE_DPI = 600               # (at most: a scan's own resolution when lower)
-PICTURE_PIXELS = 60_000_000
-
 
 def snapshot(page, area):
     """One-page PDF (bytes) of `page` as displayed in `area` (a displayed-page rect), markups
-    included, and the PDF-space box of the area on it."""
-    data, box, _shown = take(page, area)
+    included, and the PDF-space box of the area on it. Its pictures are whole: cut() before
+    putting it into another document."""
+    data, box, _opaque = _drawing(page, area)
     return data, box
 
 
 def take(page, area):
-    """snapshot() and, when it drew one on the way (a scan with no markup in the area), a
-    QImage of the area as shown, for other programs (else None: drawing the area again
-    costs as much as the capture, every picture in it decoded once more)."""
-    area = pymupdf.Rect(area) & page.rect
-    scan = _scan_under(page, area)
-    if scan is not None:
-        return _on_scan(page, area, *scan)
-    return _drawing(page, area) + (None,)
-
-
-def _scan_under(page, area):
-    """(dots per inch across and down, gray, grid) of a picture drawn under the whole area (a
-    scanned sheet), or None. grid is the unrotated box of its pixels and their count across
-    and down when it's drawn upright (they can be lined up with), else None."""
-    want = area * page.derotation_matrix        # (get_image_info's boxes are unrotated)
-    best = None
-    for info in page.get_image_info():
-        r = pymupdf.Rect(info["bbox"])
-        if r.is_empty or not r.contains(want):
-            continue
-        dpi = 72 * (info["width"] * info["height"] / abs(r)) ** 0.5
-        if best is None or dpi > best[0]:
-            best = (dpi, info)
-    if best is None:
-        return None
-    info = best[1]
-    a, b, c, d = info["transform"][:4]
-    r = pymupdf.Rect(info["bbox"])
-    upright = abs(b) < 1e-6 and abs(c) < 1e-6 and a > 0 and d > 0
-    across, down = info["width"] / r.width * 72, info["height"] / r.height * 72
-    if page.rotation % 180:
-        across, down = down, across             # (as displayed)
-    gray = info.get("colorspace") == 1
-    return (across, down), gray, (r, info["width"], info["height"]) if upright else None
-
-
-def _on_scan(page, area, dpi, gray, grid):
-    """snapshot() on a scanned sheet: the page's own content in the area as one picture at
-    dpi (dots across and down; fewer when more than PICTURE_DPI or too many pixels), the
-    markups over it kept as drawing. A capture taking in earlier pasted captures is the
-    picture of what shows, so they don't pile up inside each other. With grid
-    (_scan_under), at the scan's own resolution, the picture's edges are on the scan's pixel
-    edges: its pixels come out exactly, not smoothed across two."""
-    from .render_layers import sync_transparency
-    sx, sy = dpi
-    cap = min(PICTURE_DPI, 72 * (PICTURE_PIXELS / max(1.0, area.width * area.height)) ** 0.5)
-    shot = area
-    if grid is not None and max(sx, sy) <= cap:
-        r, w, h = grid
-        u = area * page.derotation_matrix
-        kx, ky = r.width / w, r.height / h
-        snap = pymupdf.Rect(r.x0 + int((u.x0 - r.x0) / kx + 1e-6) * kx,
-                            r.y0 + int((u.y0 - r.y0) / ky + 1e-6) * ky,
-                            r.x0 + -int(-(u.x1 - r.x0) / kx + 1e-6) * kx,
-                            r.y0 + -int(-(u.y1 - r.y0) / ky + 1e-6) * ky)
-        shot = (snap * page.rotation_matrix).normalize() & page.rect
-    else:
-        sx, sy = min(sx, cap), min(sy, cap)
-    sync_transparency(page)             # (drawn as a page opened afresh: see there)
-    # half a pixel more around: MuPDF rounds the clip to whole pixels, and one short would
-    # leave the picture smaller than the area, stretched when pasted
-    hx, hy = 36 / sx, 36 / sy
-    shot = pymupdf.Rect(shot.x0 - hx, shot.y0 - hy, shot.x1 + hx, shot.y1 + hy) & page.rect
-    want = area * page.derotation_matrix
-    marked = any(a.rect.intersects(want) for a in page.annots())
-    pix = page.get_pixmap(matrix=pymupdf.Matrix(sx / 72, sy / 72), clip=shot, annots=False,
-                          alpha=False)
-    shot = pymupdf.Rect(pix.irect) * pymupdf.Matrix(72 / sx, 72 / sy)   # (where its pixels are)
-    picture = _jpeg(pix, gray)
-    if marked:
-        return _markups_over(page, area, shot, picture) + (None,)
-    shown = _qimage(pix).copy(*(round(v) for v in (
-        (area.x0 - shot.x0) * sx / 72, (area.y0 - shot.y0) * sy / 72,
-        area.width * sx / 72, area.height * sy / 72)))
-    out = pymupdf.open()
-    try:
-        pg = out.new_page(width=shot.width, height=shot.height)
-        pg.insert_image(pg.rect, stream=picture)
-        # the area on it, in PDF space (y up)
-        box = [area.x0 - shot.x0, shot.y1 - area.y1, area.x1 - shot.x0, shot.y1 - area.y0]
-        return out.tobytes(garbage=3, deflate=True), box, shown
-    finally:
-        out.close()
-
-
-def _markups_over(page, area, shot, picture):
-    """snapshot() of the markups in `area` as drawing over `picture` (JPEG bytes) of the page
-    at `shot` (both displayed-page rects)."""
+    """snapshot(), {fingerprint: xref} of the pictures and pasted captures it holds as they
+    are in page's document (for share()), and whether a picture without see-through parts
+    covers all of it (a scan: what was under it where it's pasted can't show)."""
+    data, box, opaque = _drawing(page, area)
     doc = page.parent
-    tmp = pymupdf.open()
+    memo = {}
+    known = {}
+    for x in {it[0] for it in page.get_images(full=True)} | _pasted_forms(doc, page.xref):
+        try:
+            known[_fingerprint(doc, x, memo)] = x
+        except Exception:
+            continue                    # (not one we can read: copied as it is)
+    return data, box, known, opaque
+
+
+REF = re.compile(r"(\d+) 0 R")
+PACKING = re.compile(r"/(Length|Filter|DecodeParms)\s*(/\w+|\[[^\]]*\]|<<[^>]*>>|\d+( 0 R)?)")
+NAMED = re.compile(r"/([^\s/<>\[\]()]+)\s*(\d+) 0 R")
+
+
+def _fingerprint(doc, xref, memo):
+    """An object's dictionary and stream (as stored), with each object it refers to by its
+    own fingerprint (not its number): two objects with one fingerprint draw alike, in any
+    document."""
+    if xref in memo:
+        return memo[xref]
+    memo[xref] = "loop"                 # (an object reached again inside itself)
+    h = hashlib.blake2b(digest_size=20)
+    text = doc.xref_object(xref, compressed=True)
+    picture = doc.xref_get_key(xref, "Subtype")[1] == "/Image"
+    if doc.xref_is_stream(xref) and not picture:
+        # (by what it holds: saving a snapshot packs a stream stored unpacked, a color
+        # profile say; a picture by its bytes as stored, which nothing repacks)
+        text = PACKING.sub("", text)
+    h.update(REF.sub(lambda m: "<%s>" % _fingerprint(doc, int(m.group(1)), memo), text)
+             .encode())
+    if doc.xref_is_stream(xref):
+        h.update((doc.xref_stream_raw(xref) if picture else doc.xref_stream(xref)) or b"")
+    memo[xref] = h.hexdigest()
+    return memo[xref]
+
+
+def _pasted_forms(doc, xref, seen=None):
+    """The pasted captures (Form XObjects marked by place()) drawn by page or form xref, at
+    any depth."""
+    seen = set() if seen is None else seen
+    out = set()
+    holder, path = _xobjects(doc, xref)
+    if holder is None:
+        return out
+    for _name, ref in NAMED.findall(doc.xref_get_key(holder, path)[1] if path else
+                                    doc.xref_object(holder, compressed=True)):
+        ref = int(ref)
+        if ref in seen or doc.xref_get_key(ref, "Subtype")[1] != "/Form":
+            continue
+        seen.add(ref)
+        if doc.xref_get_key(ref, "KZCapture")[0] != "null":
+            out.add(ref)
+        out |= _pasted_forms(doc, ref, seen)
+    return out
+
+
+def share(doc, form, known):
+    """After place() into the document the capture was taken from: the pictures and earlier
+    pasted captures the paste copied into it (inside Form XObject `form`) are pointed at the
+    ones already there that they're copies of (`known`, from take(), each checked to be
+    unchanged), so the paste stores and draws no second copy of a scan, and captures of
+    captures don't nest copies of copies. The copies are left unused (Save leaves them
+    out)."""
+    if not known:
+        return
+    memo = {}
+    seen = set()
+    todo = [form]
+    while todo:
+        x = todo.pop()
+        if x in seen:
+            continue
+        seen.add(x)
+        holder, path = _xobjects(doc, x)
+        if holder is None:
+            continue
+        for name, ref in NAMED.findall(doc.xref_get_key(holder, path)[1] if path else
+                                       doc.xref_object(holder, compressed=True)):
+            ref = int(ref)
+            kind = doc.xref_get_key(ref, "Subtype")[1]
+            if kind not in ("/Form", "/Image"):
+                continue
+            orig = known.get(_fingerprint(doc, ref, memo))
+            if orig is not None and orig != ref and _fingerprint(doc, orig, memo) in known:
+                doc.xref_set_key(holder, (path + "/" if path else "") + name, f"{orig} 0 R")
+            elif kind == "/Form":
+                todo.append(ref)
+
+
+def _xobjects(doc, xref):
+    """(xref, key path) of page or Form xref's /XObject dictionary: "Resources/XObject" on
+    it, or the path on the indirect object holding it. (None, None) when it has none."""
+    res = doc.xref_get_key(xref, "Resources")
+    if res[0] == "xref":
+        xref, path = int(res[1].split()[0]), "XObject"
+    elif res[0] == "dict":
+        path = "Resources/XObject"
+    else:
+        return None, None
+    xo = doc.xref_get_key(xref, path)
+    if xo[0] == "xref":
+        return int(xo[1].split()[0]), ""
+    return (xref, path) if xo[0] == "dict" else (None, None)
+
+
+def _put_xobject(doc, page_xref, name, xref):
+    """Add /name xref to the page's /XObject resources (made when it has none)."""
+    holder, path = _xobjects(doc, page_xref)
+    if holder is None:
+        res = doc.xref_get_key(page_xref, "Resources")
+        if res[0] == "xref":
+            holder, path = int(res[1].split()[0]), "XObject"
+        else:
+            if res[0] != "dict":
+                doc.xref_set_key(page_xref, "Resources", "<<>>")
+            holder, path = page_xref, "Resources/XObject"
+        doc.xref_set_key(holder, path, "<<>>")
+    doc.xref_set_key(holder, (path + "/" if path else "") + name, f"{xref} 0 R")
+
+
+def cut(data, box):
+    """The snapshot with each picture cut to its pixels in box (and a few around), for another
+    document: it shows the same, without the rest of a scanned sheet in that file."""
+    tmp = pymupdf.open("pdf", data)
     try:
-        tmp.insert_pdf(doc, from_page=page.number, to_page=page.number, annots=True,
-                       widgets=True)
         tp = tmp[0]
-        _add_group_members(page, tp, area)
-        _drop_markups_outside(tp, area)
-        # the page's own content is in the picture: only its markups are kept as drawing
-        empty = tmp.get_new_xref()
-        tmp.update_object(empty, "<<>>")
-        tmp.update_stream(empty, b"")
-        tp.set_contents(empty)
-        tmp.xref_set_key(tp.xref, "Resources", "<<>>")
-        tmp.bake()
+        h = tp.rect.height
+        x0, y0, x1, y1 = box
+        keep = pymupdf.Rect(x0, h - y1, x1, h - y0) & tp.rect
+        if not tp.get_images(full=True):
+            return data
+        whole = _crop_pictures(tp, keep)
+        if whole:
+            _remove_outside(tp, keep, True, text=False)
+        return tmp.tobytes(garbage=3, deflate=True)
+    finally:
+        tmp.close()
+
+
+def picture(data, box, dpi):
+    """QImage of the snapshot's area at dpi (for other programs: drawn when one asks)."""
+    from PySide6.QtGui import QImage
+    tmp = pymupdf.open("pdf", data)
+    try:
         tp = tmp[0]
-        _upright(tp)
-        tp = tmp[0]
-        tp.insert_image(shot, stream=picture, overlay=False)
-        _remove_outside(tp, area & tp.rect, False)
-        box = (area * pdfcoords.to_pdf(tp)).normalize()
-        return tmp.tobytes(garbage=3, deflate=True), list(box)
+        h = tp.rect.height
+        x0, y0, x1, y1 = box
+        pix = tp.get_pixmap(clip=pymupdf.Rect(x0, h - y1, x1, h - y0), dpi=dpi, alpha=False)
+        return QImage(pix.samples_mv, pix.width, pix.height, pix.stride,
+                      QImage.Format.Format_RGB888).copy()
     finally:
         tmp.close()
 
@@ -168,13 +219,17 @@ def _drawing(page, area):
         _add_group_members(page, tmp[0], area)
         _drop_markups_outside(tmp[0], area)
         tmp.bake()                       # markups and form fields become page drawing
-        _upright(tmp[0])                 # the page now shows as displayed, unrotated
+        m = _upright(tmp[0])             # the page now shows as displayed, unrotated
         tp = tmp[0]
         keep = area & tp.rect
-        whole = _crop_pictures(tp, keep)
-        _remove_outside(tp, keep, whole)
         box = (area * pdfcoords.to_pdf(tp)).normalize()
-        return tmp.tobytes(garbage=3, deflate=True), list(box)
+        held = _hold_pastes(tp, m, box)
+        # (the pictures stay whole, not decoded: share() or cut() when it's pasted)
+        _remove_outside(tp, keep, False)
+        _put_back(tmp[0], held)
+        tp = tmp[0]
+        opaque = _covered_by_picture(tp, keep)
+        return tmp.tobytes(garbage=3, deflate=True), list(box), opaque
     finally:
         tmp.close()
 
@@ -221,6 +276,137 @@ def _upright(page):
     doc.xref_set_key(page.xref, "MediaBox", box)
     doc.xref_set_key(page.xref, "CropBox", box)
     page.set_rotation(0)
+    return m
+
+
+PASTE_DO = re.compile(rb"q\s+(?:((?:[-+.\deE]+\s+){6})cm\s+)?/([^\s/\[\]<>()]+)\s+Do\s+Q")
+
+
+def _hold_pastes(page, m, box):
+    """Take the captures pasted on the page (place()) out of its drawing before the rest of
+    it is trimmed to the box: trimming rewrites every drawing group it passes through, so a
+    capture taking in earlier pasted captures held fresh copies of them, and of the ones
+    inside them, twice as many each time. Each one that shows in the box stays where it was
+    in the drawing as a marker (_put_back puts it back as it is: share() then finds it is
+    the one already in the document); one outside the box, or wholly under a later pasted
+    scan (an opaque capture), is left out. m: the matrix _upright put first; box: the area
+    in PDF space. Returns {marker: xref}."""
+    doc = page.parent
+    holder, path = _xobjects(doc, page.xref)
+    contents = page.get_contents()
+    if holder is None or len(contents) != 1:
+        return {}
+    names = {}
+    for name, ref in NAMED.findall(doc.xref_get_key(holder, path)[1] if path else
+                                   doc.xref_object(holder, compressed=True)):
+        ref = int(ref)
+        mark = doc.xref_get_key(ref, "KZCapture")
+        if mark[0] != "null" and doc.xref_get_key(ref, "Subtype")[1] == "/Form":
+            names[name.encode()] = (ref, mark[1] == "/Opaque")
+    if not names:
+        return {}
+    data = doc.xref_stream(contents[0])
+    found = []
+    for hit in PASTE_DO.finditer(data):
+        got = names.get(hit.group(2))
+        if got is None:
+            continue
+        ref, opaque = got
+        r = _form_box(doc, ref)
+        if hit.group(1):
+            r = r * pymupdf.Matrix(*(float(v) for v in hit.group(1).split()))
+        found.append((hit, ref, opaque, r * m))
+    if not found:
+        return {}
+    held = {}
+    out = []
+    end = 0
+    for k, (hit, ref, opaque, r) in enumerate(found):
+        seen = r & box
+        later = [q + (0.5, 0.5, -0.5, -0.5) for _h, _x, o, q in found[k + 1:] if o]
+        out.append(data[end:hit.start()])
+        end = hit.end()
+        if seen.is_empty or _covered(seen, later):
+            continue                    # (doesn't show in the box)
+        marker = b"KZPaste%d" % len(held)
+        g, a, b = hit.group(0), hit.start(2) - hit.start(), hit.end(2) - hit.start()
+        held[marker] = (ref, g[:a] + marker + g[b:])
+        out.append(b"/" + marker + b" MP")
+    out.append(data[end:])
+    doc.update_stream(contents[0], b"".join(out))
+    return held
+
+
+def _form_box(doc, xref):
+    """A Form XObject's /BBox as its /Matrix places it."""
+    nums = lambda key, d: [float(v) for v in
+                           re.findall(r"[-+.\deE]+", doc.xref_get_key(xref, key)[1])] or d
+    r = pymupdf.Rect(nums("BBox", [0, 0, 0, 0]))
+    mat = nums("Matrix", [1, 0, 0, 1, 0, 0])
+    return r * pymupdf.Matrix(*mat) if len(mat) == 6 else r
+
+
+def _covered(r, covers):
+    """Whether rect r is wholly under the rects covers."""
+    pieces = [r]
+    for c in covers:
+        nxt = []
+        for p in pieces:
+            i = p & c
+            if i.is_empty:
+                nxt.append(p)
+                continue
+            nxt += [q for q in (pymupdf.Rect(p.x0, p.y0, p.x1, i.y0),
+                                pymupdf.Rect(p.x0, i.y1, p.x1, p.y1),
+                                pymupdf.Rect(p.x0, i.y0, i.x0, i.y1),
+                                pymupdf.Rect(i.x1, i.y0, p.x1, i.y1))
+                    if q.width > 1e-3 and q.height > 1e-3]
+        pieces = nxt
+        if not pieces:
+            return True
+    return False
+
+
+def _put_back(page, held):
+    """The pasted captures _hold_pastes took out, back where their markers are, as they
+    were."""
+    if not held:
+        return
+    doc = page.parent
+    for x in page.get_contents():
+        data = doc.xref_stream(x) or b""
+        if b"KZPaste" not in data:
+            continue
+        for marker, (_ref, use) in held.items():
+            data = data.replace(b"/" + marker + b" MP", b" " + use + b" ")
+        doc.update_stream(x, data)
+    for marker, (ref, _use) in held.items():
+        _put_xobject(doc, page.xref, marker.decode(), ref)
+
+
+def _covered_by_picture(page, keep):
+    """Whether one picture with no see-through parts covers all of keep, and nothing on the
+    page is drawn see-through (then a paste of it hides what's under it)."""
+    doc = page.parent
+    for x in range(1, doc.xref_length()):
+        try:
+            text = doc.xref_object(x, compressed=True)
+        except Exception:
+            continue
+        if re.search(r"/(ca|CA)\s+(0?\.\d|0\b)|/BM\s*/(?!Normal)|/SMask\s*<<", text):
+            return False
+    plain = {}
+    for it in page.get_images(full=True):
+        x = it[0]
+        ok = all(doc.xref_get_key(x, k)[0] == "null"
+                 for k in ("SMask", "Mask", "Decode")) and \
+            doc.xref_get_key(x, "ImageMask")[1] != "true"
+        plain.setdefault((it[2], it[3]), []).append(ok)
+    for info in page.get_image_info():
+        oks = plain.get((info["width"], info["height"]))
+        if oks and all(oks) and pymupdf.Rect(info["bbox"]).contains(keep):
+            return True
+    return False
 
 
 def _crop_pictures(page, keep):
@@ -329,13 +515,13 @@ def _new_picture(doc, pix, jpeg, mask=None):
     return xref
 
 
-def _remove_outside(page, keep, pixels=True):
+def _remove_outside(page, keep, pixels=True, text=True):
     """Delete what lies outside `keep`, so the pasted copy doesn't carry the rest of the page
     hidden in the file: text and image pixels outside, and lines entirely outside. A line
     crossing the edge stays whole (the box clips it from view); so does a character only
     partly inside, which is removed. With pixels False the pictures are left as they are
-    (_crop_pictures cut them all: blanking a pixel's edge would only write one again, a JPEG
-    as a much bigger lossless picture)."""
+    (blanking a pixel's edge would write one again, a JPEG as a much bigger lossless
+    picture). text False: pictures only (the rest went at the capture)."""
     r = page.rect
     strips = [pymupdf.Rect(r.x0, r.y0, r.x1, keep.y0), pymupdf.Rect(r.x0, keep.y1, r.x1, r.y1),
               pymupdf.Rect(r.x0, r.y0, keep.x0, r.y1), pymupdf.Rect(keep.x1, r.y0, r.x1, r.y1)]
@@ -347,22 +533,36 @@ def _remove_outside(page, keep, pixels=True):
     if hit:
         page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_PIXELS if pixels
                               else pymupdf.PDF_REDACT_IMAGE_NONE,
-                              graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,
-                              text=pymupdf.PDF_REDACT_TEXT_REMOVE)
+                              graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED if text
+                              else pymupdf.PDF_REDACT_LINE_ART_NONE,
+                              text=pymupdf.PDF_REDACT_TEXT_REMOVE if text
+                              else pymupdf.PDF_REDACT_TEXT_NONE)
 
 
-def place(page, data, box, rect):
+def place(page, data, box, rect, opaque=False):
     """Paste the snapshot into `page` itself (its content, not a markup), its box filling
-    `rect` (an unrotated page rect), upright as the page is shown."""
+    `rect` (an unrotated page rect), upright as the page is shown. Its drawing group is
+    marked as a pasted capture (/KZCapture: /Opaque when a picture covers all of it, see
+    take()), for the next captures taking it in (_hold_pastes). Returns the xref of the
+    Form XObject it's in (for share())."""
     src = pymupdf.open("pdf", data)
     try:
         h = src[0].rect.height
         x0, y0, x1, y1 = box
         clip = pymupdf.Rect(x0, h - y1, x1, h - y0)     # (the box is in PDF space, y up)
-        page.show_pdf_page(rect, src, 0, clip=clip, keep_proportion=False, overlay=True,
-                           rotate=page.rotation)
+        inner = page.show_pdf_page(rect, src, 0, clip=clip, keep_proportion=False,
+                                   overlay=True, rotate=page.rotation)
     finally:
         src.close()
+    doc = page.parent
+    holder, path = _xobjects(doc, page.xref)
+    if holder is not None:
+        for _name, ref in NAMED.findall(doc.xref_get_key(holder, path)[1] if path else
+                                        doc.xref_object(holder, compressed=True)):
+            ref = int(ref)
+            if ref != inner and f" {inner} 0 R" in " " + doc.xref_object(ref, compressed=True):
+                doc.xref_set_key(ref, "KZCapture", "/Opaque" if opaque else "true")
+    return inner
 
 
 def make_form(doc, data, box):

@@ -892,16 +892,31 @@ class _Canvas(QWidget):
 
 
 def _capture_png(payload):
-    """The PNG of a captured area (Capture area keeps a QImage, Copy picture the PNG)."""
+    """The PNG of a captured area (Capture area draws its picture when it's first wanted,
+    Copy picture keeps the PNG)."""
     if payload.get("png") is None:
         from PySide6.QtCore import QBuffer, QByteArray, QIODevice
         data = QByteArray()
         buf = QBuffer(data)
         buf.open(QIODevice.OpenModeFlag.WriteOnly)
-        payload["image"].save(buf, "PNG")
+        payload["picture"]().save(buf, "PNG")
         buf.close()
         payload["png"] = bytes(data)
     return payload["png"]
+
+
+def _capture_for(doc, payload):
+    """The captured snapshot's PDF bytes for pasting into doc: as taken into the document it
+    was taken from (its pictures whole, shared with that document's own: capture.share);
+    into another one, its pictures cut to the area first (not the rest of a scanned sheet
+    hidden in it), once."""
+    from . import capture
+    src = payload.get("doc")
+    if src is not None and src() is doc:
+        return payload["pdf"]
+    if payload.get("cut") is None:
+        payload["cut"] = capture.cut(payload["pdf"], payload["box"])
+    return payload["cut"]
 
 
 class DocumentView(QScrollArea):
@@ -4202,7 +4217,8 @@ class DocumentView(QScrollArea):
 
         def do():
             if payload.get("pdf"):
-                model["img"] = capture.make_form(self.doc, payload["pdf"], payload["box"])
+                model["img"] = capture.make_form(self.doc, _capture_for(self.doc, payload),
+                                                 payload["box"])
             made["xref"] = annotations.write(self.doc[index], model).xref
             self._on_markup_layer([made["xref"]])
         self.modify(do, [index])
@@ -4236,8 +4252,12 @@ class DocumentView(QScrollArea):
                 # it, and Erase content erases in it, as in the rest of the page
                 pg = self.doc[index]
                 if payload.get("pdf"):
-                    # vector content: stays sharp at any zoom and in print
-                    capture.place(pg, payload["pdf"], payload["box"], rect)
+                    # as it was: lines, text and pictures (sharp at any zoom and in print)
+                    form = capture.place(pg, _capture_for(self.doc, payload), payload["box"],
+                                         rect, payload.get("opaque", False))
+                    src = payload.get("doc")
+                    if src is not None and src() is self.doc:
+                        capture.share(self.doc, form, payload.get("known"))
                 else:
                     pg.insert_image(rect, stream=_capture_png(payload), keep_proportion=False,
                                     rotate=pg.rotation, overlay=True)
@@ -8643,28 +8663,34 @@ class DocumentView(QScrollArea):
         area = (pymupdf.Rect(rect) * page.rotation_matrix) & page.rect    # as displayed
         if area.is_empty:
             return
+        import weakref
         from . import capture
         payload = {"w": area.width, "h": area.height}
-        img = None
-        try:
-            payload["pdf"], payload["box"], img = capture.take(page, area)
-        except Exception:
-            pass                                # (the picture alone still pastes)
         dpi = 300 if area.width * area.height < 200_000 else 200
-        if img is None:
+        try:
+            payload["pdf"], payload["box"], payload["known"], payload["opaque"] = \
+                capture.take(page, area)
+            payload["doc"] = weakref.ref(self.doc)
+        except Exception:
+            # (the picture alone still pastes: drawn now, the page may change)
             from .render_layers import sync_transparency
             sync_transparency(page)     # (drawn as a page opened afresh: see there)
             pix = page.get_pixmap(clip=area, dpi=dpi, annots=True, alpha=False)
             img = QImage(pix.samples_mv, pix.width, pix.height, pix.stride,
                          QImage.Format.Format_RGB888).copy()
-        elif img.width() > area.width * dpi / 72 * 1.05:
-            # (drawn at the scan's resolution: other programs get it at dpi, as before)
-            from PySide6.QtCore import Qt
-            img = img.scaledToWidth(round(area.width * dpi / 72),
-                                    Qt.TransformationMode.SmoothTransformation)
-        # (its PNG is made only if it's pasted here as a picture: _capture_png)
-        payload["image"] = img
-        clip.put("capture", payload, image=img)
+            payload["picture"] = lambda: img
+        if "picture" not in payload:
+            # the picture for other programs (and for a paste as a picture) is drawn from the
+            # snapshot when it's first asked for, not now: decoding a scanned sheet took most
+            # of the capture's time
+            got = {}
+
+            def drawn():
+                if "img" not in got:
+                    got["img"] = capture.picture(payload["pdf"], payload["box"], dpi)
+                return got["img"]
+            payload["picture"] = drawn
+        clip.put("capture", payload, image=payload["picture"])
         self.statusMessage.emit(tr("Captured: Ctrl+V pastes it into a page, as it is here (and "
                                    "as a picture into Word or email)"))
 
