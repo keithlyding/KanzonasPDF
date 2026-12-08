@@ -1318,8 +1318,8 @@ msgid "Copying pictures or page content"
 msgstr "Copia di immagini o del contenuto della pagina"
 
 #: document_view.py:3699
-msgid "Captured: Ctrl+V pastes it here as sharp vector content (and as a picture into Word or email)"
-msgstr "Catturato: Ctrl+V lo incolla qui come contenuto vettoriale nitido (e come immagine in Word o nelle email)"
+msgid "Captured: Ctrl+V pastes it into a page, as it is here (and as a picture into Word or email)"
+msgstr "Catturato: Ctrl+V lo incolla in una pagina, così com'è qui (e come immagine in Word o nelle email)"
 
 #: document_view.py:3788
 msgid "{n} text"
@@ -1432,8 +1432,8 @@ msgid "Ungrouped"
 msgstr "Gruppo separato"
 
 #: document_view.py:4055
-msgid "Picture copied: Ctrl+V pastes it as an image markup"
-msgstr "Immagine copiata: Ctrl+V la incolla come annotazione immagine"
+msgid "Picture copied: Ctrl+V pastes it into the page"
+msgstr "Immagine copiata: Ctrl+V la incolla nella pagina"
 
 #: document_view.py:4067
 msgid "Save picture as"
@@ -12277,3 +12277,9 @@ msgstr "Questo campo è già firmato. Sostituire la firma?"
 
 msgid "This field already has initials. Replace them?"
 msgstr "Questo campo ha già una sigla. Sostituirla?"
+
+msgid "Pasted into the page. Edit objects (Shift+O) moves, resizes or deletes it; Ctrl+Z undoes it."
+msgstr "Incollato nella pagina. Modifica oggetti (Shift+O) lo sposta, lo ridimensiona o lo elimina; Ctrl+Z lo annulla."
+
+msgid "Pasted as a markup: it reaches past the page's edge, where the page itself can't show it. Pasted on the page, it goes into the page."
+msgstr "Incollato come annotazione: va oltre il bordo della pagina, dove la pagina stessa non può mostrarlo. Incollato sulla pagina, entra nella pagina."

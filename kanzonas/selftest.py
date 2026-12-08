@@ -1001,8 +1001,9 @@ def run(log_path):
     check("erase content", t_erase)
 
     def t_capture():
-        # Capture area keeps vector content, and nothing from outside the box goes with it
-        from . import annotations, capture
+        # Capture area keeps vector content, pasted into the page itself, and nothing from
+        # outside the box goes with it
+        from . import capture
         d = pymupdf.open()
         pg = d.new_page()
         pg.draw_line((50, 100), (550, 100), color=(1, 0, 0), width=2)
@@ -1010,13 +1011,9 @@ def run(log_path):
         pg.insert_text((60, 400), "OUTSIDE")
         data, box = capture.snapshot(pg, pymupdf.Rect(200, 80, 400, 200))
         dst = pymupdf.open()
-        dst.new_page()
-        x = capture.make_form(dst, data, box)
-        assert capture.is_form(dst, x)
-        page = dst[0]
-        annotations.write(page, {"kind": "image", "props": {"opacity": 1.0},
-                                 "rect": pymupdf.Rect(10, 10, 210, 130), "img": x,
-                                 "text": "Captured area"})
+        page = dst.new_page()
+        capture.place(page, data, box, pymupdf.Rect(10, 10, 210, 130))
+        assert not list(page.annots()), "pasted as a markup"
         out = pymupdf.open("pdf", dst.tobytes(garbage=3))
         raw = b"".join(out.xref_stream(i) or b"" for i in range(1, out.xref_length())
                        if out.xref_is_stream(i))
@@ -1024,7 +1021,7 @@ def run(log_path):
         assert b"OUTSIDE" not in raw and "OUTSIDE" not in out[0].get_text(), "outside leaked"
         pix = out[0].get_pixmap(clip=pymupdf.Rect(10, 10, 210, 130))
         assert pix.color_count() > 1, "pasted capture is blank"
-        return "(vector, outside removed)"
+        return "(vector, in the page, outside removed)"
     check("capture area", t_capture)
 
     def t_edit_objects():

@@ -1057,11 +1057,16 @@ rimossa. Le annotazioni non vengono toccate (per quelle usa la Gomma, che elimin
 lo annulla. A differenza dell'oscuramento non lascia alcun riquadro nero; per le informazioni riservate usa Oscura, che
 pulisce anche le copie nascoste (Cancella contenuto conserva nel file, nascosto, il contorno di un riempimento tagliato).</li>
 <li><b>Cattura area</b> (Shift+P; scheda Home, menu Strumenti): come lo Snapshot di Bluebeam, trascina un riquadro per
-copiare quell'area, annotazioni incluse. Ctrl+V in KanzonasPDF la incolla come annotazione immagine alle
-stesse dimensioni, su qualsiasi pagina o in un altro documento, fatta del contenuto <b>vettoriale</b> originale: linee
-e testo restano nitidi a qualsiasi zoom e in stampa, e puoi spostarla, ridimensionarla e ruotarla come qualsiasi
-annotazione immagine. Viene conservato solo ciò che è dentro il riquadro (testo, immagini e linee all'esterno vengono
+copiare quell'area, annotazioni incluse. Ctrl+V in KanzonasPDF la incolla alle stesse dimensioni, su qualsiasi
+pagina o in un altro documento, <b>dentro la pagina stessa</b> (contenuto della pagina, non un'annotazione):
+<b>Modifica oggetti</b> (Shift+O) la sposta, la ridimensiona o la elimina, e <b>Cancella contenuto</b> cancella al suo
+interno, come nel resto della pagina. È fatta del contenuto <b>vettoriale</b> originale: linee e testo restano
+nitidi a qualsiasi zoom e in stampa. Un'immagine al suo interno, come un foglio scansionato, conserva solo i suoi
+pixel dentro il riquadro, alla sua risoluzione: una cattura di una scansione è nitida quanto la scansione e grande
+solo quanto l'area. Viene conservato solo ciò che è dentro il riquadro (testo, immagini e linee all'esterno vengono
 rimossi dalla copia; una linea che attraversa il bordo viene conservata intera, ma si vede solo la parte interna).
+Incollata in modo da uscire dal bordo della pagina, nel grigio accanto, entra invece come annotazione immagine (la
+pagina stessa non mostra nulla oltre il suo bordo); spostala come qualsiasi annotazione.
 La cattura si incolla anche come immagine in Word, Excel, nelle email e in altri programmi.</li>
 </ul>
 
@@ -1197,7 +1202,8 @@ strumento. (In modalità CAD, come in AutoCAD, ciò che disegni non resta selezi
 <li><b>Imposta come predefinito</b> (clic destro su un'annotazione): il suo stile diventa lo stile predefinito del
 suo strumento, per le prossime che crei con esso (come Set as Default di Bluebeam).</li>
 <li>Il cursore <b>Opacità</b> si applica quando lo rilasci, quando fai clic sulla sua guida o quando premi le frecce
-della tastiera su di esso. Anche le immagini, comprese le catture incollate da Cattura area, hanno un'opacità.</li>
+della tastiera su di esso. Anche le annotazioni immagine, comprese le catture incollate nel grigio accanto a una
+pagina, hanno un'opacità.</li>
 <li><b>Opacità del riempimento</b> (caselle di testo, richiami, rettangoli, ellissi, poligoni, nuvole, Area,
 Perimetro e Volume): quanto è pieno il riempimento, da 100 (pieno) a 0 (nessuno), mentre il contorno e il
 testo mantengono l'<b>Opacità</b>; il riempimento è disegnato con entrambe insieme (un'opacità del
