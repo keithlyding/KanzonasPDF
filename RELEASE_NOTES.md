@@ -9,6 +9,27 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.27
+
+**Fixed**
+- Capture area no longer slows down with each capture (found by Big Mike). On a scanned drawing, each capture copied the whole sheet and every capture pasted before it, so captures took longer and longer and scrolling lagged. A capture of a scan is now a picture of just that area at the scan's own resolution, as sharp as the scan.
+- Pasted captures now go into the page itself instead of being markups: Edit objects moves, resizes or deletes them, and Erase content erases in them. Lines and text you capture paste as lines and text. A capture pasted into the gray beside a page is still a markup there.
+- Markups grouped with Arrange > Group now show in captures.
+
+## 1.17.27 (es)
+
+**Correcciones**
+- Capturar área ya no se vuelve más lenta con cada captura (lo encontró Big Mike). En un plano escaneado, cada captura copiaba la hoja entera y todas las capturas pegadas antes, así que tardaban cada vez más y el desplazamiento iba lento. Una captura de un escaneo es ahora una imagen solo de esa zona a la resolución del escaneo, tan nítida como el escaneo.
+- Las capturas pegadas van ahora dentro de la página misma en lugar de ser marcas: Editar objetos las mueve, cambia de tamaño o elimina, y Borrar contenido borra en ellas. Las líneas y el texto capturados se pegan como líneas y texto. Una captura pegada en el gris junto a una página sigue siendo una marca allí.
+- Las marcas agrupadas con Organizar > Agrupar ahora aparecen en las capturas.
+
+## 1.17.27 (it)
+
+**Correzioni**
+- Cattura area non rallenta più a ogni cattura (trovato da Big Mike). Su un disegno scansionato, ogni cattura copiava l'intero foglio e tutte le catture incollate prima, quindi le catture richiedevano sempre più tempo e lo scorrimento era lento. Una cattura di una scansione è ora un'immagine solo di quell'area alla risoluzione della scansione, nitida quanto la scansione.
+- Le catture incollate ora entrano nella pagina stessa invece di essere annotazioni: Modifica oggetti le sposta, le ridimensiona o le elimina, e Cancella contenuto cancella al loro interno. Linee e testo catturati si incollano come linee e testo. Una cattura incollata nel grigio accanto a una pagina resta lì un'annotazione.
+- Le annotazioni raggruppate con Disponi > Raggruppa ora compaiono nelle catture.
+
 ## 1.17.26
 
 **Fixed**
