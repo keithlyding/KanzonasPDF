@@ -136,7 +136,7 @@ open</b>). Closing a tab asks only about that document.</li>
 Protect, Forms, Pages, Print and View. The <b>Markup</b> tab has only markups: comments, notes, text
 boxes, callouts, stamps, legends, shapes and attached-file icons. Markups stay editable in any PDF
 viewer (Adobe Reader, browsers) until you flatten them. Everything else you add (pictures,
-Add text, signatures, initials, dates) is written into the page itself, so in a viewer it
+text typed with Edit text, signatures, initials, dates) is written into the page itself, so in a viewer it
 looks and acts flattened; Edit text and Edit objects (Home tab) still change it here, as
 Acrobat and PDF-XChange can. Open, save, print, undo, redo, Back and Forward sit left of the tabs, and the
 Find box (with its match count and up / down arrows) sits right of them. The bottom bar (status bar, bottom right) has page navigation (first,
@@ -164,7 +164,7 @@ hides or shows the File, Edit, View... menu bar; when it's hidden, the &#9776; b
 of the ribbon tabs has every menu, and all keyboard shortcuts still work. <b>Collapse ribbon</b>
 (Ctrl+F1, or double-click a tab) shows only the tab names; click a tab to open it again. Untick
 View &gt; <b>Ribbon (instead of toolbars)</b> for the classic compact toolbars (zoom, page number
-and Find then go back to the top toolbar). The menus always have every command. The <b>Tools</b> menu lists every tool: Select, Hand, Edit text, Add text and Edit objects first, the others in submenus by kind: Markup, Shapes, Measure, Sign, Form fields, Page tools and Drawing.</li>
+and Find then go back to the top toolbar). The menus always have every command. The <b>Tools</b> menu lists every tool: Select, Hand, Edit text and Edit objects first, the others in submenus by kind: Markup, Shapes, Measure, Sign, Form fields, Page tools and Drawing.</li>
 <li><b>Panel strip:</b> the icons on the left edge open the Pages, Bookmarks, Layers, Objects,
 Sets, Properties, Tool chest and Markups list panels, as many at once as you like; a lit icon is
 a panel showing. Click a lit icon again to close its panel and get more room for the page (a
@@ -302,7 +302,7 @@ from any folder but stores settings on the computer like the installed version.<
 <li><b>Applications menu and default PDF app:</b> File &gt; Preferences &gt; General &gt; <b>Add KanzonasPDF to the applications menu and open PDFs with it</b> adds a menu entry and icon for your user only (in ~/.local/share) and makes KanzonasPDF the app that opens PDF files. Untick it to take them away again; the app that opened PDFs before is the default again. If you had made a menu entry named kanzonaspdf.desktop yourself, it is put aside while KanzonasPDF's own is there and comes back when you untick the option. Some desktops show the new entry only after you sign out and in. If you move the AppImage, start it once from its new place and the menu entry follows it.</li>
 <li><b>Update:</b> <b>Update now</b> (in the update notice or Help &gt; Check for updates) downloads the new AppImage only from GitHub, checks that its sha256 matches the digest published with the release, puts it in place of the old file (same name and place, so the menu entry and default app keep working), asks to save open documents, closes and starts the new version. If you keep a document open, the new version starts the next time you open KanzonasPDF. If the AppImage is in a folder you can't change, the release page opens instead: download the new file and replace the old one yourself. If you start the AppImage with --appimage-extract-and-run, the new version is started the same way. Run from the source code, KanzonasPDF only tells you about new versions.</li>
 <li><b>Your files:</b> settings are kept in ~/.config/KanzonasPDF/KanzonasPDF.conf; signatures, stamp pictures, your certificate and backups in ~/.local/share/KanzonasPDF/KanzonasPDF (Preferences &gt; General shows both). Signing out or shutting down (or Ctrl+C or closing the terminal KanzonasPDF was started from) with unsaved changes keeps backup copies, which are offered at the next start, as on Windows.</li>
-<li><b>Fonts:</b> Add text and Edit text use the fonts installed for fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): TrueType and OpenType fonts are embedded (also TrueType collections, .ttc, such as most Chinese, Japanese and Korean fonts: the first font in the file); a Type 1 font isn't, and Helvetica is used instead. Sans Serif, Serif and Monospace use the font your system shows for them.</li>
+<li><b>Fonts:</b> Edit text uses the fonts installed for fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): TrueType and OpenType fonts are embedded (also TrueType collections, .ttc, such as most Chinese, Japanese and Korean fonts: the first font in the file); a Type 1 font isn't, and Helvetica is used instead. Sans Serif, Serif and Monospace use the font your system shows for them.</li>
 <li><b>Differences from Windows:</b> View &gt; Theme's first choice is <b>Match system</b> (the desktop's light or dark setting); digital signing uses your personal certificate or a .pfx/.p12 file (there's no Windows certificate store); printing needs a printer set up in the system (CUPS); the Open and Save windows are the desktop's own or Qt's.</li>
 <li><b>Remove:</b> untick the Preferences option above, then delete the AppImage. To remove your settings and files too, delete ~/.config/KanzonasPDF and ~/.local/share/KanzonasPDF.</li>
 </ul>
@@ -315,7 +315,7 @@ from any folder but stores settings on the computer like the installed version.<
 <li><b>Keys:</b> where this manual says Ctrl, press Command (&#8984;), and where it says Alt, press Option (&#8997;): Ctrl+S is Command-S, Ctrl+click is Command-click, Alt+click is Option-click, Ctrl+wheel is Command with the mouse wheel. The menus, the tool tips and the Keyboard shortcuts table of this manual show the Mac's keys. About, Preferences (Command-K) and <b>Quit</b> (Command-Q, which closes every window, asking about unsaved changes) are in the KanzonasPDF menu, left of File. Replace text is Command-Option-F (Command-H hides the app on a Mac). For the function keys (F1 this manual, F11 CAD mode, F12 night mode...) hold fn on most Mac keyboards; if macOS uses a key for itself, change it in View &gt; Keyboard shortcuts or in System Settings &gt; Keyboard. The Delete key (&#9003;) deletes what's selected.</li>
 <li><b>Update:</b> KanzonasPDF tells you when there's a new version (Help &gt; Check for updates); on a Mac it doesn't replace itself. <b>Download</b> opens the release page: download the new disk image, drag KanzonasPDF onto Applications and choose Replace. Your settings are kept. If macOS stops the new version, allow it again with Open Anyway (above). Now and then a release has no Mac download (GitHub had no Mac free to build it on); KanzonasPDF on a Mac tells you only about releases that have one, so it waits for the next.</li>
 <li><b>Your files:</b> settings are kept in ~/Library/Preferences/com.kanzonaspdf.KanzonasPDF.plist; signatures, stamp pictures, your certificate and backups in ~/Library/Application Support/KanzonasPDF/KanzonasPDF (Preferences &gt; General shows both).</li>
-<li><b>Fonts:</b> Add text and Edit text use the fonts in /System/Library/Fonts, /Library/Fonts and your own ~/Library/Fonts: TrueType and OpenType fonts and TrueType collections (.ttc: the first font in the file) are embedded; other kinds (.dfont, Type 1) aren't, and Helvetica is used instead.</li>
+<li><b>Fonts:</b> Edit text uses the fonts in /System/Library/Fonts, /Library/Fonts and your own ~/Library/Fonts: TrueType and OpenType fonts and TrueType collections (.ttc: the first font in the file) are embedded; other kinds (.dfont, Type 1) aren't, and Helvetica is used instead.</li>
 <li><b>Differences from Windows:</b> View &gt; Theme's first choice is <b>Match system</b> (the Mac's Light or Dark appearance); digital signing uses your personal certificate or a .pfx/.p12 file (there's no Windows certificate store, and the macOS keychain isn't used); the menu bar is always at the top of the screen, so View &gt; Show menu bar isn't offered; there's no portable version.</li>
 <li><b>Remove:</b> drag KanzonasPDF from Applications to the Trash. To remove your settings and files too, delete the two places above.</li>
 </ul>
@@ -399,7 +399,7 @@ including the links AutoCAD writes on a sheet set.</li>
 <li><b>New link text:</b> with the <b>Links</b> tool (Home tab &gt; Insert, Tools menu), click
 empty paper, or drag a box over it: the window's <b>Write this text on the page</b> is ticked,
 and the text shows the address as you type it; type your own words instead if you like ("Our
-website"). The text is written into the page, in blue and underlined, at the Add text size (or
+website"). The text is written into the page, in blue and underlined, at Edit text's size for new text (or
 to fit the box), and the link covers exactly it. Drag a box over what's already on the page
 (a drawing, a scan) to make that area clickable without writing anything.</li>
 <li><b>Change or remove a link:</b> right-click it &gt; <b>Edit link...</b> (where it goes, its look,
@@ -661,9 +661,8 @@ Stamp (arrow: Image, Legend); their one-letter shortcuts type into the command l
 Calibrate Tape Measure), and under it Snap to objects, Snap to grid and Snap to page as icons
 (as on AutoCAD's status bar; hover over one for its name). <b>Edit</b>: Erase
 content, Bring to front (arrow: Bring forward, Send backward, Send to back), Align left (arrow:
-the other alignments, Distribute horizontally and Distribute vertically), Edit text (arrow: Add
-text): Edit text changes the words already on the page, Add text types new text into the
-page.</p>
+the other alignments, Distribute horizontally and Distribute vertically), Edit text: it changes
+the words already on the page, and a click on an empty spot types new text into the page.</p>
 <p><b>The command line</b>, along the bottom of the window in CAD mode, works like AutoCAD's.
 Just start typing over the drawing (you don't have to click in the line first) and press
 <b>Enter</b> (Space just types a space, as in "fit page"):</p>
@@ -772,7 +771,7 @@ keeps reading the right way round, and text boxes turn in quarter turns.</p>
 <li><b>Select tool (V):</b> drag across text to select it, including across the gap between
 pages (it stays highlighted; see Copy, cut and paste below). Its pointer is the arrow, and the
 text cursor over text a drag selects (not in the CAD mouse mode, where the pointer stays the
-plus or the arrow: there the text cursor shows only with the tools that work on text, Edit text, Add text,
+plus or the arrow: there the text cursor shows only with the tools that work on text, Edit text,
 Highlight and the other text markups, Redact, and in the box where you type). Click a markup to select it, then drag
 it to move it, drag a square handle to resize it, or change its look in the Properties panel.
 In the <b>CAD</b> mouse mode, Select works as in AutoCAD instead: blue window and green
@@ -845,7 +844,7 @@ the Edit objects tool, the selected text, pictures and shapes of the page.</li>
 <li><b>The page's own text</b> (Edit objects or Edit text tool): select text (a click) and <b>Copy</b> (Ctrl+C),
 <b>Cut</b> (Ctrl+X) or <b>Duplicate</b> (Ctrl+D), from the keys, the Edit menu or the right-click
 menu. <b>Paste</b> (Ctrl+V) writes it into the page where the mouse is, on any page or in another
-open document, as Add text does: with its font (embedded with it, so it shows the same where the
+open document, as new text typed with Edit text is: with its font (embedded with it, so it shows the same where the
 other document doesn't have it), size, color, bold, italic, underline and strikethrough, the
 width it wraps to and its line breaks. Each piece pasted is then one block for Edit text (see
 <b>Edit text you added</b>). Other programs get the plain words. Text of the PDF that wasn't
@@ -867,7 +866,8 @@ selected with them come along too. Other programs get a picture of what was copi
 big drawing, which would take too long). Ctrl+Z undoes a paste or a cut in one step.</li>
 <li><b>Pictures and text from other programs:</b> Paste a copied picture (e.g. a screenshot)
 as an image markup, or copied text as a text box, where the mouse is. With the Edit objects
-tool, copied text goes into the page itself instead, in Add text's font, size and color.</li>
+tool, copied text goes into the page itself instead, in Edit text's font, size and color for new
+text.</li>
 <li><b>Colors of the page's own drawing and text</b> (Edit objects tool, or the CAD mouse
 mode's selection): select shapes or text, right-click and choose <b>Line color...</b> (the
 outline of the selected shapes), <b>Fill color...</b> (the inside of filled shapes) or
@@ -900,7 +900,7 @@ Hide the boxes with View &gt; Show comment boxes.</li>
 is a comment (a markup): people can move, edit or delete it in any PDF viewer until it's
 flattened. Its font can be Helvetica, Times or Courier (Properties > Font): those are the fonts
 every PDF viewer has, so the comment looks the same everywhere. To write text that's part of
-the page, use <b>Add text</b> (below).</li>
+the page, click an empty spot with <b>Edit text</b> (below).</li>
 <li><b>Callout</b> (K): press on the point you're pointing at, drag to where the text goes.</li>
 <li><b>More leaders on a callout</b> (as Bluebeam's Add Leader): select the callout, right-click
 where another leader should point and choose <b>Add leader</b> (right-clicked on its box, the new
@@ -912,10 +912,16 @@ draws the callout anew from its settings shows the first leader only.</li>
 <li><b>Text boxes and callouts fit their text:</b> the box keeps its width and is as tall as its
 text, wrapped in it, when it's made, when its text or font size changes and when you drag its
 side to make it wider or narrower. Drag its top or bottom (or a corner) to give it a height of
-your own: it then keeps that box. <b>Fit to text</b> (right-click) makes one as tall as its
-text again, and one made before this version, or by another program, follow its text from then
-on. It's the <b>Fit the box to its text</b> box in Properties, part of the tool's style (Set as
-Default keeps it), on at first.</li>
+your own: it then keeps that box. <b>Fit box to text</b> (right-click) shrinks or grows the box
+around its text: as tall as its text and as narrow as its longest line (the lines break where
+they did), and makes one made before this version, or by another program, follow its text from
+then on. <b>Fit text to box</b> (right-click) does the opposite: the box stays as it is and the
+text becomes as large as fits in it (its font size, to a tenth of a point). It's the <b>Fit the
+box to its text</b> box in Properties, part of the tool's style (Set as Default keeps it), on at
+first.</li>
+<li><b>Editing a text box's or callout's text:</b> double-click it with Select, or click it with
+the Text box or Callout tool (still picked after you draw one; a drag moves it): its text opens
+to change, and a box that fits its text follows it.</li>
 <li><b>Numbered dot</b> (B): each click places a dot with the next number (1, 2, 3...), to mark
 points in order, such as elevation points on a floor plan (to count items by group, with totals,
 use Count, below). While you place them, Properties shows the tool's settings, so a change there
@@ -933,7 +939,7 @@ double-click a dot to change it. On rotated pages the number and the text stay u
 <li><b>Author name:</b> Edit &gt; Author name for markups. It's recorded on your markups and
 printed on stamps.</li>
 <li><b>Check spelling</b> (Edit menu, on at first): while you type a comment, a text box, a
-form field with several lines, or with Edit text and Add text, misspelled words get a red
+form field with several lines, or with Edit text, misspelled words get a red
 wavy underline (American English). Right-click one for corrections, or <b>Add to
 dictionary</b> to stop flagging it (your words are remembered). If the click lands just
 beside the word, the word where the text cursor is gets the corrections. Abbreviations in capitals
@@ -1072,12 +1078,17 @@ removed. Markups aren't touched (use the Eraser for those, which deletes a marku
 undoes it. Unlike redaction it leaves no black box; for confidential information use Redact, which
 also cleans hidden copies (Erase content keeps the outline of a cut fill in the file, hidden).</li>
 <li><b>Capture area</b> (Shift+P; Home tab, Tools menu): like Bluebeam's Snapshot, drag a box to
-copy that area, markups included. Ctrl+V in KanzonasPDF pastes it as an image markup at the
-same size, on any page or in another document, made of the original <b>vector</b> content: lines
-and text stay sharp at any zoom and in print, and you can move, resize and rotate it like any
-image markup. Only what's inside the box is kept (text, pictures and lines outside it are
-removed from the copy; a line crossing the edge is kept whole but only the inside part shows).
-The capture also pastes as a picture into Word, Excel, email and other programs.</li>
+copy that area, markups included. Ctrl+V in KanzonasPDF pastes it at the same size, on any page
+or in another document, <b>into the page itself</b> (page content, not a markup): <b>Edit
+objects</b> (Shift+O) moves, resizes or deletes it, and <b>Erase content</b> erases in it, as in
+the rest of the page. It's made of the original <b>vector</b> content: lines and text stay sharp
+at any zoom and in print. A picture in it, such as a scanned sheet, keeps only its pixels inside
+the box, at its own resolution: a capture of a scan is as sharp as the scan and only as big as
+the area. Only what's inside the box is kept (text, pictures and lines outside it are removed
+from the copy; a line crossing the edge is kept whole but only the inside part shows). Pasted
+reaching past the page's edge, into the gray beside it, it goes in as an image markup instead
+(the page itself shows nothing past its edge); move it like any markup. The capture also pastes
+as a picture into Word, Excel, email and other programs.</li>
 </ul>
 
 <h2 id="snap">Grid and snapping</h2>
@@ -1123,8 +1134,8 @@ top-left corner goes to the grid.</li>
 Markup tab's tools, stamps, measurements) sit <b>on top of the page</b>. They can be moved,
 hidden, deleted, put on layers or flattened, and the page under them stays as it was; other
 PDF readers list them as comments.</li>
-<li><b>Page content</b> is the page itself: its own text, lines and pictures. <b>Edit text</b>,
-<b>Add text</b>, <b>Edit objects</b>, the <b>Image</b> tool, <b>Erase content</b> and the
+<li><b>Page content</b> is the page itself: its own text, lines and pictures. <b>Edit text</b>
+(also new text), <b>Edit objects</b>, the <b>Image</b> tool, <b>Erase content</b> and the
 <b>Drawing</b> tab's tools change it. What they write is part of the page: every reader shows and prints it, and it can't be
 hidden or taken off as a markup can.</li>
 <li><b>How to tell:</b> the Properties panel shows a tag above its title, <b>Markup: on top of
@@ -1144,7 +1155,7 @@ Properties shows its <b>Font</b>, <b>Font size</b>, <b>Bold</b>, <b>Italic</b>,
 "several", when the selected text differs). A change goes to all of it: the text is written
 again in the page where it is, each word keeping the rest of its style, in one step Undo takes
 back, and it stays selected. A new size or font wraps a paragraph of several lines again to its
-own width, as Edit text does; a single line (a label), sideways text and Add text's blocks are
+own width, as Edit text does; a single line (a label), sideways text and blocks of text you added are
 written where they are, their lines spread apart (or drawn together) as much as the size grows
 (or shrinks). Text at an angle other than a quarter turn (a diagonal watermark) gets no
 underline, strikethrough or background. To change single words, edit the text (Edit text) and
@@ -1204,7 +1215,8 @@ the tool's style again. (In CAD mode, as in AutoCAD, what you draw isn't selecte
 <li><b>Set as Default</b> (right-click a markup): its style becomes its tool's default style,
 for the next ones you make with that tool (as Bluebeam's Set as Default).</li>
 <li>The <b>Opacity</b> slider applies when you let go of it, click its track, or press the
-arrow keys on it. Pictures, including Capture area's pasted captures, take an opacity too.</li>
+arrow keys on it. Picture markups, including captures pasted into the gray beside a page, take
+an opacity too.</li>
 <li><b>Fill opacity</b> (text boxes, callouts, rectangles, ellipses, polygons, clouds, Area,
 Perimeter and Volume): how solid the fill is, from 100 (solid) to 0 (none), while the outline
 and the text keep the <b>Opacity</b>; the fill is drawn at both together (a fill opacity of
@@ -1395,9 +1407,9 @@ filled areas, CAD line work) that are part of the page itself, not on markups (i
 mouse mode it takes the markups drawn on the drawing too: see CAD mode). Point at an object
 to see it outlined; click to select it. Lines are picked up within a few pixels; a filled shape
 is picked up anywhere inside it.</li>
-<li><b>Text:</b> the page's own text (what Add text wrote, and the text of the PDF) is selected a
-paragraph at a time: click a word to select its paragraph, and everything Add text wrote in one
-go comes together. A selection box takes text only when there are no pictures or shapes in it
+<li><b>Text:</b> the page's own text (text you added, and the text of the PDF) is selected a
+paragraph at a time: click a word to select its paragraph, and everything you added in one go
+comes together. A selection box takes text only when there are no pictures or shapes in it
 (so a box around a drawing detail selects its line work, not its labels); Ctrl+click adds text
 to a selection. In the <b>CAD</b> mouse mode, selecting works as in AutoCAD instead: a blue
 window (left to right) takes the lines, text, pictures and markups entirely inside it, a green crossing
@@ -1485,13 +1497,17 @@ takes a moment while the page is read.</li>
 
 <h2 id="edittext">Editing the PDF's own text</h2>
 <ul>
-<li><b>Add text</b> tool (Shift+T; Home tab next to Edit text, Tools menu): click where the text
-goes and type (Enter finishes, Shift+Enter starts a new line). The text is written into the page
-itself, like Acrobat's Add Text: PDF viewers can't change it, and Edit text changes it later.
-Pick the font (any installed font, plus Bold and Italic), size and color in Properties. The
-<b>Font size</b> and the <b>Font</b> can also be changed while you type: they change the words
-selected in the box, or all of them when none are, and show right away; your next text starts
-in the tool's own font and size again.
+<li><b>New text</b> (the <b>Edit text</b> tool, Ctrl+E, Home tab: one tool both changes the
+page's text and adds to it, so there's no switching between two): <b>click an empty spot</b>
+and type (Enter finishes, Shift+Enter starts a new line; a click elsewhere finishes too). The
+text is written into the page itself, like Acrobat's Add Text: PDF viewers can't change it, and
+Edit text changes it later. When text is selected, a click on an empty spot only clears the
+selection; click again to type there. With Edit text picked and no text open, Properties
+shows <b>New text</b>: pick its font (any installed font, plus Bold and Italic), size and color
+there. The <b>Font size</b> and the <b>Font</b> can also be changed while you type: they change
+the words selected in the box, or all of them when none are, and show right away; your next
+text starts in the New text font and size again. (It used to be a tool of its own,
+Add text, Shift+T.)
 The style buttons above the box style single words, as in Edit text (see <b>Bold, italic,
 underline and color for single words</b> below). The box is as wide as what you type,
 growing and shrinking with it, and see-through: the page's lines, text and markups under it
@@ -1502,22 +1518,23 @@ Edit objects moves as its outline, and stays put until you let go). Drag a side 
 narrower, and the words wrap to its width. Only the letters used are stored in the
 file.
 <br><b>Small text when zoomed out</b> (a drawing sheet seen whole): text that would be too small
-to read at the zoom, with Add text or Edit text, is typed enlarged in a box just below its
+to read at the zoom, new or edited, is typed enlarged in a box just below its
 spot, and a preview at its true size, in a thin dashed outline, shows exactly where it goes.
-Drag the box to move the text; the preview follows. What Add text writes is remembered as one block: Edit text opens all of it again (see
+Drag the box to move the text; the preview follows. New text is remembered as one block: Edit text opens all of it again (see
 <b>Edit text you added</b> below).</li>
 <li><b>Select, move and copy text with Edit text</b> (as text boxes in PowerPoint): a
-<b>click</b> on text selects it as one piece, its paragraph or everything Add text wrote in
+<b>click</b> on text selects it as one piece, its paragraph or everything you added in
 one go, with an outline around it, and Properties shows its font, size and style (changed there,
 it changes the selected text). <b>Press on it and drag</b> to move it: the text itself follows
 the pointer and its old spot is empty. <b>Copy</b> (Ctrl+C), <b>Cut</b> (Ctrl+X),
 <b>Paste</b> (Ctrl+V, where the mouse is), <b>Duplicate</b> (Ctrl+D) and <b>Delete</b> work on
 it as with Edit objects (see Copy, cut and paste), also from the right-click menu. Ctrl+click
 adds text to the selection, a box dragged from empty space selects the text inside it, and
-Escape or a click on empty space clears it. A <b>double-click</b> opens the text to type in it
+Escape or a click on empty space clears it (with nothing selected, a click there types new
+text, above). A <b>double-click</b> opens the text to type in it
 (see below); right-click &gt; <b>Edit text</b> does the same.</li>
-<li><b>Edit text you added:</b> with the Edit text tool, double-click any line of text written with
-Add text (or pasted with Edit objects): all of it opens, in a box of the width its words wrap
+<li><b>Edit text you added:</b> with the Edit text tool, double-click any line of text you added (or
+pasted with Edit objects): all of it opens, in a box of the width its words wrap
 to (as wide as its lines when they didn't wrap), with its line breaks (Shift+Enter) and each
 word in its own style, the cursor on the word you clicked. Press Enter and it's written back as
 one block from where it started, wrapped to the same width: editing it again and again, saving
@@ -1531,11 +1548,11 @@ shows the style of the text at the cursor (or click it once, and Properties chan
 <b>Italic</b> there and it applies to the words selected in the box (they stay selected), or to
 all its text when nothing is selected; press Enter, with or without changing the text. A font
 picked there applies to the whole line. The choice applies to that line only: the next line you
-open keeps its own font and size again (Keep the line's font / Keep the line's size). A font or
-size picked before opening a line applies to that line.</li>
+open keeps its own font and size again (Keep the line's font / Keep the line's size). (Picked
+before a line is open, a font or size is New text's, for the text you add.)</li>
 <li><b>Delete text:</b> with the Edit text tool, click the text and press Delete (or right-click it
 &gt; <b>Delete</b>), or select it with the Edit objects tool and press Delete (see below). The whole paragraph goes, all
-the lines Add text wrote in one go; pictures and lines under it stay. Ctrl+Z brings it back.</li>
+the lines you added in one go; pictures and lines under it stay. Ctrl+Z brings it back.</li>
 <li><b>Edit a paragraph:</b> with the Edit text tool (Ctrl+E), the dashed outline under the
 pointer shows what a double-click edits: a whole paragraph, or one line (hold Alt for one line).
 Double-click anywhere in a paragraph: the whole paragraph opens in a box of its width with the cursor on the word you clicked, and as you
@@ -1552,7 +1569,7 @@ bottom of the page, the status bar says so (Ctrl+Z undoes it). Each word keeps i
 through the edit and the rewrapping: its font, size, bold, italic, color, underline and
 strikethrough. The box shows them as on the page.</li>
 <li><b>Bold, italic, underline and color for single words:</b> while editing (a paragraph, a
-line, or new text with Add text), select words and use the buttons above the box:
+line, or new text), select words and use the buttons above the box:
 <b>Bold</b> (Ctrl+B), <b>Italic</b> (Ctrl+I), <b>Underline</b> (Ctrl+U),
 <b>Strikethrough</b>, <b>Text color</b>, <b>Text background</b> (ab: the words highlighted
 in the page itself, see <a href="#kinds">Markup or page content</a>), and <b>Larger text</b>
@@ -1560,7 +1577,7 @@ in the page itself, see <a href="#kinds">Markup or page content</a>), and <b>Lar
 so they don't run into the line above). Press a button again to take the style off; a style all the
 selected words have shows pressed. With nothing selected, the button sets the style of what you
 type next. <b>Bold</b>, <b>Italic</b>, <b>Underline</b>, <b>Strikethrough</b>, <b>Font size</b>,
-<b>Text color</b> and <b>Text background</b> (and, with Add text, <b>Font</b>) in Properties do the same while the box is open: they change the selected words, which stay
+<b>Text color</b> and <b>Text background</b> (and, for new text, <b>Font</b>) in Properties do the same while the box is open: they change the selected words, which stay
 selected, or all the text in the box when nothing is selected, and Properties shows the style of
 the selected words. They don't change the tool's own settings for the next text. Text typed next to a word takes
 that word's style; text typed into an empty box takes the paragraph's main style.
@@ -2506,7 +2523,7 @@ Other fonts can't be embedded afterwards: make the PDF again with its fonts embe
 once Check accessibility finds nothing (it warns otherwise).</li>
 </ul>
 <p><b>Editing a tagged document.</b> Every edit keeps the tags in step with the pages, in the
-same Ctrl+Z step: text written with Add text, pasted or rewritten by Edit text is tagged (a
+same Ctrl+Z step: text added, pasted or rewritten by Edit text is tagged (a
 paragraph, in the reading order where the page shows it; a heading, list item or table cell
 rewritten stays what it was); a picture moved with Edit objects or CAD mode, also onto another
 page, keeps its figure and its alternate text, and a picture pasted is a new figure (Check
@@ -2708,14 +2725,13 @@ scroll speed.</li>
 <tr><th>Key</th><th>Action</th></tr>
 <tr><td>V / H</td><td>Select / Hand</td></tr>
 <tr><td>Space (hold) and drag</td><td>Move the page, with any tool</td></tr>
-<tr><td>Ctrl+E</td><td>Edit text (click: select the paragraph; double-click: edit it; Alt+double-click: one line)</td></tr>
+<tr><td>Ctrl+E</td><td>Edit text (click: select the paragraph; double-click: edit it; Alt+double-click: one line; click an empty spot: new text)</td></tr>
 <tr><td>Ctrl+B / Ctrl+I / Ctrl+U (editing text)</td><td>Bold / Italic / Underline the selected words</td></tr>
 <tr><td>Ctrl+] / Ctrl+[ (editing text)</td><td>Larger / smaller text (the selected words, a point at a time)</td></tr>
 <tr><td>Ctrl+B (not editing text)</td><td>Add bookmark at current view</td></tr>
 <tr><td>Ctrl+P</td><td>Print (with preview)</td></tr>
 <tr><td>Ctrl+N</td><td>New PDF (blank page)</td></tr>
 <tr><td>Ctrl+W (or Ctrl+F4)</td><td>Close tab (asks first if it has unsaved changes)</td></tr>
-<tr><td>Shift+T</td><td>Add text (written into the page)</td></tr>
 <tr><td>Ctrl+K</td><td>Preferences</td></tr>
 <tr><td>Ctrl+;</td><td>Date (today's date where you click)</td></tr>
 <tr><td>Shift+O</td><td>Edit objects (the page's own pictures and shapes)</td></tr>

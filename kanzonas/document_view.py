@@ -891,6 +891,19 @@ class _Canvas(QWidget):
             p.end()
 
 
+def _capture_png(payload):
+    """The PNG of a captured area (Capture area keeps a QImage, Copy picture the PNG)."""
+    if payload.get("png") is None:
+        from PySide6.QtCore import QBuffer, QByteArray, QIODevice
+        data = QByteArray()
+        buf = QBuffer(data)
+        buf.open(QIODevice.OpenModeFlag.WriteOnly)
+        payload["image"].save(buf, "PNG")
+        buf.close()
+        payload["png"] = bytes(data)
+    return payload["png"]
+
+
 class DocumentView(QScrollArea):
     _rulers = None                  # (top, left, corner) while View > Rulers is on
     _pointer = None                 # (page index, x, y): pointer_pos
@@ -4178,6 +4191,28 @@ class DocumentView(QScrollArea):
         c = vis.center() if not vis.isEmpty() else pw.rect().center()
         return i, pw.to_pdf(c)
 
+    def _paste_capture_beside(self, index, rect, payload):
+        """A capture pasted reaching past the page's edge, into the gray (to put sheets back
+        together beside a page): page content shows only on the page, so it goes in as an
+        image markup of the same drawing, selected to be moved."""
+        from . import capture
+        model = {"kind": "image", "props": self.tool_props("image"), "rect": rect,
+                 "image_bytes": _capture_png(payload), "text": tr("Captured area")}
+        made = {}
+
+        def do():
+            if payload.get("pdf"):
+                model["img"] = capture.make_form(self.doc, payload["pdf"], payload["box"])
+            made["xref"] = annotations.write(self.doc[index], model).xref
+            self._on_markup_layer([made["xref"]])
+        self.modify(do, [index])
+        if "xref" in made:
+            self.select_xref(index, made["xref"])
+            self.statusMessage.emit(tr("Pasted as a markup: it reaches past the page's edge, "
+                                       "where the page itself can't show it. Pasted on the "
+                                       "page, it goes into the page."))
+        return "capture"
+
     def paste(self):
         """Paste markups copied in this app, else a picture, else text (as a text box)."""
         from . import clip
@@ -4190,22 +4225,26 @@ class DocumentView(QScrollArea):
             from . import capture
             disp = pymupdf.Point(pt) * page.rotation_matrix
             box = pymupdf.Rect(disp.x, disp.y, disp.x + payload["w"], disp.y + payload["h"])
-            model = {"kind": "image", "props": self.tool_props("image"),
-                     "rect": box * page.derotation_matrix,
-                     "image_bytes": payload["png"], "text": tr("Captured area")}
-            made = {}
+            rect = box * page.derotation_matrix
+            inside = page.rect.contains(box)
+            del page
+            if not inside:
+                return self._paste_capture_beside(index, rect, payload)
 
             def do():
+                # into the page itself, not a markup: Edit objects moves, resizes or deletes
+                # it, and Erase content erases in it, as in the rest of the page
+                pg = self.doc[index]
                 if payload.get("pdf"):
                     # vector content: stays sharp at any zoom and in print
-                    model["img"] = capture.make_form(self.doc, payload["pdf"], payload["box"])
-                made["xref"] = annotations.write(self.doc[index], model).xref
-                self._on_markup_layer([made["xref"]])
-            del page
-            self.modify(do, [index])
-            if "xref" in made:
-                self.select_xref(index, made["xref"])
-            return "image"
+                    capture.place(pg, payload["pdf"], payload["box"], rect)
+                else:
+                    pg.insert_image(rect, stream=_capture_png(payload), keep_proportion=False,
+                                    rotate=pg.rotation, overlay=True)
+            if self.modify(do, [index]):
+                self.statusMessage.emit(tr("Pasted into the page. Edit objects (Shift+O) moves, "
+                                           "resizes or deletes it; Ctrl+Z undoes it."))
+            return "capture"
         if kind == "fields":
             del page
             return "fields" if self.paste_fields(index, pt, payload) else None
@@ -7186,8 +7225,9 @@ class DocumentView(QScrollArea):
             m["kind"] in annotations.FIT_KINDS for _x, m in self.selected_models())
 
     def fit_selected_to_text(self):
-        """Right-click > Fit to text (issue #90): the selected text boxes and callouts made as
-        tall as their text at their width, and from then on following it. One undo step."""
+        """Right-click > Fit box to text (issue #90): the selected text boxes and callouts made
+        as tall as their text and as narrow as its longest line (its lines breaking where they
+        did), and from then on as tall as their text. One undo step."""
         if self.selection is None or self.read_only:
             return False
         index = self.selection[0]
@@ -7198,12 +7238,30 @@ class DocumentView(QScrollArea):
                 continue
             m = annotations.copy(m)
             m["props"]["fit"] = True
-            out.append((x, annotations.fitted(page, m)))
+            m["rect"] = annotations.fitted_rect(page, m, tight=True)
+            out.append((x, m))
         del page
         if not out:
             return False
         self.commit_models(index, out)
         self.statusMessage.emit(tr("Fitted to the text (Ctrl+Z undoes it)"))
+        return True
+
+    def fit_selected_text_to_box(self):
+        """Right-click > Fit text to box: the selected text boxes' and callouts' text made as
+        large as fits in their boxes as they are (the box no longer follows its text). One
+        undo step."""
+        if self.selection is None or self.read_only:
+            return False
+        index = self.selection[0]
+        page = self.doc[index]
+        out = [(x, annotations.text_fitted_to_box(page, m)) for x, m in self.selected_models()
+               if m["kind"] in annotations.FIT_KINDS and (m.get("text") or "").strip()]
+        del page
+        if not out:
+            return False
+        self.commit_models(index, out)
+        self.statusMessage.emit(tr("Text sized to fill the box (Ctrl+Z undoes it)"))
         return True
 
     NUDGE = {"": 1.0, "shift": 10.0, "ctrl": 0.1}     # points per arrow-key press
@@ -8592,8 +8650,9 @@ class DocumentView(QScrollArea):
 
     def capture_area(self, index, rect):
         """Capture tool (Bluebeam Snapshot): copy what's in the box, markups included. Ctrl+V
-        here pastes it at the same size as an image markup made of the original vector
-        drawing; a picture of it also pastes into Word, email and so on."""
+        here pastes it into the page at the same size as what it is: lines and text as
+        drawing, a scanned sheet as a picture at its own resolution (capture.py); a picture
+        of it also pastes into Word, email and so on."""
         if not self.require_permission(pymupdf.PDF_PERM_COPY,
                                        tr("Copying pictures or page content")):
             return
@@ -8603,21 +8662,30 @@ class DocumentView(QScrollArea):
         area = (pymupdf.Rect(rect) * page.rotation_matrix) & page.rect    # as displayed
         if area.is_empty:
             return
-        dpi = 300 if area.width * area.height < 200_000 else 200
-        from .render_layers import sync_transparency
-        sync_transparency(page)         # (drawn as a page opened afresh: see there)
-        pix = page.get_pixmap(clip=area, dpi=dpi, annots=True, alpha=False)
-        png = pix.tobytes("png")
-        img = QImage.fromData(png, "PNG")
-        payload = {"png": png, "w": area.width, "h": area.height}
+        from . import capture
+        payload = {"w": area.width, "h": area.height}
+        img = None
         try:
-            from . import capture
-            payload["pdf"], payload["box"] = capture.snapshot(page, area)
+            payload["pdf"], payload["box"], img = capture.take(page, area)
         except Exception:
-            pass                                # the picture alone still pastes
+            pass                                # (the picture alone still pastes)
+        dpi = 300 if area.width * area.height < 200_000 else 200
+        if img is None:
+            from .render_layers import sync_transparency
+            sync_transparency(page)     # (drawn as a page opened afresh: see there)
+            pix = page.get_pixmap(clip=area, dpi=dpi, annots=True, alpha=False)
+            img = QImage(pix.samples_mv, pix.width, pix.height, pix.stride,
+                         QImage.Format.Format_RGB888).copy()
+        elif img.width() > area.width * dpi / 72 * 1.05:
+            # (drawn at the scan's resolution: other programs get it at dpi, as before)
+            from PySide6.QtCore import Qt
+            img = img.scaledToWidth(round(area.width * dpi / 72),
+                                    Qt.TransformationMode.SmoothTransformation)
+        # (its PNG is made only if it's pasted here as a picture: _capture_png)
+        payload["image"] = img
         clip.put("capture", payload, image=img)
-        self.statusMessage.emit(tr("Captured: Ctrl+V pastes it here as sharp vector content "
-                                   "(and as a picture into Word or email)"))
+        self.statusMessage.emit(tr("Captured: Ctrl+V pastes it into a page, as it is here (and "
+                                   "as a picture into Word or email)"))
 
     # ---- Edit objects: the page's own pictures and shapes ------------------
     def content_objects(self, index):
@@ -10549,7 +10617,7 @@ class DocumentView(QScrollArea):
         r = info["rect"]
         clip.put("capture", {"png": png, "w": r.width, "h": r.height},
                  image=QImage.fromData(png, "PNG"))
-        self.statusMessage.emit(tr("Picture copied: Ctrl+V pastes it as an image markup"))
+        self.statusMessage.emit(tr("Picture copied: Ctrl+V pastes it into the page"))
 
     def save_picture(self):
         if not self.require_permission(pymupdf.PDF_PERM_COPY,

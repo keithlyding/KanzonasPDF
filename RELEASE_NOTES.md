@@ -24,6 +24,60 @@ see the English.
 **Novità**
 - Anche Ctrl+Shift+Z ripete, oltre a Ctrl+Y.
 
+## 1.17.28
+
+**New**
+- One tool for the page's text: with Edit text (Ctrl+E), click an empty spot to type new text there; click text to select it, double-click to edit it. Add text and its Shift+T are gone. With Edit text picked, Properties shows the font, size and color for new text.
+- Text boxes and callouts: right-click > Fit text to box makes the text as large as fits in the box.
+
+**Fixed**
+- Fit box to text (right-click, before: Fit to text) now makes the box as narrow as its longest line, not only as tall as its text.
+- With the Text box or Callout tool still picked, a click on a text box opens its text to edit; before, a double-click made a second box over it.
+- A color picked in the color window's big field (not a swatch) now takes when the color was black; before, it stayed black.
+
+## 1.17.28 (es)
+
+**Novedades**
+- Una sola herramienta para el texto de la página: con Editar texto (Ctrl+E), haga clic en un lugar vacío para escribir texto nuevo allí; clic en un texto para seleccionarlo, doble clic para editarlo. Agregar texto y su Shift+T ya no están. Con Editar texto elegida, Propiedades muestra la fuente, el tamaño y el color del texto nuevo.
+- Cuadros de texto y llamadas: botón derecho > Ajustar texto al cuadro hace el texto tan grande como quepa en el cuadro.
+
+**Correcciones**
+- Ajustar cuadro al texto (botón derecho, antes: Ajustar al texto) ahora hace el cuadro tan angosto como su línea más larga, no solo tan alto como su texto.
+- Con la herramienta Cuadro de texto o Llamada todavía elegida, un clic en un cuadro de texto abre su texto para editarlo; antes, un doble clic creaba un segundo cuadro encima.
+- Un color elegido en el campo grande de la ventana de colores (no una muestra) ahora se aplica cuando el color era negro; antes seguía negro.
+
+## 1.17.28 (it)
+
+**Novità**
+- Un solo strumento per il testo della pagina: con Modifica testo (Ctrl+E), fai clic in un punto vuoto per scrivere lì un testo nuovo; clic su un testo per selezionarlo, doppio clic per modificarlo. Aggiungi testo e il suo Shift+T non ci sono più. Con Modifica testo scelto, Proprietà mostra il carattere, la dimensione e il colore del testo nuovo.
+- Caselle di testo e richiami: clic destro > Adatta testo al riquadro rende il testo grande quanto ci sta nel riquadro.
+
+**Correzioni**
+- Adatta riquadro al testo (clic destro, prima: Adatta al testo) ora rende il riquadro stretto quanto la sua riga più lunga, non solo alto quanto il testo.
+- Con lo strumento Casella di testo o Richiamo ancora scelto, un clic su una casella di testo apre il suo testo per modificarlo; prima, un doppio clic creava una seconda casella sopra.
+- Un colore scelto nel campo grande della finestra dei colori (non un campione) ora si applica quando il colore era nero; prima restava nero.
+
+## 1.17.27
+
+**Fixed**
+- Capture area no longer slows down with each capture (found by Big Mike). On a scanned drawing, each capture copied the whole sheet and every capture pasted before it, so captures took longer and longer and scrolling lagged. A capture of a scan is now a picture of just that area at the scan's own resolution, as sharp as the scan.
+- Pasted captures now go into the page itself instead of being markups: Edit objects moves, resizes or deletes them, and Erase content erases in them. Lines and text you capture paste as lines and text. A capture pasted into the gray beside a page is still a markup there.
+- Markups grouped with Arrange > Group now show in captures.
+
+## 1.17.27 (es)
+
+**Correcciones**
+- Capturar área ya no se vuelve más lenta con cada captura (lo encontró Big Mike). En un plano escaneado, cada captura copiaba la hoja entera y todas las capturas pegadas antes, así que tardaban cada vez más y el desplazamiento iba lento. Una captura de un escaneo es ahora una imagen solo de esa zona a la resolución del escaneo, tan nítida como el escaneo.
+- Las capturas pegadas van ahora dentro de la página misma en lugar de ser marcas: Editar objetos las mueve, cambia de tamaño o elimina, y Borrar contenido borra en ellas. Las líneas y el texto capturados se pegan como líneas y texto. Una captura pegada en el gris junto a una página sigue siendo una marca allí.
+- Las marcas agrupadas con Organizar > Agrupar ahora aparecen en las capturas.
+
+## 1.17.27 (it)
+
+**Correzioni**
+- Cattura area non rallenta più a ogni cattura (trovato da Big Mike). Su un disegno scansionato, ogni cattura copiava l'intero foglio e tutte le catture incollate prima, quindi le catture richiedevano sempre più tempo e lo scorrimento era lento. Una cattura di una scansione è ora un'immagine solo di quell'area alla risoluzione della scansione, nitida quanto la scansione.
+- Le catture incollate ora entrano nella pagina stessa invece di essere annotazioni: Modifica oggetti le sposta, le ridimensiona o le elimina, e Cancella contenuto cancella al loro interno. Linee e testo catturati si incollano come linee e testo. Una cattura incollata nel grigio accanto a una pagina resta lì un'annotazione.
+- Le annotazioni raggruppate con Disponi > Raggruppa ora compaiono nelle catture.
+
 ## 1.17.26
 
 **Fixed**

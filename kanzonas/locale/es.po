@@ -17,6 +17,9 @@ msgstr "APROBADO"
 msgid "Add text"
 msgstr "Agregar texto"
 
+msgid "New text"
+msgstr "Texto nuevo"
+
 #: annotations.py:105 document_view.py:3348 main_window.py:77
 msgid "Edit text"
 msgstr "Editar texto"
@@ -1312,8 +1315,8 @@ msgid "Copying pictures or page content"
 msgstr "Copiar imágenes o contenido de la página"
 
 #: document_view.py:3699
-msgid "Captured: Ctrl+V pastes it here as sharp vector content (and as a picture into Word or email)"
-msgstr "Capturado: Ctrl+V lo pega aquí como contenido vectorial nítido (y como imagen en Word o en el correo electrónico)"
+msgid "Captured: Ctrl+V pastes it into a page, as it is here (and as a picture into Word or email)"
+msgstr "Capturado: Ctrl+V lo pega en una página, tal como está aquí (y como imagen en Word o en el correo electrónico)"
 
 #: document_view.py:3788
 msgid "{n} text"
@@ -1426,8 +1429,8 @@ msgid "Ungrouped"
 msgstr "Desagrupado"
 
 #: document_view.py:4055
-msgid "Picture copied: Ctrl+V pastes it as an image markup"
-msgstr "Imagen copiada: Ctrl+V la pega como una marca de imagen"
+msgid "Picture copied: Ctrl+V pastes it into the page"
+msgstr "Imagen copiada: Ctrl+V la pega en la página"
 
 #: document_view.py:4067
 msgid "Save picture as"
@@ -1832,8 +1835,8 @@ msgid "Pan the page (H)"
 msgstr "Desplazar la página (H)"
 
 #: main_window.py:77
-msgid "Edit existing text: click text to select it, double-click to type in it (Ctrl+E)"
-msgstr "Editar el texto existente: haga clic en el texto para seleccionarlo y doble clic para escribir en él (Ctrl+E)"
+msgid "Edit and add text: click text to select it, double-click to type in it, click an empty spot to add text there (Ctrl+E)"
+msgstr "Editar y agregar texto: haga clic en el texto para seleccionarlo, doble clic para escribir en él, y clic en un lugar vacío para agregar texto allí (Ctrl+E)"
 
 #: main_window.py:78
 msgid "Highlight text"
@@ -11364,8 +11367,8 @@ msgstr "Ajustar el cuadro a su texto"
 msgid "The box grows or shrinks to its text as you type or change the font size; its width stays, and the text wraps in it. Changing its height by hand turns this off."
 msgstr "El cuadro crece o se encoge con su texto al escribir o cambiar el tamaño de fuente; su ancho se mantiene y el texto se ajusta dentro. Cambiar su altura a mano lo desactiva."
 
-msgid "Fit to text"
-msgstr "Ajustar al texto"
+msgid "Fit box to text"
+msgstr "Ajustar cuadro al texto"
 
 msgid "Fitted to the text (Ctrl+Z undoes it)"
 msgstr "Ajustado al texto (Ctrl+Z lo deshace)"
@@ -12213,3 +12216,15 @@ msgstr "Este campo ya está firmado. ¿Reemplazar la firma?"
 
 msgid "This field already has initials. Replace them?"
 msgstr "Este campo ya tiene iniciales. ¿Reemplazarlas?"
+
+msgid "Fit text to box"
+msgstr "Ajustar texto al cuadro"
+
+msgid "Text sized to fill the box (Ctrl+Z undoes it)"
+msgstr "Texto ajustado para llenar el cuadro (Ctrl+Z lo deshace)"
+
+msgid "Pasted into the page. Edit objects (Shift+O) moves, resizes or deletes it; Ctrl+Z undoes it."
+msgstr "Pegado en la página. Editar objetos (Shift+O) lo mueve, cambia de tamaño o elimina; Ctrl+Z lo deshace."
+
+msgid "Pasted as a markup: it reaches past the page's edge, where the page itself can't show it. Pasted on the page, it goes into the page."
+msgstr "Pegado como marca: sobresale del borde de la página, donde la página misma no puede mostrarlo. Pegado sobre la página, va dentro de la página."
