@@ -27,8 +27,10 @@ class ToolsMenu(unittest.TestCase):
     def test_everyday_tools_first_then_submenus(self):
         top = [a for a in self.menu.actions() if not a.isSeparator()]
         self.assertLessEqual(len(top), 20)
-        self.assertEqual([a.text().replace("&", "") for a in top[:5]],
-                         ["Select", "Hand", "Edit text", "Add text", "Edit objects"])
+        # (Add text is Edit text's click on an empty spot since the owner's 8 Dec 2026 "just
+        # one option instead of two")
+        self.assertEqual([a.text().replace("&", "") for a in top[:4]],
+                         ["Select", "Hand", "Edit text", "Edit objects"])
         subs = [a.text() for a in top if a.menu() is not None]
         self.assertEqual(subs, ["&Markup", "&Shapes", "M&easure", "S&ign", "Fo&rm fields",
                                 "Pa&ge tools", "&Drawing"])
@@ -62,8 +64,9 @@ class ToolsMenu(unittest.TestCase):
                 elif not a.isSeparator():
                     seen.append(a)
         walk(self.menu)
+        from kanzonas.main_window import HIDDEN_TOOLS
         for tid, a in self.w.tool_actions.items():
-            self.assertEqual(seen.count(a), 1, tid)
+            self.assertEqual(seen.count(a), 0 if tid in HIDDEN_TOOLS else 1, tid)
 
     def test_where_some_are(self):
         def sub(name):

@@ -23,10 +23,10 @@ without loading pages."""
 import json
 import re
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import (QColorDialog, QDialog, QDialogButtonBox, QGridLayout, QLabel,
-                               QPushButton, QToolButton, QVBoxLayout)
+                               QPushButton, QSpinBox, QToolButton, QVBoxLayout, QWidget)
 
 from .i18n import tr
 
@@ -35,6 +35,7 @@ RECENT_MAX = 12          # colors kept in Recent
 DOCUMENT_MAX = 24        # colors shown from the document (two rows)
 PER_ROW = 12             # swatches on a row
 SWATCH = 20              # px: a swatch's color square
+DARK = 64                # a brightness (0-255) at or under which a click on the colors brightens
 
 _HEX = re.compile(r"^#[0-9a-f]{6}$")
 _REF = re.compile(r"(\d+)\s+\d+\s+R")
@@ -223,11 +224,37 @@ class ColorPicker(QDialog):
             # (Enter is OK: left as they are, Enter clicked Qt's Pick Screen Color)
             b.setAutoDefault(False)
             b.setDefault(False)
+        # Qt's field of colors picks a hue and saturation and keeps the brightness: from black
+        # (text's color), a click there stayed black and OK changed nothing (the owner, 8 Dec
+        # 2026: "when using the color palette (not preset colors), the text color didn't
+        # take"). A click there on a color this dark makes it full brightness first.
+        self._field, self._value = self._brightness_parts()
+        if self._field is not None:
+            self._field.installEventFilter(self)
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.button(QDialogButtonBox.Ok).setDefault(True)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         lay.addWidget(buttons)
+
+    def _brightness_parts(self):
+        """Qt's field of colors (hue across, saturation down) and its brightness box (Val),
+        or (None, None) if this Qt lays its dialog out otherwise: the boxes come hue (0-359),
+        saturation, brightness."""
+        field = next((w for w in self.dialog.findChildren(QWidget)
+                      if w.metaObject().className().endswith("QColorPicker")), None)
+        boxes = self.dialog.findChildren(QSpinBox)
+        hue = next((i for i, b in enumerate(boxes) if b.maximum() == 359), None)
+        if field is None or hue is None or hue + 2 >= len(boxes) or \
+                boxes[hue + 2].maximum() != 255:
+            return None, None
+        return field, boxes[hue + 2]
+
+    def eventFilter(self, obj, e):
+        if obj is self._field and e.type() == QEvent.MouseButtonPress and \
+                self._value.value() <= DARK:
+            self._value.setValue(255)
+        return super().eventFilter(obj, e)
 
     def _row(self, lay, label, colors):
         """A row of swatches under its label (none, and no label, without colors)."""

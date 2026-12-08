@@ -7225,8 +7225,9 @@ class DocumentView(QScrollArea):
             m["kind"] in annotations.FIT_KINDS for _x, m in self.selected_models())
 
     def fit_selected_to_text(self):
-        """Right-click > Fit to text (issue #90): the selected text boxes and callouts made as
-        tall as their text at their width, and from then on following it. One undo step."""
+        """Right-click > Fit box to text (issue #90): the selected text boxes and callouts made
+        as tall as their text and as narrow as its longest line (its lines breaking where they
+        did), and from then on as tall as their text. One undo step."""
         if self.selection is None or self.read_only:
             return False
         index = self.selection[0]
@@ -7237,12 +7238,30 @@ class DocumentView(QScrollArea):
                 continue
             m = annotations.copy(m)
             m["props"]["fit"] = True
-            out.append((x, annotations.fitted(page, m)))
+            m["rect"] = annotations.fitted_rect(page, m, tight=True)
+            out.append((x, m))
         del page
         if not out:
             return False
         self.commit_models(index, out)
         self.statusMessage.emit(tr("Fitted to the text (Ctrl+Z undoes it)"))
+        return True
+
+    def fit_selected_text_to_box(self):
+        """Right-click > Fit text to box: the selected text boxes' and callouts' text made as
+        large as fits in their boxes as they are (the box no longer follows its text). One
+        undo step."""
+        if self.selection is None or self.read_only:
+            return False
+        index = self.selection[0]
+        page = self.doc[index]
+        out = [(x, annotations.text_fitted_to_box(page, m)) for x, m in self.selected_models()
+               if m["kind"] in annotations.FIT_KINDS and (m.get("text") or "").strip()]
+        del page
+        if not out:
+            return False
+        self.commit_models(index, out)
+        self.statusMessage.emit(tr("Text sized to fill the box (Ctrl+Z undoes it)"))
         return True
 
     NUDGE = {"": 1.0, "shift": 10.0, "ctrl": 0.1}     # points per arrow-key press

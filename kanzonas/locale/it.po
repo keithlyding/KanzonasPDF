@@ -23,6 +23,9 @@ msgstr "APPROVATO"
 msgid "Add text"
 msgstr "Aggiungi testo"
 
+msgid "New text"
+msgstr "Testo nuovo"
+
 #: annotations.py:105 document_view.py:3348 main_window.py:77
 msgid "Edit text"
 msgstr "Modifica testo"
@@ -1838,8 +1841,8 @@ msgid "Pan the page (H)"
 msgstr "Sposta la pagina (H)"
 
 #: main_window.py:77
-msgid "Edit existing text: click text to select it, double-click to type in it (Ctrl+E)"
-msgstr "Modifica il testo esistente: fai clic sul testo per selezionarlo, doppio clic per scriverci (Ctrl+E)"
+msgid "Edit and add text: click text to select it, double-click to type in it, click an empty spot to add text there (Ctrl+E)"
+msgstr "Modifica e aggiungi testo: fai clic sul testo per selezionarlo, doppio clic per scriverci, clic in un punto vuoto per aggiungere testo lì (Ctrl+E)"
 
 #: main_window.py:78
 msgid "Highlight text"
@@ -11428,8 +11431,8 @@ msgstr "Adatta il riquadro al testo"
 msgid "The box grows or shrinks to its text as you type or change the font size; its width stays, and the text wraps in it. Changing its height by hand turns this off."
 msgstr "Il riquadro si allarga o si riduce con il testo mentre scrivi o cambi la dimensione del carattere; la larghezza resta e il testo va a capo al suo interno. Cambiare l'altezza a mano disattiva questa opzione."
 
-msgid "Fit to text"
-msgstr "Adatta al testo"
+msgid "Fit box to text"
+msgstr "Adatta riquadro al testo"
 
 msgid "Fitted to the text (Ctrl+Z undoes it)"
 msgstr "Adattato al testo (Ctrl+Z annulla)"
@@ -12277,6 +12280,12 @@ msgstr "Questo campo è già firmato. Sostituire la firma?"
 
 msgid "This field already has initials. Replace them?"
 msgstr "Questo campo ha già una sigla. Sostituirla?"
+
+msgid "Fit text to box"
+msgstr "Adatta testo al riquadro"
+
+msgid "Text sized to fill the box (Ctrl+Z undoes it)"
+msgstr "Testo ridimensionato per riempire il riquadro (Ctrl+Z lo annulla)"
 
 msgid "Pasted into the page. Edit objects (Shift+O) moves, resizes or deletes it; Ctrl+Z undoes it."
 msgstr "Incollato nella pagina. Modifica oggetti (Shift+O) lo sposta, lo ridimensiona o lo elimina; Ctrl+Z lo annulla."
