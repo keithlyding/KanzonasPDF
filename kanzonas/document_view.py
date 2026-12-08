@@ -905,17 +905,23 @@ def _capture_png(payload):
     return payload["png"]
 
 
-def _capture_for(doc, payload):
-    """The captured snapshot's PDF bytes for pasting into doc: as taken into the document it
-    was taken from (its pictures whole, shared with that document's own: capture.share);
-    into another one, its pictures cut to the area first (not the rest of a scanned sheet
-    hidden in it), once."""
-    from . import capture
-    src = payload.get("doc")
-    if src is not None and src() is doc:
-        return payload["pdf"]
+def _capture_for(payload):
+    """The captured snapshot's PDF bytes for pasting: its pictures cut to the area (not the
+    rest of a scanned sheet in every paste), cut on a thread of its own since the capture
+    (capture.start_cut); a paste before that's done waits for it."""
     if payload.get("cut") is None:
-        payload["cut"] = capture.cut(payload["pdf"], payload["box"])
+        cutting = payload.get("cutting")
+        if cutting is None:
+            from . import capture
+            cutting = payload["cutting"] = capture.start_cut(payload["pdf"], payload["box"])
+        busy = not cutting.ready()
+        if busy:
+            QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            payload["cut"] = cutting.result()
+        finally:
+            if busy:
+                QApplication.restoreOverrideCursor()
     return payload["cut"]
 
 
@@ -4217,7 +4223,7 @@ class DocumentView(QScrollArea):
 
         def do():
             if payload.get("pdf"):
-                model["img"] = capture.make_form(self.doc, _capture_for(self.doc, payload),
+                model["img"] = capture.make_form(self.doc, _capture_for(payload),
                                                  payload["box"])
             made["xref"] = annotations.write(self.doc[index], model).xref
             self._on_markup_layer([made["xref"]])
@@ -4253,10 +4259,9 @@ class DocumentView(QScrollArea):
                 pg = self.doc[index]
                 if payload.get("pdf"):
                     # as it was: lines, text and pictures (sharp at any zoom and in print)
-                    form = capture.place(pg, _capture_for(self.doc, payload), payload["box"],
+                    form = capture.place(pg, _capture_for(payload), payload["box"],
                                          rect, payload.get("opaque", False))
-                    src = payload.get("doc")
-                    if src is not None and src() is self.doc:
+                    if payload.get("doc") == id(self.doc):
                         capture.share(self.doc, form, payload.get("known"))
                 else:
                     pg.insert_image(rect, stream=_capture_png(payload), keep_proportion=False,
@@ -8663,14 +8668,19 @@ class DocumentView(QScrollArea):
         area = (pymupdf.Rect(rect) * page.rotation_matrix) & page.rect    # as displayed
         if area.is_empty:
             return
-        import weakref
         from . import capture
         payload = {"w": area.width, "h": area.height}
         dpi = 300 if area.width * area.height < 200_000 else 200
         try:
             payload["pdf"], payload["box"], payload["known"], payload["opaque"] = \
                 capture.take(page, area)
-            payload["doc"] = weakref.ref(self.doc)
+            # (which document it's from: a paste into it shares what's already there,
+            # capture.share, each object checked to be the same; a Document can't be
+            # weakly referenced, and holding it would keep a closed one in memory)
+            payload["doc"] = id(self.doc)
+            # its pictures are cut to the area while nothing waits on it (a 600 dpi scan's
+            # decoding takes most of a second): ready by the time it's pasted
+            payload["cutting"] = capture.start_cut(payload["pdf"], payload["box"])
         except Exception:
             # (the picture alone still pastes: drawn now, the page may change)
             from .render_layers import sync_transparency
@@ -8680,14 +8690,15 @@ class DocumentView(QScrollArea):
                          QImage.Format.Format_RGB888).copy()
             payload["picture"] = lambda: img
         if "picture" not in payload:
-            # the picture for other programs (and for a paste as a picture) is drawn from the
-            # snapshot when it's first asked for, not now: decoding a scanned sheet took most
-            # of the capture's time
+            # the picture for other programs (and for a paste as a picture) is drawn when
+            # it's first asked for, not now, from the snapshot with its pictures cut (only
+            # the area of a scanned sheet decoded)
             got = {}
 
             def drawn():
                 if "img" not in got:
-                    got["img"] = capture.picture(payload["pdf"], payload["box"], dpi)
+                    got["img"] = capture.picture(_capture_for(payload), payload["box"],
+                                                 dpi)
                 return got["img"]
             payload["picture"] = drawn
         clip.put("capture", payload, image=payload["picture"])

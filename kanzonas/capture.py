@@ -114,10 +114,18 @@ def share(doc, form, known):
             if kind not in ("/Form", "/Image"):
                 continue
             orig = known.get(_fingerprint(doc, ref, memo))
-            if orig is not None and orig != ref and _fingerprint(doc, orig, memo) in known:
+            if orig is not None and orig != ref and _same(doc, orig, known, memo):
                 doc.xref_set_key(holder, (path + "/" if path else "") + name, f"{orig} 0 R")
             elif kind == "/Form":
                 todo.append(ref)
+
+
+def _same(doc, xref, known, memo):
+    """Whether xref is still an object of doc that `known` holds (by its fingerprint)."""
+    try:
+        return 0 < xref < doc.xref_length() and _fingerprint(doc, xref, memo) in known
+    except Exception:
+        return False                    # (not an object that can be read: not shared)
 
 
 def _xobjects(doc, xref):
@@ -152,22 +160,231 @@ def _put_xobject(doc, page_xref, name, xref):
 
 
 def cut(data, box):
-    """The snapshot with each picture cut to its pixels in box (and a few around), for another
-    document: it shows the same, without the rest of a scanned sheet in that file."""
+    """The snapshot with each picture cut to its pixels in box (and a few around): it shows
+    the same, without the rest of a scanned sheet in the file where it's pasted (each paste
+    of a whole scan was decoded again whenever the page was drawn). Waits for the cutting;
+    start_cut() starts it without waiting."""
+    return start_cut(data, box).result()
+
+
+class _Cutting:
+    """A snapshot's pictures being cut (start_cut): the JPEG pictures decoded and encoded
+    again on a thread of their own, the rest when the result is asked for."""
+
+    def __init__(self, data, box):
+        import threading
+        self.data, self.box = data, box
+        self.plan, self.jobs = _plan(data, box)
+        self.parts = {}
+        self.thread = None
+        if self.jobs:
+            self.thread = threading.Thread(target=self._run, daemon=True,
+                                           name="capture-cut")
+            self.thread.start()
+
+    def _run(self):
+        # (no PyMuPDF here: only Qt's JPEG reader and writer, which leave Python free
+        # while they work)
+        for xref, job in self.jobs.items():
+            try:
+                self.parts[xref] = _jpeg_part(*job)
+            except Exception:
+                self.parts[xref] = None     # (cut on the main thread instead)
+
+    def ready(self):
+        return self.thread is None or not self.thread.is_alive()
+
+    def result(self):
+        """The cut snapshot's PDF bytes (made once)."""
+        if self.thread is not None:
+            self.thread.join()
+            self.thread = None
+        if self.plan is not None:
+            self.data = _finish_cut(self.data, self.box, self.plan, self.parts)
+            self.plan = self.jobs = self.parts = None
+        return self.data
+
+
+def start_cut(data, box):
+    """Start cutting the snapshot's pictures to box (cut()), a JPEG's decoding (most of a
+    second for a 600 dpi scan) on a thread of its own: returns an object whose ready() tells
+    whether that's done and whose result() gives the cut snapshot, waiting for it if not."""
+    return _Cutting(data, box)
+
+
+def _keep_box(page, box):
+    h = page.rect.height
+    x0, y0, x1, y1 = box
+    return pymupdf.Rect(x0, h - y1, x1, h - y0) & page.rect
+
+
+def _plan(data, box):
+    """({picture xref: rect of its unit square to keep}, whether one stays whole) for the
+    snapshot, and {xref: arguments of _jpeg_part} for the JPEG pictures among them; (None,
+    {}) when it has no picture to cut. Pictures inside captures pasted before are left as
+    they are: they were cut to their own area, and left alone they're the very ones already
+    in the document (share())."""
     tmp = pymupdf.open("pdf", data)
     try:
         tp = tmp[0]
-        h = tp.rect.height
-        x0, y0, x1, y1 = box
-        keep = pymupdf.Rect(x0, h - y1, x1, h - y0) & tp.rect
         if not tp.get_images(full=True):
-            return data
-        whole = _crop_pictures(tp, keep)
+            return None, {}
+        want, whole = _wanted(tp, _keep_box(tp, box), _in_pastes(tmp, tp.xref))
+        jobs = {}
+        for xref, unit in want.items():
+            job = _jpeg_job(tmp, xref, unit)
+            if job is not None:
+                jobs[xref] = job
+        return (want, whole), jobs
+    finally:
+        tmp.close()
+
+
+def _finish_cut(data, box, plan, parts):
+    """The snapshot with its pictures replaced by their parts: those from the thread
+    (parts: {xref: (JPEG bytes, gray) or None}), the others cut here."""
+    want, whole = plan
+    tmp = pymupdf.open("pdf", data)
+    try:
+        tp = tmp[0]
+        for xref, unit in want.items():
+            try:
+                got = parts.get(xref)
+                if got is not None:
+                    _put_part(tmp, xref, got, unit)
+                else:
+                    whole |= not _crop_one(tmp, xref, unit)
+            except Exception:
+                # (left whole: _remove_outside blanks its pixels outside the box)
+                whole = True
         if whole:
-            _remove_outside(tp, keep, True, text=False)
+            # (the captures pasted before kept out of it: blanking rewrites every drawing
+            # group it passes through, theirs included, a copy of each in every paste)
+            held = _hold_pastes(tp)
+            _remove_outside(tp, _keep_box(tp, box), True, text=False)
+            _put_back(tmp[0], held)
         return tmp.tobytes(garbage=3, deflate=True)
     finally:
         tmp.close()
+
+
+def _in_pastes(doc, page_xref):
+    """The xrefs drawn inside captures pasted on the page (place()), at any depth."""
+    out = set()
+    todo = list(_pasted_forms(doc, page_xref))
+    while todo:
+        x = todo.pop()
+        if x in out:
+            continue
+        out.add(x)
+        holder, path = _xobjects(doc, x)
+        if holder is not None:
+            todo += [int(r) for _n, r in NAMED.findall(
+                doc.xref_get_key(holder, path)[1] if path else
+                doc.xref_object(holder, compressed=True))]
+    return out
+
+
+def _pixels(w, h, unit):
+    """The pixels [c0, c1) x [r0, r1) of a w x h picture to keep for `unit` (a rect of its
+    unit square), with one around (smoothing reads a pixel's neighbors); None when that's
+    most of the picture (it stays whole)."""
+    m = 1
+    c0, r0 = max(0, int(unit.x0 * w) - m), max(0, int(unit.y0 * h) - m)
+    c1, r1 = min(w, int(unit.x1 * w + 0.999) + m), min(h, int(unit.y1 * h + 0.999) + m)
+    if unit.is_empty or c1 <= c0 or r1 <= r0:
+        c0, r0, c1, r1 = 0, 0, 1, 1     # not seen in the box at all: one pixel
+    if (c1 - c0) * (r1 - r0) > 0.8 * w * h:
+        return None
+    return c0, r0, c1, r1
+
+
+def _jpeg_job(doc, xref, unit):
+    """(JPEG bytes, w, h, pixels to keep, gray) for a plain JPEG picture to cut off the main
+    thread: 8 bits, gray or RGB (by its color space, kept as it is), no decode array, mask or
+    decoding settings. None for any other."""
+    get = lambda k: doc.xref_get_key(xref, k)
+    if get("Subtype")[1] != "/Image" or get("Filter")[1] != "/DCTDecode" or \
+            get("BitsPerComponent")[1] != "8" or get("ImageMask")[1] == "true" or \
+            any(get(k)[0] != "null" for k in ("Mask", "SMask", "Decode", "DecodeParms")):
+        return None
+    cs = get("ColorSpace")
+    if cs[1] == "/DeviceGray":
+        gray = True
+    elif cs[1] == "/DeviceRGB":
+        gray = False
+    else:
+        n = _icc_components(doc, cs)
+        if n not in (1, 3):
+            return None
+        gray = n == 1
+    w, h = int(get("Width")[1]), int(get("Height")[1])
+    px = _pixels(w, h, unit)
+    if px is None:
+        return None
+    return doc.xref_stream_raw(xref), w, h, px, gray
+
+
+def _icc_components(doc, cs):
+    """The number of components of an /ICCBased color space (xref_get_key's answer), else
+    None."""
+    text = doc.xref_object(int(cs[1].split()[0]), compressed=True) if cs[0] == "xref" else \
+        cs[1] if cs[0] == "array" else ""
+    hit = re.fullmatch(r"\s*\[\s*/ICCBased\s+(\d+) 0 R\s*\]\s*", text)
+    if not hit:
+        return None
+    n = doc.xref_get_key(int(hit.group(1)), "N")
+    return int(n[1]) if n[0] == "int" else None
+
+
+def _jpeg_part(raw, w, h, px, gray):
+    """The pixels px of JPEG raw as a JPEG of their own (Qt's reader decodes only down to
+    the last row kept; Qt's writer encodes at high quality). Returns (bytes, gray) or None.
+    Runs on a worker thread: Qt only."""
+    from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QRect, QSize
+    from PySide6.QtGui import QColorSpace, QImage, QImageReader
+    c0, r0, c1, r1 = px
+    data = QByteArray(raw)
+    buf = QBuffer(data)
+    buf.open(QIODevice.OpenModeFlag.ReadOnly)
+    try:
+        reader = QImageReader(buf, b"jpeg")
+        reader.setAutoTransform(False)          # (the PDF places the pixels as stored)
+        if reader.size() != QSize(w, h):
+            return None
+        reader.setClipRect(QRect(c0, r0, c1 - c0, r1 - r0))
+        img = reader.read()
+    finally:
+        buf.close()
+    if img.isNull() or (img.width(), img.height()) != (c1 - c0, r1 - r0):
+        return None
+    want = QImage.Format.Format_Grayscale8 if gray else QImage.Format.Format_RGB888
+    if img.format() == QImage.Format.Format_CMYK8888:
+        return None
+    if img.format() != want:
+        img = img.convertToFormat(want)
+    img.setColorSpace(QColorSpace())    # (the PDF's color space applies, not one in the JPEG)
+    out = QByteArray()
+    ob = QBuffer(out)
+    ob.open(QIODevice.OpenModeFlag.WriteOnly)
+    ok = img.save(ob, "JPG", 92)
+    ob.close()
+    return (bytes(out), gray) if ok else None
+
+
+def _put_part(doc, xref, got, unit):
+    """Replace JPEG picture xref by its part (from _jpeg_part), keeping its color space."""
+    data, gray = got
+    get = lambda k: doc.xref_get_key(xref, k)
+    w, h = int(get("Width")[1]), int(get("Height")[1])
+    c0, r0, c1, r1 = _pixels(w, h, unit)
+    cs = get("ColorSpace")[1]
+    inner = doc.get_new_xref()
+    doc.update_object(inner, f"<< /Type /XObject /Subtype /Image /Width {c1 - c0} "
+                             f"/Height {r1 - r0} /ColorSpace {cs} /BitsPerComponent 8 >>")
+    doc.update_stream(inner, data, compress=False)
+    doc.xref_set_key(inner, "Filter", "/DCTDecode")     # (update_stream drops /Filter)
+    _wrap(doc, xref, inner, (c0, r0, c1, r1), w, h)
 
 
 def picture(data, box, dpi):
@@ -224,6 +441,8 @@ def _drawing(page, area):
         keep = area & tp.rect
         box = (area * pdfcoords.to_pdf(tp)).normalize()
         held = _hold_pastes(tp, m, box)
+        _bound_draws(tmp, held, m)
+        tp = tmp[0]
         # (the pictures stay whole, not decoded: share() or cut() when it's pasted)
         _remove_outside(tp, keep, False)
         _put_back(tmp[0], held)
@@ -282,7 +501,7 @@ def _upright(page):
 PASTE_DO = re.compile(rb"q\s+(?:((?:[-+.\deE]+\s+){6})cm\s+)?/([^\s/\[\]<>()]+)\s+Do\s+Q")
 
 
-def _hold_pastes(page, m, box):
+def _hold_pastes(page, m=None, box=None):
     """Take the captures pasted on the page (place()) out of its drawing before the rest of
     it is trimmed to the box: trimming rewrites every drawing group it passes through, so a
     capture taking in earlier pasted captures held fresh copies of them, and of the ones
@@ -290,7 +509,8 @@ def _hold_pastes(page, m, box):
     in the drawing as a marker (_put_back puts it back as it is: share() then finds it is
     the one already in the document); one outside the box, or wholly under a later pasted
     scan (an opaque capture), is left out. m: the matrix _upright put first; box: the area
-    in PDF space. Returns {marker: xref}."""
+    in PDF space; with no box, every one stays. Returns {marker: (xref, its use in the
+    drawing with the marker for its name, the part of the box it's in or None)}."""
     doc = page.parent
     holder, path = _xobjects(doc, page.xref)
     contents = page.get_contents()
@@ -312,6 +532,9 @@ def _hold_pastes(page, m, box):
         if got is None:
             continue
         ref, opaque = got
+        if box is None:
+            found.append((hit, ref, opaque, None))
+            continue
         r = _form_box(doc, ref)
         if hit.group(1):
             r = r * pymupdf.Matrix(*(float(v) for v in hit.group(1).split()))
@@ -322,19 +545,110 @@ def _hold_pastes(page, m, box):
     out = []
     end = 0
     for k, (hit, ref, opaque, r) in enumerate(found):
-        seen = r & box
-        later = [q + (0.5, 0.5, -0.5, -0.5) for _h, _x, o, q in found[k + 1:] if o]
         out.append(data[end:hit.start()])
         end = hit.end()
-        if seen.is_empty or _covered(seen, later):
-            continue                    # (doesn't show in the box)
+        part = None
+        if r is not None:
+            part = r & box
+            # (a sliver under a hundredth of a point along an edge doesn't count)
+            seen = part + (0.01, 0.01, -0.01, -0.01)
+            later = [q for _h, _x, o, q in found[k + 1:] if o]
+            if seen.is_empty or _covered(seen, later):
+                continue                # (doesn't show in the box)
         marker = b"KZPaste%d" % len(held)
         g, a, b = hit.group(0), hit.start(2) - hit.start(), hit.end(2) - hit.start()
-        held[marker] = (ref, g[:a] + marker + g[b:])
+        held[marker] = (ref, g[:a] + marker + g[b:], part)
         out.append(b"/" + marker + b" MP")
     out.append(data[end:])
     doc.update_stream(contents[0], b"".join(out))
     return held
+
+
+BUDGET = 48     # pictures a capture draws, earlier pasted captures in it included, at most
+
+
+def _bound_draws(doc, held, m):
+    """Keep a capture from drawing more than about BUDGET pictures. A capture taking in
+    captures pasted before keeps them as they are, inside it (lines stay lines), and each of
+    those keeps the ones it took in: captures of captures of one spot drew twice as many
+    pictures each time (ten rounds: over a thousand, the page taking 1.5 s to draw). Over
+    the budget, the held captures drawing the most are drawn as one picture each instead,
+    of their part in the box only (_raster), until it's under. held: from _hold_pastes, its
+    entries replaced in place."""
+    memo = {}
+    count = {k: _draws(doc, v[0], memo) for k, v in held.items()}
+    total = sum(count.values())
+    for marker in sorted(held, key=lambda k: -count[k]):
+        if total <= BUDGET or count[marker] <= 2:
+            break
+        ref, use, part = held[marker]
+        if part is None or part.is_empty:
+            continue
+        try:
+            held[marker] = _raster(doc, ref, use, marker, part, m) + (part,)
+        except Exception:
+            continue                    # (left as it is: drawn, if slower)
+        total -= count[marker] - 1
+
+
+def _draws(doc, xref, memo):
+    """How many pictures drawing Form XObject xref draws (each form it uses counted once
+    per form using it, as drawn)."""
+    if xref in memo:
+        return memo[xref]
+    memo[xref] = 0                      # (a form reached again inside itself)
+    n = 0
+    holder, path = _xobjects(doc, xref)
+    if holder is not None:
+        for _name, ref in NAMED.findall(doc.xref_get_key(holder, path)[1] if path else
+                                        doc.xref_object(holder, compressed=True)):
+            kind = doc.xref_get_key(int(ref), "Subtype")[1]
+            n += 1 if kind == "/Image" else _draws(doc, int(ref), memo) if kind == "/Form" \
+                else 0
+    memo[xref] = n
+    return n
+
+
+def _raster(doc, xref, use, marker, part, m):
+    """(picture xref, its use) drawing what pasted capture xref, drawn by `use`, shows in
+    `part` (PDF space of the snapshot, whose drawing starts with matrix m), as one picture: at
+    the resolution of the pictures in it (at most 600 dpi), 300 dpi when it has none;
+    see-through where it is."""
+    page = doc.new_page(width=part.width, height=part.height)
+    try:
+        doc.xref_set_key(page.xref, "Resources",
+                         f"<< /XObject << /{marker.decode()} {xref} 0 R >> >>")
+        c = doc.get_new_xref()
+        doc.update_object(c, "<<>>")
+        doc.update_stream(c, b"1 0 0 1 %.6f %.6f cm %.6f %.6f %.6f %.6f %.6f %.6f cm "
+                          % ((-part.x0, -part.y0) + tuple(m)) + use)
+        doc.xref_set_key(page.xref, "Contents", f"{c} 0 R")
+        page = doc[page.number]
+        dpi = 0
+        for info in page.get_image_info():
+            b = pymupdf.Rect(info["bbox"])
+            if b.width > 0 and b.height > 0:
+                dpi = max(dpi, 72 * max(info["width"] / b.width, info["height"] / b.height))
+        dpi = min(600, max(150, dpi)) if dpi else 300
+        # (at most 40 megapixels)
+        dpi = min(dpi, 72 * (40e6 / max(1.0, part.width * part.height)) ** 0.5)
+        # (a scan's capture covers all of its box: no see-through part to keep, and its
+        # picture a JPEG as the scan is, not a lossless one many times its size)
+        solid = doc.xref_get_key(xref, "KZCapture")[1] == "/Opaque"
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(dpi / 72, dpi / 72), alpha=not solid)
+    finally:
+        doc.delete_page(page.number)
+    mask = None
+    if not solid:
+        a = pymupdf.Pixmap(None, pix)
+        mask = _new_picture(doc, pymupdf.Pixmap(pymupdf.csGRAY, a.width, a.height,
+                                                a.samples, False), False)
+        pix = pymupdf.Pixmap(pix, 0)
+    picture = _new_picture(doc, pix, solid, mask)
+    # (drawn where the marker is, the drawing's matrix there being m)
+    return picture, (b"q %.9f %.9f %.9f %.9f %.9f %.9f cm %.6f 0 0 %.6f %.6f %.6f cm /"
+                     % (tuple(~m) + (part.width, part.height, part.x0, part.y0))
+                     + marker + b" Do Q")
 
 
 def _form_box(doc, xref):
@@ -377,10 +691,10 @@ def _put_back(page, held):
         data = doc.xref_stream(x) or b""
         if b"KZPaste" not in data:
             continue
-        for marker, (_ref, use) in held.items():
+        for marker, (_ref, use, _part) in held.items():
             data = data.replace(b"/" + marker + b" MP", b" " + use + b" ")
         doc.update_stream(x, data)
-    for marker, (ref, _use) in held.items():
+    for marker, (ref, _use, _part) in held.items():
         _put_xobject(doc, page.xref, marker.decode(), ref)
 
 
@@ -409,15 +723,13 @@ def _covered_by_picture(page, keep):
     return False
 
 
-def _crop_pictures(page, keep):
-    """Cut each picture down to its pixels in `keep` (and a few around): a scanned sheet is one
-    picture of the whole page, and blanking all of it outside the box (as _remove_outside
-    does) still left a picture of the whole sheet's size in every paste, each one decoded
-    whenever the page was drawn. The cut picture goes where the whole one was, as a drawing
-    group placing it where its pixels were, so it shows exactly as before at its own
-    resolution. A picture this can't cut (a stencil, a color key, an unusual color space) is
-    left to _remove_outside. Returns whether one was left whole."""
-    doc = page.parent
+def _wanted(page, keep, skip=()):
+    """Which pictures to cut down to their pixels in `keep` (and a few around): a scanned
+    sheet is one picture of the whole page, and blanking all of it outside the box (as
+    _remove_outside does) still left a picture of the whole sheet's size in every paste, each
+    one decoded whenever the page was drawn. Returns ({xref: rect of its unit square to
+    keep}, whether a picture showing in keep can't be told and stays whole). skip: pictures
+    left as they are."""
     # each placement's picture, told by its size in pixels (get_image_info's own matching
     # decodes every picture twice: a second for a scanned sheet); two of one size are left
     # whole rather than risk cutting one to where the other shows
@@ -428,6 +740,11 @@ def _crop_pictures(page, keep):
     whole = False
     for info in page.get_image_info():
         found = by_size.get((info["width"], info["height"]), ())
+        if found and found <= set(skip):
+            continue                    # (one inside an earlier paste: left as it is)
+        found = set(found) - set(skip)
+        # (a placement of one in skip of the size of one cut widens what that one keeps:
+        # more of it kept, never less)
         xref = next(iter(found)) if len(found) == 1 else 0
         if xref <= 0:
             # (one of two of a size, or an inline picture: left whole if it shows)
@@ -440,13 +757,7 @@ def _crop_pictures(page, keep):
         # (the unit square's top left is the picture's first pixel; y runs down its rows)
         unit = pymupdf.Rect(0, 0, 0, 0) if seen.is_empty else (seen * ~t).normalize()
         want[xref] = unit if xref not in want else want[xref] | unit
-    for xref, unit in want.items():
-        try:
-            whole |= not _crop_one(doc, xref, unit)
-        except Exception:
-            # (left whole: _remove_outside blanks its pixels outside the box)
-            whole = True
-    return whole
+    return want, whole
 
 
 def _crop_one(doc, xref, unit):
@@ -457,13 +768,10 @@ def _crop_one(doc, xref, unit):
             get("Mask")[0] != "null" or get("Decode")[0] != "null":
         return False
     w, h = int(get("Width")[1]), int(get("Height")[1])
-    m = 1                               # (a pixel kept around: smoothing reads its neighbors)
-    c0, r0 = max(0, int(unit.x0 * w) - m), max(0, int(unit.y0 * h) - m)
-    c1, r1 = min(w, int(unit.x1 * w + 0.999) + m), min(h, int(unit.y1 * h + 0.999) + m)
-    if unit.is_empty or c1 <= c0 or r1 <= r0:
-        c0, r0, c1, r1 = 0, 0, 1, 1     # not seen in the box at all: one pixel
-    if (c1 - c0) * (r1 - r0) > 0.8 * w * h:
+    px = _pixels(w, h, unit)
+    if px is None:
         return False
+    c0, r0, c1, r1 = px
     jpeg = "DCTDecode" in get("Filter")[1]
     part = _part(pymupdf.Pixmap(doc, xref), c0, r0, c1, r1)
     sm = get("SMask")
@@ -474,7 +782,14 @@ def _crop_one(doc, xref, unit):
         if (mp.width, mp.height) != (w, h) or mp.n != 1:
             return False
         mask = _new_picture(doc, _part(mp, c0, r0, c1, r1), False)
-    inner = _new_picture(doc, part, jpeg, mask)
+    _wrap(doc, xref, _new_picture(doc, part, jpeg, mask), px, w, h)
+    return True
+
+
+def _wrap(doc, xref, inner, px, w, h):
+    """Make picture xref a drawing group placing picture inner (its pixels px) where those
+    pixels were in it: it shows as before."""
+    c0, r0, c1, r1 = px
     # the picture's unit square, its pixels [c0, c1) x [r0, r1) placed where they were (PDF's
     # unit square has y up: row 0 at the top)
     u0, u1, v0, v1 = c0 / w, c1 / w, 1 - r1 / h, 1 - r0 / h
@@ -482,7 +797,6 @@ def _crop_one(doc, xref, unit):
                             f"/Resources << /XObject << /P {inner} 0 R >> >> >>")
     doc.update_stream(xref, b"q %.9f 0 0 %.9f %.9f %.9f cm /P Do Q"
                       % (u1 - u0, v1 - v0, u0, v0))
-    return True
 
 
 def _part(pix, c0, r0, c1, r1):
