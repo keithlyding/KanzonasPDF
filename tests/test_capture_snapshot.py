@@ -188,6 +188,22 @@ class Scans(unittest.TestCase):
         del page
         d.close()
 
+    def test_the_text_over_a_scan_stays_text(self):
+        # (a scan made searchable keeps its words under the picture: a capture of a scan
+        # was one picture of the area, the words lost)
+        path = os.path.join(self.tmp.name, "scan.pdf")
+        scan(path, dpi=150)
+        d = pymupdf.open(path)
+        page = d[0]
+        page.insert_text((350, 200), "PUMP 3", fontsize=14, render_mode=3)
+        data, box = capture.snapshot(page, R(300, 100, 600, 350))
+        out = pymupdf.open("pdf", capture.cut(data, box))
+        self.assertIn("PUMP 3", out[0].get_text())
+        self.assertEqual(len(out[0].get_images(full=True)), 1)
+        out.close()
+        del page
+        d.close()
+
     def test_lines_stay_lines(self):
         d = pymupdf.open()
         page = d.new_page(width=600, height=800)
