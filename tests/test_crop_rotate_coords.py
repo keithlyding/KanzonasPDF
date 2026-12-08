@@ -115,12 +115,13 @@ class CroppedPages(unittest.TestCase):
                 with mock.patch.object(v, "paste_target", lambda: (0, self.to_page(v, 400, 400))):
                     v.paste()
                 pg = v.doc[0]
-                stamp = [a for a in pg.annots() if a.type[0] == F.PDF_ANNOT_STAMP][0]
-                self.assertTrue(near(self.shown(pg, stamp.rect), R(400, 400, 650, 650)))
+                # pasted into the page itself (not a markup), where it was put
+                self.assertFalse([a for a in pg.annots() if a.type[0] == F.PDF_ANNOT_STAMP])
+                self.assertTrue(pg.get_xobjects())
                 # the square, 100 pt into the captured area, is drawn there
                 pm = pg.get_pixmap(dpi=72)
                 self.assertEqual(pm.pixel(525, 525), (0, 0, 255))
-                del stamp, pg
+                del pg
 
     def test_measurement_label_by_its_line(self):
         for rot in (0, 90, 270):

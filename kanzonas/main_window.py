@@ -7569,8 +7569,8 @@ class MainWindow(QMainWindow):
                                                             "a page, here or in another "
                                                             "document"),
                                           "markups": tr("Markups copied"),
-                                          "picture": tr("Picture copied: Ctrl+V pastes it as "
-                                                        "an image markup")}.get(
+                                          "picture": tr("Picture copied: Ctrl+V pastes it "
+                                                        "into the page")}.get(
                 what, tr("Select text or markups first")), 3000)
         elif op == "cut":
             what = v.cut()

@@ -1063,11 +1063,16 @@ quita. Las marcas no se tocan (para ellas use el Borrador, que elimina una marca
 lo deshace. A diferencia de la censura, no deja ningún cuadro negro; para información confidencial use Censurar, que
 también limpia las copias ocultas (Borrar contenido conserva en el archivo el contorno de un relleno cortado, oculto).</li>
 <li><b>Capturar área</b> (Shift+P; pestaña Inicio, menú Herramientas): como Snapshot de Bluebeam, arrastre un cuadro para
-copiar esa zona, con las marcas incluidas. Ctrl+V en KanzonasPDF la pega como una marca de imagen del
-mismo tamaño, en cualquier página o en otro documento, hecha con el contenido <b>vectorial</b> original: las líneas
-y el texto se mantienen nítidos con cualquier zoom y al imprimir, y puede moverla, cambiar su tamaño y girarla como cualquier
-marca de imagen. Solo se conserva lo que está dentro del cuadro (el texto, las imágenes y las líneas de fuera se
+copiar esa zona, con las marcas incluidas. Ctrl+V en KanzonasPDF la pega del mismo tamaño, en cualquier página
+o en otro documento, <b>dentro de la página misma</b> (contenido de la página, no una marca): <b>Editar
+objetos</b> (Shift+O) la mueve, cambia de tamaño o elimina, y <b>Borrar contenido</b> borra en ella, como en el resto
+de la página. Está hecha con el contenido <b>vectorial</b> original: las líneas y el texto se mantienen nítidos con
+cualquier zoom y al imprimir. Una imagen dentro de ella, como una hoja escaneada, conserva solo sus píxeles dentro
+del cuadro, a su propia resolución: una captura de un escaneo es tan nítida como el escaneo y solo tan grande como
+la zona. Solo se conserva lo que está dentro del cuadro (el texto, las imágenes y las líneas de fuera se
 quitan de la copia; una línea que cruza el borde se conserva entera, pero solo se ve la parte interior).
+Pegada sobresaliendo del borde de la página, en el gris de al lado, entra como una marca de imagen (la página
+misma no muestra nada fuera de su borde); muévala como cualquier marca.
 La captura también se pega como imagen en Word, Excel, el correo electrónico y otros programas.</li>
 </ul>
 
@@ -1200,7 +1205,8 @@ herramienta. (En el modo CAD, como en AutoCAD, lo que dibuja no queda selecciona
 <li><b>Establecer como predeterminado</b> (clic con el botón derecho en una marca): su estilo pasa a ser el estilo
 predeterminado de su herramienta, para las próximas que haga con ella (como Set as Default de Bluebeam).</li>
 <li>El control <b>Opacidad</b> se aplica al soltarlo, al hacer clic en su guía o al pulsar las flechas del teclado
-sobre él. Las imágenes, también las capturas pegadas de Capturar área, admiten una opacidad.</li>
+sobre él. Las marcas de imagen, también las capturas pegadas en el gris junto a una página, admiten una
+opacidad.</li>
 <li><b>Opacidad del relleno</b> (cuadros de texto, llamadas, rectángulos, elipses, polígonos, nubes, Área,
 Perímetro y Volumen): cuán sólido es el relleno, de 100 (sólido) a 0 (ninguno), mientras el contorno y el
 texto conservan la <b>Opacidad</b>; el relleno se dibuja con ambas a la vez (una opacidad del relleno de 50 en

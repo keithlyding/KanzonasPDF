@@ -1078,12 +1078,17 @@ removed. Markups aren't touched (use the Eraser for those, which deletes a marku
 undoes it. Unlike redaction it leaves no black box; for confidential information use Redact, which
 also cleans hidden copies (Erase content keeps the outline of a cut fill in the file, hidden).</li>
 <li><b>Capture area</b> (Shift+P; Home tab, Tools menu): like Bluebeam's Snapshot, drag a box to
-copy that area, markups included. Ctrl+V in KanzonasPDF pastes it as an image markup at the
-same size, on any page or in another document, made of the original <b>vector</b> content: lines
-and text stay sharp at any zoom and in print, and you can move, resize and rotate it like any
-image markup. Only what's inside the box is kept (text, pictures and lines outside it are
-removed from the copy; a line crossing the edge is kept whole but only the inside part shows).
-The capture also pastes as a picture into Word, Excel, email and other programs.</li>
+copy that area, markups included. Ctrl+V in KanzonasPDF pastes it at the same size, on any page
+or in another document, <b>into the page itself</b> (page content, not a markup): <b>Edit
+objects</b> (Shift+O) moves, resizes or deletes it, and <b>Erase content</b> erases in it, as in
+the rest of the page. It's made of the original <b>vector</b> content: lines and text stay sharp
+at any zoom and in print. A picture in it, such as a scanned sheet, keeps only its pixels inside
+the box, at its own resolution: a capture of a scan is as sharp as the scan and only as big as
+the area. Only what's inside the box is kept (text, pictures and lines outside it are removed
+from the copy; a line crossing the edge is kept whole but only the inside part shows). Pasted
+reaching past the page's edge, into the gray beside it, it goes in as an image markup instead
+(the page itself shows nothing past its edge); move it like any markup. The capture also pastes
+as a picture into Word, Excel, email and other programs.</li>
 </ul>
 
 <h2 id="snap">Grid and snapping</h2>
@@ -1210,7 +1215,8 @@ the tool's style again. (In CAD mode, as in AutoCAD, what you draw isn't selecte
 <li><b>Set as Default</b> (right-click a markup): its style becomes its tool's default style,
 for the next ones you make with that tool (as Bluebeam's Set as Default).</li>
 <li>The <b>Opacity</b> slider applies when you let go of it, click its track, or press the
-arrow keys on it. Pictures, including Capture area's pasted captures, take an opacity too.</li>
+arrow keys on it. Picture markups, including captures pasted into the gray beside a page, take
+an opacity too.</li>
 <li><b>Fill opacity</b> (text boxes, callouts, rectangles, ellipses, polygons, clouds, Area,
 Perimeter and Volume): how solid the fill is, from 100 (solid) to 0 (none), while the outline
 and the text keep the <b>Opacity</b>; the fill is drawn at both together (a fill opacity of
