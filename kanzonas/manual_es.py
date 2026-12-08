@@ -1066,7 +1066,11 @@ del cuadro, a su propia resolución: una captura de un escaneo es tan nítida co
 la zona. Solo se conserva lo que está dentro del cuadro (el texto, las imágenes y las líneas de fuera se
 quitan de la copia; una línea que cruza el borde se conserva entera, pero solo se ve la parte interior).
 Pegada sobresaliendo del borde de la página, en el gris de al lado, entra como una marca de imagen (la página
-misma no muestra nada fuera de su borde); muévala como cualquier marca.
+misma no muestra nada fuera de su borde); muévala como cualquier marca. Una captura no tarda nada: sus imágenes
+se recortan a la zona en segundo plano, listas antes de pegar (un pegado justo después de capturar un escaneo
+grande espera un momento). Las capturas pegadas antes que vuelva a capturar se quedan tal cual dentro de la nueva
+(las líneas siguen siendo líneas); tras muchas capturas de capturas de un mismo sitio, las que más contienen se
+guardan como una imagen cada una, a su propia resolución, para que la página se siga dibujando rápido.
 La captura también se pega como imagen en Word, Excel, el correo electrónico y otros programas.</li>
 </ul>
 

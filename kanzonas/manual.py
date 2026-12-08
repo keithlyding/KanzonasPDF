@@ -1081,8 +1081,13 @@ the box, at its own resolution: a capture of a scan is as sharp as the scan and 
 the area. Only what's inside the box is kept (text, pictures and lines outside it are removed
 from the copy; a line crossing the edge is kept whole but only the inside part shows). Pasted
 reaching past the page's edge, into the gray beside it, it goes in as an image markup instead
-(the page itself shows nothing past its edge); move it like any markup. The capture also pastes
-as a picture into Word, Excel, email and other programs.</li>
+(the page itself shows nothing past its edge); move it like any markup. A capture takes no time:
+its pictures are cut down to the area in the background, done before you paste (a paste right
+after a capture of a large scan waits a moment for it). Captures pasted earlier that you capture
+again stay as they are inside the new one (lines stay lines); after many captures of captures of
+one spot, the ones holding the most are kept as one picture each, at their own resolution, so
+the page stays quick to draw. The capture also pastes as a picture into Word, Excel, email and
+other programs.</li>
 </ul>
 
 <h2 id="snap">Grid and snapping</h2>

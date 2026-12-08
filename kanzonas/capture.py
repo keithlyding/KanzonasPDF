@@ -1,12 +1,13 @@
 """Capture area: the area is kept as what it is and pasted into the page itself as that: lines,
 shapes and text stay lines, shapes and text (PDF drawing, sharp at any zoom and in print, an
 OCR layer over a scan included), pictures stay the pictures they are, in the same stacking
-order. A capture copies the pictures whole, as they are in the file, without decoding them (a
-600 dpi scan took most of a second to decode): pasted into the same document, the paste uses
-the very picture already in it (share: stored once, drawn from one copy); into another
-document, each is first cut to its pixels in the area (cut), so the rest of a scan isn't
-hidden in that file. A picture of the area is offered to other programs, drawn only when one
-asks for it (picture)."""
+order. A capture copies the pictures whole, as they are in the file, without decoding them
+(take: about 10 ms); each is then cut to its pixels in the area on a thread of its own
+(start_cut: a 600 dpi scan's JPEG takes most of a second to decode), so a paste doesn't
+carry the rest of a scanned sheet, decoded again whenever the page is drawn. Captures pasted
+before and taken in again stay as they are, inside the new one (share: the very ones
+already in the document), up to a number of pictures drawn (_bound_draws). A picture of the
+area is offered to other programs, drawn only when one asks for it (picture)."""
 
 import hashlib
 import re
@@ -18,8 +19,8 @@ from . import pdfcoords
 
 def snapshot(page, area):
     """One-page PDF (bytes) of `page` as displayed in `area` (a displayed-page rect), markups
-    included, and the PDF-space box of the area on it. Its pictures are whole: cut() before
-    putting it into another document."""
+    included, and the PDF-space box of the area on it. Its pictures are whole: cut() (or
+    start_cut()) before pasting it."""
     data, box, _opaque = _drawing(page, area)
     return data, box
 
@@ -91,9 +92,8 @@ def share(doc, form, known):
     """After place() into the document the capture was taken from: the pictures and earlier
     pasted captures the paste copied into it (inside Form XObject `form`) are pointed at the
     ones already there that they're copies of (`known`, from take(), each checked to be
-    unchanged), so the paste stores and draws no second copy of a scan, and captures of
-    captures don't nest copies of copies. The copies are left unused (Save leaves them
-    out)."""
+    unchanged), so the paste stores no second copy of them, and captures of captures don't
+    nest copies of copies. The copies are left unused (Save leaves them out)."""
     if not known:
         return
     memo = {}
@@ -174,7 +174,10 @@ class _Cutting:
     def __init__(self, data, box):
         import threading
         self.data, self.box = data, box
-        self.plan, self.jobs = _plan(data, box)
+        try:
+            self.plan, self.jobs = _plan(data, box)
+        except Exception:
+            self.plan, self.jobs = None, {}     # (pasted whole, as it was captured)
         self.parts = {}
         self.thread = None
         if self.jobs:
@@ -200,7 +203,10 @@ class _Cutting:
             self.thread.join()
             self.thread = None
         if self.plan is not None:
-            self.data = _finish_cut(self.data, self.box, self.plan, self.parts)
+            try:
+                self.data = _finish_cut(self.data, self.box, self.plan, self.parts)
+            except Exception:
+                pass                    # (pasted whole, as it was captured)
             self.plan = self.jobs = self.parts = None
         return self.data
 
@@ -564,7 +570,7 @@ def _hold_pastes(page, m=None, box=None):
     return held
 
 
-BUDGET = 48     # pictures a capture draws, earlier pasted captures in it included, at most
+BUDGET = 16     # pictures a capture draws, earlier pasted captures in it included, at most
 
 
 def _bound_draws(doc, held, m):

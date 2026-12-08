@@ -124,8 +124,9 @@ class WhatGoesIn(unittest.TestCase):
         pm.clear_with(90)
         page.insert_image(R(100, 100, 500, 500), pixmap=pm)     # (2.5 pixels a point)
         page.draw_line((20, 20), (590, 20))
-        data, _box = capture.snapshot(page, R(10, 10, 200, 200))
-        (w, h), = pictures(data)
+        data, box = capture.snapshot(page, R(10, 10, 200, 200))
+        self.assertEqual(pictures(data), [(1000, 1000)])        # (whole: not decoded yet)
+        (w, h), = pictures(capture.cut(data, box))
         self.assertLess(w * h, 300 * 300, (w, h))                # (was 1000 x 1000)
         self.assertGreaterEqual(min(w, h), 250)
         del page
@@ -147,7 +148,10 @@ class Scans(unittest.TestCase):
                 page.set_rotation(rot)
                 area = R(300.3, 100.2, 600.6, 350.1)            # (as displayed)
                 data, box = capture.snapshot(page, area)
+                data = capture.cut(data, box)
                 (w, h), = pictures(data)
+                if rot == 90:
+                    w, h = h, w                 # (the scan's own rows: turned on the page)
                 # 300 dpi: 1,251 x 1,041 pixels for the area, a pixel or so more around
                 self.assertLessEqual(abs(w - 1253), 3, (w, h))
                 self.assertLessEqual(abs(h - 1043), 3, (w, h))
@@ -227,23 +231,79 @@ class Pasting(Quiet):
             self.assertEqual(v.paste(), "capture")
         self.assertEqual(len(list(v.doc[1].annots())), before + 1)
 
-    def test_captures_of_earlier_pasted_captures_dont_grow(self):
-        # (the user, 8 Dec 2026, on a 600 dpi scan: each capture slower, the last over a
-        # minute. Each pasted capture held what was under it, earlier pasted captures
-        # included: a capture taking in the earlier ones was twice as big each time)
-        from kanzonas import clip
+    def test_captures_of_captures_of_one_spot_stay_bounded(self):
+        # each capture keeps the captures pasted before it as they are, inside it, and they
+        # the ones before them: pasted over the next one's box, the page drew twice as many
+        # pictures each round (over a thousand by the tenth), and the file grew as much
+        from kanzonas import clip, document_view
         scan(self.path("src.pdf"), dpi=150)
         v = self.view()
-        sizes = []
-        for k in range(8):
+        grown = []
+        for k in range(10):
+            before = len(v.doc.tobytes(garbage=3))
             v.capture_area(0, R(300 + 15 * k, 100, 600 + 15 * k, 350))
-            sizes.append(len(clip._state["payload"]["pdf"]))
-            # pasted over the next capture's box
             with mock.patch.object(v, "paste_target",
                                    lambda k=k: (0, pymupdf.Point(320 + 15 * k, 120))):
                 self.assertEqual(v.paste(), "capture")
-        # (each a picture of its area: what's in it changes a little, never doubling)
-        self.assertLess(max(sizes), 1.6 * sizes[0], sizes)
+            grown.append(len(v.doc.tobytes(garbage=3)) - before)
+            self.assertIsNotNone(clip._state["payload"].get("cut"))
+        draws = len(v.doc[0].get_image_info())
+        self.assertLess(draws, 10 * (capture.BUDGET + 4), draws)
+        # (each paste stores its own part of the scan, the earlier ones used as they are)
+        self.assertLess(max(grown), 3 * grown[0], grown)
+        self.assertTrue(callable(document_view._capture_for))
+
+
+class Speed(unittest.TestCase):
+    """A capture copies the pictures as they are (not decoded); they're cut to the area on a
+    thread of their own, the main thread free meanwhile, before it's pasted."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        path = os.path.join(self.tmp.name, "scan.pdf")
+        scan(path, dpi=300)
+        self.doc = pymupdf.open(path)
+        self.addCleanup(self.doc.close)
+
+    def test_the_scan_is_cut_off_the_main_thread_as_the_main_thread_would(self):
+        data, box, _known, opaque = capture.take(self.doc[0], R(300, 100, 600, 350))
+        self.assertTrue(opaque)
+        self.assertEqual(pictures(data), [(5100, 3300)])     # (copied whole, as it is)
+        plan, jobs = capture._plan(data, box)
+        self.assertEqual(len(jobs), 1)                      # (the scan: a JPEG, cut by Qt)
+        cutting = capture.start_cut(data, box)
+        threaded = cutting.result()
+        here = capture._finish_cut(data, box, plan, {})     # (cut by MuPDF, here)
+        (w, h), = pictures(threaded)
+        self.assertEqual(pictures(here), [(w, h)])
+        self.assertLess(w * h, 1300 * 1100)
+
+        def pixels(d):
+            doc = pymupdf.open("pdf", d)
+            try:
+                return doc[0].get_pixmap(dpi=150, alpha=False).samples
+            finally:
+                doc.close()
+        self.assertEqual(pixels(threaded), pixels(here))
+        self.assertIs(cutting.result(), threaded)          # (made once)
+
+    def test_a_jpeg_keeps_its_color_space(self):
+        d = pymupdf.open()
+        page = d.new_page(width=600, height=800)
+        pm = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, 1000, 1000), False)
+        pm.clear_with(120)
+        page.insert_image(R(0, 0, 600, 800), stream=pm.tobytes("jpg"))
+        data, box = capture.snapshot(page, R(10, 10, 200, 200))
+        out = pymupdf.open("pdf", capture.cut(data, box))
+        (x, *_rest), = [it for it in out[0].get_images(full=True)]
+        self.assertEqual(out.xref_get_key(x, "Filter")[1], "/DCTDecode")
+        pix = pymupdf.Pixmap(out, x)
+        self.assertEqual((pix.n, pix.alpha), (1, 0))       # (gray, as it was)
+        self.assertLess(pix.width, 400)                      # (cut)
+        out.close()
+        del page
+        d.close()
 
 
 if __name__ == "__main__":

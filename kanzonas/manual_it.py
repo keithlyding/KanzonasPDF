@@ -1066,8 +1066,12 @@ pixel dentro il riquadro, alla sua risoluzione: una cattura di una scansione è 
 solo quanto l'area. Viene conservato solo ciò che è dentro il riquadro (testo, immagini e linee all'esterno vengono
 rimossi dalla copia; una linea che attraversa il bordo viene conservata intera, ma si vede solo la parte interna).
 Incollata in modo da uscire dal bordo della pagina, nel grigio accanto, entra invece come annotazione immagine (la
-pagina stessa non mostra nulla oltre il suo bordo); spostala come qualsiasi annotazione.
-La cattura si incolla anche come immagine in Word, Excel, nelle email e in altri programmi.</li>
+pagina stessa non mostra nulla oltre il suo bordo); spostala come qualsiasi annotazione. Una cattura è
+immediata: le sue immagini vengono ritagliate sull'area in background, pronte prima di incollare (un incolla subito
+dopo la cattura di una scansione grande attende un attimo). Le catture incollate prima che catturi di nuovo restano
+come sono dentro la nuova (le linee restano linee); dopo molte catture di catture dello stesso punto, quelle che ne
+contengono di più vengono tenute come un'immagine ciascuna, alla loro risoluzione, perché la pagina resti veloce da
+disegnare. La cattura si incolla anche come immagine in Word, Excel, nelle email e in altri programmi.</li>
 </ul>
 
 <h2 id="snap">Griglia e aggancio</h2>
