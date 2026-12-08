@@ -81,7 +81,7 @@ ricordata): sulle pagine create dalle immagini il testo viene riconosciuto una v
 in Strumenti per i documenti.) Se salvi con il nome di un file aperto in un'altra
 scheda, quel file viene sostituito e quella scheda si chiude (chiedendo prima se ha modifiche non salvate); lo stesso vale
 per Estrai pagine, Combina file e le copie salvate da Comprimi, Marca temporale e firma digitale,
-tranne che in questo caso l'altra scheda mostra il nuovo file. Annulla è Ctrl+Z, Ripeti è Ctrl+Y. Ciò che
+tranne che in questo caso l'altra scheda mostra il nuovo file. Annulla è Ctrl+Z, Ripeti è Ctrl+Y o Ctrl+Shift+Z. Ciò che
 era selezionato resta selezionato dopo Annulla o Ripeti (a meno che il passo non lo tolga).
 Vengono conservati fino a 100 passaggi. Ogni passaggio conserva solo ciò che la modifica ha cambiato, quindi annullare e ripetere è rapido
 e tutti i 100 passaggi entrano anche in PDF molto grandi; la cronologia resta comunque entro un limite di memoria
