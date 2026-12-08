@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.26
+
+**Fixed**
+- **Security:** Qt, which KanzonasPDF uses for its window and to read pictures, is updated to 6.12.1, with its fixes for security problems.
+
+## 1.17.26 (es)
+
+**Correcciones**
+- **Seguridad:** Qt, que KanzonasPDF usa para su ventana y para leer imágenes, se actualiza a la 6.12.1, con sus correcciones de problemas de seguridad.
+
+## 1.17.26 (it)
+
+**Correzioni**
+- **Sicurezza:** Qt, che KanzonasPDF usa per la sua finestra e per leggere immagini, è aggiornato alla 6.12.1, con le sue correzioni di problemi di sicurezza.
+
 ## 1.17.25
 
 **Fixed**
