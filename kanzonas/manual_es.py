@@ -2684,7 +2684,8 @@ cierra la ventana; <b>Aplicar</b> los usa de inmediato y deja la ventana abierta
 el efecto y seguir ajustando; <b>Cancelar</b> la cierra sin los cambios hechos desde el último
 Aplicar.</li>
 <li><b>General:</b> tema (Igual que Windows, o Igual que el sistema en Linux y macOS; Claro, Oscuro), <b>Idioma</b> (Automático, el idioma de
-Windows o del sistema; English; Español; Italiano: menús, mensajes y este manual; el cambio se ve la próxima vez que se
+Windows o del sistema; English; Español; Italiano: menús, mensajes y este manual; 简体中文, chino simplificado:
+menús y mensajes, con este manual en inglés; Automático lo elige en un sistema en chino con caracteres simplificados; el cambio se ve la próxima vez que se
 inicia KanzonasPDF), Cinta (en lugar de barras de herramientas), Mostrar nombres de grupo
 en la cinta, Mostrar barra de menús, Mostrar etiquetas de texto en las barras de herramientas, Buscar actualizaciones automáticamente y, en Linux,
 Agregar KanzonasPDF al menú de aplicaciones y abrir los PDF con él (vea KanzonasPDF en Linux).

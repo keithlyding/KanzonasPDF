@@ -3,8 +3,9 @@
 Every text the user sees goes through tr("English text"); a translation is looked up in
 kanzonas/locale/<language>.po (the standard gettext format translators know) and the English
 is used where there's none. The language is File > Preferences > General > Language:
-Automatic (the language of Windows), English, Español or Italiano; a change applies at the next
-start.
+Automatic (the language of Windows), English, Español, Italiano or 简体中文 (Simplified Chinese:
+Automatic picks it for a Chinese system in simplified characters, not for one in traditional
+characters); a change applies at the next start.
 Qt's own dialogs and buttons (Open, Save, Yes, No) come translated with Qt.
 
 Texts with parts filled in use named fields: tr("Saved {name}").format(name=...), so a
@@ -19,12 +20,12 @@ there's none.
 import os
 import re
 
-LANGUAGES = {"en": "English", "es": "Español", "it": "Italiano"}
+LANGUAGES = {"en": "English", "es": "Español", "it": "Italiano", "zh_CN": "简体中文"}
 _state = {"lang": None, "catalog": {}}
 
 
 def _wanted():
-    """The language set in Preferences ('auto', 'en', 'es', 'it'); KANZONAS_LANG overrides it (the
+    """The language set in Preferences ('auto', 'en', 'es', 'it', 'zh_CN'); KANZONAS_LANG overrides it (the
     tests run in English)."""
     env = os.environ.get("KANZONAS_LANG")
     if env:
@@ -39,13 +40,23 @@ def _wanted():
 def _system_language():
     try:
         from PySide6.QtCore import QLocale
-        return QLocale.system().name().split("_")[0].lower()
+        return code_of(QLocale.system())
     except Exception:
         return "en"
 
 
+def code_of(locale):
+    """The language code of a QLocale as LANGUAGES has them: 'es' for es_MX, 'zh_CN' for Chinese
+    in simplified characters (China, Singapore), 'zh_TW' for traditional (Taiwan, Hong Kong)."""
+    lang = locale.name().split("_")[0].lower()
+    if lang == "zh":
+        from PySide6.QtCore import QLocale
+        return "zh_CN" if locale.script() == QLocale.SimplifiedHanScript else "zh_TW"
+    return lang
+
+
 def language():
-    """The language in use: 'en', 'es' or 'it'."""
+    """The language in use: 'en', 'es', 'it' or 'zh_CN'."""
     if _state["lang"] is None:
         want = _wanted()
         lang = _system_language() if want == "auto" else want
