@@ -13393,6 +13393,7 @@ class DocumentView(QScrollArea):
 
         def burn():
             if pages is None:
+                annotations.text_for_flatten(self.doc)
                 self.doc.bake(annots=True, widgets=widgets)
                 return
             # Swapping a page in drops bookmarks and links that point to it: remember them
@@ -13416,6 +13417,7 @@ class DocumentView(QScrollArea):
                 # PyMuPDF flattens whole documents: flatten a one-page copy and swap it in
                 tmp = pymupdf.open()
                 tmp.insert_pdf(self.doc, from_page=i, to_page=i)
+                annotations.text_for_flatten(tmp)
                 tmp.bake(annots=True, widgets=widgets)
                 self.doc.delete_page(i)
                 self.doc.insert_pdf(tmp, start_at=i)

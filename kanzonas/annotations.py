@@ -907,6 +907,58 @@ def _draw_mid_arrow(page, annot, p, stroke, width):
         doc.xref_set_key(annot.xref, "Rect", "[%g %g %g %g]" % tuple(box))
 
 
+def han_lang(doc, text):
+    """The language to tag a text box, callout or signature placeholder with so MuPDF draws
+    every Chinese character in it: "zh-CN" when its text has Chinese characters (also used in
+    Japanese and Korean) and the document isn't set to Chinese, Japanese or Korean, else None.
+    MuPDF picks the font for those characters by the language: with none (or Japanese), it
+    takes one without the characters used only in simplified Chinese, which are left out
+    (在此签名 came out as 在此名); simplified Chinese's has traditional characters, Japanese
+    kanji, kana and hangul too. A document set to one of the three languages keeps its own."""
+    if not any("\u3400" <= c <= "\u9fff" or "\uf900" <= c <= "\ufaff" for c in text):
+        return None
+    lang = doc.xref_get_key(doc.pdf_catalog(), "Lang")
+    if lang[0] == "string" and lang[1].lower().startswith(("zh", "ja", "ko")):
+        return None
+    return "zh-CN"
+
+
+def _tag_lang(annot, text):
+    """Set han_lang on a text box, callout or placeholder before its look is made."""
+    doc = annot.parent.parent
+    lang = han_lang(doc, text)
+    if lang:
+        doc.xref_set_key(annot.xref, "Lang", pymupdf.get_pdf_str(lang))
+
+
+def actual_text_span(text):
+    """The start of a marked-content span whose ActualText is text (PDF 32000-1 14.9.4);
+    EMC ends it. Copying and Find take the ActualText instead of the letters drawn."""
+    return b"/Span <</ActualText <FEFF%s>>> BDC\n" % text.encode("utf-16-be").hex().upper().encode()
+
+
+def text_for_flatten(doc, pages=None):
+    """Before markups are burned into pages (None: all): put the text of each text box,
+    callout and placeholder whose text Helvetica can't write around its drawing, as
+    ActualText. MuPDF draws Arabic and Persian there as the joined letter shapes (lam as
+    U+01C4): burned in, they copied as other characters and Find didn't find them. A
+    drawing that already has ActualText is left alone (never one inside another: see
+    text_guard)."""
+    from .text_edit import _winansi_ok
+    for pno in range(doc.page_count) if pages is None else pages:
+        for xref, kind, *_ in doc[pno].annot_xrefs():
+            if kind != pymupdf.PDF_ANNOT_FREE_TEXT:
+                continue
+            typ, text = doc.xref_get_key(xref, "Contents")
+            ap = doc.xref_get_key(xref, "AP/N")
+            if typ != "string" or not text.strip() or _winansi_ok(text) or ap[0] != "xref":
+                continue
+            x = int(ap[1].split()[0])
+            stream = doc.xref_stream(x)
+            if stream and b"ActualText" not in stream:
+                doc.update_stream(x, actual_text_span(text) + stream + b"\nEMC\n")
+
+
 def write(page, model):
     """Model -> new annotation on page. Returns the annotation."""
     kind, p = model["kind"], model["props"]
@@ -1059,6 +1111,9 @@ def write(page, model):
                       "opencloud", "m_length", "m_poly", "m_angle", "m_radius", "m_dim",
                       "dot") + CLOSED_MEASURES:
             a.set_border(width=width)
+    if kind in ("textbox", "callout", "placeholder"):
+        _tag_lang(a, PLACEHOLDER_TEXT.get(p.get("for", "initials"), PLACEHOLDER_TEXT["signature"])
+                  if kind == "placeholder" else text)
     if p.get("opacity", 1) < 1:
         a.set_opacity(float(p["opacity"]))
     if text and kind not in ("textbox", "callout"):
@@ -1396,6 +1451,9 @@ def _laid_out(page, model):
         pg = d.new_page(width=big, height=big)
         a = pg.add_freetext_annot(rr, text, fontsize=size, fontname=font, text_color=(0, 0, 0),
                                   border_width=bw, rotate=t)
+        lang = han_lang(page.parent, text)       # (laid out with the letters it will show)
+        if lang:
+            d.xref_set_key(a.xref, "Lang", pymupdf.get_pdf_str(lang))
         a.update()
         del a
         d.bake(annots=True)

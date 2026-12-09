@@ -281,7 +281,7 @@ def compare(old_bytes, new_bytes, dpi=110, progress=None, old_name="OLD", new_na
         legend = tr("Compare  |  red = only in {old}  |  blue = only in {new}  |  "
                     "gray = unchanged  |  {n} change(s) on this page").format(
                         old=old_name, new=new_name, n=len(regions))
-        page.insert_text((12, 14), legend, fontsize=8, color=(0.4, 0, 0.4))
+        _line(page, pymupdf.Point(12, 14), legend)
         notes = []
         if scale_b != 1.0:
             notes.append(tr("{new} is {new_size} in, {old} {old_size} in: {new} was scaled "
@@ -295,10 +295,10 @@ def compare(old_bytes, new_bytes, dpi=110, progress=None, old_name="OLD", new_na
                                                     right=f"{-shift[1] * 72 / dpi:+.1f}",
                                                     up=f"{shift[0] * 72 / dpi:+.1f}"))
         for k, note in enumerate(notes):
-            page.insert_text((12, 26 + 12 * k), note, fontsize=8, color=(0.4, 0, 0.4))
+            _line(page, pymupdf.Point(12, 26 + 12 * k), note)
         if not po or not pn:
-            page.insert_text((12, 26), tr("This page exists only in {name}").format(
-                name=new_name if pn else old_name), fontsize=8, color=(0.4, 0, 0.4))
+            _line(page, pymupdf.Point(12, 26), tr("This page exists only in {name}").format(
+                name=new_name if pn else old_name))
         counts.append(len(regions))
     data = out.tobytes(garbage=3, deflate=True)
     return data, counts
@@ -493,10 +493,42 @@ def _box(page, rect, color, text, clouds=0, fill=False):
 
 def _legend(page, lines):
     """Small purple lines at the top of the page, upright however the page is rotated."""
-    rot = page.rotation
     for k, text in enumerate(lines):
-        pt = pymupdf.Point(12, 14 + 12 * k) * page.derotation_matrix
-        page.insert_text(pt, text, fontsize=8, color=(0.4, 0, 0.4), rotate=rot)
+        _line(page, pymupdf.Point(12, 14 + 12 * k), text)
+
+
+def _css(size, color):
+    return ("* {font-family: sans-serif; font-size: %gpx; color: #%02x%02x%02x; margin: 0; "
+            "line-height: 1.2}" % ((size,) + tuple(round(255 * c) for c in color)))
+
+
+def _line(page, pt, text, size=8, color=(0.4, 0, 0.4)):
+    """A line of text with its baseline at pt (as the page is shown), upright however the
+    page is turned. Helvetica when the built-in PDF fonts can encode it (WinAnsi); any other
+    text (a file name or a translation in Chinese, Arabic, Greek...) through MuPDF's HTML
+    layout, which takes each letter from a font that has it, Arabic joined and right to left
+    (Helvetica wrote such text as dots), shrunk when it's too long for the page."""
+    from .text_edit import _winansi_ok
+    rot = page.rotation
+    if _winansi_ok(text):
+        page.insert_text(pt * page.derotation_matrix, text, fontsize=size, color=color,
+                         rotate=rot)
+        return
+    from .page_tools import html_text
+    box = pymupdf.Rect(pt.x, pt.y - size, page.rect.width - 4, pt.y + size * 0.6)
+    html_text(page, (box * page.derotation_matrix).normalize(), text, _css(size, color),
+              scale_low=0, rotate=rot)
+
+
+def _put_box(page, box, text, size=9):
+    """Write text (lines) in box on an upright page, as insert_textbox does: what's left of
+    the box's height, below 0 when it doesn't fit (then nothing is written). Helvetica, or
+    MuPDF's HTML layout for text it can't encode (see _line)."""
+    from .text_edit import _winansi_ok
+    if _winansi_ok(text):
+        return page.insert_textbox(box, text, fontsize=size, fontname="helv", color=(0, 0, 0))
+    from .page_tools import html_text
+    return html_text(page, box, text, _css(size, (0, 0, 0)))
 
 
 def compare_text(old_bytes, new_bytes, progress=None, old_name="OLD", new_name="NEW"):
@@ -594,13 +626,13 @@ def _summary_pages(out, lines):
     while text:
         page = out.new_page(width=612, height=792)
         box = pymupdf.Rect(48, 54, 564, 750)
-        page.insert_text((48, 40), tr("Compare: summary of changes"), fontsize=12, color=(0.4, 0, 0.4))
-        rest = page.insert_textbox(box, text, fontsize=9, fontname="helv", color=(0, 0, 0))
+        _line(page, pymupdf.Point(48, 40), tr("Compare: summary of changes"), size=12)
+        rest = _put_box(page, box, text)
         if rest >= 0:
             break
         # did not fit (then nothing was written): the lines that fit here, the rest after
         fit = _lines_that_fit(box, text)
-        page.insert_textbox(box, "\n".join(text.split("\n")[:fit]), fontsize=9, fontname="helv")
+        _put_box(page, box, "\n".join(text.split("\n")[:fit]))
         text = "\n".join(text.split("\n")[fit:])
         if fit == 0:
             break
@@ -613,7 +645,7 @@ def _lines_that_fit(box, text):
     lo, hi = 0, len(rows)
     while lo < hi:
         mid = (lo + hi + 1) // 2
-        if page.insert_textbox(box, "\n".join(rows[:mid]), fontsize=9, fontname="helv") >= 0:
+        if _put_box(page, box, "\n".join(rows[:mid])) >= 0:
             lo = mid
         else:
             hi = mid - 1
