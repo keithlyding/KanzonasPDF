@@ -760,7 +760,8 @@ Nella modalità del mouse <b>CAD</b>, invece, Seleziona funziona come in AutoCAD
 intersezione verdi, un lazo, clic che aggiungono alla selezione, Shift per togliere, Esc per annullare la selezione,
 e il trascinamento non sposta nulla (vedi Modalità CAD).</li>
 <li>Con uno strumento di disegno attivo (rettangolo, linea, richiamo, ...), anche un clic su un'annotazione esistente la
-seleziona, così non devi tornare alla freccia (non in modalità CAD, dove uno strumento di disegno disegna sempre). Lo
+seleziona, così non devi tornare alla freccia (non in modalità CAD, dove uno strumento di disegno disegna sempre, né con
+la Penna, che disegna sempre: la scrittura a mano incrocia i propri tratti; prendi un tratto con Seleziona). Lo
 <b>strumento Mano</b> no: serve solo a guardare, come un lettore. Il suo puntatore è sempre una mano (la mano chiusa
 mentre sposta la pagina, una mano che indica sopra un collegamento), e un trascinamento in qualsiasi punto sposta la pagina:
 non seleziona mai testo, annotazioni o oggetti, un doppio clic non modifica nulla (si apre un file allegato alla pagina), e
@@ -1039,7 +1040,7 @@ Oscura...) segnano da un clic sulla prima lettera a un clic sull'ultima. Anche i
 modalità un trascinamento dà i primi due).</li>
 <li><b>Poligono / polilinea:</b> fai clic su ogni punto; doppio clic o Invio per terminare, Backspace per togliere l'ultimo punto,
 Esc per annullare.</li>
-<li>Con uno strumento di disegno, un clic su un'annotazione esistente la seleziona, e il trascinamento sposta l'annotazione o i suoi
+<li>Con uno strumento di disegno (tranne la Penna, che disegna sempre), un clic su un'annotazione esistente la seleziona, e il trascinamento sposta l'annotazione o i suoi
 punti, senza cambiare strumento. <b>Shift+clic su un'annotazione</b> ne inizia invece una nuova proprio lì
 (per iniziare una linea alla fine di un'altra, ad esempio): nulla viene selezionato o spostato, e il
 punto si aggancia all'estremità o all'angolo dell'annotazione quando l'aggancio è attivo. Il puntatore mostra la croce di
@@ -2350,6 +2351,8 @@ tocca un segno viene rimosso anche oltre il riquadro. L'applicazione elimina met
 e script, a meno che tu non lo disattivi. Controlla il risultato prima di condividerlo.</li>
 <li><b>Intestazione &amp; piè di pagina, numeri di pagina, Bates</b>, <b>Filigrana</b>,
 <b>Comprimi (salva una copia più piccola)</b>, <b>Confronta documenti</b>, <b>Appiattisci</b> (rende le annotazioni parte della pagina).
+Un'intestazione, un piè di pagina o una filigrana può essere in qualsiasi lingua: arabo, persiano o ebraico (scritti da destra
+a sinistra, con le lettere unite), cinese, greco, russo...; i loro caratteri sono incorporati nel PDF.
 La copia più piccola mantiene la protezione con password del documento (password di apertura, permessi), oppure la
 protezione impostata in Proprietà di sicurezza e non ancora salvata. Comprimi chiede la qualità delle immagini:
 <b>Stessa qualità (immagini non ridotte)</b> mantiene i pixel di ogni immagine così come sono, e le

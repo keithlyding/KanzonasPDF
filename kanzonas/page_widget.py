@@ -34,8 +34,10 @@ CURVE_TOOLS = {"arc", "curve"}
 THREE_CLICKS = {"m_angle", "arc", "curve", "m_dim"}
 # While one of these drawing tools is active, clicking an existing markup selects it for
 # moving / resizing / restyling (like the Select tool) instead of starting a new one.
+# (not the Pen: handwriting crosses its own strokes, and a stroke started on an earlier one
+# moved that one instead of drawing; MrWorldAr, issue #179. Select picks a stroke up.)
 EDIT_IN_PLACE = {"rect", "ellipse", "circle", "mask", "cloud", "line", "arrow", "polygon",
-                 "polyline", "ink", "arc", "curve", "textbox", "callout", "note", "stamp",
+                 "polyline", "arc", "curve", "textbox", "callout", "note", "stamp",
                  "m_length", "m_poly", "m_area", "m_count", "m_angle", "m_radius",
                  "m_perimeter", "m_volume", "m_dim", "image", "attach", "placeholder",
                  "legend", "space", "dot"}

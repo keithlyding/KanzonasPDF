@@ -779,7 +779,8 @@ crossing boxes, a lasso, clicks that add to the selection, Shift to take out, Es
 and dragging moves nothing (see CAD mode).</li>
 <li>With a drawing tool active (rectangle, line, callout, ...), clicking an existing markup selects
 it too, so you don't have to switch back to the arrow (not in CAD mode, where a drawing tool always
-draws). The <b>Hand tool</b> doesn't: it only views, like a reader. Its pointer is always a hand
+draws, and not with the Pen, which always draws: handwriting crosses its own strokes; pick a stroke up
+with Select). The <b>Hand tool</b> doesn't: it only views, like a reader. Its pointer is always a hand
 (the closed hand while it moves the page, a pointing hand on a link), and a drag anywhere moves
 the page: it never selects text, markups or objects, a double-click edits nothing (a file
 attached to the page opens), and its right-click menu has Back, Forward, Copy (what's already
@@ -1054,7 +1055,7 @@ clicks too (in the other modes a drag gives
 its first two).</li>
 <li><b>Polygon / polyline:</b> click each point; double-click or Enter to finish, Backspace to take back the last point,
 Escape to cancel.</li>
-<li>With a drawing tool, clicking an existing markup selects it, and dragging moves it or its
+<li>With a drawing tool (other than the Pen, which always draws), clicking an existing markup selects it, and dragging moves it or its
 points, without changing tools. <b>Shift+click on a markup</b> starts a new one right there
 instead (to start a line at the end of another, say): nothing is selected or moved, and the
 point snaps to the markup's end or corner when snapping is on. The pointer shows the drawing
@@ -2366,6 +2367,8 @@ touches a mark is removed past the box. Applying scrubs metadata, attachments, h
 and scripts unless you turn that off. Check the result before sharing.</li>
 <li><b>Header &amp; footer, page numbers, Bates</b>, <b>Watermark</b>,
 <b>Compress (save a smaller copy)</b>, <b>Compare documents</b>, <b>Flatten</b> (make markups part of the page).
+A header, footer or watermark can be in any language: Arabic, Persian or Hebrew (written right to
+left, letters joined), Chinese, Greek, Russian...; its fonts are embedded in the PDF.
 The smaller copy keeps the document's password protection (open password, permissions), or the
 protection set in Security properties and not saved yet. Compress asks for the image quality:
 <b>Same quality (pictures not reduced)</b> keeps every picture's pixels as they are, and the

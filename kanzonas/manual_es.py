@@ -755,7 +755,8 @@ En el modo del mouse <b>CAD</b>, Seleccionar funciona como en AutoCAD: ventanas 
 lazo, clics que agregan a la selección, Shift para quitar, Escape para borrarla, y arrastrar no mueve nada (vea Modo
 CAD).</li>
 <li>Con una herramienta de dibujo activa (rectángulo, línea, llamada, ...), hacer clic en una marca existente también la
-selecciona, así que no tiene que volver a la flecha (no en el modo CAD, donde una herramienta de dibujo siempre dibuja). La <b>herramienta Mano</b> no: solo sirve para ver, como un lector. Su puntero es siempre una mano (la mano
+selecciona, así que no tiene que volver a la flecha (no en el modo CAD, donde una herramienta de dibujo siempre dibuja, ni con
+el Lápiz, que siempre dibuja: la escritura a mano cruza sus propios trazos; tome un trazo con Seleccionar). La <b>herramienta Mano</b> no: solo sirve para ver, como un lector. Su puntero es siempre una mano (la mano
 cerrada mientras mueve la página, una mano que señala sobre un vínculo), y un arrastre en cualquier lugar mueve la página:
 nunca selecciona texto, marcas ni objetos, un doble clic no edita nada (se abre un archivo adjunto a la página), y su menú
 del clic derecho tiene Atrás, Adelante, Copiar (lo que ya está seleccionado) y Seleccionar. Un clic en un vínculo lo sigue,
@@ -1039,7 +1040,7 @@ Censurar...) marcan desde un clic en la primera letra hasta un clic en la últim
 los otros modos un arrastre da los dos primeros).</li>
 <li><b>Polígono / polilínea:</b> haga clic en cada punto; doble clic o Enter para terminar, Retroceso para quitar el último
 punto, Esc para cancelar.</li>
-<li>Con una herramienta de dibujo, hacer clic en una marca existente la selecciona, y arrastrar mueve la marca o sus
+<li>Con una herramienta de dibujo (salvo el Lápiz, que siempre dibuja), hacer clic en una marca existente la selecciona, y arrastrar mueve la marca o sus
 puntos, sin cambiar de herramienta. <b>Shift+clic sobre una marca</b> empieza en cambio una nueva justo ahí
 (para empezar una línea en el extremo de otra, por ejemplo): no se selecciona ni se mueve nada, y el
 punto se ajusta al extremo o a la esquina de la marca cuando el ajuste está activado. El puntero muestra la cruz
@@ -2362,6 +2363,8 @@ toca una marca se quita más allá del cuadro. Al aplicarlas se eliminan los met
 y los scripts, a menos que desactive esa opción. Revise el resultado antes de compartirlo.</li>
 <li><b>Encabezado y pie de página, números de página, Bates</b>, <b>Marca de agua</b>,
 <b>Comprimir (guardar una copia más pequeña)</b>, <b>Comparar documentos</b>, <b>Acoplar</b> (convertir las marcas en parte de la página).
+Un encabezado, pie de página o marca de agua puede estar en cualquier idioma: árabe, persa o hebreo (escritos de derecha a
+izquierda, con las letras unidas), chino, griego, ruso...; sus fuentes se incrustan en el PDF.
 La copia más pequeña conserva la protección con contraseña del documento (contraseña de apertura, permisos), o la
 protección definida en Propiedades de seguridad y aún no guardada. Comprimir pregunta la calidad de imagen:
 <b>Misma calidad (imágenes sin reducir)</b> conserva los píxeles de cada imagen tal como están, y las
