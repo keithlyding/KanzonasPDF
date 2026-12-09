@@ -3157,7 +3157,7 @@ msgid "To fill in a form: use Select or Hand and click a field"
 msgstr "Per compilare un modulo: usa Seleziona o Mano e fai clic su un campo"
 
 #: main_window.py:970
-msgid "&Pages"
+msgid "Pa&ges"
 msgstr "&Pagine"
 
 #: main_window.py:985

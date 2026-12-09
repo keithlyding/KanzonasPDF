@@ -9,6 +9,30 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.18.1
+
+**Fixed**
+- The Pages menu opens with Alt+G: Protect and Pages both had Alt+P.
+- Better Chinese for the Drawing tab, the Hand and the Note (thanks, Jlin-7).
+
+## 1.18.1 (es)
+
+**Correcciones**
+- En inglés y en chino, Proteger y Páginas compartían Alt+P: Páginas ahora usa Alt+G, como ya hacía en español.
+- Mejor chino para la pestaña Dibujo, la Mano y la Nota (gracias, Jlin-7).
+
+## 1.18.1 (it)
+
+**Correzioni**
+- In inglese e in cinese Proteggi e Pagine avevano entrambi Alt+P: ora Pagine usa Alt+G (in italiano non cambia nulla).
+- Cinese migliore per la scheda Disegno, la Mano e la Nota (grazie, Jlin-7).
+
+## 1.18.1 (zh_CN)
+
+**修复**
+- “页面”菜单改用 Alt+G 打开：之前“保护”和“页面”都使用 Alt+P。
+- 改进了“绘图”选项卡、“手型”工具和“便签”的中文名称（感谢 Jlin-7）。
+
 ## 1.18
 
 **New**
