@@ -1,8 +1,8 @@
 """Files open in tabs stay true to what's on disk, and opening files remembers the right
 things:
-- writing a new PDF over a file open in a tab (Save As, Extract pages, Combine files) asks
-  first when that tab has unsaved changes, and doesn't leave the tab showing the old file;
-  Extract pages can't replace the document it extracts from;
+- a file open in a tab is never written over (Save As, Extract pages, Combine files,
+  Compress, a saved attachment, Batch processing): it says so and writes nothing (the owner,
+  9 Dec 2026); Save As over the tab's own file is a plain save;
 - opening a file that's open already but changed on disk shows it as it is now;
 - a document opened into a tab at the back reopens at its last page all the same;
 - a recovered backup copy opens unsaved, named after its original file;
@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (QApplication, QFileDialog, QInputDialog,  # noqa:
 
 APP = QApplication.instance() or QApplication([])
 
-from kanzonas import autosave, combine, main_window  # noqa: E402
+from kanzonas import autosave, combine  # noqa: E402
 from kanzonas.document_view import DocumentView  # noqa: E402
 from kanzonas.main_window import MainWindow  # noqa: E402
 
@@ -101,62 +101,63 @@ class WritingOverOpenFiles(Base):
             self.w.combine_files()
         self.pump()
 
-    def test_combine_again_to_the_same_name_shows_the_new_file(self):
-        a, b, c = self.pdf("A.pdf"), self.pdf("B.pdf"), self.pdf("C.pdf")
-        out = os.path.join(self.tmp, "Combined.pdf")
-        self.save_name(out)
-        self.combine([a, b])
-        self.combine([c, b])
-        self.assertEqual(labels(out), ["C1", "B1"])
-        self.assertEqual(labels(self.w.view().doc), ["C1", "B1"])
-        self.assertEqual(sum(1 for v in self.w._views() if v.path == out), 1)
+    def refused(self, path):
+        """One message, naming the file."""
+        self.assertEqual(len(self.asked), 1)
+        self.assertIn(os.path.basename(path), self.asked[0])
+        self.asked.clear()
 
-    def test_combine_over_a_tab_with_unsaved_changes_asks_first(self):
+    def test_combine_over_its_own_result_still_open_is_refused(self):
         a, b, c = self.pdf("A.pdf"), self.pdf("B.pdf"), self.pdf("C.pdf")
         out = os.path.join(self.tmp, "Combined.pdf")
         self.save_name(out)
-        self.combine([a, b])
+        self.combine([a, b])                    # opens Combined.pdf in a tab
+        v = self.w.view()
+        self.combine([c, b])
+        self.refused(out)
+        self.assertEqual(labels(out), ["A1", "B1"])
+        self.assertIn(v, self.w._views())
+        self.w.close_tab(self.w.tabs.indexOf(v))
+        self.pump()
+        self.combine([c, b])                    # closed: it can be replaced
+        self.assertEqual(self.asked, [])
+        self.assertEqual(labels(out), ["C1", "B1"])
+
+    def test_save_as_over_a_file_open_in_another_tab_is_refused(self):
+        a, b = self.pdf("A.pdf"), self.pdf("B.pdf")
+        for unsaved in (False, True):
+            with self.subTest(unsaved=unsaved):
+                self.w.open_file(a)
+                va = self.w.view()
+                if unsaved:
+                    mark(va)
+                self.w.open_file(b)
+                vb = self.w.view()
+                self.save_name(a)
+                self.assertFalse(self.w.save_as())
+                self.pump()
+                self.refused(a)
+                self.assertEqual(labels(a), ["A1"])
+                self.assertEqual(vb.path, b)
+                self.assertIn(va, self.w._views())
+                self.assertEqual(va.dirty, unsaved)
+                for v in self.w._views():
+                    v.dirty = False
+                for i in reversed(range(self.w.tabs.count())):
+                    self.w.close_tab(i)
+                self.pump()
+
+    def test_save_as_over_its_own_file_is_a_save(self):
+        a = self.pdf("A.pdf")
+        self.w.open_file(a)
         v = self.w.view()
         mark(v)
-        self.combine([c, b])                    # answered No
-        self.assertEqual(len(self.asked), 1)
-        self.assertEqual(labels(out), ["A1", "B1"])
-        self.assertTrue(v.dirty)
-        self.assertIn(v, self.w._views())
-        self.answer = QMessageBox.Yes
-        self.combine([c, b])
-        self.assertEqual(labels(out), ["C1", "B1"])
-        self.assertEqual(labels(self.w.view().doc), ["C1", "B1"])
-        self.assertFalse(self.w.view().dirty)
-
-    def test_save_as_over_a_file_open_in_another_tab_closes_that_tab(self):
-        a, b = self.pdf("A.pdf"), self.pdf("B.pdf")
-        self.w.open_file(a)
-        va = self.w.view()
-        self.w.open_file(b)
-        vb = self.w.view()
         self.save_name(a)
         self.assertTrue(self.w.save_as())
-        self.pump()
-        self.assertEqual(self.asked, [])                # nothing unsaved there: no question
-        self.assertNotIn(va, self.w._views())
-        self.assertEqual([v.path for v in self.w._views()], [a])
-        self.assertIs(self.w.view(), vb)
-        self.assertEqual(labels(a), ["B1"])
-
-    def test_save_as_over_unsaved_changes_in_another_tab_can_be_refused(self):
-        a, b = self.pdf("A.pdf"), self.pdf("B.pdf")
-        self.w.open_file(a)
-        va = self.w.view()
-        mark(va)
-        self.w.open_file(b)
-        vb = self.w.view()
-        self.save_name(a)
-        self.assertFalse(self.w.save_as())
-        self.assertEqual(len(self.asked), 1)
-        self.assertEqual(labels(a), ["A1"])
-        self.assertEqual(vb.path, b)
-        self.assertIn(va, self.w._views())
+        self.assertEqual(self.asked, [])
+        self.assertFalse(v.dirty)
+        with F.open(a) as d:
+            self.assertEqual(len(list(d[0].annots())), 1)
 
     def extract(self, rng, target):
         mock.patch.object(QInputDialog, "getText", return_value=(rng, True)).start()
@@ -173,16 +174,54 @@ class WritingOverOpenFiles(Base):
         self.assertEqual(len(self.asked), 1)            # says why
         self.assertEqual(v.page_count(), 5)
 
-    def test_extract_pages_over_a_file_open_in_another_tab_reloads_it(self):
+    def test_extract_pages_over_a_file_open_in_another_tab_is_refused(self):
         e, c = self.pdf("E.pdf", 5), self.pdf("C.pdf")
         self.w.open_file(c)
         self.w.open_file(e)
         self.extract("2-3", c)
-        self.assertEqual(labels(c), ["E2", "E3"])
-        tabs = [v for v in self.w._views() if v.path == c]
-        self.assertEqual(len(tabs), 1)
-        self.assertEqual(labels(tabs[0].doc), ["E2", "E3"])
-        self.assertEqual(self.w.tabs.indexOf(tabs[0]), 0)     # in its old place
+        self.refused(c)
+        self.assertEqual(labels(c), ["C1"])
+        self.assertEqual([v.path for v in self.w._views()], [c, e])
+
+    def test_compress_over_an_open_file_is_refused(self):
+        from kanzonas import page_tools
+        e, c = self.pdf("E.pdf", 2), self.pdf("C.pdf")
+        self.w.open_file(c)
+        self.w.open_file(e)
+        mock.patch.object(QInputDialog, "getItem",
+                          return_value=(list(page_tools.COMPRESS)[0], True)).start()
+        for target in (c, e):                   # another tab's file, its own file
+            with self.subTest(target=os.path.basename(target)):
+                self.save_name(target)
+                with mock.patch.object(page_tools, "compress") as made:
+                    self.w.compress()
+                self.assertFalse(made.called)
+                self.refused(target)
+
+    def test_a_saved_attachment_doesnt_replace_an_open_file(self):
+        c = self.pdf("C.pdf")
+        e = os.path.join(self.tmp, "E.pdf")
+        d = F.open()
+        d.new_page()
+        d.embfile_add("inner.pdf", b"%PDF-1.4 attached")
+        d.save(e)
+        d.close()
+        self.w.open_file(c)
+        self.w.open_file(e)
+        v = self.w.view()
+        self.assertIsNone(v.save_attachment(None, "inner.pdf", "inner.pdf", c))
+        self.refused(c)
+        self.assertEqual(labels(c), ["C1"])
+
+    def test_batch_skips_a_file_open_in_a_tab(self):
+        from kanzonas import batch
+        c = self.pdf("C.pdf")
+        self.w.open_file(c)
+        run = batch.Batch([], [], {}, is_open=lambda p: bool(MainWindow._tabs_showing(p)))
+        with self.assertRaises(batch.Skip) as skipped:
+            run._guard(c)
+        self.assertIn("C.pdf", str(skipped.exception))
+        run._guard(self.pdf("D.pdf"))           # not open: written as usual
 
 
 class OpeningAFileThatChanged(Base):

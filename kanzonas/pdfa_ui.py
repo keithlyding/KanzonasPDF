@@ -160,8 +160,7 @@ def save_as_pdfa(window, view):
     if not path:
         return False
     path = os.path.abspath(path)
-    others = window._writing_over(path, exclude=view)
-    if others is None:
+    if window._refuse_open_file(window, path, exclude=view):
         return False
     progress, step = _progress(window, tr("Saving as PDF/A..."), tr("Save as PDF/A"))
     try:
@@ -174,7 +173,6 @@ def save_as_pdfa(window, view):
         progress.deleteLater()
     if result is None:
         return False
-    window._written_over(others, close=True)
     # the tab is that file now (as after Save As): the copy is opened in its place, at the
     # same page
     page = view.current_page()

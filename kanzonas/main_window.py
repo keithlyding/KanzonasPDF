@@ -2378,43 +2378,25 @@ class MainWindow(QMainWindow):
         return nv
 
     @staticmethod
-    def _writing_over(path, exclude=None, source=None):
-        """Before a new PDF is written at path (Save As, Extract pages, Combine files, the
-        copies saved by Compress, Timestamp and Digital signature): the tabs, in any window,
-        that show the file there now [(window, view)]. When one of them has unsaved changes,
-        ask first: None = don't write."""
+    def _tabs_showing(path, exclude=None):
+        """The tabs, in any window, that show the file at path [(window, view)], but exclude
+        (the tab writing its own file: that's saving it)."""
         key = os.path.normcase(os.path.abspath(path))
-        tabs = [(w, v) for w in windows() for v in w._views()
+        return [(w, v) for w in windows() for v in w._views()
                 if v is not exclude and not v.untitled and os.path.normcase(v.path) == key]
-        for w, v in tabs:
-            v.commit_pending()
-        # (source: the tab whose document is written, unsaved changes and all: nothing of
-        # it is lost)
-        if any(v.dirty and v is not source for _w, v in tabs):
-            w = tabs[0][0]
-            w.tabs.setCurrentWidget(next(v for _w, v in tabs if v.dirty and v is not source))
-            if QMessageBox.warning(
-                    w, tr("File is open"),
-                    tr("{name} is open in KanzonasPDF with unsaved changes.\n\nReplace it "
-                       "anyway and lose those changes?").format(name=os.path.basename(path)),
-                    QMessageBox.Yes | QMessageBox.No, QMessageBox.No) != QMessageBox.Yes:
-                return None
-        return tabs
 
     @staticmethod
-    def _written_over(tabs, close=False):
-        """The file these tabs showed was just replaced: show the new one in them (close:
-        close them instead), without asking (see _writing_over)."""
-        for w, v in tabs:
-            i = w.tabs.indexOf(v)
-            if i < 0:
-                continue
-            if close:
-                v.commit_pending()
-                v.dirty = False
-                w.close_tab(i)
-            else:
-                w._reload_tab(v)
+    def _refuse_open_file(parent, path, exclude=None):
+        """Before a file is written at path (Save As, Save as PDF/A, Extract pages, Combine
+        files, the copies saved by Compress, Timestamp and Digital signature, a saved
+        attachment): a file open in a tab is never written over (the owner, 9 Dec 2026: "I
+        should not be allowed to overwrite it"). True: it's open, said so, write nothing."""
+        if not MainWindow._tabs_showing(path, exclude):
+            return False
+        QMessageBox.warning(parent, tr("File is open"), tr(
+            "{name} is open in KanzonasPDF. Close it first, or save under another "
+            "name.").format(name=os.path.basename(path)))
+        return True
 
     def _recent(self):
         """The remembered recent files (INI settings, when portable, give one entry as a str;
@@ -2487,15 +2469,13 @@ class MainWindow(QMainWindow):
         path, _ = QFileDialog.getSaveFileName(self, tr("Save As"), v.path, PDF_FILTER)
         if not path:
             return False
-        others = self._writing_over(path, exclude=v)
-        if others is None:
+        if self._refuse_open_file(self, path, exclude=v):
             return False
         try:
             v.save(path)
         except Exception as ex:
             QMessageBox.critical(self, tr("Save failed"), str(ex))
             return False
-        self._written_over(others, close=True)      # this tab is that file now
         self.autosave.discard(v)
         self._add_recent(v.path)
         self.settings.setValue("last_dir", os.path.dirname(v.path))
@@ -3500,25 +3480,12 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, tr("Combine files"), tr("The current document has unsaved "
                                                                   "changes; the combined PDF uses the saved file."))
         dlg = CombineDialog(self, self._last_dir(), first)
-        replaced = self._guard_target(dlg)
+        dlg.check_target = lambda path: not self._refuse_open_file(dlg, path)
         if dlg.exec() and dlg.result_path:
-            self._written_over(replaced)
             self.open_file(dlg.result_path)
             self.statusBar().showMessage(tr("Combined into {path}").format(path=dlg.result_path),
                                          5000)
             self._ocr_new_pdf(dlg.result_path, dlg.ocr_pages)
-
-    def _guard_target(self, dlg):
-        """Have the Combine dialog check the file it's about to write (see _writing_over);
-        returns the list that then holds the tabs showing that file."""
-        replaced = []
-
-        def check(path):
-            tabs = self._writing_over(path)
-            replaced[:] = tabs or []
-            return tabs is not None
-        dlg.check_target = check
-        return replaced
 
     def pdf_from_images(self):
         from .combine import CombineDialog, IMAGE_FILTER
@@ -3528,9 +3495,8 @@ class MainWindow(QMainWindow):
         if not paths:
             return
         dlg = CombineDialog(self, os.path.dirname(paths[0]), paths, images=True)
-        replaced = self._guard_target(dlg)
+        dlg.check_target = lambda path: not self._refuse_open_file(dlg, path)
         if dlg.exec() and dlg.result_path:
-            self._written_over(replaced)
             self.open_file(dlg.result_path)
             self.statusBar().showMessage(tr("Created {path}").format(path=dlg.result_path), 5000)
             self._ocr_new_pdf(dlg.result_path, dlg.ocr_pages)
@@ -3761,8 +3727,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, tr("Extract pages"), tr("Choose a new file name: the extracted "
                                                               "pages can't replace the document they come from."))
             return
-        replaced = self._writing_over(path)
-        if replaced is None:
+        if self._refuse_open_file(self, path):
             return
         try:
             v.extract_pages(first - 1, last - 1, path)
@@ -3770,7 +3735,6 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, tr("Extract pages"),
                                  tr("Couldn't save the pages:\n{error}").format(error=ex))
             return
-        self._written_over(replaced)
         self.statusBar().showMessage(tr("Saved {path}").format(path=path), 4000)
 
     def ocr(self):
@@ -4219,8 +4183,7 @@ class MainWindow(QMainWindow):
                                              base + "_timestamped.pdf", "PDF (*.pdf)")
         if not out:
             return
-        replaced = self._writing_over(out)
-        if replaced is None:
+        if self._refuse_open_file(self, out):
             return
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
@@ -4233,7 +4196,6 @@ class MainWindow(QMainWindow):
                                     url=url, error=ex))
             return
         QApplication.restoreOverrideCursor()
-        self._written_over(replaced)
         self.open_file(out)
 
     def multi_place(self):
@@ -5050,8 +5012,7 @@ class MainWindow(QMainWindow):
         path, _ = QFileDialog.getSaveFileName(self, tr("Save smaller copy"), base + "_small.pdf", PDF_FILTER)
         if not path:
             return
-        replaced = self._writing_over(path, source=v)
-        if replaced is None:
+        if self._refuse_open_file(self, path):
             return
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
@@ -5064,7 +5025,6 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, tr("Compress failed"), str(ex))
             return
         QApplication.restoreOverrideCursor()
-        self._written_over(replaced)
         text = tr("Saved {path}\n\n{before} MB \u2192 {after} MB ({percent}% smaller)").format(
             path=path, before=f"{before / 1e6:.2f}", after=f"{after / 1e6:.2f}",
             percent=f"{100 - after * 100 / max(1, before):.0f}") + parts
@@ -5297,8 +5257,7 @@ class MainWindow(QMainWindow):
                                              PDF_FILTER)
         if not out:
             return
-        replaced = self._writing_over(out, source=v)
-        if replaced is None:
+        if self._refuse_open_file(self, out):
             return
         data = v.signing_bytes()
         try:
@@ -5307,7 +5266,6 @@ class MainWindow(QMainWindow):
         except Exception as ex:
             QMessageBox.critical(self, tr("Signing failed"), str(ex))
             return
-        self._written_over(replaced)
         self.open_file(out)
 
     def signature_details(self):

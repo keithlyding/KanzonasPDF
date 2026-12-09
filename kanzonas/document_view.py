@@ -6206,6 +6206,9 @@ class DocumentView(QScrollArea):
 
     def save_attachment(self, page_index, key, name, path=None):
         path = path or dialogs.save_file(self, tr("Save attached file"), self.safe_file_name(name))
+        from .main_window import MainWindow
+        if path and MainWindow._refuse_open_file(self, path):
+            return None
         if path:
             with open(path, "wb") as f:
                 f.write(self.attachment_data(page_index, key))

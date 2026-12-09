@@ -246,8 +246,8 @@ class CombineDialog(QDialog):
         lay.addWidget(btns)
         self.result_path = None
         self.ocr_pages = []
-        # check_target(path) -> False: don't write there (MainWindow: the file is open with
-        # unsaved changes and the user said no)
+        # check_target(path) -> False: don't write there (MainWindow: the file is open in a
+        # tab, which it has said)
         self.check_target = None
 
     def _add(self):

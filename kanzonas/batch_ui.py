@@ -721,8 +721,7 @@ class BatchWindow(QDialog):
         from .main_window import MainWindow
         self._batch = B.Batch(items, self.steps, out, ask_password=self._ask_password,
                               ask_overwrite=self._ask_overwrite,
-                              before_write=MainWindow._writing_over,
-                              after_write=MainWindow._written_over,
+                              is_open=lambda path: bool(MainWindow._tabs_showing(path)),
                               pump=QApplication.processEvents)
         self._total = len(items) + (1 if self._batch.combine is not None else 0)
         for it in self._items_widgets():

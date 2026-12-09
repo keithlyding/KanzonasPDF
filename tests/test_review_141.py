@@ -17,7 +17,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import pymupdf  # noqa: E402
 from PySide6.QtCore import QEvent, Qt  # noqa: E402
 from PySide6.QtGui import QMouseEvent  # noqa: E402
-from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
+from PySide6.QtWidgets import QApplication  # noqa: E402
 
 APP = QApplication.instance() or QApplication([])
 
@@ -165,25 +165,6 @@ class KeptRows(unittest.TestCase):
             v._clear_page_caches([0])
             v._paragraph_of(0, v._lines(0)[0][1])
             self.assertEqual(made.call_count, 2)
-
-
-class WritingItsOwnChanges(unittest.TestCase):
-    def test_no_lose_your_changes_question_for_the_document_written(self):
-        from kanzonas.main_window import MainWindow
-        d = pymupdf.open()
-        d.new_page().insert_text((72, 72), "x")
-        path = saved(d)
-        w = MainWindow()
-        self.addCleanup(lambda: (setattr(w, "_close_confirmed", True), w.close()))
-        w.open_file(path)
-        v = w.view()
-        v.dirty = True
-        with mock.patch.object(QMessageBox, "warning", return_value=QMessageBox.No) as asked:
-            self.assertIsNotNone(w._writing_over(path, source=v))
-            self.assertFalse(asked.called)
-            self.assertIsNone(w._writing_over(path))           # another writer: asks
-            self.assertTrue(asked.called)
-        v.dirty = False
 
 
 if __name__ == "__main__":
