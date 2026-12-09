@@ -2351,7 +2351,16 @@ e script, a meno che tu non lo disattivi. Controlla il risultato prima di condiv
 <li><b>Intestazione &amp; piè di pagina, numeri di pagina, Bates</b>, <b>Filigrana</b>,
 <b>Comprimi (salva una copia più piccola)</b>, <b>Confronta documenti</b>, <b>Appiattisci</b> (rende le annotazioni parte della pagina).
 La copia più piccola mantiene la protezione con password del documento (password di apertura, permessi), oppure la
-protezione impostata in Proprietà di sicurezza e non ancora salvata.</li>
+protezione impostata in Proprietà di sicurezza e non ancora salvata. Comprimi chiede la qualità delle immagini:
+<b>Stessa qualità (immagini non ridotte)</b> mantiene i pixel di ogni immagine così come sono, e le
+altre tre (150, 100 e 72 dpi) portano a quella risoluzione le immagini più nitide. Ogni scelta ritaglia
+un'immagine alla parte che si vede: un'immagine mostrata solo in parte (un foglio scansionato incollato
+in un riquadro, come potevano esserlo le catture incollate con versioni precedenti di KanzonasPDF) mantiene solo i pixel
+del riquadro, copiati esattamente, così la copia è più piccola e si disegna più in fretta. Un'immagine
+usata anche da un'annotazione o da un motivo resta intera. Alla fine, il messaggio mostra le dimensioni
+prima e dopo e in cosa vanno i byte della copia: immagini (le più grandi, con la dimensione in pixel e
+la risoluzione), caratteri, il disegno e il testo delle pagine, allegati e tutto il resto, e
+chiede se aprire subito la copia più piccola.</li>
 <li><b>Salva come PDF/A</b> (File &gt; <b>Salva come PDF/A...</b>): salva una copia d'archivio conforme a
 PDF/A-2b (ISO 19005-2, livello B), lo standard per mantenere un documento leggibile e con lo stesso
 aspetto per decenni, spesso richiesto da tribunali, uffici pubblici e archivi. Nella copia:
