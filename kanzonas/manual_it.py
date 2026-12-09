@@ -920,7 +920,8 @@ successivo al più alto del documento, e così le copie (Duplica, copia e incoll
 pagine copiate con Duplica pagine, o con Copia pagine e Incolla pagine dopo quelle selezionate (le
 pagine tagliate con Taglia pagine e incollate di nuovo tengono i loro numeri); per cambiare il
 numero di un punto, selezionalo e imposta <b>Numero</b>. Se il punto mostra un testo, lo scrivi
-dopo il clic (Annulla non mette niente); fai doppio clic su un punto per cambiarlo. Sulle pagine
+dopo il clic (Annulla non mette niente); fai doppio clic su un punto per cambiarlo. Un punto già messo che passa a mostrare un testo
+in Proprietà chiede il suo testo se non ne ha. Sulle pagine
 ruotate il numero e il testo restano dritti.</li>
 <li><b>Nome dell'autore:</b> Modifica &gt; Nome dell'autore delle annotazioni. Viene registrato sulle tue annotazioni e
 stampato sui timbri.</li>

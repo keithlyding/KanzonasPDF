@@ -914,7 +914,8 @@ siguiente al más alto del documento, y también las copias (Duplicar, copiar y 
 las páginas copiadas con Duplicar páginas, o con Copiar páginas y Pegar páginas después de las
 seleccionadas (las páginas cortadas con Cortar páginas y pegadas de nuevo conservan sus números); para
 cambiar el número de un punto, selecciónelo y fije <b>Número</b>. Si el punto muestra un texto, lo
-escribe después del clic (Cancelar no coloca nada); haga doble clic en un punto para cambiarlo. En
+escribe después del clic (Cancelar no coloca nada); haga doble clic en un punto para cambiarlo. Un punto ya colocado que pase a mostrar un texto
+en Propiedades pide su texto si no tiene ninguno. En
 las páginas giradas el número y el texto quedan derechos.</li>
 <li><b>Nombre del autor:</b> Editar &gt; Nombre del autor de las marcas. Se registra en sus marcas y
 se imprime en los sellos.</li>

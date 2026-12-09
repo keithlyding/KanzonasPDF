@@ -935,7 +935,8 @@ and so do copies (Duplicate, copy and paste) and the dots on pages copied with D
 or Copy pages and Paste pages after selected (pages cut with Cut pages and pasted back keep
 their numbers); to change a dot's number, select it and set
 <b>Number</b>. When the dot shows a text, you type it after the click (Cancel places nothing);
-double-click a dot to change it. On rotated pages the number and the text stay upright.</li>
+double-click a dot to change it. A placed dot switched to show a text in Properties asks for
+its text when it has none. On rotated pages the number and the text stay upright.</li>
 <li><b>Author name:</b> Edit &gt; Author name for markups. It's recorded on your markups and
 printed on stamps.</li>
 <li><b>Check spelling</b> (Edit menu, on at first): while you type a comment, a text box, a

@@ -790,6 +790,29 @@ class MainsFeaturesInSteps(unittest.TestCase):
 
 
 class Window(unittest.TestCase):
+    def test_close_and_escape_close_the_window(self):
+        # (the owner, 8 Dec 2026: "the close button doesn't close it. I have to hit the x":
+        # QDialog's closeEvent called reject(), which closes the window, and Qt turned that
+        # second close down and kept the window open)
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        from kanzonas.main_window import MainWindow
+        from kanzonas import batch_ui
+        win = MainWindow()
+        self.addCleanup(lambda: (setattr(win, "_close_confirmed", True), win.close()))
+        w = batch_ui.BatchWindow.open_for(win)
+        APP.processEvents()
+        self.assertTrue(w.isVisible())
+        w.b_close.click()
+        APP.processEvents()
+        self.assertFalse(w.isVisible())
+        self.assertIs(batch_ui.BatchWindow.open_for(win), w)
+        APP.processEvents()
+        self.assertTrue(w.isVisible())
+        QTest.keyClick(w, Qt.Key_Escape)
+        APP.processEvents()
+        self.assertFalse(w.isVisible())
+
     def test_window_runs_a_recipe(self):
         f = Folder()
         self.addCleanup(shutil.rmtree, f.dir, True)

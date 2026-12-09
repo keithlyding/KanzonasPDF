@@ -7201,6 +7201,7 @@ class DocumentView(QScrollArea):
         changed = {k: v for k, v in props.items() if old.get(k) != v}
         if not changed:
             return
+        given = self._dot_text_for(changed, old)
         out = []
         for x, m in self.selected_models():
             if m["kind"] == "field":
@@ -7210,6 +7211,8 @@ class DocumentView(QScrollArea):
             if not keys and "rotation" not in changed:
                 continue
             m["props"].update(keys)
+            if given and x in given[0]:
+                m["text"] = given[1]
             if m["kind"] == "stamp" and ("name" in keys or "date" in keys):
                 m["detail"] = None              # redrawn with / without name and date
             if "rotation" in changed and "rotation" in m["props"]:
@@ -7219,6 +7222,22 @@ class DocumentView(QScrollArea):
                 m = annotations.fitted(self.doc[self.selection[0]], m)      # (issue #90)
             out.append((x, m))
         self.commit_models(self.selection[0], out)
+
+    def _dot_text_for(self, changed, old):
+        """A dot switched in Properties to show a text, with none yet, asks for it, as a new
+        dot does (the owner, 8 Dec 2026: "When, for a numbered dot, I choose text, nothing
+        comes up"; it showed only once the dot was double-clicked). Returns ({xrefs of the
+        selected dots without a text}, the text) or None."""
+        from . import dots
+        if self.selected_model["kind"] != "dot" or "show" not in changed or \
+                not dots.shows_text(changed) or dots.shows_text(old):
+            return None
+        blank = {x for x, m in self.selected_models()
+                 if m["kind"] == "dot" and not (m.get("text") or "").strip()}
+        if not blank:
+            return None
+        text, ok = dialogs.get_text(self, tr("Numbered dot"), tr("Text beside the dot:"))
+        return (blank, text.strip()) if ok and text.strip() else None
 
     def can_fit_to_text(self):
         return not self.read_only and any(

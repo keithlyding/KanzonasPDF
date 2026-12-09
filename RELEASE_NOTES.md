@@ -9,6 +9,24 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.31
+
+**Fixed**
+- The Close button of the Batch processing window closes it again (only the window's X did), and so does Escape.
+- A numbered dot switched to show a text in Properties now asks for the text, as a new dot does (before, nothing showed until you double-clicked the dot).
+
+## 1.17.31 (es)
+
+**Corregido**
+- El botón Cerrar de la ventana Procesamiento por lotes vuelve a cerrarla (solo lo hacía la X de la ventana), y también Esc.
+- Un punto numerado que pase a mostrar un texto en Propiedades ahora pide el texto, como un punto nuevo (antes no se veía nada hasta hacer doble clic en el punto).
+
+## 1.17.31 (it)
+
+**Corretto**
+- Il pulsante Chiudi della finestra Elaborazione batch la chiude di nuovo (lo faceva solo la X della finestra), e anche Esc.
+- Un punto numerato che passa a mostrare un testo in Proprietà ora chiede il testo, come un punto nuovo (prima non si vedeva nulla finché non facevi doppio clic sul punto).
+
 ## 1.17.29
 
 **New**
