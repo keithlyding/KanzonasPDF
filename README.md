@@ -375,8 +375,7 @@ to `false` (Settings > Secrets and variables > Actions > Variables) to turn rele
 ## Credits
 
 **Thanks to the people who help:**
-- **Big Mike** (no GitHub account): the owner's coworker, testing KanzonasPDF every day since it
-  began; found Capture area slowing down with each capture (fixed in 1.17.27).
+- **Big Mike**: the owner's coworker. A big shout-out for his extremely helpful feedback.
 - [@fexxdev](https://github.com/fexxdev): the Italian translation (1.13), the fixes in 1.12.2,
   and the Dot markup (coming).
 - [@hamishpoole-hill-ctrl](https://github.com/hamishpoole-hill-ctrl): the first outside tester;
