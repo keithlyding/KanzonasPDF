@@ -72,8 +72,7 @@ def add_header_footer(doc, spec, file_name):
             box = pymupdf.Rect(margin, y0, disp.width - margin, y0 + h)
             box = box * page.derotation_matrix
             before = set(page.get_contents())
-            rc = page.insert_textbox(box, text, fontsize=size, fontname="helv", color=color,
-                                     align=_ALIGN[align], rotate=page.rotation)
+            rc = _put_line(page, box, text, size, color, align)
             if rc < 0:
                 raise ValueError(tr("\"{text}\" doesn't fit across the page at {size} pt.").format(
                     text=text, size=f"{size:g}"))
@@ -81,6 +80,26 @@ def add_header_footer(doc, spec, file_name):
                 # (a tagged document: headers, footers, page and Bates numbers are
                 # pagination artifacts, which screen readers skip, not the page's text)
                 _mark_pagination(page, before, "Header" if where == "header" else "Footer")
+
+
+def _put_line(page, box, text, size, color, align):
+    """Write a header or footer line in box (unrotated page space): Helvetica, as always, when
+    the built-in PDF fonts can encode it (the WinAnsi code page); any other text (Arabic,
+    Persian, Hebrew, Chinese, Greek, Cyrillic...) through MuPDF's HTML layout, which shapes it
+    (Arabic letters joined, right to left) and takes each letter from a font that has it,
+    embedded (issue #179: Arabic came out as dots). Returns what's left of the box's height,
+    below 0 when the text doesn't fit."""
+    from .text_edit import _winansi_ok
+    if _winansi_ok(text):
+        return page.insert_textbox(box, text, fontsize=size, fontname="helv", color=color,
+                                   align=_ALIGN[align], rotate=page.rotation)
+    import html
+    hexcolor = "#%02x%02x%02x" % tuple(round(255 * c) for c in color)
+    css = ("* {font-family: sans-serif; font-size: %gpx; color: %s; text-align: %s; "
+           "margin: 0; line-height: 1.2}" % (size, hexcolor, align))
+    spare, _scale = page.insert_htmlbox(box, html.escape(text).replace("\n", "<br>"), css=css,
+                                        scale_low=1, rotate=page.rotation)
+    return spare
 
 
 WM_BEGIN = b"/Artifact <</Subtype /Watermark /Type /Pagination >> BDC\n"
@@ -96,6 +115,47 @@ def _mark_pagination(page, before, subtype):
         if x not in before:
             doc.update_stream(x, b"/Artifact <</Type /Pagination /Subtype /%s>> BDC\n"
                               % subtype.encode() + doc.xref_stream(x) + b"\nEMC\n")
+
+
+def _shaped_watermark(page, spec, center, text, size):
+    """A text watermark the built-in PDF fonts can't write (Arabic, Persian, Chinese, Greek,
+    Cyrillic...; they're limited to the WinAnsi code page, issue #179): laid out by MuPDF's
+    HTML layout (shaped, right to left where it should be, its fonts embedded) on a page of
+    its own, then placed like the Helvetica one: bold, centered, turned by the angle, at the
+    opacity asked."""
+    import html
+    color = A.to_rgb(spec.get("color") or "#ff0000")
+    hexcolor = "#%02x%02x%02x" % tuple(round(255 * c) for c in color)
+    src = pymupdf.open()
+    sheet = src.new_page(width=size * (len(text) + 2) * 1.2, height=size * 3)
+    sheet.insert_htmlbox(sheet.rect, html.escape(text), css=(
+        "* {font-family: sans-serif; font-weight: bold; font-size: %gpx; color: %s; "
+        "white-space: nowrap; margin: 0}" % (size, hexcolor)), scale_low=1)
+    ink = None
+    for b in sheet.get_text("dict")["blocks"]:
+        ink = pymupdf.Rect(b["bbox"]) if ink is None else ink | pymupdf.Rect(b["bbox"])
+    if ink is None:
+        return
+    ink &= sheet.rect
+    if ink.is_empty:
+        return
+    sheet.set_cropbox(ink)
+    angle = float(spec.get("angle", 45)) + page.rotation
+    # the box the turned text takes up on the page, centered on center
+    corners = [pymupdf.Point(x, y) * pymupdf.Matrix(-angle)
+               for x in (-ink.width / 2, ink.width / 2) for y in (-ink.height / 2, ink.height / 2)]
+    box = pymupdf.Rect(min(c.x for c in corners), min(c.y for c in corners),
+                       max(c.x for c in corners), max(c.y for c in corners)) + \
+        (center.x, center.y, center.x, center.y)
+    before = set(page.get_contents())
+    page.show_pdf_page(box, src, 0, rotate=angle, overlay=not spec.get("behind"))
+    opacity = float(spec.get("opacity", 0.25))
+    if opacity < 1:
+        gs = page._set_opacity(CA=opacity, ca=opacity)
+        doc = page.parent
+        for x in page.get_contents():
+            if x not in before:
+                doc.update_stream(x, b"q /%s gs\n" % gs.encode() + doc.xref_stream(x) + b"\nQ\n")
 
 
 def _mark_watermark(page, before):
@@ -189,6 +249,10 @@ def _add_watermark_page(page, spec):
         return
     text = spec["text"]
     size = float(spec.get("size", 72))
+    from .text_edit import _winansi_ok
+    if not _winansi_ok(text):
+        _shaped_watermark(page, spec, center, text, size)
+        return
     width = pymupdf.get_text_length(text, fontname="hebo", fontsize=size)
     start = center + (-width / 2, size * 0.35)
     angle = float(spec.get("angle", 45)) + page.rotation
