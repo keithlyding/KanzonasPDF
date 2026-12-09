@@ -238,6 +238,42 @@ class Placing(unittest.TestCase):
         ask.assert_not_called()
         self.assertEqual(len(self.dots_in(v)), 1)
 
+    def test_switching_a_dot_to_show_a_text_asks_for_it(self):
+        # (the owner, 8 Dec 2026: "When, for a numbered dot, I choose text, nothing comes
+        # up"; the text showed only once the dot was double-clicked)
+        v = self.view()
+        self.use(v, show="number")
+        v.place_dot(0, P(100, 100))
+
+        def pick():
+            page = v.doc[0]                     # (a changed dot is written anew)
+            (x,) = [a.xref for a in A.each_annot(page)]
+            del page
+            v.select_xref(0, x)
+        pick()
+        with mock.patch.object(dialogs, "get_text", return_value=("  B-12 ", True)) as ask:
+            v.update_selected_props(dict(v.selected_model["props"], show="both"))
+        ask.assert_called_once()
+        (_i, m), = self.dots_in(v)
+        self.assertEqual((m["props"]["show"], m["text"]), ("both", "B-12"))
+        # one with a text already: nothing asked
+        pick()
+        with mock.patch.object(dialogs, "get_text") as ask:
+            v.update_selected_props(dict(v.selected_model["props"], show="number"))
+            pick()
+            v.update_selected_props(dict(v.selected_model["props"], show="text"))
+        ask.assert_not_called()
+        # cancelled: the switch alone
+        for _ in range(3):
+            v.undo()
+        (_i, m), = self.dots_in(v)
+        self.assertEqual(m["props"]["show"], "number")
+        pick()
+        with mock.patch.object(dialogs, "get_text", return_value=("", False)):
+            v.update_selected_props(dict(v.selected_model["props"], show="text"))
+        (_i, m), = self.dots_in(v)
+        self.assertEqual((m["props"]["show"], m.get("text") or ""), ("text", ""))
+
     def test_one_undo_step_per_dot(self):
         v = self.view()
         self.use(v, show="number")

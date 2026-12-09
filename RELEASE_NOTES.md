@@ -35,6 +35,49 @@ see the English.
 
 **Correzioni**
 - Comprimi ritaglia le immagini che si vedono solo in parte alla parte che si vede, così i file con catture incollate con versioni precedenti diventano molto più piccoli e si disegnano più in fretta.
+## 1.17.31
+
+**Fixed**
+- The Close button of the Batch processing window closes it again (only the window's X did), and so does Escape.
+- A numbered dot switched to show a text in Properties now asks for the text, as a new dot does (before, nothing showed until you double-clicked the dot).
+- Capture area on a page holding captures pasted by older versions: pasting took up to a minute (1.17.30) and put a copy of the whole scanned sheet in each paste. Now it takes a fraction of a second and keeps only what shows in the box.
+- An Area or Volume whose outline crosses itself (a corner dragged over another side) now measures everything it fills; with a cut-out it could come out as 0.
+
+## 1.17.31 (es)
+
+**Corregido**
+- El botón Cerrar de la ventana Procesamiento por lotes vuelve a cerrarla (solo lo hacía la X de la ventana), y también Esc.
+- Un punto numerado que pase a mostrar un texto en Propiedades ahora pide el texto, como un punto nuevo (antes no se veía nada hasta hacer doble clic en el punto).
+- Capturar área en una página con capturas pegadas por versiones anteriores: pegar tardaba hasta un minuto (1.17.30) y ponía una copia de toda la hoja escaneada en cada pegado. Ahora tarda una fracción de segundo y guarda solo lo que se ve en el recuadro.
+- Un Área o Volumen cuyo contorno se cruza a sí mismo (una esquina arrastrada sobre otro lado) ahora mide todo lo que rellena; con un recorte podía dar 0.
+
+## 1.17.31 (it)
+
+**Corretto**
+- Il pulsante Chiudi della finestra Elaborazione batch la chiude di nuovo (lo faceva solo la X della finestra), e anche Esc.
+- Un punto numerato che passa a mostrare un testo in Proprietà ora chiede il testo, come un punto nuovo (prima non si vedeva nulla finché non facevi doppio clic sul punto).
+- Cattura area su una pagina con catture incollate da versioni precedenti: incollare richiedeva fino a un minuto (1.17.30) e metteva una copia dell'intero foglio scansionato in ogni incollatura. Ora richiede una frazione di secondo e mantiene solo ciò che si vede nel riquadro.
+- Un'Area o un Volume il cui contorno si incrocia (un angolo trascinato sopra un altro lato) ora misura tutto ciò che riempie; con un ritaglio poteva risultare 0.
+## 1.17.30
+
+**Fixed**
+- Capture area is now instant, even on a large scan: the picture is trimmed to the area in the background, ready by the time you paste.
+- A capture pastes exactly what it took: lines stay lines, text stays text (including the searchable text of a scan), and pictures stay pictures.
+- Capturing an area that holds earlier pasted captures no longer makes the file or the drawing grow with each round.
+
+## 1.17.30 (es)
+
+**Corregido**
+- Capturar área ahora es instantáneo, incluso en un escaneo grande: la imagen se recorta a la zona en segundo plano y está lista cuando pega.
+- Una captura pega exactamente lo que tomó: las líneas siguen siendo líneas, el texto sigue siendo texto (incluido el texto buscable de un escaneo) y las imágenes siguen siendo imágenes.
+- Capturar una zona con capturas pegadas antes ya no hace crecer el archivo ni el dibujo en cada vuelta.
+
+## 1.17.30 (it)
+
+**Corretto**
+- Cattura area ora è immediata, anche su una scansione grande: l'immagine viene ritagliata sull'area in background ed è pronta quando incolli.
+- Una cattura incolla esattamente ciò che ha preso: le linee restano linee, il testo resta testo (incluso il testo ricercabile di una scansione) e le immagini restano immagini.
+- Catturare un'area con catture incollate in precedenza non fa più crescere il file o il disegno a ogni giro.
 
 ## 1.17.29
 

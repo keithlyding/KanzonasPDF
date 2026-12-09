@@ -27,9 +27,38 @@ def _release():
         pass  # (Qt's clipboard already gone at exit: nothing to swap)
 
 
+IMAGE = "application/x-qt-image"
+
+
+class _Drawn(QMimeData):
+    """Clipboard data with a picture drawn only when a program asks for it (Qt asks the
+    QMimeData when another program pastes, on Windows and Linux alike): Capture area's
+    picture of a scanned sheet took most of its time to draw."""
+
+    def __init__(self, draw):
+        super().__init__()
+        self._draw = draw
+
+    def formats(self):
+        out = list(super().formats())
+        return out if IMAGE in out else out + [IMAGE]
+
+    def hasFormat(self, mime):
+        return mime == IMAGE or super().hasFormat(mime)
+
+    def retrieveData(self, mime, kind):
+        if mime == IMAGE:
+            try:
+                return self._draw()
+            except Exception:
+                return None             # (nothing to give: the paste there gets no picture)
+        return super().retrieveData(mime, kind)
+
+
 def put(kind, payload, text="", image=None):
     """kind: 'markups' (list of models), 'pages' (PDF bytes) or 'capture' (picture of an
-    area). image: a QImage also offered to other programs."""
+    area). image: a QImage also offered to other programs, or a function drawing it when one
+    asks for it."""
     if not _state.get("hooked"):
         import atexit
         from PySide6.QtCore import QCoreApplication
@@ -40,11 +69,11 @@ def put(kind, payload, text="", image=None):
         _state["hooked"] = True
     cid = str(next(_ids))
     _state.update(kind=kind, payload=payload, id=cid)
-    md = QMimeData()
+    md = _Drawn(image) if callable(image) else QMimeData()
     md.setData(MIME, f"{kind}:{cid}".encode())
     if text:
         md.setText(text)
-    if image is not None:
+    if image is not None and not callable(image):
         md.setImageData(image)
     QGuiApplication.clipboard().setMimeData(md)
 

@@ -124,8 +124,9 @@ class WhatGoesIn(unittest.TestCase):
         pm.clear_with(90)
         page.insert_image(R(100, 100, 500, 500), pixmap=pm)     # (2.5 pixels a point)
         page.draw_line((20, 20), (590, 20))
-        data, _box = capture.snapshot(page, R(10, 10, 200, 200))
-        (w, h), = pictures(data)
+        data, box = capture.snapshot(page, R(10, 10, 200, 200))
+        self.assertEqual(pictures(data), [(1000, 1000)])        # (whole: not decoded yet)
+        (w, h), = pictures(capture.cut(data, box))
         self.assertLess(w * h, 300 * 300, (w, h))                # (was 1000 x 1000)
         self.assertGreaterEqual(min(w, h), 250)
         del page
@@ -147,7 +148,10 @@ class Scans(unittest.TestCase):
                 page.set_rotation(rot)
                 area = R(300.3, 100.2, 600.6, 350.1)            # (as displayed)
                 data, box = capture.snapshot(page, area)
+                data = capture.cut(data, box)
                 (w, h), = pictures(data)
+                if rot == 90:
+                    w, h = h, w                 # (the scan's own rows: turned on the page)
                 # 300 dpi: 1,251 x 1,041 pixels for the area, a pixel or so more around
                 self.assertLessEqual(abs(w - 1253), 3, (w, h))
                 self.assertLessEqual(abs(h - 1043), 3, (w, h))
@@ -181,6 +185,22 @@ class Scans(unittest.TestCase):
         self.assertIn(BLUE, colors(data))
         self.assertNotIn(RED, colors(data))
         self.assertEqual(len(pictures(data)), 1)
+        del page
+        d.close()
+
+    def test_the_text_over_a_scan_stays_text(self):
+        # (a scan made searchable keeps its words under the picture: a capture of a scan
+        # was one picture of the area, the words lost)
+        path = os.path.join(self.tmp.name, "scan.pdf")
+        scan(path, dpi=150)
+        d = pymupdf.open(path)
+        page = d[0]
+        page.insert_text((350, 200), "PUMP 3", fontsize=14, render_mode=3)
+        data, box = capture.snapshot(page, R(300, 100, 600, 350))
+        out = pymupdf.open("pdf", capture.cut(data, box))
+        self.assertIn("PUMP 3", out[0].get_text())
+        self.assertEqual(len(out[0].get_images(full=True)), 1)
+        out.close()
         del page
         d.close()
 
@@ -227,23 +247,140 @@ class Pasting(Quiet):
             self.assertEqual(v.paste(), "capture")
         self.assertEqual(len(list(v.doc[1].annots())), before + 1)
 
-    def test_captures_of_earlier_pasted_captures_dont_grow(self):
-        # (the user, 8 Dec 2026, on a 600 dpi scan: each capture slower, the last over a
-        # minute. Each pasted capture held what was under it, earlier pasted captures
-        # included: a capture taking in the earlier ones was twice as big each time)
-        from kanzonas import clip
+    def test_captures_of_captures_of_one_spot_stay_bounded(self):
+        # each capture keeps the captures pasted before it as they are, inside it, and they
+        # the ones before them: pasted over the next one's box, the page drew twice as many
+        # pictures each round (over a thousand by the tenth), and the file grew as much
+        from kanzonas import clip, document_view
         scan(self.path("src.pdf"), dpi=150)
         v = self.view()
-        sizes = []
-        for k in range(8):
+        grown = []
+        for k in range(10):
+            before = len(v.doc.tobytes(garbage=3))
             v.capture_area(0, R(300 + 15 * k, 100, 600 + 15 * k, 350))
-            sizes.append(len(clip._state["payload"]["pdf"]))
-            # pasted over the next capture's box
             with mock.patch.object(v, "paste_target",
                                    lambda k=k: (0, pymupdf.Point(320 + 15 * k, 120))):
                 self.assertEqual(v.paste(), "capture")
-        # (each a picture of its area: what's in it changes a little, never doubling)
-        self.assertLess(max(sizes), 1.6 * sizes[0], sizes)
+            grown.append(len(v.doc.tobytes(garbage=3)) - before)
+            self.assertIsNotNone(clip._state["payload"].get("cut"))
+        draws = len(v.doc[0].get_image_info())
+        self.assertLess(draws, 10 * (capture.BUDGET + 4), draws)
+        # (each paste stores its own part of the scan, the earlier ones used as they are)
+        self.assertLess(max(grown), 3 * grown[0], grown)
+        self.assertTrue(callable(document_view._capture_for))
+
+
+class OldPastes(unittest.TestCase):
+    """A page holding captures pasted by versions before 1.17.27: drawing groups each
+    showing a box of a whole-sheet picture of the scan's size (the owner's file, 9 Dec 2026:
+    160 of them, all 6600 x 10200). Two pictures of one size were left whole and blanked
+    outside the box, a minute to paste, a whole sheet again in every paste."""
+
+    def setUp(self):
+        import numpy as np
+        rng = np.random.default_rng(3)
+        doc = pymupdf.open()
+        page = doc.new_page(width=600, height=400)
+        xo = {}
+        for k in range(4):
+            x = doc.get_new_xref()
+            doc.update_object(x, "<< /Type /XObject /Subtype /Image /Width 1200 /Height 800 "
+                                 "/ColorSpace /DeviceRGB /BitsPerComponent 8 >>")
+            doc.update_stream(x, rng.integers(0, 256, (800, 1200, 3), np.uint8).tobytes(),
+                              compress=True)
+            xo["I%d" % k] = x
+        body = [b"q 600 0 0 400 0 0 cm /I0 Do Q"]
+        # (three old pastes, each a whole sheet shown through its own box: PDF space, y up)
+        for k, bbox in enumerate(("50 250 150 350", "420 30 560 120", "200 150 320 230"), 1):
+            f = doc.get_new_xref()
+            doc.update_object(f, f"<< /Type /XObject /Subtype /Form /BBox [{bbox}] "
+                                 f"/Resources << /XObject << /I {xo['I%d' % k]} 0 R >> >> >>")
+            doc.update_stream(f, b"q 600 0 0 400 0 0 cm /I Do Q")
+            xo["F%d" % k] = f
+            body.append(b"/F%d Do" % k)
+        doc.xref_set_key(page.xref, "Resources", "<< /XObject << %s >> >>" % " ".join(
+            "/%s %d 0 R" % (n, x) for n, x in xo.items() if n == "I0" or n.startswith("F")))
+        c = doc.get_new_xref()
+        doc.update_object(c, "<<>>")
+        doc.update_stream(c, b"\n".join(body))
+        doc.xref_set_key(page.xref, "Contents", f"{c} 0 R")
+        self.doc = pymupdf.open("pdf", doc.tobytes())
+        self.addCleanup(self.doc.close)
+
+    def test_old_pastes_of_one_size_are_cut_not_left_whole(self):
+        # the box takes in the third old paste and part of the page's own scan; the other two
+        # old pastes don't show in it
+        data, box, _known, _opaque = capture.take(self.doc[0], R(180, 150, 340, 270))
+        plan, jobs, planned = capture._plan(data, box)
+        want, whole = plan
+        self.assertFalse(whole)
+        self.assertEqual(len(jobs), len(want))          # (all cut off the main thread)
+        out = capture.start_cut(data, box).result()
+        got = pictures(out)
+        # (the scan's part and the third paste's part; the two that don't show are gone)
+        self.assertEqual(len(got), 2, got)
+        self.assertTrue(all(w * h < 400 * 350 for w, h in got), got)
+        # in the box it looks as the page does, pixel for pixel (at 144 dpi, one pixel of the
+        # pictures to one of the screen)
+        def look(d):
+            tmp = pymupdf.open("pdf", d)
+            try:
+                return tmp[0].get_pixmap(dpi=144, clip=R(181, 151, 339, 269)).samples
+            finally:
+                tmp.close()
+        self.assertEqual(look(self.doc.tobytes()), look(out))
+
+
+class Speed(unittest.TestCase):
+    """A capture copies the pictures as they are (not decoded); they're cut to the area on a
+    thread of their own, the main thread free meanwhile, before it's pasted."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        path = os.path.join(self.tmp.name, "scan.pdf")
+        scan(path, dpi=300)
+        self.doc = pymupdf.open(path)
+        self.addCleanup(self.doc.close)
+
+    def test_the_scan_is_cut_off_the_main_thread_as_the_main_thread_would(self):
+        data, box, _known, opaque = capture.take(self.doc[0], R(300, 100, 600, 350))
+        self.assertTrue(opaque)
+        self.assertEqual(pictures(data), [(5100, 3300)])     # (copied whole, as it is)
+        plan, jobs, planned = capture._plan(data, box)
+        self.assertEqual(len(jobs), 1)                      # (the scan: a JPEG, cut by Qt)
+        cutting = capture.start_cut(data, box)
+        threaded = cutting.result()
+        here = capture._finish_cut(planned, box, plan, {})  # (cut by MuPDF, here)
+        (w, h), = pictures(threaded)
+        self.assertEqual(pictures(here), [(w, h)])
+        self.assertLess(w * h, 1300 * 1100)
+
+        def pixels(d):
+            doc = pymupdf.open("pdf", d)
+            try:
+                return doc[0].get_pixmap(dpi=150, alpha=False).samples
+            finally:
+                doc.close()
+        self.assertEqual(pixels(threaded), pixels(here))
+        self.assertIs(cutting.result(), threaded)          # (made once)
+
+    def test_a_jpeg_keeps_its_color_space(self):
+        d = pymupdf.open()
+        page = d.new_page(width=600, height=800)
+        pm = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, 1000, 1000), False)
+        pm.clear_with(120)
+        page.insert_image(R(0, 0, 600, 800), stream=pm.tobytes("jpg"))
+        data, box = capture.snapshot(page, R(10, 10, 200, 200))
+        out = pymupdf.open("pdf", capture.cut(data, box))
+        (x, *_rest), = [it for it in out[0].get_images(full=True)]
+        self.assertEqual(out.xref_get_key(x, "Filter")[1], "/DCTDecode")
+        pix = pymupdf.Pixmap(out, x)
+        self.assertEqual((pix.n, pix.alpha), (1, 0))       # (gray, as it was)
+        self.assertLess(pix.width, 400)                      # (cut)
+        out.close()
+        del page
+        d.close()
 
 
 if __name__ == "__main__":

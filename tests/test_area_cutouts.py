@@ -47,6 +47,19 @@ class Math(unittest.TestCase):
         self.assertEqual(M.net_area(outer, None), 10000)
         self.assertEqual(M.net_area(outer, [sq(-10, -10, 110, 110)]), 0)
 
+    def test_an_outline_crossing_itself_counts_each_lobe(self):
+        # (the nightly battery, issue #168: a corner dragged over another side made a bow
+        # tie; the shoelace formula took one lobe from the other, 215 against cut-outs of
+        # 1256, and the net came out 0)
+        bow = [P(0, 0), P(100, 100), P(100, 0), P(0, 100)]
+        self.assertAlmostEqual(M.area(bow), 5000, places=6)        # (two of 2500)
+        hole = sq(60, 40, 90, 60)                                 # (in the right lobe)
+        cut = M.cut_area(bow, [hole])
+        self.assertGreater(cut, 0)
+        self.assertLessEqual(cut, M.area(bow))
+        self.assertAlmostEqual(M.net_area(bow, [hole]), M.area(bow) - cut, places=6)
+        self.assertEqual(M.area(sq(0, 0, 100, 50)), 5000)         # (a plain one as before)
+
 
 def sheet():
     d = pymupdf.open()

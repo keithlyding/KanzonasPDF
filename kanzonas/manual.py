@@ -935,7 +935,8 @@ and so do copies (Duplicate, copy and paste) and the dots on pages copied with D
 or Copy pages and Paste pages after selected (pages cut with Cut pages and pasted back keep
 their numbers); to change a dot's number, select it and set
 <b>Number</b>. When the dot shows a text, you type it after the click (Cancel places nothing);
-double-click a dot to change it. On rotated pages the number and the text stay upright.</li>
+double-click a dot to change it. A placed dot switched to show a text in Properties asks for
+its text when it has none. On rotated pages the number and the text stay upright.</li>
 <li><b>Author name:</b> Edit &gt; Author name for markups. It's recorded on your markups and
 printed on stamps.</li>
 <li><b>Check spelling</b> (Edit menu, on at first): while you type a comment, a text box, a
@@ -1087,8 +1088,13 @@ the box, at its own resolution: a capture of a scan is as sharp as the scan and 
 the area. Only what's inside the box is kept (text, pictures and lines outside it are removed
 from the copy; a line crossing the edge is kept whole but only the inside part shows). Pasted
 reaching past the page's edge, into the gray beside it, it goes in as an image markup instead
-(the page itself shows nothing past its edge); move it like any markup. The capture also pastes
-as a picture into Word, Excel, email and other programs.</li>
+(the page itself shows nothing past its edge); move it like any markup. A capture takes no time:
+its pictures are cut down to the area in the background, done before you paste (a paste right
+after a capture of a large scan waits a moment for it). Captures pasted earlier that you capture
+again stay as they are inside the new one (lines stay lines); after many captures of captures of
+one spot, the ones holding the most are kept as one picture each, at their own resolution, so
+the page stays quick to draw. The capture also pastes as a picture into Word, Excel, email and
+other programs.</li>
 </ul>
 
 <h2 id="snap">Grid and snapping</h2>
@@ -1765,7 +1771,8 @@ need, and each one goes into that measurement. With nothing selected, a cut-out 
 Area or Volume it's drawn in. The measurement then shows its <b>net</b> area (or net volume),
 with a line saying what was taken out of what ("2 cut-outs from 1,200 sq ft"), and the
 Measurement summary and legends total the net values. Cut-outs drawn over each other or past the
-measurement's edge are taken out only once, and only where they overlap it. A cut-out is part of
+measurement's edge are taken out only once, and only where they overlap it. An outline that
+crosses itself (a corner dragged over another side) measures everything it fills. A cut-out is part of
 its measurement: it moves, copies, flips, undoes and saves with it, and the measurement's fill
 leaves it empty. To put one back, right-click inside it &gt; <b>Remove this cut-out</b>, or
 <b>Remove all cut-outs</b>. Other PDF viewers show the measurement with its openings and its
