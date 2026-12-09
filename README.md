@@ -44,7 +44,7 @@ people who mark up and measure drawings, to Bluebeam Revu.
 editing the PDF's own text, pictures and shapes, fillable forms, signatures and digital
 signatures, OCR, redaction, passwords, page tools, compare, export to Word, Excel and
 PowerPoint, and printing with a preview. It runs from a USB stick too, or as a PortableApps.com
-package, and speaks English, Spanish and Italian.
+package, and speaks English, Spanish, Italian and Simplified Chinese.
 
 **Missing something you rely on in Acrobat or another editor?** [Tell us](#feedback). That's
 how most of the features below got here.
@@ -289,7 +289,9 @@ Applications to the Trash (and delete those two to remove your settings and file
   backups and more.
 - **Keyboard shortcuts:** View > Keyboard shortcuts... lists them all, and you can change them.
 - **In English, Spanish (Español) and Italian (Italiano):** menus, messages and the user manual follow the language
-  of Windows, or pick one in File > Preferences > General > Language.
+  of Windows, or pick one in File > Preferences > General > Language. **Simplified Chinese (简体中文)**
+  too, since 1.18: menus and messages (the manual in English); a first version translated with AI,
+  corrected as people report what reads wrong.
 
 ## Feedback
 
