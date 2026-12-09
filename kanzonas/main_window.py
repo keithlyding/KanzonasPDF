@@ -1829,7 +1829,7 @@ class MainWindow(QMainWindow):
         m.addActions([self.a_next_field, self.a_prev_field, self.a_check_required])
         hint = m.addAction(tr("To fill in a form: use Select or Hand and click a field"))
         hint.setEnabled(False)
-        m = mb.addMenu(tr("&Pages"))
+        m = mb.addMenu(tr("Pa&ges"))      # (G: P is Protect's, issue #175)
         m.addActions([self.a_copy_pages, self.a_cut_pages, self.a_paste_pages, self.a_dup_pages])
         m.addSeparator()
         m.addActions([self.a_rot_l, self.a_rot_r])
