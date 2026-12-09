@@ -203,7 +203,7 @@ censuras) quitan las marcas que están por completo fuera de una página. La pri
 dibuja, pega o mueve sale de la página, KanzonasPDF pregunta cómo se imprimen esas marcas: <b>No imprimirlas</b>,
 <b>Misma hoja</b> u <b>Hoja extra</b>; su respuesta es como empieza la ventana Imprimir (allí puede cambiarlo). Marque
 <b>No volver a preguntar</b> para que no pregunte más.</li>
-<li><b>Tema:</b> Ver &gt; Tema (Igual que Windows, o Igual que el sistema en Linux y macOS; Claro, Oscuro). Ver &gt; Mostrar etiquetas de texto en las
+<li><b>Tema:</b> Ver &gt; Tema (Igual que Windows, o Igual que el sistema en Linux y macOS; Claro, Oscuro). Los menús, también los del clic derecho, siguen el tema; el gris alrededor de las páginas sigue gris. Ver &gt; Mostrar etiquetas de texto en las
 barras de herramientas agrega nombres debajo de los iconos. Coloque el puntero sobre cualquier botón o cuadro de la barra de herramientas o de la cinta para ver una información sobre herramientas
 que indica qué hace y su método abreviado de teclado (el que haya establecido en Métodos abreviados de teclado);
 un botón que agrupa varias herramientas (Formas, Medir) nombra la herramienta que muestra y su tecla. En la
