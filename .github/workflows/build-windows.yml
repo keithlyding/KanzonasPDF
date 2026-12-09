@@ -954,13 +954,17 @@ jobs:
   # publishes). Builds of other branches don't run this job.
   publish:
     needs: [build, linux, macos]
-    # (always(): without it a cancelled macOS job stops this one before "Did the Mac build
-    # run?" can tell a Mac never found from a build stopped halfway)
+    # (always(): without it a macOS job that didn't succeed stops this one before "Did the
+    # Mac build run?" can tell a Mac never found from a build that failed or stopped halfway.
+    # A Mac never found comes as failure, not cancelled: "The job was not acquired by Runner
+    # of type hosted even after multiple attempts", 1 and 9 Dec 2026, publish skipped both
+    # times)
     if: >-
       always() &&
       (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) &&
       needs.build.result == 'success' && needs.linux.result == 'success' &&
-      (needs.macos.result == 'success' || needs.macos.result == 'cancelled')
+      (needs.macos.result == 'success' || needs.macos.result == 'cancelled' ||
+       needs.macos.result == 'failure')
     runs-on: ubuntu-latest
     permissions:
       contents: write
