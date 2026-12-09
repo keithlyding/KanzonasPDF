@@ -111,11 +111,11 @@ class Compress(unittest.TestCase):
         self.addCleanup(lambda: setattr(v, "dirty", False))
         return w, v
 
-    def compress(self, w):
+    def compress(self, w, open_it=QMessageBox.No):
         out = _tmp("small.pdf")
         with mock.patch.object(QInputDialog, "getItem", lambda *a, **k: (a[3][1], True)), \
                 mock.patch.object(QFileDialog, "getSaveFileName", lambda *a, **k: (out, "")), \
-                mock.patch.object(QMessageBox, "information", lambda *a, **k: QMessageBox.Ok), \
+                mock.patch.object(QMessageBox, "question", lambda *a, **k: open_it), \
                 mock.patch.object(QMessageBox, "critical",
                                   lambda *a, **k: self.fail("compress failed: %s" % (a,))):
             w.compress()
@@ -127,6 +127,22 @@ class Compress(unittest.TestCase):
         path = _tmp("p.pdf")
         d.save(path, encryption=pymupdf.PDF_ENCRYPT_AES_256, **kw)
         return path
+
+    def test_the_message_offers_to_open_the_copy(self):
+        # (the owner, 9 Dec 2026: "can there be a popup afterwards that asks if I want to open
+        # the file I just made?")
+        d = pymupdf.open()
+        d.new_page().insert_text((72, 72), "Some words")
+        path = _tmp("plain.pdf")
+        d.save(path)
+        w, v = self.window(path, "")
+        out = self.compress(w)
+        self.assertNotIn(os.path.normcase(os.path.abspath(out)),
+                         [os.path.normcase(os.path.abspath(x.path)) for x in w._views()])
+        out = self.compress(w, QMessageBox.Yes)
+        self.assertEqual(os.path.normcase(os.path.abspath(w.view().path)),
+                         os.path.normcase(os.path.abspath(out)))
+        self.addCleanup(lambda: setattr(w.view(), "dirty", False))
 
     def test_the_smaller_copy_keeps_the_open_password(self):
         w, v = self.window(self.protected(owner_pw="owner", user_pw="user"), "user")

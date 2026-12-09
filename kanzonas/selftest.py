@@ -816,7 +816,7 @@ def run(log_path):
                                          "pages": [0]}, "x.pdf")
         page_tools.add_watermark(d, {"text": "DRAFT", "pages": [0]})
         assert "Page 1 of 1" in d[0].get_text()
-        page_tools.compress(d.tobytes(), os.path.join(tmp, "small.pdf"), list(page_tools.COMPRESS)[1])
+        page_tools.compress(d.tobytes(), os.path.join(tmp, "small.pdf"), "Smaller (100 dpi images)")
     check("page tools", t_page_tools)
 
     def t_storage():
