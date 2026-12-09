@@ -346,6 +346,12 @@ The owner sets this list; nothing below is promised until it's here.
   until there's an Apple Developer account.
 - **English, Spanish and Italian**: every user-facing text and the user manual in all three;
   the release notes in English and Spanish, and in Italian from 1.13.
+- **Simplified Chinese** (1.18, issue #175): every user-facing text (kanzonas/locale/zh_CN.po)
+  and the release notes, the user manual still in English. A first version translated with AI,
+  the owner's choice with the person who asked (9 Dec 2026: "release our best version and ask
+  for her corrections"); they report what reads wrong as they use it. Automatic picks it on a
+  Chinese system in simplified characters only (traditional ones stay English). Translating the
+  manual comes after the interface's wording has settled.
 - **Standard PDF**: markups are standard PDF annotations, so Acrobat, Bluebeam and others see
   them; nothing locks a file to KanzonasPDF.
 - **Private**: no account, no telemetry; the only call home is the optional update check.

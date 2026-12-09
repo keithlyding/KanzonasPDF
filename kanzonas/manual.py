@@ -2662,7 +2662,8 @@ closes the window; <b>Apply</b> uses them right away and leaves the window open,
 the effect and keep adjusting; <b>Cancel</b> closes it without the changes made since the last
 Apply.</li>
 <li><b>General:</b> theme (Match Windows, or Match system on Linux and macOS; Light, Dark), <b>Language</b> (Automatic, the language
-of Windows or of the system; English; Español; Italiano: menus, messages and this manual; a change shows the next time
+of Windows or of the system; English; Español; Italiano: menus, messages and this manual; 简体中文, Simplified Chinese:
+menus and messages, with this manual in English; Automatic picks it on a Chinese system in simplified characters; a change shows the next time
 KanzonasPDF starts), Ribbon (instead of toolbars), Show group names on ribbon, Show menu bar,
 Show text labels on toolbars, Check for updates automatically, and on Linux Add KanzonasPDF to the
 applications menu and open PDFs with it (see KanzonasPDF on Linux). It also tells you where your

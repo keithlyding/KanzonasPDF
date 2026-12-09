@@ -1,6 +1,6 @@
-"""KanzonasPDF in Spanish and Italian: every text in the code that goes through tr() has a
-Spanish and an Italian translation with the same {fields}; the .po reader; the language
-setting; Qt's own words.
+"""KanzonasPDF in Spanish, Italian and Simplified Chinese: every text in the code that goes
+through tr() has a Spanish, an Italian and a Chinese translation with the same {fields}; the .po
+reader; the language setting; Qt's own words.
 
     QT_QPA_PLATFORM=offscreen python -m unittest tests.test_translation
 """
@@ -32,13 +32,19 @@ class Catalog(unittest.TestCase):
             len(missing), missing[:5]))
         self.assertEqual(fields, [], "the {fields} differ: %s" % fields[:5])
 
+    def test_every_text_has_a_chinese_translation(self):
+        missing, fields = i18n.untranslated("zh_CN")
+        self.assertEqual(missing, [], "no Chinese for %d texts, e.g. %s" % (
+            len(missing), missing[:5]))
+        self.assertEqual(fields, [], "the {fields} differ: %s" % fields[:5])
+
     def test_the_catalogs_keep_the_englishs_accelerators(self):
         # a menu text with an &accelerator keeps exactly one in each translation ("A & B",
         # with a space after it, is a plain ampersand and no accelerator)
         def accelerators(s):
             return s.replace("&&", "").replace("& ", " ").count("&")
 
-        for lang in ("es", "it"):
+        for lang in ("es", "it", "zh_CN"):
             for text, translated in i18n.load(lang).items():
                 english = text.split(i18n.CTX)[-1]
                 if accelerators(english) == 1:
@@ -79,9 +85,11 @@ class Language(unittest.TestCase):
         self.addCleanup(lambda: i18n._state.update(self.saved))
 
     def pick(self, env, system="en_US"):
+        from PySide6.QtCore import QLocale
         i18n._state.update(lang=None, catalog={})
         with mock.patch.dict(os.environ, {"KANZONAS_LANG": env}), \
-                mock.patch.object(i18n, "_system_language", lambda: system.split("_")[0]):
+                mock.patch.object(i18n, "_system_language",
+                                  lambda: i18n.code_of(QLocale(system))):
             return i18n.language()
 
     def test_automatic_follows_windows(self):
@@ -90,6 +98,13 @@ class Language(unittest.TestCase):
         self.assertEqual(self.pick("auto", "it_IT"), "it")
         self.assertEqual(self.pick("auto", "it_CH"), "it")
         self.assertEqual(self.pick("auto", "de_DE"), "en")      # no German yet: English
+
+    def test_automatic_picks_simplified_chinese_for_simplified_characters_only(self):
+        self.assertEqual(self.pick("auto", "zh_CN"), "zh_CN")
+        self.assertEqual(self.pick("auto", "zh_SG"), "zh_CN")
+        self.assertEqual(self.pick("auto", "zh_TW"), "en")      # traditional: not yet
+        self.assertEqual(self.pick("auto", "zh_HK"), "en")
+        self.assertEqual(self.pick("zh_CN", "en_US"), "zh_CN")
 
     def test_chosen_language_wins(self):
         self.assertEqual(self.pick("es", "en_US"), "es")
@@ -116,6 +131,18 @@ class Language(unittest.TestCase):
         names = snapping.unit_names()
 
         self.assertEqual(names, {"in": "pollici", "mm": "millimetri", "pt": "punti"})
+
+    def test_preferences_offers_simplified_chinese(self):
+        self.assertEqual(i18n.LANGUAGES["zh_CN"], "简体中文")
+
+    def test_qt_buttons_in_chinese(self):
+        self.pick("zh_CN")
+        t = i18n.install_qt(APP)
+        if t is None:
+            self.skipTest("Qt's Chinese translations aren't installed here")
+        self.addCleanup(lambda: APP.removeTranslator(t))
+        from PySide6.QtCore import QCoreApplication
+        self.assertNotEqual(QCoreApplication.translate("QPlatformTheme", "&Yes"), "&Yes")
 
     def test_qt_buttons_in_spanish(self):
         self.pick("es")

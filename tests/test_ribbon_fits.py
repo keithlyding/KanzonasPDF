@@ -164,7 +164,7 @@ os._exit(0)
 """
 
 
-LANGS = ("en", "es", "it")
+LANGS = ("en", "es", "it", "zh_CN")
 
 
 def run_all():

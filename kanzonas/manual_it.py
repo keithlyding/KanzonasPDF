@@ -2670,7 +2670,8 @@ modifiche e chiude la finestra; <b>Applica</b> le applica subito e lascia la fin
 puoi vederne l'effetto e continuare a regolare; <b>Annulla</b> la chiude senza le modifiche fatte
 dopo l'ultimo Applica.</li>
 <li><b>Generale:</b> tema (Come Windows, o Come il sistema su Linux e macOS; Chiaro, Scuro), <b>Lingua</b> (Automatica (la lingua di Windows),
-o Automatica (la lingua del sistema); English; Español; Italiano: menu, messaggi e questo manuale; la modifica vale dal prossimo
+o Automatica (la lingua del sistema); English; Español; Italiano: menu, messaggi e questo manuale; 简体中文, cinese semplificato:
+menu e messaggi, con questo manuale in inglese; Automatica lo sceglie su un sistema in cinese con caratteri semplificati; la modifica vale dal prossimo
 avvio di KanzonasPDF), Barra multifunzione (al posto delle barre degli strumenti), Mostra i nomi dei gruppi sulla barra multifunzione, Mostra barra dei menu,
 Mostra etichette di testo sulle barre degli strumenti, Verifica aggiornamenti automaticamente e, su Linux, Aggiungi KanzonasPDF al
 menu delle applicazioni e usalo per aprire i PDF (vedi KanzonasPDF su Linux). Indica anche dove vengono salvate le tue
