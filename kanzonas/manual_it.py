@@ -885,7 +885,8 @@ Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</li>
 <li><b>Casella di testo</b> (T): trascina un riquadro (o fai clic) e scrivi. Ctrl+Invio termina la scrittura. Una casella di testo
 è un commento (un'annotazione): chiunque può spostarla, modificarla o eliminarla in qualsiasi visualizzatore PDF finché non viene
 appiattita. Il suo carattere può essere Helvetica, Times o Courier (Proprietà > Carattere): sono i caratteri che
-ogni visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Per scrivere testo che fa parte
+ogni visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le lettere che quei caratteri non
+hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri inclusi nell'app, tutte. Per scrivere testo che fa parte
 della pagina, fai clic su un punto vuoto con <b>Modifica testo</b> (più avanti).</li>
 <li><b>Richiamo</b> (K): premi sul punto che vuoi indicare e trascina fino a dove va il testo.</li>
 <li><b>Più linee guida su un richiamo</b> (come Add Leader di Bluebeam): seleziona il richiamo, fai clic destro dove
@@ -989,7 +990,8 @@ per autore, data o tipo. Si apre in una nuova scheda: stampalo (Ctrl+P) o salval
 <li><b>Elimina commenti:</b> quelli di tutti, solo i tuoi o solo quelli di una persona, su tutte le pagine o sulla
 pagina corrente. Annulla li riporta.</li>
 <li><b>Appiattisci commenti:</b> rende i commenti e le annotazioni parte permanente della pagina, mentre i campi
-modulo restano compilabili. (Documento &gt; Appiattisci appiattisce anche i campi modulo.) I segni di oscuramento non
+modulo restano compilabili. (Documento &gt; Appiattisci appiattisce anche i campi modulo.) Il testo di una casella di testo
+o di un richiamo appiattiti, in qualsiasi lingua, si copia e si cerca ancora così come è stato scritto. I segni di oscuramento non
 ancora applicati non vengono mai appiattiti: impressi nella pagina, sembrerebbero un oscuramento con il
 testo ancora sotto. Se ce ne sono, prima chiede: <b>Applicali prima</b> (il normale
 Applica oscuramenti, per ogni segno del documento), <b>Lasciali come segni</b> (restano
@@ -2330,7 +2332,8 @@ lo modifica, e allora la firma non risulta più valida.</li>
 
 <h2 id="document">Strumenti per i documenti</h2>
 <ul>
-<li><b>Riconosci testo (OCR):</b> rende le pagine scansionate ricercabili e selezionabili. Scegli le
+<li><b>Riconosci testo (OCR):</b> rende le pagine scansionate ricercabili e selezionabili (legge
+inglese e cinese; il cinese entra nella pagina come cinese, quindi Trova lo trova). Scegli le
 <b>pagine</b> (Tutte, la pagina corrente o un elenco come 1-3, 7), se <b>saltare le pagine che
 contengono già testo</b> (attivo per impostazione predefinita, così il testo non viene duplicato) e la <b>precisione</b>:
 <b>Veloce</b> (150 dpi) per scansioni pulite con testo di dimensioni normali; <b>Normale</b> (300 dpi);
@@ -2353,7 +2356,9 @@ e script, a meno che tu non lo disattivi. Controlla il risultato prima di condiv
 <li><b>Intestazione &amp; piè di pagina, numeri di pagina, Bates</b>, <b>Filigrana</b>,
 <b>Comprimi (salva una copia più piccola)</b>, <b>Confronta documenti</b>, <b>Appiattisci</b> (rende le annotazioni parte della pagina).
 Un'intestazione, un piè di pagina o una filigrana può essere in qualsiasi lingua: arabo, persiano o ebraico (scritti da destra
-a sinistra, con le lettere unite), cinese, greco, russo...; i loro caratteri sono incorporati nel PDF.
+a sinistra, con le lettere unite), cinese, greco, russo...; i loro caratteri sono incorporati nel PDF,
+e il testo si copia e si cerca così come è stato scritto. Lo stesso vale per i nomi e le note che
+Confronta documenti scrive sulle sue pagine e nel suo riepilogo.
 La copia più piccola mantiene la protezione con password del documento (password di apertura, permessi), oppure la
 protezione impostata in Proprietà di sicurezza e non ancora salvata. Comprimi chiede la qualità delle immagini:
 <b>Stessa qualità (immagini non ridotte)</b> mantiene i pixel di ogni immagine così come sono, e le

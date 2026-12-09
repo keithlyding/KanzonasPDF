@@ -41,11 +41,28 @@ earlier stroke, and Arabic and other non-Latin text in headers, footers and wate
    is still English for Chinese).
 2. **Traditional Chinese** (zh_TW): a Taiwan or Hong Kong system gets English today.
 
-## Bugs to check (found while fixing #179)
-Places that write text with the built-in Helvetica, which has only Western letters, so
-Arabic, Chinese, Greek or Russian text may come out as dots. Not verified yet:
-- callouts and signature placeholders (`kanzonas/annotations.py`);
-- the report page that Compare writes (`kanzonas/compare.py`);
-- the Date tool and the date under a signature (`kanzonas/document_view.py`), if a date
-  format has non-Latin month names;
-- OCR's invisible text layer (`kanzonas/ocr.py`), which may make non-Latin words unsearchable.
+## From MrWorldAr (issue #182, 9 Dec 2026)
+1. **Insert an SVG or PDF drawing into the page** (a shape made in Inkscape, for example), for
+   slides as an alternative to Beamer or PowerPoint.
+2. **Zoom to content:** a zoom that leaves out the empty margins (ReadEra on Android has one).
+   Fit width and Fit page fit the whole page today.
+3. **For presentations:** a laser pointer that leaves a trail (as PowerPoint's does), and a pen
+   whose strokes disappear after a few seconds (configurable), for teaching.
+4. **Arabic and Persian in Edit text** (adding or changing page text right to left).
+5. **Finer control in Edit objects**, as in Foxit: pick each character, and a double-click on
+   a character edits its outline.
+6. **Clearer split between Select and Edit objects:** some things are picked with one, some
+   with the other.
+7. **A capture of Persian or Arabic text pastes as a picture**, not as text that can be edited
+   (they think it comes from item 4).
+8. **More reading colors,** as in Foxit: Sepia, a green "eye comfort" mode, and a dark mode that
+   isn't black (View has Night mode today).
+
+Item 9 (the Pen and Pencil drop back after each stroke) is the Reuse button in the status bar
+being off: with it on, a tool stays picked. Their 1.18.2 fix was for the Pen with Reuse on.
+Items 4 and 7 may be bugs rather than requests: not looked into yet.
+
+## Checked after #179 (fixed in 1.18.4)
+The places that wrote text with the built-in Helvetica: Chinese in text boxes, callouts and
+placeholders, Compare's report, the OCR text layer, and copying Arabic and Persian written by
+headers, footers, watermarks and flattened text boxes. Dates were fine.

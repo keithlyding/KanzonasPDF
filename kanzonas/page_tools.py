@@ -93,13 +93,38 @@ def _put_line(page, box, text, size, color, align):
     if _winansi_ok(text):
         return page.insert_textbox(box, text, fontsize=size, fontname="helv", color=color,
                                    align=_ALIGN[align], rotate=page.rotation)
-    import html
     hexcolor = "#%02x%02x%02x" % tuple(round(255 * c) for c in color)
     css = ("* {font-family: sans-serif; font-size: %gpx; color: %s; text-align: %s; "
            "margin: 0; line-height: 1.2}" % (size, hexcolor, align))
+    return html_text(page, box, text, css, rotate=page.rotation)
+
+
+def html_text(page, box, text, css, scale_low=1, rotate=0):
+    """Write text (lines) in box through MuPDF's HTML layout (insert_htmlbox: shaped, each
+    letter from a font that has it, embedded), for text the built-in PDF fonts can't write.
+    What's left of the box's height, below 0 when it doesn't fit even at scale_low (then
+    nothing is written). The text is also given as the drawing's ActualText (see
+    actual_text): copied, searched and read aloud as typed."""
+    import html
+    before = set(page.get_contents())
     spare, _scale = page.insert_htmlbox(box, html.escape(text).replace("\n", "<br>"), css=css,
-                                        scale_low=1, rotate=page.rotation)
+                                        scale_low=scale_low, rotate=rotate)
+    if spare >= 0:
+        actual_text(page, before, text)
     return spare
+
+
+def actual_text(page, before, text):
+    """Mark the content streams added to page since before (its content xrefs then) as a
+    span whose ActualText is text (PDF 32000-1 14.9.4). MuPDF's layout writes Arabic and
+    Persian as the joined letter shapes, some of them with no letter behind them (lam came
+    back as U+01C4), so copying gave other characters and Find found nothing; readers take
+    the ActualText instead (one span, never one inside another: see text_guard)."""
+    doc = page.parent
+    span = A.actual_text_span(text)
+    for x in page.get_contents():
+        if x not in before:
+            doc.update_stream(x, span + doc.xref_stream(x) + b"\nEMC\n")
 
 
 WM_BEGIN = b"/Artifact <</Subtype /Watermark /Type /Pagination >> BDC\n"
@@ -149,6 +174,7 @@ def _shaped_watermark(page, spec, center, text, size):
         (center.x, center.y, center.x, center.y)
     before = set(page.get_contents())
     page.show_pdf_page(box, src, 0, rotate=angle, overlay=not spec.get("behind"))
+    actual_text(page, before, text)
     opacity = float(spec.get("opacity", 0.25))
     if opacity < 1:
         gs = page._set_opacity(CA=opacity, ca=opacity)

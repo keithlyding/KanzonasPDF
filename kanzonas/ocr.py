@@ -488,6 +488,7 @@ def score(results):
 
 def add_text_layer(page, results, rendering):
     """Insert recognized lines as invisible text (render mode 3) exactly where they appear."""
+    from .text_edit import _winansi_ok
     prot = page.rotation
     derot = page.derotation_matrix
     added = 0
@@ -507,7 +508,11 @@ def add_text_layer(page, results, rendering):
         angle = math.degrees(math.atan2(br.y - bl.y, br.x - bl.x))
         disp = int(round(angle / 90.0)) % 4 * 90
         fontsize = height * 0.8
-        natural = pymupdf.get_text_length(text, fontname="helv", fontsize=fontsize)
+        # (Helvetica writes only Western letters, anything else as dots: the Chinese the
+        # engine reads goes in with MuPDF's built-in Chinese font, which has Latin, Greek and
+        # Cyrillic too; it's never shown, so it isn't embedded)
+        font = "helv" if _winansi_ok(text) else "china-s"
+        natural = pymupdf.get_text_length(text, fontname=font, fontsize=fontsize)
         if natural <= 0:
             continue
         stretch = length / natural
@@ -516,7 +521,7 @@ def add_text_layer(page, results, rendering):
         origin = (bl + up) * derot
         rot = (prot - disp) % 360          # insert_text rotation in unrotated page space
         morph_m = pymupdf.Matrix(stretch, 1) if rot in (0, 180) else pymupdf.Matrix(1, stretch)
-        page.insert_text(origin, text, fontsize=fontsize, fontname="helv", render_mode=3,
+        page.insert_text(origin, text, fontsize=fontsize, fontname=font, render_mode=3,
                          rotate=rot, morph=(origin, morph_m))
         added += 1
     return added
