@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.33
+
+**Fixed**
+- Right-click menus on the pages follow the Light theme: they were dark gray whatever the theme.
+
+## 1.17.33 (es)
+
+**Correcciones**
+- Los menús del clic derecho sobre las páginas siguen el tema Claro: eran gris oscuro con cualquier tema.
+
+## 1.17.33 (it)
+
+**Correzioni**
+- I menu del clic destro sulle pagine seguono il tema Chiaro: erano grigio scuro con qualsiasi tema.
+
 ## 1.17.32
 
 **New**

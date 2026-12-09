@@ -213,7 +213,7 @@ remove the markups wholly outside a page. The first time in a document that some
 draw, paste or move reaches outside the page, KanzonasPDF asks how such markups print: <b>Don't
 print them</b>, <b>Same sheet</b> or <b>Extra sheet</b>; your answer is where the Print window
 starts (you can still change it there). Tick <b>Don't ask again</b> to stop the question.</li>
-<li><b>Theme:</b> View &gt; Theme (Match Windows, or Match system on Linux and macOS; Light, Dark). View &gt; Show text labels on
+<li><b>Theme:</b> View &gt; Theme (Match Windows, or Match system on Linux and macOS; Light, Dark). Menus, right-click menus included, follow the theme; the gray around the pages stays gray. View &gt; Show text labels on
 toolbars adds names under the icons. Hover over any toolbar or ribbon button or box for a
 tooltip saying what it does and its keyboard shortcut (the one you set in Keyboard shortcuts);
 a button that holds several tools (Shapes, Measure) names the tool it shows and its key. On the

@@ -736,6 +736,11 @@ class _Canvas(QWidget):
         super().__init__()
         self._view = view
         self.setMouseTracking(True)     # (a click, move, click box follows the pointer here)
+        # its gray is its own: a style sheet with no selector here reached every widget made
+        # on the pages, right-click menus included, which stayed this dark gray with the Light
+        # theme (issue #175)
+        self.setObjectName("kzCanvas")
+        self.setAttribute(Qt.WA_StyledBackground, True)
 
     def _page_at(self, pos):
         """The page nearest to canvas point pos, and pos in that page's coordinates."""
@@ -1169,7 +1174,7 @@ class DocumentView(QScrollArea):
             self.verticalScrollBar().setValue(keep)
             return
         container = _Canvas(self)
-        container.setStyleSheet("background: #525659;")
+        container.setStyleSheet("#kzCanvas { background: #525659; }")
         self.pages = [PageWidget(self, i) for i in range(self.doc.page_count)]
         self._canvas_margin = (PAGE_GAP, PAGE_GAP)
         self._lay_out_pages(container)
