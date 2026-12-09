@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.18.3
+
+**Fixed**
+- A file open in a tab can no longer be written over. Save As, Compress, Extract pages, Combine files and the other commands that save a PDF now say the file is open and write nothing: close its tab first, or save under another name. Before, they replaced it without a word.
+
+## 1.18.3 (es)
+
+**Correcciones**
+- Ya no se puede sobrescribir un archivo abierto en una pestaña. Guardar como, Comprimir, Extraer páginas, Combinar archivos y los demás comandos que guardan un PDF avisan de que el archivo está abierto y no escriben nada: cierre antes su pestaña o guarde con otro nombre. Antes lo reemplazaban sin avisar.
+
+## 1.18.3 (it)
+
+**Correzioni**
+- Un file aperto in una scheda non può più essere sovrascritto. Salva con nome, Comprimi, Estrai pagine, Combina file e gli altri comandi che salvano un PDF ora avvisano che il file è aperto e non scrivono nulla: chiudi prima la sua scheda o salva con un altro nome. Prima lo sostituivano senza avvisare.
+
+## 1.18.3 (zh_CN)
+
+**修复**
+- 已在标签页中打开的文件不会再被覆盖。“另存为”、“压缩”、“提取页面”、“合并文件”以及其他保存 PDF 的命令现在会提示该文件已打开，并且不写入任何内容：请先关闭它的标签页，或另存为其他名称。之前这些命令会直接替换它而不作任何提示。
+
 ## 1.18.2
 
 **Fixed**

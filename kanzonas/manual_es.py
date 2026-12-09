@@ -81,10 +81,11 @@ los archivos que elija. Cuando los archivos incluyen imágenes, Insertar página
 buscables (reconocer texto, OCR)</b>, como Crear PDF desde imágenes (la misma opción, recordada): las páginas hechas a partir
 de imágenes reconocen su texto una vez insertadas.</li>
 <li><b>Guardar:</b> Ctrl+S (atenuado mientras no hay nada que guardar: ningún cambio desde la última vez que se guardó). <b>Guardar como:</b> Ctrl+Shift+S. (Para una copia de archivo, vea
-Guardar como PDF/A en Herramientas de documento.) Guardar como un archivo que está abierto en otra
-pestaña reemplaza ese archivo y cierra esa pestaña (y pregunta antes si tiene cambios sin guardar); lo mismo ocurre
-con Extraer páginas, Combinar archivos y las copias que guardan Comprimir, Sello de tiempo y la firma digital,
-salvo que en ese caso la otra pestaña muestra el archivo nuevo. Deshacer es Ctrl+Z; rehacer es Ctrl+Y o Ctrl+Shift+Z. Lo que
+Guardar como PDF/A en Herramientas de documento.) Un archivo abierto en una pestaña nunca se
+sobrescribe: Guardar como, Guardar como PDF/A, Extraer páginas, Combinar archivos, las copias que
+guardan Comprimir, Sello de tiempo y la firma digital, y un archivo adjunto guardado avisan de que
+el archivo está abierto y no escriben nada. Cierre antes su pestaña o guarde con otro nombre.
+(Guardar como con el nombre del propio documento simplemente lo guarda.) Deshacer es Ctrl+Z; rehacer es Ctrl+Y o Ctrl+Shift+Z. Lo que
 estaba seleccionado sigue seleccionado al deshacer o rehacer (salvo que el paso lo quite).
 Se conservan hasta 100 pasos. Cada paso guarda solo lo que cambió la edición, así que deshacer y rehacer son rápidos
 y los 100 pasos caben incluso en PDF muy grandes; el historial sigue sin superar un límite de memoria
@@ -2664,7 +2665,8 @@ Una carpeta "Procesados" se deja fuera cuando se vuelve a agregar una carpeta, y
 archivos de la carpeta de salida cuando está dentro de la carpeta agregada (los resultados de un
 proceso anterior). Nunca se escribe nada fuera de la carpeta de salida: un archivo que ya está
 ahí y es un vínculo se reemplaza, no se escribe a través de él, y una carpeta ahí que es un
-vínculo a otro lugar se omite.</li>
+vínculo a otro lugar se omite. También se omite un resultado cuyo archivo está abierto en una
+pestaña (cierre la pestaña para reemplazarlo).</li>
 <li><b>Ejecutar</b> muestra el avance del archivo en proceso y de todos los archivos.
 <b>Cancelar</b> termina el archivo en proceso y luego se detiene; vuelva a hacer clic
 (<b>Detener ya</b>) para detenerse de inmediato, dejando fuera ese archivo. Los resultados de un

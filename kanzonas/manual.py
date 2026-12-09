@@ -89,10 +89,10 @@ the files you choose. When the files include pictures, Insert pages from file of
 pictures searchable (recognize text, OCR)</b>, as Create PDF from images does (the same choice,
 remembered): the pages made from pictures get their text recognized once they're in.</li>
 <li><b>Save:</b> Ctrl+S (grayed out while there's nothing to save: no changes since the last save). <b>Save as:</b> Ctrl+Shift+S. (For an archival copy, see Save as PDF/A
-in Document tools.) Saving as a file that's open in another
-tab replaces that file and closes that tab (asking first if it has unsaved changes); the same goes
-for Extract pages, Combine files and the copies saved by Compress, Timestamp and digital signing,
-except that the other tab then shows the new file. Undo is Ctrl+Z, redo is Ctrl+Y or Ctrl+Shift+Z. What was
+in Document tools.) A file that's open in a tab is never written over: Save As, Save as PDF/A,
+Extract pages, Combine files, the copies saved by Compress, Timestamp and digital signing, and
+a saved attachment say the file is open and write nothing. Close its tab first, or save under
+another name. (Save As with the document's own name just saves it.) Undo is Ctrl+Z, redo is Ctrl+Y or Ctrl+Shift+Z. What was
 selected stays selected through an undo or redo (unless the step took it away).
 Up to 100 steps are kept. Each step keeps only what the edit changed, so undo and redo are quick
 and all 100 steps fit even on very large PDFs; the history still stays within a memory budget
@@ -2643,7 +2643,8 @@ opens); two files with the same name never overwrite each other. A "Processed" f
 out when a folder is added again, and so are the files in the output folder when it's inside
 the folder added (the results of an earlier run). Nothing is ever written outside the output
 folder: a file already there that is a link is replaced, not written through, and a folder
-there that is a link to another place is skipped.</li>
+there that is a link to another place is skipped. A result whose file is open in a tab is
+skipped too (close the tab to replace it).</li>
 <li><b>Run</b> shows the progress of the file being processed and of all files. <b>Cancel</b>
 finishes the file being processed, then stops; click it again (<b>Stop now</b>) to stop at
 once, leaving that file out. A file's results appear all together or not at all: nothing

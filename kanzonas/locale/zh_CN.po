@@ -1388,8 +1388,8 @@ msgid "{folder} leads out of the output folder (a link to another place): nothin
 msgstr "{folder} 指向输出文件夹之外（链接到其他位置）：未在该处写入任何内容。"
 
 #: batch.py:1044
-msgid "{name} is open with unsaved changes."
-msgstr "{name} 已打开，且有未保存的更改。"
+msgid "{name} is open in KanzonasPDF: close it to replace it."
+msgstr "{name} 已在 KanzonasPDF 中打开：请先关闭它再替换。"
 
 #: batch.py:1186
 msgid "PDF/A: {n} problem(s) couldn't be fixed (File > Check PDF/A lists them)"
@@ -8964,14 +8964,8 @@ msgid "Copy some pages first (Pages > Copy pages)"
 msgstr "请先复制一些页面（页面 > 复制页面到剪贴板）"
 
 #: main_window.py:2398
-msgid ""
-"{name} is open in KanzonasPDF with unsaved changes.\n"
-"\n"
-"Replace it anyway and lose those changes?"
-msgstr ""
-"{name} 已在 KanzonasPDF 中打开，且有未保存的更改。\n"
-"\n"
-"仍要替换并放弃这些更改吗？"
+msgid "{name} is open in KanzonasPDF. Close it first, or save under another name."
+msgstr "{name} 已在 KanzonasPDF 中打开。请先关闭它，或另存为其他名称。"
 
 #: main_window.py:2457
 msgid "{name} was deleted or moved since you opened it."

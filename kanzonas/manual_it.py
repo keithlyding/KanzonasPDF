@@ -78,10 +78,11 @@ dai file che scegli. Quando tra i file ci sono immagini, Inserisci pagine da fil
 ricercabili (riconoscimento del testo, OCR)</b>, come Crea PDF da immagini (la stessa scelta,
 ricordata): sulle pagine create dalle immagini il testo viene riconosciuto una volta inserite.</li>
 <li><b>Salva:</b> Ctrl+S (in grigio quando non c'è niente da salvare: nessuna modifica dall'ultimo salvataggio). <b>Salva con nome:</b> Ctrl+Shift+S. (Per una copia d'archivio, vedi Salva come PDF/A
-in Strumenti per i documenti.) Se salvi con il nome di un file aperto in un'altra
-scheda, quel file viene sostituito e quella scheda si chiude (chiedendo prima se ha modifiche non salvate); lo stesso vale
-per Estrai pagine, Combina file e le copie salvate da Comprimi, Marca temporale e firma digitale,
-tranne che in questo caso l'altra scheda mostra il nuovo file. Annulla è Ctrl+Z, Ripeti è Ctrl+Y o Ctrl+Shift+Z. Ciò che
+in Strumenti per i documenti.) Un file aperto in una scheda non viene mai sovrascritto: Salva con
+nome, Salva come PDF/A, Estrai pagine, Combina file, le copie salvate da Comprimi, Marca temporale
+e firma digitale, e un allegato salvato avvisano che il file è aperto e non scrivono nulla. Chiudi
+prima la sua scheda o salva con un altro nome. (Salva con nome con il nome del documento stesso
+lo salva e basta.) Annulla è Ctrl+Z, Ripeti è Ctrl+Y o Ctrl+Shift+Z. Ciò che
 era selezionato resta selezionato dopo Annulla o Ripeti (a meno che il passo non lo tolga).
 Vengono conservati fino a 100 passaggi. Ogni passaggio conserva solo ciò che la modifica ha cambiato, quindi annullare e ripetere è rapido
 e tutti i 100 passaggi entrano anche in PDF molto grandi; la cronologia resta comunque entro un limite di memoria
@@ -2650,7 +2651,9 @@ a vicenda. Una cartella "Elaborati" viene esclusa quando aggiungi di nuovo una c
 vale per i file della cartella di destinazione quando si trova dentro la cartella aggiunta (i
 risultati di un'elaborazione precedente). Non viene mai scritto nulla fuori dalla cartella di
 destinazione: un file già presente che è un collegamento viene sostituito, non scritto attraverso il
-collegamento, e una cartella presente che è un collegamento a un altro percorso viene saltata.</li>
+collegamento, e una cartella presente che è un collegamento a un altro percorso viene saltata.
+Viene saltato anche un risultato il cui file è aperto in una scheda (chiudi la scheda per
+sostituirlo).</li>
 <li><b>Esegui</b> mostra l'avanzamento del file in elaborazione e di tutti i file. <b>Annulla</b>
 completa il file in elaborazione, poi si ferma; fai di nuovo clic (<b>Interrompi subito</b>) per
 fermarti subito, escludendo quel file. I risultati di un file compaiono tutti insieme o per niente:

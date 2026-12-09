@@ -3279,14 +3279,8 @@ msgid "File is open"
 msgstr "Il file è aperto"
 
 #: main_window.py:1435
-msgid ""
-"{name} is open in KanzonasPDF with unsaved changes.\n"
-"\n"
-"Replace it anyway and lose those changes?"
-msgstr ""
-"{name} è aperto in KanzonasPDF con modifiche non salvate.\n"
-"\n"
-"Sostituirlo comunque e perdere quelle modifiche?"
+msgid "{name} is open in KanzonasPDF. Close it first, or save under another name."
+msgstr "{name} è aperto in KanzonasPDF. Chiudilo prima o salva con un altro nome."
 
 #: main_window.py:1488 main_window.py:1509
 msgid "Save failed"
@@ -9682,8 +9676,8 @@ msgid "Not processed: the run was canceled."
 msgstr "Non elaborato: l'elaborazione è stata annullata."
 
 #: batch.py:915
-msgid "{name} is open with unsaved changes."
-msgstr "{name} è aperto con modifiche non salvate."
+msgid "{name} is open in KanzonasPDF: close it to replace it."
+msgstr "{name} è aperto in KanzonasPDF: chiudilo per sostituirlo."
 
 #: batch.py:1075
 msgid "PDF/A: {n} problem(s) couldn't be fixed (File > Check PDF/A lists them)"

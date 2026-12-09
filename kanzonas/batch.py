@@ -765,12 +765,12 @@ class Batch:
         "protected": "ask" | "skip" for files that need a password to open}.
     Callbacks (all optional): ask_password(path, "open" or "permissions") -> password or
     None; ask_overwrite(path) -> "replace" | "replace_all" | "skip" | "skip_all";
-    before_write(path) -> a token, or None not to write it (a tab showing it with unsaved
-    changes); after_write(token); pump(): keep the window alive during a long single step.
+    is_open(path) -> True when a tab shows that file (it's never written over); pump(): keep
+    the window alive during a long single step.
     cancel: finish the current file, then stop; stop: drop the current file now."""
 
     def __init__(self, files, steps, output, ask_password=None, ask_overwrite=None,
-                 before_write=None, after_write=None, pump=None):
+                 is_open=None, pump=None):
         self.files = [f if isinstance(f, Item) else Item(f, os.path.dirname(os.path.abspath(f)))
                       for f in files]
         self.steps = normalized(steps)
@@ -779,8 +779,7 @@ class Batch:
                             "replace_originals": False, "protected": "ask"}, **output)
         self.ask_password = ask_password
         self.ask_overwrite = ask_overwrite
-        self.before_write = before_write
-        self.after_write = after_write
+        self.is_open = is_open
         self.pump = pump
         self.cancel = False
         self.stop = False
@@ -1036,14 +1035,10 @@ class Batch:
         return path
 
     def _guard(self, path):
-        """before_write for a file about to be replaced: a token for after_write, or Skip."""
-        if self.before_write is None or not os.path.exists(path):
-            return None
-        token = self.before_write(path)
-        if token is None:
-            raise Skip(tr("{name} is open with unsaved changes.").format(
+        """Skip when the file about to be replaced is open in a tab (never written over)."""
+        if self.is_open is not None and os.path.exists(path) and self.is_open(path):
+            raise Skip(tr("{name} is open in KanzonasPDF: close it to replace it.").format(
                 name=os.path.basename(path)))
-        return token
 
     def _finish(self, f, res, edits):
         """Write what the file produced: its PDF (when a step changes documents) and its
@@ -1077,7 +1072,8 @@ class Batch:
         for tmp, suffix in f.staged:
             plan.append((tmp, self._resolve(self.output_path(f.index, item, suffix,
                                                              f.bates_first, marked), item)))
-        tokens = [(target, self._guard(target)) for _src, target in plan]
+        for _src, target in plan:
+            self._guard(target)
         moves = []
         for src, target in plan:
             if src != "pdf":
@@ -1100,9 +1096,6 @@ class Batch:
             self._parts.append((f.index, part))
             # (its marks only made, still in it: so is the combined PDF, named so)
             self._parts_marked = self._parts_marked or marked
-        for _target, token in tokens:
-            if token is not None and self.after_write is not None:
-                self.after_write(token)
 
     # ---- a worker thread for what doesn't touch an open document
     def _executor(self):
@@ -1567,13 +1560,11 @@ class Batch:
             from . import combine
             target = self._resolve(target, first)
             res.path = target
-            token = self._guard(target)
+            self._guard(target)
             tmp = os.path.join(self._tmp, "combined.pdf")
             pages = combine.combine([p for _i, p in sorted(self._parts)], tmp,
                                     bookmarks=bool(o.get("bookmarks", True)))
             _place_all([(tmp, target, False)])
-            if token is not None and self.after_write is not None:
-                self.after_write(token)
             res.status = DONE
             res.outputs.append(target)
             res.notes.append(tr("{n} files, {pages} pages").format(n=len(self._parts),
