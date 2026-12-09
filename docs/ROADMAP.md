@@ -231,7 +231,13 @@ The owner sets this list; nothing below is promised until it's here.
     would be better than just numbered captions"): Figure 1, 2... renumbered when pictures are
     added, deleted or moved, as in Word.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
-    the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page.
+    the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page,
+    and **resizing pages that already exist** (the owner: "Resize should be able to change
+    pages that already exist"), with a warning that the objects, text and pictures already on
+    the page keep their size (nothing is scaled).
+  - **Area highlight** (the owner, 9 Dec 2026: "Yes on area highlight"): a rectangle with no
+    border and a see-through fill that blends like a marker (multiply), so black text under
+    it stays black, as Foxit's and Bluebeam's.
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
     PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
     of the page, not a picture of it).
