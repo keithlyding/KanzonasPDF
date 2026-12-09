@@ -14,18 +14,21 @@ see the English.
 **Fixed**
 - The Close button of the Batch processing window closes it again (only the window's X did), and so does Escape.
 - A numbered dot switched to show a text in Properties now asks for the text, as a new dot does (before, nothing showed until you double-clicked the dot).
+- Capture area on a page holding captures pasted by older versions: pasting took up to a minute (1.17.30) and put a copy of the whole scanned sheet in each paste. Now it takes a fraction of a second and keeps only what shows in the box.
 
 ## 1.17.31 (es)
 
 **Corregido**
 - El botón Cerrar de la ventana Procesamiento por lotes vuelve a cerrarla (solo lo hacía la X de la ventana), y también Esc.
 - Un punto numerado que pase a mostrar un texto en Propiedades ahora pide el texto, como un punto nuevo (antes no se veía nada hasta hacer doble clic en el punto).
+- Capturar área en una página con capturas pegadas por versiones anteriores: pegar tardaba hasta un minuto (1.17.30) y ponía una copia de toda la hoja escaneada en cada pegado. Ahora tarda una fracción de segundo y guarda solo lo que se ve en el recuadro.
 
 ## 1.17.31 (it)
 
 **Corretto**
 - Il pulsante Chiudi della finestra Elaborazione batch la chiude di nuovo (lo faceva solo la X della finestra), e anche Esc.
 - Un punto numerato che passa a mostrare un testo in Proprietà ora chiede il testo, come un punto nuovo (prima non si vedeva nulla finché non facevi doppio clic sul punto).
+- Cattura area su una pagina con catture incollate da versioni precedenti: incollare richiedeva fino a un minuto (1.17.30) e metteva una copia dell'intero foglio scansionato in ogni incollatura. Ora richiede una frazione di secondo e mantiene solo ciò che si vede nel riquadro.
 ## 1.17.30
 
 **Fixed**

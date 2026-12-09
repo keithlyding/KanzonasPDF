@@ -168,14 +168,14 @@ def cut(data, box):
 
 
 class _Cutting:
-    """A snapshot's pictures being cut (start_cut): the JPEG pictures decoded and encoded
-    again on a thread of their own, the rest when the result is asked for."""
+    """A snapshot's pictures being cut (start_cut): the JPEG and Flate pictures decoded and
+    encoded again on a thread of their own, the rest when the result is asked for."""
 
     def __init__(self, data, box):
         import threading
         self.data, self.box = data, box
         try:
-            self.plan, self.jobs = _plan(data, box)
+            self.plan, self.jobs, self.data = _plan(data, box)
         except Exception:
             self.plan, self.jobs = None, {}     # (pasted whole, as it was captured)
         self.parts = {}
@@ -186,11 +186,12 @@ class _Cutting:
             self.thread.start()
 
     def _run(self):
-        # (no PyMuPDF here: only Qt's JPEG reader and writer, which leave Python free
-        # while they work)
+        # (no PyMuPDF here: only Qt's JPEG reader and writer and zlib, which leave Python
+        # free while they work)
         for xref, job in self.jobs.items():
             try:
-                self.parts[xref] = _jpeg_part(*job)
+                fn, args = job
+                self.parts[xref] = fn(*args)
             except Exception:
                 self.parts[xref] = None     # (cut on the main thread instead)
 
@@ -226,24 +227,55 @@ def _keep_box(page, box):
 
 def _plan(data, box):
     """({picture xref: rect of its unit square to keep}, whether one stays whole) for the
-    snapshot, and {xref: arguments of _jpeg_part} for the JPEG pictures among them; (None,
-    {}) when it has no picture to cut. Pictures inside captures pasted before are left as
-    they are: they were cut to their own area, and left alone they're the very ones already
-    in the document (share())."""
+    snapshot, {xref: (function, its arguments)} for the JPEG and Flate pictures among them
+    (_jpeg_part, _flate_part), and the snapshot with its drawing groups that don't show in
+    the box emptied (_drop_hidden); (None, {}, data) when it has no picture to cut. Pictures
+    inside captures pasted before are left as they are: they were cut to their own area,
+    and left alone they're the very ones already in the document (share())."""
     tmp = pymupdf.open("pdf", data)
     try:
         tp = tmp[0]
         if not tp.get_images(full=True):
-            return None, {}
+            return None, {}, data
+        if _drop_hidden(tmp, _keep_box(tp, box)):
+            data = tmp.tobytes(garbage=3, deflate=True)
+            tmp.close()
+            tmp = pymupdf.open("pdf", data)
+            tp = tmp[0]
         want, whole = _wanted(tp, _keep_box(tp, box), _in_pastes(tmp, tp.xref))
         jobs = {}
         for xref, unit in want.items():
             job = _jpeg_job(tmp, xref, unit)
             if job is not None:
-                jobs[xref] = job
-        return (want, whole), jobs
+                jobs[xref] = (_jpeg_part, job)
+                continue
+            job = _flate_job(tmp, xref, unit)
+            if job is not None:
+                jobs[xref] = (_flate_part, job)
+        return (want, whole), jobs, data
     finally:
         tmp.close()
+
+
+def _drop_hidden(doc, keep):
+    """Empty the drawing groups of the snapshot doc that don't show in keep (captures pasted
+    by versions before 1.17.27, which kept a whole scanned sheet each, and anything else
+    drawn only outside the box): a capture of a spot carried every one of them, each picture
+    in them read on every cut. Captures pasted since (place()) are left to _hold_pastes.
+    Returns whether one was emptied."""
+    from . import shrink
+    try:
+        hidden = shrink.hidden_forms(doc, keep)
+    except Exception:
+        return False    # (a drawing this can't follow: left as it is)
+    done = False
+    for x in hidden:
+        if doc.xref_get_key(x, "KZCapture")[0] != "null":
+            continue
+        doc.update_object(x, "<< /Type /XObject /Subtype /Form /BBox [0 0 0 0] >>")
+        doc.update_stream(x, b"")
+        done = True
+    return done
 
 
 def _finish_cut(data, box, plan, parts):
@@ -378,18 +410,69 @@ def _jpeg_part(raw, w, h, px, gray):
     return (bytes(out), gray) if ok else None
 
 
+def _flate_job(doc, xref, unit):
+    """(Flate bytes, w, h, components, pixels to keep) for a plain Flate picture to cut off
+    the main thread: 8 bits, gray, RGB or CMYK (by its color space, kept as it is), no
+    decode array, mask or prediction. None for any other."""
+    get = lambda k: doc.xref_get_key(xref, k)
+    if get("Subtype")[1] != "/Image" or get("Filter")[1] != "/FlateDecode" or \
+            get("BitsPerComponent")[1] != "8" or get("ImageMask")[1] == "true" or \
+            any(get(k)[0] != "null" for k in ("Mask", "SMask", "Decode", "DecodeParms")):
+        return None
+    cs = get("ColorSpace")
+    n = {"/DeviceGray": 1, "/DeviceRGB": 3, "/DeviceCMYK": 4}.get(cs[1]) if cs[0] == "name" \
+        else _icc_components(doc, cs)
+    if n not in (1, 3, 4):
+        return None
+    w, h = int(get("Width")[1]), int(get("Height")[1])
+    px = _pixels(w, h, unit)
+    if px is None:
+        return None
+    return doc.xref_stream_raw(xref), w, h, n, px
+
+
+def _flate_part(raw, w, h, n, px):
+    """The pixels px of Flate picture raw, Flate-compressed: inflated only down to the last
+    row kept (a part near the top of a 600 dpi scan, or one pixel of a picture that doesn't
+    show, reads a few rows of its 200 MB). Returns (bytes, None) or None. Runs on a worker
+    thread: zlib only."""
+    import zlib
+    c0, r0, c1, r1 = px
+    stride = w * n
+    need = r1 * stride
+    z = zlib.decompressobj()
+    got = []
+    have = 0
+    rest = raw
+    while have < need and rest:
+        chunk = z.decompress(rest, min(need - have, 1 << 24))
+        rest = z.unconsumed_tail
+        if not chunk:
+            break
+        got.append(chunk)
+        have += len(chunk)
+    if have < need:
+        return None
+    data = b"".join(got)
+    rows = b"".join(data[r * stride + c0 * n:r * stride + c1 * n] for r in range(r0, r1))
+    return zlib.compress(rows, 6), None
+
+
 def _put_part(doc, xref, got, unit):
-    """Replace JPEG picture xref by its part (from _jpeg_part), keeping its color space."""
+    """Replace JPEG or Flate picture xref by its part (from _jpeg_part or _flate_part),
+    keeping its color space."""
     data, gray = got
     get = lambda k: doc.xref_get_key(xref, k)
     w, h = int(get("Width")[1]), int(get("Height")[1])
     c0, r0, c1, r1 = _pixels(w, h, unit)
     cs = get("ColorSpace")[1]
+    jpeg = get("Filter")[1] == "/DCTDecode"
     inner = doc.get_new_xref()
     doc.update_object(inner, f"<< /Type /XObject /Subtype /Image /Width {c1 - c0} "
                              f"/Height {r1 - r0} /ColorSpace {cs} /BitsPerComponent 8 >>")
     doc.update_stream(inner, data, compress=False)
-    doc.xref_set_key(inner, "Filter", "/DCTDecode")     # (update_stream drops /Filter)
+    # (update_stream drops /Filter)
+    doc.xref_set_key(inner, "Filter", "/DCTDecode" if jpeg else "/FlateDecode")
     _wrap(doc, xref, inner, (c0, r0, c1, r1), w, h)
 
 
@@ -737,13 +820,17 @@ def _wanted(page, keep, skip=()):
     keep}, whether a picture showing in keep can't be told and stays whole). skip: pictures
     left as they are."""
     # each placement's picture, told by its size in pixels (get_image_info's own matching
-    # decodes every picture twice: a second for a scanned sheet); two of one size are left
-    # whole rather than risk cutting one to where the other shows
+    # decodes every picture twice: a second for a scanned sheet); for two of one size, the
+    # page's drawing is followed to each one's part in keep (shrink.visible_parts), and one
+    # it can't follow is left whole rather than risk cutting it to where the other shows
+    # (a page holding 160 pasted copies of a 600 dpi sheet, all of one size, had every one
+    # left whole and blanked: a minute to paste)
     by_size = {}
     for it in page.get_images(full=True):
         by_size.setdefault((it[2], it[3]), set()).add(it[0])
     want = {}
     whole = False
+    followed = None
     for info in page.get_image_info():
         found = by_size.get((info["width"], info["height"]), ())
         if found and found <= set(skip):
@@ -752,6 +839,22 @@ def _wanted(page, keep, skip=()):
         # (a placement of one in skip of the size of one cut widens what that one keeps:
         # more of it kept, never less)
         xref = next(iter(found)) if len(found) == 1 else 0
+        if len(found) > 1:
+            if followed is None:
+                from . import shrink
+                alike = {x for f in by_size.values() if len(f - set(skip)) > 1
+                         for x in f - set(skip)}
+                try:
+                    followed = shrink.visible_parts(page.parent, dict.fromkeys(alike), keep)
+                except Exception:
+                    followed = {}   # (a drawing this can't follow: those left whole)
+            if found <= set(followed):
+                for x in found:
+                    unit = followed[x]
+                    have = want.get(x)
+                    want[x] = unit if have is None or have.is_empty else \
+                        have if unit.is_empty else have | unit
+                continue
         if xref <= 0:
             # (one of two of a size, or an inline picture: left whole if it shows)
             whole |= not (pymupdf.Rect(info["bbox"]) & keep).is_empty

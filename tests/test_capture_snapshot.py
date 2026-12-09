@@ -270,6 +270,67 @@ class Pasting(Quiet):
         self.assertTrue(callable(document_view._capture_for))
 
 
+class OldPastes(unittest.TestCase):
+    """A page holding captures pasted by versions before 1.17.27: drawing groups each
+    showing a box of a whole-sheet picture of the scan's size (the owner's file, 9 Dec 2026:
+    160 of them, all 6600 x 10200). Two pictures of one size were left whole and blanked
+    outside the box, a minute to paste, a whole sheet again in every paste."""
+
+    def setUp(self):
+        import numpy as np
+        rng = np.random.default_rng(3)
+        doc = pymupdf.open()
+        page = doc.new_page(width=600, height=400)
+        xo = {}
+        for k in range(4):
+            x = doc.get_new_xref()
+            doc.update_object(x, "<< /Type /XObject /Subtype /Image /Width 1200 /Height 800 "
+                                 "/ColorSpace /DeviceRGB /BitsPerComponent 8 >>")
+            doc.update_stream(x, rng.integers(0, 256, (800, 1200, 3), np.uint8).tobytes(),
+                              compress=True)
+            xo["I%d" % k] = x
+        body = [b"q 600 0 0 400 0 0 cm /I0 Do Q"]
+        # (three old pastes, each a whole sheet shown through its own box: PDF space, y up)
+        for k, bbox in enumerate(("50 250 150 350", "420 30 560 120", "200 150 320 230"), 1):
+            f = doc.get_new_xref()
+            doc.update_object(f, f"<< /Type /XObject /Subtype /Form /BBox [{bbox}] "
+                                 f"/Resources << /XObject << /I {xo['I%d' % k]} 0 R >> >> >>")
+            doc.update_stream(f, b"q 600 0 0 400 0 0 cm /I Do Q")
+            xo["F%d" % k] = f
+            body.append(b"/F%d Do" % k)
+        doc.xref_set_key(page.xref, "Resources", "<< /XObject << %s >> >>" % " ".join(
+            "/%s %d 0 R" % (n, x) for n, x in xo.items() if n == "I0" or n.startswith("F")))
+        c = doc.get_new_xref()
+        doc.update_object(c, "<<>>")
+        doc.update_stream(c, b"\n".join(body))
+        doc.xref_set_key(page.xref, "Contents", f"{c} 0 R")
+        self.doc = pymupdf.open("pdf", doc.tobytes())
+        self.addCleanup(self.doc.close)
+
+    def test_old_pastes_of_one_size_are_cut_not_left_whole(self):
+        # the box takes in the third old paste and part of the page's own scan; the other two
+        # old pastes don't show in it
+        data, box, _known, _opaque = capture.take(self.doc[0], R(180, 150, 340, 270))
+        plan, jobs, planned = capture._plan(data, box)
+        want, whole = plan
+        self.assertFalse(whole)
+        self.assertEqual(len(jobs), len(want))          # (all cut off the main thread)
+        out = capture.start_cut(data, box).result()
+        got = pictures(out)
+        # (the scan's part and the third paste's part; the two that don't show are gone)
+        self.assertEqual(len(got), 2, got)
+        self.assertTrue(all(w * h < 400 * 350 for w, h in got), got)
+        # in the box it looks as the page does, pixel for pixel (at 144 dpi, one pixel of the
+        # pictures to one of the screen)
+        def look(d):
+            tmp = pymupdf.open("pdf", d)
+            try:
+                return tmp[0].get_pixmap(dpi=144, clip=R(181, 151, 339, 269)).samples
+            finally:
+                tmp.close()
+        self.assertEqual(look(self.doc.tobytes()), look(out))
+
+
 class Speed(unittest.TestCase):
     """A capture copies the pictures as they are (not decoded); they're cut to the area on a
     thread of their own, the main thread free meanwhile, before it's pasted."""
@@ -286,11 +347,11 @@ class Speed(unittest.TestCase):
         data, box, _known, opaque = capture.take(self.doc[0], R(300, 100, 600, 350))
         self.assertTrue(opaque)
         self.assertEqual(pictures(data), [(5100, 3300)])     # (copied whole, as it is)
-        plan, jobs = capture._plan(data, box)
+        plan, jobs, planned = capture._plan(data, box)
         self.assertEqual(len(jobs), 1)                      # (the scan: a JPEG, cut by Qt)
         cutting = capture.start_cut(data, box)
         threaded = cutting.result()
-        here = capture._finish_cut(data, box, plan, {})     # (cut by MuPDF, here)
+        here = capture._finish_cut(planned, box, plan, {})  # (cut by MuPDF, here)
         (w, h), = pictures(threaded)
         self.assertEqual(pictures(here), [(w, h)])
         self.assertLess(w * h, 1300 * 1100)
