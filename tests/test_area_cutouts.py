@@ -248,8 +248,17 @@ class AtScale(unittest.TestCase):
         return d, time.perf_counter() - t
 
     def test_a_thousand_areas_with_cut_outs(self):
-        _d, plain = self.write_many(False)
-        d, cut = self.write_many(True)
+        # (each written twice, in turn, and the best of each compared: on a shared build
+        # machine one timing of each was 2.15 times apart once, 1.2 to 1.5 as a rule)
+        plain = cut = float("inf")
+        for k in range(2):
+            d, took = self.write_many(False)
+            d.close()
+            plain = min(plain, took)
+            d, took = self.write_many(True)
+            cut = min(cut, took)
+            if k == 0:
+                d.close()
         t = time.perf_counter()
         rows = measure_ui.summary_rows(d)
         summed = time.perf_counter() - t

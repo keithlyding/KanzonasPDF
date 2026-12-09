@@ -84,7 +84,7 @@ de imágenes reconocen su texto una vez insertadas.</li>
 Guardar como PDF/A en Herramientas de documento.) Guardar como un archivo que está abierto en otra
 pestaña reemplaza ese archivo y cierra esa pestaña (y pregunta antes si tiene cambios sin guardar); lo mismo ocurre
 con Extraer páginas, Combinar archivos y las copias que guardan Comprimir, Sello de tiempo y la firma digital,
-salvo que en ese caso la otra pestaña muestra el archivo nuevo. Deshacer es Ctrl+Z; rehacer es Ctrl+Y. Lo que
+salvo que en ese caso la otra pestaña muestra el archivo nuevo. Deshacer es Ctrl+Z; rehacer es Ctrl+Y o Ctrl+Shift+Z. Lo que
 estaba seleccionado sigue seleccionado al deshacer o rehacer (salvo que el paso lo quite).
 Se conservan hasta 100 pasos. Cada paso guarda solo lo que cambió la edición, así que deshacer y rehacer son rápidos
 y los 100 pasos caben incluso en PDF muy grandes; el historial sigue sin superar un límite de memoria

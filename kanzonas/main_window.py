@@ -5774,7 +5774,25 @@ class MainWindow(QMainWindow):
                 seq = ""
             if seq != a.shortcut().toString():
                 a.setShortcut(QKeySequence(seq))
+        self._redo_second_key(acts)
         self._refresh_tips()
+
+    def _redo_second_key(self, acts):
+        """Redo answers Ctrl+Shift+Z too, as in most programs, besides Ctrl+Y (the owner, 8 Dec
+        2026; Qt's standard Redo keys have both, but an action set with one QKeySequence gets
+        only the first). Not when Redo was given another key in Keyboard shortcuts, nor when
+        another command has Ctrl+Shift+Z (then neither would run). On macOS, Cmd+Shift+Z is
+        already its key."""
+        redo = self.a_redo
+        first = redo.shortcut()
+        alt = QKeySequence("Ctrl+Shift+Z")
+        default = QKeySequence(QKeySequence.Redo)
+        used = any(a is not redo and alt in a.shortcuts() for a in acts.values())
+        if first == default and first != alt and not used:
+            if redo.shortcuts() != [first, alt]:
+                redo.setShortcuts([first, alt])
+        elif len(redo.shortcuts()) > 1:
+            redo.setShortcut(first)
 
     def edit_shortcuts(self):
         import json

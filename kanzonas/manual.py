@@ -92,7 +92,7 @@ remembered): the pages made from pictures get their text recognized once they're
 in Document tools.) Saving as a file that's open in another
 tab replaces that file and closes that tab (asking first if it has unsaved changes); the same goes
 for Extract pages, Combine files and the copies saved by Compress, Timestamp and digital signing,
-except that the other tab then shows the new file. Undo is Ctrl+Z, redo is Ctrl+Y. What was
+except that the other tab then shows the new file. Undo is Ctrl+Z, redo is Ctrl+Y or Ctrl+Shift+Z. What was
 selected stays selected through an undo or redo (unless the step took it away).
 Up to 100 steps are kept. Each step keeps only what the edit changed, so undo and redo are quick
 and all 100 steps fit even on very large PDFs; the history still stays within a memory budget

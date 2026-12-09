@@ -9,6 +9,21 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.17.29
+
+**New**
+- Ctrl+Shift+Z redoes too, as well as Ctrl+Y.
+
+## 1.17.29 (es)
+
+**Novedades**
+- Ctrl+Shift+Z también rehace, además de Ctrl+Y.
+
+## 1.17.29 (it)
+
+**Novità**
+- Anche Ctrl+Shift+Z ripete, oltre a Ctrl+Y.
+
 ## 1.17.28
 
 **New**
