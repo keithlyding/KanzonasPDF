@@ -17,6 +17,7 @@ import unicodedata
 
 import pymupdf
 
+from . import right_to_left as rtl_text
 from .i18n import tr
 
 # PDF font flags as reported by PyMuPDF spans
@@ -153,8 +154,12 @@ def text_lines(page, outside=False):
             same_dir = (abs(last["dir"][0] - piece["dir"][0]) < 0.01
                         and abs(last["dir"][1] - piece["dir"][1]) < 0.01)
             gap = _along(piece["bbox"], piece)[0] - _along(last["bbox"], last)[1]
+            # (a tiny piece inside a line is part of it: the zero-width non-joiner between
+            # two Persian words, right_to_left.py)
+            tiny = size < 0.1 * lsize and \
+                _along(last["bbox"], last)[0] - 1 <= _along(piece["bbox"], piece)[0]
             if (same_dir and abs(_baseline(last) - _baseline(piece)) < 0.25 * max(size, lsize)
-                    and -0.5 * size < gap < 0.6 * max(size, lsize)):
+                    and (-0.5 * size < gap or tiny) and gap < 0.6 * max(size, lsize)):
                 last["spans"].extend(piece["spans"])
                 last["bbox"] |= piece["bbox"]
                 continue
@@ -323,36 +328,37 @@ def line_at(lines, pt):
     return min(hits, key=lambda h: h[0].get_area())
 
 
-def right_to_left(text):
-    """True when text has letters written right to left (Hebrew, Arabic...)."""
-    return any(c > "\u058f" and unicodedata.bidirectional(c) in ("R", "AL") for c in text or "")
-
-
-def refuse_right_to_left(*texts):
-    """Raise ValueError when one of texts is written right to left. A page's letters are
-    written left to right, one after another, unshaped: Hebrew and Arabic came out in the
-    wrong order (and Arabic's letters unjoined), and a line edited, moved or replaced in
-    was rewritten backwards from where it started, off the page's edge."""
-    if any(right_to_left(t) for t in texts):
-        raise ValueError(right_to_left_message())
-
-
-def right_to_left_message():
-    return tr("Text written right to left (Hebrew, Arabic...) can't be rewritten here yet: "
-              "it would come out in the wrong order. Nothing was changed.")
-
-
 def line_text(line):
     """Text of a (possibly merged) line, adding a space where pieces have a visible gap."""
     out, prev = [], None
-    for s in line["spans"]:
+    spans = line["spans"]
+    mixed = len(spans) > 1 and any(_rtl(s["text"]) for s in spans)
+    for s in spans:
         if prev is not None:
             gap = _along(pymupdf.Rect(s["bbox"]), line)[0] - _along(pymupdf.Rect(prev["bbox"]), line)[1]
+            if mixed:
+                # (right-to-left letters: the pieces are in reading order, not left to right.
+                # A gap is where a piece touches no other: "است." ends with its period at
+                # the line's other end, next to the word read first)
+                gap = _apart(s, spans, line)
             if gap > 0.15 * s["size"] and not out[-1].endswith(" ") and not s["text"].startswith(" "):
                 out.append(" ")
         out.append(s["text"])
         prev = s
     return "".join(out)
+
+
+def _apart(span, spans, line):
+    """How far span is from the nearest other piece of its line, along it."""
+    a0, a1 = _along(pymupdf.Rect(span["bbox"]), line)
+    near = None
+    for o in spans:
+        if o is span:
+            continue
+        b0, b1 = _along(pymupdf.Rect(o["bbox"]), line)
+        g = max(a0 - b1, b0 - a1)
+        near = g if near is None else min(near, g)
+    return 0.0 if near is None else near
 
 
 def line_rotation(line):
@@ -860,12 +866,13 @@ def _add_text(page, origin, text, family, bold, italic, size, color, wrap_width,
     if any(ord(c) > 0xFFFF for c in text):
         raise ValueError(tr("Emoji and other characters beyond U+FFFF can't be written into "
                             "a PDF page here. Remove them and try again."))
-    refuse_right_to_left(text)
-    if runs is not None:
+    rtl = rtl_text.has_rtl(text)
+    if runs is not None or rtl:
+        # (right-to-left text is always written the styled way: right_to_left.py)
         from . import text_styles
-        rtext, keys = text_styles.keys_of(runs)
         base = text_styles.add_style(family, bold, italic, size, color)
-        if rtext == text and keys and any(k != base for k in keys):
+        rtext, keys = text_styles.keys_of(runs if runs is not None else [(text, base)])
+        if rtext == text and keys and (rtl or any(k != base for k in keys)):
             fonts, text, keys = text_styles.resolve_all(page, text, keys)
             fonts = text_styles.reinsert(page, fonts)
             main = text_styles.main_style(text, keys)
@@ -1716,6 +1723,33 @@ def _styled_text(runs, text, main, font, size, strip=True):
     return keys
 
 
+def _plain_keys(main, text, font=None, size=None):
+    """One text_styles.Style for every letter of text: the span's own, with a size and
+    bold / italic picked in Properties. (Right-to-left text is always written the styled
+    way: text_styles has MuPDF lay it out, right_to_left.py.)"""
+    from . import text_styles
+    k = text_styles.span_style(main)
+    if size:
+        k = k._replace(size=float(size))
+    if font and font[0]:
+        k = k._replace(bold=k.bold or bool(font[1]), italic=k.italic or bool(font[2]))
+    return [k] * len(text)
+
+
+def line_start(line):
+    """(the point on the line's baseline where its box starts along its direction, the
+    box's length along it). A right-to-left line's first span is at its right end."""
+    a0, a1 = _along(pymupdf.Rect(line["bbox"]), line)
+    o = pymupdf.Point(line["spans"][0]["origin"])
+    dx, dy = line["dir"]
+    if abs(dx) >= abs(dy):
+        at, unit = (o.x if dx > 0 else -o.x), abs(dx)
+    else:
+        at, unit = (o.y if dy > 0 else -o.y), abs(dy)
+    k = (a0 - at) / (unit or 1.0)
+    return pymupdf.Point(o.x + dx * k, o.y + dy * k), a1 - a0
+
+
 def replace_paragraph(page, lines, new_text, wrap_width=None, font=None, size=None,
                       offset=(0, 0), runs=None, decor=()):
     """Rewrite a whole paragraph (horizontal lines, reading order) with new_text, wrapped to
@@ -1727,9 +1761,10 @@ def replace_paragraph(page, lines, new_text, wrap_width=None, font=None, size=No
     written). Raises ValueError (before changing anything) if no font can write it."""
     main = paragraph_layout(lines)["span"]
     text = new_text.strip()
-    refuse_right_to_left(paragraph_text(lines), text)
     found = None
     keys = _styled_text(runs, text, main, font, size) if runs is not None and text else None
+    if keys is None and text and rtl_text.has_rtl(text):
+        keys = _plain_keys(main, text, font, size)
     if keys is not None:
         from . import text_styles
         fonts, text, keys = text_styles.resolve_all(
@@ -1832,7 +1867,8 @@ def _write_styled_paragraph(page, lay, text, keys, fonts, wrap_width, offset, st
     bases = []
     shape = page.new_shape()
     prev = None
-    for row, first, last in rows:
+    rtl = text_styles.directions(rows)
+    for (row, first, last), backward in zip(rows, rtl):
         row = text_styles.strip_row(row)
         cur = text_styles.row_size(row, size)
         if prev is not None:
@@ -1842,14 +1878,19 @@ def _write_styled_paragraph(page, lay, text, keys, fonts, wrap_width, offset, st
         bases.append(y)
         start = left + indent if first else left
         spread = None
-        if lay["align"] == "justify" and not last and \
+        align = lay["align"]
+        if backward:
+            # a paragraph read right to left starts at the right (MuPDF lays its rows out:
+            # not spread to fill a justified one's width)
+            start, align = left, ("center" if align == "center" else "right")
+        elif align == "justify" and not last and \
                 sum(1 for c, _k in row if c == " ") > 0:
             spread = right - start
-        ps = text_styles.pieces(row, fonts, spread)
+        ps = text_styles.pieces(row, fonts, spread, rtl=backward)
         length = ps[-1][3] if ps else 0.0
         x = start if spread is not None else {
             "right": right - length, "center": (left + right - length) / 2}.get(
-                lay["align"], start)
+                align, start)
         text_styles.write_row(shape, pymupdf.Point(x, y), 0, ps, fonts)
     shape.commit(True)
     text_styles.fix_spaces(page, fonts)
@@ -1900,8 +1941,6 @@ def restyle_lines(page, paragraphs, change, family=None, size=None, blocks=()):
     paragraphs = [[ln for ln in para if line_text(ln).strip()] for para in paragraphs]
     paragraphs = [para for para in paragraphs if para]
     every = [ln for para in paragraphs for ln in para]
-    for line in every:
-        refuse_right_to_left(line_text(line))
     # (the page read once for all of them: one read a line walked a big drawing each time)
     read = dict(zip(map(id, every), text_styles.read_lines(page, every)))
     lines = []
@@ -1946,8 +1985,7 @@ def _plan_lines(page, lines, color=None):
     reads = text_styles.read_lines(page, lines)
     for line, st in zip(lines, reads):  # 1) the fonts first: nothing goes if one can't write
         text = line_text(line)
-        refuse_right_to_left(text)
-        if st.decor or mixed_styles(line):
+        if st.decor or mixed_styles(line) or rtl_text.has_rtl(text):
             # words in styles of their own (bold, colors, invisible words, underlined, on a
             # background): each kept, as dragging the line with Edit text does (written in
             # the line's main style, a hidden word showed)
@@ -1989,12 +2027,19 @@ def _write_lines(page, plans, styled, offset, blocks=(), offsets=None, scales=No
     for line, text, keys, fonts in styled:
         from . import text_styles
         fonts = text_styles.reinsert(page, fonts)
-        origin = pymupdf.Point(line["spans"][0]["origin"]) + \
-            (offsets.get(id(line), offset) if offsets else offset)
+        move = offsets.get(id(line), offset) if offsets else offset
+        origin = pymupdf.Point(line["spans"][0]["origin"])
+        ps = text_styles.pieces(list(zip(text, keys)), fonts)
+        if isinstance(ps, text_styles.Laid):
+            # (laid out by MuPDF, right_to_left.py: from where the line's box starts, a
+            # right-to-left one keeping its right end)
+            origin, length = line_start(line)
+            if ps.rtl and ps:
+                k = length - ps[-1][3]
+                origin += pymupdf.Point(line["dir"]) * k
         angle = off_quarter(line)
-        text_styles.write_row(shape_for(line), origin,
-                              line_rotation(line) if angle is None else angle,
-                              text_styles.pieces(list(zip(text, keys)), fonts), fonts)
+        text_styles.write_row(shape_for(line), origin + move,
+                              line_rotation(line) if angle is None else angle, ps, fonts)
         inserted.update({f.name: (f.name, f.font) for f in fonts.values()
                          if f.source is not None})
         used.append(text_styles.used_name(fonts, text_styles.main_style(text, keys)))
@@ -2079,7 +2124,9 @@ def replace_line(page, line, new_text, offset=(0, 0), wrap_width=None, font=None
         # removing the old text applies every redaction on the page, pending ones included
         raise ValueError(tr("Apply or remove the redaction marks on this page before "
                             "editing its text."))
-    refuse_right_to_left(line_text(line), new_text)
+    rtl = rtl_text.has_rtl(line_text(line) + new_text)
+    if rtl:
+        scan = None     # (a scan's right-to-left line is written as ordinary text)
 
     if scan == "auto":
         try:
@@ -2112,6 +2159,8 @@ def replace_line(page, line, new_text, offset=(0, 0), wrap_width=None, font=None
         decor = styled.decor
     if runs is not None and not scan and new_text.strip():
         keys = _styled_text(runs, new_text, main, font, size, strip=False)
+    if keys is None and rtl and new_text.strip():
+        keys = _plain_keys(main, new_text, font, size)
     if keys is not None:
         from . import text_styles
         fonts, new_text, keys = text_styles.resolve_all(
@@ -2138,9 +2187,14 @@ def replace_line(page, line, new_text, offset=(0, 0), wrap_width=None, font=None
         from . import text_styles
         fonts = text_styles.reinsert(page, fonts)
         step = 1.2 * float(size or main["size"])
-        text_styles.write_lines(page, pymupdf.Point(first["origin"]) + offset,
-                                line_rotation(line), list(zip(new_text, keys)), fonts, step,
-                                wrap_width)
+        origin, end = pymupdf.Point(first["origin"]), None
+        if rtl:
+            # (a right-to-left paragraph keeps the line's right end where it was)
+            origin, end = line_start(line)
+            if wrap_width:
+                end = None
+        text_styles.write_lines(page, origin + offset, line_rotation(line),
+                                list(zip(new_text, keys)), fonts, step, wrap_width, end)
         return text_styles.used_name(fonts, text_styles.main_style(new_text, keys))
     if found:
         fontname, font, source = found

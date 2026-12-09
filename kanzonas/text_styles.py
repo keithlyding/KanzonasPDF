@@ -39,6 +39,7 @@ from typing import NamedTuple
 
 import pymupdf
 
+from . import right_to_left as rtl_text
 from . import text_edit as te
 from .i18n import tr
 
@@ -371,6 +372,11 @@ def _span_entries(span, found, d=None):
     if hit is None:
         return out
     row, i = hit
+    if len(text) > 1 and 0 < i and row[i - 1][0] == text[1] and \
+            (i + 1 >= len(row) or row[i + 1][0] != text[1]):
+        # (letters read right to left: the row runs the other way along the line)
+        _match(text, row[::-1], len(row) - 1 - i, out)
+        return out
     _match(text, row, i, out)
     return out
 
@@ -1039,6 +1045,34 @@ def _rgb(color):
     return tuple(c / 255 for c in pymupdf.sRGB_to_rgb(color))
 
 
+# ---- right to left (1.19): right_to_left.py ----------------------------------------------
+class Laid(list):
+    """pieces() of a row with right-to-left letters, laid out by MuPDF (right_to_left.py):
+    the same pieces, stretched to its laid-out length, with the row and its paragraph's
+    direction for write_row."""
+    row = ()
+    rtl = False
+
+
+def _laid_out(row, fonts, rtl):
+    """right_to_left.lay_out of a row ([(char, key)])."""
+    runs = []
+    for text, k in _groups(row):
+        f = fonts[k]
+        css = ["font-size: %gpx" % k.size, "color: %s" % ("#%06x" % (int(k.color) & 0xFFFFFF))]
+        if k.bold or f.bold:
+            css.append("font-weight: bold")
+        if k.italic or f.italic:
+            css.append("font-style: italic")
+        # (underlines, strikethrough lines and backgrounds: write_row draws them, as it
+        # does for every row, so they read back the same way)
+        # (a font picked only for letters the text's font lacks: MuPDF's own Arabic or
+        # Hebrew font writes them instead, the same on every computer)
+        buf = None if _fallback(f) else getattr(f.font, "buffer", None)
+        runs.append((text, "; ".join(css), f.name if buf else "", buf))
+    return rtl_text.lay_out(runs, rtl)
+
+
 def direction(rotate):
     """(along, down) unit vectors in unrotated page space for an insert_text rotation."""
     a = math.radians(rotate)
@@ -1113,9 +1147,49 @@ def strip_row(row):
     return row[a:b]
 
 
-def pieces(row, fonts, spread=None):
+def _laid_spans(row, laid):
+    """Pieces (text, key, a0, a1, True) of a row MuPDF laid out, where they're drawn: each
+    run of letters in one style that sits together (a run read right to left inside a line
+    read left to right can be in two places), along from the row's start, its spaces at
+    the ends left out. For its underlines, strikethrough lines and backgrounds."""
+    marks = [(e[0] - laid.a0, e[1] - laid.a0, i) for i, e in enumerate(laid.extents)
+             if e is not None and not row[i][0].isspace()]
+    marks.sort()
+    out = []
+    for a0, a1, i in marks:
+        c, k = row[i]
+        last = out[-1] if out else None
+        if last is not None and last[1] == k and a0 <= last[3] + 0.6 * k.size:
+            out[-1] = (last[0] + c, k, last[2], max(last[3], a1), True)
+        else:
+            out.append((c, k, a0, a1, True))
+    return out
+
+
+def pieces(row, fonts, spread=None, rtl=None):
     """[(text, key, a0, a1, written)] of a row from its start (points along the text);
-    spread: the room to justify it to (its words spread to fill it)."""
+    spread: the room to justify it to (its words spread to fill it). A row with
+    right-to-left letters is laid out by MuPDF (Laid: not spread); rtl: its paragraph reads
+    right to left (None: as the row's own first letter with a direction says)."""
+    text = "".join(c for c, _k in row)
+    if rtl_text.has_rtl(text):
+        if rtl is None:
+            rtl = rtl_text.rtl_paragraph(text)
+        laid = _laid_out(row, fonts, rtl)
+        if laid is not None:
+            # (the pieces as measured one by one, stretched to the laid-out length: where
+            # its runs lie along it isn't known, only where the row starts and ends)
+            plain = _measured(row, fonts)
+            total = plain[-1][3] if plain else 0.0
+            k = laid.length / total if total > 0 else 1.0
+            out = Laid((t, kk, a0 * k, a1 * k, w) for t, kk, a0, a1, w in plain)
+            out.row, out.rtl = list(row), rtl
+            return out
+    return _measured(row, fonts, spread)
+
+
+def _measured(row, fonts, spread=None):
+    """pieces() measured in each run's own font."""
     out = []
     if spread is not None:
         words, spaces = _split(row, " ")
@@ -1158,6 +1232,20 @@ def write_row(shape, origin, rotate, row_pieces, fonts):
 
     def at(a, c=0.0):
         return pymupdf.Point(origin.x + d[0] * a + n[0] * c, origin.y + d[1] * a + n[1] * c)
+    if isinstance(row_pieces, Laid):
+        laid = _laid_out(row_pieces.row, fonts, row_pieces.rtl)
+        if laid is not None:
+            spans = _laid_spans(row_pieces.row, laid) if quarter else []
+            for p in spans:
+                if p[1].back >= 0:
+                    _background(shape, at, [p], fonts)
+            rtl_text.place(shape.page, origin, rotate, laid,
+                           {fonts[k].name for _c, k in row_pieces.row})
+            for p in spans:
+                for kind in ("underline", "strike"):
+                    if getattr(p[1], kind) and p[1].alpha > 0:
+                        _bar(shape, at, kind, [p], fonts)
+            return
     # backgrounds first, under the letters. (Backgrounds, underlines and strikethrough lines
     # only on level text and text turned by quarters: at another angle, a diagonal
     # watermark's, a bar is a slanted shape the page can't be read back from, and it was
@@ -1297,28 +1385,53 @@ def advance(step, size, prev, cur):
     return step if need <= step else need
 
 
-def write_lines(page, origin, rotate, chars, fonts, step, wrap_width=None):
+def directions(rows):
+    """For wrap()'s rows: whether each one's paragraph reads right to left
+    (right_to_left.rtl_paragraph of the whole paragraph)."""
+    out, para = [], []
+    for row, first, last in rows:
+        para.append(row)
+        if last:
+            rtl = rtl_text.rtl_paragraph("".join(c for r in para for c, _k in r))
+            out += [rtl] * len(para)
+            para = []
+    if para:
+        out += [rtl_text.rtl_paragraph("".join(c for r in para for c, _k in r))] * len(para)
+    return out
+
+
+def write_lines(page, origin, rotate, chars, fonts, step, wrap_width=None, end=None):
     """Write styled text from origin (the first baseline's start), lines step points apart
     (farther where words in larger letters need the room), left-aligned, wrapped to
-    wrap_width (None: only at line breaks). Returns [(baseline offset from the first, first,
-    last, length)] of each line written, first / last of its paragraph (added_text marks
-    them)."""
-    _d, n = direction(rotate)
+    wrap_width (None: only at line breaks); a paragraph reading right to left is
+    right-aligned: to end (points along from origin), else wrap_width, else the longest
+    line. Returns [(baseline offset from
+    the first, first, last, length, start)] of each line written, first / last of its
+    paragraph (added_text marks them), start: where along it begins."""
+    d, n = direction(rotate)
     shape = page.new_shape()
     o = pymupdf.Point(origin)
     size = step / 1.2
+    rows = wrap(chars, fonts, wrap_width)
+    rtl = directions(rows)
+    laid = []
+    for k, (row, first, last) in enumerate(rows):
+        row = strip_row(row) if wrap_width else row
+        laid.append((row, first, last, pieces(row, fonts, rtl=rtl[k])))
+    right = end if end is not None else \
+        wrap_width or max((ps[-1][3] for *_r, ps in laid if ps), default=0.0)
     at, prev = 0.0, None
     out = []
-    for k, (row, first, last) in enumerate(wrap(chars, fonts, wrap_width)):
-        row = strip_row(row) if wrap_width else row
+    for k, (row, first, last, ps) in enumerate(laid):
         cur = row_size(row, size)
         if prev is not None:
             at += advance(step, size, prev, cur)
         prev = cur
-        pt = pymupdf.Point(o.x + n[0] * at, o.y + n[1] * at)
-        ps = pieces(row, fonts)
+        length = ps[-1][3] if ps else 0.0
+        start = right - length if rtl[k] else 0.0
+        pt = pymupdf.Point(o.x + n[0] * at + d[0] * start, o.y + n[1] * at + d[1] * start)
         write_row(shape, pt, rotate, ps, fonts)
-        out.append((at, first, last, ps[-1][3] if ps else 0.0))
+        out.append((at, first, last, length, start))
     shape.commit(True)
     fix_spaces(page, fonts)
     return out

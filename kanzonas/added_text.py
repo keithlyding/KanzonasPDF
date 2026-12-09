@@ -43,7 +43,7 @@ _SIMPLE_STR = re.compile(rb"\((?:[^()\\]|\\.)*\)", re.S)
 _KV = re.compile(rb"/([A-Za-z]+)\s*(\[[^\]]*\]|[-+]?[0-9.]+)")
 _NUM = re.compile(rb"[-+]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)")
 _SHOW = {b"Tj", b"TJ", b"'", b'"'}
-_DRAWS = re.compile(rb"T[jJ]")
+_DRAWS = re.compile(rb"T[jJ]|/\S+\s+Do\b")    # (Do: a right-to-left row, right_to_left.py)
 
 
 def _skip_string(data, i):
@@ -361,7 +361,6 @@ def _refuse(text):
     if any(ord(c) > 0xFFFF for c in text):
         raise ValueError(tr("Emoji and other characters beyond U+FFFF can't be written into "
                             "a PDF page here. Remove them and try again."))
-    te.refuse_right_to_left(text)
 
 
 def box_of(origin, rotate, rows, size):
@@ -370,15 +369,20 @@ def box_of(origin, rotate, rows, size):
     from .text_styles import direction
     d, n = direction(rotate)
     o = pymupdf.Point(origin)
-    box = pymupdf.Rect()
-    for at, _f, _l, length in rows:
+    pts = []
+    for at, _f, _l, length, *start in rows:
         if length <= 0:
             continue
-        for a in (0.0, length):
+        a0 = start[0] if start else 0.0
+        for a in (a0, a0 + length):
             for c in (at - 0.8 * size, at + 0.25 * size):
-                p = pymupdf.Point(o.x + d[0] * a + n[0] * c, o.y + d[1] * a + n[1] * c)
-                box = box | p if not box.is_empty else pymupdf.Rect(p, p)
-    return box
+                pts.append((o.x + d[0] * a + n[0] * c, o.y + d[1] * a + n[1] * c))
+    # (from the corners themselves: a box of one point is empty, and added to point by
+    # point it was started again at each one, the box only its last corner)
+    if not pts:
+        return pymupdf.Rect()
+    return pymupdf.Rect(min(x for x, _y in pts), min(y for _x, y in pts),
+                        max(x for x, _y in pts), max(y for _x, y in pts))
 
 
 def write(page, origin, rotate, text, keys, step, width=None, fonts=None):

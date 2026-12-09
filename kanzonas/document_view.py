@@ -2648,6 +2648,9 @@ class DocumentView(QScrollArea):
                 self._restore(snap if snap is not None else self._undo.pop(), dirty=was_dirty)
             return
         if not nested:
+            # fonts picked for right-to-left rows that nothing writes with (right_to_left.py)
+            from . import right_to_left
+            right_to_left.prune(doc)
             # the legends showing the markups changed (legend.py): drawn again in this same
             # undo step, so Undo and Redo bring them back with the markups and nothing has
             # to write to the document between an undo and a redo
@@ -8210,9 +8213,6 @@ class DocumentView(QScrollArea):
             return
         rect, line = hit
         old = text_edit.line_text(line)
-        if text_edit.right_to_left(old):
-            QMessageBox.information(self, tr("Edit text"), text_edit.right_to_left_message())
-            return
         w = self.pages[index]
         upright = (text_edit.line_rotation(line) + page.rotation) % 360 == 0
         size = text_edit.main_span(line)["size"]
@@ -8228,10 +8228,6 @@ class DocumentView(QScrollArea):
             scan = None
         if not one_line and not scan and upright:
             para = self._paragraph_of(index, line)
-            if para is not None and text_edit.right_to_left(text_edit.paragraph_text(para)):
-                QMessageBox.information(self, tr("Edit text"),
-                                        text_edit.right_to_left_message())
-                return
             if para is not None:
                 self._edit_paragraph(index, para, pt)
                 return
