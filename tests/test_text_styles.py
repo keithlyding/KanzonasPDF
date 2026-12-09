@@ -715,6 +715,23 @@ class Reading(unittest.TestCase):
             self.assertFalse(got["thick"].italic, rotation)
             self.assertEqual(p.rotation, rotation)
 
+    def test_a_line_half_under_a_bigger_one_reads_its_strikethrough_to_the_end(self):
+        # (MuPDF reads a space into the smaller line's row where the bigger line crosses it
+        # on nearly its baseline, and the letters after it went unmatched: a strikethrough
+        # over the whole line read back on its first word only. Random battery, seed
+        # 2026120902, step 1113)
+        for kind, y in (("strike", 180.1), ("underline", 184.6)):
+            d = pymupdf.open()
+            p = d.new_page()
+            p.insert_text((83.75, 183.61), "bravo echo bravo golf", fontsize=14.5)
+            p.insert_text((160.4, 183.5), "bravo charlie bravo", fontsize=12)
+            p.draw_rect(pymupdf.Rect(160.4, y, 262.4, y + 0.6), color=None, fill=(0, 0, 0))
+            small = [ln for _r, ln in text_edit.text_lines(p)
+                     if text_edit.main_span(ln)["size"] < 13][0]
+            st = text_styles.read_lines(p, [small])[0]
+            self.assertEqual(st.text, "bravo charlie bravo")
+            self.assertTrue(all(getattr(k, kind) for k in st.keys), kind)
+
 
 class Pieces(unittest.TestCase):
     def test_restyle_maps_kept_and_typed_letters(self):

@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.18.5
+
+**Fixed**
+- Strikethrough and underline given to page text in Edit objects now show as on in Properties when the text lies partly under other text of another size (they read as off).
+
+## 1.18.5 (es)
+
+**Correcciones**
+- El tachado y el subrayado aplicados al texto de la página en Editar objetos ahora aparecen como activados en Propiedades cuando el texto queda en parte debajo de otro texto de otro tamaño (aparecían desactivados).
+
+## 1.18.5 (it)
+
+**Correzioni**
+- Barrato e sottolineato dati al testo della pagina in Modifica oggetti ora risultano attivi in Proprietà quando il testo sta in parte sotto altro testo di un'altra dimensione (risultavano disattivati).
+
+## 1.18.5 (zh_CN)
+
+**修复**
+- 在“编辑对象”中给页面文字设置的删除线和下划线，当文字部分位于另一字号的文字下方时，现在在“属性”中显示为已开启（之前显示为关闭）。
+
 ## 1.18.4
 
 **Fixed**
