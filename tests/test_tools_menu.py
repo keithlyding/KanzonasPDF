@@ -54,6 +54,18 @@ class ToolsMenu(unittest.TestCase):
                         for t in texts if "&" in t.replace("&&", "")]
                 self.assertEqual(len(keys), len(set(keys)), (lang, menu.title(), texts))
 
+    def test_menu_bar_letters_unique_in_each_language(self):
+        # (Protect and Pages both had P in English and Chinese: Alt+P only went back and forth
+        # between them; Jlin-7, issue #175)
+        from kanzonas import i18n
+        titles = [a.text() for a in self.w.menuBar().actions() if a.menu() is not None]
+        for lang in ("en", "es", "it", "zh_CN"):
+            catalog = {} if lang == "en" else i18n.load(lang)
+            texts = [catalog.get(t, t).replace("&&", "") for t in titles]
+            keys = [t[t.index("&") + 1].lower() for t in texts if "&" in t]
+            self.assertEqual(len(keys), len(titles), (lang, texts))
+            self.assertEqual(len(keys), len(set(keys)), (lang, texts))
+
     def test_every_tool_once(self):
         seen = []
 

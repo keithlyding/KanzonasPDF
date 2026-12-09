@@ -637,7 +637,7 @@ msgstr "波浪线"
 
 #: annotations.py:165 document_view.py:6260
 msgid "Sticky note"
-msgstr "附注"
+msgstr "便签"
 
 #: annotations.py:166 document_view.py:4790 main_window.py:87
 msgid "Text box"
@@ -3267,7 +3267,7 @@ msgstr "没有可绘制的内容：请在“属性”中为工具设置线条颜
 
 #: document_view.py:4598
 msgid "Select a shape or line markup to convert (measurements, notes, stamps, text and highlights stay markups)"
-msgstr "请选择要转换的形状或线条标注（测量、附注、图章、文本和高亮仍保留为标注）"
+msgstr "请选择要转换的形状或线条标注（测量、便签、图章、文本和高亮仍保留为标注）"
 
 #: document_view.py:4662
 msgid "{n} characters selected on {pages} pages: Ctrl+C to copy, Ctrl+X to cut"
@@ -3339,7 +3339,7 @@ msgstr "保存附件"
 
 #: document_view.py:6260
 msgid "Note:"
-msgstr "附注："
+msgstr "便签："
 
 #: document_view.py:6605
 msgid "Select two or more markups to group them."
@@ -3579,7 +3579,7 @@ msgstr "已绘制到页面中，位于图层 {layer}（按 Ctrl+Z 可撤销）"
 
 #: document_view.py:4617
 msgid "{n} markup(s) converted to drawing, on the layer {layer} (Ctrl+Z undoes it)"
-msgstr "已将 {n} 个标注转换为图纸内容，位于图层 {layer}（按 Ctrl+Z 可撤销）"
+msgstr "已将 {n} 个标注转换为绘图，位于图层 {layer}（按 Ctrl+Z 可撤销）"
 
 #: document_view.py:4656
 msgid "No text there to mark up"
@@ -3895,7 +3895,7 @@ msgstr "标注"
 
 #: document_view.py:7702
 msgid "The {what}'s text is generated, so it can't be edited: add a note or a text box to comment on it"
-msgstr "{what}的文本是自动生成的，无法编辑：可添加附注或文本框对其进行注释"
+msgstr "{what}的文本是自动生成的，无法编辑：可添加便签或文本框对其进行注释"
 
 #: document_view.py:8361
 msgid "Replaced {n} (Ctrl+Z undoes it). On page {pages} the new text runs into other text or past the edge of the page."
@@ -3949,7 +3949,7 @@ msgstr "{n} 个表单域"
 
 #: document_view.py:10751
 msgid "{n} markup note(s)"
-msgstr "{n} 条标注附注"
+msgstr "{n} 条标注内容"
 
 #: document_view.py:10752
 msgid "{n} link(s)"
@@ -4782,7 +4782,7 @@ msgstr "选择：拖过文本即可选中（按 Ctrl+C 复制）；单击注释�
 
 #: main_window.py:80 main_window.py:6460 mouse_modes.py:14
 msgid "Hand"
-msgstr "抓手"
+msgstr "手型"
 
 #: main_window.py:80
 msgid "Pan the page (H)"
@@ -4810,15 +4810,15 @@ msgstr "为文本加删除线（Ctrl+Shift+X）"
 
 #: main_window.py:85
 msgid "Comment on text: select text, it's highlighted with a note (C)"
-msgstr "为文本添加注释：选择文本，即会将其高亮并附加附注（C）"
+msgstr "为文本添加注释：选择文本，即会将其高亮并附加便签（C）"
 
 #: main_window.py:86
 msgid "Note"
-msgstr "附注"
+msgstr "便签"
 
 #: main_window.py:86
 msgid "Sticky note: click where it should go (N)"
-msgstr "附注：单击要放置的位置（N）"
+msgstr "便签：单击要放置的位置（N）"
 
 #: main_window.py:87
 msgid "Text box: drag a box or click (T)"
@@ -5174,7 +5174,7 @@ msgstr "对所选标注，或页面中所选的线条、形状、图片和文本
 
 #: main_window.py:1625
 msgid "Page content: the selected shape and line markups drawn into the page as they look, on the layer KanzonasPDF drawing (measurements, notes, stamps, text and highlights stay markups)"
-msgstr "页面内容：将所选的形状和线条标注按其外观绘制到页面中，位于图层“KanzonasPDF drawing”上（测量、附注、图章、文本和高亮仍为标注）"
+msgstr "页面内容：将所选的形状和线条标注按其外观绘制到页面中，位于图层“KanzonasPDF drawing”上（测量、便签、图章、文本和高亮仍为标注）"
 
 #: main_window.py:1715
 msgid "Ctrl+click or drag a box with Select to pick several markups"
@@ -6225,7 +6225,7 @@ msgstr "鼠标：标准（箭头，滚轮滚动）"
 
 #: main_window.py:1363
 msgid "Mouse: Hand (drag the page)"
-msgstr "鼠标：抓手（拖动页面）"
+msgstr "鼠标：手型（拖动页面）"
 
 #: main_window.py:1367
 msgid "Mouse: CAD (wheel zooms, hold wheel to pan)"
@@ -6381,7 +6381,7 @@ msgstr "每天启动时检查一次；只通知，不会自动安装"
 
 #: main_window.py:1624
 msgid "Convert to drawing"
-msgstr "转换为图纸"
+msgstr "转换为绘图"
 
 #: main_window.py:1636
 msgid "&File"
@@ -6429,7 +6429,7 @@ msgstr "工具(&T)"
 
 #: main_window.py:1740
 msgid "&Drawing"
-msgstr "图纸(&D)"
+msgstr "绘图(&D)"
 
 #: main_window.py:1753
 msgid "&Document"
@@ -6473,11 +6473,11 @@ msgstr "表单(&O)"
 
 #: main_window.py:1830
 msgid "To fill in a form: use Select or Hand and click a field"
-msgstr "填写表单：使用“选择”或“抓手”工具，然后单击表单域"
+msgstr "填写表单：使用“选择”或“手型”工具，然后单击表单域"
 
 #: main_window.py:1832
-msgid "&Pages"
-msgstr "页面(&P)"
+msgid "Pa&ges"
+msgstr "页面(&G)"
 
 #: main_window.py:1837
 msgid "Print pro&duction"
@@ -7097,7 +7097,7 @@ msgstr "标注"
 
 #: main_window.py:6608
 msgid "Drawing"
-msgstr "图纸"
+msgstr "绘图"
 
 #: main_window.py:6619 main_window.py:6620 main_window.py:6727
 msgid "Measure"
@@ -7365,7 +7365,7 @@ msgstr "从扫描仪或打印机（网络上的或连接到此计算机的）扫
 
 #: main_window.py:1095
 msgid "Read the sheet numbers from the title blocks and make every callout, note and index line that names a sheet a link to it (also to PDFs in the same folder)"
-msgstr "从标题栏读取图号，并将每个提到某张图纸的索引符号、附注和索引行设为指向该图纸的链接（也可指向同一文件夹中的 PDF）"
+msgstr "从标题栏读取图号，并将每个提到某张图纸的索引符号、便签和索引行设为指向该图纸的链接（也可指向同一文件夹中的 PDF）"
 
 #: main_window.py:1099
 msgid "Show the whole page again on this page or all pages"
@@ -7661,7 +7661,7 @@ msgstr "与 AutoCAD 相同：滚轮以光标为中心缩放；按住滚轮拖动
 
 #: main_window.py:1381
 msgid "The Hand tool (or the held wheel) drags the page anywhere, up, down and sideways, even when the whole page fits in the window"
-msgstr "抓手工具（或按住滚轮）可将页面向上、向下和向两侧拖到任意位置，即使整个页面都在窗口内"
+msgstr "手型工具（或按住滚轮）可将页面向上、向下和向两侧拖到任意位置，即使整个页面都在窗口内"
 
 #: main_window.py:1388
 msgid "&Move"
@@ -7941,7 +7941,7 @@ msgstr "所有必填表单域均已填写。"
 
 #: main_window.py:3013
 msgid "Mouse: Standard. The arrow selects and doesn't move the page: hold the wheel down to move it, or switch to the Hand mouse mode."
-msgstr "鼠标：标准。箭头用于选择，不会移动页面：按住滚轮可移动页面，或切换到“抓手”鼠标模式。"
+msgstr "鼠标：标准。箭头用于选择，不会移动页面：按住滚轮可移动页面，或切换到“手型”鼠标模式。"
 
 #: main_window.py:3500
 msgid "The current document has unsaved changes; the combined PDF uses the saved file."
@@ -9085,7 +9085,7 @@ msgstr "每页作为图片放在各自的幻灯片上；其文本位于演讲者
 
 #: main_window.py:5125
 msgid "Also found in {places}. Those can't be covered with a box. When you apply the redactions, fields, links, stamps and attachments containing it are deleted; in notes, bookmarks and properties it's replaced by [redacted]."
-msgstr "还在{places}中找到。这些位置无法用方框覆盖。应用涂黑时，包含它的表单域、链接、图章和附件将被删除；在附注、书签和属性中，它将被替换为 [redacted]。"
+msgstr "还在{places}中找到。这些位置无法用方框覆盖。应用涂黑时，包含它的表单域、链接、图章和附件将被删除；在便签、书签和属性中，它将被替换为 [redacted]。"
 
 #: main_window.py:5263 main_window.py:5268
 msgid "Create your certificate"
@@ -9187,7 +9187,7 @@ msgid ""
 msgstr ""
 "不在页面上，但在{places}中找到。\n"
 "\n"
-"现在从那里移除吗？（包含它的表单域、链接、图章和附件将被删除；在附注、书签和属性中，它将被替换为 [redacted]。关闭文件前均可撤销。）"
+"现在从那里移除吗？（包含它的表单域、链接、图章和附件将被删除；在便签、书签和属性中，它将被替换为 [redacted]。关闭文件前均可撤销。）"
 
 #: main_window.py:5271
 msgid "Choose a certificate password in the signing dialog to protect your certificate."
@@ -9619,7 +9619,7 @@ msgstr "箭头：选择文本和标注；滚轮滚动，Ctrl+滚轮缩放。"
 
 #: mouse_modes.py:20
 msgid "The Hand: view only, drag to move the page; links open with a click; the wheel scrolls."
-msgstr "抓手：仅查看，拖动可移动页面；单击即可打开链接；滚轮滚动。"
+msgstr "手型：仅查看，拖动可移动页面；单击即可打开链接；滚轮滚动。"
 
 #: mouse_modes.py:22
 msgid "Like CAD programs: the wheel zooms at the cursor, hold the wheel to pan, a plus cursor, window and crossing selection, and the CAD tab's commands."
@@ -9985,7 +9985,7 @@ msgstr "作品框"
 
 #: page_widget.py:1448
 msgid "(empty note)"
-msgstr "（空附注）"
+msgstr "（空便签）"
 
 #: page_widget.py:2322 page_widget.py:2458
 msgid "Paste"
@@ -10623,7 +10623,7 @@ msgstr "拆分视图"
 
 #: preferences.py:349
 msgid "Middle-clicking a link (with Ctrl held, as for a left click, except with the Hand) shows its place without leaving the one you're at"
-msgstr "鼠标中键单击链接（与左键单击一样需按住 Ctrl，使用抓手工具时除外）可显示其目标位置，而不离开当前位置"
+msgstr "鼠标中键单击链接（与左键单击一样需按住 Ctrl，使用手型工具时除外）可显示其目标位置，而不离开当前位置"
 
 #: preferences.py:352
 msgid "Middle-click on a link opens:"
@@ -11687,7 +11687,7 @@ msgstr "图像：{name}"
 
 #: properties.py:922
 msgid "Drawn with the Drawing tab, on the layer KanzonasPDF drawing."
-msgstr "使用“图纸”选项卡绘制，位于图层“KanzonasPDF drawing”上。"
+msgstr "使用“绘图”选项卡绘制，位于图层“KanzonasPDF drawing”上。"
 
 #: properties.py:533
 msgid "Click the page to place a dot. When it shows a text, you type it after the click; double-click a dot to change its text."
@@ -13176,7 +13176,7 @@ msgstr "蓝色方框"
 
 #: tool_chest.py:46
 msgid "Red note text box"
-msgstr "红色附注文本框"
+msgstr "红色便签文本框"
 
 #: tool_chest.py:47
 msgid "Yellow callout"
