@@ -1759,7 +1759,8 @@ clic sui vertici dell'apertura e fai doppio clic o premi Invio; disegnane quanti
 misura. Senza nulla di selezionato, un ritaglio va nell'Area o nel Volume in cui è disegnato. La misura mostra
 allora la sua area <b>netta</b> (o il volume netto), con una riga che dice cosa è stato tolto da cosa ("2 ritagli
 da 1,200 sq ft"), e il Riepilogo misure e le legende sommano i valori netti. I ritagli disegnati uno sull'altro o
-oltre il bordo della misura vengono tolti una sola volta, e solo dove la coprono. Un ritaglio fa parte della sua
+oltre il bordo della misura vengono tolti una sola volta, e solo dove la coprono. Un contorno che si incrocia (un angolo
+trascinato sopra un altro lato) misura tutto ciò che riempie. Un ritaglio fa parte della sua
 misura: si sposta, si copia, si capovolge, si annulla e si salva con essa, e il riempimento della misura lo lascia
 vuoto. Per rimetterlo, fai clic destro al suo interno &gt; <b>Rimuovi questo ritaglio</b>, o <b>Rimuovi tutti i
 ritagli</b>. Gli altri visualizzatori PDF mostrano la misura con le sue aperture e il valore netto nel suo commento
