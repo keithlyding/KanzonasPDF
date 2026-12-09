@@ -106,10 +106,10 @@ class Cut(unittest.TestCase):
         self.assertEqual(n, 1)
         self.about(sizes(out), 600, 400)
 
-    def test_a_picture_that_doesnt_show_at_all_keeps_one_pixel(self):
+    def test_a_drawing_group_that_doesnt_show_at_all_is_emptied(self):
         n, out = self.cut(pasted("2000 2000 2100 2100"))
         self.assertEqual(n, 1)
-        self.assertEqual(sizes(out), [(1, 1)])
+        self.assertEqual(sizes(out), [])
 
     def test_a_picture_shown_whole_is_left_as_it_is(self):
         n, out = self.cut(whole_page())
