@@ -201,7 +201,7 @@ tutto fuori da una pagina. La prima volta in un documento che qualcosa che diseg
 pagina, KanzonasPDF chiede come stampare queste annotazioni: <b>Non stamparle</b>, <b>Stesso foglio</b> o
 <b>Foglio aggiuntivo</b>; la tua risposta è l'impostazione iniziale della finestra Stampa (lì puoi cambiarla).
 Seleziona <b>Non chiedere più</b> perché non lo chieda più.</li>
-<li><b>Tema:</b> Visualizza &gt; Tema (Come Windows, oppure Come il sistema su Linux e macOS; Chiaro, Scuro). Visualizza &gt; Mostra etichette di testo sulle
+<li><b>Tema:</b> Visualizza &gt; Tema (Come Windows, oppure Come il sistema su Linux e macOS; Chiaro, Scuro). I menu, anche quelli del clic destro, seguono il tema; il grigio intorno alle pagine resta grigio. Visualizza &gt; Mostra etichette di testo sulle
 barre degli strumenti aggiunge i nomi sotto le icone. Passa con il mouse su qualsiasi pulsante o casella della barra degli strumenti o della barra multifunzione per una
 descrizione comando che indica cosa fa e la sua scorciatoia da tastiera (quella impostata in Scorciatoie da tastiera);
 un pulsante che raccoglie più strumenti (Forme, Misure) indica lo strumento che mostra e il suo tasto. Nella
