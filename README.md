@@ -377,6 +377,7 @@ to `false` (Settings > Secrets and variables > Actions > Variables) to turn rele
 ## Credits
 
 **Thanks to the people who help:**
+- **Big Mike**: my coworker. A big shoutout for his extremely valuable feedback since day one of development.
 - [@fexxdev](https://github.com/fexxdev): the Italian translation (1.13), the fixes in 1.12.2,
   and the Dot markup (coming).
 - [@hamishpoole-hill-ctrl](https://github.com/hamishpoole-hill-ctrl): the first outside tester;
