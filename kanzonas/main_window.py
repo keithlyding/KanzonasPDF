@@ -78,7 +78,7 @@ TOOLS = [  # (id, label, shortcut, tooltip)
     ("select", tr("Select"), "V", tr("Select: drag across text to select it (Ctrl+C copies); click an annotation "
                                      "to move, resize or restyle it (V)")),
     ("hand", tr("Hand"), "H", tr("Pan the page (H)")),
-    ("edittext", tr("Edit text"), "Ctrl+E", tr("Edit existing text: click text to select it, double-click to type in it (Ctrl+E)")),
+    ("edittext", tr("Edit text"), "Ctrl+E", tr("Edit and add text: click text to select it, double-click to type in it, click an empty spot to add text there (Ctrl+E)")),
     ("highlight", tr("Highlight"), "Ctrl+Shift+H", tr("Highlight text")),
     ("underline", tr("Underline"), "Ctrl+Shift+U", tr("Underline text")),
     ("strikeout", tr("Strike"), "Ctrl+Shift+X", tr("Strike out text (Ctrl+Shift+X)")),
@@ -152,7 +152,7 @@ EXTRA_TOOLS = [  # tools reached from menus, not the toolbar
     ("erasecontent", tr("Erase &content"), "Shift+E",
      tr("Erase content: drag a box; the page's own text, images and lines inside it are deleted "
         "(lines crossing the edge are cut there). Shift+E")),
-    ("addtext", tr("&Add text"), "Shift+T",
+    ("addtext", tr("&Add text"), "",
      tr("Add text: click where it goes and type; it's written into the page itself (PDF viewers "
         "can't change it; Edit text does). Font, size and color in Properties. Shift+T")),
     ("editobjects", tr("Edit ob&jects"), "Shift+O",
@@ -198,7 +198,11 @@ DRAW_TOOLS = [  # (id, label, tooltip)
     ("d_ink", tr("Pen"), tr("Freehand pen, drawn into the page")),
 ]
 # the Tools menu: these tools first, then the others in submenus
-TOOLS_MENU_FIRST = ("select", "hand", "edittext", "addtext", "editobjects")
+TOOLS_MENU_FIRST = ("select", "hand", "edittext", "editobjects")
+# tools no menu, ribbon, palette or shortcut offers: Add text, since Edit text adds text too (a
+# click on an empty spot; the owner, 8 Dec 2026: "I think we need just one option instead of
+# two"); it stays a tool for what Edit text's click starts and for settings saved before
+HIDDEN_TOOLS = ("addtext",)
 TOOLS_MENU_GROUPS = (
     (tr("&Markup"), ("highlight", "underline", "strikeout", "comment", "note", "textbox",
                      "callout", "dot", "stamp", "image", "attach", "legend", "eraser")),
@@ -1738,7 +1742,8 @@ class MainWindow(QMainWindow):
         dm.addSeparator()
         dm.addAction(self.a_to_drawing)
         # (a tool in none of the groups is still listed)
-        m.addActions([a for a in self.tool_group.actions() if a not in placed])
+        hidden = [t[k] for k in HIDDEN_TOOLS if k in t]
+        m.addActions([a for a in self.tool_group.actions() if a not in placed + hidden])
         m.addSeparator()
         m.addAction(self.a_props)
         m.addSeparator()
@@ -3078,9 +3083,10 @@ class MainWindow(QMainWindow):
                                     drawn=v.objects_drawn())
         elif (self.tool in annotations.DEFAULTS and self.tool != "image") or \
                 self.tool in annotations.PAGE_TEXT_TOOLS or self.tool in annotations.DRAW_TOOLS:
-            # (the Image tool writes into the page: no markup settings apply; Add text and
-            # Edit text have their font settings here)
-            self.props.show_target(self.tool, annotations.tool_props(self.tool))
+            # (the Image tool writes into the page: no markup settings apply; Edit text has
+            # its font settings here, for new text or the line open)
+            style = self._style_tool()
+            self.props.show_target(style, annotations.tool_props(style))
             if self.tool == "m_count" and v is not None:
                 self._show_count_rows(v, selected=False)
         else:
@@ -3176,12 +3182,27 @@ class MainWindow(QMainWindow):
             t.timeout.connect(self._refresh_props)
         t.start()
 
+    def _style_tool(self):
+        """The tool whose settings Properties shows and changes: with Edit text, the line's
+        own ("edittext") while a line of the page is open to edit, else the settings for
+        new text ("addtext": a click on an empty spot types new text, the owner, 8 Dec
+        2026: one tool for both); any other tool's own."""
+        if self.tool != "edittext":
+            return self.tool
+        v = self.view()
+        ed = v._inline if v is not None else None
+        if ed is not None and not getattr(ed, "_done", False) and \
+                getattr(ed, "kz_tool", None) == "edittext":
+            return "edittext"
+        return "addtext"
+
     def _editing_box(self):
-        """The Edit text / Add text box open on the page, if Properties is showing its tool."""
+        """The Edit text box open on the page (a line being edited or new text typed), if
+        Properties is showing its settings."""
         v = self.view()
         ed = v._inline if v is not None else None
         if ed is None or v.selected_model is not None or getattr(ed, "_done", False) or \
-                getattr(ed, "kz_tool", None) != self.tool:
+                getattr(ed, "kz_tool", None) != self._style_tool():
             return None
         return ed
 
@@ -3193,11 +3214,12 @@ class MainWindow(QMainWindow):
             return
         # (all the box's styles, Text color, Underline and Strikethrough too, also for Edit
         # text, whose own settings have none of them: they're the words', not the tool's)
-        props = dict(annotations.tool_props(self.tool))
+        style = self._style_tool()
+        props = dict(annotations.tool_props(style))
         shown = dict(fmt)
         props.update(shown)
         self._editor_shown = shown
-        self.props.show_target(self.tool, props)
+        self.props.show_target(style, props)
 
     def _on_props_changed(self, props):
         v = self.view()
@@ -3210,10 +3232,11 @@ class MainWindow(QMainWindow):
             changed = [k for k in shown if k in props and props[k] != shown[k]]
             for k in changed:
                 ed.apply_format(k, props[k])
-            saved = dict(annotations.tool_props(self.tool))
+            style = self._style_tool()
+            saved = dict(annotations.tool_props(style))
             if "font" not in shown and props.get("font", saved.get("font")) != saved.get("font"):
                 saved["font"] = props.get("font") or ""     # (a font: the whole box, as before)
-                annotations.set_tool_props(self.tool, saved)
+                annotations.set_tool_props(style, saved)
                 v.text_tool_props_changed()
             if changed:
                 self._show_editor_format(ed.shown_format())
@@ -3224,10 +3247,11 @@ class MainWindow(QMainWindow):
             before = annotations.tool_props(self.tool).get("group")
             annotations.OVERRIDE["props"] = dict(props)
             self._count_group_picked(v, before, props)
-        elif annotations.has_tool_props(self.tool):
-            before = annotations.tool_props(self.tool).get("group")
-            annotations.set_tool_props(self.tool, props)
-            if v is not None and self.tool in annotations.PAGE_TEXT_TOOLS:
+        elif annotations.has_tool_props(self._style_tool()):
+            style = self._style_tool()
+            before = annotations.tool_props(style).get("group")
+            annotations.set_tool_props(style, props)
+            if v is not None and style in annotations.PAGE_TEXT_TOOLS:
                 v.text_tool_props_changed()
             self._count_group_picked(v, before, props)
 
@@ -3253,8 +3277,8 @@ class MainWindow(QMainWindow):
         self._refresh_props()
 
     def _reset_tool_defaults(self):
-        if annotations.has_tool_props(self.tool):
-            annotations.reset_tool_props(self.tool)
+        if annotations.has_tool_props(self._style_tool()):
+            annotations.reset_tool_props(self._style_tool())
             self._refresh_props()
 
     def _open_linked_pdf(self, path, page):
@@ -5717,8 +5741,10 @@ class MainWindow(QMainWindow):
         palette's recent commands survive a change of language; action_name(a) is the name
         to show."""
         out = {}
+        tools = getattr(self, "tool_actions", {})
+        hidden = {id(tools[k]) for k in HIDDEN_TOOLS if k in tools}
         for a in self.findChildren(QAction):
-            if a.parent() is not self:        # skip panels' own small menus
+            if a.parent() is not self or id(a) in hidden:   # (panels' own small menus)
                 continue
             name = a.property("kz_id") or \
                 english_name(a.text()).split("\t")[0].replace("&", "").strip().rstrip(".")
@@ -5748,7 +5774,25 @@ class MainWindow(QMainWindow):
                 seq = ""
             if seq != a.shortcut().toString():
                 a.setShortcut(QKeySequence(seq))
+        self._redo_second_key(acts)
         self._refresh_tips()
+
+    def _redo_second_key(self, acts):
+        """Redo answers Ctrl+Shift+Z too, as in most programs, besides Ctrl+Y (the owner, 8 Dec
+        2026; Qt's standard Redo keys have both, but an action set with one QKeySequence gets
+        only the first). Not when Redo was given another key in Keyboard shortcuts, nor when
+        another command has Ctrl+Shift+Z (then neither would run). On macOS, Cmd+Shift+Z is
+        already its key."""
+        redo = self.a_redo
+        first = redo.shortcut()
+        alt = QKeySequence("Ctrl+Shift+Z")
+        default = QKeySequence(QKeySequence.Redo)
+        used = any(a is not redo and alt in a.shortcuts() for a in acts.values())
+        if first == default and first != alt and not used:
+            if redo.shortcuts() != [first, alt]:
+                redo.setShortcuts([first, alt])
+        elif len(redo.shortcuts()) > 1:
+            redo.setShortcut(first)
 
     def edit_shortcuts(self):
         import json
@@ -6509,7 +6553,7 @@ class MainWindow(QMainWindow):
         r.add_tab(tr("Home"), [
             # first, the three ways the mouse works: Select (the arrow), Hand, CAD
             (tr("Mouse"), "large", [self.a_mouse_standard, self.a_mouse_hand, self.a_cad_mouse]),
-            (tr("Tools"), "large", [t["edittext"], t["addtext"], t["editobjects"],
+            (tr("Tools"), "large", [t["edittext"], t["editobjects"],
                                     Stack([t["capture"], t["erasecontent"]])]),
             # (Underline and Strike under Highlight's arrow, as all of them on the Markup tab)
             (tr("Mark up text"), "small", [
@@ -6660,14 +6704,13 @@ class MainWindow(QMainWindow):
                 self._split_tools(*["m_length"] + [k for k, *_r in MEASURE_TOOLS
                                                    if k != "m_length"]),
                 Icons([self.a_snap_objects, self.a_snap_grid, self.a_snap_page])]),
-            # the page's own text and drawing: erase, stacking order, align, change the words
-            # (Add text under the arrow)
+            # the page's own text and drawing: erase, stacking order, align, change or add words
             (tr("Edit"), "small", [
                 t["erasecontent"],
                 split_button([A_[k] for k in ("z_front", "z_forward", "z_backward", "z_back")]),
                 split_button([A_[k] for k in ("al_left", "al_hcenter", "al_right", "al_top",
                                               "al_vmiddle", "al_bottom", "dist_h", "dist_v")]),
-                self._split_tools("edittext", "addtext")]),
+                t["edittext"]]),
         ])
         self._cad_tab = r.widget(r.count() - 1)
         self._sync_mouse_actions()          # the CAD tab: only in CAD mouse mode

@@ -81,7 +81,7 @@ ricordata): sulle pagine create dalle immagini il testo viene riconosciuto una v
 in Strumenti per i documenti.) Se salvi con il nome di un file aperto in un'altra
 scheda, quel file viene sostituito e quella scheda si chiude (chiedendo prima se ha modifiche non salvate); lo stesso vale
 per Estrai pagine, Combina file e le copie salvate da Comprimi, Marca temporale e firma digitale,
-tranne che in questo caso l'altra scheda mostra il nuovo file. Annulla è Ctrl+Z, Ripeti è Ctrl+Y. Ciò che
+tranne che in questo caso l'altra scheda mostra il nuovo file. Annulla è Ctrl+Z, Ripeti è Ctrl+Y o Ctrl+Shift+Z. Ciò che
 era selezionato resta selezionato dopo Annulla o Ripeti (a meno che il passo non lo tolga).
 Vengono conservati fino a 100 passaggi. Ogni passaggio conserva solo ciò che la modifica ha cambiato, quindi annullare e ripetere è rapido
 e tutti i 100 passaggi entrano anche in PDF molto grandi; la cronologia resta comunque entro un limite di memoria
@@ -125,7 +125,7 @@ aperti</b>). Chiudere una scheda chiede conferma solo per quel documento.</li>
 Proteggi, Moduli, Pagine, Stampa e Visualizza. La scheda <b>Annotazioni</b> contiene solo annotazioni: commenti, note, caselle
 di testo, richiami, timbri, legende, forme e icone di file allegati. Le annotazioni restano modificabili in qualsiasi visualizzatore
 PDF (Adobe Reader, browser) finché non le appiattisci. Tutto il resto che aggiungi (immagini,
-Aggiungi testo, firme, sigle, date) viene scritto nella pagina stessa, quindi in un visualizzatore
+testo scritto con Modifica testo, firme, sigle, date) viene scritto nella pagina stessa, quindi in un visualizzatore
 appare e si comporta come appiattito; Modifica testo e Modifica oggetti (scheda Home) possono comunque modificarlo qui, come
 fanno Acrobat e PDF-XChange. Apri, salva, stampa, annulla, ripeti, Indietro e Avanti si trovano a sinistra delle schede, e la
 casella Trova (con il numero di corrispondenze e le frecce su / giù) si trova alla loro destra. La barra inferiore (barra di stato, in basso a destra) contiene la navigazione tra le pagine (prima,
@@ -153,7 +153,7 @@ nasconde o mostra la barra dei menu File, Modifica, Visualizza...; quando è nas
 delle schede della barra multifunzione contiene tutti i menu, e tutte le scorciatoie da tastiera continuano a funzionare. <b>Comprimi barra multifunzione</b>
 (Ctrl+F1, o doppio clic su una scheda) mostra solo i nomi delle schede; fai clic su una scheda per riaprirla. Togli la spunta da
 Visualizza &gt; <b>Barra multifunzione (al posto delle barre degli strumenti)</b> per le classiche barre degli strumenti compatte (zoom, numero di pagina
-e Trova tornano allora nella barra degli strumenti superiore). I menu contengono sempre tutti i comandi. Il menu <b>Strumenti</b> contiene tutti gli strumenti: prima Seleziona, Mano, Modifica testo, Aggiungi testo e Modifica oggetti, poi gli altri in sottomenu per tipo: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Disegno.</li>
+e Trova tornano allora nella barra degli strumenti superiore). I menu contengono sempre tutti i comandi. Il menu <b>Strumenti</b> contiene tutti gli strumenti: prima Seleziona, Mano, Modifica testo e Modifica oggetti, poi gli altri in sottomenu per tipo: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Disegno.</li>
 <li><b>Barra dei pannelli:</b> le icone sul bordo sinistro aprono i pannelli Pagine, Segnalibri, Livelli, Oggetti,
 Raccolte, Proprietà, Cassetta degli attrezzi ed Elenco annotazioni, quanti ne vuoi insieme; un'icona illuminata
 è un pannello visibile. Fai di nuovo clic su un'icona illuminata per chiudere il suo pannello e avere più spazio
@@ -291,7 +291,7 @@ da qualsiasi cartella ma salva le impostazioni sul computer come la versione ins
 <li><b>Menu delle applicazioni e app PDF predefinita:</b> File &gt; Preferenze &gt; Generale &gt; <b>Aggiungi KanzonasPDF al menu delle applicazioni e usalo per aprire i PDF</b> aggiunge una voce di menu e un'icona solo per il tuo utente (in ~/.local/share) e rende KanzonasPDF l'app che apre i file PDF. Togli la spunta per rimuoverle; l'app che apriva i PDF in precedenza torna a essere quella predefinita. Se avevi creato tu una voce di menu chiamata kanzonaspdf.desktop, viene messa da parte finché c'è quella di KanzonasPDF e torna quando togli la spunta all'opzione. Alcuni desktop mostrano la nuova voce solo dopo aver chiuso e riaperto la sessione. Se sposti l'AppImage, avviala una volta dalla nuova posizione e la voce di menu la segue.</li>
 <li><b>Aggiornare:</b> <b>Aggiorna ora</b> (nell'avviso di aggiornamento o in Guida &gt; Verifica aggiornamenti) scarica la nuova AppImage solo da GitHub, controlla che il suo sha256 corrisponda all'impronta pubblicata con la versione, la mette al posto del vecchio file (stesso nome e stessa posizione, così la voce di menu e l'app predefinita continuano a funzionare), chiede di salvare i documenti aperti, si chiude e avvia la nuova versione. Se tieni aperto un documento, la nuova versione parte alla successiva apertura di KanzonasPDF. Se l'AppImage si trova in una cartella che non puoi modificare, si apre invece la pagina della versione: scarica il nuovo file e sostituisci tu quello vecchio. Se avvii l'AppImage con --appimage-extract-and-run, la nuova versione viene avviata allo stesso modo. Se lo esegui dal codice sorgente, KanzonasPDF si limita a segnalarti le nuove versioni.</li>
 <li><b>I tuoi file:</b> le impostazioni sono conservate in ~/.config/KanzonasPDF/KanzonasPDF.conf; firme, immagini dei timbri, certificato e backup in ~/.local/share/KanzonasPDF/KanzonasPDF (Preferenze &gt; Generale mostra entrambi i percorsi). Se chiudi la sessione o spegni il computer (o premi Ctrl+C o chiudi il terminale da cui è stato avviato KanzonasPDF) con modifiche non salvate, vengono conservate copie di backup, che ti vengono proposte all'avvio successivo, come su Windows.</li>
-<li><b>Font:</b> Aggiungi testo e Modifica testo usano i font installati per fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): i font TrueType e OpenType vengono incorporati (anche le raccolte TrueType, .ttc, come la maggior parte dei font cinesi, giapponesi e coreani: il primo font del file); un font Type 1 no, e al suo posto si usa Helvetica. Sans Serif, Serif e Monospace usano il font che il sistema mostra per ciascuno.</li>
+<li><b>Font:</b> Modifica testo usa i font installati per fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): i font TrueType e OpenType vengono incorporati (anche le raccolte TrueType, .ttc, come la maggior parte dei font cinesi, giapponesi e coreani: il primo font del file); un font Type 1 no, e al suo posto si usa Helvetica. Sans Serif, Serif e Monospace usano il font che il sistema mostra per ciascuno.</li>
 <li><b>Differenze rispetto a Windows:</b> la prima scelta di Visualizza &gt; Tema è <b>Come il sistema</b> (l'impostazione chiara o scura del desktop); la firma digitale usa il tuo certificato personale o un file .pfx/.p12 (non c'è l'archivio certificati di Windows); per stampare serve una stampante configurata nel sistema (CUPS); le finestre Apri e Salva sono quelle del desktop o quelle di Qt.</li>
 <li><b>Rimuovere:</b> togli la spunta all'opzione delle Preferenze indicata sopra, poi elimina l'AppImage. Per rimuovere anche impostazioni e file, elimina ~/.config/KanzonasPDF e ~/.local/share/KanzonasPDF.</li>
 </ul>
@@ -304,7 +304,7 @@ da qualsiasi cartella ma salva le impostazioni sul computer come la versione ins
 <li><b>Tasti:</b> dove questo manuale dice Ctrl, premi Comando (&#8984;), e dove dice Alt, premi Opzione (&#8997;): Ctrl+S è Comando-S, Ctrl+clic è Comando-clic, Alt+clic è Opzione-clic, Ctrl+rotellina è Comando con la rotellina del mouse. I menu, le descrizioni comando e la tabella Scorciatoie da tastiera di questo manuale mostrano i tasti del Mac. Informazioni, Preferenze (Comando-K) e <b>Esci</b> (Comando-Q, che chiude tutte le finestre chiedendo delle modifiche non salvate) si trovano nel menu KanzonasPDF, a sinistra di File. Sostituisci testo è Comando-Opzione-F (Comando-H nasconde l'app su un Mac). Per i tasti funzione (F1 questo manuale, F11 modalità CAD, F12 modalità notturna...) tieni premuto fn sulla maggior parte delle tastiere Mac; se macOS usa un tasto per sé, cambialo in Visualizza &gt; Scorciatoie da tastiera o in Impostazioni di Sistema &gt; Tastiera. Il tasto Elimina (&#9003;) elimina ciò che è selezionato.</li>
 <li><b>Aggiornare:</b> KanzonasPDF ti avvisa quando c'è una nuova versione (Guida &gt; Verifica aggiornamenti); su un Mac non si sostituisce da solo. <b>Scarica</b> apre la pagina della versione: scarica la nuova immagine disco, trascina KanzonasPDF su Applicazioni e scegli Sostituisci. Le impostazioni vengono mantenute. Se macOS blocca la nuova versione, consentila di nuovo con Apri comunque (vedi sopra). Ogni tanto una versione non ha il download per Mac (GitHub non aveva un Mac libero per crearla); KanzonasPDF su un Mac ti avvisa solo delle versioni che lo hanno, quindi aspetta la successiva.</li>
 <li><b>I tuoi file:</b> le impostazioni sono conservate in ~/Library/Preferences/com.kanzonaspdf.KanzonasPDF.plist; firme, immagini dei timbri, certificato e backup in ~/Library/Application Support/KanzonasPDF/KanzonasPDF (Preferenze &gt; Generale mostra entrambi i percorsi).</li>
-<li><b>Font:</b> Aggiungi testo e Modifica testo usano i font in /System/Library/Fonts, /Library/Fonts e nella tua ~/Library/Fonts: i font TrueType e OpenType e le raccolte TrueType (.ttc: il primo font del file) vengono incorporati; gli altri tipi (.dfont, Type 1) no, e al loro posto si usa Helvetica.</li>
+<li><b>Font:</b> Modifica testo usa i font in /System/Library/Fonts, /Library/Fonts e nella tua ~/Library/Fonts: i font TrueType e OpenType e le raccolte TrueType (.ttc: il primo font del file) vengono incorporati; gli altri tipi (.dfont, Type 1) no, e al loro posto si usa Helvetica.</li>
 <li><b>Differenze rispetto a Windows:</b> la prima scelta di Visualizza &gt; Tema è <b>Come il sistema</b> (l'aspetto Chiaro o Scuro del Mac); la firma digitale usa il tuo certificato personale o un file .pfx/.p12 (non c'è l'archivio certificati di Windows e il portachiavi di macOS non viene usato); la barra dei menu è sempre in alto sullo schermo, quindi Visualizza &gt; Mostra barra dei menu non è disponibile; non esiste una versione portatile.</li>
 <li><b>Rimuovere:</b> trascina KanzonasPDF da Applicazioni al Cestino. Per rimuovere anche impostazioni e file, elimina le due posizioni indicate sopra.</li>
 </ul>
@@ -389,7 +389,7 @@ compresi i collegamenti che AutoCAD scrive su un gruppo di tavole.</li>
 Strumenti), fai clic su un punto vuoto del foglio o trascinaci sopra un riquadro: nella finestra l'opzione <b>Scrivi
 questo testo sulla pagina</b> è selezionata, e il testo mostra l'indirizzo mentre lo digiti; se preferisci, digita
 invece parole tue ("Il nostro sito"). Il testo viene scritto nella pagina, in blu e sottolineato, con la dimensione di
-Aggiungi testo (o adattato al riquadro), e il collegamento copre esattamente quel testo. Trascina un riquadro su ciò
+Modifica testo per il testo nuovo (o adattato al riquadro), e il collegamento copre esattamente quel testo. Trascina un riquadro su ciò
 che è già nella pagina (un disegno, una scansione) per rendere cliccabile quell'area senza scrivere nulla.</li>
 <li><b>Modificare o rimuovere un collegamento:</b> fai clic destro su di esso &gt; <b>Modifica collegamento...</b>
 (dove porta, il suo aspetto e le parole che ha scritto) oppure <b>Rimuovi collegamento</b> (il collegamento e la sua
@@ -648,9 +648,8 @@ Timbro (freccia: Immagine, Legenda); in modalità CAD le loro scorciatoie di una
 Calibra metro a nastro), e sotto Aggancia agli oggetti, Aggancia alla griglia e Aggancia alla pagina come icone
 (come nella barra di stato di AutoCAD; passa il puntatore su un'icona per vederne il nome). <b>Modifica</b>: Cancella
 contenuto, Porta in primo piano (freccia: Porta avanti, Porta indietro, Porta in fondo), Allinea a sinistra (freccia:
-gli altri allineamenti, Distribuisci orizzontalmente e Distribuisci verticalmente), Modifica testo (freccia: Aggiungi
-testo): Modifica testo cambia le parole già presenti nella pagina, Aggiungi testo scrive nuovo testo nella
-pagina.</p>
+gli altri allineamenti, Distribuisci orizzontalmente e Distribuisci verticalmente), Modifica testo: cambia le
+parole già presenti nella pagina, e un clic su un punto vuoto scrive nuovo testo nella pagina.</p>
 <p><b>La riga di comando</b>, lungo il bordo inferiore della finestra in modalità CAD, funziona come quella di AutoCAD.
 Inizia semplicemente a digitare sopra il disegno (non serve fare prima clic nella riga) e premi
 <b>Invio</b> (Spazio digita solo uno spazio, come in "adatta alla pagina"):</p>
@@ -753,7 +752,7 @@ timbro specchiati continuano a leggersi nel verso giusto, e le caselle di testo 
 <li><b>Strumento Seleziona (V):</b> trascina sul testo per selezionarlo, anche attraverso lo spazio tra le
 pagine (resta evidenziato; vedi Copiare, tagliare e incollare più avanti). Il suo puntatore è la freccia, e il cursore
 di testo sopra il testo che un trascinamento seleziona (non nella modalità del mouse CAD, dove il puntatore resta la
-croce o la freccia: lì il cursore di testo compare solo con gli strumenti che lavorano sul testo, Modifica testo, Aggiungi testo,
+croce o la freccia: lì il cursore di testo compare solo con gli strumenti che lavorano sul testo, Modifica testo,
 Evidenzia e le altre annotazioni di testo, Oscura, e nella casella in cui scrivi). Fai clic su un'annotazione per selezionarla,
 poi trascinala per spostarla, trascina una maniglia quadrata per ridimensionarla o cambiane l'aspetto nel pannello
 Proprietà.
@@ -828,7 +827,7 @@ lo strumento Modifica oggetti, il testo, le immagini e le forme selezionati dell
 <li><b>Il testo della pagina</b> (strumento Modifica oggetti o Modifica testo): seleziona il testo (un clic) e usa <b>Copia</b> (Ctrl+C),
 <b>Taglia</b> (Ctrl+X) o <b>Duplica</b> (Ctrl+D), con i tasti, dal menu Modifica o dal menu
 contestuale. <b>Incolla</b> (Ctrl+V) lo scrive nella pagina dove si trova il mouse, su qualsiasi pagina o in un altro
-documento aperto, come fa Aggiungi testo: con il suo carattere (incorporato insieme al testo, così appare uguale anche se
+documento aperto, come il testo nuovo scritto con Modifica testo: con il suo carattere (incorporato insieme al testo, così appare uguale anche se
 l'altro documento non lo ha), la dimensione, il colore, il grassetto, il corsivo, il sottolineato e il barrato, la
 larghezza a cui va a capo e le sue interruzioni di riga. Ogni parte incollata diventa poi un unico blocco per Modifica testo (vedi
 <b>Modifica il testo che hai aggiunto</b>). Gli altri programmi ricevono solo le parole. Viene copiato anche il testo del PDF
@@ -850,7 +849,8 @@ selezionate insieme. Gli altri programmi ricevono un'immagine di ciò che è sta
 disegno grande, che richiederebbe troppo tempo). Ctrl+Z annulla un incollaggio o un taglio in un solo passaggio.</li>
 <li><b>Immagini e testo da altri programmi:</b> Incolla mette un'immagine copiata (ad esempio una schermata)
 come annotazione immagine, o il testo copiato come casella di testo, dove si trova il mouse. Con lo strumento Modifica
-oggetti, il testo copiato va invece nella pagina stessa, con il carattere, la dimensione e il colore di Aggiungi testo.</li>
+oggetti, il testo copiato va invece nella pagina stessa, con il carattere, la dimensione e il colore di Modifica testo per il
+testo nuovo.</li>
 <li><b>Colori del disegno e del testo propri della pagina</b> (strumento Modifica oggetti, o la
 selezione della modalità del mouse CAD): seleziona forme o testo, fai clic con il tasto destro e
 scegli <b>Colore linea...</b> (il contorno delle forme selezionate), <b>Colore riempimento...</b>
@@ -884,7 +884,7 @@ Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</li>
 è un commento (un'annotazione): chiunque può spostarla, modificarla o eliminarla in qualsiasi visualizzatore PDF finché non viene
 appiattita. Il suo carattere può essere Helvetica, Times o Courier (Proprietà > Carattere): sono i caratteri che
 ogni visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Per scrivere testo che fa parte
-della pagina, usa <b>Aggiungi testo</b> (più avanti).</li>
+della pagina, fai clic su un punto vuoto con <b>Modifica testo</b> (più avanti).</li>
 <li><b>Richiamo</b> (K): premi sul punto che vuoi indicare e trascina fino a dove va il testo.</li>
 <li><b>Più linee guida su un richiamo</b> (come Add Leader di Bluebeam): seleziona il richiamo, fai clic destro dove
 deve puntare un'altra linea guida e scegli <b>Aggiungi linea guida</b> (con clic destro sul suo riquadro, la nuova linea
@@ -896,10 +896,16 @@ uno che ridisegna il richiamo dalle sue impostazioni mostra solo la prima.</li>
 <li><b>Le caselle di testo e i richiami si adattano al testo:</b> il riquadro mantiene la larghezza ed è alto
 quanto il suo testo, che va a capo al suo interno, quando lo crei, quando cambi il testo o la dimensione del
 carattere e quando trascini un suo lato per allargarlo o restringerlo. Trascina il bordo superiore o inferiore
-(o un angolo) per dargli un'altezza tua: da quel momento mantiene quel riquadro. <b>Adatta al testo</b> (clic
-destro) lo rende di nuovo alto quanto il suo testo, e fa sì che uno creato prima di questa versione, o con un
-altro programma, segua il suo testo da allora in poi. È la casella <b>Adatta il riquadro al testo</b> in
-Proprietà, parte dello stile dello strumento (Imposta come predefinito la conserva), attiva all'inizio.</li>
+(o un angolo) per dargli un'altezza tua: da quel momento mantiene quel riquadro. <b>Adatta riquadro al testo</b>
+(clic destro) allarga o restringe il riquadro attorno al testo: alto quanto il testo e stretto quanto la sua riga
+più lunga (le righe vanno a capo dove andavano), e fa sì che uno creato prima di questa versione, o con un altro
+programma, segua il suo testo da allora in poi. <b>Adatta testo al riquadro</b> (clic destro) fa il contrario: il
+riquadro resta com'è e il testo diventa grande quanto ci sta (la dimensione del carattere, al decimo di punto). È
+la casella <b>Adatta il riquadro al testo</b> in Proprietà, parte dello stile dello strumento (Imposta come
+predefinito la conserva), attiva all'inizio.</li>
+<li><b>Modificare il testo di una casella di testo o di un richiamo:</b> doppio clic con Seleziona, oppure un clic
+con lo strumento Casella di testo o Richiamo (che resta scelto dopo averne disegnato uno; trascinarlo lo
+sposta): il testo si apre per cambiarlo, e un riquadro adattato al testo lo segue.</li>
 <li><b>Punto numerato</b> (B): ogni clic mette un punto con il numero successivo (1, 2, 3...), per
 segnare punti in ordine, ad esempio quote su una pianta (per contare elementi per gruppo, con i
 totali, usa Conteggio, più avanti). Mentre li metti, Proprietà mostra le impostazioni dello
@@ -919,7 +925,7 @@ ruotate il numero e il testo restano dritti.</li>
 <li><b>Nome dell'autore:</b> Modifica &gt; Nome dell'autore delle annotazioni. Viene registrato sulle tue annotazioni e
 stampato sui timbri.</li>
 <li><b>Controllo ortografico</b> (menu Modifica, attivo all'inizio): mentre scrivi un commento, una casella di testo, un
-campo modulo su più righe, o con Modifica testo e Aggiungi testo, le parole errate ricevono una sottolineatura rossa
+campo modulo su più righe, o con Modifica testo, le parole errate ricevono una sottolineatura rossa
 ondulata (inglese americano). Fai clic con il tasto destro su una di esse per le correzioni, o scegli <b>Aggiungi al
 dizionario</b> per non segnalarla più (le tue parole vengono ricordate). Se il clic cade appena
 accanto alla parola, le correzioni riguardano la parola in cui si trova il cursore di testo. Le abbreviazioni in maiuscolo
@@ -1116,7 +1122,7 @@ strumenti della scheda Annotazioni, timbri, misure) stanno <b>sopra la pagina</b
 spostare, nascondere, eliminare, mettere su livelli o appiattire, e la pagina sotto resta
 com'era; gli altri lettori PDF le elencano come commenti.</li>
 <li><b>Il contenuto della pagina</b> è la pagina stessa: il suo testo, le sue linee e le sue
-immagini. <b>Modifica testo</b>, <b>Aggiungi testo</b>, <b>Modifica oggetti</b>, lo strumento
+immagini. <b>Modifica testo</b> (anche il testo nuovo), <b>Modifica oggetti</b>, lo strumento
 <b>Immagine</b>, <b>Cancella contenuto</b> e gli strumenti della scheda <b>Disegno</b> lo cambiano. Ciò che scrivono fa parte della pagina:
 ogni lettore lo mostra e lo stampa, e non si può nascondere né togliere come un'annotazione.</li>
 <li><b>Come capirlo:</b> il pannello Proprietà mostra un'etichetta sopra il titolo,
@@ -1139,7 +1145,7 @@ modalità CAD) e Proprietà mostra il suo <b>Font</b>, la <b>Dimensione caratter
 modifica va a tutto: il testo viene riscritto nella pagina dov'è, ogni parola mantiene il resto
 del suo stile, in un solo passaggio che Annulla annulla, e resta selezionato. Una nuova
 dimensione o un nuovo font rimandano a capo un paragrafo di più righe alla sua larghezza, come
-Modifica testo; una sola riga (un'etichetta), il testo di lato e i blocchi di Aggiungi testo
+Modifica testo; una sola riga (un'etichetta), il testo di lato e i blocchi di testo che hai aggiunto
 vengono riscritti dove sono, con le righe allontanate (o avvicinate) quanto cresce (o cala) la
 dimensione. Il testo inclinato di un angolo che non è un quarto di giro (una filigrana in
 diagonale) non ha sottolineatura, barrato né sfondo. Per cambiare singole parole, modifica il
@@ -1400,8 +1406,8 @@ aree piene, linee di un disegno CAD) che fanno parte della pagina stessa, non su
 CAD prende anche le annotazioni disegnate sul disegno: vedi Modalità CAD). Punta un oggetto
 per vederne il contorno; fai clic per selezionarlo. Le linee vengono prese entro pochi pixel; una forma piena
 viene presa in qualsiasi punto al suo interno.</li>
-<li><b>Testo:</b> il testo della pagina (quello scritto da Aggiungi testo e il testo del PDF) viene selezionato un
-paragrafo alla volta: fai clic su una parola per selezionarne il paragrafo, e tutto ciò che Aggiungi testo ha scritto in una
+<li><b>Testo:</b> il testo della pagina (il testo che hai aggiunto e il testo del PDF) viene selezionato un
+paragrafo alla volta: fai clic su una parola per selezionarne il paragrafo, e tutto ciò che hai aggiunto in una
 volta viene selezionato insieme. Un riquadro di selezione prende il testo solo quando non contiene immagini o forme
 (così un riquadro attorno a un dettaglio del disegno ne seleziona le linee, non le etichette); Ctrl+clic aggiunge testo
 a una selezione. Nella modalità mouse <b>CAD</b>, invece, la selezione funziona come in AutoCAD: una finestra
@@ -1487,13 +1493,17 @@ richiede un attimo mentre la pagina viene letta.</li>
 
 <h2 id="edittext">Modificare il testo del PDF</h2>
 <ul>
-<li>Strumento <b>Aggiungi testo</b> (Shift+T; scheda Home accanto a Modifica testo, menu Strumenti): fai clic nel punto
-in cui va il testo e scrivi (Invio termina, Shift+Invio inizia una nuova riga). Il testo viene scritto nella pagina
-stessa, come Aggiungi testo di Acrobat: i visualizzatori PDF non possono cambiarlo, e Modifica testo lo cambia in seguito.
-Scegli il font (qualsiasi font installato, più Grassetto e Corsivo), la dimensione e il colore in Proprietà. Anche la
+<li><b>Testo nuovo</b> (lo strumento <b>Modifica testo</b>, Ctrl+E, scheda Home: un solo strumento cambia il testo
+della pagina e ne aggiunge di nuovo, quindi non c'è da passare da uno strumento all'altro): <b>fai clic su un punto
+vuoto</b> e scrivi (Invio termina, Shift+Invio inizia una nuova riga; anche un clic altrove termina). Il testo viene
+scritto nella pagina stessa, come Aggiungi testo di Acrobat: i visualizzatori PDF non possono cambiarlo, e Modifica testo
+lo cambia in seguito. Quando c'è del testo selezionato, un clic su un punto vuoto annulla solo la selezione; fai di
+nuovo clic per scrivere lì. Con Modifica testo scelto e nessun testo aperto, Proprietà mostra <b>Testo nuovo</b>:
+scegli lì il font (qualsiasi font installato, più Grassetto e Corsivo), la dimensione e il colore. Anche la
 <b>Dimensione carattere</b> e il <b>Carattere</b> si possono cambiare mentre scrivi: cambiano le parole selezionate
 nella casella, o tutte quando nessuna è selezionata, e si vedono subito; il testo successivo riparte con il carattere e
-la dimensione propri dello strumento.
+la dimensione di Testo nuovo. (Prima era uno strumento a sé,
+Aggiungi testo, Shift+T.)
 I pulsanti di stile sopra la casella applicano lo stile a singole parole, come in Modifica testo (vedi <b>Grassetto, corsivo,
 sottolineato e colore per singole parole</b> più avanti). La casella è larga quanto il testo che scrivi,
 e si allarga e si restringe con esso, ed è trasparente: le linee, il testo e le annotazioni della pagina sotto di essa si
@@ -1504,21 +1514,22 @@ Modifica oggetti si sposta come il suo contorno e resta al suo posto finché non
 più stretta: le parole vanno a capo alla sua larghezza. Nel file vengono salvate solo le lettere
 usate.
 <br><b>Testo piccolo con lo zoom ridotto</b> (una tavola vista per intero): il testo che a quello zoom sarebbe troppo piccolo
-da leggere, con Aggiungi testo o Modifica testo, si scrive ingrandito in una casella appena sotto la sua
+da leggere, nuovo o modificato, si scrive ingrandito in una casella appena sotto la sua
 posizione, e un'anteprima nella dimensione reale, con un sottile contorno tratteggiato, mostra esattamente dove va.
-Trascina la casella per spostare il testo; l'anteprima la segue. Ciò che scrive Aggiungi testo viene ricordato come un unico blocco: Modifica testo lo riapre tutto (vedi
+Trascina la casella per spostare il testo; l'anteprima la segue. Il testo nuovo viene ricordato come un unico blocco: Modifica testo lo riapre tutto (vedi
 <b>Modifica il testo che hai aggiunto</b> più avanti).</li>
 <li><b>Seleziona, sposta e copia il testo con Modifica testo</b> (come le caselle di testo di PowerPoint): un
-<b>clic</b> sul testo lo seleziona come un unico pezzo, il suo paragrafo o tutto ciò che Aggiungi testo ha scritto in una
+<b>clic</b> sul testo lo seleziona come un unico pezzo, il suo paragrafo o tutto ciò che hai aggiunto in una
 volta, con un contorno intorno, e Proprietà mostra il suo carattere, la dimensione e lo stile (cambiati lì, cambiano il
 testo selezionato). <b>Premi sul testo e trascina</b> per spostarlo: il testo stesso segue il puntatore e il suo punto di
 partenza resta vuoto. <b>Copia</b> (Ctrl+C), <b>Taglia</b> (Ctrl+X), <b>Incolla</b> (Ctrl+V, dove si trova il mouse),
 <b>Duplica</b> (Ctrl+D) ed <b>Elimina</b> funzionano su di esso come con Modifica oggetti (vedi Copia, taglia e incolla),
 anche dal menu del pulsante destro. Ctrl+clic aggiunge testo alla selezione, un riquadro trascinato da uno spazio vuoto
-seleziona il testo al suo interno, ed Esc o un clic su uno spazio vuoto la annulla. Un <b>doppio clic</b> apre il testo
+seleziona il testo al suo interno, ed Esc o un clic su uno spazio vuoto la annulla (senza nulla di selezionato, un clic lì scrive
+nuovo testo, sopra). Un <b>doppio clic</b> apre il testo
 per scriverci (vedi sotto); pulsante destro &gt; <b>Modifica testo</b> fa lo stesso.</li>
-<li><b>Modifica il testo che hai aggiunto:</b> con lo strumento Modifica testo, fai doppio clic su una riga qualsiasi di testo scritto con
-Aggiungi testo (o incollato con Modifica oggetti): si apre tutto, in una casella larga quanto la misura a cui vanno a capo
+<li><b>Modifica il testo che hai aggiunto:</b> con lo strumento Modifica testo, fai doppio clic su una riga qualsiasi di testo che hai
+aggiunto (o incollato con Modifica oggetti): si apre tutto, in una casella larga quanto la misura a cui vanno a capo
 le sue parole (larga quanto le sue righe se non andavano a capo), con le sue interruzioni di riga (Shift+Invio) e ogni
 parola con il proprio stile, e il cursore sulla parola su cui hai fatto clic. Premi Invio e viene riscritto come
 un unico blocco dal punto in cui iniziava, a capo alla stessa larghezza: modificarlo più volte, salvare
@@ -1532,11 +1543,11 @@ mostra lo stile del testo nel punto del cursore (oppure fai un solo clic, e Prop
 <b>Corsivo</b> e la modifica si applica alle parole selezionate nella casella (che restano selezionate), oppure a
 tutto il testo quando non c'è nulla di selezionato; premi Invio, che tu abbia cambiato il testo o no. Un font
 scelto lì si applica a tutta la riga. La scelta vale solo per quella riga: la riga successiva che
-apri riprende il proprio font e la propria dimensione (Mantieni il carattere della riga / Mantieni la dimensione della riga). Un font o
-una dimensione scelti prima di aprire una riga si applicano a quella riga.</li>
+apri riprende il proprio font e la propria dimensione (Mantieni il carattere della riga / Mantieni la dimensione della riga). (Scelti prima
+di aprire una riga, un font o una dimensione sono quelli di Testo nuovo, per il testo che aggiungi.)</li>
 <li><b>Elimina testo:</b> con lo strumento Modifica testo, fai clic sul testo e premi Canc (o pulsante destro &gt; <b>Elimina</b>), oppure
 selezionalo con lo strumento Modifica oggetti e premi Canc (vedi sotto). Sparisce l'intero paragrafo, tutte
-le righe che Aggiungi testo ha scritto in una volta; immagini e linee sotto di esso restano. Ctrl+Z lo ripristina.</li>
+le righe che hai aggiunto in una volta; immagini e linee sotto di esso restano. Ctrl+Z lo ripristina.</li>
 <li><b>Modifica un paragrafo:</b> con lo strumento Modifica testo (Ctrl+E), il contorno tratteggiato sotto il
 puntatore mostra cosa modifica un doppio clic: un intero paragrafo o una sola riga (tieni premuto Alt per una riga).
 Fai doppio clic in un punto qualsiasi di un paragrafo: l'intero paragrafo si apre in una casella della sua larghezza con il cursore sulla parola su cui hai fatto clic, e mentre
@@ -1553,7 +1564,7 @@ fondo della pagina, la barra di stato lo segnala (Ctrl+Z lo annulla). Ogni parol
 durante la modifica e il ritorno a capo: font, dimensione, grassetto, corsivo, colore, sottolineatura e
 barrato. La casella li mostra come nella pagina.</li>
 <li><b>Grassetto, corsivo, sottolineato e colore per singole parole:</b> durante la modifica (un paragrafo, una
-riga o nuovo testo con Aggiungi testo), seleziona le parole e usa i pulsanti sopra la casella:
+riga o nuovo testo), seleziona le parole e usa i pulsanti sopra la casella:
 <b>Grassetto</b> (Ctrl+B), <b>Corsivo</b> (Ctrl+I), <b>Sottolinea</b> (Ctrl+U),
 <b>Barrato</b>, <b>Colore testo</b>, <b>Sfondo del testo</b> (ab: le parole evidenziate nella pagina stessa,
 vedi <a href="#kinds">Annotazione o contenuto della pagina</a>) e <b>Testo più grande</b> (Ctrl+]) / <b>Testo più
@@ -1561,7 +1572,7 @@ piccolo</b> (Ctrl+[), un punto alla volta (una riga con parole più grandi scend
 così non si sovrappongono alla riga sopra). Premi di nuovo un pulsante per togliere lo stile; uno stile che hanno tutte
 le parole selezionate appare premuto. Senza nulla di selezionato, il pulsante imposta lo stile di ciò che
 scrivi dopo. <b>Grassetto</b>, <b>Corsivo</b>, <b>Sottolinea</b>, <b>Barrato</b>, <b>Dimensione carattere</b>,
-<b>Colore testo</b> e <b>Sfondo del testo</b> (e, con Aggiungi testo, il <b>Carattere</b>) in Proprietà fanno lo stesso mentre la casella è aperta: cambiano le parole selezionate, che restano
+<b>Colore testo</b> e <b>Sfondo del testo</b> (e, per il testo nuovo, il <b>Carattere</b>) in Proprietà fanno lo stesso mentre la casella è aperta: cambiano le parole selezionate, che restano
 selezionate, o tutto il testo della casella quando non c'è nulla di selezionato, e Proprietà mostra lo stile
 delle parole selezionate. Non cambiano le impostazioni dello strumento per il testo successivo. Il testo scritto accanto a una parola prende
 lo stile di quella parola; il testo scritto in una casella vuota prende lo stile principale del paragrafo.
@@ -2509,7 +2520,7 @@ PDF con i font incorporati.</li>
 fallo quando Verifica accessibilità non trova più nulla (altrimenti ti avvisa).</li>
 </ul>
 <p><b>Modificare un documento con tag.</b> Ogni modifica mantiene i tag allineati alle pagine,
-nello stesso passo di Ctrl+Z: il testo scritto con Aggiungi testo, incollato o riscritto con
+nello stesso passo di Ctrl+Z: il testo aggiunto, incollato o riscritto con
 Modifica testo riceve un tag (un paragrafo, nell'ordine di lettura corrispondente al punto in cui
 compare sulla pagina; un titolo, una voce di elenco o una cella di tabella riscritti restano ciò che
 erano); un'immagine spostata con Modifica oggetti o in modalità CAD, anche su un'altra pagina,
@@ -2727,14 +2738,13 @@ velocità dello Scorrimento automatico.</li>
 <tr><th>Tasto</th><th>Azione</th></tr>
 <tr><td>V / H</td><td>Seleziona / Mano</td></tr>
 <tr><td>Barra spaziatrice (tenuta premuta) e trascina</td><td>Sposta la pagina, con qualsiasi strumento</td></tr>
-<tr><td>Ctrl+E</td><td>Modifica testo (clic: seleziona il paragrafo; doppio clic: modificalo; Alt+doppio clic: una riga)</td></tr>
+<tr><td>Ctrl+E</td><td>Modifica testo (clic: seleziona il paragrafo; doppio clic: modificalo; Alt+doppio clic: una riga; clic su un punto vuoto: testo nuovo)</td></tr>
 <tr><td>Ctrl+B / Ctrl+I / Ctrl+U (durante la modifica del testo)</td><td>Grassetto / Corsivo / Sottolineato per le parole selezionate</td></tr>
 <tr><td>Ctrl+] / Ctrl+[ (durante la modifica del testo)</td><td>Testo più grande / più piccolo (le parole selezionate, un punto alla volta)</td></tr>
 <tr><td>Ctrl+B (fuori dalla modifica del testo)</td><td>Aggiungi segnalibro alla vista corrente</td></tr>
 <tr><td>Ctrl+P</td><td>Stampa (con anteprima)</td></tr>
 <tr><td>Ctrl+N</td><td>Nuovo PDF (pagina vuota)</td></tr>
 <tr><td>Ctrl+W (o Ctrl+F4)</td><td>Chiudi scheda (chiede prima se ci sono modifiche non salvate)</td></tr>
-<tr><td>Shift+T</td><td>Aggiungi testo (scritto nella pagina)</td></tr>
 <tr><td>Ctrl+K</td><td>Preferenze</td></tr>
 <tr><td>Ctrl+;</td><td>Data (la data di oggi dove fai clic)</td></tr>
 <tr><td>Shift+O</td><td>Modifica oggetti (le immagini e le forme della pagina stessa)</td></tr>

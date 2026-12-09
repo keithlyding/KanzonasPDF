@@ -30,6 +30,54 @@ see the English.
 - Una cattura incolla esattamente ciò che ha preso: le linee restano linee, il testo resta testo (incluso il testo ricercabile di una scansione) e le immagini restano immagini.
 - Catturare un'area con catture incollate in precedenza non fa più crescere il file o il disegno a ogni giro.
 
+## 1.17.29
+
+**New**
+- Ctrl+Shift+Z redoes too, as well as Ctrl+Y.
+
+## 1.17.29 (es)
+
+**Novedades**
+- Ctrl+Shift+Z también rehace, además de Ctrl+Y.
+
+## 1.17.29 (it)
+
+**Novità**
+- Anche Ctrl+Shift+Z ripete, oltre a Ctrl+Y.
+
+## 1.17.28
+
+**New**
+- One tool for the page's text: with Edit text (Ctrl+E), click an empty spot to type new text there; click text to select it, double-click to edit it. Add text and its Shift+T are gone. With Edit text picked, Properties shows the font, size and color for new text.
+- Text boxes and callouts: right-click > Fit text to box makes the text as large as fits in the box.
+
+**Fixed**
+- Fit box to text (right-click, before: Fit to text) now makes the box as narrow as its longest line, not only as tall as its text.
+- With the Text box or Callout tool still picked, a click on a text box opens its text to edit; before, a double-click made a second box over it.
+- A color picked in the color window's big field (not a swatch) now takes when the color was black; before, it stayed black.
+
+## 1.17.28 (es)
+
+**Novedades**
+- Una sola herramienta para el texto de la página: con Editar texto (Ctrl+E), haga clic en un lugar vacío para escribir texto nuevo allí; clic en un texto para seleccionarlo, doble clic para editarlo. Agregar texto y su Shift+T ya no están. Con Editar texto elegida, Propiedades muestra la fuente, el tamaño y el color del texto nuevo.
+- Cuadros de texto y llamadas: botón derecho > Ajustar texto al cuadro hace el texto tan grande como quepa en el cuadro.
+
+**Correcciones**
+- Ajustar cuadro al texto (botón derecho, antes: Ajustar al texto) ahora hace el cuadro tan angosto como su línea más larga, no solo tan alto como su texto.
+- Con la herramienta Cuadro de texto o Llamada todavía elegida, un clic en un cuadro de texto abre su texto para editarlo; antes, un doble clic creaba un segundo cuadro encima.
+- Un color elegido en el campo grande de la ventana de colores (no una muestra) ahora se aplica cuando el color era negro; antes seguía negro.
+
+## 1.17.28 (it)
+
+**Novità**
+- Un solo strumento per il testo della pagina: con Modifica testo (Ctrl+E), fai clic in un punto vuoto per scrivere lì un testo nuovo; clic su un testo per selezionarlo, doppio clic per modificarlo. Aggiungi testo e il suo Shift+T non ci sono più. Con Modifica testo scelto, Proprietà mostra il carattere, la dimensione e il colore del testo nuovo.
+- Caselle di testo e richiami: clic destro > Adatta testo al riquadro rende il testo grande quanto ci sta nel riquadro.
+
+**Correzioni**
+- Adatta riquadro al testo (clic destro, prima: Adatta al testo) ora rende il riquadro stretto quanto la sua riga più lunga, non solo alto quanto il testo.
+- Con lo strumento Casella di testo o Richiamo ancora scelto, un clic su una casella di testo apre il suo testo per modificarlo; prima, un doppio clic creava una seconda casella sopra.
+- Un colore scelto nel campo grande della finestra dei colori (non un campione) ora si applica quando il colore era nero; prima restava nero.
+
 ## 1.17.27
 
 **Fixed**
