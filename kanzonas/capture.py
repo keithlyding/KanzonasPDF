@@ -268,14 +268,8 @@ def _drop_hidden(doc, keep):
         hidden = shrink.hidden_forms(doc, keep)
     except Exception:
         return False    # (a drawing this can't follow: left as it is)
-    done = False
-    for x in hidden:
-        if doc.xref_get_key(x, "KZCapture")[0] != "null":
-            continue
-        doc.update_object(x, "<< /Type /XObject /Subtype /Form /BBox [0 0 0 0] >>")
-        doc.update_stream(x, b"")
-        done = True
-    return done
+    return shrink.empty_forms(doc, [x for x in hidden
+                                    if doc.xref_get_key(x, "KZCapture")[0] == "null"]) > 0
 
 
 def _finish_cut(data, box, plan, parts):

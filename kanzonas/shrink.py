@@ -380,9 +380,9 @@ def _only_followed(doc, walk, xrefs):
 
 
 def hidden_forms(doc, area):
-    """The drawing groups (forms) of a one-page document that don't show in area (a rect in
-    its page's coordinates) wherever they're drawn: Capture area empties them, so a capture
-    of a spot doesn't carry every earlier paste on the page."""
+    """The drawing groups (forms) that show nowhere they're drawn, or with area (a rect in a
+    one-page document's page coordinates) nowhere in it: Capture area empties them, so a
+    capture of a spot doesn't carry every earlier paste on the page."""
     pictures = {x: None for x in range(1, doc.xref_length())
                 if doc.xref_get_key(x, "Subtype")[1] == "/Image"}
     walk = _Walk(doc, pictures)
@@ -406,14 +406,27 @@ def visible_parts(doc, wanted, area=None):
     return {x: part for x, part in walk.parts.items() if x in keep}
 
 
+def empty_forms(doc, xrefs):
+    """Make the drawing groups xrefs draw nothing (what they held goes at the next save).
+    Returns how many were emptied."""
+    for x in xrefs:
+        doc.update_object(x, "<< /Type /XObject /Subtype /Form /BBox [0 0 0 0] >>")
+        doc.update_stream(x, b"")
+    return len(xrefs)
+
+
 def cut_hidden(doc):
-    """Cut each picture down to the part of it that can show (its pixels copied exactly).
-    Returns how many pictures were cut."""
+    """Empty the drawing groups that show nowhere, and cut each picture down to the part of
+    it that can show (its pixels copied exactly). Returns how many groups were emptied and
+    pictures cut."""
+    try:
+        cut = empty_forms(doc, hidden_forms(doc, None))
+    except Exception:
+        cut = 0     # (a drawing this can't follow: its groups left as they are)
     wanted = _candidates(doc)
     if not wanted:
-        return 0
+        return cut
     parts = visible_parts(doc, wanted)
-    cut = 0
     for x, (w, h, n) in wanted.items():
         try:
             if x in parts and _cut_one(doc, x, parts[x], w, h, n):
