@@ -230,6 +230,17 @@ The owner sets this list; nothing below is promised until it's here.
   - **Auto-numbered captions under pictures** (the owner: "Auto numbered captions under pics
     would be better than just numbered captions"): Figure 1, 2... renumbered when pictures are
     added, deleted or moved, as in Word.
+  - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
+    the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page.
+  - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
+    PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
+    of the page, not a picture of it).
+  - **A floating toolbar in Full screen** (the owner: "I like the floating toolbar option"):
+    pen, highlighter, laser, eraser, next and previous, fading when the mouse is still, with a
+    list to choose its tools.
+  - **A hint between Select and Edit objects** (the owner: "I like the hint idea as a first
+    step for edit vs select"): clicking the page's own content with Select, or a markup with
+    Edit objects, says which tool picks it.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against

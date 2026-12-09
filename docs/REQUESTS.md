@@ -9,32 +9,21 @@ An engineer who works with math and presentations, writing in Persian and Arabic
 went through the list on 9 Dec 2026: Arabic and Persian in Edit text (with the capture that
 couldn't be edited), the laser trail and disappearing pen, a custom ribbon tab, auto-hide
 ribbon, zoom to content, reading modes, icons from symbol fonts and auto-numbered captions
-moved to docs/ROADMAP.md. Still here, with where they stand:
+moved to docs/ROADMAP.md, and on a second pass the same day pages of any size, the PDF as a
+drawing, the floating toolbar in Full screen and the Select/Edit objects hint. Not to be done
+(the owner, 9 Dec 2026): LaTeX math ("I don't want to do math. I think that's getting outside
+the bounds") and editing a letter's outline (it strays toward Inkscape or Illustrator). Still
+here, with where they stand:
 
 1. **Presentations, as an alternative to LaTeX Beamer:** a ribbon tab for templates and themes,
    new pages from a template, and "better links between pages and areas" (not clear what
    beyond the Links tool: ask him). The owner is open to it without straying from what the app
    does well. Xournal++-style layers (a page style layer and a content layer) are the template
-   part of this: a master slide.
-2. **Pages of any size for New PDF** (16:9 for slides): New PDF offers a fixed list (Letter to
-   A0, portrait or landscape); a Custom size and a Slide 16:9 preset would be small.
-3. **Choose the tools shown in Full screen**: the owner likes it, not sure how. A small
-   floating toolbar in Full screen (pen, highlighter, laser, eraser, next and previous) that
-   fades when the mouse is still, with a list to choose its tools.
-4. **Insert a PDF as a drawing on a page:** the Image tool already takes SVG (as lines, shapes
-   and text); a PDF goes in only as whole pages (Insert pages from file). A PDF page through
-   the Image tool would use SVG's path.
-5. **LaTeX math** (and text and math mixed in a text box): may stray from the app; it needs a
-   LaTeX renderer. They pointed to their own PySide6 work: https://github.com/MrWorldAr/QTexVG
-6. **Clearer split between Select and Edit objects:** Select picks markups (on the page),
-   Edit objects the page's own text, lines and pictures (inserted and pasted ones too). A hint
-   when something is clicked with the other tool would help.
-7. **Finer control in Edit objects** (each character; a letter's outline edited as in Foxit):
-   outline editing strays toward Inkscape or Illustrator.
-8. **Area highlight:** a rectangle with no border and a see-through fill (its Fill opacity)
+   part of this: a master slide. Links: the owner is asking him what he means (9 Dec 2026).
+2. **Area highlight:** a rectangle with no border and a see-through fill (its Fill opacity)
    does most of it; Foxit's blends like a marker (multiply), so black text stays black. A
    preset would be small.
-9. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
+3. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
     and the translations.
 
 Already in the app: Crop pages, Full screen, the laser pointer in presentation mode (L), SVG
