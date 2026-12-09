@@ -880,7 +880,8 @@ es un comentario (una marca): cualquiera puede moverlo, editarlo o eliminarlo en
 acopla. Su fuente puede ser Helvetica, Times o Courier (Propiedades > Fuente): son las fuentes que
 tiene todo visor de PDF, así que el comentario se ve igual en todas partes. Las letras que esas fuentes no tienen
 (chino, japonés, coreano, árabe, griego, ruso...) se toman de fuentes incluidas en la aplicación, todos sus
-caracteres. Para escribir texto que forme parte de
+caracteres. Cada párrafo toma su dirección de su propio texto: uno en árabe, persa o hebreo se lee
+de derecha a izquierda y se alinea a la derecha. Para escribir texto que forme parte de
 la página, haga clic en un lugar vacío con <b>Editar texto</b> (más abajo).</li>
 <li><b>Llamada</b> (K): presione en el punto que señala y arrastre hasta donde va el texto.</li>
 <li><b>Más líneas guía en una llamada</b> (como Add Leader de Bluebeam): seleccione la llamada, haga clic con el
@@ -1626,10 +1627,15 @@ espacio estrecho invisible...), se prueba una fuente instalada más amplia como 
 invisible). Las casillas y viñetas de un documento de Word en Wingdings siguen siendo lo que son: se escriben en
 Wingdings si está instalada, o como el mismo símbolo en otra fuente (&#10065; para su casilla), nunca como la letra
 con que Word las guarda (una "q"). Los caracteres que no se pueden escribir de ninguna manera, como los emojis, se indican en un mensaje, y
-no se cambia nada. El texto que se escribe de derecha a izquierda (hebreo, árabe) todavía no
-se puede editar, mover ni añadir (saldría en el orden equivocado): un mensaje lo dice, y no se
-cambia nada. Una línea de una
+no se cambia nada. Una línea de una
 página que todavía tiene marcas de censura sin aplicar no se puede editar hasta que las aplique o las quite.</li>
+<li><b>Árabe, persa, urdu y hebreo</b> (texto que se escribe de derecha a izquierda) se editan,
+mueven y añaden como cualquier otro texto: las letras se unen como las une el idioma, y cada
+párrafo toma su dirección de su primera letra que la tiene. Un párrafo en persa se lee de derecha a
+izquierda y se alinea a la derecha; uno en inglés con algunas palabras en árabe se lee de izquierda
+a derecha, con las palabras árabes en su propio orden. Para cambiar la dirección de un párrafo, haga
+clic derecho en él mientras edita y marque o desmarque <b>De derecha a izquierda</b> (el menú lo
+muestra solo para texto con esas letras). Ese texto se copia y Buscar lo encuentra tal como lo escribió.</li>
 <li><b>Páginas escaneadas</b> (una imagen del papel con texto reconocido encima, del OCR de su
 escáner o de Reconocer texto): Editar texto, Buscar y reemplazar y mover una línea también cambian la
 imagen. Las palabras antiguas se cubren con el color del papel, y el texto nuevo se escribe

@@ -23,6 +23,7 @@ import html
 import io
 import re
 import unicodedata
+from typing import NamedTuple, Optional
 
 import pymupdf
 
@@ -210,63 +211,165 @@ def _css_color(c):
     return "#%06x" % (int(c) & 0xFFFFFF)
 
 
-_ZW_SIZE = 0.25         # (a size nothing else is written in: _mark_non_joiners finds it)
+# the marks written as a no-break space too small to see, each in a size nothing else is
+# written in (_mark_invisibles finds them again and says what they are)
+_MARK_SIZES = {ZWNJ: 0.25, RLM: 0.26, LRM: 0.27}
 
 
-def _html(text, style):
-    """A run of text for the layout, in a span of style. A zero-width non-joiner (between
-    the parts of a Persian word) is written as a no-break space too small to see, in a span
-    of its own: the span break keeps the letters on each side from joining, as it should.
-    (MuPDF's layout writes a non-joiner itself as wide as a space, and reorders the words
-        around it as if it ended a sentence: a word after a Persian word with one came out between
-    that word's parts.)"""
+def _tiny(style, mark):
+    size = "font-size: %gpx" % _MARK_SIZES[mark]
+    return '<span style="%s">\u00a0</span>' % ("%s; %s" % (style, size) if style else size)
+
+
+def _html(text, style, first=False):
+    """A run of text for the layout, in a span of style; first: the run starts its row.
+    A zero-width non-joiner (between the parts of a Persian word) is written as a no-break
+    space too small to see, in a span of its own: the span break keeps the letters on each
+    side from joining, as it should. (MuPDF's layout writes a non-joiner itself as wide as
+    a space, and reorders the words around it as if it ended a sentence: a word after a
+    Persian word with one came out between that word's parts.) An RLM or LRM starting the
+    row (Edit text's Right to left, said otherwise than its letters say) is written the same
+    way, so it's read back with the text."""
+    lead = ""
+    if first and text[:1] in (RLM, LRM):
+        lead, text = _tiny(style, text[0]), text[1:]
     out = html.escape(text).replace(
-        ZWNJ, '</span><span style="%s; font-size: %gpx">\u00a0</span><span style="%s">'
-        % (style, _ZW_SIZE, style))
-    return '<span style="%s">%s</span>' % (style, out)
+        ZWNJ, '</span>%s<span style="%s">' % (_tiny(style, ZWNJ), style))
+    return '%s<span style="%s">%s</span>' % (lead, style, out)
 
 
-_NON_JOINER = re.compile(rb"/\S+ %s Tf\s+[^\n]*Tm\s+\[<[0-9A-Fa-f]+>\]\s*TJ"
-                         % ("%g" % _ZW_SIZE).lstrip("0").encode())
+def _mark_re(mark):
+    return re.compile(rb"/\S+ %s Tf\s+[^\n]*Tm\s+\[<[0-9A-Fa-f]+>\]\s*TJ"
+                      % ("%g" % _MARK_SIZES[mark]).lstrip("0").encode())
 
 
-def _mark_non_joiners(doc):
-    """The tiny spaces written for zero-width non-joiners read as what they are (their
+_MARKS = [(_mark_re(m), m) for m in _MARK_SIZES]
+
+
+def _mark_invisibles(doc):
+    """The tiny spaces written for invisible marks (_html) read as what they are (their
     shape is the space's: the font's character map can't tell them apart)."""
     page = doc[0]
     for x in page.get_contents():
         data = doc.xref_stream(x) or b""
-        new = _NON_JOINER.sub(lambda m: b"/Span <</ActualText <FEFF200C>>> BDC\n" + m.group(0)
-                              + b"\nEMC", data)
+        new = data
+        for pattern, mark in _MARKS:
+            tag = b"/Span <</ActualText <FEFF%04X>>> BDC\n" % ord(mark)
+            new = pattern.sub(lambda m, tag=tag: tag + m.group(0) + b"\nEMC", new)
         if new != data:
             doc.update_stream(x, new)
 
 
+class Run(NamedTuple):
+    """A run of a row in one style, for lay_out. css: its size and weight; color: sRGB as
+    an int; font: (a name for it, its font file), or None for MuPDF's own (letters the
+    text's font lacks); bold, italic: made from the regular letters (thickened, slanted),
+    as text_styles.write_row does; hidden: written invisibly (a hidden word, an OCR
+    layer)."""
+    text: str
+    css: str
+    color: int
+    font: Optional[tuple] = None
+    bold: bool = False
+    italic: bool = False
+    hidden: bool = False
+
+
+def _tags(runs):
+    """{run number: the color it's laid out in}: a color of its own for each run made bold,
+    italic or hidden, nothing else is written in (_restyle finds it again)."""
+    used = {r.color & 0xFFFFFF for r in runs}
+    out = {}
+    for k, r in enumerate(runs):
+        if not (r.bold or r.italic or r.hidden):
+            continue
+        c = r.color & 0xFFFFFF
+        for nudge in range(1, 4096):
+            t = (c & ~0x0F0F0F) | ((nudge & 0xF) | ((nudge >> 4 & 0xF) << 8) |
+                                   ((nudge >> 8 & 0xF) << 16))
+            if t not in used:
+                break
+        used.add(t)
+        out[k] = t
+    return out
+
+
+_RG = re.compile(rb"(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+rg\b")
+_TM = re.compile(rb"(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) Tm\b")
+
+
+def _restyle(doc, runs, tags):
+    """The runs laid out in a color of their own (_tags) written in their own color, bold
+    ones thickened (outlined in their color, as text_styles.write_row does), italic ones
+    slanted, hidden ones invisible."""
+    from .text_styles import SHEAR, STROKE
+    by_tag = {tags[k]: runs[k] for k in tags}
+    page = doc[0]
+    for x in page.get_contents():
+        data = doc.xref_stream(x) or b""
+        out, pos, cur = [], 0, None
+        for m in _RG.finditer(data):
+            seg = data[pos:m.start()]
+            out.append(_slant(seg, SHEAR) if cur is not None and cur.italic else seg)
+            rgb = tuple(min(255, max(0, round(float(v) * 255))) for v in m.groups())
+            run = by_tag.get((rgb[0] << 16) | (rgb[1] << 8) | rgb[2])
+            if run is None:
+                out.append(m.group(0) + (b" 0 Tr" if cur is not None else b""))
+                cur = None
+            else:
+                c = run.color & 0xFFFFFF
+                col = b"%.4g %.4g %.4g" % ((c >> 16) / 255, (c >> 8 & 255) / 255,
+                                           (c & 255) / 255)
+                size = float(re.search(r"font-size:\s*([\d.]+)", run.css).group(1))
+                if run.hidden:
+                    mode = b" 3 Tr"
+                elif run.bold:
+                    mode = b" 2 Tr %.4g w %s RG" % (STROKE * size, col)
+                else:
+                    mode = b" 0 Tr"
+                out.append(col + b" rg" + mode)
+                cur = run
+            pos = m.end()
+        seg = data[pos:]
+        out.append(_slant(seg, SHEAR) if cur is not None and cur.italic else seg)
+        doc.update_stream(x, b"".join(out))
+
+
+def _slant(seg, shear):
+    """seg's text matrices leaning each letter's top forward (the layout's page is upside
+    down: its text matrices turn y over)."""
+    def lean(m):
+        a, b, c, d, e, f = (float(v) for v in m.groups())
+        # (shear [1 0 t 1] first: x' = x + t * y in the letters' own space)
+        return b"%.6g %.6g %.6g %.6g %.6g %.6g Tm" % (a, b, c + shear * a, d + shear * b, e, f)
+    return _TM.sub(lean, seg)
+
+
 def lay_out(runs, rtl):
-    """Lay out one row. runs: [(text, css, font_id, font_buffer)]: css the run's style
-    (size, color, bold...), font_buffer its font (None: MuPDF's own, for letters the text's
-    font lacks), font_id naming that buffer. rtl: the paragraph reads right to left. A Laid,
-    or None (nothing drawn). Kept for the next ask: measuring and writing ask for the same."""
-    key = (tuple((t, c, fid) for t, c, fid, _b in runs), rtl)
+    """Lay out one row (runs: [Run]); rtl: its paragraph reads right to left. A Laid, or
+    None (nothing drawn). Kept for the next ask: measuring and writing ask for the same."""
+    key = (tuple(r._replace(font=r.font[0] if r.font else None) for r in runs), rtl)
     got = _LAID.get(key, False)
     if got is not False:
         return got
     arch = pymupdf.Archive()
+    tags = _tags(runs)
     faces, names, body, size = [], {}, [], 12.0
-    for text, css, fid, buf in runs:
-        m = re.search(r"font-size:\s*([\d.]+)", css)
+    for k, r in enumerate(runs):
+        m = re.search(r"font-size:\s*([\d.]+)", r.css)
         if m:
             size = max(size, float(m.group(1)))
-        family = ""
-        if buf:
+        style = r.css + "; color: #%06x" % tags.get(k, r.color & 0xFFFFFF)
+        if r.font:
+            fid, buf = r.font
             fam = names.get(fid)
             if fam is None:
                 fam = names[fid] = "kz%d" % len(names)
                 arch.add(bytes(buf), fam + ".ttf")
                 faces.append("@font-face {font-family: %s; src: url(%s.ttf);}" % (fam, fam))
-            family = "font-family: %s; " % fam
-        body.append(_html(text, family + css))
-    text = "".join(t for t, _c, _f, _b in runs)
+            style = "font-family: %s; " % fam + style
+        body.append(_html(r.text, style, first=not body))
+    text = "".join(r.text for r in runs)
     width = 40 * size * max(1, len(text)) + 200
     where = pymupdf.Rect(0, 0, width, 20 * size)
     src = ('<p dir="%s" style="margin: 0; white-space: pre; line-height: 1.2">%s</p>'
@@ -281,14 +384,20 @@ def lay_out(runs, rtl):
     writer.close()
     doc = pymupdf.open("pdf", buf.getvalue())
     _fix_letters(doc, text)
-    if ZWNJ in text:
-        _mark_non_joiners(doc)
+    if tags:
+        _restyle(doc, runs, tags)
+    if ZWNJ in text or text[:1] in (RLM, LRM):
+        _mark_invisibles(doc)
     page = doc[0]
     ink = pymupdf.Rect()
     for _kind, r in page.get_bboxlog():
         ink |= pymupdf.Rect(r)
     spans = [s for b in page.get_text("dict")["blocks"] for ln in b.get("lines", ())
              for s in ln["spans"]]
+    if spans and ink.is_empty:
+        # (hidden letters only: no ink, the box their letters take)
+        for s in spans:
+            ink |= pymupdf.Rect(s["bbox"])
     if not spans or ink.is_empty:
         got = None
     else:
@@ -317,6 +426,9 @@ def _extents(page, text):
 
 
 # ---- putting it on the page ----------------------------------------------------------------
+_REF = re.compile(rb"\d+ 0 R")
+
+
 def _fingerprint(doc, xref):
     """What makes two copies of a font the same: its name, its character map and its font
     file (MuPDF's layout writes the whole font each time)."""
@@ -329,7 +441,15 @@ def _fingerprint(doc, xref):
         m = re.search(r"(\d+) 0 R", ref)
         if m:
             desc = int(m.group(1))
-            h.update(doc.xref_object(desc, compressed=True).encode())
+            # (what it says, not where its parts are: a text box's layout keeps its
+            # widths, /W, apart)
+            h.update(_REF.sub(b"R", doc.xref_object(desc, compressed=True).encode()))
+            for key in ("W", "CIDToGIDMap"):
+                kind, val = doc.xref_get_key(desc, key)
+                if kind == "xref":
+                    x = int(val.split()[0])
+                    h.update(key.encode() + (doc.xref_stream(x) or
+                                             doc.xref_object(x, compressed=True).encode()))
             kind, fd = doc.xref_get_key(desc, "FontDescriptor")
             if kind == "xref":
                 fdx = int(fd.split()[0])
@@ -340,14 +460,17 @@ def _fingerprint(doc, xref):
     return h.hexdigest()
 
 
-def _share_fonts(doc, form):
+def share_fonts(doc, form):
     """A font the layout embedded that the document already has from an earlier row: use
     that one (each row's layout brings its own copy; Save leaves out the copy nothing uses)."""
     kind, res = doc.xref_get_key(form, "Resources")
-    if kind != "xref":
+    if kind == "xref":
+        rx, at = int(res.split()[0]), "Font/"
+    elif kind == "dict":
+        rx, at = form, "Resources/Font/"     # (a text box's appearance: kept in the form)
+    else:
         return
-    rx = int(res.split()[0])
-    kind, fonts = doc.xref_get_key(rx, "Font")
+    kind, fonts = doc.xref_get_key(rx, at[:-1])
     if kind != "dict":
         return
     known = getattr(doc, "rtl_fonts", None)      # {fingerprint: its xref here}
@@ -358,7 +481,7 @@ def _share_fonts(doc, form):
         fp = _fingerprint(doc, xref)
         had = known.get(fp)
         if had and had != xref and _still(doc, had, fp, _fingerprint):
-            doc.xref_set_key(rx, "Font/" + name, "%d 0 R" % had)
+            doc.xref_set_key(rx, at + name, "%d 0 R" % had)
             continue
         known[fp] = xref
         # another character map (another row's letters share a shape differently): the
@@ -423,7 +546,7 @@ def place(page, origin, angle, laid, names=()):
     clip = pymupdf.Rect(laid.ink.x0 - 1, laid.ink.y0 - 1, laid.ink.x1 + 1, laid.ink.y1 + 1)
     form = page.show_pdf_page(pymupdf.Rect(0, 0, clip.width, clip.height), laid.doc, 0,
                               clip=clip, overlay=True)
-    _share_fonts(doc, form)
+    share_fonts(doc, form)
     # the wrapper show_pdf_page added (the last content stream draws it): its matrix maps
     # the layout page's PDF space straight to this page's, turned to the angle
     last = page.get_contents()[-1]
@@ -478,3 +601,26 @@ def prune(doc):
                 doc.xref_set_key(page_xref, "Resources/Font/" + name, "null")
         except Exception:
             continue        # (a page gone with the edit: nothing to take off)
+
+
+# ---- text boxes and callouts ---------------------------------------------------------------
+_FAMILIES = {"helv": "sans-serif", "TiRo": "serif", "Cour": "monospace"}
+
+
+def rich_text(text, size, rgb, font="helv"):
+    """A FreeText markup's rich text (its /RC, XHTML) for text: each paragraph a block of
+    its own direction (its first letter with one: rtl_paragraph), so MuPDF lays each out
+    as it reads (a plain text box's layout reads every line left to right). size: points;
+    rgb: (r, g, b) from 0 to 1; font: the markup's font (helv, TiRo or Cour). Written with
+    no space between its tags: MuPDF lays a space there out as an empty first line."""
+    style = "font-size:%gpt;color:#%02x%02x%02x;font-family:%s" % (
+        size, *(min(255, max(0, round(c * 255))) for c in rgb), _FAMILIES.get(font, "sans-serif"))
+    blocks = []
+    for para in text.split("\n"):
+        way = "rtl" if rtl_paragraph(para) else "ltr"
+        body = _html(para, "", first=True) if para else " "
+        blocks.append('<p dir="%s" style="margin:0">%s</p>' % (way, body))
+    return ('<?xml version="1.0"?><body xmlns="http://www.w3.org/1999/xhtml" '
+            'xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/" '
+            'xfa:APIVersion="Acrobat:8.0.0" xfa:spec="2.4" style="%s">%s</body>'
+            % (style, "".join(blocks)))

@@ -145,9 +145,18 @@ def misspelled_at(edit, pos):
 
 
 def menu_for(edit, pos):
-    """The editor's usual right-click menu, with corrections on top for a misspelled word.
+    """The editor's usual right-click menu, with corrections on top for a misspelled word,
+    and what the editor adds (edit._kz_menu_extra(menu, pos): Edit text's Right to left).
     pos: where it was clicked, in the editor's viewport."""
     menu = edit.createStandardContextMenu(pos)
+    _corrections(edit, menu, pos)
+    extra = getattr(edit, "_kz_menu_extra", None)
+    if extra is not None:
+        extra(menu, pos)
+    return menu
+
+
+def _corrections(edit, menu, pos):
     if not enabled():
         return menu
     cur, word = misspelled_at(edit, pos)

@@ -6667,10 +6667,6 @@ msgstr "Timbro {name}"
 msgid "Emoji and other characters beyond U+FFFF can't be written into a PDF page here. Remove them and try again."
 msgstr "Le emoji e gli altri caratteri oltre U+FFFF non possono essere scritti qui in una pagina PDF. Rimuovili e riprova."
 
-#: text_edit.py
-msgid "Text written right to left (Hebrew, Arabic...) can't be rewritten here yet: it would come out in the wrong order. Nothing was changed."
-msgstr "Il testo scritto da destra a sinistra (ebraico, arabo...) non può ancora essere riscritto qui: uscirebbe nell'ordine sbagliato. Non è stato modificato nulla."
-
 #: text_edit.py:507 text_edit.py:646
 msgid "some characters"
 msgstr "alcuni caratteri"
@@ -12316,3 +12312,6 @@ msgstr "Tutto il resto: {mb} MB"
 
 msgid "Open the smaller copy now?"
 msgstr "Aprire ora la copia più piccola?"
+
+msgid "Right to left"
+msgstr "Da destra a sinistra"

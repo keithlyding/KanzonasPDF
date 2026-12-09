@@ -1059,17 +1059,16 @@ def _laid_out(row, fonts, rtl):
     runs = []
     for text, k in _groups(row):
         f = fonts[k]
-        css = ["font-size: %gpx" % k.size, "color: %s" % ("#%06x" % (int(k.color) & 0xFFFFFF))]
-        if k.bold or f.bold:
-            css.append("font-weight: bold")
-        if k.italic or f.italic:
-            css.append("font-style: italic")
-        # (underlines, strikethrough lines and backgrounds: write_row draws them, as it
-        # does for every row, so they read back the same way)
         # (a font picked only for letters the text's font lacks: MuPDF's own Arabic or
-        # Hebrew font writes them instead, the same on every computer)
+        # Hebrew font writes them instead, the same on every computer, made bold or italic
+        # as write_row makes a font that has no bold or italic of its own. Underlines,
+        # strikethrough lines and backgrounds: write_row draws them, as it does for every
+        # row, so they read back the same way)
         buf = None if _fallback(f) else getattr(f.font, "buffer", None)
-        runs.append((text, "; ".join(css), f.name if buf else "", buf))
+        runs.append(rtl_text.Run(text, "font-size: %gpx" % k.size, int(k.color),
+                                 (f.name, buf) if buf else None,
+                                 bool(f.bold or (buf is None and k.bold)),
+                                 bool(f.italic or (buf is None and k.italic)), k.alpha == 0))
     return rtl_text.lay_out(runs, rtl)
 
 

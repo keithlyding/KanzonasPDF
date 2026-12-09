@@ -1,4 +1,5 @@
-"""Arabic, Persian and Hebrew in Edit text and Add text (1.19; issue #182, items 4 and 7).
+"""Arabic, Persian and Hebrew in Edit text and Add text (1.19; issue #182, items 4 and 7),
+and in text boxes and callouts (issue #179, item 5).
 
 Text written right to left was refused (1.9 to 1.18): a page's letters were written left to
 right, unshaped, so it came out backwards with Arabic's letters unjoined. Now a row with such
@@ -37,6 +38,13 @@ def lines_of(page):
 
 def texts(page):
     return [text_edit.line_text(ln) for _r, ln in text_edit.text_lines(page)]
+
+
+def QTextCursorAt(doc, block_no):
+    from PySide6.QtGui import QTextCursor
+    c = QTextCursor(doc.findBlockByNumber(block_no))
+    c.movePosition(QTextCursor.NextCharacter)
+    return c
 
 
 def open_view(doc, test):
@@ -129,6 +137,34 @@ class Writing(unittest.TestCase):
         self.assertTrue(all(k.color == 0xC00000 for c, k in zip(st.text, st.keys)
                             if not c.isspace()))
         self.assertEqual([c for c, k in zip(st.text, st.keys) if not k.strike and not c.isspace()], [])
+
+    def test_bold_italic_and_hidden_words_read_back(self):
+        d = pymupdf.open()
+        p = d.new_page()
+        text = "سلام دنیا خوب abc"
+        base = text_styles.Style(font="Helvetica", size=14)
+        keys = [base] * 5 + [base._replace(bold=True, color=0xC00000)] * 4 + [base] + \
+            [base._replace(italic=True)] * 3 + [base._replace(alpha=0)] * 4
+        fonts, text, keys = text_styles.resolve_all(p, text, keys)
+        fonts = text_styles.reinsert(p, fonts)
+        text_styles.write_lines(p, pymupdf.Point(100, 200), 0, list(zip(text, keys)), fonts,
+                                16.8)
+        (_r, ln), = lines_of(p)
+        st = text_styles.read_line(p, ln)
+        self.assertEqual(st.text, text)
+        got = {c: (k.bold, k.italic, k.alpha, k.color) for c, k in zip(st.text, st.keys)}
+        self.assertEqual(got["د"], (True, False, 255, 0xC00000))
+        self.assertEqual(got["خ"], (False, True, 255, 0))
+        self.assertEqual(got["س"], (False, False, 255, 0))
+        self.assertEqual(got["a"][2], 0)                # (still hidden)
+
+    def test_a_mark_saying_the_direction_is_read_back(self):
+        for text in (rtl.RLM + "abc سلام", rtl.LRM + "سلام abc"):
+            with self.subTest(text=text):
+                d = pymupdf.open()
+                p = d.new_page()
+                self.write(p, text)
+                self.assertEqual(texts(p), [text])
 
     def test_the_font_is_kept_once_however_many_rows_use_it(self):
         d = pymupdf.open()
@@ -236,6 +272,49 @@ class InTheApp(unittest.TestCase):
         v.undo()
         self.assertEqual(texts(v.doc[0]), [HEBREW])
 
+    def test_right_to_left_shows_in_the_editor_menu_only_for_such_text(self):
+        from kanzonas.inline_editor import InlineEditor
+        from PySide6.QtCore import QRectF
+        from PySide6.QtWidgets import QMenu, QWidget
+        host = QWidget()
+        host.resize(600, 400)
+        self.addCleanup(host.deleteLater)
+        host.show()
+        ed = InlineEditor(host, QRectF(20, 20, 300, 20), "English\n" + PERSIAN, "sans", 14)
+        self.addCleanup(ed.deleteLater)
+        APP.processEvents()
+        doc = ed.text.document()
+
+        def items(block_no):
+            menu = QMenu()
+            pos = ed.text.cursorRect(QTextCursorAt(doc, block_no)).center()
+            ed._direction_item(menu, pos)
+            return [(a.text(), a.isChecked()) for a in menu.actions() if a.text()]
+        self.assertEqual(items(0), [])                          # (English: nothing)
+        self.assertEqual(items(1), [("Right to left", True)])
+        ed.set_direction(doc.findBlockByNumber(1), False)       # (left to right, said so)
+        self.assertEqual(doc.findBlockByNumber(1).text(), rtl.LRM + PERSIAN)
+        self.assertEqual(items(1), [("Right to left", False)])
+        ed.set_direction(doc.findBlockByNumber(1), True)        # (back: the mark taken off)
+        self.assertEqual(doc.findBlockByNumber(1).text(), PERSIAN)
+
+    def test_persian_in_a_pasted_capture_is_edited(self):
+        # (issue #182, item 7: a capture keeps its text, and its Persian was refused too)
+        d = pymupdf.open()
+        d.new_page()
+        d.new_page()
+        text_edit.add_text(d[0], (100, 150), PERSIAN, size=14)
+        v = open_view(d, self)
+        v.capture_area(0, pymupdf.Rect(60, 100, 560, 200))
+        with mock.patch.object(v, "paste_target", lambda: (1, pymupdf.Point(60, 300))):
+            self.assertEqual(v.paste(), "capture")
+        page = v.doc[1]
+        (_r, ln), = lines_of(page)
+        self.assertEqual(text_edit.line_text(ln), PERSIAN)
+        new = PERSIAN.replace("پرگویشور", "زیبا")
+        v.modify(lambda: text_edit.replace_line(v.doc[1], ln, new), [1])
+        self.assertEqual(texts(v.doc[1]), [new])
+
     def test_replace_text_in_hebrew(self):
         d = pymupdf.open()
         p = d.new_page()
@@ -245,6 +324,94 @@ class InTheApp(unittest.TestCase):
         with mock.patch("kanzonas.document_view.QMessageBox"):
             v.replace_text("טוב", "רע")
         self.assertEqual(texts(v.doc[0]), [HEBREW.replace("טוב", "רע")])
+
+
+def baked(page, as_flatten=True):
+    """A copy of page's document with its markups burned in, as Flatten does (as_flatten
+    False: without the text each box says it holds, to see where its lines are)."""
+    from kanzonas import annotations
+    d = pymupdf.open("pdf", page.parent.tobytes())
+    if as_flatten:
+        annotations.text_for_flatten(d)
+    d.bake(annots=True)
+    return d
+
+
+class TextBoxes(unittest.TestCase):
+    """Text boxes and callouts lay each paragraph out in its own direction (issue #179,
+    item 5): a plain text box's layout read every line left to right."""
+
+    def box(self, page, text, kind="textbox", rect=(100, 100, 400, 200), **props):
+        from kanzonas import annotations
+        p = dict(annotations.DEFAULTS[kind], **props)
+        model = {"kind": kind, "rect": pymupdf.Rect(rect), "text": text, "props": p}
+        if kind == "callout":
+            model["points"] = [pymupdf.Point(rect[2] + 80, rect[3] + 80)]
+        return annotations.write(page, model)
+
+    def test_a_persian_paragraph_is_right_aligned_and_its_text_stays_plain(self):
+        d = pymupdf.open()
+        p = d.new_page()
+        a = self.box(p, PERSIAN + "\nHello world")
+        self.assertEqual(a.info["content"], PERSIAN + "\nHello world")
+        self.assertEqual(d.xref_get_key(a.xref, "RC")[0], "null")
+        lines = [ln for b in baked(p, False)[0].get_text("dict")["blocks"]
+                 for ln in b.get("lines", ())]
+        english = [ln for ln in lines if "Hello" in "".join(s["text"] for s in ln["spans"])]
+        persian = [ln for ln in lines if ln not in english]
+        self.assertTrue(english and persian)
+        self.assertGreater(max(ln["bbox"][2] for ln in persian), 390)  # (at the right side)
+        self.assertGreater(min(ln["bbox"][0] for ln in persian), 140)
+        self.assertLess(min(ln["bbox"][0] for ln in english), 110)    # (English: left)
+
+    def test_flattened_it_reads_and_is_found_as_typed(self):
+        d = pymupdf.open()
+        p = d.new_page()
+        self.box(p, ARABIC, fontsize=14)
+        flat = baked(p)[0]
+        self.assertIn(ARABIC, flat.get_text().replace("\n", " "))
+
+    def test_a_callout_on_a_turned_page_keeps_its_leader_border_and_opacity(self):
+        from kanzonas import annotations
+        d = pymupdf.open()
+        p = d.new_page()
+        p.set_rotation(90)
+        a = self.box(p, MIXED, kind="callout", opacity=0.5, stroke="#0000ff")
+        model = annotations.read(a)
+        self.assertEqual(model["text"], MIXED)
+        look = d.xref_stream(int(d.xref_get_key(a.xref, "AP/N")[1].split()[0]))
+        self.assertIn(b"0 0 1 RG", look)                   # (its border in its own color)
+        self.assertIn(b"/CA", d.xref_object(a.xref).encode() + look +
+                      str(d.xref_get_key(int(d.xref_get_key(a.xref, "AP/N")[1].split()[0]),
+                                         "Resources")).encode())
+        flat = baked(p)[0]
+        self.assertTrue(any(it[0] == "l" for dr in flat.get_drawings()
+                            for it in dr["items"]))      # (the leader)
+
+    def test_english_boxes_are_written_as_before(self):
+        d = pymupdf.open()
+        p = d.new_page()
+        a = self.box(p, "Hello world")
+        self.assertEqual([f[2] for f in p.get_fonts()], [])
+        look = int(d.xref_get_key(a.xref, "AP/N")[1].split()[0])
+        self.assertNotIn("Type0", str(d.xref_object(look)) +
+                         str([d.xref_object(int(x)) for x in
+                              __import__("re").findall(r"(\d+) 0 R", d.xref_object(look))]))
+
+    def test_the_fonts_are_kept_once_for_many_boxes(self):
+        d = pymupdf.open()
+        p = d.new_page()
+        for k in range(6):
+            self.box(p, PERSIAN, rect=(100, 60 + k * 110, 400, 150 + k * 110))
+        data = d.tobytes(garbage=3)
+        d2 = pymupdf.open("pdf", data)
+        files = {d2.xref_get_key(x, k)[1] for x in range(1, d2.xref_length())
+                 for k in ("FontFile", "FontFile2", "FontFile3")
+                 if d2.xref_get_key(x, k)[0] == "xref"}
+        self.assertLessEqual(len(files), 2)            # (Arabic's and the Latin font)
+        one = pymupdf.open()
+        self.box(one.new_page(), PERSIAN)
+        self.assertLess(len(data) - len(one.tobytes(garbage=3)), 5 * 4000)
 
 
 if __name__ == "__main__":

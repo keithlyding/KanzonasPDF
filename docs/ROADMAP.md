@@ -203,21 +203,19 @@ a decision changes or a piece of work lands. Details of each version are in
   arrowhead, and kept in KZProps; other viewers show them, and a program drawing the callout
   anew from its settings shows the first only. **Arrowhead size** for the drawing's own lines
   and the Drawing tab's lines too, kept in the line's /KZHeads marker.
+
+- 1.19 (issue #182 items 4 and 7, #179 item 5, MrWorldAr; the owner, 9 Dec 2026: "Let's fix
+  those two bugs"): **Arabic, Persian, Urdu and Hebrew** in Edit text (changed and new text), text boxes
+  and callouts, laid out by MuPDF's own layout (joined letters, mixed text in order) and read
+  back through each font's own shaping rules, so it copies, searches and opens in Edit text as
+  typed (right_to_left.py). **Direction is automatic and out of sight** (the owner: "I don't
+  want to make this clunky for traditional users. I kind of want it to not really even be
+  known about by people who would never use it"): each paragraph takes its direction from its
+  first letter that has one, so Western text behaves exactly as before; no button or setting
+  in the ribbon. The only override is Right to left in Edit text's right-click menu, shown
+  only for a paragraph with such letters.
 ## Next
 The owner sets this list; nothing below is promised until it's here.
-- **Arabic and Persian in Edit text** (1.19; issue #182 items 4 and 7, MrWorldAr; the owner,
-  9 Dec 2026: "Let's fix those two bugs"). Edit text refused right-to-left text
-  (`text_edit.refuse_right_to_left`): it wrote letters left to right, unjoined. A capture of
-  Persian pasted into a page kept its text but couldn't be edited, the same refusal. Written
-  through MuPDF's own layout (joined letters, mixed text in order, its built-in Arabic font),
-  marked with ActualText so it copies, searches and opens in Edit text again as typed.
-  **Direction is automatic and out of sight** (the owner: "I don't want to make this clunky for
-  traditional users. I kind of want it to not really even be known about by people who would
-  never use it"): each paragraph takes its direction from its first letter that has one
-  (Unicode's rule), so text in Western languages behaves exactly as before; no button or
-  setting in the ribbon. An override only where right-to-left text is being edited. Text
-  boxes and comments too (#179 item 5: "each line or paragraph takes its direction from its
-  own text while typing").
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
   docs/REQUESTS.md; not scheduled):
   - **Laser pointer with a trail** in presentation mode, as PowerPoint's; and a pen whose
