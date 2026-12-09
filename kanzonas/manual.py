@@ -2360,7 +2360,15 @@ and scripts unless you turn that off. Check the result before sharing.</li>
 <li><b>Header &amp; footer, page numbers, Bates</b>, <b>Watermark</b>,
 <b>Compress (save a smaller copy)</b>, <b>Compare documents</b>, <b>Flatten</b> (make markups part of the page).
 The smaller copy keeps the document's password protection (open password, permissions), or the
-protection set in Security properties and not saved yet.</li>
+protection set in Security properties and not saved yet. Compress asks for the image quality:
+<b>Same quality (pictures not reduced)</b> keeps every picture's pixels as they are, and the
+other three (150, 100 and 72 dpi) bring pictures sharper than that down to that resolution. Every choice
+cuts a picture down to the part of it that shows: a picture shown only in part (a scanned sheet
+pasted into a box, as captures pasted by earlier versions of KanzonasPDF could be) keeps only the
+pixels in the box, copied exactly, so the copy is smaller and draws faster. A picture also used
+by a markup or a pattern is left whole. When it's done, the message shows the sizes before and
+after and what the copy's bytes are spent on: pictures (the largest, with their size in pixels
+and their resolution), fonts, the page drawing and text, attachments, and everything else.</li>
 <li><b>Save as PDF/A</b> (File &gt; <b>Save as PDF/A...</b>): saves an archival copy that follows
 PDF/A-2b (ISO 19005-2, level B), the standard for keeping a document readable and looking the
 same for decades, which courts, government offices and archives often ask for. In the copy:

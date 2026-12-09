@@ -226,19 +226,22 @@ def is_blank(page):
     return ink <= area * BLANK_INK
 
 
-COMPRESS_EN = {"Good quality (150 dpi images)": (200, 150, 80),
+COMPRESS_EN = {"Same quality (pictures not reduced)": None,
+               "Good quality (150 dpi images)": (200, 150, 80),
                "Smaller (100 dpi images)": (130, 100, 65),
                "Smallest (72 dpi images)": (90, 72, 50)}
 # the choices as shown (in the user's language); compress() takes these or the English names
-COMPRESS = dict(zip((tr("Good quality (150 dpi images)"), tr("Smaller (100 dpi images)"),
+COMPRESS = dict(zip((tr("Same quality (pictures not reduced)"),
+                     tr("Good quality (150 dpi images)"), tr("Smaller (100 dpi images)"),
                      tr("Smallest (72 dpi images)")), COMPRESS_EN.values()))
 
 
 def compress(pdf_bytes, out_path, preset, password=None, protect=None):
-    """Downsample/recompress images, subset fonts, drop unused objects. Protected bytes are
-    opened with password and keep their encryption; protect: the save options of the
-    protection to give the copy instead (DocumentView.copy_protection)."""
-    threshold, target, quality = COMPRESS.get(preset) or COMPRESS_EN[preset]
+    """Cut pictures down to the part of them that shows, downsample/recompress them (not with
+    "Same quality"), subset fonts, drop unused objects. Protected bytes are opened with
+    password and keep their encryption; protect: the save options of the protection to give
+    the copy instead (DocumentView.copy_protection)."""
+    setting = COMPRESS[preset] if preset in COMPRESS else COMPRESS_EN[preset]
     doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     if doc.needs_pass and not doc.authenticate(password or ""):
         doc.close()
@@ -246,10 +249,17 @@ def compress(pdf_bytes, out_path, preset, password=None, protect=None):
     if protect is None:
         protect = {"encryption": pymupdf.PDF_ENCRYPT_KEEP} if \
             (doc.metadata or {}).get("encryption") else {}
+    from . import shrink
     try:
-        doc.rewrite_images(dpi_threshold=threshold, dpi_target=target, quality=quality)
+        shrink.cut_hidden(doc)
     except Exception:
-        pass  # (pictures MuPDF can't re-encode: the rest is compressed, the sizes shown real)
+        pass  # (a drawing this can't follow: its pictures are left whole)
+    if setting:
+        threshold, target, quality = setting
+        try:
+            doc.rewrite_images(dpi_threshold=threshold, dpi_target=target, quality=quality)
+        except Exception:
+            pass  # (pictures MuPDF can't re-encode: the rest is compressed, the sizes shown real)
     try:
         doc.subset_fonts()
     except Exception:

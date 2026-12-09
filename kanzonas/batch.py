@@ -152,7 +152,9 @@ def _step_table():
             "Makes pictures smaller and drops what isn't used, as Document > Compress does. A "
             "file that wouldn't get smaller is kept as it is."), [
             _f("preset", "choice", tr("Image quality"), "Smaller (100 dpi images)",
-               [("Good quality (150 dpi images)", tr("Good quality (150 dpi images)")),
+               [("Same quality (pictures not reduced)",
+                 tr("Same quality (pictures not reduced)")),
+                ("Good quality (150 dpi images)", tr("Good quality (150 dpi images)")),
                 ("Smaller (100 dpi images)", tr("Smaller (100 dpi images)")),
                 ("Smallest (72 dpi images)", tr("Smallest (72 dpi images)"))])]),
         "rotate": (tr("Rotate pages"), "", [

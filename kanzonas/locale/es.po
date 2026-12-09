@@ -12228,3 +12228,30 @@ msgstr "Pegado en la página. Editar objetos (Shift+O) lo mueve, cambia de tama�
 
 msgid "Pasted as a markup: it reaches past the page's edge, where the page itself can't show it. Pasted on the page, it goes into the page."
 msgstr "Pegado como marca: sobresale del borde de la página, donde la página misma no puede mostrarlo. Pegado sobre la página, va dentro de la página."
+
+msgid "Same quality (pictures not reduced)"
+msgstr "Misma calidad (imágenes sin reducir)"
+
+msgid "What the copy holds:"
+msgstr "Qué contiene la copia:"
+
+msgid "Pictures: {mb} MB ({n})"
+msgstr "Imágenes: {mb} MB ({n})"
+
+msgid "{w} × {h} pixels, {dpi} dpi: {mb} MB"
+msgstr "{w} × {h} píxeles, {dpi} ppp: {mb} MB"
+
+msgid "{w} × {h} pixels: {mb} MB"
+msgstr "{w} × {h} píxeles: {mb} MB"
+
+msgid "Fonts: {mb} MB"
+msgstr "Fuentes: {mb} MB"
+
+msgid "Page drawing and text: {mb} MB"
+msgstr "Dibujo y texto de las páginas: {mb} MB"
+
+msgid "Attachments: {mb} MB"
+msgstr "Adjuntos: {mb} MB"
+
+msgid "Everything else: {mb} MB"
+msgstr "Todo lo demás: {mb} MB"

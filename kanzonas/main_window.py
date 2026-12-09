@@ -5041,16 +5041,11 @@ class MainWindow(QMainWindow):
         if not v:
             return
         # page_tools.COMPRESS's keys are what compress() takes: shown in the user's language
-        names = {"Good quality (150 dpi images)": tr("Good quality (150 dpi images)"),
-                 "Smaller (100 dpi images)": tr("Smaller (100 dpi images)"),
-                 "Smallest (72 dpi images)": tr("Smallest (72 dpi images)")}
         keys = list(page_tools.COMPRESS)
-        shown = [names.get(k, k) for k in keys]
-        preset, ok = QInputDialog.getItem(self, tr("Compress"), tr("Image quality:"),
-                                          shown, 1, False)
+        preset, ok = QInputDialog.getItem(self, tr("Compress"), tr("Image quality:"), keys,
+                                          keys.index(tr("Smaller (100 dpi images)")), False)
         if not ok:
             return
-        preset = keys[shown.index(preset)]
         base = os.path.splitext(v.path)[0]
         path, _ = QFileDialog.getSaveFileName(self, tr("Save smaller copy"), base + "_small.pdf", PDF_FILTER)
         if not path:
@@ -5058,20 +5053,48 @@ class MainWindow(QMainWindow):
         replaced = self._writing_over(path, source=v)
         if replaced is None:
             return
+        QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
             # (a protected document's copy keeps its passwords and permissions)
             data, password, protect = v.copy_protection()
             before, after = page_tools.compress(data, path, preset, password, protect)
+            parts = self._size_breakdown(path)
         except Exception as ex:
+            QApplication.restoreOverrideCursor()
             QMessageBox.critical(self, tr("Compress failed"), str(ex))
             return
+        QApplication.restoreOverrideCursor()
         self._written_over(replaced)
         QMessageBox.information(self, tr("Compress"),
                                 tr("Saved {path}\n\n{before} MB \u2192 {after} MB ({percent}% "
                                    "smaller)").format(
                                     path=path, before=f"{before / 1e6:.2f}",
                                     after=f"{after / 1e6:.2f}",
-                                    percent=f"{100 - after * 100 / max(1, before):.0f}"))
+                                    percent=f"{100 - after * 100 / max(1, before):.0f}") + parts)
+
+    @staticmethod
+    def _size_breakdown(path):
+        """The lines after Compress's sizes: what the copy's bytes are spent on."""
+        from . import shrink
+        try:
+            b = shrink.breakdown(path)
+        except Exception:
+            return ""   # (a copy this can't read through: the sizes alone are shown)
+        mb = lambda n: f"{n / 1e6:.2f}"
+        lines = ["", "", tr("What the copy holds:"),
+                 tr("Pictures: {mb} MB ({n})").format(mb=mb(b["pictures"]), n=b["count"])]
+        for size, w, h, dpi in b["largest"]:
+            if size < 0.05 * max(1, b["pictures"]):
+                break
+            lines.append("    " + (tr("{w} \u00d7 {h} pixels, {dpi} dpi: {mb} MB") if dpi else
+                                    tr("{w} \u00d7 {h} pixels: {mb} MB")).format(
+                w=w, h=h, dpi=dpi, mb=mb(size)))
+        lines += [tr("Fonts: {mb} MB").format(mb=mb(b["fonts"])),
+                  tr("Page drawing and text: {mb} MB").format(mb=mb(b["drawing"]))]
+        if b["attachments"]:
+            lines.append(tr("Attachments: {mb} MB").format(mb=mb(b["attachments"])))
+        lines.append(tr("Everything else: {mb} MB").format(mb=mb(b["other"])))
+        return "\n".join(lines)
 
     def search_redact(self):
         v = self.view()

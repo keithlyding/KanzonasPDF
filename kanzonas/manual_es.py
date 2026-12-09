@@ -2357,7 +2357,15 @@ y los scripts, a menos que desactive esa opción. Revise el resultado antes de c
 <li><b>Encabezado y pie de página, números de página, Bates</b>, <b>Marca de agua</b>,
 <b>Comprimir (guardar una copia más pequeña)</b>, <b>Comparar documentos</b>, <b>Acoplar</b> (convertir las marcas en parte de la página).
 La copia más pequeña conserva la protección con contraseña del documento (contraseña de apertura, permisos), o la
-protección definida en Propiedades de seguridad y aún no guardada.</li>
+protección definida en Propiedades de seguridad y aún no guardada. Comprimir pregunta la calidad de imagen:
+<b>Misma calidad (imágenes sin reducir)</b> conserva los píxeles de cada imagen tal como están, y las
+otras tres (150, 100 y 72 ppp) bajan a esa resolución las imágenes más nítidas. Todas las opciones
+recortan cada imagen a la parte que se ve: una imagen que se muestra solo en parte (una hoja escaneada
+pegada en un recuadro, como podían serlo las capturas pegadas con versiones anteriores de KanzonasPDF) conserva solo los
+píxeles del recuadro, copiados exactamente, así que la copia es más pequeña y se dibuja más rápido. Una
+imagen que también usa una marca o un patrón se deja entera. Al terminar, el mensaje muestra los tamaños
+antes y después y en qué se van los bytes de la copia: imágenes (las más grandes, con su tamaño en
+píxeles y su resolución), fuentes, el dibujo y el texto de las páginas, adjuntos y todo lo demás.</li>
 <li><b>Guardar como PDF/A</b> (Archivo &gt; <b>Guardar como PDF/A...</b>): guarda una copia de archivo
 que cumple PDF/A-2b (ISO 19005-2, nivel B), la norma para conservar un documento legible y con el
 mismo aspecto durante décadas, que a menudo piden los tribunales, las oficinas de gobierno y los

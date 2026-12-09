@@ -12292,3 +12292,30 @@ msgstr "Incollato nella pagina. Modifica oggetti (Shift+O) lo sposta, lo ridimen
 
 msgid "Pasted as a markup: it reaches past the page's edge, where the page itself can't show it. Pasted on the page, it goes into the page."
 msgstr "Incollato come annotazione: va oltre il bordo della pagina, dove la pagina stessa non può mostrarlo. Incollato sulla pagina, entra nella pagina."
+
+msgid "Same quality (pictures not reduced)"
+msgstr "Stessa qualità (immagini non ridotte)"
+
+msgid "What the copy holds:"
+msgstr "Cosa contiene la copia:"
+
+msgid "Pictures: {mb} MB ({n})"
+msgstr "Immagini: {mb} MB ({n})"
+
+msgid "{w} × {h} pixels, {dpi} dpi: {mb} MB"
+msgstr "{w} × {h} pixel, {dpi} dpi: {mb} MB"
+
+msgid "{w} × {h} pixels: {mb} MB"
+msgstr "{w} × {h} pixel: {mb} MB"
+
+msgid "Fonts: {mb} MB"
+msgstr "Caratteri: {mb} MB"
+
+msgid "Page drawing and text: {mb} MB"
+msgstr "Disegno e testo delle pagine: {mb} MB"
+
+msgid "Attachments: {mb} MB"
+msgstr "Allegati: {mb} MB"
+
+msgid "Everything else: {mb} MB"
+msgstr "Tutto il resto: {mb} MB"
