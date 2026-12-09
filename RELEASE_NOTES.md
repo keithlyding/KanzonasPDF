@@ -26,6 +26,26 @@ see the English.
 **Corretto**
 - Il pulsante Chiudi della finestra Elaborazione batch la chiude di nuovo (lo faceva solo la X della finestra), e anche Esc.
 - Un punto numerato che passa a mostrare un testo in Proprietà ora chiede il testo, come un punto nuovo (prima non si vedeva nulla finché non facevi doppio clic sul punto).
+## 1.17.30
+
+**Fixed**
+- Capture area is now instant, even on a large scan: the picture is trimmed to the area in the background, ready by the time you paste.
+- A capture pastes exactly what it took: lines stay lines, text stays text (including the searchable text of a scan), and pictures stay pictures.
+- Capturing an area that holds earlier pasted captures no longer makes the file or the drawing grow with each round.
+
+## 1.17.30 (es)
+
+**Corregido**
+- Capturar área ahora es instantáneo, incluso en un escaneo grande: la imagen se recorta a la zona en segundo plano y está lista cuando pega.
+- Una captura pega exactamente lo que tomó: las líneas siguen siendo líneas, el texto sigue siendo texto (incluido el texto buscable de un escaneo) y las imágenes siguen siendo imágenes.
+- Capturar una zona con capturas pegadas antes ya no hace crecer el archivo ni el dibujo en cada vuelta.
+
+## 1.17.30 (it)
+
+**Corretto**
+- Cattura area ora è immediata, anche su una scansione grande: l'immagine viene ritagliata sull'area in background ed è pronta quando incolli.
+- Una cattura incolla esattamente ciò che ha preso: le linee restano linee, il testo resta testo (incluso il testo ricercabile di una scansione) e le immagini restano immagini.
+- Catturare un'area con catture incollate in precedenza non fa più crescere il file o il disegno a ogni giro.
 
 ## 1.17.29
 
