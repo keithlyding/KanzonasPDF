@@ -174,11 +174,47 @@ def length(points):
 
 
 def area(points):
-    """Shoelace formula, in square points."""
+    """The area the polygon covers, in square points: the shoelace formula; for an outline
+    that crosses itself (a corner dragged over another side) the area it fills, each lobe
+    counted, as cut_area counts it (the shoelace formula takes one lobe from the other: a
+    cut-out in the bigger lobe could come out larger than the whole area)."""
     s = 0.0
     for a, b in zip(points, points[1:] + points[:1]):
         s += a.x * b.y - b.x * a.y
+    if len(points) > 3 and _crosses(points):
+        return _path_area(_qpath(points).simplified())
     return abs(s) / 2
+
+
+def _crosses(points):
+    """Whether the closed outline through points crosses itself (two sides that don't meet
+    at a corner cross or touch). An outline of hundreds of corners is taken as crossing (the
+    filled area is then worked out the long way, which is right either way)."""
+    n = len(points)
+    if n > 300:
+        return True
+    pts = [(p[0], p[1]) for p in points]
+    sides = [(pts[i], pts[(i + 1) % n]) for i in range(n)]
+
+    def turn(a, b, c):
+        v = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        return 0 if abs(v) < 1e-9 else (1 if v > 0 else -1)
+
+    for i in range(n):
+        a, b = sides[i]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue                # (the last side meets the first at a corner)
+            c, d = sides[j]
+            if max(a[0], b[0]) < min(c[0], d[0]) or max(c[0], d[0]) < min(a[0], b[0]) or \
+                    max(a[1], b[1]) < min(c[1], d[1]) or max(c[1], d[1]) < min(a[1], b[1]):
+                continue
+            t1, t2, t3, t4 = turn(a, b, c), turn(a, b, d), turn(c, d, a), turn(c, d, b)
+            if t1 != t2 and t3 != t4:
+                return True
+            if 0 in (t1, t2, t3, t4):
+                return True             # (touching or along one another: the long way)
+    return False
 
 
 def angle(points):
@@ -319,9 +355,15 @@ def cut_area(points, holes):
     cut = _qpath(holes[0])
     for h in holes[1:]:
         cut = cut.united(_qpath(h))
-    cut = cut.intersected(_qpath(points))
+    # (simplified: an outline crossing itself as the pieces it fills, as area() counts it)
+    return _path_area(cut.intersected(_qpath(points).simplified()))
+
+
+def _path_area(path):
+    """The area of a path made by QPainterPath's simplified() or a boolean operation (its
+    pieces don't cross)."""
     total = 0.0
-    for poly in cut.toFillPolygons():
+    for poly in path.toFillPolygons():
         pts = [poly[i] for i in range(poly.size())]
         total += abs(sum(pts[i].x() * pts[i - 1].y() - pts[i - 1].x() * pts[i].y()
                          for i in range(len(pts)))) / 2

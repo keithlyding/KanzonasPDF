@@ -849,4 +849,7 @@ class BatchWindow(QDialog):
             e.ignore()
             return
         self._remember()
-        super().closeEvent(e)
+        # (not QDialog's own closeEvent: it calls reject(), which here closes the window,
+        # a second close inside this one that Qt turns down, and the window, still shown,
+        # then ignored the close: the Close button and Escape did nothing)
+        QWidget.closeEvent(self, e)

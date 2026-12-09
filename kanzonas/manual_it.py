@@ -920,7 +920,8 @@ successivo al più alto del documento, e così le copie (Duplica, copia e incoll
 pagine copiate con Duplica pagine, o con Copia pagine e Incolla pagine dopo quelle selezionate (le
 pagine tagliate con Taglia pagine e incollate di nuovo tengono i loro numeri); per cambiare il
 numero di un punto, selezionalo e imposta <b>Numero</b>. Se il punto mostra un testo, lo scrivi
-dopo il clic (Annulla non mette niente); fai doppio clic su un punto per cambiarlo. Sulle pagine
+dopo il clic (Annulla non mette niente); fai doppio clic su un punto per cambiarlo. Un punto già messo che passa a mostrare un testo
+in Proprietà chiede il suo testo se non ne ha. Sulle pagine
 ruotate il numero e il testo restano dritti.</li>
 <li><b>Nome dell'autore:</b> Modifica &gt; Nome dell'autore delle annotazioni. Viene registrato sulle tue annotazioni e
 stampato sui timbri.</li>
@@ -1758,7 +1759,8 @@ clic sui vertici dell'apertura e fai doppio clic o premi Invio; disegnane quanti
 misura. Senza nulla di selezionato, un ritaglio va nell'Area o nel Volume in cui è disegnato. La misura mostra
 allora la sua area <b>netta</b> (o il volume netto), con una riga che dice cosa è stato tolto da cosa ("2 ritagli
 da 1,200 sq ft"), e il Riepilogo misure e le legende sommano i valori netti. I ritagli disegnati uno sull'altro o
-oltre il bordo della misura vengono tolti una sola volta, e solo dove la coprono. Un ritaglio fa parte della sua
+oltre il bordo della misura vengono tolti una sola volta, e solo dove la coprono. Un contorno che si incrocia (un angolo
+trascinato sopra un altro lato) misura tutto ciò che riempie. Un ritaglio fa parte della sua
 misura: si sposta, si copia, si capovolge, si annulla e si salva con essa, e il riempimento della misura lo lascia
 vuoto. Per rimetterlo, fai clic destro al suo interno &gt; <b>Rimuovi questo ritaglio</b>, o <b>Rimuovi tutti i
 ritagli</b>. Gli altri visualizzatori PDF mostrano la misura con le sue aperture e il valore netto nel suo commento

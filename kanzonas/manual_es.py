@@ -914,7 +914,8 @@ siguiente al más alto del documento, y también las copias (Duplicar, copiar y 
 las páginas copiadas con Duplicar páginas, o con Copiar páginas y Pegar páginas después de las
 seleccionadas (las páginas cortadas con Cortar páginas y pegadas de nuevo conservan sus números); para
 cambiar el número de un punto, selecciónelo y fije <b>Número</b>. Si el punto muestra un texto, lo
-escribe después del clic (Cancelar no coloca nada); haga doble clic en un punto para cambiarlo. En
+escribe después del clic (Cancelar no coloca nada); haga doble clic en un punto para cambiarlo. Un punto ya colocado que pase a mostrar un texto
+en Propiedades pide su texto si no tiene ninguno. En
 las páginas giradas el número y el texto quedan derechos.</li>
 <li><b>Nombre del autor:</b> Editar &gt; Nombre del autor de las marcas. Se registra en sus marcas y
 se imprime en los sellos.</li>
@@ -1754,7 +1755,8 @@ en las esquinas de la abertura y haga doble clic o presione Enter; dibuje los qu
 medición. Sin nada seleccionado, un recorte va al Área o Volumen en que se dibuja. La medición muestra entonces su
 área <b>neta</b> (o volumen neto), con una línea que dice qué se quitó de qué ("2 recortes de 1,200 sq ft"), y el
 Resumen de mediciones y las leyendas suman los valores netos. Los recortes dibujados unos sobre otros o fuera del
-borde de la medición se quitan una sola vez, y solo donde la cubren. Un recorte es parte de su medición: se mueve,
+borde de la medición se quitan una sola vez, y solo donde la cubren. Un contorno que se cruza a sí mismo (una esquina
+arrastrada sobre otro lado) mide todo lo que rellena. Un recorte es parte de su medición: se mueve,
 se copia, se voltea, se deshace y se guarda con ella, y el relleno de la medición lo deja vacío. Para devolverlo,
 haga clic derecho dentro de él &gt; <b>Quitar este recorte</b>, o <b>Quitar todos los recortes</b>. Otros visores
 de PDF muestran la medición con sus aberturas y su valor neto en su comentario (uno que vuelve a dibujar las marcas

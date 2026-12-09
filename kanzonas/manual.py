@@ -935,7 +935,8 @@ and so do copies (Duplicate, copy and paste) and the dots on pages copied with D
 or Copy pages and Paste pages after selected (pages cut with Cut pages and pasted back keep
 their numbers); to change a dot's number, select it and set
 <b>Number</b>. When the dot shows a text, you type it after the click (Cancel places nothing);
-double-click a dot to change it. On rotated pages the number and the text stay upright.</li>
+double-click a dot to change it. A placed dot switched to show a text in Properties asks for
+its text when it has none. On rotated pages the number and the text stay upright.</li>
 <li><b>Author name:</b> Edit &gt; Author name for markups. It's recorded on your markups and
 printed on stamps.</li>
 <li><b>Check spelling</b> (Edit menu, on at first): while you type a comment, a text box, a
@@ -1770,7 +1771,8 @@ need, and each one goes into that measurement. With nothing selected, a cut-out 
 Area or Volume it's drawn in. The measurement then shows its <b>net</b> area (or net volume),
 with a line saying what was taken out of what ("2 cut-outs from 1,200 sq ft"), and the
 Measurement summary and legends total the net values. Cut-outs drawn over each other or past the
-measurement's edge are taken out only once, and only where they overlap it. A cut-out is part of
+measurement's edge are taken out only once, and only where they overlap it. An outline that
+crosses itself (a corner dragged over another side) measures everything it fills. A cut-out is part of
 its measurement: it moves, copies, flips, undoes and saves with it, and the measurement's fill
 leaves it empty. To put one back, right-click inside it &gt; <b>Remove this cut-out</b>, or
 <b>Remove all cut-outs</b>. Other PDF viewers show the measurement with its openings and its
