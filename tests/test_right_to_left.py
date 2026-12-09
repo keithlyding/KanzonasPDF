@@ -166,6 +166,24 @@ class Writing(unittest.TestCase):
                 self.write(p, text)
                 self.assertEqual(texts(p), [text])
 
+    def test_marks_are_kept_with_fonts_that_lack_them(self):
+        # macOS's fonts have no RLM or LRM (a paragraph starting with one was refused: "No
+        # font on this computer can write these characters") and some no non-joiner (it was
+        # taken out, joining the letters it keeps apart); the layout writes them itself
+        has_glyph = pymupdf.Font.has_glyph
+
+        def without_marks(font, c, *args, **kw):
+            return 0 if c in (0x200C, 0x200E, 0x200F) else has_glyph(font, c, *args, **kw)
+
+        with mock.patch.object(pymupdf.Font, "has_glyph", without_marks):
+            for text in (rtl.RLM + "abc سلام", rtl.LRM + "سلام abc",
+                         "می" + rtl.ZWNJ + "خواهم کتاب"):
+                with self.subTest(text=text):
+                    d = pymupdf.open()
+                    p = d.new_page()
+                    self.write(p, text)
+                    self.assertEqual(texts(p), [text])
+
     def test_the_font_is_kept_once_however_many_rows_use_it(self):
         d = pymupdf.open()
         for _k in range(6):

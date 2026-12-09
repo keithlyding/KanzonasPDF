@@ -1154,6 +1154,10 @@ WINGDINGS = {"q": "\u2751", "r": "\u2752", "o": "\u25a1", "n": "\u25a0", "l": "\
              "\u00d8": "\u27a2", "x": "\u2612"}
 
 
+# the marks right_to_left writes itself (as tiny no-break spaces): RLM, LRM, ZWNJ
+_LAYOUT_MARKS = (rtl_text.RLM, rtl_text.LRM, rtl_text.ZWNJ)
+
+
 def _dingbats(span):
     """The span is in a symbol font that writes its symbols under letters' codes."""
     return _norm(span.get("font", "")).startswith(("wingdings", "webdings"))
@@ -1163,6 +1167,15 @@ def _font_for(page, span, text):
     """(font for writing text like span, text): the span's own font when it can, otherwise
     the closest one; look-alikes replace symbols few fonts have (minus sign, diameter,
     invisible spaces, ligatures...). Raises ValueError when nothing can write it."""
+    if rtl_text.has_rtl(text) and any(c in _LAYOUT_MARKS for c in text):
+        # text laid out right to left writes its direction marks and non-joiners itself (no
+        # font's letter: right_to_left._html), so the font is picked without them, and they
+        # stay (macOS's fonts have no RLM: such a paragraph was refused; a non-joiner was
+        # taken out, joining the letters it keeps apart)
+        found, got = _font_for(page, span, "".join(c for c in text if c not in _LAYOUT_MARKS))
+        swap = got != "".join(c for c in text if c not in _LAYOUT_MARKS)
+        return found, "".join(c if c in _LAYOUT_MARKS or not swap else LOOKALIKES.get(c, c)
+                              for c in text)
     if _dingbats(span):
         # Wingdings' own symbols sit under U+F000 + the letter's code (its symbol table):
         # the installed (or embedded) Wingdings writes them so; else their Unicode symbols
