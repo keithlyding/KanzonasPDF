@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.18
+
+**New**
+- KanzonasPDF in Simplified Chinese (简体中文): menus, buttons and messages. Choose it in File > Preferences > General > Language; Automatic picks it on a Chinese system in simplified characters. This first version was translated with AI: if something reads wrong, tell us on GitHub (issue #175). The user manual stays in English for now.
+
+## 1.18 (es)
+
+**Novedades**
+- KanzonasPDF en chino simplificado (简体中文): menús, botones y mensajes. Elíjalo en Archivo > Preferencias > General > Idioma; Automático lo elige en un sistema en chino con caracteres simplificados. Esta primera versión se tradujo con IA: si algo se lee mal, avísenos en GitHub (issue #175). El manual del usuario sigue en inglés por ahora.
+
+## 1.18 (it)
+
+**Novità**
+- KanzonasPDF in cinese semplificato (简体中文): menu, pulsanti e messaggi. Sceglilo in File > Preferenze > Generale > Lingua; Automatica lo sceglie su un sistema in cinese con caratteri semplificati. Questa prima versione è stata tradotta con l'IA: se qualcosa suona male, segnalacelo su GitHub (issue #175). Il manuale utente per ora resta in inglese.
+
+## 1.18 (zh_CN)
+
+**新增**
+- KanzonasPDF 现已支持简体中文：菜单、按钮和提示信息。可在“文件 > 首选项 > 常规 > 语言”中选择；选择“自动”时，简体中文系统会自动使用中文。这是首个版本，由 AI 翻译：如有不准确或不自然的地方，欢迎在 GitHub 上告诉我们（issue #175）。用户手册目前仍为英文。
+
 ## 1.17.33
 
 **Fixed**
