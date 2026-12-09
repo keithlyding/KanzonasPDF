@@ -4,37 +4,43 @@ Ideas people have asked for that aren't on the roadmap. The owner decides which 
 docs/ROADMAP.md; until then they wait here so none is lost. Each entry says who asked, where,
 and what the app already does toward it.
 
-## From MrWorldAr (issue #179, 9 Dec 2026)
-An engineer who works with math and presentations, writing in Persian and Arabic.
+## From MrWorldAr (issues #179 and #182, 9 Dec 2026)
+An engineer who works with math and presentations, writing in Persian and Arabic. The owner
+went through the list on 9 Dec 2026: Arabic and Persian in Edit text (with the capture that
+couldn't be edited), the laser trail and disappearing pen, a custom ribbon tab, auto-hide
+ribbon, zoom to content, reading modes, icons from symbol fonts and auto-numbered captions
+moved to docs/ROADMAP.md. Still here, with where they stand:
 
-1. **Choose the tools shown in the toolbar/ribbon** (a customizable toolbar).
-2. **Right-to-left interface languages** (Persian, Arabic): menus and panels laid out right to
-   left, and the translations.
-3. **Area highlight:** a box of color over an area that draws attention while the text and
-   lines under it stay visible (Foxit has one). Mask covers what's under it.
-4. **LaTeX math:** type a formula in LaTeX and insert it into the PDF, plus a character map as
-   in TeXstudio. They pointed to their own PySide6 work: https://github.com/MrWorldAr/QTexVG
-5. **Dynamic right-to-left in text boxes and comments:** each line or paragraph takes its
-   direction from its own text while typing.
-6. **Text and math mixed** in the same text box.
-7. **Choose the tools shown in Full screen** (today Full screen, Ctrl+Shift+L, hides them all).
-8. **Presentations, as an alternative to LaTeX Beamer:** a ribbon tab for templates and themes
-   (make one, use one, pick a theme), new pages from a template, and better links between pages
-   and areas.
-9. **Pages of any size**, for example 16:9 for slides. New PDF offers a fixed list (Letter,
-   Legal, Tabloid, ANSI, ARCH, A4 to A0).
-10. **Insert icons from symbol fonts** (Material Symbols, SF Symbols).
-11. **Numbered captions under pictures** (Figure 1, Figure 2...).
-12. **Auto-hide ribbon as in Microsoft Office:** Collapse ribbon (Ctrl+F1, or double-click a
-    tab) already shows only the tab names and a click on a tab opens it, but it stays open
-    until collapsed again; Office closes it again on a click on the page or Escape.
-13. **Layers for presentations**, as in Xournal++: a layer for the page style and one for the
-    content. The Layers panel already has New layer... and New markups go on; what's missing is
-    making that a way to build slides.
+1. **Presentations, as an alternative to LaTeX Beamer:** a ribbon tab for templates and themes,
+   new pages from a template, and "better links between pages and areas" (not clear what
+   beyond the Links tool: ask him). The owner is open to it without straying from what the app
+   does well. Xournal++-style layers (a page style layer and a content layer) are the template
+   part of this: a master slide.
+2. **Pages of any size for New PDF** (16:9 for slides): New PDF offers a fixed list (Letter to
+   A0, portrait or landscape); a Custom size and a Slide 16:9 preset would be small.
+3. **Choose the tools shown in Full screen**: the owner likes it, not sure how. A small
+   floating toolbar in Full screen (pen, highlighter, laser, eraser, next and previous) that
+   fades when the mouse is still, with a list to choose its tools.
+4. **Insert a PDF as a drawing on a page:** the Image tool already takes SVG (as lines, shapes
+   and text); a PDF goes in only as whole pages (Insert pages from file). A PDF page through
+   the Image tool would use SVG's path.
+5. **LaTeX math** (and text and math mixed in a text box): may stray from the app; it needs a
+   LaTeX renderer. They pointed to their own PySide6 work: https://github.com/MrWorldAr/QTexVG
+6. **Clearer split between Select and Edit objects:** Select picks markups (on the page),
+   Edit objects the page's own text, lines and pictures (inserted and pasted ones too). A hint
+   when something is clicked with the other tool would help.
+7. **Finer control in Edit objects** (each character; a letter's outline edited as in Foxit):
+   outline editing strays toward Inkscape or Illustrator.
+8. **Area highlight:** a rectangle with no border and a see-through fill (its Fill opacity)
+   does most of it; Foxit's blends like a marker (multiply), so black text stays black. A
+   preset would be small.
+9. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
+    and the translations.
 
-Already in the app (told them in the reply): Crop pages (Pages tab), Full screen, the laser
-pointer in presentation mode (L). Fixed in 1.18.2: the Pen staying picked after drawing over an
-earlier stroke, and Arabic and other non-Latin text in headers, footers and watermarks.
+Already in the app: Crop pages, Full screen, the laser pointer in presentation mode (L), SVG
+through the Image tool, Fill opacity. Fixed: the Pen staying picked (1.18.2); Arabic in headers,
+footers and watermarks (1.18.2, copied and searched as typed in 1.18.4). #182 item 9 (the Pen
+and Pencil drop back after each stroke) is the Reuse button being off.
 
 ## From Jlin-7 (issue #175, Dec 2026)
 1. **The user manual in Simplified Chinese** (the menus are in Chinese since 1.18; the manual

@@ -205,6 +205,33 @@ a decision changes or a piece of work lands. Details of each version are in
   and the Drawing tab's lines too, kept in the line's /KZHeads marker.
 ## Next
 The owner sets this list; nothing below is promised until it's here.
+- **Arabic and Persian in Edit text** (1.19; issue #182 items 4 and 7, MrWorldAr; the owner,
+  9 Dec 2026: "Let's fix those two bugs"). Edit text refused right-to-left text
+  (`text_edit.refuse_right_to_left`): it wrote letters left to right, unjoined. A capture of
+  Persian pasted into a page kept its text but couldn't be edited, the same refusal. Written
+  through MuPDF's own layout (joined letters, mixed text in order, its built-in Arabic font),
+  marked with ActualText so it copies, searches and opens in Edit text again as typed.
+  **Direction is automatic and out of sight** (the owner: "I don't want to make this clunky for
+  traditional users. I kind of want it to not really even be known about by people who would
+  never use it"): each paragraph takes its direction from its first letter that has one
+  (Unicode's rule), so text in Western languages behaves exactly as before; no button or
+  setting in the ribbon. An override only where right-to-left text is being edited. Text
+  boxes and comments too (#179 item 5: "each line or paragraph takes its direction from its
+  own text while typing").
+- **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
+  docs/REQUESTS.md; not scheduled):
+  - **Laser pointer with a trail** in presentation mode, as PowerPoint's; and a pen whose
+    strokes disappear after a few seconds (configurable), for teaching (asked with it).
+  - **A custom ribbon tab** ("My tools") the user fills with commands from a list (the owner:
+    "Maybe a custom one").
+  - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
+    it closes again on a click on the page or Escape.
+  - **Zoom to content**: a zoom leaving out the empty margins.
+  - **Reading modes**: Sepia, a green "eye comfort" mode and a dark gray one, beside Night mode.
+  - **Insert icons from symbol fonts** (Material Symbols, SF Symbols).
+  - **Auto-numbered captions under pictures** (the owner: "Auto numbered captions under pics
+    would be better than just numbered captions"): Figure 1, 2... renumbered when pictures are
+    added, deleted or moved, as in Word.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against
