@@ -371,11 +371,24 @@ def _span_entries(span, found, d=None):
     if hit is None:
         return out
     row, i = hit
-    for k, ch in enumerate(text):
-        if i + k >= len(row) or row[i + k][0] != ch:
-            break
-        out[k] = row[i + k]
+    _match(text, row, i, out)
     return out
+
+
+def _match(text, row, j, out, k0=0):
+    """Fill out[k] for text's letters from k0 on with row's letters from j on, in order, as
+    far as they agree. A space in row that text hasn't got is passed over: MuPDF puts one in
+    a row a line of another size crosses on nearly its baseline (one 12-point line half under
+    a 14.5-point one: the letters after it went unmatched, and a strikethrough over the whole
+    line read back on its first word only; random battery, seed 2026120902, step 1113)."""
+    for k in range(k0, len(text)):
+        ch = text[k]
+        while j < len(row) and row[j][0] != ch and row[j][0].isspace() and not ch.isspace():
+            j += 1
+        if j >= len(row) or row[j][0] != ch:
+            break
+        out[k] = row[j]
+        j += 1
 
 
 def _span_entries_along(span, found, d, out):
@@ -397,10 +410,7 @@ def _span_entries_along(span, found, d, out):
     j = next((j for j, e in enumerate(row) if e[5] >= at + 0.01), None)
     if j is None or row[j][0] != text[1]:
         return out
-    for k in range(1, len(text)):
-        if j + k - 1 >= len(row) or row[j + k - 1][0] != text[k]:
-            break
-        out[k] = row[j + k - 1]
+    _match(text, row, j, out, 1)
     if out[1] is not None and out[1][3] > at:
         out[0] = [text[0]] + list(out[1][1:3]) + [at, out[1][3]] + [at, ox, oy]
     return out
