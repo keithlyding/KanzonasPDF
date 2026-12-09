@@ -5065,12 +5065,13 @@ class MainWindow(QMainWindow):
             return
         QApplication.restoreOverrideCursor()
         self._written_over(replaced)
-        QMessageBox.information(self, tr("Compress"),
-                                tr("Saved {path}\n\n{before} MB \u2192 {after} MB ({percent}% "
-                                   "smaller)").format(
-                                    path=path, before=f"{before / 1e6:.2f}",
-                                    after=f"{after / 1e6:.2f}",
-                                    percent=f"{100 - after * 100 / max(1, before):.0f}") + parts)
+        text = tr("Saved {path}\n\n{before} MB \u2192 {after} MB ({percent}% smaller)").format(
+            path=path, before=f"{before / 1e6:.2f}", after=f"{after / 1e6:.2f}",
+            percent=f"{100 - after * 100 / max(1, before):.0f}") + parts
+        if QMessageBox.question(self, tr("Compress"),
+                                text + "\n\n" + tr("Open the smaller copy now?")) == \
+                QMessageBox.Yes:
+            self.open_file(path)
 
     @staticmethod
     def _size_breakdown(path):

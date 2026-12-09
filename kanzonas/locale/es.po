@@ -12255,3 +12255,6 @@ msgstr "Adjuntos: {mb} MB"
 
 msgid "Everything else: {mb} MB"
 msgstr "Todo lo demás: {mb} MB"
+
+msgid "Open the smaller copy now?"
+msgstr "¿Abrir ahora la copia más pequeña?"

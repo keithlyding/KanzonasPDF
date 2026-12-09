@@ -2368,7 +2368,8 @@ pasted into a box, as captures pasted by earlier versions of KanzonasPDF could b
 pixels in the box, copied exactly, so the copy is smaller and draws faster. A picture also used
 by a markup or a pattern is left whole. When it's done, the message shows the sizes before and
 after and what the copy's bytes are spent on: pictures (the largest, with their size in pixels
-and their resolution), fonts, the page drawing and text, attachments, and everything else.</li>
+and their resolution), fonts, the page drawing and text, attachments, and everything else, and
+asks whether to open the smaller copy now.</li>
 <li><b>Save as PDF/A</b> (File &gt; <b>Save as PDF/A...</b>): saves an archival copy that follows
 PDF/A-2b (ISO 19005-2, level B), the standard for keeping a document readable and looking the
 same for decades, which courts, government offices and archives often ask for. In the copy:

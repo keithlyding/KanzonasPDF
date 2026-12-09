@@ -13,7 +13,7 @@ see the English.
 
 **New**
 - Compress has a Same quality choice: pictures keep their full resolution, and the copy still gets smaller.
-- After Compress, the message shows what the copy's size is spent on: pictures (the largest, with their size in pixels and resolution), fonts, page drawing and text, attachments.
+- After Compress, the message shows what the copy's size is spent on: pictures (the largest, with their size in pixels and resolution), fonts, page drawing and text, attachments, and offers to open the copy.
 
 **Fixed**
 - Compress cuts pictures that show only in part down to the part that shows, so files with captures pasted by earlier versions get much smaller and draw faster.
@@ -22,7 +22,7 @@ see the English.
 
 **Novedades**
 - Comprimir tiene la opción Misma calidad: las imágenes conservan toda su resolución, y la copia igualmente queda más pequeña.
-- Después de Comprimir, el mensaje muestra en qué se va el tamaño de la copia: imágenes (las más grandes, con su tamaño en píxeles y su resolución), fuentes, dibujo y texto de las páginas, adjuntos.
+- Después de Comprimir, el mensaje muestra en qué se va el tamaño de la copia: imágenes (las más grandes, con su tamaño en píxeles y su resolución), fuentes, dibujo y texto de las páginas, adjuntos, y ofrece abrir la copia.
 
 **Correcciones**
 - Comprimir recorta las imágenes que se ven solo en parte a la parte que se ve, así que los archivos con capturas pegadas con versiones anteriores quedan mucho más pequeños y se dibujan más rápido.
@@ -31,7 +31,7 @@ see the English.
 
 **Novità**
 - Comprimi ha la scelta Stessa qualità: le immagini mantengono tutta la loro risoluzione, e la copia diventa comunque più piccola.
-- Dopo Comprimi, il messaggio mostra in cosa va la dimensione della copia: immagini (le più grandi, con la dimensione in pixel e la risoluzione), caratteri, disegno e testo delle pagine, allegati.
+- Dopo Comprimi, il messaggio mostra in cosa va la dimensione della copia: immagini (le più grandi, con la dimensione in pixel e la risoluzione), caratteri, disegno e testo delle pagine, allegati, e propone di aprire la copia.
 
 **Correzioni**
 - Comprimi ritaglia le immagini che si vedono solo in parte alla parte che si vede, così i file con catture incollate con versioni precedenti diventano molto più piccoli e si disegnano più in fretta.

@@ -2353,7 +2353,8 @@ in un riquadro, come potevano esserlo le catture incollate con versioni preceden
 del riquadro, copiati esattamente, così la copia è più piccola e si disegna più in fretta. Un'immagine
 usata anche da un'annotazione o da un motivo resta intera. Alla fine, il messaggio mostra le dimensioni
 prima e dopo e in cosa vanno i byte della copia: immagini (le più grandi, con la dimensione in pixel e
-la risoluzione), caratteri, il disegno e il testo delle pagine, allegati e tutto il resto.</li>
+la risoluzione), caratteri, il disegno e il testo delle pagine, allegati e tutto il resto, e
+chiede se aprire subito la copia più piccola.</li>
 <li><b>Salva come PDF/A</b> (File &gt; <b>Salva come PDF/A...</b>): salva una copia d'archivio conforme a
 PDF/A-2b (ISO 19005-2, livello B), lo standard per mantenere un documento leggibile e con lo stesso
 aspetto per decenni, spesso richiesto da tribunali, uffici pubblici e archivi. Nella copia:

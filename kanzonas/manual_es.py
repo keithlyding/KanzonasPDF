@@ -2365,7 +2365,8 @@ pegada en un recuadro, como podían serlo las capturas pegadas con versiones ant
 píxeles del recuadro, copiados exactamente, así que la copia es más pequeña y se dibuja más rápido. Una
 imagen que también usa una marca o un patrón se deja entera. Al terminar, el mensaje muestra los tamaños
 antes y después y en qué se van los bytes de la copia: imágenes (las más grandes, con su tamaño en
-píxeles y su resolución), fuentes, el dibujo y el texto de las páginas, adjuntos y todo lo demás.</li>
+píxeles y su resolución), fuentes, el dibujo y el texto de las páginas, adjuntos y todo lo demás, y
+pregunta si abrir ahora la copia más pequeña.</li>
 <li><b>Guardar como PDF/A</b> (Archivo &gt; <b>Guardar como PDF/A...</b>): guarda una copia de archivo
 que cumple PDF/A-2b (ISO 19005-2, nivel B), la norma para conservar un documento legible y con el
 mismo aspecto durante décadas, que a menudo piden los tribunales, las oficinas de gobierno y los
