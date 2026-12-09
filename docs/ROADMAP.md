@@ -203,8 +203,44 @@ a decision changes or a piece of work lands. Details of each version are in
   arrowhead, and kept in KZProps; other viewers show them, and a program drawing the callout
   anew from its settings shows the first only. **Arrowhead size** for the drawing's own lines
   and the Drawing tab's lines too, kept in the line's /KZHeads marker.
+
+- 1.19 (issue #182 items 4 and 7, #179 item 5, MrWorldAr; the owner, 9 Dec 2026: "Let's fix
+  those two bugs"): **Arabic, Persian, Urdu and Hebrew** in Edit text (changed and new text), text boxes
+  and callouts, laid out by MuPDF's own layout (joined letters, mixed text in order) and read
+  back through each font's own shaping rules, so it copies, searches and opens in Edit text as
+  typed (right_to_left.py). **Direction is automatic and out of sight** (the owner: "I don't
+  want to make this clunky for traditional users. I kind of want it to not really even be
+  known about by people who would never use it"): each paragraph takes its direction from its
+  first letter that has one, so Western text behaves exactly as before; no button or setting
+  in the ribbon. The only override is Right to left in Edit text's right-click menu, shown
+  only for a paragraph with such letters.
 ## Next
 The owner sets this list; nothing below is promised until it's here.
+- **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
+  docs/REQUESTS.md; not scheduled):
+  - **Laser pointer with a trail** in presentation mode, as PowerPoint's; and a pen whose
+    strokes disappear after a few seconds (configurable), for teaching (asked with it).
+  - **A custom ribbon tab** ("My tools") the user fills with commands from a list (the owner:
+    "Maybe a custom one").
+  - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
+    it closes again on a click on the page or Escape.
+  - **Zoom to content**: a zoom leaving out the empty margins.
+  - **Reading modes**: Sepia, a green "eye comfort" mode and a dark gray one, beside Night mode.
+  - **Insert icons from symbol fonts** (Material Symbols, SF Symbols).
+  - **Auto-numbered captions under pictures** (the owner: "Auto numbered captions under pics
+    would be better than just numbered captions"): Figure 1, 2... renumbered when pictures are
+    added, deleted or moved, as in Word.
+  - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
+    the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page.
+  - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
+    PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
+    of the page, not a picture of it).
+  - **A floating toolbar in Full screen** (the owner: "I like the floating toolbar option"):
+    pen, highlighter, laser, eraser, next and previous, fading when the mouse is still, with a
+    list to choose its tools.
+  - **A hint between Select and Edit objects** (the owner: "I like the hint idea as a first
+    step for edit vs select"): clicking the page's own content with Select, or a markup with
+    Edit objects, says which tool picks it.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against

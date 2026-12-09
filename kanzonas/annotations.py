@@ -20,7 +20,7 @@ import weakref
 
 import pymupdf
 
-from . import bookmarks_auto, pdf_speed, pdfcoords, text_guard
+from . import bookmarks_auto, pdf_speed, pdfcoords, right_to_left, text_guard
 from .i18n import tr
 
 pdf_speed.apply()                       # (adding markups doesn't slow down as they add up)
@@ -959,6 +959,46 @@ def text_for_flatten(doc, pages=None):
                 doc.update_stream(x, actual_text_span(text) + stream + b"\nEMC\n")
 
 
+def _right_to_left_look(page, annot, text, boxed, p):
+    """A text box's or callout's appearance for text with letters written right to left
+    (Arabic, Persian, Hebrew...): MuPDF's layout of a plain text box reads every line left
+    to right (a Persian line's words came out in reverse order). Laid out instead from rich
+    text (right_to_left.rich_text: each paragraph in its own direction, as it's typed) by a
+    twin markup on a scratch page like this one, whose appearance this markup takes. Its
+    text (/Contents) stays plain, as every other program reads it; one that draws it anew
+    lays it out its own way. boxed: (its box, the add_freetext_annot settings it was made
+    with); p: its props."""
+    doc = page.parent
+    scratch = pymupdf.open()
+    try:
+        sp = scratch.new_page(width=page.mediabox.width, height=page.mediabox.height)
+        sp.set_mediabox(page.mediabox)
+        sp.set_cropbox(page.cropbox)
+        sp.set_rotation(page.rotation)
+        kw = boxed[1]
+        twin = sp.add_freetext_annot(boxed[0], text, richtext=True, **kw)
+        scratch.xref_set_key(twin.xref, "RC", pymupdf.get_pdf_str(right_to_left.rich_text(
+            text, kw["fontsize"], kw["text_color"], kw["fontname"])))
+        lang = han_lang(doc, text)
+        if lang:
+            scratch.xref_set_key(twin.xref, "Lang", pymupdf.get_pdf_str(lang))
+        if p.get("opacity", 1) < 1:
+            twin.set_opacity(float(p["opacity"]))
+        twin.update()
+        kind, ref = scratch.xref_get_key(twin.xref, "AP/N")
+        if kind != "xref":
+            return          # (no appearance made: this markup keeps its own)
+        mu = pymupdf.mupdf
+        src = mu.pdf_document_from_fz_document(scratch)
+        dst = mu.pdf_document_from_fz_document(doc)
+        got = mu.pdf_graft_object(dst, mu.pdf_new_indirect(src, int(ref.split()[0]), 0))
+        look = mu.pdf_to_num(got)
+        doc.xref_set_key(annot.xref, "AP/N", "%d 0 R" % look)
+        right_to_left.share_fonts(doc, look)    # (each layout embeds its fonts anew)
+    finally:
+        scratch.close()
+
+
 def write(page, model):
     """Model -> new annotation on page. Returns the annotation."""
     kind, p = model["kind"], model["props"]
@@ -1021,13 +1061,13 @@ def write(page, model):
     elif kind == "callout":
         box, target = pymupdf.Rect(model["rect"]), model["points"][0]
         knee = callout_knee(box, target)
-        a = page.add_freetext_annot(box, text, fontsize=float(p.get("fontsize", 11)),
-                                    fontname="helv",
-                                    text_color=to_rgb(p.get("text_color")) or (0, 0, 0),
-                                    fill_color=fill, border_width=width,
-                                    callout=((target.x, target.y), (knee.x, knee.y)),
-                                    line_end=HEADS.get(p.get("head"), HEADS["open"]),
-                                    rotate=(page.rotation + quarter(p)) % 360)
+        boxed = (box, dict(fontsize=float(p.get("fontsize", 11)), fontname="helv",
+                           text_color=to_rgb(p.get("text_color")) or (0, 0, 0),
+                           fill_color=fill, border_width=width,
+                           callout=((target.x, target.y), (knee.x, knee.y)),
+                           line_end=HEADS.get(p.get("head"), HEADS["open"]),
+                           rotate=(page.rotation + quarter(p)) % 360))
+        a = page.add_freetext_annot(boxed[0], text, **boxed[1])
     elif kind == "stamp":
         from . import stamps
         label = p.get("label") or tr("APPROVED")
@@ -1080,11 +1120,12 @@ def write(page, model):
     elif kind == "note":
         a = page.add_text_annot(model["rect"].tl, text or " ", icon="Note")
     elif kind == "textbox":
-        a = page.add_freetext_annot(model["rect"], text, fontsize=float(p.get("fontsize", 11)),
-                                    fontname=COMMENT_FONTS.get(p.get("font"), "helv"),
-                                    text_color=to_rgb(p.get("text_color")) or (0, 0, 0),
-                                    fill_color=fill, border_width=width,
-                                    rotate=(page.rotation + quarter(p)) % 360)
+        boxed = (model["rect"], dict(fontsize=float(p.get("fontsize", 11)),
+                                     fontname=COMMENT_FONTS.get(p.get("font"), "helv"),
+                                     text_color=to_rgb(p.get("text_color")) or (0, 0, 0),
+                                     fill_color=fill, border_width=width,
+                                     rotate=(page.rotation + quarter(p)) % 360))
+        a = page.add_freetext_annot(boxed[0], text, **boxed[1])
     else:
         raise ValueError("unknown annotation kind " + kind)
 
@@ -1162,6 +1203,8 @@ def write(page, model):
         a.set_popup(_popup_rect(page, anchor))
         a.set_open(False)
     a.update()
+    if kind in ("textbox", "callout") and right_to_left.has_rtl(text):
+        _right_to_left_look(page, a, text, boxed, p)
     if kind in LINE_KINDS and (kind in ("polyline", "arc") or model.get("bend") is not None):
         # a bent line's or a polyline's ends: set after update (PyMuPDF's update adds a
         # second, smaller head of its own to a PolyLine) and drawn by MuPDF, as a straight
@@ -1449,8 +1492,12 @@ def _laid_out(page, model):
     d = pymupdf.open()
     try:
         pg = d.new_page(width=big, height=big)
+        rich = right_to_left.has_rtl(text)       # (laid out as it's drawn: write)
         a = pg.add_freetext_annot(rr, text, fontsize=size, fontname=font, text_color=(0, 0, 0),
-                                  border_width=bw, rotate=t)
+                                  border_width=bw, rotate=t, richtext=rich)
+        if rich:
+            d.xref_set_key(a.xref, "RC", pymupdf.get_pdf_str(
+                right_to_left.rich_text(text, size, (0, 0, 0), font)))
         lang = han_lang(page.parent, text)       # (laid out with the letters it will show)
         if lang:
             d.xref_set_key(a.xref, "Lang", pymupdf.get_pdf_str(lang))

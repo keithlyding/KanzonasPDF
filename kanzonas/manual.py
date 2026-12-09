@@ -902,7 +902,8 @@ is a comment (a markup): people can move, edit or delete it in any PDF viewer un
 flattened. Its font can be Helvetica, Times or Courier (Properties > Font): those are the fonts
 every PDF viewer has, so the comment looks the same everywhere. Letters those fonts don't have
 (Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app, every
-character of them. To write text that's part of
+character of them. Each paragraph takes its direction from its own text: one in Arabic, Persian
+or Hebrew reads right to left and lines up on the right. To write text that's part of
 the page, click an empty spot with <b>Edit text</b> (below).</li>
 <li><b>Callout</b> (K): press on the point you're pointing at, drag to where the text goes.</li>
 <li><b>More leaders on a callout</b> (as Bluebeam's Add Leader): select the callout, right-click
@@ -1639,10 +1640,15 @@ is used (- for the minus sign, &Oslash; for the diameter sign, a normal space fo
 one). A Word document's checkboxes and bullets in Wingdings stay what they are: written in
 Wingdings when it's installed, else as the same symbol in another font (&#10065; for its box),
 never as the letter Word stores them under (a "q"). Characters that can't be written at all, such as emoji, are named in a message, and
-nothing is changed. Text written right to left (Hebrew, Arabic) can't be edited, moved or
-added yet (it would come out in the wrong order): a message says so, and nothing is changed.
-A line on a
+nothing is changed. A line on a
 page that still has unapplied redaction marks can't be edited until you apply or remove them.</li>
+<li><b>Arabic, Persian, Urdu and Hebrew</b> (text written right to left) are edited, moved and
+added like any other text: the letters are joined as the language joins them, and each paragraph
+takes its direction from its first letter that has one. A Persian paragraph reads right to left
+and lines up on the right; an English one with a few Arabic words in it reads left to right, the
+Arabic words in their own order. To turn one paragraph the other way, right-click in it while
+editing and check or clear <b>Right to left</b> (the menu has it only for text with such letters).
+Such text copies and is found by Find as you typed it.</li>
 <li><b>Scanned pages</b> (a picture of the paper with recognized text over it, from your
 scanner's OCR or Recognize text): Edit text, Find and replace and moving a line change the
 picture too. The old words are covered with the paper's color, and the new text is written

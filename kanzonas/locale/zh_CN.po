@@ -13124,10 +13124,6 @@ msgstr "小计"
 msgid "Wall area"
 msgstr "墙面面积"
 
-#: text_edit.py:341
-msgid "Text written right to left (Hebrew, Arabic...) can't be rewritten here yet: it would come out in the wrong order. Nothing was changed."
-msgstr "从右向左书写的文本（希伯来语、阿拉伯语...）暂时无法在此处重写：结果会顺序颠倒。未做任何更改。"
-
 #: text_edit.py:1137 text_edit.py:2080
 msgid "Apply or remove the redaction marks on this page before editing its text."
 msgstr "编辑此页面的文本前，请先应用或移除该页上的涂黑标记。"
@@ -13367,3 +13363,6 @@ msgstr "不是 KanzonasPDF 可交换的注释类型"
 #: xfdf.py:1090
 msgid "page {n} isn't in this document"
 msgstr "第 {n} 页不在此文档中"
+
+msgid "Right to left"
+msgstr "从右到左"

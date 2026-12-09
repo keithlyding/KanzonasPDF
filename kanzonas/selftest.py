@@ -190,6 +190,26 @@ def run(log_path):
         return "(nested ActualText read safely)"
     check("text reading guard", t_text_guard)
 
+    def t_right_to_left():
+        # Persian written with Edit text reads back as typed: its joined letter shapes are
+        # read through the font's own shaping rules (fontTools, which must be in the build;
+        # without it the text would copy and search as other characters)
+        import fontTools.ttLib  # noqa: F401
+        from . import text_edit, text_styles
+        text = "زبان فارسی ۱۲۳"
+        d = pymupdf.open()
+        pg = d.new_page()
+        keys = [text_styles.Style(font="Helvetica", size=14)] * len(text)
+        fonts, text, keys = text_styles.resolve_all(pg, text, keys)
+        fonts = text_styles.reinsert(pg, fonts)
+        text_styles.write_lines(pg, pymupdf.Point(100, 200), 0, list(zip(text, keys)), fonts,
+                                1.2 * 14)
+        got = [text_edit.line_text(ln) for _r, ln in text_edit.text_lines(pg)]
+        assert got == [text], "Persian read back as %r" % got
+        assert pg.search_for("فارسی"), "Persian isn't found"
+        return "(Persian written and read back)"
+    check("right-to-left text", t_right_to_left)
+
     def t_gc_main():
         # Python's garbage collector runs only on the main thread (gc_main.py): a collection
         # in a worker thread deleted closed windows off their own thread (a crash)

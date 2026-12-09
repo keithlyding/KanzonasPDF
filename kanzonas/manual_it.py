@@ -886,7 +886,9 @@ Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</li>
 è un commento (un'annotazione): chiunque può spostarla, modificarla o eliminarla in qualsiasi visualizzatore PDF finché non viene
 appiattita. Il suo carattere può essere Helvetica, Times o Courier (Proprietà > Carattere): sono i caratteri che
 ogni visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le lettere che quei caratteri non
-hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri inclusi nell'app, tutte. Per scrivere testo che fa parte
+hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri inclusi nell'app, tutte. Ogni
+paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge da destra
+a sinistra ed è allineato a destra. Per scrivere testo che fa parte
 della pagina, fai clic su un punto vuoto con <b>Modifica testo</b> (più avanti).</li>
 <li><b>Richiamo</b> (K): premi sul punto che vuoi indicare e trascina fino a dove va il testo.</li>
 <li><b>Più linee guida su un richiamo</b> (come Add Leader di Bluebeam): seleziona il richiamo, fai clic destro dove
@@ -1629,10 +1631,16 @@ spazio stretto invisibile...), si prova un font installato più completo come Se
 invisibile). Le caselle e gli elenchi puntati di un documento Word in Wingdings restano quello che sono: scritti in
 Wingdings se è installato, altrimenti come lo stesso simbolo in un altro carattere (&#10065; per la sua casella), mai
 come la lettera con cui Word li memorizza (una "q"). I caratteri che non si possono scrivere affatto, come le emoji, vengono indicati in un messaggio, e
-non viene cambiato nulla. Il testo scritto da destra a sinistra (ebraico, arabo) non si può ancora modificare, spostare o
-aggiungere (risulterebbe nell'ordine sbagliato): un messaggio lo segnala, e non viene cambiato nulla.
-Una riga di una
+non viene cambiato nulla. Una riga di una
 pagina che ha ancora segni di oscuramento non applicati non si può modificare finché non li applichi o li rimuovi.</li>
+<li><b>Arabo, persiano, urdu ed ebraico</b> (testo scritto da destra a sinistra) si modificano,
+spostano e aggiungono come qualsiasi altro testo: le lettere si uniscono come le unisce la lingua, e
+ogni paragrafo prende la direzione dalla sua prima lettera che ne ha una. Un paragrafo in persiano
+si legge da destra a sinistra ed è allineato a destra; uno in inglese con qualche parola araba si
+legge da sinistra a destra, con le parole arabe nel loro ordine. Per girare un paragrafo nell'altro
+verso, fai clic destro su di esso mentre lo modifichi e seleziona o deseleziona <b>Da destra a
+sinistra</b> (il menu lo mostra solo per testo con quelle lettere). Quel testo si copia e Trova lo
+trova come l'hai scritto.</li>
 <li><b>Pagine scansionate</b> (un'immagine del foglio con il testo riconosciuto sopra, dall'OCR dello
 scanner o da Riconosci testo): Modifica testo, Trova e sostituisci e lo spostamento di una riga cambiano anche
 l'immagine. Le vecchie parole vengono coperte con il colore della carta, e il nuovo testo viene scritto

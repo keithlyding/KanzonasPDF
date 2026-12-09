@@ -9,6 +9,42 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19
+
+**New**
+- Arabic, Persian, Urdu and Hebrew in Edit text: edit, move and add text written right to left, with its letters joined and its words in order. It copies and is found by Find as typed.
+- Each paragraph takes its direction from its own text, in Edit text and in text boxes and callouts: a Persian paragraph reads right to left and lines up on the right. To turn one the other way, right-click it while editing and choose Right to left.
+
+**Fixed**
+- A capture of Persian or Arabic text pasted into a page can be edited (Edit text refused it).
+
+## 1.19 (es)
+
+**Novedades**
+- Árabe, persa, urdu y hebreo en Editar texto: edite, mueva y añada texto que se escribe de derecha a izquierda, con las letras unidas y las palabras en orden. Se copia y Buscar lo encuentra tal como se escribió.
+- Cada párrafo toma su dirección de su propio texto, en Editar texto y en los cuadros de texto y llamadas: un párrafo en persa se lee de derecha a izquierda y se alinea a la derecha. Para cambiar la dirección de uno, haga clic derecho en él mientras edita y elija De derecha a izquierda.
+
+**Correcciones**
+- Una captura de texto en persa o árabe pegada en una página se puede editar (Editar texto la rechazaba).
+
+## 1.19 (it)
+
+**Novità**
+- Arabo, persiano, urdu ed ebraico in Modifica testo: modifica, sposta e aggiungi testo scritto da destra a sinistra, con le lettere unite e le parole in ordine. Si copia e Trova lo trova come è stato scritto.
+- Ogni paragrafo prende la direzione dal proprio testo, in Modifica testo e nelle caselle di testo e nei richiami: un paragrafo in persiano si legge da destra a sinistra ed è allineato a destra. Per girarne uno nell'altro verso, fai clic destro su di esso mentre lo modifichi e scegli Da destra a sinistra.
+
+**Correzioni**
+- Un'acquisizione di testo persiano o arabo incollata in una pagina si può modificare (Modifica testo la rifiutava).
+
+## 1.19 (zh_CN)
+
+**新功能**
+- “编辑文本”支持阿拉伯语、波斯语、乌尔都语和希伯来语：可以编辑、移动和添加从右向左书写的文本，字母正确连写，词语顺序正确。复制和“查找”都与输入的内容一致。
+- 在“编辑文本”以及文本框和引线标注中，每个段落按自身文字决定方向：波斯语段落从右向左阅读并右对齐。要改变某个段落的方向，在编辑时右键单击它并选择“从右到左”。
+
+**修复**
+- 粘贴到页面中的波斯语或阿拉伯语截取内容现在可以编辑（“编辑文本”之前会拒绝）。
+
 ## 1.18.5
 
 **Fixed**

@@ -226,6 +226,7 @@ class InlineEditor(QFrame):
         self.text.installEventFilter(self)
         from . import spelling
         spelling.install(self.text)
+        self.text._kz_menu_extra = self._direction_item
         lay.addWidget(self.text)
         self.setFocusPolicy(Qt.ClickFocus)
         self.setFocusProxy(self.text)
@@ -260,6 +261,38 @@ class InlineEditor(QFrame):
         else:
             self.text.selectAll()
         self._format_moved(self.text.currentCharFormat())
+
+    def _direction_item(self, menu, pos):
+        """Right to left, in the right-click menu of a paragraph with letters written right
+        to left (Arabic, Persian, Hebrew...): checked when it reads right to left, as its
+        first letter with a direction says. Clicked, it reads the other way: a mark (RLM or
+        LRM) put at its start says so. Shown nowhere else (the owner, 9 Dec 2026: unknown to
+        those who never need it)."""
+        from . import right_to_left as rtl
+        cur = self.text.cursorForPosition(pos)
+        block = cur.block()
+        text = block.text()
+        if not rtl.has_rtl(text):
+            return
+        backward = rtl.rtl_paragraph(text)
+        menu.addSeparator()
+        a = menu.addAction(tr("Right to left"))
+        a.setCheckable(True)
+        a.setChecked(backward)
+        a.triggered.connect(lambda _=False, b=block: self.set_direction(b, not backward))
+
+    def set_direction(self, block, rtl_wanted):
+        """Make the paragraph (a QTextBlock) read right to left (or left to right): its mark
+        taken off, and one put on when its letters say otherwise."""
+        from . import right_to_left as rtl
+        c = QTextCursor(block)
+        c.beginEditBlock()
+        if block.text()[:1] in (rtl.RLM, rtl.LRM):
+            c.movePosition(QTextCursor.NextCharacter, QTextCursor.KeepAnchor)
+            c.removeSelectedText()
+        if rtl.rtl_paragraph(block.text()) != rtl_wanted:
+            c.insertText(rtl.RLM if rtl_wanted else rtl.LRM)
+        c.endEditBlock()
 
     def see_through(self):
         """The box shows the page under it instead of white: the words are typed where they
