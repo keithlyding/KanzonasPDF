@@ -9,6 +9,30 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.18.2
+
+**Fixed**
+- The Pen always draws: a stroke started on an earlier one moved that one instead (thanks, MrWorldAr).
+- Headers, footers and watermarks in any language: Arabic, Persian, Hebrew, Chinese, Greek, Russian... Before, letters outside Western European ones came out as dots.
+
+## 1.18.2 (es)
+
+**Correcciones**
+- El Lápiz siempre dibuja: un trazo empezado sobre otro anterior movía ese en vez de dibujar (gracias, MrWorldAr).
+- Encabezados, pies de página y marcas de agua en cualquier idioma: árabe, persa, hebreo, chino, griego, ruso... Antes, las letras que no eran de Europa occidental salían como puntos.
+
+## 1.18.2 (it)
+
+**Correzioni**
+- La Penna disegna sempre: un tratto iniziato sopra uno precedente spostava quello invece di disegnare (grazie, MrWorldAr).
+- Intestazioni, piè di pagina e filigrane in qualsiasi lingua: arabo, persiano, ebraico, cinese, greco, russo... Prima le lettere non dell'Europa occidentale uscivano come puntini.
+
+## 1.18.2 (zh_CN)
+
+**修复**
+- “画笔”现在总是绘制：之前从已有笔画上开始的新笔画会移动那条旧笔画（感谢 MrWorldAr）。
+- 页眉、页脚和水印支持任何语言：阿拉伯文、波斯文、希伯来文、中文、希腊文、俄文等。之前西欧字母以外的文字会显示为圆点。
+
 ## 1.18.1
 
 **Fixed**

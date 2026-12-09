@@ -4,7 +4,7 @@ Ideas people have asked for that aren't on the roadmap. The owner decides which 
 docs/ROADMAP.md; until then they wait here so none is lost. Each entry says who asked, where,
 and what the app already does toward it.
 
-## From MrWorldAr (issue #179, 8 Dec 2026)
+## From MrWorldAr (issue #179, 9 Dec 2026)
 An engineer who works with math and presentations, writing in Persian and Arabic.
 
 1. **Choose the tools shown in the toolbar/ribbon** (a customizable toolbar).
