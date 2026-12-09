@@ -878,7 +878,9 @@ Oculte los cuadros con Ver &gt; Mostrar cuadros de comentario.</li>
 <li><b>Cuadro de texto</b> (T): arrastre un cuadro (o haga clic) y escriba. Ctrl+Enter termina la escritura. Un cuadro de texto
 es un comentario (una marca): cualquiera puede moverlo, editarlo o eliminarlo en cualquier visor de PDF hasta que se
 acopla. Su fuente puede ser Helvetica, Times o Courier (Propiedades > Fuente): son las fuentes que
-tiene todo visor de PDF, así que el comentario se ve igual en todas partes. Para escribir texto que forme parte de
+tiene todo visor de PDF, así que el comentario se ve igual en todas partes. Las letras que esas fuentes no tienen
+(chino, japonés, coreano, árabe, griego, ruso...) se toman de fuentes incluidas en la aplicación, todos sus
+caracteres. Para escribir texto que forme parte de
 la página, haga clic en un lugar vacío con <b>Editar texto</b> (más abajo).</li>
 <li><b>Llamada</b> (K): presione en el punto que señala y arrastre hasta donde va el texto.</li>
 <li><b>Más líneas guía en una llamada</b> (como Add Leader de Bluebeam): seleccione la llamada, haga clic con el
@@ -988,7 +990,8 @@ las páginas para tener solo la lista), autor, fecha o tipo. Se abre en una pest
 <li><b>Eliminar comentarios:</b> los de todos, solo los suyos o solo los de una persona, en todas las páginas o en la
 página actual. Deshacer los recupera.</li>
 <li><b>Acoplar comentarios:</b> convierte los comentarios y las marcas en parte permanente de la página, mientras que los campos
-de formulario siguen pudiendo rellenarse. (Documento &gt; Acoplar también acopla los campos de formulario). Las marcas de censura que
+de formulario siguen pudiendo rellenarse. (Documento &gt; Acoplar también acopla los campos de formulario). El texto de un cuadro de texto
+o de una llamada acoplados, en cualquier idioma, se sigue copiando y buscando tal como se escribió. Las marcas de censura que
 aún no se han aplicado nunca se acoplan: incrustadas, parecerían una censura con el
 texto todavía debajo. Si hay alguna, pregunta primero: <b>Aplicarlas primero</b> (el Aplicar censuras
 habitual, para todas las marcas del documento), <b>Dejarlas como marcas</b> (siguen siendo
@@ -2342,7 +2345,8 @@ lo modifica, y entonces la firma deja de validarse.</li>
 
 <h2 id="document">Herramientas de documento</h2>
 <ul>
-<li><b>Reconocer texto (OCR):</b> hace que las páginas escaneadas se puedan buscar y seleccionar. Elija las
+<li><b>Reconocer texto (OCR):</b> hace que las páginas escaneadas se puedan buscar y seleccionar (lee
+inglés y chino; el chino queda en la página como chino, así que Buscar lo encuentra). Elija las
 <b>páginas</b> (Todas, la página actual o una lista como 1-3, 7), si desea <b>omitir las páginas que
 ya contienen texto</b> (activado de forma predeterminada, para que el texto no se duplique) y la <b>precisión</b>:
 <b>Rápida</b> (150 ppp) para escaneos limpios con texto de tamaño normal; <b>Normal</b> (300 ppp);
@@ -2365,7 +2369,9 @@ y los scripts, a menos que desactive esa opción. Revise el resultado antes de c
 <li><b>Encabezado y pie de página, números de página, Bates</b>, <b>Marca de agua</b>,
 <b>Comprimir (guardar una copia más pequeña)</b>, <b>Comparar documentos</b>, <b>Acoplar</b> (convertir las marcas en parte de la página).
 Un encabezado, pie de página o marca de agua puede estar en cualquier idioma: árabe, persa o hebreo (escritos de derecha a
-izquierda, con las letras unidas), chino, griego, ruso...; sus fuentes se incrustan en el PDF.
+izquierda, con las letras unidas), chino, griego, ruso...; sus fuentes se incrustan en el PDF, y su
+texto se copia y se busca tal como se escribió. Lo mismo vale para los nombres y notas que Comparar
+documentos escribe en sus páginas y en su resumen.
 La copia más pequeña conserva la protección con contraseña del documento (contraseña de apertura, permisos), o la
 protección definida en Propiedades de seguridad y aún no guardada. Comprimir pregunta la calidad de imagen:
 <b>Misma calidad (imágenes sin reducir)</b> conserva los píxeles de cada imagen tal como están, y las

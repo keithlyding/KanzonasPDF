@@ -511,6 +511,7 @@ def _qimage(pix):
 
 def _drawing(page, area):
     """snapshot() as the area's own drawing."""
+    from . import annotations
     doc = page.parent
     tmp = pymupdf.open()
     try:
@@ -518,6 +519,7 @@ def _drawing(page, area):
                        widgets=True)
         _add_group_members(page, tmp[0], area)
         _drop_markups_outside(tmp[0], area)
+        annotations.text_for_flatten(tmp)
         tmp.bake()                       # markups and form fields become page drawing
         m = _upright(tmp[0])             # the page now shows as displayed, unrotated
         tp = tmp[0]

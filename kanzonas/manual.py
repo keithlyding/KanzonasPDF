@@ -900,7 +900,9 @@ Hide the boxes with View &gt; Show comment boxes.</li>
 <li><b>Text box</b> (T): drag a box (or click) and type. Ctrl+Enter finishes typing. A text box
 is a comment (a markup): people can move, edit or delete it in any PDF viewer until it's
 flattened. Its font can be Helvetica, Times or Courier (Properties > Font): those are the fonts
-every PDF viewer has, so the comment looks the same everywhere. To write text that's part of
+every PDF viewer has, so the comment looks the same everywhere. Letters those fonts don't have
+(Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app, every
+character of them. To write text that's part of
 the page, click an empty spot with <b>Edit text</b> (below).</li>
 <li><b>Callout</b> (K): press on the point you're pointing at, drag to where the text goes.</li>
 <li><b>More leaders on a callout</b> (as Bluebeam's Add Leader): select the callout, right-click
@@ -1002,7 +1004,8 @@ alone), author, date or type. It opens in a new tab: print it (Ctrl+P) or save i
 <li><b>Delete comments:</b> everyone's, only yours, or only one person's, on all pages or the
 current page. Undo brings them back.</li>
 <li><b>Flatten comments:</b> makes comments and markups a permanent part of the page while form
-fields stay fillable. (Document &gt; Flatten flattens form fields too.) Redaction marks that
+fields stay fillable. (Document &gt; Flatten flattens form fields too.) Text in a flattened text
+box or callout, in any language, still copies and searches as typed. Redaction marks that
 aren't applied yet are never flattened: burned in, they would look like a redaction with the
 text still under them. If there are any, it asks first: <b>Apply them first</b> (the usual
 Apply redactions, for every mark in the document), <b>Keep them as marks</b> (they stay
@@ -2345,7 +2348,8 @@ change it, and then the signature no longer validates.</li>
 
 <h2 id="document">Document tools</h2>
 <ul>
-<li><b>Recognize text (OCR):</b> makes scanned pages searchable and selectable. Choose the
+<li><b>Recognize text (OCR):</b> makes scanned pages searchable and selectable (it reads
+English and Chinese; Chinese goes into the page as Chinese, so Find finds it). Choose the
 <b>pages</b> (All, the current page, or a list such as 1-3, 7), whether to <b>skip pages that
 already contain text</b> (on by default, so text isn't duplicated), and the <b>accuracy</b>:
 <b>Fast</b> (150 dpi) for clean scans with normal-size text; <b>Normal</b> (300 dpi);
@@ -2368,7 +2372,9 @@ and scripts unless you turn that off. Check the result before sharing.</li>
 <li><b>Header &amp; footer, page numbers, Bates</b>, <b>Watermark</b>,
 <b>Compress (save a smaller copy)</b>, <b>Compare documents</b>, <b>Flatten</b> (make markups part of the page).
 A header, footer or watermark can be in any language: Arabic, Persian or Hebrew (written right to
-left, letters joined), Chinese, Greek, Russian...; its fonts are embedded in the PDF.
+left, letters joined), Chinese, Greek, Russian...; its fonts are embedded in the PDF, and its
+text copies and searches as typed. So can the names and notes Compare documents writes on its
+pages and its summary.
 The smaller copy keeps the document's password protection (open password, permissions), or the
 protection set in Security properties and not saved yet. Compress asks for the image quality:
 <b>Same quality (pictures not reduced)</b> keeps every picture's pixels as they are, and the

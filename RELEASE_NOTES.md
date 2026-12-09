@@ -9,6 +9,38 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.18.4
+
+**Fixed**
+- Chinese in text boxes, callouts and signature placeholders shows every character (some, such as 签 and 页, were left out).
+- Recognize text (OCR) makes Chinese scans searchable: the Chinese it reads used to go in as dots.
+- Compare documents writes file names and its report in any language (other letters came out as question marks).
+- Arabic and Persian headers, footers and watermarks, and text boxes once flattened or captured, copy and search as typed.
+
+## 1.18.4 (es)
+
+**Correcciones**
+- El chino en cuadros de texto, llamadas y marcadores de firma muestra todos los caracteres (algunos, como 签 y 页, se omitían).
+- Reconocer texto (OCR) hace que los escaneos en chino se puedan buscar: el chino que leía quedaba como puntos.
+- Comparar documentos escribe los nombres de archivo y su informe en cualquier idioma (las demás letras salían como signos de interrogación).
+- Los encabezados, pies de página y marcas de agua en árabe y persa, y los cuadros de texto acoplados o capturados, se copian y se buscan tal como se escribieron.
+
+## 1.18.4 (it)
+
+**Correzioni**
+- Il cinese nelle caselle di testo, nei richiami e nei segnaposto per la firma mostra tutti i caratteri (alcuni, come 签 e 页, venivano omessi).
+- Riconosci testo (OCR) rende ricercabili le scansioni in cinese: il cinese letto finiva come puntini.
+- Confronta documenti scrive i nomi dei file e il suo riepilogo in qualsiasi lingua (le altre lettere uscivano come punti interrogativi).
+- Intestazioni, piè di pagina e filigrane in arabo e persiano, e le caselle di testo appiattite o catturate, si copiano e si cercano così come sono stati scritti.
+
+## 1.18.4 (zh_CN)
+
+**修复**
+- 文本框、标注框和签名占位符中的中文现在能显示所有字符（之前会漏掉一些字符，例如“签”和“页”）。
+- “识别文本 (OCR)”现在可以让中文扫描件被搜索：之前识别出的中文会变成圆点。
+- “比较文档”现在可以用任何语言写出文件名和比较报告（之前其他文字会显示为问号）。
+- 阿拉伯文和波斯文的页眉、页脚、水印，以及拼合或捕获后的文本框，现在可以按原文复制和搜索。
+
 ## 1.18.3
 
 **Fixed**
