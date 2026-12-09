@@ -88,6 +88,7 @@ class _Walk:
         self.wanted = wanted            # the pictures worth following (xref -> (w, h))
         self.parts = {}                 # picture xref -> Rect of its unit square (y down)
         self.placed = {}                # picture xref -> the matrix it was first drawn with
+        self.shown = {}                 # form xref -> whether any of its uses can show
         self.walked = set()             # objects whose drawing or resources were followed
         self._names = {}                # holder xref -> {name: xref}
         self._reaches = {}              # form xref -> whether a wanted picture is under it
@@ -135,13 +136,16 @@ class _Walk:
         self._reaches[x] = found
         return found
 
-    def page(self, page):
+    def page(self, page, area=None):
+        """Follow page's drawing; area: only what shows in it counts (a rect in the page's
+        coordinates, as page.rect)."""
         if not self._reach(page.xref):
             return
         self.walked.add(page.xref)
         data = page.read_contents()
         # (the page's edges in its drawing's own coordinates: nothing outside them shows)
-        clip = page.cropbox * ~page.transformation_matrix
+        clip = (page.cropbox if area is None else page.cropbox & area) * \
+            ~page.transformation_matrix
         self._draw(data, page.xref, pymupdf.Matrix(1, 0, 0, 1, 0, 0), clip, 0)
 
     def _draw(self, data, holder, ctm, clip, depth):
@@ -205,7 +209,10 @@ class _Walk:
                 clip = box if clip is None else clip & box
             except (TypeError, ValueError):
                 pass    # (an unreadable BBox clips nothing)
-        self._draw(doc.xref_stream(x) or b"", x, ctm, clip, depth + 1)
+        shows = clip is None or not clip.is_empty
+        self.shown[x] = self.shown.get(x, False) or shows
+        if shows:
+            self._draw(doc.xref_stream(x) or b"", x, ctm, clip, depth + 1)
 
     def _picture(self, x, ctm, clip):
         if abs(ctm.a * ctm.d - ctm.b * ctm.c) < 1e-12:
@@ -351,21 +358,13 @@ def _referrers(doc):
     return refs
 
 
-def visible_parts(doc, wanted):
-    """{xref: Rect} of the pictures in `wanted` drawn only where this follows (the pages and
-    the forms they draw), each with the part of its unit square (y down) that can show; an
-    empty Rect when none of it shows."""
-    walk = _Walk(doc, wanted)
-    for page in doc:
-        walk.page(page)
-    if not walk.parts:
-        return {}
+def _only_followed(doc, walk, xrefs):
+    """Those of xrefs drawn only where walk followed: every object naming one, and every one
+    naming those up to the pages, is one whose drawing was followed."""
     refs = _referrers(doc)
     pages = {page.xref for page in doc}
-    out = {}
-    for x, part in walk.parts.items():
-        # every object naming the picture, and every one naming those up to the pages, must
-        # be one whose drawing was followed: otherwise it's also drawn somewhere else
+    out = set()
+    for x in xrefs:
         todo, seen, ok = [x], {x}, True
         while todo and ok:
             for r in refs.get(todo.pop(), ()):
@@ -376,8 +375,35 @@ def visible_parts(doc, wanted):
                     seen.add(r)
                     todo.append(r)
         if ok:
-            out[x] = part
+            out.add(x)
     return out
+
+
+def hidden_forms(doc, area):
+    """The drawing groups (forms) of a one-page document that don't show in area (a rect in
+    its page's coordinates) wherever they're drawn: Capture area empties them, so a capture
+    of a spot doesn't carry every earlier paste on the page."""
+    pictures = {x: None for x in range(1, doc.xref_length())
+                if doc.xref_get_key(x, "Subtype")[1] == "/Image"}
+    walk = _Walk(doc, pictures)
+    for page in doc:
+        walk.page(page, area)
+    hidden = [x for x, shows in walk.shown.items() if not shows]
+    return _only_followed(doc, walk, hidden) if hidden else set()
+
+
+def visible_parts(doc, wanted, area=None):
+    """{xref: Rect} of the pictures in `wanted` drawn only where this follows (the pages and
+    the forms they draw), each with the part of its unit square (y down) that can show; an
+    empty Rect when none of it shows. area: only what shows in it counts (a rect in the
+    coordinates of a one-page document's page: Capture area's box)."""
+    walk = _Walk(doc, wanted)
+    for page in doc:
+        walk.page(page, area)
+    if not walk.parts:
+        return {}
+    keep = _only_followed(doc, walk, walk.parts)
+    return {x: part for x, part in walk.parts.items() if x in keep}
 
 
 def cut_hidden(doc):
