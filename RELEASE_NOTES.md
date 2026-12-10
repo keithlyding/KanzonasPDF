@@ -9,6 +9,38 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.8
+
+**New**
+- With the ribbon collapsed (Ctrl+F1), a click on a tab opens it for a moment: it closes again when you use a command, click elsewhere or press Escape. Double-click a tab to keep it open.
+
+**Fixed**
+- Double-clicking a ribbon tab now collapses the ribbon (it opened again at once).
+
+## 1.19.8 (es)
+
+**Novedades**
+- Con la cinta contraída (Ctrl+F1), un clic en una pestaña la abre un momento: se cierra de nuevo al usar un comando, hacer clic en otro lugar o pulsar Escape. Haga doble clic en una pestaña para dejarla abierta.
+
+**Correcciones**
+- Hacer doble clic en una pestaña de la cinta ahora la contrae (antes se volvía a abrir enseguida).
+
+## 1.19.8 (it)
+
+**Novità**
+- Con la barra multifunzione compressa (Ctrl+F1), un clic su una scheda la apre per un momento: si richiude quando usi un comando, fai clic altrove o premi Esc. Fai doppio clic su una scheda per lasciarla aperta.
+
+**Correzioni**
+- Il doppio clic su una scheda della barra multifunzione ora la comprime (prima si riapriva subito).
+
+## 1.19.8 (zh_CN)
+
+**新增**
+- 功能区折叠时（Ctrl+F1），单击选项卡会临时展开它：使用命令、单击其他位置或按 Esc 后会再次收起。双击选项卡可保持展开。
+
+**修复**
+- 双击功能区选项卡现在可以折叠功能区（以前会立即重新展开）。
+
 ## 1.19.7
 
 **Fixed**
