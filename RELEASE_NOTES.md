@@ -9,6 +9,42 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20
+
+**New**
+- Export to Word of scanned pages holds up on real forms and letters: bold and italic words stay bold and italic, word by word, and underlined headings stay underlined. A form's lines to write on become underscores where they are (a signature's line over its label, a date's line with its slashes), and its check boxes become box characters, so you can fill the form in in Word.
+- Checking for updates: KanzonasPDF now checks the first time you open it each day, and at 8 AM if it's open then, never at other times. When it can't reach GitHub, a notice at the bottom of the window says why, with Try again.
+
+**Fixed**
+- Export to Word: the lines of a signature row came out as pictures that pushed their labels out of sight, and a table's lines close to its text could be cut short.
+
+## 1.20 (es)
+
+**Novedades**
+- Exportar a Word de páginas escaneadas funciona bien con formularios y cartas reales: las palabras en negrita y en cursiva siguen en negrita y en cursiva, palabra por palabra, y los títulos subrayados siguen subrayados. Las líneas para escribir de un formulario pasan a ser guiones bajos donde están (la línea de una firma sobre su etiqueta, la línea de una fecha con sus barras), y sus casillas pasan a ser caracteres de casilla, para que pueda rellenar el formulario en Word.
+- Buscar actualizaciones: KanzonasPDF ahora busca la primera vez que lo abre cada día, y a las 8 de la mañana si está abierto entonces, nunca en otros momentos. Cuando no puede comunicarse con GitHub, un aviso en la parte inferior de la ventana dice por qué, con Reintentar.
+
+**Correcciones**
+- Exportar a Word: las líneas de una fila de firmas salían como imágenes que ocultaban sus etiquetas, y las líneas de una tabla cercanas a su texto podían salir cortadas.
+
+## 1.20 (it)
+
+**Novità**
+- Esporta in Word delle pagine scansionate funziona bene con moduli e lettere reali: le parole in grassetto e in corsivo restano in grassetto e in corsivo, parola per parola, e i titoli sottolineati restano sottolineati. Le linee su cui scrivere di un modulo diventano trattini bassi dove si trovano (la linea di una firma sopra la sua etichetta, la linea di una data con le sue barre), e le sue caselle diventano caratteri di casella, così puoi compilare il modulo in Word.
+- Verifica aggiornamenti: KanzonasPDF ora verifica la prima volta che lo apri ogni giorno, e alle 8 del mattino se è aperto in quel momento, mai in altri momenti. Quando non riesce a raggiungere GitHub, un avviso in fondo alla finestra dice perché, con Riprova.
+
+**Correzioni**
+- Esporta in Word: le linee di una riga di firme uscivano come immagini che nascondevano le loro etichette, e le linee di una tabella vicine al suo testo potevano uscire tagliate.
+
+## 1.20 (zh_CN)
+
+**新功能**
+- 扫描页“导出到 Word”现在能很好地处理真实的表单和信件：粗体和斜体逐词保留，带下划线的标题仍带下划线。表单上供填写的线会在原位置变成下划线（签名栏标签上方的线、带斜杠的日期栏），复选框变成方框字符，方便在 Word 中填写表单。
+- 检查更新：KanzonasPDF 现在只在每天第一次打开时检查，以及在早上 8 点仍打开时检查，其他时间从不检查。无法连接 GitHub 时，窗口底部的通知会说明原因，并提供“重试”。
+
+**修复**
+- 导出到 Word：签名栏的线以前会变成图片，把下面的标签挤出视野；表格中靠近文字的线可能被截短。
+
 ## 1.19.10
 
 **New**
