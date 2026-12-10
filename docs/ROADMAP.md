@@ -239,6 +239,12 @@ a decision changes or a piece of work lands. Details of each version are in
   tightly"); the manual and what the window shows are this app's own, and every change to
   the help is checked with the Kanzonas-Site session before it merges (AGENTS.md).
 
+- 1.19.11 (MrWorldAr, #182; the owner, 9 Dec 2026: "I like the hint idea as a first step for
+  edit vs select"): **a hint between Select and Edit objects**. Outside CAD mode, a click with
+  Select on the page's own lines or pictures (not its text, which Select selects), or with
+  Edit objects on a markup, says in the status bar which tool picks it
+  (DocumentView.hint_other_tool, through the cached hit indexes: one lookup per click).
+
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
@@ -260,9 +266,6 @@ The owner sets this list; nothing below is promised until it's here.
     pen, highlighter, laser, eraser, next and previous, fading when the mouse is still, with a
     list to choose its tools. Kept after the scope test (the owner, 10 Dec 2026), though it
     leans toward presentations: keep it small, with no settings beyond the list of tools.
-  - **A hint between Select and Edit objects** (the owner: "I like the hint idea as a first
-    step for edit vs select"): clicking the page's own content with Select, or a markup with
-    Edit objects, says which tool picks it.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against

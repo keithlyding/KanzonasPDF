@@ -12551,3 +12551,9 @@ msgstr "Todos los comandos"
 
 msgid "{n} found"
 msgstr "{n} encontrados"
+
+msgid "That's part of the page itself: Edit objects picks it (Select picks markups and text)."
+msgstr "Eso es parte de la propia página: lo toma Editar objetos (Seleccionar toma marcas y texto)."
+
+msgid "That's a markup: Select picks it (Edit objects picks the page's own text, lines and pictures)."
+msgstr "Eso es una marca: la toma Seleccionar (Editar objetos toma el texto, las líneas y las imágenes propias de la página)."

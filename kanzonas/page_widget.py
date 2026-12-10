@@ -1865,6 +1865,7 @@ class PageWidget(QWidget):
         if ctrl_held(e):
             self.view.hold_others(self.index)   # (what's selected on other pages stays)
         if item is None:
+            self.view.hint_other_tool(self.index, pdf, "editobjects")
             # drag a box from empty space: select everything inside it
             if not ctrl_held(e):
                 self.view.clear_object_selection()
@@ -2896,6 +2897,8 @@ class PageWidget(QWidget):
             if self._link_press is None and self._press_on_markup(pos, pdf, ctrl_held(e),
                                                                   cards=True):
                 return
+            if self._link_press is None:
+                self.view.hint_other_tool(self.index, pdf, "select")
         if tool in TEXT_TOOLS:
             if self._triple_click(e):
                 return
