@@ -51,7 +51,7 @@ def tr(text):
     return _translate(text) if _translate is not None else text
 
 
-TEMPLATE_VERSION = "3.0.1"     # raised with every change here (help/README.md in Kanzonas-Site)
+TEMPLATE_VERSION = "3.0.2"     # raised with every change here (help/README.md in Kanzonas-Site)
 
 SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
 DEFAULT_SIZE = 11
@@ -82,6 +82,7 @@ p, li {{ line-height: 150%; }}
 p {{ margin-top: 4px; margin-bottom: 12px; }}
 li {{ margin-bottom: 6px; }}
 .where {{ color: {c["gray"]}; margin-top: 0px; }}
+.keys {{ margin-bottom: 2px; }}
 .key {{ background-color: {c["key"]}; font-family: monospace; }}
 .crumb {{ color: {c["gray"]}; font-size: {size - 1}pt; }}
 .cap {{ color: {c["gray"]}; font-size: {size - 1}pt; }}
@@ -154,6 +155,10 @@ def render(ch, number, dark, previous=None, following=None):
         return '<h3><a name="%s"></a>%d.%d&nbsp; %s</h3>' % (m.group(1), number, count[0],
                                                              m.group(2))
     body = re.sub(r'<h3 id="([^"]+)">(.*?)</h3>', topic, body, flags=re.S)
+    # a shortcut with a where line under it: the two sit together under the topic's name
+    body = re.sub(r'<p class="shortcut">(.*?)</p>(?=\s*<p class="where">)',
+                  lambda m: '<p class="keys">%s %s</p>' % (tr("Shortcut:"), _keys(m.group(1))),
+                  body, flags=re.S)
     body = re.sub(r'<p class="shortcut">(.*?)</p>',
                   lambda m: "<p>%s %s</p>" % (tr("Shortcut:"), _keys(m.group(1))), body,
                   flags=re.S)
