@@ -659,8 +659,10 @@ Inizia semplicemente a digitare sopra il disegno (non serve fare prima clic nell
 <b>SC</b> Scala, <b>MI</b> Specchia, <b>E</b> Elimina (anche ERASE, DEL), <b>AL</b> Allinea,
 <b>AR</b> Serie, <b>TR</b> Taglia; oppure l'inizio del nome di un comando: MOV, COP, ROT, TRI...</li>
 <li>Qualsiasi altro comando con il suo nome, come lo trova la tavolozza dei comandi (Ctrl+Shift+P): "rett",
-"nuvola", "adatta alla pagina", "salva con nome"... Mentre digiti, sopra la riga compare un elenco dei comandi
-corrispondenti; Freccia su e Freccia giù scelgono al suo interno. Viene eseguita solo una corrispondenza sicura: il
+"nuvola", "adatta alla pagina", "salva con nome"... Dalla seconda lettera, sopra la riga compare un
+elenco dei comandi il cui nome, o una delle sue parole, inizia con ciò che hai digitato ("ru" elenca Ruota e Ruota
+pagina a sinistra e a destra), con i nomi brevi dei comandi CAD e il menu e la scorciatoia di ogni comando; si
+accorcia a ogni lettera che digiti. Scegline uno con il mouse, oppure con Freccia su e Freccia giù e Invio. Viene eseguita solo una corrispondenza sicura: il
 nome intero del comando, oppure almeno tre lettere che iniziano il nome (o una delle sue parole) di quel solo comando e
 di nessun altro. Accenti e maiuscole non contano. I comandi che chiudono la finestra o tolgono qualcosa dal
 documento (Esci, Chiudi scheda, Elimina pagine, Rimuovi filigrane...) vengono eseguiti solo se digitati per intero, così

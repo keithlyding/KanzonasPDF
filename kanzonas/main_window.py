@@ -3320,7 +3320,9 @@ class MainWindow(QMainWindow):
         if QApplication.closingDown():
             return False            # the app is being torn down: nothing here is safe to touch
         if t == QEvent.Resize and obj is getattr(self, "thumbs", None):
-            QTimer.singleShot(0, self._fit_thumbs)     # after the list has laid out its new size
+            # after the list has laid out its new size (dropped if the list is gone by then: a
+            # window closed right after a resize)
+            QTimer.singleShot(0, obj, self._fit_thumbs)
         if t == QEvent.KeyPress and obj is getattr(self, "thumbs", None) and \
                 e.key() in (Qt.Key_Delete, Qt.Key_Backspace) and not e.modifiers():
             self._page_op("del")                        # Delete in the page list: those pages
