@@ -68,6 +68,9 @@ branch (it copies the file in unchanged and records the commit and SHA-256 in
 record; `.gitattributes` keeps git from giving it Windows line endings), as a user-facing
 change. What it shows is this app's own (`kanzonas/help.py`, the
 manual, the All commands chapter), written by help/SPEC.md.
+When the help window changes in Kanzonas-Site, nothing is done here right away (the owner, 10
+Dec 2026): the newest one is copied in the next time this app's help changes, or when the
+owner asks.
 
 ## Plans and decisions
 The order of work and the owner's decisions are in docs/ROADMAP.md: read it before starting a
