@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.1
+
+**New**
+- Export to PowerPoint: each page's text is now in text boxes you can edit, one per line, in its font, size and color, over a picture of the rest of the page. Scanned pages with recognized text come out as text too. The text is still in the speaker notes.
+
+## 1.20.1 (es)
+
+**Novedades**
+- Exportar a PowerPoint: el texto de cada página ahora está en cuadros de texto que puede editar, uno por línea, con su fuente, tamaño y color, sobre una imagen del resto de la página. Las páginas escaneadas con texto reconocido también salen como texto. El texto sigue estando en las notas del orador.
+
+## 1.20.1 (it)
+
+**Novità**
+- Esporta in PowerPoint: il testo di ogni pagina ora è in caselle di testo che puoi modificare, una per riga, con il suo carattere, la sua dimensione e il suo colore, sopra un'immagine del resto della pagina. Anche le pagine scansionate con testo riconosciuto escono come testo. Il testo è ancora nelle note del relatore.
+
+## 1.20.1 (zh_CN)
+
+**新功能**
+- 导出到 PowerPoint：每页的文字现在放在可编辑的文本框中，每行一个，保留其字体、字号和颜色，叠放在页面其余部分的图片上。已识别文字的扫描页也会以文字导出。文字仍保留在演讲者备注中。
+
 ## 1.20
 
 **New**

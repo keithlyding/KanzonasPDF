@@ -4594,9 +4594,17 @@ di casella (&#9744;, &#9746; se spuntate), così puoi compilare il modulo in Wor
 <p>Confronta il testo con la scansione: il riconoscimento può leggere male qualche lettera. Una
 pagina scansionata senza testo riconosciuto entra come un'unica immagine. Il messaggio alla fine
 dell'esportazione elenca le pagine scansionate di ciascun tipo.</p>
-<p>PowerPoint crea una diapositiva per pagina con un'immagine della pagina (per mostrarla com'è; il
-testo e i disegni di una diapositiva non si possono modificare come testo e forme di
-PowerPoint).</p>
+<p>PowerPoint crea una diapositiva per pagina:</p>
+<ul>
+<li>il testo della pagina in caselle di testo che puoi modificare (una per riga), nel suo
+carattere, dimensione e colore, dove si trova sulla pagina;</li>
+<li>sopra un'immagine del resto della pagina: i suoi disegni, immagini e annotazioni, che non si
+possono modificare come forme di PowerPoint;</li>
+<li>il testo della pagina, di nuovo, nelle note del relatore della diapositiva.</li>
+</ul>
+<p>Il testo che non è orizzontale (ruotato, o scritto lungo un disegno) resta nell'immagine. Le
+pagine scansionate con testo riconosciuto sono lette come per Word, quindi anche il loro testo
+esce come testo. Un carattere che il computer non ha, PowerPoint lo mostra con uno simile.</p>
 <p>Le immagini sono una per pagina, con il nome che scegli più il numero di pagina (plan_p1.png,
 plan_p2.png...); se qualcuna esiste già, ti viene chiesto una sola volta prima di
 sostituirle.</p>

@@ -4522,7 +4522,7 @@ class MainWindow(QMainWindow):
         else:
             fn = {"word": export.to_word, "excel": export.to_excel,
                   "ppt": export.to_powerpoint, "txt": export.to_text}[eid]
-            if eid == "word":
+            if eid in ("word", "ppt"):
                 # scanned pages are matched to the installed fonts: the list is made here, on
                 # this thread (a scan of it under way is advanced by a timer on this thread)
                 from . import text_edit
@@ -4556,9 +4556,10 @@ class MainWindow(QMainWindow):
                                "the PDF aren't included.").format(
                 lines=result['lines'], curves=result['curves'], text=result['text'])
         elif eid == "ppt":
-            msg += "\n\n" + tr("Each page is a picture on its slide; its text is in the speaker "
-                               "notes.")
-        elif eid == "word" and isinstance(result, dict):
+            msg += "\n\n" + tr("Each page is a slide: its text in text boxes you can edit, "
+                               "over a picture of the rest of the page. Its text is also in the "
+                               "speaker notes.")
+        if eid in ("word", "ppt") and isinstance(result, dict):
             def _page_list(numbers, most=12):
                 return ", ".join(map(str, numbers[:most])) + (", ..." if len(numbers) > most
                                                               else "")
