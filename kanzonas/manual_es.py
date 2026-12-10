@@ -2871,6 +2871,10 @@ antiguas en cada fuente estándar y en las fuentes instaladas habituales (Arial,
 Roman, Courier New y otras), normal, negrita y cursiva, las compara con las letras escaneadas y usa
 la más parecida, con el tamaño y sobre la línea base que encajan, en el color de tinta del escaneo
 (gris, azul...).</li>
+<li>Las letras estrechas o anchas, como las mayúsculas condensadas de un sello de fecha, reciben
+la fuente a su misma altura, escrita más estrecha o más ancha para que la línea nueva sea tan
+larga como la antigua. El editor también muestra el texto estrechado, y la barra de estado indica
+el ancho ("Se igualó el escaneo: Helvetica Negrita, 19 pt, al 66% de ancho...").</li>
 <li>El editor se abre con esa fuente y ese tamaño, y la barra de estado indica con qué se igualó
 ("Se igualó el escaneo: Helvetica Bold, 11 pt"). Una fuente o un tamaño elegidos en Propiedades
 siguen teniendo prioridad.</li>

@@ -1278,6 +1278,10 @@ msgstr "{wanted} no está instalada en ese estilo o le faltan algunos de estos c
 msgid "Matched the scan: {font}, {size} pt, in the scan's color."
 msgstr "Se igualó el escaneo: {font}, {size} pt, en el color del escaneo."
 
+#: document_view.py
+msgid "Matched the scan: {font}, {size} pt, {width}% wide (the scan's letters are narrower or wider), in the scan's color."
+msgstr "Se igualó el escaneo: {font}, {size} pt, al {width}% de ancho (las letras del escaneo son más estrechas o más anchas), en el color del escaneo."
+
 #: document_view.py:3616
 msgid "Edited in {font}."
 msgstr "Editado en {font}."

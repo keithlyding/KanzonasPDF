@@ -2645,6 +2645,10 @@ the picture too:</p>
 font and in common installed ones (Arial, Calibri, Times New Roman, Courier New and others),
 regular, bold and italic, compares them with the scanned letters, and uses the closest one, at the
 size and on the baseline that fit, in the scan's ink color (gray, blue...).</li>
+<li>Narrow or wide letters, such as a date stamp's condensed capitals, get the font as tall as
+they are, written narrower or wider so the new line is as long as the old one. The editor shows
+the text narrowed too, and the status bar says how wide ("Matched the scan: Helvetica Bold,
+19 pt, 66% wide...").</li>
 <li>The editor opens in that font and size, and the status bar says what was matched ("Matched the
 scan: Helvetica Bold, 11 pt"). A font or size picked in Properties still wins.</li>
 <li>Form lines under the text and the text of the lines above and below stay as they are. A

@@ -8261,14 +8261,17 @@ class DocumentView(QScrollArea):
             box = QRectF(c.x() - bw / 2, c.y() - bh / 2, bw, bh)
             box.moveLeft(max(0.0, min(box.left(), w.width() - bw)))
             box.moveTop(max(0.0, min(box.top(), w.height() - bh)))
+        base = styled.main._replace(size=round(size, 2)) if styled else None
+        if scan and scan.get("stretch", 1.0) != 1.0 and not chosen:
+            # (a condensed or wide typeface in the scan: typed narrower or wider, as written)
+            base = text_styles.Style(size=round(new_size or size, 2), bold=bool(scan["bold"]),
+                                     stretch=scan["stretch"])
         ed = InlineEditor(w, box, old, chosen[0] if chosen else hint,
                           (new_size or size) * self.zoom,
                           click=w.to_screen_pt(pt) if upright else None,
                           bold=bool(scan and scan["bold"] and not chosen),
                           runs=text_styles.runs_of(styled.text, styled.keys) if styled else None,
-                          zoom=self.zoom,
-                          base=styled.main._replace(size=round(size, 2)) if styled else None,
-                          tools=styled is not None)
+                          zoom=self.zoom, base=base, tools=styled is not None)
         if not upright:
             # the box is upright, the line isn't: put the cursor where the click falls along
             # the line instead (not the whole line selected, which typing would replace)
@@ -8606,10 +8609,15 @@ class DocumentView(QScrollArea):
                     msg = tr("{wanted} isn't installed in that style or lacks some of these "
                              "characters. Matched the scan: {font}, {size} pt, in the scan's "
                              "color.")
+                elif sc.get("stretch", 1.0) != 1.0:
+                    msg = tr("Matched the scan: {font}, {size} pt, {width}% wide (the scan's "
+                             "letters are narrower or wider), in the scan's color.")
                 else:
                     msg = tr("Matched the scan: {font}, {size} pt, in the scan's color.")
                 self.statusMessage.emit(msg.format(wanted=wanted[0] if wanted else "",
-                                                   font=shown, size="%g" % sc["size"]))
+                                                   font=shown, size="%g" % sc["size"],
+                                                   width="%d" % round(
+                                                       100 * sc.get("stretch", 1.0))))
             return
         if font.startswith("KZF"):
             self._fonts_added = True

@@ -4007,6 +4007,10 @@ msgstr "{wanted} 未安装该样式，或缺少其中某些字符。已匹配扫
 msgid "Matched the scan: {font}, {size} pt, in the scan's color."
 msgstr "已匹配扫描件：{font}，{size} pt，使用扫描件的颜色。"
 
+#: document_view.py
+msgid "Matched the scan: {font}, {size} pt, {width}% wide (the scan's letters are narrower or wider), in the scan's color."
+msgstr "已匹配扫描件：{font}，{size} pt，宽度 {width}%（扫描件的字母更窄或更宽），使用扫描件的颜色。"
+
 #: document_view.py:8617
 msgid "{font} isn't installed in that style or lacks some of these characters; kept the line's own font."
 msgstr "{font} 未安装该样式，或缺少其中某些字符；已保留该行原有字体。"

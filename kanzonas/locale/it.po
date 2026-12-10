@@ -1284,6 +1284,10 @@ msgstr "{wanted} non è installato in quello stile o non contiene alcuni di ques
 msgid "Matched the scan: {font}, {size} pt, in the scan's color."
 msgstr "Adattato alla scansione: {font}, {size} pt, nel colore della scansione."
 
+#: document_view.py
+msgid "Matched the scan: {font}, {size} pt, {width}% wide (the scan's letters are narrower or wider), in the scan's color."
+msgstr "Adattato alla scansione: {font}, {size} pt, al {width}% di larghezza (le lettere della scansione sono più strette o più larghe), nel colore della scansione."
+
 #: document_view.py:3616
 msgid "Edited in {font}."
 msgstr "Modificato in {font}."

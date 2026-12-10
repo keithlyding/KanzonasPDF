@@ -2905,6 +2905,10 @@ vecchie parole in ogni font standard e nei font installati più comuni (Arial, C
 Roman, Courier New e altri), normale, grassetto e corsivo, le confronta con le lettere scansionate e
 usa il più simile, alla dimensione e sulla linea di base adatte, nel colore dell'inchiostro della
 scansione (grigio, blu...).</li>
+<li>Le lettere strette o larghe, come le maiuscole condensate di un timbro con la data, ricevono
+il font alla loro stessa altezza, scritto più stretto o più largo perché la nuova riga sia lunga
+quanto la vecchia. Anche l'editor mostra il testo ristretto, e la barra di stato indica la
+larghezza ("Adattato alla scansione: Helvetica Grassetto, 19 pt, al 66% di larghezza...").</li>
 <li>L'editor si apre in quel font e in quella dimensione, e la barra di stato indica cosa è stato
 abbinato ("Adattato alla scansione: Helvetica Bold, 11 pt"). Un font o una dimensione scelti in
 Proprietà hanno comunque la precedenza.</li>

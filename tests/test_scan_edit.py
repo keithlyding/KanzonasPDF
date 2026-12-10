@@ -97,14 +97,16 @@ KIND = {"helv": ("sans", False), "hebo": ("sans", True), "tiro": ("serif", False
         "tibo": ("serif", True), "cour": ("mono", False)}
 
 
-def grainy_scan(lines):
+def grainy_scan(lines, narrow=1.0):
     """A scan as a scanner makes one of an office printout: gray paper with grain, soft
     letters, and an OCR text layer that lost the spaces between some words, as OCR often
-    does. lines: [(printed text, OCR text, font, size, (x, y))]."""
+    does. lines: [(printed text, OCR text, font, size, (x, y))]; narrow: the letters printed
+    that much narrower (a condensed typeface, such as a date stamp's)."""
     src = pymupdf.open()
     p = src.new_page()
     for t, _ocr, f, s, (x, y) in lines:
-        p.insert_text((x, y), t, fontsize=s, fontname=f)
+        p.insert_text((x, y), t, fontsize=s, fontname=f,
+                      morph=(pymupdf.Point(x, y), pymupdf.Matrix(narrow, 1)))
     pix = p.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY)
     a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.stride)[:, :pix.width]
     a = a.astype(float)
@@ -117,7 +119,7 @@ def grainy_scan(lines):
     page.insert_image(page.rect, pixmap=gray)
     for t, ocr_text, f, s, (x, y) in lines:
         o = pymupdf.Point(x, y)
-        w = pymupdf.get_text_length(t, f, s)
+        w = pymupdf.get_text_length(t, f, s) * narrow
         nat = pymupdf.get_text_length(ocr_text, "helv", s)
         page.insert_text(o, ocr_text, fontsize=s, fontname="helv", render_mode=3,
                          morph=(o, pymupdf.Matrix(w / nat, 1)))
@@ -147,6 +149,43 @@ class Matching(unittest.TestCase):
                 self.assertFalse(r["unsure"], t)
                 self.assertEqual((r["kind"], r["bold"]), KIND[f], t)
                 self.assertAlmostEqual(r["size"], s, delta=s * 0.04, msg=t)
+
+    def test_a_date_stamp_s_condensed_capitals(self):
+        """A date stamp's narrow capitals (the owner, 10 Dec 2026: an edited stamp came out
+        half as tall again and twice as long): Helvetica as tall as they are, written narrower
+        so the line is as long, bold where the stamp is. Rewritten, it looks like the stamp."""
+        lines = [("DEC 0 7 2026", "DEC 072026", "hebo", 19, (250, 300)),
+                 ("TO OUR NASHVILLE OFFICE", "TOOURNASHVILLEOFFICE", "helv", 15, (240, 360))]
+        doc = grainy_scan(lines, narrow=0.62)
+        page = doc[0]
+        with builtin_only():
+            for t, ocr_text, f, s, (x, y) in lines:
+                line = line_near(page, x + 20, y - s * 0.3)
+                r = S.analyze(page, line, T.line_text(line))
+                self.assertFalse(r["unsure"], t)
+                self.assertEqual((r["kind"], r["bold"]), KIND[f], t)
+                self.assertAlmostEqual(r["size"], s, delta=s * 0.05, msg=t)
+                self.assertAlmostEqual(r["stretch"], 0.62, delta=0.05, msg=t)
+            clip = pymupdf.Rect(230, 280, 480, 306)
+            before = gray(page, clip) < 128
+            line = line_near(page, 270, 294)
+            T.replace_line(page, line, T.line_text(line))
+            after = gray(page, clip) < 128
+        # the same letters where they were: the ink of each column, and its whole extent
+        cols = np.nonzero(before.any(axis=0))[0]
+        now = np.nonzero(after.any(axis=0))[0]
+        self.assertAlmostEqual(now[0], cols[0], delta=4)
+        self.assertAlmostEqual(now[-1], cols[-1], delta=0.05 * (cols[-1] - cols[0]))
+        rows, rows_now = np.nonzero(before.any(axis=1))[0], np.nonzero(after.any(axis=1))[0]
+        self.assertAlmostEqual(rows_now[-1] - rows_now[0], rows[-1] - rows[0], delta=3)
+        # edited again (now ordinary text over paper), and by Replace: still narrowed
+        for text in ("DEC 08 2026", "DEC 09 2026"):
+            T.replace_line(page, line_near(page, 270, 294), text)
+            again = gray(page, clip) < 128
+            cols2 = np.nonzero(again.any(axis=0))[0]
+            rows2 = np.nonzero(again.any(axis=1))[0]
+            self.assertAlmostEqual(cols2[-1], cols[-1], delta=0.05 * (cols[-1] - cols[0]))
+            self.assertAlmostEqual(rows2[-1] - rows2[0], rows[-1] - rows[0], delta=3)
 
     def test_a_line_too_short_to_match_gets_its_letters_height(self):
         """Two capitals can't tell fonts apart: Helvetica as tall as they are (not a size
@@ -361,6 +400,35 @@ class Command(unittest.TestCase):
         self.assertEqual((found, lines, skipped), (1, 1, []))
         self.assertIn("Payment terms: net sixty days from invoice.", v.doc[0].get_text())
         self.assertTrue(v.doc[0].get_drawings())
+
+    def test_a_condensed_stamp_is_typed_and_written_narrower(self):
+        from kanzonas.main_window import MainWindow
+        path = os.path.join(tempfile.mkdtemp(), "stamp.pdf")
+        grainy_scan([("DEC 0 7 2026", "DEC 072026", "hebo", 19, (250, 300))],
+                    narrow=0.62).save(path)
+        w = MainWindow()
+        w.show()
+        w.open_file(path)
+        APP.processEvents()
+        self.addCleanup(lambda: (setattr(w, "_close_confirmed", True), w.close()))
+        v = w.view()
+        said = []
+        v.statusMessage.connect(said.append)
+        with builtin_only():
+            v.edit_text_at(0, pymupdf.Point(270, 294))
+            ed = v._inline
+            self.assertIsNotNone(ed)
+            self.assertAlmostEqual(ed.base.stretch, 0.62, delta=0.05)
+            self.assertAlmostEqual(ed.format_for(ed.base).font().stretch(), 62, delta=5)
+            ed.cancel()
+            APP.processEvents()
+            v._apply_text_edit(0, line_near(v.doc[0], 270, 294), "DEC 08 2026", (0, 0), None)
+        self.assertTrue(any(m.startswith("Matched the scan: Helvetica Bold, ") and "% wide" in m
+                            for m in said), said)
+        spans = [sp for b in v.doc[0].get_text("dict")["blocks"] for ln in b.get("lines", [])
+                 for sp in ln["spans"] if "08" in sp["text"]]
+        self.assertEqual(len(spans), 1)
+        self.assertEqual(spans[0]["alpha"], 255)
 
 
 if __name__ == "__main__":
