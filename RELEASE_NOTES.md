@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.6
+
+**New**
+- The whole help is rewritten: every chapter shows each topic's shortcut and where to find it first, then the steps, with tips set apart, and many mistakes found on the way are corrected.
+
+## 1.19.6 (es)
+
+**Novedades**
+- Toda la ayuda está reescrita: cada capítulo muestra primero el atajo de cada tema y dónde encontrarlo, luego los pasos, con los consejos aparte, y se corrigieron muchos errores encontrados por el camino.
+
+## 1.19.6 (it)
+
+**Novità**
+- Tutta la guida è stata riscritta: ogni capitolo mostra prima la scorciatoia di ogni argomento e dove trovarlo, poi i passaggi, con i suggerimenti a parte, e sono stati corretti molti errori trovati strada facendo.
+
+## 1.19.6 (zh_CN)
+
+**新增**
+- 整个帮助已重写：每一章先列出各主题的快捷键和所在位置，然后是步骤，提示单独列出；并改正了过程中发现的许多错误。
+
 ## 1.19.5
 
 **New**
