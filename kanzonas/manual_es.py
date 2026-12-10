@@ -144,8 +144,10 @@ así que Propiedades lo cambia. Un mensaje de la barra inferior demasiado largo 
 izquierda de los controles de página termina en «...»; pase el mouse sobre él para leerlo entero. La cinta es compacta: dos filas de
 botones, y cada pestaña cabe en una pantalla de 1366 píxeles de ancho, en inglés, español e italiano. Los comandos que se usan
 menos comparten un botón con una flecha al lado: haga clic en el botón para el comando que muestra, o en la flecha para
-los demás (el botón muestra luego el último usado). En la pestaña Inicio, la flecha de Resaltado tiene Subrayado y
-Tachado, y la de Firmar tiene Iniciales; en la pestaña Páginas, la de Encabezado y pie tiene Marca de agua y Fondo, y la
+los demás (el botón muestra luego el último usado). En la pestaña Inicio, la flecha de Resaltado tiene Resaltado de
+área, Subrayado y Tachado, la de Comentario tiene Nota, la de Cuadro de texto tiene Llamada, y la de Firmar tiene
+Iniciales; en la pestaña Marcas, la de Resaltado tiene Resaltado de área, la de Comentario tiene Nota y la de Llamada
+tiene Cuadro de texto; en la pestaña Páginas, la de Encabezado y pie tiene Marca de agua y Fondo, y la
 de Extraer tiene Reemplazar. Otros están en la lista de la flecha estrecha al final de un grupo: Configuración de
 cuadrícula junto a los interruptores de ajuste, Subir y Bajar en el grupo Ordenar de la pestaña Páginas, Archivos
 adjuntos y Referencias a planos en su grupo Documento, Contraer y Nombres de grupo en el grupo Cinta de la

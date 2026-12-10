@@ -6540,11 +6540,13 @@ class MainWindow(QMainWindow):
             (tr("Mouse"), "large", [self.a_mouse_standard, self.a_mouse_hand, self.a_cad_mouse]),
             (tr("Tools"), "large", [t["edittext"], t["editobjects"],
                                     Stack([t["capture"], t["erasecontent"]])]),
-            # (Underline and Strike under Highlight's arrow, as all of them on the Markup tab)
+            # (Area highlight, Underline and Strike under Highlight's arrow, Note under
+            # Comment's, Callout under Text box's: each face shows the one last used)
             (tr("Mark up text"), "small", [
                 split_button([t["highlight"], t["areahighlight"], t["underline"],
-                              t["strikeout"]]), t["comment"],
-                t["note"], t["textbox"]]),
+                              t["strikeout"]]),
+                split_button([t["comment"], t["note"]]),
+                split_button([t["textbox"], t["callout"]])]),
             (tr("Insert"), "large", [t["stamp"], t["image"], Stack([t["attach"], t["link"]])]),
             # (the status bar has the zoom too)
             (tr("Zoom"), "small", [self.a_fit_width, self.a_fit_page, self.a_actual,
@@ -6555,14 +6557,15 @@ class MainWindow(QMainWindow):
         # only markups here (PDF viewers can edit those); the Image tool and Erase content change
         # the page itself and live on the Home tab with Add text and Edit objects
         r.add_tab(tr("Markup"), [
-            # (Area highlight under Highlight's arrow)
+            # (similar tools share a button, its face the one last used (the owner, 10 Dec
+            # 2026): Area highlight under Highlight, Note under Comment, Text box under
+            # Callout; the Spanish and Italian tabs were full)
             (tr("Text"), "small", [split_button([t["highlight"], t["areahighlight"]]),
-                                   t["underline"], t["strikeout"], t["comment"], t["note"],
-                                   t["textbox"]]),
-            # (Numbered dot, Attach and Legend stacked small, used less: room for Area
-            # highlight, the Spanish and Italian tabs were full)
-            (tr("Callout & stamps"), "large", [t["callout"], t["stamp"],
-                                               Stack([t["dot"], t["attach"], t["legend"]])]),
+                                   t["underline"], t["strikeout"],
+                                   split_button([t["comment"], t["note"]])]),
+            (tr("Callout & stamps"), "large", [split_button([t["callout"], t["textbox"]],
+                                                            large=True),
+                                               t["dot"], t["stamp"], t["attach"], t["legend"]]),
             (tr("Shapes"), "small", [t["rect"], t["ellipse"], t["circle"], t["cloud"], t["mask"],
                                      t["polygon"], t["line"], t["arrow"], t["polyline"], t["arc"],
                                      t["curve"], t["ink"]]),

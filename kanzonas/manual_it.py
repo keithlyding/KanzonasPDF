@@ -142,7 +142,9 @@ lo spazio a sinistra dei controlli di pagina termina con "..."; passaci sopra co
 pulsanti, e ogni scheda entra in uno schermo largo 1366 pixel, in inglese, spagnolo e italiano. I comandi usati
 meno spesso condividono un pulsante con una freccia accanto: fai clic sul pulsante per il comando che mostra,
 o sulla freccia per gli altri (il pulsante mostra poi l'ultimo usato). Nella scheda Home,
-la freccia di Evidenzia contiene Sottolinea e Barrato, e quella di Firma contiene Sigla; nella scheda Pagine, quella di Intestazione
+la freccia di Evidenzia contiene Evidenzia area, Sottolinea e Barrato, quella di Commento contiene Nota, quella di
+Casella di testo contiene Richiamo, e quella di Firma contiene Sigla; nella scheda Annotazioni, quella di Evidenzia
+contiene Evidenzia area, quella di Commento contiene Nota e quella di Richiamo contiene Casella di testo; nella scheda Pagine, quella di Intestazione
 e piè di pagina contiene Filigrana e Sfondo, e quella di Estrai contiene Sostituisci. Altri comandi sono elencati sotto
 la freccia stretta all'estremità destra di un gruppo: Impostazioni griglia accanto agli interruttori di aggancio, Sposta su
 e Sposta giù nel gruppo Organizza della scheda Pagine, Allegati e Richiami tavole nel suo

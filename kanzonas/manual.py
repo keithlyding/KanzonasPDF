@@ -152,7 +152,9 @@ the room left of the page controls ends in "..."; hover over it to read all of i
 buttons, and every tab fits a screen 1366 pixels wide, in English, Spanish and Italian. Commands used
 less often share a button with an arrow beside it: click the button for the command it shows,
 or the arrow for the others (the button then shows the one used last). On the Home tab,
-Highlight's arrow has Underline and Strike, and Sign's has Initials; on the Pages tab, Header
+Highlight's arrow has Area highlight, Underline and Strike, Comment's has Note, Text box's has
+Callout, and Sign's has Initials; on the Markup tab, Highlight's has Area highlight, Comment's
+has Note and Callout's has Text box; on the Pages tab, Header
 and footer's has Watermark and Background, and Extract's has Replace. Others are listed under
 the narrow arrow at the right end of a group: Grid settings beside the snap switches, Move up
 and Move down in the Pages tab's Organize group, Attachments and Sheet callouts in its
