@@ -2905,8 +2905,8 @@ vecchie parole in ogni font standard e nei font installati più comuni (Arial, C
 Roman, Courier New e altri), normale, grassetto e corsivo, le confronta con le lettere scansionate e
 usa il più simile, alla dimensione e sulla linea di base adatte, nel colore dell'inchiostro della
 scansione (grigio, blu...).</li>
-<li>Le lettere strette o larghe, come le maiuscole condensate di un timbro con la data, ricevono
-il font alla loro stessa altezza, scritto più stretto o più largo perché la nuova riga sia lunga
+<li>Le lettere strette o larghe, come le maiuscole condensate di un timbro con la data, sono
+scritte nel font alla loro stessa altezza, ristrette o allargate perché la nuova riga sia lunga
 quanto la vecchia. Anche l'editor mostra il testo ristretto, e la barra di stato indica la
 larghezza ("Adattato alla scansione: Helvetica Grassetto, 19 pt, al 66% di larghezza...").</li>
 <li>L'editor si apre in quel font e in quella dimensione, e la barra di stato indica cosa è stato
@@ -4398,8 +4398,8 @@ raddrizzata, e le righe capovolte o in verticale sulla pagina ricevono il loro t
 trovano le lettere, così Trova e Cerca e oscura coprono le parole giuste.</p>
 <p>Le parole che il motore attacca tra loro (spesso legge una riga in maiuscolo come
 GENERALNOTES) riprendono i loro spazi dai vuoti che le separano nella scansione, così Trova, la
-copia ed Esporta in Word vedono parole separate. Uno spazio letto dal motore non viene mai
-tolto.</p>
+copia ed Esporta in Word vedono parole separate. Gli spazi che il motore ha letto restano
+sempre.</p>
 <p class="tip">Modifica testo poi cambia le parole della scansione con un font corrispondente (vedi
 <a href="#edittext">Modificare il testo del PDF</a>), ed Esporta in Word ne fa paragrafi e
 tabelle (vedi <a href="#document-8">Esporta</a>).</p>

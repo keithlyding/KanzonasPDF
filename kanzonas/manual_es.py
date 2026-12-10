@@ -2871,9 +2871,9 @@ antiguas en cada fuente estándar y en las fuentes instaladas habituales (Arial,
 Roman, Courier New y otras), normal, negrita y cursiva, las compara con las letras escaneadas y usa
 la más parecida, con el tamaño y sobre la línea base que encajan, en el color de tinta del escaneo
 (gris, azul...).</li>
-<li>Las letras estrechas o anchas, como las mayúsculas condensadas de un sello de fecha, reciben
-la fuente a su misma altura, escrita más estrecha o más ancha para que la línea nueva sea tan
-larga como la antigua. El editor también muestra el texto estrechado, y la barra de estado indica
+<li>Las letras estrechas o anchas, como las mayúsculas condensadas de un sello de fecha, se
+escriben en la fuente a su propia altura, estrechadas o ensanchadas para que la línea nueva sea
+tan larga como la antigua. El editor también muestra el texto estrechado, y la barra de estado indica
 el ancho ("Se igualó el escaneo: Helvetica Negrita, 19 pt, al 66% de ancho...").</li>
 <li>El editor se abre con esa fuente y ese tamaño, y la barra de estado indica con qué se igualó
 ("Se igualó el escaneo: Helvetica Bold, 11 pt"). Una fuente o un tamaño elegidos en Propiedades
@@ -4381,8 +4381,8 @@ correcta, y las líneas que están al revés o en vertical en la página reciben
 sus letras, de modo que Buscar, así como Buscar y censurar, abarcan las palabras correctas.</p>
 <p>Las palabras que el motor junta (a menudo lee una línea en mayúsculas como GENERALNOTES)
 recuperan sus espacios a partir de los huecos que hay entre ellas en el escaneo, de modo que
-Buscar, copiar y Exportar a Word ven palabras separadas. Nunca se quita un espacio que el motor
-leyó.</p>
+Buscar, copiar y Exportar a Word ven palabras separadas. Los espacios que el motor sí leyó se
+conservan siempre.</p>
 <p class="tip">Editar texto cambia luego las palabras del escaneo con una fuente que coincide (vea
 <a href="#edittext">Editar el texto propio del PDF</a>), y Exportar a Word crea párrafos y tablas
 con ellas (vea <a href="#document-8">Exportar</a>).</p>

@@ -2645,8 +2645,8 @@ the picture too:</p>
 font and in common installed ones (Arial, Calibri, Times New Roman, Courier New and others),
 regular, bold and italic, compares them with the scanned letters, and uses the closest one, at the
 size and on the baseline that fit, in the scan's ink color (gray, blue...).</li>
-<li>Narrow or wide letters, such as a date stamp's condensed capitals, get the font as tall as
-they are, written narrower or wider so the new line is as long as the old one. The editor shows
+<li>Narrow or wide letters, such as a date stamp's condensed capitals, are written in the font
+at their own height, narrowed or widened so the new line is as long as the old one. The editor shows
 the text narrowed too, and the status bar says how wide ("Matched the scan: Helvetica Bold,
 19 pt, 66% wide...").</li>
 <li>The editor opens in that font and size, and the status bar says what was matched ("Matched the
@@ -4025,7 +4025,7 @@ that are upside down or standing up on the page get their text where their lette
 and Search &amp; redact cover the right words.</p>
 <p>Words the engine runs together (it often reads a line of capitals as GENERALNOTES) get their
 spaces back from the gaps between them on the scan, so Find, copying and Export to Word see
-separate words. A space it read is never taken out.</p>
+separate words. Spaces the engine did read are always kept.</p>
 <p class="tip">Edit text then changes the scan's words in a matching font (see
 <a href="#edittext">Editing the PDF's own text</a>), and Export to Word makes paragraphs and
 tables of them (see <a href="#document-8">Export</a>).</p>
