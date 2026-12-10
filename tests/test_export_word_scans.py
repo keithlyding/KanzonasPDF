@@ -220,12 +220,28 @@ class OtherPages(unittest.TestCase):
             os.rmdir(os.path.dirname(out))
 
 
-def scan_of(src, lines):
+def scan_of(src, lines, hollow=(), dots=()):
     """src's first page as a scanner gives it (200 dpi, soft letters, grain), with an OCR
     text layer: lines [(text, (x0, baseline), x1)], invisible Helvetica stretched from x0 to
-    x1."""
+    x1. The letters in the rects hollow (points) come out as a poor copier prints bold ones:
+    their outline, hatched inside; the rects dots are shaded with dots (one in every 5 by 5
+    pixels, every other row shifted, as on the citation)."""
     pix = src[0].get_pixmap(dpi=200)
     a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, 3).astype(float)
+    for r in dots:
+        k = 200 / 72
+        x0, y0, x1, y1 = (int(r[0] * k), int(r[1] * k), int(r[2] * k), int(r[3] * k))
+        for dy, dx in ((0, 0), (5, 2)):        # (every other row shifted, as a screen is)
+            a[y0 + dy:y1:10, x0 + dx:x1:5] = np.minimum(a[y0 + dy:y1:10, x0 + dx:x1:5], 60)
+    for r in hollow:
+        k = 200 / 72
+        x0, y0, x1, y1 = (int(r[0] * k), int(r[1] * k), int(r[2] * k) + 1, int(r[3] * k) + 1)
+        ink = a[y0:y1, x0:x1].mean(axis=2) < 128
+        inside = ink.copy()
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            inside &= np.roll(ink, (dy, dx), (0, 1))
+        yy, xx = np.mgrid[y0:y1, x0:x1]
+        a[y0:y1, x0:x1][inside & ((xx + yy) % 3 != 0)] = 255
     a = (a + np.roll(a, 1, 0) + np.roll(a, 1, 1)) / 3
     a = a * 0.92 + 12 + np.random.default_rng(7).normal(0, 5, a.shape)
     pic = pymupdf.Pixmap(pymupdf.csRGB, pix.width, pix.height,
@@ -323,8 +339,17 @@ class UnderlinedHeadings(unittest.TestCase):
                               72 + pymupdf.get_text_length(body, "tiro", 10)))
             y += 70
         out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        scan = scan_of(src, lines)
+        rebuilt = pymupdf.open()
+        export._rebuilt_scan(scan[0], rebuilt)
+        # (the lines as written for pdf2docx, to tell why a failure happens: the fonts
+        # matched depend on the computer's)
+        cls.written = [(ln["spans"][0]["text"][:14], ln["spans"][0]["font"],
+                        round(ln["spans"][0]["size"], 1), [round(v, 1) for v in ln["bbox"]])
+                       for b in rebuilt[0].get_text("dict")["blocks"]
+                       for ln in b.get("lines", [])]
         try:
-            cls.got = export.to_word(scan_of(src, lines).tobytes(), out)
+            cls.got = export.to_word(scan.tobytes(), out)
             cls.paras = [[(r.text, bool(r.bold), bool(r.underline),
                            r.font.size.pt if r.font.size else None)
                           for r in para.runs if r.text.strip()]
@@ -336,8 +361,9 @@ class UnderlinedHeadings(unittest.TestCase):
     def test_bold_and_underlined_paragraphs_of_their_own(self):
         for head, _font in self.HEADS:
             para = [runs for runs in self.paras if head in "".join(r[0] for r in runs)]
-            self.assertEqual(len(para), 1, self.paras)
-            self.assertEqual("".join(r[0] for r in para[0]).strip(), head, self.paras)
+            self.assertEqual(len(para), 1, (self.paras, self.written))
+            self.assertEqual("".join(r[0] for r in para[0]).strip(), head,
+                             (self.paras, self.written))
             for text, bold, underline, _size in para[0]:
                 self.assertTrue(bold and underline, (text, self.paras))
 
@@ -353,6 +379,132 @@ class UnderlinedHeadings(unittest.TestCase):
         self.assertTrue(body, self.paras)
         for text, bold, underline, _size in body:
             self.assertFalse(bold or underline, (text, self.paras))
+
+
+class HollowHeadings(unittest.TestCase):
+    """Bold headings a poor copier printed hollow, their outline hatched inside (as on a
+    scanned state citation, 10 Dec 2026), stay bold in Word: their strokes measured as the
+    outline's thickness made them regular."""
+
+    HEADS = ("POST THIS CITATION", "CORRECT THE VIOLATIONS")
+
+    @classmethod
+    def setUpClass(cls):
+        from docx import Document
+        src = pymupdf.open()
+        p = src.new_page()
+        lines, hollow = [], []
+        y = 100
+        body = "The employer must post this citation near each place where the violation occurred."
+        for head in cls.HEADS:
+            w = pymupdf.get_text_length(head, "tibo", 13)
+            p.insert_text((72, y), head, fontname="tibo", fontsize=13)
+            lines.append((head, (72, y), 72 + w))
+            hollow.append((70, y - 12, 74 + w, y + 4))
+            for k in range(2):
+                p.insert_text((72, y + 18 + 13 * k), body, fontname="tiro", fontsize=10)
+                lines.append((body, (72, y + 18 + 13 * k),
+                              72 + pymupdf.get_text_length(body, "tiro", 10)))
+            y += 70
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        try:
+            export.to_word(scan_of(src, lines, hollow).tobytes(), out)
+            cls.paras = [[(r.text, bool(r.bold)) for r in para.runs if r.text.strip()]
+                         for para in Document(out).paragraphs if para.text.strip()]
+        finally:
+            os.remove(out)
+            os.rmdir(os.path.dirname(out))
+
+    def test_strokes_measured_whole(self):
+        from kanzonas import scan_text
+        mask = np.zeros((40, 200), bool)
+        for x in range(10, 190, 24):            # (stems 12 pixels wide, outlined 3 thick,
+            mask[:, x:x + 12] = True            # hatched inside every third pixel)
+            yy, xx = np.mgrid[0:40, x + 3:x + 9]
+            mask[:, x + 3:x + 9] = (xx + yy) % 3 == 0
+        self.assertEqual(scan_text._runs(mask), 3)
+        self.assertEqual(scan_text._stroke(mask), 12)
+        solid = np.zeros((40, 200), bool)
+        for x in range(10, 190, 9):             # (solid stems 4 wide, 5 apart: as they are)
+            solid[:, x:x + 4] = True
+        self.assertEqual(scan_text._stroke(solid), 4)
+        self.assertEqual(scan_text._stroke(solid, hollow=True), 4)
+
+    def test_bold(self):
+        for head in self.HEADS:
+            runs = [r for runs in self.paras for r in runs if r[0].strip() in head]
+            self.assertTrue(runs, self.paras)
+            for text, bold in runs:
+                self.assertTrue(bold, (text, self.paras))
+
+    def test_the_body_text_plain(self):
+        body = [r for runs in self.paras for r in runs if "employer must" in r[0]]
+        self.assertTrue(body, self.paras)
+        for text, bold in body:
+            self.assertFalse(bold, (text, self.paras))
+
+
+class ShadedBox(unittest.TestCase):
+    """Lines in a box shaded with dots (as on a scanned state citation, 10 Dec 2026) come out
+    at their size in Word, as paragraphs: the dots were taken for the letters' ink, making
+    them taller (up to 14.6 points for 11.6), and rows of them for ruled lines."""
+
+    TEXT = ("The violations described in this Citation and Notification",
+            "of Penalty are alleged to have occurred on or about the day",
+            "the inspection was made unless otherwise indicated within",
+            "the description given below.")
+
+    @classmethod
+    def setUpClass(cls):
+        from docx import Document
+        src = pymupdf.open()
+        p = src.new_page()
+        lines = []
+        for k, t in enumerate(cls.TEXT):
+            p.insert_text((80, 120 + 14 * k), t, fontname="tiit", fontsize=11)
+            lines.append((t, (80, 120 + 14 * k), 80 + pymupdf.get_text_length(t, "tiit", 11)))
+        scan = scan_of(src, lines, dots=[(74, 104, 400, 172)])
+        rebuilt = pymupdf.open()
+        export._rebuilt_scan(scan[0], rebuilt)
+        cls.strokes = [d["rect"] for d in rebuilt[0].get_drawings() if d["type"] != "f"]
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        try:
+            export.to_word(scan.tobytes(), out)
+            word = Document(out)
+            # (a shaded box's lines are in shaded table cells, as pdf2docx makes them)
+            paras = list(word.paragraphs) + [para for t in word.tables for row in t.rows
+                                             for cell in row.cells for para in cell.paragraphs]
+            cls.runs = [(r.text, r.font.size.pt if r.font.size else None)
+                        for para in paras for r in para.runs if r.text.strip()]
+        finally:
+            os.remove(out)
+            os.rmdir(os.path.dirname(out))
+
+    def test_at_their_size(self):
+        text = " ".join(r[0] for r in self.runs)
+        for t in self.TEXT:
+            self.assertIn(t.split()[1], text)
+        for text, size in self.runs:
+            self.assertAlmostEqual(size, 11, delta=1.0, msg=self.runs)
+
+    def test_no_lines_made_of_the_dots(self):
+        # (a row of dots left between two lines of text, joined, was taken for a ruled line)
+        self.assertEqual(self.strokes, [])
+
+    def test_the_dots_left_out_of_the_letters_ink(self):
+        from kanzonas import scan_text
+        mask = np.zeros((120, 400), bool)
+        for x in range(20, 380, 40):            # (letters: blobs 30 pixels tall)
+            mask[40:70, x:x + 6] = True
+            mask[64:70, x:x + 20] = True
+        mask[78, 30] = mask[78, 31] = True      # (a period)
+        self.assertTrue((scan_text._unshaded(mask) == mask).all())
+        shaded = mask.copy()
+        shaded[::6, ::6] = True                 # (a shading's dots)
+        shaded[3::6, 3::6] = True
+        clear = scan_text._unshaded(shaded)
+        self.assertFalse(clear[:38].any() or clear[72:].any())      # (the dots: gone)
+        self.assertTrue((clear >= mask)[:76].all())    # (the letters kept; the period goes)
 
 
 class SignatureRow(unittest.TestCase):

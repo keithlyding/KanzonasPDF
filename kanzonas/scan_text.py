@@ -35,6 +35,11 @@ BOLD_STROKE = 0.112      # letters whose strokes are this thick (share of the si
                          # regular typefaces' stems measure 0.07-0.11, bold ones' 0.12-0.16
 THIN_STROKE = 0.06       # thinner than any typeface's stems: letters printed hollow (a poor
                          # copy of a heading) or a wrong size; the weight is left to the ink
+HOLLOW_GAIN = 1.6        # strokes this much thicker with their pinholes filled: letters printed
+                         # hollow, outlined and hatched inside (a poor copy of bold letters)
+SPECK_PT2 = 1.2          # a dot of ink this small (square points) on its own is a speck, and
+SHADED = 0.02            # specks over this share of the picture around a line: a shading
+                         # printed as dots (a shaded box on a form); they aren't letters
 LEAN_DEG = 6             # letters leaning this far (degrees) are italic: italics lean 8-16
 LEAN_MOST = 16           # (further, it's slanted strokes: a "7", a "/"),
 LEAN_GAIN = 1.08         # when leaning them back lines up their stems this much better
@@ -178,6 +183,21 @@ def _short_runs(rows, longest):
     return rows & ~near
 
 
+def _unshaded(mark):
+    """mark without the dots of a shading printed as dots (see SHADED), which would be taken
+    for the letters' ink and make them taller than they are; as it is when there's none."""
+    if not mark.any():
+        return mark
+    import cv2
+    _n, labels, stats, _ = cv2.connectedComponentsWithStats(mark.astype(np.uint8),
+                                                            connectivity=8)
+    area = stats[1:, cv2.CC_STAT_AREA]
+    small = area <= SPECK_PT2 * ZOOM * ZOOM
+    if area[small].sum() < SHADED * mark.size:
+        return mark
+    return np.r_[False, ~small][labels]
+
+
 def _find_ink(view, box_px, base_y, short=False):
     """The old line's letters in the picture: (x0, y0, x1, y1) pixel box of them, the cover
     boxes (the same, minus rows a ruled line runs through), paper and ink colors (0-1 RGB),
@@ -188,7 +208,7 @@ def _find_ink(view, box_px, base_y, short=False):
     gray = view.gray
     hgt, wid = gray.shape
     paper = float(np.percentile(gray, 90))
-    mark = gray < paper - MARK_STEP
+    mark = _unshaded(gray < paper - MARK_STEP)
     faint = gray < paper - FAINT_STEP
     x0 = max(0, int(box_px.x0))
     x1 = min(wid, int(np.ceil(box_px.x1)))
@@ -334,12 +354,49 @@ def _letters(view, found, core):
     return True
 
 
-def _stroke(mask):
+def _stroke(mask, hollow=False):
     """How thick the letters' strokes are (pixels): the middle length of the runs of ink
     across each row, most of which cross a stem (bars and curves along the row give a few
-    long ones, which the middle leaves out)."""
+    long ones, which the middle leaves out). Letters a poor copier printed hollow (their
+    outline, hatched inside) are measured whole: their runs would be the outline's. hollow
+    True: measured whole in any case (a word of a line printed hollow: a short word may not
+    show it)."""
     if not mask.size:
         return 0.0
+    raw = _runs(mask)
+    if not raw:
+        return 0.0
+    whole = _runs(_closed(mask))
+    return whole if hollow or whole >= HOLLOW_GAIN * raw else raw
+
+
+def _hollow(mask):
+    """True when the letters in mask are printed hollow (see _stroke)."""
+    raw = _runs(mask) if mask.size else 0.0
+    return bool(raw) and _runs(_closed(mask)) >= HOLLOW_GAIN * raw
+
+
+def _closed(mask):
+    """mask with its gaps of up to 2 pixels filled (dilated, then eroded, by 3 x 3): the
+    hatching inside a hollow letter becomes its ink; a solid stroke stays as thick."""
+    m = mask.astype(bool)
+    grow = m.copy()
+    grow[1:] |= m[:-1]
+    grow[:-1] |= m[1:]
+    wide = grow.copy()
+    wide[:, 1:] |= grow[:, :-1]
+    wide[:, :-1] |= grow[:, 1:]
+    shrink = wide.copy()
+    shrink[1:] &= wide[:-1]
+    shrink[:-1] &= wide[1:]
+    out = shrink.copy()
+    out[:, 1:] &= shrink[:, :-1]
+    out[:, :-1] &= shrink[:, 1:]
+    return out
+
+
+def _runs(mask):
+    """The middle length of the runs of ink across mask's rows (pixels; 0 when none)."""
     m = np.pad(mask.astype(np.int8), ((0, 0), (1, 1)))
     d = np.diff(m, axis=1)
     starts, ends = np.nonzero(d == 1), np.nonzero(d == -1)
@@ -368,10 +425,14 @@ def _leans(mask, gain=LEAN_GAIN):
     return LEAN_DEG <= deg <= LEAN_MOST and better >= gain
 
 
-def _bold_strokes(stroke, size):
+def _bold_strokes(stroke, size, hollow=False):
     """True when strokes stroke points thick make letters of that size bold, False when
-    regular; None when they are too thin for that to tell (see THIN_STROKE)."""
+    regular; None when they are too thin for that to tell (see THIN_STROKE), or when letters
+    printed hollow (only bold ones are: a regular letter's strokes are too thin to outline)
+    don't measure bold even whole (the hatching too sparse to fill)."""
     if size <= 0 or stroke / size < THIN_STROKE:
+        return None
+    if hollow and stroke / size < BOLD_STROKE:
         return None
     return stroke / size >= BOLD_STROKE
 
@@ -412,8 +473,9 @@ def _word_weights(mask, parts, size):
     when the line's words aren't clearly of two weights."""
     if size <= 0 or not parts:
         return None
-    strokes = [_stroke(mask[:, a:b]) / ZOOM for a, b in parts]
-    out = [None if _bold_strokes(t, size) is None
+    hollow = _hollow(mask)
+    strokes = [_stroke(mask[:, a:b], hollow) / ZOOM for a, b in parts]
+    out = [None if _bold_strokes(t, size, hollow) is None
            else True if t / size >= BOLD_STROKE * WORD_MARGIN
            else False if t / size <= BOLD_STROKE / WORD_MARGIN else None for t in strokes]
     bold = [t for t, w in zip(strokes, out) if w]
@@ -721,10 +783,11 @@ def analyze(page, line, old_text):
     # a typeface heavier than its nearest candidate (Liberation Mono beside Courier) from
     # that candidate's bold
     stroke = _stroke(found["mask"]) / ZOOM                       # points
-    heavy = _bold_strokes(stroke, REF_SIZE * min(best[3], ink_h / best[2].height))
+    hollow = _hollow(found["mask"])
+    heavy = _bold_strokes(stroke, REF_SIZE * min(best[3], ink_h / best[2].height), hollow)
     if heavy and len([c for c in text if c.strip()]) < FEW_LETTERS and \
-            result.get("heavy") is False:
-        heavy = False
+            result.get("heavy") is False and not hollow:
+        heavy = False             # (hollow letters hold less ink than they would solid)
     if heavy is not None:
         result["heavy"] = heavy
     if heavy is not None and bool(best[1][3]) != heavy:
@@ -750,9 +813,9 @@ def analyze(page, line, old_text):
         # the OCR text doesn't fit the letters (misread, or a typeface unlike all the
         # candidates): Helvetica with letters as tall as the scanned ones
         result.update(size=_plain_size("" if partial else text, ink_h, found), unsure=True)
-        by_stroke = _bold_strokes(stroke, result["size"])
+        by_stroke = _bold_strokes(stroke, result["size"], hollow)
         if by_stroke and len([c for c in text if c.strip()]) < FEW_LETTERS and \
-                result.get("heavy") is False:
+                result.get("heavy") is False and not hollow:
             by_stroke = False
         if by_stroke is not None:
             result["heavy"] = by_stroke
