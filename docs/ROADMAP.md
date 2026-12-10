@@ -248,8 +248,8 @@ The owner sets this list; nothing below is promised until it's here.
     it closes again on a click on the page or Escape.
   - **Zoom to content**: a zoom leaving out the empty margins.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
-    the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page,
-    and **resizing pages that already exist** (the owner: "Resize should be able to change
+    the page size"): a Custom size in New PDF and Insert blank page (no Slide 16:9 preset: the
+    owner dropped it on 10 Dec 2026, as slide-making), and **resizing pages that already exist** (the owner: "Resize should be able to change
     pages that already exist"), with a warning that the objects, text and pictures already on
     the page keep their size (nothing is scaled).
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
@@ -257,7 +257,8 @@ The owner sets this list; nothing below is promised until it's here.
     of the page, not a picture of it).
   - **A floating toolbar in Full screen** (the owner: "I like the floating toolbar option"):
     pen, highlighter, laser, eraser, next and previous, fading when the mouse is still, with a
-    list to choose its tools.
+    list to choose its tools. Kept after the scope test (the owner, 10 Dec 2026), though it
+    leans toward presentations: keep it small, with no settings beyond the list of tools.
   - **A hint between Select and Edit objects** (the owner: "I like the hint idea as a first
     step for edit vs select"): clicking the page's own content with Select, or a markup with
     Edit objects, says which tool picks it.

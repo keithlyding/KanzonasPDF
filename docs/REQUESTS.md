@@ -2,7 +2,8 @@
 
 Ideas people have asked for that aren't on the roadmap. The owner decides which move into
 docs/ROADMAP.md; until then they wait here so none is lost. Each entry says who asked, where,
-and what the app already does toward it.
+and what the app already does toward it. Features already in the app that might come out or
+be hidden are listed too (Candidates for removal or hiding).
 
 ## From MrWorldAr (issues #179 and #182, 9 Dec 2026)
 An engineer who works with math and presentations, writing in Persian and Arabic. The owner
@@ -19,6 +20,10 @@ here, with where they stand:
 1. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
     and the translations. MrWorldAr (#179, 9 Dec 2026): "its good but its not much usefull (at
     least for me)": what he asked for was right-to-left text in Edit text (done in 1.19).
+2. **Better links between pages and areas** (#179, asked with the presentation ideas): links
+    are in the app's scope (the Links tool), so this one isn't ruled out with the
+    presentations. Asked what it means beyond the Links tool (9 Dec 2026, on #179); no answer
+    yet.
 
 ### Not planned: outside the app's scope (the owner, 10 Dec 2026)
 Each failed the scope test in AGENTS.md (two or more "no" answers): it would add weight and
@@ -34,15 +39,42 @@ clutter for everyone for a feature few would use. Kept here in case more people 
   download; Stamps and the Image tool (SVG) place symbols today.
 - **Auto-numbered captions under pictures** (Figure 1, 2..., renumbered as in Word): a word
   processor's feature.
+- **A Slide 16:9 page size preset** in New PDF and Insert blank page (the owner, 10 Dec 2026:
+  dropped from "pages of any size"): slide-making; a Custom size covers it.
 - **Presentations, as an alternative to LaTeX Beamer** (a ribbon tab for templates and themes,
   new pages from a template, Xournal++-style style and content layers): making slides is a
-  presentation program's job. "Better links between pages and areas": asked what they mean
-  beyond the Links tool (9 Dec 2026, on #179); no answer yet.
+  presentation program's job.
 
 Already in the app: Crop pages, Full screen, the laser pointer in presentation mode (L), SVG
 through the Image tool, Fill opacity. Fixed: the Pen staying picked (1.18.2); Arabic in headers,
 footers and watermarks (1.18.2, copied and searched as typed in 1.18.4). #182 item 9 (the Pen
 and Pencil drop back after each stroke) is the Reuse button being off.
+
+## Candidates for removal or hiding (the owner, 10 Dec 2026)
+Features already in the app that don't pass the scope test in AGENTS.md well. Nothing here is
+being removed: the owner is watching how much each one is worth ("Being overly complicated
+means a bigger learning curve. That can turn people away"), and taking out a feature people
+already use is the owner's decision only. Hiding (out of the ribbon, kept in a menu) is the
+lighter step. The scope answers below are Claude's opinion, for the owner to weigh.
+
+- **The Print tab** (1.8, print production): Print, Page boxes, Fix hairlines, Print check,
+  Show boxes, Crop and Remove crop. Scope: (1) yes, producing PDFs for print; (2) no, a
+  typical user prints with File > Print and never needs bleed boxes or hairline fixes;
+  (3) no, it's a whole tab. Two "no" answers: it fails. What hiding would look like: the tab
+  goes, its commands stay in the menus for the engineers and print shops who use them.
+  Nothing to download goes with it: it's the app's own code.
+- **Toolbar mode** (View > Ribbon unticked: the classic compact toolbars instead of the
+  ribbon): (1) no, it's a second way to show the same commands; (2) no, ribbon users never see
+  it; (3) it adds no button, but every new tool needs a place in both and both must keep
+  working. Two "no" answers: it fails. The cost is in upkeep, not in download size. Taking it
+  out would leave people who chose it with the ribbon: the owner's call, best after asking
+  whether anyone uses it.
+- **The Reading tab's extras**: Read aloud (the system's voices; it brings Qt's speech and
+  multimedia libraries, about 3 MB on Linux), Auto scroll, and Presentation (full screen, one
+  page at a time, the laser pointer). Each is about reading (1: yes) and none needs a library
+  beyond Qt's own, so they pass, but narrowly: a typical user wouldn't miss Auto scroll
+  (2: no), and the tab itself is one more for newcomers to look through. Full screen, the page
+  layouts and Reading view on the same tab are everyday reading and not candidates.
 
 ## From Jlin-7 (issue #175, Dec 2026)
 1. **The user manual in Simplified Chinese** (the menus are in Chinese since 1.18; the manual
