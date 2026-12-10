@@ -180,6 +180,16 @@ class OtherPages(unittest.TestCase):
         self.assertEqual([b for t, b in runs if "Number" in t], [True], runs)
         self.assertEqual([b for t, b in runs if "1926666" in t], [False], runs)
 
+    def test_bold_italic_lines_stay_bold_italic(self):
+        from docx import Document
+        from tests.test_scan_edit import scan_runs
+        doc = scan_runs([("I certify that a copy of this request was posted", "tibi")])
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        self.addCleanup(lambda: (os.remove(out), os.rmdir(os.path.dirname(out))))
+        export.to_word(doc.tobytes(), out)
+        runs = [r for p in Document(out).paragraphs for r in p.runs if "certify" in r.text]
+        self.assertEqual([(bool(r.bold), bool(r.italic)) for r in runs], [(True, True)])
+
     def test_only_the_pages_asked_for(self):
         doc = scanned()
         doc.insert_pdf(printed()[0])

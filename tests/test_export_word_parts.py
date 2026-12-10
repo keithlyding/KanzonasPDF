@@ -159,16 +159,21 @@ class PageFamily(unittest.TestCase):
         self.assertIsNone(export._page_family(found[3:]))
 
 
-class WeightedRuns(unittest.TestCase):
-    def test_words_of_one_weight_are_one_run(self):
-        self.assertEqual(export._weighted_runs("Inspection Number: 1926666",
-                                               [True, True, False], False),
-                         [("Inspection Number: ", True), ("1926666", False)])
-        # a word whose strokes didn't tell has the line's weight
-        self.assertEqual(export._weighted_runs("Update 1. The work", [True, None, False, False],
-                                               True),
-                         [("Update 1. ", True), ("The work", False)])
-        self.assertEqual(export._weighted_runs("a b", [None, None], False), [("a b", False)])
+class StyledRuns(unittest.TestCase):
+    def test_words_of_one_weight_and_slant_are_one_run(self):
+        self.assertEqual(export._styled_runs("Inspection Number: 1926666",
+                                             [True, True, False], None, False, False),
+                         [("Inspection Number: ", True, False), ("1926666", False, False)])
+        # a word its letters didn't tell about has the line's weight and slant
+        self.assertEqual(export._styled_runs("Update 1. The work", [True, None, False, False],
+                                             None, True, False),
+                         [("Update 1. ", True, False), ("The work", False, False)])
+        self.assertEqual(export._styled_runs("the revised date is", None,
+                                             [False, True, True, None], False, False),
+                         [("the ", False, False), ("revised date ", False, True),
+                          ("is", False, False)])
+        self.assertEqual(export._styled_runs("a b", None, None, False, True),
+                         [("a b", False, True)])
 
 
 class TidyWord(unittest.TestCase):

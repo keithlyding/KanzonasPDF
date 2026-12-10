@@ -34,6 +34,10 @@ BOLD_STROKE = 0.112      # letters whose strokes are this thick (share of the si
                          # regular typefaces' stems measure 0.07-0.11, bold ones' 0.12-0.16
 THIN_STROKE = 0.06       # thinner than any typeface's stems: letters printed hollow (a poor
                          # copy of a heading) or a wrong size; the weight is left to the ink
+LEAN_DEG = 6             # letters leaning this far (degrees) are italic: italics lean 8-16
+LEAN_MOST = 16           # (further, it's slanted strokes: a "7", a "/"),
+LEAN_GAIN = 1.08         # when leaning them back lines up their stems this much better
+WORD_LEAN_GAIN = 1.1     # (for one word of at least 3 letters, which has fewer stems)
 FEW_LETTERS = 8          # a line this short has few strokes: a pixel's blur moves them much
                          # (bold by its strokes only when its ink says so too)
 WORD_STEP = 1.35         # a line's bold words' strokes are this much thicker than its others,
@@ -308,6 +312,27 @@ def _stroke(mask):
     return float(np.median(runs)) if runs.size else 0.0
 
 
+def _lean(mask):
+    """How far the letters lean (degrees, to the right) and how much better leaning them back
+    by that lines their stems up (the ink in fewer, fuller columns) than as they stand."""
+    ys, xs = np.nonzero(mask)
+    if len(xs) < 20:
+        return 0, 1.0
+    up = (mask.shape[0] - 1 - ys).astype(float)        # height above the bottom row
+    sharp = {}
+    for deg in range(0, 22, 2):
+        x = np.round(xs - up * np.tan(np.radians(deg))).astype(int)
+        sharp[deg] = float((np.bincount(x - x.min()).astype(float) ** 2).sum())
+    best = max(sharp, key=sharp.get)
+    return best, sharp[best] / max(1.0, sharp[0])
+
+
+def _leans(mask, gain=LEAN_GAIN):
+    """True when the letters lean as italics do (see _lean)."""
+    deg, better = _lean(mask)
+    return LEAN_DEG <= deg <= LEAN_MOST and better >= gain
+
+
 def _bold_strokes(stroke, size):
     """True when strokes stroke points thick make letters of that size bold, False when
     regular; None when they are too thin for that to tell (see THIN_STROKE)."""
@@ -316,31 +341,43 @@ def _bold_strokes(stroke, size):
     return stroke / size >= BOLD_STROKE
 
 
-def _word_weights(mask, words, size):
-    """Bold or not for each of the line's words (True / False, None where its strokes don't
-    tell clearly: it has its line's weight), by its own letters' strokes: a line can start
-    with a bold label ("Inspection Number:") and go on in regular. None when the gaps in the
-    letters don't part them into as many words as the text has (a misread space, words run
-    together)."""
-    if size <= 0 or len(words) < 2:
-        return None
+def _word_parts(mask, n, size):
+    """The line's letters (size points tall) parted into n words at their n - 1 widest gaps: [(x0, x1)] columns,
+    or None when those gaps aren't clearly wider than any gap left (between letters) or too
+    narrow to be a space at all (a misread space, words run together)."""
     cols = np.r_[False, mask.any(axis=0), False].astype(np.int8)
     d = np.diff(cols)
     starts, ends = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]     # inked column runs
     gaps = starts[1:] - ends[:-1]
-    n = len(words) - 1
-    if len(gaps) < n:
+    k = n - 1
+    if k < 1 or len(gaps) < k:
         return None
     order = np.argsort(-gaps, kind="stable")
-    cut = np.sort(order[:n])
-    # the spaces between words: the n widest gaps, clearly wider than any gap left (between
-    # letters) and wide enough to be a space at all
-    if gaps[order[n - 1]] < 0.12 * size * ZOOM or \
-            (len(gaps) > n and gaps[order[n - 1]] < 1.4 * gaps[order[n]]):
+    cut = np.sort(order[:k])
+    if gaps[order[k - 1]] < 0.12 * size * ZOOM or \
+            (len(gaps) > k and gaps[order[k - 1]] < 1.4 * gaps[order[k]]):
         return None
-    edges = [0] + [int(ends[k]) for k in cut] + [mask.shape[1]]
-    lefts = [0] + [int(starts[k + 1]) for k in cut]
-    strokes = [_stroke(mask[:, a:b]) / ZOOM for a, b in zip(lefts, edges[1:])]
+    edges = [int(ends[i]) for i in cut] + [mask.shape[1]]
+    lefts = [0] + [int(starts[i + 1]) for i in cut]
+    return list(zip(lefts, edges))
+
+
+def _per_word(result, mask, words, size):
+    """Put each word's weight and slant in result ("words", "word_leans"; see _word_weights
+    and _word_leans) when the line parts into its words."""
+    parts = _word_parts(mask, len(words), size) if size > 0 else None
+    result["words"] = _word_weights(mask, parts, size)
+    result["word_leans"] = _word_leans(mask, parts, words)
+
+
+def _word_weights(mask, parts, size):
+    """Bold or not for each of the line's words (parts: _word_parts), by its own letters'
+    strokes: a line can start with a bold label ("Inspection Number:") and go on in regular.
+    None for a word whose strokes don't tell clearly (it has its line's weight); None in all
+    when the line's words aren't clearly of two weights."""
+    if size <= 0 or not parts:
+        return None
+    strokes = [_stroke(mask[:, a:b]) / ZOOM for a, b in parts]
     out = [None if _bold_strokes(t, size) is None
            else True if t / size >= BOLD_STROKE * WORD_MARGIN
            else False if t / size <= BOLD_STROKE / WORD_MARGIN else None for t in strokes]
@@ -348,6 +385,23 @@ def _word_weights(mask, words, size):
     plain = [t for t, w in zip(strokes, out) if w is False]
     if bold and plain and np.median(bold) < WORD_STEP * np.median(plain):
         return None          # (not clearly two weights: a pixel's blur on a few short words)
+    return out
+
+
+def _word_leans(mask, parts, words):
+    """Italic or not for each of the line's words (parts: _word_parts): True when it leans,
+    False when it stands clearly upright, None when it can't tell (fewer than 3 letters,
+    digits and signs: a "7" or a "#" has slanted strokes of its own)."""
+    if not parts:
+        return None
+    out = []
+    for (a, b), word in zip(parts, words):
+        if sum(c.isalpha() for c in word) < 3:
+            out.append(None)
+            continue
+        deg, _better = _lean(mask[:, a:b])
+        out.append(True if _leans(mask[:, a:b], WORD_LEAN_GAIN) else False if deg == 0
+                   else None)
     return out
 
 
@@ -644,6 +698,14 @@ def analyze(page, line, old_text):
             best = min(other, key=lambda t: abs(np.log(max(1e-6, found["mass"]) /
                                                         max(1e-6, t[4])))
                        + 2.0 * (letters0 - t[5]))
+    # italic or upright by how the letters lean (a typeface's italic draws other letters too,
+    # but the shapes alone leave it close)
+    leans = not partial and _leans(found["mask"])
+    result["leans"] = leans
+    if not partial and leans != bool(best[1][4]):
+        other = [t for t in same if bool(t[1][4]) == leans and t[1][3] == best[1][3]]
+        if other:
+            best = max(other, key=lambda t: t[5])
     cand, cbox, scale, shape = best[1], best[2], best[3], shape0
     if shape < SURE:
         if not all(_invisible(sp) for sp in spans):
@@ -660,7 +722,7 @@ def analyze(page, line, old_text):
         if by_stroke is not None:
             result["heavy"] = by_stroke
         if not partial:
-            result["words"] = _word_weights(found["mask"], text.split(), result["size"])
+            _per_word(result, found["mask"], text.split(), result["size"])
         return result
     # The size: the one that fits the width (measured along the whole line, the surest) when
     # the letters then come out as tall as the scanned ones, as they do in the scan's own
@@ -688,8 +750,7 @@ def analyze(page, line, old_text):
                   size=round(size, 1), origin=origin, score=round(shape, 3),
                   stretch=round(stretch, 2))
     if not partial:
-        result["words"] = _word_weights(found["mask"], text.split(),
-                                        REF_SIZE * min(scale, tall))
+        _per_word(result, found["mask"], text.split(), REF_SIZE * min(scale, tall))
     return result
 
 

@@ -484,20 +484,27 @@ def _rebuilt_scan(page, out):
                 # are much of it; and no line is narrowed past what a typeface can be)
                 if wide > 0 and target > 0 and len(text) >= _FIT_CHARS:
                     size = min(size, max(_FIT_LEAST * size, target / wide))
+            if cand is not None and sc.get("leans") and not cand[4]:
+                cand = _styled_font(cand, cand[3], True)      # (letters leaning: italic)
             if cand:
                 name = face(cand)
-            elif sc["bold"]:
-                name = "hebo"
+            else:
+                name = _OBLIQUE["sans"][1 if sc["bold"] else 0] if sc.get("leans") else \
+                    "hebo" if sc["bold"] else "helv"
         parts = [(text, name)]
-        weights = sc.get("words") if sc else None
-        if weights and name != "china-s" and all(scan_text._plain(c) for c in text) and \
-                len(weights) == len(text.split()) and True in weights and False in weights:
-            # a bold label and a regular value on one line ("Inspection Number: 1926666"):
-            # each word in its own weight, of the line's typeface
+        n = len(text.split())
+        weights = (sc.get("words") if sc else None) or [None] * n
+        leans = (sc.get("word_leans") if sc else None) or [None] * n
+        if all(scan_text._plain(c) for c in text) and len(weights) == len(leans) == n and \
+                ((True in weights and False in weights) or (True in leans and False in leans)):
+            # a bold label and a regular value on one line ("Inspection Number: 1926666"), a
+            # few words in italics: each word in its own weight and slant, of the line's
+            # typeface
             heavy = bool(cand[3]) if cand else bool(sc["bold"])
-            parts = [(run, face(_family_font(cand[1], b, cand[4])) if cand
-                      else "hebo" if b else "helv")
-                     for run, b in _weighted_runs(text, weights, heavy)]
+            slant = bool(cand[4]) if cand else False
+            parts = [(run, face(_styled_font(cand, b, i)) if cand else
+                      _OBLIQUE["sans"][1 if b else 0] if i else "hebo" if b else "helv")
+                     for run, b, i in _styled_runs(text, weights, leans, heavy, slant)]
         if not all(scan_text._plain(c) for c in text):
             parts = [(text, "china-s")]          # (letters the Western fonts don't have)
         writes.append((straight(origin), parts, max(1.0, size), color,
@@ -720,19 +727,40 @@ def _family_font(family, bold, italic=False):
     return same[0] if same else scan_text.candidates()[0]
 
 
-def _weighted_runs(text, weights, bold):
-    """The line's text in runs of words of one weight: [(text, bold)], each but the last
-    ending in its space. weights: each word's (scan_text's per-word weights; None where it
-    couldn't tell: the line's own, bold)."""
+_OBLIQUE = {"sans": ("heit", "hebi", "Helvetica"), "serif": ("tiit", "tibi", "Times"),
+            "mono": ("coit", "cobi", "Courier")}
+
+
+def _styled_font(cand, bold, italic):
+    """Candidate font cand's typeface in that weight and slant: its own italic when it has
+    one, else the built-in italic of its kind (no installed typeface is matched in italic, and
+    no built-in one in bold italic)."""
+    from . import scan_text
+    if not italic:
+        return _family_font(cand[1], bold)
+    for c in scan_text.candidates():
+        if c[1] == cand[1] and bool(c[3]) == bool(bold) and c[4]:
+            return c
+    regular, heavy, label = _OBLIQUE.get(cand[2], _OBLIQUE["sans"])
+    return (heavy if bold else regular, label, cand[2], bool(bold), True, None)
+
+
+def _styled_runs(text, weights, leans, bold, italic):
+    """The line's text in runs of words of one weight and slant: [(text, bold, italic)], each
+    but the last ending in its space. weights, leans: each word's (scan_text's per-word ones,
+    or None for all; a word's None: the line's own, bold and italic)."""
+    words = text.split()
+    weights = weights or [None] * len(words)
+    leans = leans or [None] * len(words)
     runs = []
-    for word, heavy in zip(text.split(), weights):
-        heavy = bold if heavy is None else heavy
-        if runs and runs[-1][1] == heavy:
+    for word, heavy, lean in zip(words, weights, leans):
+        style = (bold if heavy is None else heavy, italic if lean is None else lean)
+        if runs and runs[-1][1] == style:
             runs[-1][0].append(word)
         else:
-            runs.append(([word], heavy))
-    return [(" ".join(w) + (" " if k < len(runs) - 1 else ""), heavy)
-            for k, (w, heavy) in enumerate(runs)]
+            runs.append(([word], style))
+    return [(" ".join(w) + (" " if k < len(runs) - 1 else ""),) + style
+            for k, (w, style) in enumerate(runs)]
 
 
 def _skew(ink, across=True):

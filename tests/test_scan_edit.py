@@ -242,6 +242,27 @@ class Matching(unittest.TestCase):
                 r = S.analyze(page, line, T.line_text(line))
             self.assertEqual(bool(r["font"][3]), bold, (font, outline, r["font"]))
 
+    def test_italic_letters_are_told_by_how_they_lean(self):
+        text = "The violation described in this citation"
+        for font, leans in (("tiit", True), ("heit", True), ("hebi", True), ("tibi", True),
+                            ("tiro", False), ("helv", False), ("hebo", False)):
+            page = scan_runs([(text, font)])[0]
+            line = line_near(page, 80, 116)
+            with builtin_only():
+                r = S.analyze(page, line, T.line_text(line))
+            self.assertEqual(r["leans"], leans, font)
+            if font in ("tiit", "heit"):
+                self.assertEqual(r["font"][0], font)      # (its own italic: the font matched)
+
+    def test_italic_words_in_an_upright_line(self):
+        page = scan_runs([("Please note that the ", "tiro"), ("revised completion date", "tiit"),
+                          (" is March thirty.", "tiro")])[0]
+        line = line_near(page, 80, 116)
+        r = S.analyze(page, line, T.line_text(line))
+        words = T.line_text(line).split()
+        leaning = [w for w, lean in zip(words, r["word_leans"]) if lean]
+        self.assertEqual(leaning, ["revised", "completion", "date"], r["word_leans"])
+
     def test_a_bold_label_and_a_regular_value_on_one_line(self):
         page = scan_runs([("Inspection Number: ", "hebo"), ("1926666", "helv")])[0]
         line = line_near(page, 80, 116)
