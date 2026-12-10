@@ -8232,10 +8232,16 @@ class DocumentView(QScrollArea):
                 self._edit_paragraph(index, para, pt)
                 return
         hint = text_edit.font_family_hint(line)
+        from . import text_styles
         if scan:
             # show and write it as the scan looks: the matched font, size and color
             size = scan["size"]
             hint = scan["label"] if scan["font"] and scan["font"][5] else scan["kind"]
+            styled = None               # (written as the scan looks)
+        else:
+            styled = text_styles.read_line(page, line)
+            if styled.main.stretch != 1.0:
+                size = styled.main.size     # (stretched letters: their height)
         chosen = self._edit_font()
         # Properties shows this line's size while it's edited (a size picked there before
         # clicking the line applies to it); whatever is picked applies to this line only
@@ -8254,11 +8260,6 @@ class DocumentView(QScrollArea):
             box = QRectF(c.x() - bw / 2, c.y() - bh / 2, bw, bh)
             box.moveLeft(max(0.0, min(box.left(), w.width() - bw)))
             box.moveTop(max(0.0, min(box.top(), w.height() - bh)))
-        from . import text_styles
-        if scan:
-            styled = None               # (written as the scan looks)
-        else:
-            styled = text_styles.read_line(page, line)
         ed = InlineEditor(w, box, old, chosen[0] if chosen else hint,
                           (new_size or size) * self.zoom,
                           click=w.to_screen_pt(pt) if upright else None,

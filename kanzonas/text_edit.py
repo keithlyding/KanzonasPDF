@@ -1998,10 +1998,12 @@ def _plan_lines(page, lines, color=None):
     reads = text_styles.read_lines(page, lines)
     for line, st in zip(lines, reads):  # 1) the fonts first: nothing goes if one can't write
         text = line_text(line)
-        if st.decor or mixed_styles(line) or rtl_text.has_rtl(text):
+        if st.decor or mixed_styles(line) or rtl_text.has_rtl(text) or \
+                any(k.stretch != 1.0 for k in st.keys):
             # words in styles of their own (bold, colors, invisible words, underlined, on a
-            # background): each kept, as dragging the line with Edit text does (written in
-            # the line's main style, a hidden word showed)
+            # background, stretched): each kept, as dragging the line with Edit text does
+            # (written in the line's main style, a hidden word showed, and stretched letters
+            # came out as the font has them, at another size)
             if srgb is not None:
                 st = st._replace(keys=[k._replace(color=srgb) for k in st.keys])
             fonts, t, keys = text_styles.resolve_all(page, st.text, st.keys)
