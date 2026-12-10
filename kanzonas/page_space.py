@@ -155,7 +155,8 @@ class PageSizeDialog(QDialog):
         note = QLabel(tr("Nothing is scaled: the drawing, text, pictures and markups keep "
                          "their size and stay together. A bigger page gets empty space around "
                          "them; a smaller one hides what falls outside it (Pages > Remove crop "
-                         "shows it again)."))
+                         "shows it again), but it stays in the file: Redact and Apply "
+                         "redactions remove it for good."))
         note.setWordWrap(True)
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.accepted.connect(self._ok)

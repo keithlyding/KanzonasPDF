@@ -12582,8 +12582,8 @@ msgstr "Tamaño de página"
 msgid "Keep the drawing at"
 msgstr "Mantener el dibujo"
 
-msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again)."
-msgstr "No se escala nada: el dibujo, el texto, las imágenes y las marcas conservan su tamaño y siguen juntos. Una página más grande recibe espacio vacío alrededor; una más pequeña oculta lo que queda fuera (Páginas > Quitar recorte lo vuelve a mostrar)."
+msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again), but it stays in the file: Redact and Apply redactions remove it for good."
+msgstr "No se escala nada: el dibujo, el texto, las imágenes y las marcas conservan su tamaño y siguen juntos. Una página más grande recibe espacio vacío alrededor; una más pequeña oculta lo que queda fuera (Páginas > Quitar recorte lo vuelve a mostrar), pero sigue en el archivo: Censurar y Aplicar censuras lo quitan de verdad."
 
 msgid "Page size changed (Ctrl+Z undoes it)"
 msgstr "Tamaño de página cambiado (Ctrl+Z lo deshace)"

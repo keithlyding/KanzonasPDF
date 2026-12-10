@@ -2980,7 +2980,9 @@ side.</li>
 </ol>
 <p>Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together.
 A bigger page gets empty space around them, as Add space around page gives; a smaller one hides
-what falls outside it, as Crop pages does (<b>Pages &gt; Remove crop...</b> shows it again).</p>
+what falls outside it, as Crop pages does (<b>Pages &gt; Remove crop...</b> shows it again).
+What it hides is still in the file: to remove it for good, use <b>Redact</b> and <b>Apply
+redactions</b>.</p>
 <p class="tip">To give a new page another size, insert it with <b>Insert blank page after
 current</b> (it takes the current page's size), then use Page size on it. Ctrl+Z undoes a
 change of size.</p>

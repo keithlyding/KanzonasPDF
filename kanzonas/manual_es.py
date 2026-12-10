@@ -3240,7 +3240,8 @@ lado.</li>
 <p>No se escala nada: el dibujo, el texto, las imágenes y las marcas conservan su tamaño y siguen
 juntos. Una página más grande recibe espacio vacío alrededor, como con Agregar espacio alrededor
 de la página; una más pequeña oculta lo que queda fuera, como Recortar páginas (<b>Páginas &gt;
-Quitar recorte...</b> lo vuelve a mostrar).</p>
+Quitar recorte...</b> lo vuelve a mostrar). Lo que oculta sigue en el archivo: para quitarlo de
+verdad, use <b>Censurar</b> y <b>Aplicar censuras</b>.</p>
 <p class="tip">Para dar otro tamaño a una página nueva, insértela con <b>Insertar página en blanco
 después de la actual</b> (toma el tamaño de la página actual) y luego use Tamaño de página en
 ella. Ctrl+Z deshace un cambio de tamaño.</p>

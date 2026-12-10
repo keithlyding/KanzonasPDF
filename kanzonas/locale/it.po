@@ -12646,8 +12646,8 @@ msgstr "Dimensioni pagina"
 msgid "Keep the drawing at"
 msgstr "Mantieni il disegno"
 
-msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again)."
-msgstr "Nulla viene ridimensionato: il disegno, il testo, le immagini e le annotazioni mantengono le loro dimensioni e restano insieme. Una pagina più grande riceve spazio vuoto intorno; una più piccola nasconde ciò che resta fuori (Pagine > Rimuovi ritaglio lo mostra di nuovo)."
+msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again), but it stays in the file: Redact and Apply redactions remove it for good."
+msgstr "Nulla viene ridimensionato: il disegno, il testo, le immagini e le annotazioni mantengono le loro dimensioni e restano insieme. Una pagina più grande riceve spazio vuoto intorno; una più piccola nasconde ciò che resta fuori (Pagine > Rimuovi ritaglio lo mostra di nuovo), ma resta nel file: Oscura e Applica oscuramenti lo eliminano davvero."
 
 msgid "Page size changed (Ctrl+Z undoes it)"
 msgstr "Dimensioni pagina cambiate (Ctrl+Z annulla)"

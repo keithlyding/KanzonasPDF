@@ -13697,8 +13697,8 @@ msgstr "页面大小"
 msgid "Keep the drawing at"
 msgstr "保持绘图位置"
 
-msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again)."
-msgstr "不会缩放任何内容：绘图、文字、图片和标注保持原大小并保持在一起。页面变大时周围会留出空白；页面变小时会隐藏超出部分（页面 > 取消裁剪可再次显示）。"
+msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again), but it stays in the file: Redact and Apply redactions remove it for good."
+msgstr "不会缩放任何内容：绘图、文字、图片和标注保持原大小并保持在一起。页面变大时周围会留出空白；页面变小时会隐藏超出部分（页面 > 取消裁剪可再次显示），但它仍留在文件中：用“涂黑”和“应用涂黑”可将其彻底删除。"
 
 msgid "Page size changed (Ctrl+Z undoes it)"
 msgstr "页面大小已更改（按 Ctrl+Z 撤销）"

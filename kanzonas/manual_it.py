@@ -3269,7 +3269,8 @@ lato.</li>
 <p>Nulla viene ridimensionato: il disegno, il testo, le immagini e le annotazioni mantengono le
 loro dimensioni e restano insieme. Una pagina più grande riceve spazio vuoto intorno, come con
 Aggiungi spazio attorno alla pagina; una più piccola nasconde ciò che resta fuori, come Ritaglia
-pagine (<b>Pagine &gt; Rimuovi ritaglio...</b> lo mostra di nuovo).</p>
+pagine (<b>Pagine &gt; Rimuovi ritaglio...</b> lo mostra di nuovo). Ciò che nasconde resta nel
+file: per eliminarlo davvero, usa <b>Oscura</b> e <b>Applica oscuramenti</b>.</p>
 <p class="tip">Per dare un'altra dimensione a una pagina nuova, inseriscila con <b>Inserisci pagina
 vuota dopo la corrente</b> (prende le dimensioni della pagina corrente), poi usa Dimensioni pagina
 su di essa. Ctrl+Z annulla un cambio di dimensioni.</p>
