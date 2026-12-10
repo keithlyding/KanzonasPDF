@@ -60,7 +60,7 @@ archival copy, see <b>Save as PDF/A</b> in <a href="#document">Document tools</a
 <p>A file that's open in a tab is never written over: Save As, Save as PDF/A, Extract pages,
 Combine files, the copies saved by Compress, Timestamp and digital signing, and a saved
 attachment say the file is open and write nothing. Close its tab first, or save under another
-name. (Save As with the document's own name just saves it.)</p>
+name. (Save As with the document's own name saves it.)</p>
 <h3 id="start-undo">Undo and redo</h3>
 <p class="shortcut">Ctrl+Z</p>
 <p class="where">Edit &gt; Undo; Edit &gt; Redo; the arrows left of the ribbon tabs</p>
@@ -758,7 +758,7 @@ Rotate...)</b> hides or shows the tab.</p>
 <p class="where">Along the bottom of the window, in CAD mode</p>
 <ol>
 <li>Start typing over the drawing; you don't have to click in the line first.</li>
-<li>Press <b>Enter</b>. Space just types a space, as in "fit page".</li>
+<li>Press <b>Enter</b>. Space types a space, as in "fit page".</li>
 </ol>
 <p>It works like AutoCAD's. Type AutoCAD's short name of a CAD command, or the start of its name
 (MOV, COP, ROT, TRI...):</p>
@@ -1765,7 +1765,7 @@ strikethrough or background.</li>
 <p class="tip">To change single words, edit the text (Edit text) and select them in the box.</p>
 
 
-<h2 id="drawing">Drawing tab: lines and shapes drawn into the page</h2>
+<h2 id="drawing">Drawing tab</h2>
 <p class="intro">The <b>Drawing</b> tab draws lines and shapes into the page itself, as its own
 vector drawing, the way a CAD program's lines are part of a plotted sheet. The Markup tab's
 shapes stay markups, on top of the page (see <a href="#kinds">Markup or page content</a>).</p>
@@ -1840,7 +1840,7 @@ markups.</p>
 opened again has them on their layer.</p>
 
 
-<h2 id="properties">Colors, borders and styles (Properties panel)</h2>
+<h2 id="properties">Colors, borders and styles</h2>
 <p class="intro">The Properties panel sets the color, width, fill, opacity and other settings of
 markups: of the one selected, or of the next ones a tool makes. The Tool chest keeps your
 favorite styles one click away.</p>
@@ -1956,7 +1956,7 @@ panel.</p>
 boxes).</p>
 
 
-<h2 id="arrange">Align, distribute and stacking order (Arrange)</h2>
+<h2 id="arrange">Align, distribute and order</h2>
 <p class="intro">Line items up, space them evenly, put them in front of or behind each other,
 group them and flip them. They can be markups or the page's own lines, shapes, pictures and
 text.</p>
@@ -2153,7 +2153,7 @@ markup. It's a standard stamp markup with its own appearance, so other PDF progr
 it as it looks here, and <b>Review &gt; Flatten comments...</b> makes it part of the page.</p>
 
 
-<h2 id="images">Pictures and attached files (videos and more)</h2>
+<h2 id="images">Pictures and attached files</h2>
 <p class="intro">Put a picture or an SVG drawing into the page, or attach any file (a video, a
 spreadsheet, a photo) so it travels inside the PDF.</p>
 <h3 id="images-0">Image tool</h3>
@@ -2161,7 +2161,7 @@ spreadsheet, a photo) so it travels inside the PDF.</p>
 arrow</p>
 <ol>
 <li>Pick <b>Image</b>.</li>
-<li>Drag a box, or just click to place the picture at its natural size.</li>
+<li>Drag a box, or click to place the picture at its natural size.</li>
 <li>Pick a picture (PNG, JPEG, BMP, GIF, TIFF) or an SVG drawing.</li>
 </ol>
 <p>In a box, it's fitted inside keeping its proportions. The picture is embedded in the PDF at
@@ -2203,7 +2203,7 @@ Windows, opened copies are marked as downloaded from the internet, so Windows an
 them with the same care.</p>
 
 
-<h2 id="editobjects">Editing the PDF's own pictures, shapes and text</h2>
+<h2 id="editobjects">Editing the PDF's own objects</h2>
 <p class="intro">Select, move, resize, turn, restyle, copy and delete the pictures, shapes and
 text that are part of the page itself, not markups on it.</p>
 <h3 id="editobjects-tool">Edit objects tool</h3>
@@ -2470,7 +2470,7 @@ add.</p>
 <li>Press Delete (or right-click it &gt; <b>Delete</b>).</li>
 </ol>
 <p>Or select it with the Edit objects tool and press Delete (see
-<a href="#editobjects">Editing the PDF's own pictures, shapes and text</a>).</p>
+<a href="#editobjects">Editing the PDF's own objects</a>).</p>
 <p>The whole paragraph goes, all the lines you added in one go; pictures and lines under it stay.
 Ctrl+Z brings it back.</p>
 <h3 id="edittext-5">Edit a paragraph</h3>
@@ -2970,7 +2970,7 @@ on a side (PDF's limit).</p>
 <h3 id="pages-3">Page list size</h3>
 <p>Drag the Pages panel's edge to make it wider or narrower. The thumbnails grow and shrink with
 it, drawn sharp at their new size: up to 600 pixels wide, and as narrow as you like, when the lock
-button just reads Locked / Unlocked.</p>
+button reads Locked / Unlocked.</p>
 <p>Tabs that don't fit scroll sideways.</p>
 <h3 id="pages-4">Page order lock</h3>
 <p class="where">The lock button above the thumbnails; Preferences &gt; Pages and display &gt; Lock
@@ -3690,7 +3690,7 @@ forms &gt; Tab order</p>
 properties moves one field.</p>
 
 
-<h2 id="sign">Protect: signatures, passwords, redaction</h2>
+<h2 id="sign">Signatures, passwords, redaction</h2>
 <p class="intro">Sign by hand or with a certificate, date, black out what must not be seen, and set
 passwords. Everything here is in the <b>Protect</b> menu and on the Protect tab.</p>
 <h3 id="sign-0">Wet signature / initials</h3>
@@ -3891,7 +3891,7 @@ signatures stay valid. Only after "Edit anyway" does saving change it, and then 
 longer validates.</p>
 
 
-<h2 id="audit-fixes">Document protection and safe editing</h2>
+<h2 id="audit-fixes">Protection and safe editing</h2>
 <p class="intro">How redaction, saving, printing and a document's permissions keep private things
 private.</p>
 <h3 id="audit-fixes-redaction">Redaction and Search &amp; redact</h3>
@@ -4173,7 +4173,7 @@ text and drawings on a slide can't be edited as PowerPoint text and shapes).</p>
 replaced.</p>
 
 
-<h2 id="accessibility">Accessibility (tags for screen readers)</h2>
+<h2 id="accessibility">Accessibility</h2>
 <p class="intro">People who are blind or have low vision read PDFs with screen readers, which
 follow the document's <b>tags</b>: its structure (headings, paragraphs, lists, tables, figures),
 the order to read them in, and descriptions of the pictures.</p>

@@ -1936,7 +1936,7 @@ ha sottolineatura, barrato né sfondo.</li>
 casella.</p>
 
 
-<h2 id="drawing">Scheda Disegno: linee e forme disegnate nella pagina</h2>
+<h2 id="drawing">Scheda Disegno</h2>
 <p class="intro">La scheda <b>Disegno</b> disegna linee e forme nella pagina stessa, come suo
 disegno vettoriale, così come le linee di un programma CAD fanno parte di una tavola stampata. Le
 forme della scheda Annotazioni restano annotazioni, sopra la pagina (vedi
@@ -2016,7 +2016,7 @@ restano annotazioni.</p>
 riaperto li ha sul loro livello.</p>
 
 
-<h2 id="properties">Colori, bordi e stili (pannello Proprietà)</h2>
+<h2 id="properties">Colori, bordi e stili</h2>
 <p class="intro">Il pannello Proprietà imposta colore, spessore, riempimento, opacità e altre
 impostazioni delle annotazioni: di quella selezionata, o delle prossime che crea uno strumento. La
 Cassetta degli attrezzi tiene i tuoi stili preferiti a un clic di distanza.</p>
@@ -2141,7 +2141,7 @@ clic.</li>
 caselle di testo PDF).</p>
 
 
-<h2 id="arrange">Allineamento, distribuzione e ordine di sovrapposizione (Disponi)</h2>
+<h2 id="arrange">Allineare, distribuire, ordinare</h2>
 <p class="intro">Allinea gli elementi, distribuiscili a distanze uguali, mettili davanti o dietro
 l'uno all'altro, raggruppali e riflettili. Possono essere annotazioni o le linee, forme, immagini e
 testo della pagina stessa.</p>
@@ -2362,7 +2362,7 @@ quindi gli altri programmi PDF la mostrano e la stampano come appare qui, e <b>R
 Appiattisci commenti...</b> la rende parte della pagina.</p>
 
 
-<h2 id="images">Immagini e file allegati (video e altro)</h2>
+<h2 id="images">Immagini e file allegati</h2>
 <p class="intro">Metti un'immagine o un disegno SVG nella pagina, o allega un file qualsiasi (un
 video, un foglio di calcolo, una foto) perché viaggi dentro il PDF.</p>
 <h3 id="images-0">Strumento Immagine</h3>
@@ -2417,7 +2417,7 @@ Windows, le copie aperte vengono contrassegnate come scaricate da Internet, cos�
 le trattano con la stessa cautela.</p>
 
 
-<h2 id="editobjects">Modificare immagini, forme e testo del PDF</h2>
+<h2 id="editobjects">Modificare gli oggetti del PDF</h2>
 <p class="intro">Seleziona, sposta, ridimensiona, ruota, cambia stile, copia ed elimina le
 immagini, le forme e il testo che fanno parte della pagina stessa, non le annotazioni sopra di
 essa.</p>
@@ -2715,7 +2715,7 @@ per il testo che aggiungi.</p>
 <li>Premi Canc (o pulsante destro sul testo &gt; <b>Elimina</b>).</li>
 </ol>
 <p>Oppure selezionalo con lo strumento Modifica oggetti e premi Canc (vedi
-<a href="#editobjects">Modificare immagini, forme e testo del PDF</a>).</p>
+<a href="#editobjects">Modificare gli oggetti del PDF</a>).</p>
 <p>Sparisce l'intero paragrafo, tutte le righe che hai aggiunto in una volta; immagini e linee sotto
 di esso restano. Ctrl+Z lo ripristina.</p>
 <h3 id="edittext-5">Modifica un paragrafo</h3>
@@ -4033,7 +4033,7 @@ strumento modulo; scheda Moduli &gt; Moduli intelligenti &gt; Ordine di tabulazi
 di tabulazione</b>, in Proprietà campo, sposta un solo campo.</p>
 
 
-<h2 id="sign">Proteggi: firme, password, oscuramento</h2>
+<h2 id="sign">Firme, password, oscuramento</h2>
 <p class="intro">Firma a mano o con un certificato, metti la data, oscura ciò che non deve essere
 visto e imposta le password. Tutto ciò che è descritto qui si trova nel menu <b>Proteggi</b> e
 nella scheda Proteggi.</p>
@@ -4255,7 +4255,7 @@ Salva con nome), così le sue firme restano valide. Solo dopo "Modifica comunque
 modifica, e allora la firma non risulta più valida.</p>
 
 
-<h2 id="audit-fixes">Protezione del documento e modifica sicura</h2>
+<h2 id="audit-fixes">Protezione e modifica sicura</h2>
 <p class="intro">Come l'oscuramento, il salvataggio, la stampa e le autorizzazioni di un documento
 mantengono privato ciò che è privato.</p>
 <h3 id="audit-fixes-redaction">Oscuramento e Cerca e oscura</h3>
@@ -4563,7 +4563,7 @@ plan_p2.png...); se qualcuna esiste già, ti viene chiesto una sola volta prima 
 sostituirle.</p>
 
 
-<h2 id="accessibility">Accessibilità (tag per i lettori di schermo)</h2>
+<h2 id="accessibility">Accessibilità</h2>
 <p class="intro">Le persone cieche o ipovedenti leggono i PDF con i lettori di schermo, che seguono
 i <b>tag</b> del documento: la sua struttura (titoli, paragrafi, elenchi, tabelle, figure),
 l'ordine in cui leggerli e le descrizioni delle immagini.</p>

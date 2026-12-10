@@ -1913,7 +1913,7 @@ subrayado, tachado ni fondo.</li>
 cuadro.</p>
 
 
-<h2 id="drawing">Pestaña Dibujo: líneas y formas dibujadas en la página</h2>
+<h2 id="drawing">Pestaña Dibujo</h2>
 <p class="intro">La pestaña <b>Dibujo</b> dibuja líneas y formas en la propia página, como su
 propio dibujo vectorial, igual que las líneas de un programa de CAD forman parte de un plano
 trazado. Las formas de la pestaña Marcas siguen siendo marcas, encima de la página (vea
@@ -1993,7 +1993,7 @@ siendo marcas.</p>
 archivo abierto de nuevo los tiene en su capa.</p>
 
 
-<h2 id="properties">Colores, bordes y estilos (Panel de propiedades)</h2>
+<h2 id="properties">Colores, bordes y estilos</h2>
 <p class="intro">El panel de propiedades define el color, el grosor, el relleno, la opacidad y
 otros ajustes de las marcas: de la seleccionada, o de las próximas que haga una herramienta. La
 Caja de herramientas tiene sus estilos favoritos a un clic de distancia.</p>
@@ -2119,7 +2119,7 @@ mover, clic.</li>
 cuadros de texto de PDF).</p>
 
 
-<h2 id="arrange">Alinear, distribuir y orden de apilamiento (Organizar)</h2>
+<h2 id="arrange">Alinear, distribuir y ordenar</h2>
 <p class="intro">Alinee elementos, repártalos con espacios iguales, póngalos delante o detrás unos
 de otros, agrúpelos y voltéelos. Pueden ser marcas o las líneas, formas, imágenes y texto propios
 de la página.</p>
@@ -2336,7 +2336,7 @@ otros programas de PDF la muestran e imprimen tal como se ve aquí, y <b>Revisar
 comentarios...</b> la vuelve parte de la página.</p>
 
 
-<h2 id="images">Imágenes y archivos adjuntos (videos y más)</h2>
+<h2 id="images">Imágenes y archivos adjuntos</h2>
 <p class="intro">Ponga una imagen o un dibujo SVG en la página, o adjunte cualquier archivo (un
 video, una hoja de cálculo, una foto) para que viaje dentro del PDF.</p>
 <h3 id="images-0">Herramienta Imagen</h3>
@@ -2391,7 +2391,7 @@ confía en él. En Windows, las copias abiertas se marcan como descargadas de in
 Windows y Office las tratan con la misma precaución.</p>
 
 
-<h2 id="editobjects">Editar las imágenes, formas y texto propios del PDF</h2>
+<h2 id="editobjects">Editar los objetos del PDF</h2>
 <p class="intro">Seleccione, mueva, cambie de tamaño, gire, cambie de estilo, copie y elimine las
 imágenes, formas y texto que forman parte de la propia página, no las marcas que tiene
 encima.</p>
@@ -2682,7 +2682,7 @@ para el texto que agregue.</p>
 <li>Presione Supr (o clic con el botón derecho en él &gt; <b>Eliminar</b>).</li>
 </ol>
 <p>O selecciónelo con la herramienta Editar objetos y presione Supr (vea
-<a href="#editobjects">Editar las imágenes, formas y texto propios del PDF</a>).</p>
+<a href="#editobjects">Editar los objetos del PDF</a>).</p>
 <p>Desaparece todo el párrafo, todas las líneas que agregó de una vez; las imágenes y las líneas
 que tiene debajo se quedan. Ctrl+Z lo recupera.</p>
 <h3 id="edittext-5">Editar un párrafo</h3>
@@ -4011,7 +4011,7 @@ tabulación</p>
 tabulación</b>, en Propiedades del campo, mueve un solo campo.</p>
 
 
-<h2 id="sign">Proteger: firmas, contraseñas, censura</h2>
+<h2 id="sign">Firmas, contraseñas, censura</h2>
 <p class="intro">Firme a mano o con un certificado, ponga la fecha, censure lo que no debe verse y
 defina contraseñas. Todo lo de esta sección está en el menú <b>Proteger</b> y en la pestaña
 Proteger.</p>
@@ -4238,7 +4238,7 @@ Guardar como), así que sus firmas siguen siendo válidas. Solo después de "Edi
 guardar lo modifica, y entonces la firma deja de validarse.</p>
 
 
-<h2 id="audit-fixes">Protección del documento y edición segura</h2>
+<h2 id="audit-fixes">Protección y edición segura</h2>
 <p class="intro">Cómo la censura, el guardado, la impresión y los permisos de un documento
 mantienen privado lo que es privado.</p>
 <h3 id="audit-fixes-redaction">Censura y Buscar y censurar</h3>
@@ -4545,7 +4545,7 @@ PowerPoint).</p>
 reemplazarlas.</p>
 
 
-<h2 id="accessibility">Accesibilidad (etiquetas para lectores de pantalla)</h2>
+<h2 id="accessibility">Accesibilidad</h2>
 <p class="intro">Las personas ciegas o con baja visión leen los PDF con lectores de pantalla, que
 siguen las <b>etiquetas</b> del documento: su estructura (títulos, párrafos, listas, tablas,
 figuras), el orden en que leerlas y las descripciones de las imágenes.</p>
