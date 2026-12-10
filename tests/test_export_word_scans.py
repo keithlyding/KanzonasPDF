@@ -354,16 +354,26 @@ class UnderlinedHeadings(unittest.TestCase):
                            r.font.size.pt if r.font.size else None)
                           for r in para.runs if r.text.strip()]
                          for para in Document(out).paragraphs if para.text.strip()]
+            # (to tell why a heading isn't apart: its paragraph's markup, and what tidying
+            # the file again says; to_word passes over an error there)
+            cls.markup = [para._p.xml for para in Document(out).paragraphs
+                          if cls.HEADS[0][0] in para.text][:1]
+            try:
+                export._tidy_word(out, scans=True)
+                cls.tidied = "tidied again without an error"
+            except Exception:
+                import traceback
+                cls.tidied = traceback.format_exc()
         finally:
             os.remove(out)
             os.rmdir(os.path.dirname(out))
 
     def test_bold_and_underlined_paragraphs_of_their_own(self):
+        why = (self.paras, self.written, self.tidied, self.markup)
         for head, _font in self.HEADS:
             para = [runs for runs in self.paras if head in "".join(r[0] for r in runs)]
-            self.assertEqual(len(para), 1, (self.paras, self.written))
-            self.assertEqual("".join(r[0] for r in para[0]).strip(), head,
-                             (self.paras, self.written))
+            self.assertEqual(len(para), 1, why)
+            self.assertEqual("".join(r[0] for r in para[0]).strip(), head, why)
             for text, bold, underline, _size in para[0]:
                 self.assertTrue(bold and underline, (text, self.paras))
 
@@ -411,6 +421,23 @@ class HeadingRunIn(unittest.TestCase):
         export._tidy_word(path, scans=True)
         self.assertEqual(self.texts(path), ["POST THIS CITATION ",
                                             "The employer must post it. Near each place."])
+
+    def test_split_off_at_a_line_end_of_its_own(self):
+        """The line's end in a run between the heading and its text: a space, a line break."""
+        from docx import Document
+        from docx.oxml import OxmlElement
+        path = self.para([("POST THIS CITATION", 11, True, True), (" ", 10, False, False),
+                          ("The employer must post it.", 10, False, False)])
+        export._tidy_word(path, scans=True)
+        self.assertEqual(self.texts(path), ["POST THIS CITATION ", "The employer must post it."])
+        path = self.para([("POST THIS CITATION", 11, True, True), ("", 10, False, False),
+                          ("The employer must post it.", 10, False, False)])
+        doc = Document(path)
+        doc.paragraphs[-1].runs[1]._r.append(OxmlElement("w:br"))
+        doc.save(path)
+        export._tidy_word(path, scans=True)
+        self.assertEqual([t.strip() for t in self.texts(path)],
+                         ["POST THIS CITATION", "The employer must post it."])
 
     def test_left_alone(self):
         runs = [("Total: ", 11, True, False), ("$5,350.00", 11, False, False)]
