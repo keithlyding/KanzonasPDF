@@ -6,7 +6,7 @@ tables, lists and links, and the menu commands named as the Italian interface na
 
 MANUAL = """
 <h1>Manuale utente di KanzonasPDF</h1>
-<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio va al successivo e Shift+Invio al precedente. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+meno, Ctrl+più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
+<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio (o F3) va al successivo e Shift+Invio (Shift+F3) al precedente. Le frecce in alto, o Alt+Sinistra e Alt+Destra, tornano indietro e avanti tra i punti che hai aperto. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+meno, Ctrl+più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
 
 <h2 id="audit-fixes">Protezione del documento e modifica sicura</h2>
 <p>Applica oscuramenti rimuove qualsiasi tracciato vettoriale che tocca un segno, anche la parte del
@@ -701,12 +701,13 @@ della pagina (va bene anche 12'-6"), come l'immissione diretta della distanza di
 annullamento; Esc o un clic destro la rimette dov'era. Un clic in un altro punto seleziona, o avvia un riquadro, e non
 sposta nulla. Il doppio clic su un'annotazione selezionata ne modifica ancora il testo. <b>Sposta</b> della scheda CAD
 sposta da un punto base.</p>
-<ul>
-<li>I <b>grip</b> funzionano allo stesso modo: fai clic su uno per attivarlo, sposta il mouse, fai clic dove deve
+<h3 id="cad-8">Grip</h3>
+<p>I <b>grip</b> funzionano allo stesso modo: fai clic su uno per attivarlo, sposta il mouse, fai clic dove deve
 andare. Sono le maniglie quadrate che ridimensionano un'annotazione, gli oggetti del disegno o il riquadro intorno a più
 elementi, le due estremità di una linea e il rombo al centro che la curva, gli angoli di un poligono, di una polilinea o
 di una misura, e la maniglia rotonda sopra una forma che la <b>ruota</b> (l'angolo si vede mentre sposti il mouse;
-Shift: passi di 15&deg;). La barra di stato dice cosa fa il clic successivo.</li>
+Shift: passi di 15&deg;). La barra di stato dice cosa fa il clic successivo.</p>
+<ul>
 <li>Preferenze &gt; Mouse attiva o disattiva ciascuna di queste funzioni (vedi Preferenze).</li>
 </ul>
 <p>La scheda <b>CAD</b> (e il menu CAD) compare solo in modalità CAD. Come in AutoCAD, puoi selezionare prima e poi
@@ -1583,18 +1584,23 @@ stesso attorno a qualsiasi linea su cui fai clic. Il testo continua a leggersi n
 
 
 <h2 id="objects">Pannello Oggetti e blocco</h2>
-<ul>
-<li>Pannello <b>Oggetti</b> (Visualizza &gt; Pannello Oggetti, o la sua icona sulla barra dei pannelli): tutte le annotazioni della
+<h3 id="objects-0">Pannello Oggetti</h3>
+<p class="where">Visualizza &gt; Pannello Oggetti, o la sua icona sulla barra dei pannelli</p>
+<p>Tutte le annotazioni della
 pagina corrente, dalla più in primo piano (in cima all'elenco) alla più in fondo. Fai clic su una riga per selezionare quell'annotazione anche
 quando è completamente coperta da altre; Ctrl/Shift+clic ne seleziona diverse. Primo piano, Su, Giù
-e Secondo piano cambiano l'ordine di sovrapposizione.</li>
-<li>Colonna <b>Blocca</b>, o Disponi &gt; <b>Blocca selezionate</b> (Ctrl+L): un'annotazione bloccata si comporta
+e Secondo piano cambiano l'ordine di sovrapposizione.</p>
+<h3 id="objects-1">Colonna Blocca</h3>
+<p class="where">Disponi &gt; <b>Blocca selezionate</b> (Ctrl+L)</p>
+<p>Un'annotazione bloccata si comporta
 come se facesse parte della pagina. Non puoi farci clic sopra, spostarla, selezionarla o cancellarla, e trascinare
 su di essa avvia invece un riquadro di selezione o una nuova annotazione. Togli la spunta da Blocca (o Disponi &gt;
 <b>Sblocca tutte le annotazioni</b>) per modificarla di nuovo. Il blocco è il flag standard "locked" dei PDF, quindi
-anche Acrobat e PDF-XChange lo rispettano.</li>
-<li>Colonna <b>Mostra</b>: nasconde una singola annotazione (resta nel file; togliere la spunta da Mostra annotazioni nel
-menu Revisione le nasconde tutte).</li>
+anche Acrobat e PDF-XChange lo rispettano.</p>
+<h3 id="objects-2">Colonna Mostra</h3>
+<p>Nasconde una singola annotazione (resta nel file; togliere la spunta da Mostra annotazioni nel
+menu Revisione le nasconde tutte).</p>
+<ul>
 <li>L'ultima riga, <b>Contenuto della pagina</b>, è il PDF originale stesso. Il suo testo e il suo disegno non sono
 oggetti separati che puoi scegliere (una tavola CAD può contenere oltre 100.000 segmenti di linea); usa Modifica
 testo per il suo testo e la scheda Livelli per i livelli CAD.</li>
@@ -1649,8 +1655,8 @@ la stampano come appare qui, e Appiattisci commenti la rende parte della pagina.
 </ul>
 
 <h2 id="images">Immagini e file allegati (video e altro)</h2>
-<ul>
-<li>Strumento <b>Immagine</b>: trascina un riquadro e scegli un'immagine (PNG, JPEG, BMP, GIF, TIFF) o un disegno SVG.
+<h3 id="images-0">Strumento Immagine</h3>
+<p>Trascina un riquadro e scegli un'immagine (PNG, JPEG, BMP, GIF, TIFF) o un disegno SVG.
 Viene adattata al riquadro mantenendo le proporzioni; fai solo clic, invece, per posizionarla alle sue dimensioni
 naturali. Un SVG entra con le sue linee, forme e testo, nitido a qualsiasi zoom, come un solo gruppo in <b>Modifica
 oggetti</b> (Separa lo divide nelle sue forme); un'immagine che l'SVG si limita a collegare, in un altro file, viene
@@ -1659,11 +1665,13 @@ L'immagine viene incorporata nel PDF con la qualità e le dimensioni di file ori
 della pagina stessa, come Aggiungi immagine di Acrobat: i visualizzatori PDF non possono spostarla né eliminarla. Spostala, ridimensionala,
 ruotala o eliminala con <b>Modifica oggetti</b> (Shift+O), come in Acrobat e PDF-XChange. Per
 un'immagine che resti un'annotazione spostabile, usa <b>Aggiungi timbro immagine...</b> con lo strumento Timbro. Allo stesso modo,
-firme, sigle e date posizionate fanno parte della pagina.</li>
-<li>Strumento <b>Allega file</b>: fai clic dove deve andare l'icona della graffetta e scegli un file qualsiasi, ad
+firme, sigle e date posizionate fanno parte della pagina.</p>
+<h3 id="images-1">Strumento Allega file</h3>
+<p>Fai clic dove deve andare l'icona della graffetta e scegli un file qualsiasi, ad
 esempio un video, un foglio di calcolo o una foto. Il file viene incorporato nel PDF, quindi viaggia con esso.
 <b>Fai doppio clic sull'icona</b> per aprire il file con il programma che Windows usa per quel tipo (i video si riproducono
-nel tuo normale lettore video). Anche Adobe Acrobat, Bluebeam e PDF-XChange possono aprirli.</li>
+nel tuo normale lettore video). Anche Adobe Acrobat, Bluebeam e PDF-XChange possono aprirli.</p>
+<ul>
 <li>I video non si riproducono dentro la pagina: funziona solo in pochi lettori PDF, quindi allegare
 è il modo affidabile per inviare un video con un PDF. I file grandi fanno crescere il PDF di altrettanto
 (ricevi un avviso oltre i 50 MB).</li>
@@ -2233,7 +2241,10 @@ consente.</p>
 pagine in un nuovo file (in un nuovo file, non nel documento stesso), Elimina pagine (le pagine selezionate nell'elenco
 delle pagine, o la pagina corrente; chiede conferma, e Ctrl+Z le ripristina). Un segnalibro a una
 pagina eliminata porta poi alla pagina successiva (o all'ultima pagina).</li>
-<li>Pannello <b>Livelli</b> (Visualizza &gt; Pannello Livelli): mostra o nascondi i livelli CAD / di contenuto opzionale. <b>Annotazioni sui
+</ul>
+<h3 id="pages-11">Pannello Livelli</h3>
+<p class="where">Visualizza &gt; Pannello Livelli</p>
+<p>Mostra o nascondi i livelli CAD / di contenuto opzionale. <b>Annotazioni sui
 livelli</b> (come in Bluebeam): <b>Nuovo livello...</b> aggiunge un livello al documento, e <b>Le nuove
 annotazioni vanno su</b> sceglie il livello su cui vanno le annotazioni che disegni (Nessun livello: nessuno).
 Per mettere su un livello annotazioni già disegnate, selezionale e fai clic destro &gt; <b>Livello</b> &gt; un
@@ -2241,10 +2252,10 @@ livello, Nessun livello o Nuovo livello.... Un'annotazione su un livello nascost
 può cliccare; resta nel file. Le annotazioni con lo stile cambiato, spostate e copiate restano sul loro
 livello. I livelli sono quelli del PDF stesso, quindi anche Acrobat e gli altri programmi con i livelli
 mostrano e nascondono le annotazioni insieme a loro. L'Elenco annotazioni ha una colonna Livello e, quando il
-documento ha dei livelli, un elenco per mostrare le annotazioni di un solo livello.</li>
-<li>Scheda <b>Segnalibri</b>: aggiungi, rinomina, riordina e rientra i segnalibri, creali dai
-titoli e inserisci un sommario (vedi Segnalibri e sommario).</li>
-</ul>
+documento ha dei livelli, un elenco per mostrare le annotazioni di un solo livello.</p>
+<h3 id="pages-12">Scheda Segnalibri</h3>
+<p>Aggiungi, rinomina, riordina e rientra i segnalibri, creali dai
+titoli e inserisci un sommario (vedi Segnalibri e sommario).</p>
 <h3 id="pages-13">Collega i richiami alle tavole</h3>
 <p class="where">menu Pagine; scheda Pagine, sotto la freccia del gruppo Documento</p>
 <p>Per una serie di disegni stampata senza
@@ -3009,8 +3020,8 @@ li escludono) oppure <b>Saltali</b>.
 Un file che si apre ma non consente modifiche richiede allo stesso modo la sua password delle
 autorizzazioni. Un file con firma digitale viene saltato quando un passaggio lo modificherebbe (la
 firma non sarebbe più valida).</p>
-<ul>
-<li>I <b>passaggi</b> vengono eseguiti nell'ordine dell'elenco, ognuno con le sue opzioni (fai clic
+<h3 id="batch-1">Passaggi</h3>
+<p>I <b>passaggi</b> vengono eseguiti nell'ordine dell'elenco, ognuno con le sue opzioni (fai clic
 su un passaggio per vederle; <b>Aggiungi passaggio</b>, <b>Rimuovi</b>, <b>Sposta su</b>, <b>Sposta
 giù</b>). Ognuno fa esattamente ciò che fa il comando con lo stesso nome su un documento aperto:
 <b>Riconosci testo (OCR)</b> (salta le pagine che hanno già testo, a meno che tu non deselezioni
@@ -3062,14 +3073,14 @@ Applica oscuramenti, altrimenti la copia conterrebbe ancora le parole); <b>Combi
 seleziona Salva anche i singoli file per conservarli comunque; un file saltato o non riuscito non
 viene incluso e non usa numeri Bates; con Cerca e oscura che segna soltanto, il file si chiama
 Combinato-segnato). Il PDF di ogni file viene scritto quando i passaggi modificano i documenti; con
-soli passaggi Esporta, vengono scritti solo i file esportati.</li>
-<li>Le <b>sequenze</b> conservano un elenco di passaggi con le loro opzioni sotto un nome: scegline
+soli passaggi Esporta, vengono scritti solo i file esportati.</p>
+<h3 id="batch-2">Sequenze</h3>
+<p>Le <b>sequenze</b> conservano un elenco di passaggi con le loro opzioni sotto un nome: scegline
 una in <b>Sequenza</b>, usa <b>Salva sequenza...</b> per conservare i passaggi attuali, <b>Elimina
 sequenza</b> per rimuovere una delle tue. Sequenze già pronte: <b>Rendi ricercabile (OCR)</b>,
 <b>Archivia (OCR + PDF/A)</b>, <b>Riservato (filigrana + appiattimento)</b>, <b>Numerazione Bates per produzione documentale</b> e <b>Riduci
 per email</b>. Le password digitate nei passaggi non vengono mai salvate in una sequenza. Gli ultimi
-passaggi e le ultime scelte di destinazione vengono ricordati per la volta successiva.</li>
-</ul>
+passaggi e le ultime scelte di destinazione vengono ricordati per la volta successiva.</p>
 <h3 id="batch-3">Risultato</h3>
 <p><b>Una cartella "Elaborati" accanto a ogni file</b> (l'impostazione
 predefinita), oppure <b>Questa cartella</b>, dove <b>Mantieni la struttura delle cartelle</b> mette i

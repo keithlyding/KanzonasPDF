@@ -17,7 +17,7 @@ from .i18n import language, tr
 
 MANUAL = """
 <h1>KanzonasPDF user manual</h1>
-<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter goes to the next one and Shift+Enter to the one before. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+minus, Ctrl+plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
+<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter (or F3) goes to the next one and Shift+Enter (Shift+F3) to the one before. The arrows at the top, or Alt+Left and Alt+Right, go back and forward through the places you've opened. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+minus, Ctrl+plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
 
 <h2 id="audit-fixes">Document protection and safe editing</h2>
 <p>Apply redactions removes any vector path touching a mark, even the part of that path
@@ -1579,19 +1579,21 @@ you click. Text keeps reading the right way round.</p>
 
 
 <h2 id="objects">Objects panel and locking</h2>
-<h3 id="objects-0">Objects</h3>
-<p>Panel (View &gt; Objects panel, or its icon on the panel strip): every markup on the
+<h3 id="objects-0">Objects panel</h3>
+<p class="where">View &gt; Objects panel, or its icon on the panel strip</p>
+<p>Every markup on the
 current page, from front (top of the list) to back. Click a row to select that markup even
 when it's completely covered by others; Ctrl/Shift+click selects several. Front, Up, Down
 and Back change the stacking order.</p>
-<h3 id="objects-1">Lock</h3>
-<p>Column, or Arrange &gt; <b>Lock selected</b> (Ctrl+L): a locked markup behaves
+<h3 id="objects-1">Lock column</h3>
+<p class="where">Arrange &gt; <b>Lock selected</b> (Ctrl+L)</p>
+<p>A locked markup behaves
 as if it were part of the page. It can't be clicked, moved, selected or erased, and dragging
 on it starts a selection box or a new markup instead. Untick Lock (or Arrange &gt;
 <b>Unlock all markups</b>) to edit it again. The lock is the PDF's standard "locked" flag, so
 Acrobat and PDF-XChange respect it too.</p>
-<h3 id="objects-2">Show</h3>
-<p>Column: hide a single markup (it stays in the file; untick Show markups in the
+<h3 id="objects-2">Show column</h3>
+<p>Hide a single markup (it stays in the file; untick Show markups in the
 Review menu hides them all).</p>
 <ul>
 <li>The last row, <b>Page content</b>, is the original PDF itself. Its text and drawing aren't
@@ -1648,8 +1650,8 @@ print it as it looks here, and Flatten comments makes it part of the page.</li>
 </ul>
 
 <h2 id="images">Pictures and attached files (videos and more)</h2>
-<h3 id="images-0">Image</h3>
-<p>Tool: drag a box and pick a picture (PNG, JPEG, BMP, GIF, TIFF) or an SVG
+<h3 id="images-0">Image tool</h3>
+<p>Drag a box and pick a picture (PNG, JPEG, BMP, GIF, TIFF) or an SVG
 drawing. It's fitted inside the box keeping its proportions; just click instead to place it at
 its natural size. An SVG goes in as its own lines, shapes and text, sharp at any zoom, as one
 group in <b>Edit objects</b> (Ungroup takes it apart into its shapes); a picture an SVG only
@@ -1659,8 +1661,8 @@ the page itself, like Acrobat's Add Image: PDF viewers can't move or delete it. 
 rotate or delete it with <b>Edit objects</b> (Shift+O), as in Acrobat and PDF-XChange. For a
 picture that stays a movable markup, use <b>Add image stamp...</b> with the Stamp tool. Placed
 signatures, initials and dates are part of the page the same way.</p>
-<h3 id="images-1">Attach file</h3>
-<p>Tool: click where the paperclip icon should go and pick any file, such
+<h3 id="images-1">Attach file tool</h3>
+<p>Click where the paperclip icon should go and pick any file, such
 as a video, spreadsheet or photo. The file is embedded inside the PDF, so it travels with it.
 <b>Double-click the icon</b> to open the file in the program Windows uses for it (videos play
 in your normal video player). Adobe Acrobat, Bluebeam and PDF-XChange can open these too.</p>
@@ -2243,8 +2245,9 @@ pages to new file (to a new file, not the document itself), Delete pages (the pa
 the page list, or the current page; it asks first, and Ctrl+Z brings them back). A bookmark to a
 deleted page then goes to the page after it (or the last page).</li>
 </ul>
-<h3 id="pages-11">Layers</h3>
-<p>Panel (View &gt; Layers panel): show or hide CAD / optional-content layers. <b>Markups on layers</b>
+<h3 id="pages-11">Layers panel</h3>
+<p class="where">View &gt; Layers panel</p>
+<p>Show or hide CAD / optional-content layers. <b>Markups on layers</b>
 (as in Bluebeam): <b>New layer...</b> adds a layer to the document, and <b>New markups go on</b>
 picks the layer the markups you draw go on (No layer: none). To put markups already drawn on a
 layer, select them and right-click &gt; <b>Layer</b> &gt; a layer, No layer, or New layer....
@@ -2252,8 +2255,8 @@ A markup on a hidden layer isn't drawn and can't be clicked; it stays in the fil
 moved and copied markups stay on their layer. The layers are the PDF's own, so Acrobat and other
 programs with layers show and hide the markups with them too. The Markups list has a Layer column
 and, when the document has layers, a list to show one layer's markups.</p>
-<h3 id="pages-12">Bookmarks</h3>
-<p>Tab: add, rename, reorder and indent bookmarks, make them from the
+<h3 id="pages-12">Bookmarks tab</h3>
+<p>Add, rename, reorder and indent bookmarks, make them from the
 headings, and insert a table of contents (see Bookmarks and table of contents).</p>
 <h3 id="pages-13">Link sheet callouts</h3>
 <p class="where">Pages menu; Pages tab, under the Document group's arrow</p>

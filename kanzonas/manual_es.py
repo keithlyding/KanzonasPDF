@@ -9,7 +9,7 @@ every menu command is in the manual also works in Spanish. Keep it in step with 
 
 MANUAL = """
 <h1>Manual del usuario de KanzonasPDF</h1>
-<p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter va al siguiente y Shift+Enter al anterior. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+menos, Ctrl+más) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
+<p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter (o F3) va al siguiente y Shift+Enter (Shift+F3) al anterior. Las flechas de arriba, o Alt+Izquierda y Alt+Derecha, vuelven atrás y adelante por los lugares que ha abierto. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+menos, Ctrl+más) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
 
 <h2 id="audit-fixes">Protección del documento y edición segura</h2>
 <p>Aplicar censuras quita cualquier trazado vectorial que toque una marca, incluso la parte de ese
@@ -643,11 +643,12 @@ un <b>clic derecho</b> lo detiene y lo deja todo como estaba. Presionar, arrastr
 movimiento: al soltar no se hace nada, el clic siguiente lo termina. Cada clic, mover, clic se deshace con un solo Ctrl+Z.
 Mantener presionada la <b>rueda</b> y arrastrar sigue desplazando la vista, también a mitad de camino. (Preferencias &gt;
 Mouse, CAD: desactive <b>Clic, mover, clic</b> para arrastrar en su lugar.)</p>
-<ul>
-<li>Haga <b>clic</b> en algo para agregarlo a la selección. <b>Shift+clic</b> lo quita. <b>Escape</b> borra toda la
+<h3 id="cad-0">Clic</h3>
+<p>Haga <b>clic</b> en algo para agregarlo a la selección. <b>Shift+clic</b> lo quita. <b>Escape</b> borra toda la
 selección, también justo después de escribir una letra para la línea de comandos o de un clic que empezó un cuadro de
 selección. Hacer clic en el papel vacío conserva la selección. Una marca está encima del dibujo, así que un clic sobre ella
-toma la marca. Una marca bloqueada no se toma. <b>En varias páginas:</b> lo seleccionado en una página sigue seleccionado (con un contorno azul de trazos) mientras agrega a la selección en otra; Supr lo elimina todo en un solo paso (un Deshacer lo devuelve todo), y los demás comandos (mover, las flechas, Copiar, Propiedades...) trabajan con lo seleccionado en la página en la que está.</li>
+toma la marca. Una marca bloqueada no se toma. <b>En varias páginas:</b> lo seleccionado en una página sigue seleccionado (con un contorno azul de trazos) mientras agrega a la selección en otra; Supr lo elimina todo en un solo paso (un Deshacer lo devuelve todo), y los demás comandos (mover, las flechas, Copiar, Propiedades...) trabajan con lo seleccionado en la página en la que está.</p>
+<ul>
 <li>Las <b>teclas de flecha</b> desplazan toda la selección, los objetos del dibujo y las marcas juntos. Haga clic derecho en
 una marca para ver su propio menú, y en los objetos del dibujo para ver el suyo.
 <b>Cambiar el tamaño:</b> una marca seleccionada muestra sus propios controladores (las esquinas y los lados de un
@@ -703,12 +704,13 @@ la línea de comandos y presione Enter: se mueve esa distancia hacia el puntero,
 Escape o un clic derecho la deja donde estaba. Un clic en cualquier otro lugar selecciona, o empieza un recuadro, y no
 mueve nada. El doble clic en una marca seleccionada sigue editando su texto. <b>Mover</b> de la pestaña CAD mueve desde
 un punto base.</p>
-<ul>
-<li>Los <b>pinzamientos</b> funcionan igual: haga clic en uno para activarlo, mueva y haga clic donde va. Son los
+<h3 id="cad-8">Pinzamientos</h3>
+<p>Los <b>pinzamientos</b> funcionan igual: haga clic en uno para activarlo, mueva y haga clic donde va. Son los
 controladores cuadrados que cambian el tamaño de una marca, de los objetos del dibujo o del recuadro alrededor de varios
 elementos, los dos extremos de una línea y el rombo de su centro que la curva, las esquinas de un polígono, una polilínea
 o una medición, y el controlador redondo encima de una forma que la <b>gira</b> (el ángulo se ve mientras mueve; Shift:
-pasos de 15&deg;). La barra de estado indica qué hace el clic siguiente.</li>
+pasos de 15&deg;). La barra de estado indica qué hace el clic siguiente.</p>
+<ul>
 <li>Preferencias &gt; Mouse activa o desactiva cada una de estas funciones (vea Preferencias).</li>
 </ul>
 <p>La pestaña <b>CAD</b> (y el menú CAD) solo aparece en el modo CAD. Como en AutoCAD, seleccione primero y luego
@@ -1573,18 +1575,23 @@ El texto se sigue leyendo al derecho.</p>
 
 
 <h2 id="objects">Panel Objetos y bloqueo</h2>
-<ul>
-<li>Panel <b>Objetos</b> (Ver &gt; Panel de objetos, o su icono en la franja de paneles): todas las marcas de la
+<h3 id="objects-0">Panel Objetos</h3>
+<p class="where">Ver &gt; Panel de objetos, o su icono en la franja de paneles</p>
+<p>Todas las marcas de la
 página actual, de delante (arriba en la lista) hacia atrás. Haga clic en una fila para seleccionar esa marca incluso
 cuando está completamente tapada por otras; Ctrl/Shift+clic selecciona varias. Al frente, Subir, Bajar
-y Al fondo cambian el orden de apilamiento.</li>
-<li>Columna <b>Bloquear</b>, u Organizar &gt; <b>Bloquear lo seleccionado</b> (Ctrl+L): una marca bloqueada se comporta
+y Al fondo cambian el orden de apilamiento.</p>
+<h3 id="objects-1">Columna Bloquear</h3>
+<p class="where">Organizar &gt; <b>Bloquear lo seleccionado</b> (Ctrl+L)</p>
+<p>Una marca bloqueada se comporta
 como si fuera parte de la página. No se puede hacer clic en ella, moverla, seleccionarla ni borrarla, y arrastrar
 sobre ella inicia en cambio un cuadro de selección o una marca nueva. Desmarque Bloquear (u Organizar &gt;
 <b>Desbloquear todas las marcas</b>) para volver a editarla. El bloqueo es el indicador estándar "bloqueado" de PDF, así que
-Acrobat y PDF-XChange también lo respetan.</li>
-<li>Columna <b>Mostrar</b>: oculta una sola marca (sigue en el archivo; desmarcar Mostrar marcas en el
-menú Revisar las oculta todas).</li>
+Acrobat y PDF-XChange también lo respetan.</p>
+<h3 id="objects-2">Columna Mostrar</h3>
+<p>Oculta una sola marca (sigue en el archivo; desmarcar Mostrar marcas en el
+menú Revisar las oculta todas).</p>
+<ul>
 <li>La última fila, <b>Contenido de la página</b>, es el propio PDF original. Su texto y su dibujo no son
 objetos separados que pueda elegir (un plano de CAD puede contener más de 100,000 trozos de línea); use Editar
 texto para su texto y la pestaña Capas para las capas de CAD.</li>
@@ -1643,8 +1650,8 @@ de la página.</li>
 </ul>
 
 <h2 id="images">Imágenes y archivos adjuntos (videos y más)</h2>
-<ul>
-<li>Herramienta <b>Imagen</b>: arrastre un cuadro y elija una imagen (PNG, JPEG, BMP, GIF, TIFF) o un dibujo SVG. Se
+<h3 id="images-0">Herramienta Imagen</h3>
+<p>Arrastre un cuadro y elija una imagen (PNG, JPEG, BMP, GIF, TIFF) o un dibujo SVG. Se
 ajusta dentro del cuadro conservando sus proporciones; si solo hace clic, se coloca con su tamaño natural. Un SVG entra
 con sus propias líneas, formas y texto, nítido con cualquier zoom, como un solo grupo en <b>Editar objetos</b> (Desagrupar
 lo separa en sus formas); una imagen que el SVG solo enlaza, en otro archivo, se deja fuera.
@@ -1652,11 +1659,13 @@ La imagen se incrusta en el PDF con su calidad y su tamaño de archivo originale
 la propia página, como Agregar imagen de Acrobat: los visores de PDF no pueden moverla ni eliminarla. Muévala, cambie su tamaño,
 gírela o elimínela con <b>Editar objetos</b> (Shift+O), como en Acrobat y PDF-XChange. Para una
 imagen que siga siendo una marca movible, use <b>Agregar sello de imagen…</b> con la herramienta Sello. Las firmas,
-las iniciales y las fechas colocadas forman parte de la página de la misma manera.</li>
-<li>Herramienta <b>Adjuntar archivo</b>: haga clic donde debe ir el icono del clip y elija cualquier archivo, como
+las iniciales y las fechas colocadas forman parte de la página de la misma manera.</p>
+<h3 id="images-1">Herramienta Adjuntar archivo</h3>
+<p>Haga clic donde debe ir el icono del clip y elija cualquier archivo, como
 un video, una hoja de cálculo o una foto. El archivo se incrusta dentro del PDF, así que viaja con él.
 <b>Haga doble clic en el icono</b> para abrir el archivo en el programa que Windows usa para él (los videos se reproducen
-en su reproductor de video habitual). Adobe Acrobat, Bluebeam y PDF-XChange también pueden abrirlos.</li>
+en su reproductor de video habitual). Adobe Acrobat, Bluebeam y PDF-XChange también pueden abrirlos.</p>
+<ul>
 <li>Los videos no se reproducen dentro de la página: eso solo funciona en unos pocos lectores de PDF, así que adjuntar
 es la forma fiable de enviar un video con un PDF. Los archivos grandes hacen que el PDF crezca otro tanto
 (se le advierte por encima de 50 MB).</li>
@@ -2227,17 +2236,20 @@ documento protegido contra cambios lo rechaza.</p>
 páginas a un archivo nuevo (a un archivo nuevo, no al propio documento), Eliminar páginas (las páginas seleccionadas en
 la lista de páginas, o la página actual; pregunta primero, y Ctrl+Z las recupera). Un marcador a una
 página eliminada lleva entonces a la página siguiente (o a la última página).</li>
-<li>Panel <b>Capas</b> (Ver &gt; Panel de capas): muestre u oculte las capas de CAD / de contenido opcional. <b>Marcas en capas</b> (como en
+</ul>
+<h3 id="pages-11">Panel Capas</h3>
+<p class="where">Ver &gt; Panel de capas</p>
+<p>Muestre u oculte las capas de CAD / de contenido opcional. <b>Marcas en capas</b> (como en
 Bluebeam): <b>Nueva capa...</b> agrega una capa al documento, y <b>Las marcas nuevas van en</b> elige la capa en la que van
 las marcas que dibuja (Sin capa: ninguna). Para poner en una capa marcas ya dibujadas, selecciónelas y haga clic con el
 botón derecho &gt; <b>Capa</b> &gt; una capa, Sin capa o Nueva capa.... Una marca en una capa oculta no se dibuja y no se puede
 hacer clic en ella; sigue en el archivo. Las marcas a las que cambia el estilo, que mueve o que copia siguen en su capa.
 Las capas son las del propio PDF, así que Acrobat y otros programas con capas también muestran y ocultan las marcas con
 ellas. La lista de marcas tiene una columna Capa y, cuando el documento tiene capas, una lista para mostrar las marcas de
-una capa.</li>
-<li>Pestaña <b>Marcadores</b>: agregue, cambie el nombre, reordene y aplique sangría a los marcadores,
-créelos a partir de los títulos e inserte una tabla de contenido (vea Marcadores y tabla de contenido).</li>
-</ul>
+una capa.</p>
+<h3 id="pages-12">Pestaña Marcadores</h3>
+<p>Agregue, cambie el nombre, reordene y aplique sangría a los marcadores,
+créelos a partir de los títulos e inserte una tabla de contenido (vea Marcadores y tabla de contenido).</p>
 <h3 id="pages-13">Vincular referencias a planos</h3>
 <p class="where">menú Páginas; pestaña Páginas, en la flecha del grupo Documento</p>
 <p>Para un juego de planos trazado sin
@@ -3017,8 +3029,8 @@ archivos protegidos, así que para un grupo que comparte una contraseña se preg
 <b>Omitirlos</b>. Un archivo que se abre pero no permite cambios necesita su contraseña de
 permisos de la misma manera. Un archivo con firma digital se omite cuando un paso lo cambiaría
 (la firma dejaría de ser válida).</p>
-<ul>
-<li>Los <b>pasos</b> se hacen en el orden de la lista, cada uno con sus opciones (haga clic en
+<h3 id="batch-1">Pasos</h3>
+<p>Los <b>pasos</b> se hacen en el orden de la lista, cada uno con sus opciones (haga clic en
 un paso para verlas; <b>Agregar paso</b>, <b>Quitar</b>, <b>Subir</b>, <b>Bajar</b>). Cada uno
 hace exactamente lo que el comando del mismo nombre hace en un documento abierto: <b>Reconocer
 texto (OCR)</b> (omite las páginas que ya tienen texto, salvo que lo desmarque; la precisión
@@ -3070,15 +3082,15 @@ palabras); <b>Combinar todo en un PDF</b> (el último paso: los archivos procesa
 de la lista, con un marcador para cada uno; marque Guardar también cada archivo para
 conservarlos también; un archivo omitido o con error no está en él y no usa números Bates; con
 Buscar y censurar solo marcando, se llama Combinado-marcado). El PDF de cada archivo se escribe cuando los pasos cambian documentos; con solo pasos
-Exportar, solo se escriben los archivos exportados.</li>
-<li>Las <b>recetas</b> guardan una lista de pasos con sus opciones bajo un nombre: elija una en
+Exportar, solo se escriben los archivos exportados.</p>
+<h3 id="batch-2">Recetas</h3>
+<p>Las <b>recetas</b> guardan una lista de pasos con sus opciones bajo un nombre: elija una en
 <b>Receta</b>, <b>Guardar receta...</b> para conservar los pasos actuales, <b>Eliminar
 receta</b> para quitar una de las suyas. Recetas ya hechas: <b>Hacer buscable (OCR)</b>,
 <b>Archivar (OCR + PDF/A)</b>, <b>Confidencial (marca de agua + acoplar)</b>, <b>Numeración Bates
 para producción</b> y <b>Reducir para correo electrónico</b>. Las contraseñas escritas en los
 pasos nunca se guardan en una receta. Los últimos pasos y opciones de salida se recuerdan para
-la próxima vez.</li>
-</ul>
+la próxima vez.</p>
 <h3 id="batch-3">Salida</h3>
 <p><b>Una carpeta "Procesados" junto a cada archivo</b> (lo predeterminado) o
 <b>Esta carpeta</b>, donde <b>Conservar la estructura de carpetas</b> pone los archivos de las

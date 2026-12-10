@@ -35,16 +35,15 @@ class TheText(unittest.TestCase):
     """The manual's HTML, in the three languages."""
 
     def test_topics_have_ids_and_the_same_ones_in_every_language(self):
-        # (a topic the translation doesn't have yet is left out of it, never another id)
+        # (F1 and links between chapters go to a topic by its id, in any language)
         def ids(html):
             return re.findall(r'<h3 id="([^"]+)"', html)
         en = ids(manual.MANUAL)
         self.assertGreater(len(en), 250)
         self.assertEqual(len(en), len(set(en)), "a topic id used twice")
         for other in (manual_es.MANUAL, manual_it.MANUAL):
-            theirs = ids(other)
-            self.assertEqual([i for i in en if i in theirs], theirs)
-            self.assertGreater(len(theirs), len(en) * 0.9)
+            self.assertEqual(ids(other), en)
+            self.assertEqual(len(re.findall(r"<h3>", other)), 0, "a topic without an id")
         self.assertEqual(len(re.findall(r"<h3>", manual.MANUAL)), 0, "a topic without an id")
 
     def test_chapters_and_their_topics(self):

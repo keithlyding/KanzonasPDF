@@ -214,6 +214,20 @@ a decision changes or a piece of work lands. Details of each version are in
   first letter that has one, so Western text behaves exactly as before; no button or setting
   in the ribbon. The only override is Right to left in Edit text's right-click menu, shown
   only for a paragraph with such letters.
+
+- 1.19.3 (the owner, 10 Dec 2026: "Help file needs to have clear headings, sections,
+  numbering, etc. it should also have some pictures... it needs to stay easy to read"; the
+  owner chose template A, blue numbered headings and a pale yellow tip box, with a colored
+  "Tip:" label): the **help window** (help_window.py) shows one chapter at a time, its topics
+  numbered (12.1, 12.2...) with their shortcut in keys and where to find them; a contents tree;
+  search listing every place found, Enter and Shift+Enter going through them; Back and Forward;
+  a remembered text size; pictures drawn by the app itself (the live ribbon's groups, its icons,
+  sample pages made with MuPDF in help_pictures.py, never a screenshot of a real document).
+  An **All commands** chapter is made from the menus and CAD mode's command list
+  (command_help.py; the owner: "all the commands for cad mode and the command palette need to
+  be listed together with a description"), so it can't fall behind. The chapters are being
+  rewritten in the new style one at a time (the owner: "one chapter at a time"); Text markup
+  and comments is first.
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
