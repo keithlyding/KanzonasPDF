@@ -7579,7 +7579,8 @@ class DocumentView(QScrollArea):
             for it in texts:
                 d = objs[it["n"]][1] if it["n"] in objs else pymupdf.Point(0, 0)
                 if it["n"] in objs:
-                    self._move_text_lines(page, [ln for _r, ln in it["lines"]], (d.x, d.y))
+                    self._move_text_lines(page, [ln for _r, ln in it["lines"]], (d.x, d.y),
+                                          scan=self._scan_lines_alone([it]))
                 rects.append(it["rect"] + (d.x, d.y, d.x, d.y))
             return rects
 
@@ -8829,13 +8830,39 @@ class DocumentView(QScrollArea):
             items = [{"kind": "text", "rect": b.rect, "quad": b.rect.quad,
                       "lines": [h for h in b.lines if text_edit.visible(h[1])], "added": b}
                      for b in added]
+            rest = [h for h in self._lines(index) if id(h[1]) not in mine]
             items += [{"kind": "text", "rect": box, "quad": box.quad, "lines": blk}
-                      for box, blk in text_edit.text_blocks(
-                          [h for h in self._lines(index) if id(h[1]) not in mine])]
+                      for box, blk in text_edit.text_blocks(rest)]
+            items += [{"kind": "text", "rect": box, "quad": box.quad, "lines": blk,
+                       "scan": True}
+                      for box, blk in text_edit.text_blocks(self._scan_text(index, rest),
+                                                            hidden=True)]
             for i, it in enumerate(items):
                 it["n"] = self.TEXT_N + i
             self._text_obj_cache[index] = items
         return self._text_obj_cache[index]
+
+    def _scan_text(self, index, lines):
+        """Of lines ([(rect, line)]), the invisible ones lying on a picture: a scan's
+        recognized text (OCR), written over the words it read. Edit objects and CAD mode
+        pick it as the page's text, as you see it in the scan (the owner, 10 Dec 2026: on a
+        scanned and OCR'd drawing, hover, click and lasso found nothing; only a double-click
+        did, as Edit text reads every line). Invisible text on no picture (a CAD program's
+        searchable copy of the text it drew as lines) is still left out: a click there
+        takes the lines drawn."""
+        hidden = [(r, ln) for r, ln in lines if not text_edit.visible(ln)]
+        if not hidden:
+            return []
+        try:
+            if not self.doc[index].get_images():
+                return []           # (no picture on the page: no need to read its objects)
+        except Exception:
+            return []               # (pictures MuPDF can't list: none to lie on)
+        objs = self.content_objects(index)
+        pics = [it["quad"] for it in (objs.items if objs is not None and objs.items else [])
+                if it["kind"] == "picture"]
+        return [(r, ln) for r, ln in hidden
+                if any(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2) in q for q in pics)]
 
     def object_at(self, index, pt):
         """The topmost picture or shape under PDF point pt, or None. Text comes first: what
@@ -9272,7 +9299,8 @@ class DocumentView(QScrollArea):
 
                 def move_text(page, texts):
                     self._move_text_lines(page, [ln for it in texts for _r, ln in it["lines"]],
-                                          (d.x, d.y), self._blocks_of(texts))
+                                          (d.x, d.y), self._blocks_of(texts),
+                                          self._scan_lines_alone(texts))
                     return [it["rect"] + (d.x, d.y, d.x, d.y) for it in texts]
                 self._objects_edit(label, lambda pg, ns: page_objects.transform(pg, ns, mat, objs),
                                    text_fn=move_text)
@@ -10073,7 +10101,7 @@ class DocumentView(QScrollArea):
 
         def move_text(page, texts):
             self._move_text_lines(page, [ln for it in texts for _r, ln in it["lines"]],
-                                  offset, self._blocks_of(texts))
+                                  offset, self._blocks_of(texts), self._scan_lines_alone(texts))
             d = pymupdf.Point(offset)
             return [it["rect"] + (d.x, d.y, d.x, d.y) for it in texts]
         from . import links
@@ -10083,16 +10111,70 @@ class DocumentView(QScrollArea):
                            links_fn=lambda pg: links.follow(pg, old, new_rect, parts=parts))
         return True
 
+    def _scan_lines_alone(self, texts):
+        """The ids of the lines of these Edit objects text items that are a scan's recognized
+        text (text_objects' "scan") taken without the picture they lie on. Those are moved or
+        deleted as Edit text moves or deletes a scanned line, so what you see moves or goes:
+        the words in the picture covered with the paper's color and, moved, written again
+        to match the scan (scan_text). Taken with their picture, they go with it as they
+        are."""
+        sel = self.obj_sel[1] if self.obj_sel is not None else []
+        pics = [it["quad"] for it in sel if it["kind"] == "picture"]
+        out = set()
+        for it in texts:
+            if not it.get("scan"):
+                continue
+            r = it["rect"]
+            if any(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2) in q for q in pics):
+                continue
+            out.update(id(ln) for _r, ln in it["lines"])
+        return out
+
+    def _rewrite_scan_lines(self, page, lines, offset):
+        """Lines of a scan's recognized text moved by offset (points), or deleted (offset
+        None), each as Edit text does it (text_edit.replace_line on the scan)."""
+        from . import text_styles
+        if offset is not None:
+            # the last line in the direction of the move first: a line written where
+            # another one is still to be taken out would go with it
+            lines = sorted(lines, key=lambda ln: -(
+                (ln["bbox"][0] + ln["bbox"][2]) * offset[0] +
+                (ln["bbox"][1] + ln["bbox"][3]) * offset[1]))
+        for line in lines:
+            text = text_edit.line_text(line)
+            if offset is None:
+                text_edit.replace_line(page, line, "", (0, 0), None, None, None, "auto", {})
+                continue
+            styled = text_styles.read_line(page, line)
+            used = text_edit.replace_line(page, line, text, offset, None, None, None, "auto",
+                                          {}, runs=text_styles.runs_of(styled.text,
+                                                                       styled.keys),
+                                          decor=styled.decor)
+            if (used or "").startswith("KZ"):
+                self._fonts_added = True
+
+    def _scan_text_selected(self):
+        """True (and the status bar says why) when the Edit objects selection holds a scan's
+        recognized text: its color, font and size aren't changed here (it's invisible; the
+        words you see are the scan's)."""
+        if self.obj_sel is None or not any(it.get("scan") for it in self.obj_sel[1]):
+            return False
+        self.statusMessage.emit(tr("Text recognized on a scan keeps its look here: change its "
+                                   "words with Edit text (double-click them)."))
+        return True
+
     @staticmethod
     def _blocks_of(texts):
         """The marked blocks (added_text) of Edit objects text items."""
         return [it["added"] for it in texts if it.get("added") is not None]
 
-    def _move_text_lines(self, page, lines, offset, blocks=()):
+    def _move_text_lines(self, page, lines, offset, blocks=(), scan=()):
         """Move lines of the page's text by offset (points), with the highlights and other
         markups on them. The last line in the direction of the move goes first, so a moved
         line never lands on one that is still to be taken out. blocks: the marked blocks
-        (added_text) among them, each kept one block where it now is."""
+        (added_text) among them, each kept one block where it now is. scan: the ids of the
+        lines that are a scan's recognized text moved without its picture
+        (_scan_lines_alone), each moved as Edit text moves a scanned line."""
         dx, dy = offset
         if not (dx or dy):
             return
@@ -10107,8 +10189,11 @@ class DocumentView(QScrollArea):
             if m is not None:
                 moving.append((x, m))
         del found
+        if scan:
+            self._rewrite_scan_lines(page, [ln for ln in lines if id(ln) in scan], offset)
+            lines = [ln for ln in lines if id(ln) not in scan]
         # all the lines at once (one redaction): one by one, a sheet's labels took a minute
-        used = text_edit.move_lines(page, lines, offset, blocks)
+        used = text_edit.move_lines(page, lines, offset, blocks) if lines else []
         if any(u.startswith("KZ") for u in used):
             self._fonts_added = True
         changes = []
@@ -10282,7 +10367,13 @@ class DocumentView(QScrollArea):
             return
 
         def delete_text(page, texts):
-            text_edit.delete_lines(page, [ln for it in texts for _r, ln in it["lines"]])
+            scan = self._scan_lines_alone(texts)
+            lines = [ln for it in texts for _r, ln in it["lines"]]
+            if scan:
+                self._rewrite_scan_lines(page, [ln for ln in lines if id(ln) in scan], None)
+                lines = [ln for ln in lines if id(ln) not in scan]
+            if lines:
+                text_edit.delete_lines(page, lines)
         from . import links
         boxes = [(pymupdf.Rect(it["rect"]), self._obj_on(it)) for it in items]
 
@@ -10333,6 +10424,8 @@ class DocumentView(QScrollArea):
         is), in one undo step; they stay selected."""
         from . import page_objects
         if self.obj_sel is None or (stroke is None and fill is None and text is None):
+            return
+        if text is not None and self._scan_text_selected():
             return
         index = self.obj_sel[0]
         cache = self._obj_cache.get(index)
@@ -10398,6 +10491,8 @@ class DocumentView(QScrollArea):
         (recolor_objects)."""
         from PySide6.QtGui import QColor
         if self.obj_sel is None or not changes:
+            return
+        if self._scan_text_selected():
             return
         if set(changes) == {"text_color"}:
             c = QColor(changes["text_color"])

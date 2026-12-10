@@ -12615,3 +12615,6 @@ msgstr "Tutti i comandi"
 
 msgid "{n} found"
 msgstr "{n} trovati"
+
+msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
+msgstr "Il testo riconosciuto su una scansione mantiene qui il suo aspetto: cambia le sue parole con Modifica testo (doppio clic su di esse)."

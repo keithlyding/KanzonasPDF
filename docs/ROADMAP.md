@@ -238,6 +238,18 @@ a decision changes or a piece of work lands. Details of each version are in
   with wider line spacing than the first draft (the owner: "the lines are spaced way too
   tightly"); the manual and what the window shows are this app's own, and every change to
   the help is checked with the Kanzonas-Site session before it merges (AGENTS.md).
+- **Scanned pages in Edit objects and CAD mode** (1.19.9; the owner, 10 Dec 2026: on a scanned
+  and OCR'd document "it doesn't highlight like it used to. I can't click on things either. I
+  can only double click. And my lasso select doesn't work at all"). The recognized text (OCR:
+  invisible text lying on a picture) is the page's text there: hover, click, box and lasso take
+  it. Moved or deleted without the scan's picture it goes through Edit text's scanned-line path
+  (the words in the picture covered, written again to match); with the picture it goes along
+  as it is; its look isn't restyled there. Other invisible text (a CAD line font's searchable
+  copy) is still left out.
+  Edit text on scanned lines (same release, the owner: "it doesn't do a great job of matching
+  size of text"): the size comes out right also when the OCR lost the spaces between words,
+  and grain on the paper no longer makes regular letters bold; a click on recognized words
+  with Edit text selects them.
 
 - 1.19.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **auto-hide ribbon** as in
   Office. With the ribbon collapsed, a click on a tab opens it, pushing the page down (not
