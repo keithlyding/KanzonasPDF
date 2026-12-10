@@ -117,8 +117,10 @@ little taller, like Microsoft Office).</li>
 <li><b>View &gt; Show menu bar</b> (Ctrl+Shift+M) hides or shows the File, Edit, View... menu
 bar. When it's hidden, the &#9776; button at the right of the ribbon tabs has every menu, and
 all keyboard shortcuts still work.</li>
-<li><b>View &gt; Collapse ribbon</b> (Ctrl+F1, or double-click a tab) shows only the tab names;
-click a tab to open it again.</li>
+<li><b>View &gt; Collapse ribbon</b> (Ctrl+F1, or double-click a tab) shows only the tab names.
+Click a tab to open it for a moment: it closes again when you use a command, click elsewhere
+in the window or press Escape (that click only closes it). Double-click a tab to keep the
+ribbon open.</li>
 <li>Untick <b>View &gt; Ribbon (instead of toolbars)</b> for the classic compact toolbars (zoom,
 page number and Find then go back to the top toolbar).</li>
 </ul>

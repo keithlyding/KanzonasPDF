@@ -247,14 +247,19 @@ a decision changes or a piece of work lands. Details of each version are in
   as it is; its look isn't restyled there. Other invisible text (a CAD line font's searchable
   copy) is still left out.
 
+- 1.19.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **auto-hide ribbon** as in
+  Office. With the ribbon collapsed, a click on a tab opens it, pushing the page down (not
+  over it), until a command is used, the window is clicked elsewhere (that click goes no
+  further, so it can't land where the page was a moment before) or Escape is pressed; a
+  double-click keeps it open. Double-clicking a tab to collapse the ribbon never worked (the
+  press Qt sends after a double-click opened it again at once), fixed with it.
+
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
   docs/REQUESTS.md; not scheduled). On 10 Dec 2026 the owner moved five back to
   docs/REQUESTS.md, as failing the scope test in AGENTS.md: the laser trail and disappearing
   pen, a custom ribbon tab, reading modes, icons from symbol fonts and auto-numbered captions.
-  - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
-    it closes again on a click on the page or Escape.
   - **Zoom to content**: a zoom leaving out the empty margins.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
     the page size"): a Custom size in New PDF and Insert blank page (no Slide 16:9 preset: the

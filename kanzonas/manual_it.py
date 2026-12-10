@@ -122,7 +122,9 @@ menu File, Modifica, Visualizza... Quando è nascosta, il pulsante &#9776; a des
 della barra multifunzione contiene tutti i menu, e tutte le scorciatoie da tastiera continuano a
 funzionare.</li>
 <li><b>Visualizza &gt; Comprimi barra multifunzione</b> (Ctrl+F1, o doppio clic su una scheda)
-mostra solo i nomi delle schede; fai clic su una scheda per riaprirla.</li>
+mostra solo i nomi delle schede. Fai clic su una scheda per aprirla per un momento: si richiude
+quando usi un comando, fai clic altrove nella finestra o premi Esc (quel clic la chiude e
+basta). Fai doppio clic su una scheda per lasciare aperta la barra.</li>
 <li>Togli la spunta da <b>Visualizza &gt; Barra multifunzione (al posto delle barre degli
 strumenti)</b> per le classiche barre degli strumenti compatte (zoom, numero di pagina e Trova
 tornano allora nella barra degli strumenti superiore).</li>
