@@ -68,10 +68,10 @@ for fmt in (QSettings.NativeFormat, QSettings.IniFormat):
     QSettings.setPath(fmt, QSettings.UserScope, os.environ["KZ_SETTINGS"])
 from PySide6.QtWidgets import QApplication
 app = QApplication([])
-from kanzonas import help_window, i18n, manual, manual_es
+from kanzonas import help, i18n, manual, manual_es
 from kanzonas.main_window import MainWindow
 win = MainWindow()
-dlg = help_window.ManualDialog(win)
+dlg = help.manual_dialog(win)
 out = {"lang": i18n.language(), "missing": manual.missing_from_manual(win),
        "sections": [a for a, _ in manual.sections()],
        "spanish_html": (manual.manual_html() is manual_es.MANUAL) if sys.platform != "darwin"

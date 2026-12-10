@@ -1,4 +1,10 @@
-"""Help > User manual (F1): the manual one chapter at a time.
+"""The Kanzonas help window: a manual shown one chapter at a time (template A, with D's
+colored "Tip:" label; the owner's choice, 10 Dec 2026).
+
+This file is the Kanzonas help template. Its source of truth is the Kanzonas-Site repository
+(help/); each app copies it in unchanged and passes in what is its own: the manual's HTML, the
+window's title, extra chapters (an app's generated list of commands), its pictures, icons, dark
+mode, settings and translator (set_translator).
 
 Contents on the left: the chapters, numbered, each with its topics (its <h3> headings, numbered
 7.1, 7.2...). The search box finds a word or several, in any chapter, as you type: the left
@@ -7,29 +13,42 @@ goes to the next one and Shift+Enter to the one before, and every one in the cha
 marked. Back and Forward (Alt+Left, Alt+Right) go through the places visited; A- and A+
 (Ctrl+minus, Ctrl+plus, Ctrl+wheel) change the text size, remembered.
 
-The manual's text is kanzonas/manual.py (manual_es.py, manual_it.py). What a chapter may hold
-besides plain HTML:
-  <h3 id="...">Name</h3>          a topic (numbered here, listed under its chapter)
+The manual is HTML: <h1> the title, then a paragraph of introduction, then the chapters.
+  <h2 id="...">Name</h2>          a chapter
+  <h3 id="...">Name</h3>          a topic (numbered here, listed under its chapter); the same
+                                  ids in every language
   <p class="shortcut">C</p>       its keyboard shortcut, shown as keys
   <p class="where">View menu</p>  where it is, in gray under the name
-  <p class="tip">...</p>          a tip, in a box
-  <img src="kz:...">              a picture drawn by the app when it's shown (pictures())
-The last chapter, All commands, is made from the program's own commands (command_help.py).
+  <p class="tip">...</p>          a tip, in a box with a colored "Tip:"
+  <img src="kz:...">              a picture the app draws when it's shown (pictures=)
+  <span class="cap">...</span>    a picture's caption, in gray
 """
 
 import html
 import re
 import unicodedata
 
-from PySide6.QtCore import QSize, Qt, QTimer
-from PySide6.QtGui import QColor, QKeySequence, QShortcut, QTextCharFormat, QTextCursor, \
-    QTextDocument, QImage
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QColor, QKeySequence, QPalette, QShortcut, QTextCharFormat, \
+    QTextCursor, QTextDocument, QImage
 from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
-                               QListWidgetItem, QPushButton, QSplitter, QStackedWidget,
+                               QListWidgetItem, QPushButton, QSplitter, QStackedWidget, QStyle,
                                QTextBrowser, QTextEdit, QToolButton, QTreeWidget,
-                               QTreeWidgetItem, QVBoxLayout, QWidget)
+                               QTreeWidgetItem, QVBoxLayout)
 
-from .i18n import tr
+_translate = None
+
+
+def set_translator(fn):
+    """fn(text) -> text in the language shown, for the window's own words (English until
+    set)."""
+    global _translate
+    _translate = fn
+
+
+def tr(text):
+    return _translate(text) if _translate is not None else text
+
 
 SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
 DEFAULT_SIZE = 11
@@ -161,54 +180,8 @@ def render_home(title, intro, chs):
     return "<h1>%s</h1>%s<h2>%s</h2><ol>%s</ol>" % (title, intro, tr("Contents"), rows)
 
 
-# ---- pictures drawn by the app -------------------------------------------------------------
-def picture(name, win, dark):
-    """The image for <img src="kz:name">, or None. name:
-    ribbon/<tab>/<group>   a group of the ribbon, as the window shows it now (its English
-                           names; shown in the language in use)
-    icon/<tool>            a tool's icon (theme.ICONS)
-    page/<sample>          a sample page with markups on it (help_pictures.py)"""
-    kind, _, rest = name.partition("/")
-    if kind == "icon":
-        from . import theme
-        px = theme.icon(rest).pixmap(QSize(20, 20))
-        return px.toImage() if not px.isNull() else None
-    if kind == "ribbon" and win is not None:
-        return _ribbon_group(win, *rest.split("/", 1)) if "/" in rest else None
-    if kind == "page":
-        from . import help_pictures
-        return help_pictures.page(rest, dark)
-    return None
-
-
-def _ribbon_group(win, tab, group):
-    """A picture of the ribbon group named group (English) on the tab named tab."""
-    ribbon = getattr(win, "ribbon", None)
-    if ribbon is None:
-        return None
-    want_tab, want_group = tr(tab).replace("&", ""), tr(group).replace("&", "")
-    for i in range(ribbon.count()):
-        if ribbon.tabText(i).replace("&", "") != want_tab:
-            continue
-        page = ribbon.widget(i)
-        for lab in page.findChildren(QLabel):
-            if lab.text().replace("&", "") == want_group:
-                box = lab.parentWidget()
-                if not page.isVisible():
-                    # A tab never shown has no layout yet and paints blank: lay it out
-                    # the way it would be shown, without switching the ribbon's tab.
-                    for w in [page] + page.findChildren(QWidget):
-                        w.ensurePolished()
-                    page.resize(ribbon.currentWidget().size())
-                    for w in [page] + page.findChildren(QWidget):
-                        if w.layout() is not None:
-                            w.layout().activate()
-                return box.grab(box.rect()).toImage()
-    return None
-
-
 class _Browser(QTextBrowser):
-    """The page: pictures come from picture(); Ctrl+wheel changes the text size."""
+    """The page: kz: pictures come from the dialog; Ctrl+wheel changes the text size."""
 
     def __init__(self, dialog):
         super().__init__()
@@ -235,27 +208,29 @@ class _Browser(QTextBrowser):
 
 
 class ManualDialog(QDialog):
-    def __init__(self, parent=None):
+    """manual: the manual's HTML. extra: [(id, title, html)] chapters added at the end.
+    pictures(name, dark) -> QImage or None, for <img src="kz:name">. icons(name) -> QIcon for
+    "back", "forward" and "contents". dark() -> True when the app is dark. settings: where
+    the text size is kept (QSettings, under settings_key)."""
+
+    def __init__(self, manual, parent=None, title="", extra=(), pictures=None, icons=None,
+                 dark=None, settings=None, settings_key="manual_size"):
         super().__init__(parent)
-        from . import manual
-        self.win = parent if hasattr(parent, "_shortcut_actions") else None
-        self.setWindowTitle(tr("KanzonasPDF user manual"))
+        self.setWindowTitle(title)
         self.resize(1080, 760)
-        self.settings = getattr(parent, "settings", None)
+        self._pictures_of, self._icons, self._dark = pictures, icons, dark
+        self.settings, self.settings_key = settings, settings_key
         size = DEFAULT_SIZE
         if self.settings is not None:
             try:
-                size = int(self.settings.value("manual_size", DEFAULT_SIZE))
+                size = int(self.settings.value(settings_key, DEFAULT_SIZE))
             except (TypeError, ValueError):     # (a value saved by hand that isn't a number)
                 size = DEFAULT_SIZE
         self.size = size if size in SIZES else DEFAULT_SIZE
         self._pictures = {}
 
-        extra = []
-        if self.win is not None:
-            from . import command_help
-            extra.append(Chapter("commands", tr("All commands"), command_help.chapter(self.win)))
-        self.title, self.intro, self.chapters = chapters(manual.manual_html(), extra)
+        self.title, self.intro, self.chapters = chapters(
+            manual, [Chapter(cid, name, body) for cid, name, body in extra])
         self.current = None
         self.history, self.ahead = [], []
         self._docs = {}             # chapter -> QTextDocument as shown (for searching)
@@ -265,17 +240,16 @@ class ManualDialog(QDialog):
 
         lay = QVBoxLayout(self)
         bar = QHBoxLayout()
-        from . import theme
         self.back_btn = QToolButton()
-        self.back_btn.setIcon(theme.icon_named("arrow-left"))
+        self.back_btn.setIcon(self._icon("back", QStyle.SP_ArrowBack))
         self.back_btn.setToolTip(tr("Back (Alt+Left)"))
         self.back_btn.clicked.connect(self.back)
         self.fwd_btn = QToolButton()
-        self.fwd_btn.setIcon(theme.icon_named("arrow-right"))
+        self.fwd_btn.setIcon(self._icon("forward", QStyle.SP_ArrowForward))
         self.fwd_btn.setToolTip(tr("Forward (Alt+Right)"))
         self.fwd_btn.clicked.connect(self.forward)
         home = QToolButton()
-        home.setIcon(theme.icon_named("format-list-numbered"))
+        home.setIcon(self._icon("contents", QStyle.SP_FileDialogListView))
         home.setToolTip(tr("Contents"))
         home.clicked.connect(lambda: self.go(HOME))
         for b in (self.back_btn, self.fwd_btn, home):
@@ -359,8 +333,14 @@ class ManualDialog(QDialog):
 
     # ---- what's shown ------------------------------------------------------------------
     def dark(self):
-        from . import theme
-        return theme.is_dark()
+        if self._dark is not None:
+            return bool(self._dark())
+        return self.palette().color(QPalette.Window).lightness() < 128
+
+    def _icon(self, name, standard):
+        icon = self._icons(name) if self._icons is not None else None
+        return icon if icon is not None and not icon.isNull() else \
+            self.style().standardIcon(standard)
 
     def _fill_contents(self):
         self.contents.clear()
@@ -501,7 +481,7 @@ class ManualDialog(QDialog):
             return
         self.size = SIZES[i]
         if self.settings is not None:
-            self.settings.setValue("manual_size", self.size)
+            self.settings.setValue(self.settings_key, self.size)
         bar = self.text.verticalScrollBar()
         frac = bar.value() / bar.maximum() if bar.maximum() else 0
         index, self.current = self.current, None
@@ -510,9 +490,11 @@ class ManualDialog(QDialog):
         bar.setValue(round(frac * bar.maximum()))
 
     def picture(self, name):
+        """The image for <img src="kz:name"> (the app's pictures=), kept once made."""
         key = (name, self.dark())
         if key not in self._pictures:
-            self._pictures[key] = picture(name, self.win, self.dark())
+            self._pictures[key] = (self._pictures_of(name, key[1])
+                                   if self._pictures_of is not None else None)
         return self._pictures[key]
 
     # ---- searching ---------------------------------------------------------------------

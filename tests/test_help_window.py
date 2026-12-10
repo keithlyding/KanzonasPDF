@@ -24,7 +24,8 @@ from PySide6.QtWidgets import QApplication, QPushButton  # noqa: E402
 APP = QApplication.instance() or QApplication([])
 
 from kanzonas import help_window, manual, manual_es, manual_it  # noqa: E402
-from kanzonas.help_window import HOME, ManualDialog, fold  # noqa: E402
+from kanzonas.help import manual_dialog as ManualDialog  # noqa: E402
+from kanzonas.help_window import HOME, fold  # noqa: E402
 
 
 def key(k, mods=Qt.NoModifier):
@@ -248,6 +249,45 @@ class AllCommands(unittest.TestCase):
         for name in ("Match Windows", "Match system"):
             self.assertTrue(known.get(name), name)
 
+
+
+class SharedTemplate(unittest.TestCase):
+    """help_window.py is the Kanzonas help template, shared by the apps from Kanzonas-Site:
+    nothing of KanzonasPDF's in it."""
+
+    def test_it_takes_nothing_from_the_app(self):
+        import ast
+        path = help_window.__file__
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, ast.ImportFrom):
+                self.assertEqual(node.level, 0, "an import from the app")
+                self.assertTrue(node.module.split(".")[0] in ("PySide6",) or
+                                node.module in sys.stdlib_module_names, node.module)
+            elif isinstance(node, ast.Import):
+                for a in node.names:
+                    self.assertIn(a.name.split(".")[0], sys.stdlib_module_names, a.name)
+        self.assertNotIn("KanzonasPDF", text)
+
+    def test_it_works_on_its_own(self):
+        manual = ('<h1>Manual</h1><p>Intro.</p><h2 id="one">One</h2><h3 id="one-a">First</h3>'
+                  '<p class="shortcut">Ctrl+K</p><p class="tip">Press it twice.</p>'
+                  '<p><img src="kz:page/x"></p><h2 id="two">Two</h2><p>Second words.</p>')
+        d = help_window.ManualDialog(manual, title="Test", extra=[("more", "More", "<p>x</p>")])
+        self.addCleanup(d.deleteLater)
+        d.show()
+        APP.processEvents()
+        self.assertEqual([c.id for c in d.chapters], ["one", "two", "more"])
+        self.assertIsNone(d.picture("page/x"))              # (no pictures= given)
+        self.assertFalse(d.back_btn.icon().isNull())        # (the style's own icons)
+        d.go(0)
+        shown = d.text.toPlainText()
+        self.assertIn("1.1", shown)
+        self.assertIn("Tip:", shown)
+        d.find.setText("second")
+        d._search()
+        self.assertEqual(len(d.matches), 1)
 
 if __name__ == "__main__":
     unittest.main()

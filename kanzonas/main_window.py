@@ -6891,9 +6891,9 @@ class MainWindow(QMainWindow):
     def show_manual(self):
         """Help > User manual (F1). Opened with a tool picked (other than Select or Hand), it
         opens at that tool's topic."""
-        from .help_window import ManualDialog
+        from .help import manual_dialog
         if getattr(self, "_manual", None) is None:
-            self._manual = ManualDialog(self)
+            self._manual = manual_dialog(self)
         if not self._manual.isVisible():
             a = getattr(self, "tool_actions", {}).get(self.tool)
             if a is not None and self.tool not in ("select", "hand"):

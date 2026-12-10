@@ -149,8 +149,8 @@ class ZoomBox(unittest.TestCase):
 
 class ManualFind(unittest.TestCase):
     def test_a_word_not_in_the_manual(self):
-        from kanzonas.help_window import ManualDialog
-        dlg = ManualDialog()
+        from kanzonas.help import manual_dialog
+        dlg = manual_dialog()
         self.addCleanup(dlg.deleteLater)
         dlg.show()
         dlg.find.setText("Combine files")

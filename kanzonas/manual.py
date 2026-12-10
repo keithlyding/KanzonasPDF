@@ -1,19 +1,16 @@
 """Built-in user manual (Help > User manual, F1).
 
 The manual is kept here as HTML so it is always packaged with the app (no data files).
-Each <h2 id="..."> becomes an entry in the contents list. The Spanish translation is
-manual_es.MANUAL (same chapters and ids); manual_html() gives the one for the interface's
-language.
+Each <h2 id="..."> is a chapter and each <h3 id="..."> a topic in it; help_window.py shows
+them (one chapter at a time, numbered) and says what else a chapter may hold. The Spanish and
+Italian translations are manual_es.MANUAL and manual_it.MANUAL (the same chapters, topics and
+ids); manual_html() gives the one for the interface's language.
 """
 
 import re
 import sys
 
-from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QTextBrowser,
-                               QLineEdit, QPushButton, QSplitter, QLabel)
-
-from .i18n import language, tr
+from .i18n import language
 
 MANUAL = """
 <h1>KanzonasPDF user manual</h1>
@@ -3326,77 +3323,6 @@ def for_mac(html, lang="en"):
 def sections():
     """[(anchor id, title)] of the manual's chapters, in order."""
     return re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', manual_html())
-
-
-class ManualDialog(QDialog):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setWindowTitle(tr("KanzonasPDF user manual"))
-        self.resize(980, 720)
-        lay = QVBoxLayout(self)
-
-        bar = QHBoxLayout()
-        bar.addWidget(QLabel(tr("Find in manual:")))
-        self.find = QLineEdit()
-        self.find.setClearButtonEnabled(True)
-        self.find.setPlaceholderText(tr("Type a word, then Enter for the next match"))
-        self.find.returnPressed.connect(self.find_next)
-        bar.addWidget(self.find, 1)
-        nxt = QPushButton(tr("Next"))
-        nxt.clicked.connect(self.find_next)
-        bar.addWidget(nxt)
-        self.not_found = QLabel("")
-        self.find.textChanged.connect(lambda: self.not_found.setText(""))
-        bar.addWidget(self.not_found)
-        lay.addLayout(bar)
-
-        split = QSplitter()
-        self.contents = QListWidget()
-        self.contents.setMaximumWidth(260)
-        self.contents.setAccessibleName(tr("Contents"))
-        self._anchors = []
-        for anchor, title in sections():
-            self.contents.addItem(title.replace("&amp;", "&"))
-            self._anchors.append(anchor)
-        self.contents.currentRowChanged.connect(self._jump)
-        split.addWidget(self.contents)
-        self.text = QTextBrowser()
-        self.text.setOpenLinks(False)
-        self.text.setHtml(manual_html())
-        split.addWidget(self.text)
-        split.setStretchFactor(1, 1)
-        lay.addWidget(split, 1)
-
-        close = QPushButton(tr("Close"))
-        close.clicked.connect(self.close)
-        row = QHBoxLayout()
-        row.addStretch(1)
-        row.addWidget(close)
-        lay.addLayout(row)
-        QShortcut(QKeySequence.Find, self, activated=self.find.setFocus)
-
-    def _jump(self, row):
-        if 0 <= row < len(self._anchors):
-            self.text.scrollToAnchor(self._anchors[row])
-
-    def find_next(self):
-        word = self.find.text().strip()
-        if not word:
-            return False
-        self.not_found.setText("")
-        if self.text.find(word):
-            return True
-        # wrap around to the top
-        was, top = self.text.textCursor(), self.text.verticalScrollBar().value()
-        cur = self.text.textCursor()
-        cur.movePosition(cur.MoveOperation.Start)
-        self.text.setTextCursor(cur)
-        if self.text.find(word):
-            return True
-        self.text.setTextCursor(was)        # stay where you were reading
-        self.text.verticalScrollBar().setValue(top)
-        self.not_found.setText(tr("Not found"))
-        return False
 
 
 # ---- keeping the manual complete -------------------------------------------------
