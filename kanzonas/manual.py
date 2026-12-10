@@ -2245,12 +2245,17 @@ text. Pictures and lines under it stay.</p>
 <p class="tip">If other text overlaps it so closely that some of its letters would go too,
 KanzonasPDF asks first.</p>
 <p><b>Scanned pages:</b> the text recognized on a scan (OCR) is picked here, in CAD mode too, as
-the words you see in the scan: the pointer over them outlines them, and a click, box or lasso
-takes them. Moved or deleted on their own, the words in the scan move or go too, as with Edit
-text (see <a href="#edittext-13">Scanned pages</a>). Taken together with the scan's picture (a
-box around the whole sheet), they move with it as they are. Their color, font and size aren't
-changed here: use Edit text. Other invisible text, such as the searchable copy of a CAD
-drawing's text, isn't selected: a click there takes the lines drawn.</p>
+the words you see in the scan.</p>
+<ul>
+<li>The pointer outlines them; a click, box or lasso takes them.</li>
+<li>Moved or deleted on their own, the words in the scan move or go too, as with Edit text (see
+<a href="#edittext-13">Scanned pages</a>).</li>
+<li>Taken with the scan's picture (a box around the whole sheet), they move with it as they
+are.</li>
+<li>Their color, font and size are changed with Edit text, not here.</li>
+</ul>
+<p>Other invisible text, such as the searchable copy of a CAD drawing's text, isn't selected: a
+click there takes the lines drawn.</p>
 <h3 id="editobjects-2">Groups</h3>
 <p>A drawing group the page places as one piece (flattened markups and stamps become these, and
 some programs export a whole drawing as one) is selected, moved, resized, rotated, deleted and

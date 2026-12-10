@@ -2438,13 +2438,17 @@ fuente y su tamaño con Editar texto. Las imágenes y las líneas que tiene deba
 <p class="tip">Si otro texto se superpone tanto que algunas de sus letras también desaparecerían,
 KanzonasPDF pregunta primero.</p>
 <p><b>Páginas escaneadas:</b> el texto reconocido en un escaneo (OCR) se elige aquí, también en el
-modo CAD, como las palabras que se ven en el escaneo: el puntero sobre ellas las contornea, y un
-clic, un recuadro o un lazo las toma. Movidas o eliminadas por sí solas, las palabras del escaneo
-también se mueven o desaparecen, como con Editar texto (vea <a href="#edittext-13">Páginas
-escaneadas</a>). Tomadas junto con la imagen del escaneo (un recuadro alrededor de toda la hoja),
-se mueven con ella tal como están. Su color, fuente y tamaño no se cambian aquí: use Editar texto.
-Otro texto invisible, como la copia buscable del texto de un dibujo CAD, no se selecciona: un clic
-ahí toma las líneas dibujadas.</p>
+modo CAD, como las palabras que se ven en el escaneo.</p>
+<ul>
+<li>El puntero las contornea; un clic, un recuadro o un lazo las toma.</li>
+<li>Movidas o eliminadas por sí solas, las palabras del escaneo también se mueven o desaparecen,
+como con Editar texto (vea <a href="#edittext-13">Páginas escaneadas</a>).</li>
+<li>Tomadas junto con la imagen del escaneo (un recuadro alrededor de toda la hoja), se mueven con
+ella tal como están.</li>
+<li>Su color, fuente y tamaño se cambian con Editar texto, no aquí.</li>
+</ul>
+<p>Otro texto invisible, como la copia buscable del texto de un dibujo CAD, no se selecciona: un
+clic ahí toma las líneas dibujadas.</p>
 <h3 id="editobjects-2">Grupos</h3>
 <p>Un grupo de dibujo que la página coloca como una sola pieza (las marcas y los sellos acoplados
 se convierten en esto, y algunos programas exportan un dibujo entero como uno solo) se selecciona,
