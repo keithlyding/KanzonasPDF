@@ -126,6 +126,29 @@ def grainy_scan(lines, narrow=1.0):
     return doc
 
 
+def scan_runs(runs, size=11, at=(72, 120), dpi=200, outline=0.0):
+    """A scanned line printed in runs of fonts one after the other ([(text, font)]: a bold
+    label and a regular value), with one OCR line over all of it; outline: the letters
+    drawn that much bolder (a stroke round them, as a share of the size)."""
+    src = pymupdf.open()
+    p = src.new_page()
+    x, y = at
+    for t, f in runs:
+        p.insert_text((x, y), t, fontsize=size, fontname=f, render_mode=2 if outline else 0,
+                      border_width=outline)
+        x += pymupdf.get_text_length(t, f, size)
+    pix = p.get_pixmap(dpi=dpi)
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_image(page.rect, pixmap=pix)
+    text = "".join(t for t, _f in runs)
+    o = pymupdf.Point(at)
+    nat = pymupdf.get_text_length(text, "helv", size)
+    page.insert_text(o, text, fontsize=size, fontname="helv", render_mode=3,
+                     morph=(o, pymupdf.Matrix((x - at[0]) / nat, 1)))
+    return doc
+
+
 class Matching(unittest.TestCase):
     def test_ocr_text_without_its_spaces_on_grainy_paper(self):
         """The OCR text lost the spaces between words, and the paper has grain: the size
@@ -205,6 +228,30 @@ class Matching(unittest.TestCase):
             line = line_near(page, 102, y - 4)
             r = S.analyze(page, line, T.line_text(line))
             self.assertAlmostEqual(r["size"], 11, delta=11 * 0.08, msg=T.line_text(line))
+
+    def test_a_typeface_heavier_than_its_nearest_font_is_not_taken_for_bold(self):
+        """Letters a little heavier than Courier's (Liberation Mono, a typewriter's) hold
+        about as much ink as Courier Bold's, but their strokes are a regular typeface's: by
+        the ink alone they came out bold."""
+        text = "The quick brown fox jumps over the lazy dog"
+        for font, outline, bold in (("cour", 0.025, False), ("cobo", 0.0, True),
+                                    ("helv", 0.0, False), ("hebo", 0.0, True)):
+            page = scan_runs([(text, font)], outline=outline)[0]
+            line = line_near(page, 80, 116)
+            with builtin_only():
+                r = S.analyze(page, line, T.line_text(line))
+            self.assertEqual(bool(r["font"][3]), bold, (font, outline, r["font"]))
+
+    def test_a_bold_label_and_a_regular_value_on_one_line(self):
+        page = scan_runs([("Inspection Number: ", "hebo"), ("1926666", "helv")])[0]
+        line = line_near(page, 80, 116)
+        r = S.analyze(page, line, T.line_text(line))
+        self.assertEqual(r["words"], [True, True, False])
+        # one weight all along: nothing to tell apart word by word
+        page = scan_runs([("Inspection Number: 1926666", "helv")])[0]
+        line = line_near(page, 80, 116)
+        words = S.analyze(page, line, T.line_text(line))["words"]
+        self.assertNotIn(True, words or [])
 
     def test_font_weight_size_color_and_baseline_match_the_scan(self):
         page = scan(SPEC)[0]

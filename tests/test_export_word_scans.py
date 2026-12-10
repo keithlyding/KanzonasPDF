@@ -165,6 +165,21 @@ class OtherPages(unittest.TestCase):
         # and its lines are lines (the table's borders), not pictures of them
         self.assertGreaterEqual(d.element.body.xml.count("<w:top "), 3)
 
+    def test_a_bold_label_and_its_regular_value_keep_their_weights(self):
+        """A form's "Inspection Number: 1926666" is one line to the OCR: the label stays
+        bold and the number regular in Word, in one paragraph, on one line."""
+        from docx import Document
+        from tests.test_scan_edit import scan_runs
+        doc = scan_runs([("Inspection Number: ", "hebo"), ("1926666", "helv")])
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        self.addCleanup(lambda: (os.remove(out), os.rmdir(os.path.dirname(out))))
+        self.assertEqual(export.to_word(doc.tobytes(), out), {"rebuilt": [1], "unread": []})
+        paras = [p for p in Document(out).paragraphs if "1926666" in p.text]
+        self.assertEqual(len(paras), 1, [p.text for p in Document(out).paragraphs])
+        runs = [(r.text, bool(r.bold)) for r in paras[0].runs if r.text.strip()]
+        self.assertEqual([b for t, b in runs if "Number" in t], [True], runs)
+        self.assertEqual([b for t, b in runs if "1926666" in t], [False], runs)
+
     def test_only_the_pages_asked_for(self):
         doc = scanned()
         doc.insert_pdf(printed()[0])

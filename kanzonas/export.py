@@ -420,7 +420,17 @@ def _rebuilt_scan(page, out):
     def px(r):
         return (max(0, int(r.x0 * z) - 2), max(0, int(r.y0 * z) - 2),
                 min(wid, int(np.ceil(r.x1 * z)) + 2), min(hgt, int(np.ceil(r.y1 * z)) + 2))
-    fonts = set()
+    fonts = {}                  # the fonts put in the page: {name: pymupdf.Font}
+
+    def face(c):
+        """The name of candidate font c in the new page (a font file put in the first time)."""
+        if c[5] is None:
+            if c[0] not in fonts:
+                fonts[c[0]] = pymupdf.Font(c[0])
+        elif c[0] not in fonts:
+            new.insert_font(fontname=c[0], **c[5])
+            fonts[c[0]] = pymupdf.Font(fontfile=c[5]["fontfile"])
+        return c[0]
     read = []
     for rect, line in text_edit.text_lines(page):
         text = text_edit.line_text(line).strip()
@@ -461,7 +471,8 @@ def _rebuilt_scan(page, out):
                 # a line whose letters matched no font surely (a long line on a poor copy
                 # drifts from any font's widths; misread letters): the typeface the page's
                 # sure lines matched, at the size that keeps it as long as the scanned one
-                cand = _family_font(family, sc["bold"] or sc.get("heavy", False))
+                cand = _family_font(family, sc["bold"] or sc.get("heavy", False),
+                                    sc.get("italic", False))
                 target = _ink_width(sc, rect)
                 try:
                     f = pymupdf.Font(fontfile=cand[5]["fontfile"]) if cand[5] else \
@@ -473,18 +484,23 @@ def _rebuilt_scan(page, out):
                 # are much of it; and no line is narrowed past what a typeface can be)
                 if wide > 0 and target > 0 and len(text) >= _FIT_CHARS:
                     size = min(size, max(_FIT_LEAST * size, target / wide))
-            if cand and cand[5] is None:
-                name = cand[0]
-            elif cand:
-                if cand[0] not in fonts:
-                    new.insert_font(fontname=cand[0], **cand[5])
-                    fonts.add(cand[0])
-                name = cand[0]
+            if cand:
+                name = face(cand)
             elif sc["bold"]:
                 name = "hebo"
+        parts = [(text, name)]
+        weights = sc.get("words") if sc else None
+        if weights and name != "china-s" and all(scan_text._plain(c) for c in text) and \
+                len(weights) == len(text.split()) and True in weights and False in weights:
+            # a bold label and a regular value on one line ("Inspection Number: 1926666"):
+            # each word in its own weight, of the line's typeface
+            heavy = bool(cand[3]) if cand else bool(sc["bold"])
+            parts = [(run, face(_family_font(cand[1], b, cand[4])) if cand
+                      else "hebo" if b else "helv")
+                     for run, b in _weighted_runs(text, weights, heavy)]
         if not all(scan_text._plain(c) for c in text):
-            name = "china-s"            # (letters the Western fonts don't have)
-        writes.append((straight(origin), text, max(1.0, size), name, color,
+            parts = [(text, "china-s")]          # (letters the Western fonts don't have)
+        writes.append((straight(origin), parts, max(1.0, size), color,
                        text_edit.line_rotation(line)))
         for r in ([straight_rect(c) for c in sc["cover"]] if sc and sc.get("cover") else [rect]):
             x0, y0, x1, y1 = px(r)
@@ -548,8 +564,16 @@ def _rebuilt_scan(page, out):
         crop[~ink[y:y + h, x:x + w]] = 255        # (the paper's gray: white, as Word's page)
         part = pymupdf.Pixmap(pymupdf.csRGB, int(w), int(h), crop.tobytes(), False)
         new.insert_image(pymupdf.Rect(x / z, y / z, (x + w) / z, (y + h) / z), pixmap=part)
-    for origin, text, size, name, color, turn in writes:
-        new.insert_text(origin, text, fontsize=size, fontname=name, color=color, rotate=turn)
+    ahead = {0: (1, 0), 90: (0, -1), 180: (-1, 0), 270: (0, 1)}
+    for origin, parts, size, color, turn in writes:
+        at = pymupdf.Point(origin)
+        for text, name in parts:
+            new.insert_text(at, text, fontsize=size, fontname=name, color=color, rotate=turn)
+            if len(parts) > 1:              # (the next run starts where this one ends)
+                font = fonts.get(name) or fonts.setdefault(name, pymupdf.Font(name))
+                dx, dy = ahead.get(turn % 360, (1, 0))
+                w = font.text_length(text, fontsize=size)
+                at = pymupdf.Point(at.x + dx * w, at.y + dy * w)
     if rot:
         new.set_rotation(rot)
         new.remove_rotation()             # (drawn as it's shown: see to_word)
@@ -684,15 +708,31 @@ def _page_family(found):
     return count.most_common(1)[0][0] if count else None
 
 
-def _family_font(family, bold):
-    """The candidate font (scan_text) of that typeface, bold or not; its regular one when it
-    has no bold."""
+def _family_font(family, bold, italic=False):
+    """The candidate font (scan_text) of that typeface, bold or not, italic or not; the
+    nearest it has otherwise (upright before regular: its regular one when it has neither)."""
     from . import scan_text
-    same = [c for c in scan_text.candidates() if c[1] == family and not c[4]]
-    for c in same:
-        if c[3] == bool(bold):
-            return c
+    same = [c for c in scan_text.candidates() if c[1] == family]
+    for want in ((bool(bold), bool(italic)), (bool(bold), False), (False, False)):
+        for c in same:
+            if (bool(c[3]), bool(c[4])) == want:
+                return c
     return same[0] if same else scan_text.candidates()[0]
+
+
+def _weighted_runs(text, weights, bold):
+    """The line's text in runs of words of one weight: [(text, bold)], each but the last
+    ending in its space. weights: each word's (scan_text's per-word weights; None where it
+    couldn't tell: the line's own, bold)."""
+    runs = []
+    for word, heavy in zip(text.split(), weights):
+        heavy = bold if heavy is None else heavy
+        if runs and runs[-1][1] == heavy:
+            runs[-1][0].append(word)
+        else:
+            runs.append(([word], heavy))
+    return [(" ".join(w) + (" " if k < len(runs) - 1 else ""), heavy)
+            for k, (w, heavy) in enumerate(runs)]
 
 
 def _skew(ink, across=True):

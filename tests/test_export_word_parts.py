@@ -159,6 +159,18 @@ class PageFamily(unittest.TestCase):
         self.assertIsNone(export._page_family(found[3:]))
 
 
+class WeightedRuns(unittest.TestCase):
+    def test_words_of_one_weight_are_one_run(self):
+        self.assertEqual(export._weighted_runs("Inspection Number: 1926666",
+                                               [True, True, False], False),
+                         [("Inspection Number: ", True), ("1926666", False)])
+        # a word whose strokes didn't tell has the line's weight
+        self.assertEqual(export._weighted_runs("Update 1. The work", [True, None, False, False],
+                                               True),
+                         [("Update 1. ", True), ("The work", False)])
+        self.assertEqual(export._weighted_runs("a b", [None, None], False), [("a b", False)])
+
+
 class TidyWord(unittest.TestCase):
     def setUp(self):
         self.path = os.path.join(tempfile.mkdtemp(), "t.docx")
