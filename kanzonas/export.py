@@ -2,8 +2,8 @@
 
 Word        pdf2docx (MIT): rebuilds paragraphs, tables and images as an editable .docx.
 Excel       PyMuPDF table detection -> openpyxl (MIT); one sheet per table found.
-PowerPoint  python-pptx (MIT): one slide per page, page as a picture (looks identical,
-            not editable as text) with the page text in the speaker notes.
+PowerPoint  python-pptx (MIT): one slide per page, its text as text boxes over a picture of
+            the rest of the page, and the page's text in the speaker notes.
 AutoCAD     ezdxf (MIT): vector lines, curves, rectangles and text as real DXF entities.
 Images      PNG / JPEG per page. Text: plain .txt.
 
@@ -62,30 +62,9 @@ def to_word(pdf_bytes, out_path, pages=None, progress=None):
     from pdf2docx import Converter
     src = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     wanted = list(_pages(src, pages))
-    rebuilt, unread = [], []
     try:
-        from . import scan_text
-        scans = {i for i in wanted if scan_text.scanned_page(src[i])}
-        unread = [i + 1 for i in wanted if i not in scans and _bare_scan(src[i])]
-        if scans or any(src[i].rotation for i in wanted):
-            out = pymupdf.open()
-            for i in wanted:
-                if progress:
-                    progress(i)
-                if i in scans:
-                    had = out.page_count
-                    try:
-                        _rebuilt_scan(src[i], out)
-                        rebuilt.append(i + 1)
-                        continue
-                    except Exception:
-                        # (a page that can't be rebuilt goes in as it is: a picture)
-                        while out.page_count > had:
-                            out.delete_page(-1)
-                if src[i].rotation:
-                    _upright(out, src, i)
-                else:
-                    out.insert_pdf(src, from_page=i, to_page=i)
+        out, rebuilt, unread = _readable(src, wanted, progress)
+        if out is not None:
             data, convert_pages = out.tobytes(garbage=3, deflate=True), None
             out.close()
         else:
@@ -111,6 +90,40 @@ def to_word(pdf_bytes, out_path, pages=None, progress=None):
     except Exception:
         pass        # (laid out as pdf2docx left it: all there, if cramped)
     return {"rebuilt": rebuilt, "unread": unread}
+
+
+def _readable(src, wanted, progress=None):
+    """The pages wanted (indexes into src) as a document whose text shows and stands upright,
+    for the exports that read a page's text where it shows (Word, PowerPoint): scanned pages
+    with recognized text rebuilt (_rebuilt_scan), pages turned with Rotate pages drawn as
+    they're shown, the others as they are. (document, rebuilt, unread): document None when
+    no page needs either (src as it is); rebuilt and unread the 1-based numbers of the
+    scanned pages rebuilt and of those without recognized text (left pictures)."""
+    from . import scan_text
+    rebuilt = []
+    scans = {i for i in wanted if scan_text.scanned_page(src[i])}
+    unread = [i + 1 for i in wanted if i not in scans and _bare_scan(src[i])]
+    if not scans and not any(src[i].rotation for i in wanted):
+        return None, rebuilt, unread
+    out = pymupdf.open()
+    for i in wanted:
+        if progress:
+            progress(i)
+        if i in scans:
+            had = out.page_count
+            try:
+                _rebuilt_scan(src[i], out)
+                rebuilt.append(i + 1)
+                continue
+            except Exception:
+                # (a page that can't be rebuilt goes in as it is: a picture)
+                while out.page_count > had:
+                    out.delete_page(-1)
+        if src[i].rotation:
+            _upright(out, src, i)
+        else:
+            out.insert_pdf(src, from_page=i, to_page=i)
+    return out, rebuilt, unread
 
 
 def _tidy_word(path):
@@ -1328,34 +1341,211 @@ def _text_rows(page):
     return out
 
 
+_PPT_MOST = 51206400            # EMU: PowerPoint's largest slide side (56 inches)
+_EMU = 12700                    # EMU a point
+# PDF's standard fonts by the names PowerPoint finds on every computer
+_PPT_FONTS = {"helvetica": "Arial", "arial": "Arial", "arialmt": "Arial",
+              "times": "Times New Roman", "timesroman": "Times New Roman",
+              "timesnewroman": "Times New Roman", "timesnewromanpsmt": "Times New Roman",
+              "courier": "Courier New", "couriernew": "Courier New",
+              "couriernewpsmt": "Courier New", "symbol": "Symbol",
+              "zapfdingbats": "Wingdings"}
+# how high their letters reach over the baseline (by the size), where PowerPoint puts a line
+# (other fonts: about as high)
+_PPT_ASCENT = {"Arial": 0.905, "Times New Roman": 0.891, "Courier New": 0.833}
+# fonts of about the same widths, to count the spaces a gap takes
+_PPT_WIDTHS = {"Arial": "helv", "Times New Roman": "tiro", "Courier New": "cour"}
+_STYLE_WORDS = re.compile(r"(bold|italic|oblique|regular|book|medium|semibold|demi|black|heavy|"
+                          r"light|mt|ps)+$", re.I)
+
+
 def to_powerpoint(pdf_bytes, out_path, pages=None, progress=None, dpi=200):
+    """One slide per page: the page's text as PowerPoint text boxes (each paragraph one, in
+    its font, size, color, bold and italic, where it is on the page), over a picture of the
+    rest of the page (drawings, pictures, markups), and the page's text in the slide's
+    speaker notes. Scanned pages with recognized text are rebuilt first, as for Word
+    (_readable): their text comes out as text in the fonts matched to the scan. Text that
+    doesn't run across (turned, or written down a drawing) stays in the picture. Returns
+    {"rebuilt": [...], "unread": [...]} as to_word does."""
     from pptx import Presentation
     from pptx.util import Emu
     import io
-    doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
-    prs = Presentation()
-    first = doc[0].rect
-    emu_per_pt = 12700
-    prs.slide_width = Emu(int(first.width * emu_per_pt))
-    prs.slide_height = Emu(int(first.height * emu_per_pt))
-    blank = prs.slide_layouts[6]
-    for i in _pages(doc, pages):
-        if progress:
-            progress(i)
-        page = doc[i]
-        pm = page.get_pixmap(dpi=dpi, annots=True)
-        slide = prs.slides.add_slide(blank)
-        # fit the page inside the slide (pages can differ in size)
-        sw, sh = prs.slide_width, prs.slide_height
-        scale = min(sw / (page.rect.width * emu_per_pt), sh / (page.rect.height * emu_per_pt))
-        w, h = int(page.rect.width * emu_per_pt * scale), int(page.rect.height * emu_per_pt * scale)
-        slide.shapes.add_picture(io.BytesIO(pm.tobytes("png")), (sw - w) // 2, (sh - h) // 2, w, h)
-        text = page.get_text().strip()
-        if text:
-            slide.notes_slide.notes_text_frame.text = text
-    prs.save(out_path)
-    doc.close()
-    return out_path
+    src = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    try:
+        wanted = list(_pages(src, pages))
+        out, rebuilt, unread = _readable(src, wanted, progress)
+        doc = out if out is not None else src
+        order = range(doc.page_count) if out is not None else wanted
+        prs = Presentation()
+        first = doc[order[0]].rect
+        # (a sheet bigger than PowerPoint's largest slide is made smaller, all of it alike)
+        k = min(1.0, _PPT_MOST / (first.width * _EMU), _PPT_MOST / (first.height * _EMU))
+        prs.slide_width = Emu(int(first.width * _EMU * k))
+        prs.slide_height = Emu(int(first.height * _EMU * k))
+        blank = prs.slide_layouts[6]
+        for n, i in enumerate(order):
+            if progress and out is None:
+                progress(i)
+            page = doc[i]
+            sw, sh = prs.slide_width, prs.slide_height
+            # (pages of other sizes fit inside the slide, centered)
+            scale = min(sw / (page.rect.width * _EMU), sh / (page.rect.height * _EMU))
+            left = (sw - page.rect.width * _EMU * scale) / 2
+            top = (sh - page.rect.height * _EMU * scale) / 2
+            boxes = _slide_text(page)
+            picture = _without_text(doc, i, [b["rect"] for b in boxes], dpi)
+            slide = prs.slides.add_slide(blank)
+            slide.shapes.add_picture(io.BytesIO(picture), int(left), int(top),
+                                     int(page.rect.width * _EMU * scale),
+                                     int(page.rect.height * _EMU * scale))
+            for box in boxes:
+                _add_text_box(slide, box, left, top, scale)
+            text = page.get_text().strip()
+            if text:
+                slide.notes_slide.notes_text_frame.text = text
+        prs.save(out_path)
+    finally:
+        if out is not None:
+            out.close()
+        src.close()
+    return {"rebuilt": rebuilt, "unread": unread}
+
+
+def _ppt_font(name):
+    """The font name PowerPoint is given for a PDF font: its family without the subset tag
+    and style words (ABCDEF+Arial-BoldMT: Arial), PDF's standard fonts by the names every
+    computer has."""
+    name = name.split("+", 1)[-1]
+    family = _STYLE_WORDS.sub("", name.split("-")[0].split(",")[0]) or name
+    return _PPT_FONTS.get(family.lower().replace(" ", ""), family)
+
+
+def _slide_text(page):
+    """The text of page that becomes text boxes: [{"rect", "lines": [{"base", "x", "spans":
+    [(text, font, size, rgb, bold, italic)]}], "gap"}], one per paragraph (a block of lines
+    one under the other, starting at the same place, evenly spaced; else one per line).
+    Only text that shows and runs across."""
+    found = []
+    for block in page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE |
+                                pymupdf.TEXT_PRESERVE_LIGATURES)["blocks"]:
+        lines = []
+        for line in block.get("lines", []):
+            if abs(line["dir"][0] - 1) > 1e-3 or abs(line["dir"][1]) > 1e-3:
+                continue
+            spans = [s for s in line["spans"] if s.get("alpha", 255) and s["text"].strip()]
+            if not spans:
+                continue
+            runs, end = [], None
+            for s in spans:
+                c = s["color"]
+                font = s["font"]
+                bold = bool(s["flags"] & 16) or "bold" in font.lower() or \
+                    "black" in font.lower() or "heavy" in font.lower()
+                italic = bool(s["flags"] & 2) or "italic" in font.lower() or \
+                    "oblique" in font.lower()
+                name = _ppt_font(font)
+                text = s["text"]
+                if end is not None:
+                    # (the room between it and the run before: as many spaces as fill it, so
+                    # a value set apart from its label stays apart)
+                    space = pymupdf.get_text_length(" ", _PPT_WIDTHS.get(name, "helv"),
+                                                    s["size"])
+                    wide = s["bbox"][0] - end
+                    lead = len(text) - len(text.lstrip())
+                    n = max(1 if lead or runs[-1][0][-1:].isspace() else 0,
+                            int(round(wide / space)) if wide > 0.6 * space else 0)
+                    runs[-1] = (runs[-1][0].rstrip(),) + runs[-1][1:]
+                    text = " " * n + text.lstrip()
+                runs.append((text, name, s["size"], ((c >> 16) & 255, (c >> 8) & 255, c & 255),
+                             bold, italic))
+                end = s["bbox"][2] - (len(s["text"]) - len(s["text"].rstrip())) * \
+                    pymupdf.get_text_length(" ", _PPT_WIDTHS.get(name, "helv"), s["size"])
+            runs[0] = (runs[0][0].lstrip(),) + runs[0][1:]
+            runs[-1] = (runs[-1][0].rstrip(),) + runs[-1][1:]
+            first = spans[0]
+            lines.append({"base": first["origin"][1], "x": first["bbox"][0],
+                          "size": max(s["size"] for s in spans),
+                          "asc": _PPT_ASCENT.get(runs[0][1], 0.9),
+                          "rect": pymupdf.Rect(line["bbox"]),
+                          "spans": runs})
+        lines.sort(key=lambda l: l["base"])
+        # a paragraph: lines starting at the same place, evenly spaced
+        group = []
+        for line in lines + [None]:
+            if group and line is not None:
+                gaps = [b["base"] - a["base"] for a, b in zip(group, group[1:])]
+                gap = line["base"] - group[-1]["base"]
+                same = abs(line["x"] - group[0]["x"]) <= 0.5 * line["size"] and \
+                    0.8 * line["size"] <= gap <= 2.0 * line["size"] and \
+                    all(abs(gap - g) <= 0.15 * g for g in gaps)
+                if same:
+                    group.append(line)
+                    continue
+            if group:
+                rect = pymupdf.Rect(group[0]["rect"])
+                for l in group[1:]:
+                    rect |= l["rect"]
+                found.append({"rect": rect, "lines": group,
+                              "gap": (group[-1]["base"] - group[0]["base"]) / (len(group) - 1)
+                              if len(group) > 1 else None})
+            group = [line] if line is not None else []
+    return found
+
+
+def _without_text(doc, i, rects, dpi):
+    """Page i of doc drawn as a PNG without the text in rects (the text boxes over it): the
+    text taken out of a copy of the page, its drawings and pictures left as they are."""
+    tmp = pymupdf.open()
+    try:
+        tmp.insert_pdf(doc, from_page=i, to_page=i)
+        page = tmp[0]
+        for r in rects:
+            page.add_redact_annot(r, fill=False)
+        if rects:
+            page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE,
+                                  graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+                                  text=pymupdf.PDF_REDACT_TEXT_REMOVE)
+        # (a huge sheet is drawn at no more than about 40 megapixels)
+        zoom = min(dpi / 72, math.sqrt(40e6 / max(1.0, page.rect.width * page.rect.height)))
+        return page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), annots=True).tobytes("png")
+    finally:
+        tmp.close()
+
+
+def _add_text_box(slide, box, left, top, scale):
+    """Text box box (one of _slide_text's) on slide, the page placed at left, top (EMU) at
+    scale: no wrapping and no margins, so each line stays as long and where it is; its first
+    baseline on the page's."""
+    from pptx.util import Emu, Pt
+    from pptx.dml.color import RGBColor
+    from pptx.enum.text import MSO_AUTO_SIZE
+    lines = box["lines"]
+    rect = box["rect"]
+    first = lines[0]
+    k = _EMU * scale
+    # (the box's top where PowerPoint puts the first line's top: its font's ascender over
+    # the baseline)
+    y = first["base"] - first["asc"] * first["size"]
+    shape = slide.shapes.add_textbox(Emu(int(left + rect.x0 * k)), Emu(int(top + y * k)),
+                                     Emu(int(rect.width * k * 1.04) + 1),
+                                     Emu(int((rect.y1 - y) * k) + 1))
+    tf = shape.text_frame
+    tf.word_wrap = False
+    tf.auto_size = MSO_AUTO_SIZE.NONE
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    for n, line in enumerate(lines):
+        para = tf.paragraphs[0] if n == 0 else tf.add_paragraph()
+        if box["gap"]:
+            para.line_spacing = Pt(box["gap"] * scale)
+        for text, font, size, rgb, bold, italic in line["spans"]:
+            run = para.add_run()
+            run.text = text
+            run.font.name = font
+            run.font.size = Pt(max(1.0, round(size * scale, 1)))
+            run.font.bold = bold
+            run.font.italic = italic
+            run.font.color.rgb = RGBColor(*rgb)
+    shape.name = "Text"
 
 
 def to_dxf(pdf_bytes, out_path, pages=None, units="inches", progress=None):
