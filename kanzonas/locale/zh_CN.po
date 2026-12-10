@@ -13367,6 +13367,12 @@ msgstr "第 {n} 页不在此文档中"
 msgid "Right to left"
 msgstr "从右到左"
 
+msgid "Area highlight"
+msgstr "区域高亮"
+
+msgid "Area highlight: drag a box to highlight everything in it, as with a marker (text in it stays black)"
+msgstr "区域高亮：拖出一个框，像用荧光笔一样高亮其中的所有内容（框内的黑色文字保持黑色）"
+
 msgid "Other commands"
 msgstr "其他命令"
 

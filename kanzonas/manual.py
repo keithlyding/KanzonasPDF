@@ -158,7 +158,9 @@ the room left of the page controls ends in "..."; hover over it to read all of i
 buttons, and every tab fits a screen 1366 pixels wide, in English, Spanish and Italian. Commands used
 less often share a button with an arrow beside it: click the button for the command it shows,
 or the arrow for the others (the button then shows the one used last). On the Home tab,
-Highlight's arrow has Underline and Strike, and Sign's has Initials; on the Pages tab, Header
+Highlight's arrow has Area highlight, Underline and Strike, Comment's has Note, Text box's has
+Callout, and Sign's has Initials; on the Markup tab, Highlight's has Area highlight, Comment's
+has Note and Callout's has Text box; on the Pages tab, Header
 and footer's has Watermark and Background, and Extract's has Replace. Others are listed under
 the narrow arrow at the right end of a group: Grid settings beside the snap switches, Move up
 and Move down in the Pages tab's Organize group, Attachments and Sheet callouts in its
@@ -753,8 +755,11 @@ Just start typing over the drawing (you don't have to click in the line first) a
 <b>SC</b> Scale, <b>MI</b> Mirror, <b>E</b> Delete (also ERASE, DEL), <b>AL</b> Align,
 <b>AR</b> Array, <b>TR</b> Trim; or the start of a command's name: MOV, COP, ROT, TRI...</li>
 <li>Any other command by its name, as the command palette (Ctrl+Shift+P) finds it: "rect",
-"cloud", "fit page", "save as"... A list of matching commands shows above the line as you
-type; Up and Down choose in it. Only a sure match runs: the command's whole name, or at least
+"cloud", "fit page", "save as"... From the second letter, a list shows above the line of the
+commands whose name, or a word of it, starts with what you typed ("ro" lists Rotate, Rotate page
+left and Rotate page right), with the CAD commands' short names and each command's menu and
+shortcut; it gets shorter with each letter you type. Pick one with the mouse, or with Up and Down
+and Enter. Only a sure match runs: the command's whole name, or at least
 three letters that start the name (or one of its words) of that one command and no other.
 Accents and capitals don't matter. Commands that close the window or take things out of the
 document (Exit, Close tab, Delete pages, Remove watermarks...) run only when typed in full, so

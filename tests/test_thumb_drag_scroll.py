@@ -97,3 +97,28 @@ class DragScroll(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClosedRightAfterAResize(unittest.TestCase):
+    def test_no_error_from_the_thumbnails_of_a_closed_window(self):
+        # the thumbnails are fitted to the Pages panel just after it's resized; a window
+        # closed and deleted before then raised "Internal C++ object (_ThumbList) already
+        # deleted" (seen at the end of tests/test_battery_15.py)
+        from PySide6.QtCore import QSize
+        from PySide6.QtGui import QResizeEvent
+        errors = []
+        old = sys.excepthook
+        sys.excepthook = lambda *a: errors.append(a[1])
+        self.addCleanup(setattr, sys, "excepthook", old)
+        w = MainWindow()
+        w.resize(1000, 700)
+        w.show()
+        APP.processEvents()
+        w.eventFilter(w.thumbs, QResizeEvent(QSize(300, 500), QSize(200, 500)))
+        w._close_confirmed = True
+        w.close()
+        import shiboken6
+        shiboken6.delete(w.thumbs)              # gone before the fitting comes round
+        for _ in range(3):
+            APP.processEvents()
+        self.assertEqual(errors, [])

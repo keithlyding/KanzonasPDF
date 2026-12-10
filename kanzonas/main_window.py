@@ -80,6 +80,9 @@ TOOLS = [  # (id, label, shortcut, tooltip)
     ("hand", tr("Hand"), "H", tr("Pan the page (H)")),
     ("edittext", tr("Edit text"), "Ctrl+E", tr("Edit and add text: click text to select it, double-click to type in it, click an empty spot to add text there (Ctrl+E)")),
     ("highlight", tr("Highlight"), "Ctrl+Shift+H", tr("Highlight text")),
+    ("areahighlight", tr("Area highlight"), "", tr("Area highlight: drag a box to highlight "
+                                                   "everything in it, as with a marker (text "
+                                                   "in it stays black)")),
     ("underline", tr("Underline"), "Ctrl+Shift+U", tr("Underline text")),
     ("strikeout", tr("Strike"), "Ctrl+Shift+X", tr("Strike out text (Ctrl+Shift+X)")),
     ("comment", tr("Comment"), "C", tr("Comment on text: select text, it's highlighted with a note (C)")),
@@ -204,8 +207,8 @@ TOOLS_MENU_FIRST = ("select", "hand", "edittext", "editobjects")
 # two"); it stays a tool for what Edit text's click starts and for settings saved before
 HIDDEN_TOOLS = ("addtext",)
 TOOLS_MENU_GROUPS = (
-    (tr("&Markup"), ("highlight", "underline", "strikeout", "comment", "note", "textbox",
-                     "callout", "dot", "stamp", "image", "attach", "legend", "eraser")),
+    (tr("&Markup"), ("highlight", "areahighlight", "underline", "strikeout", "comment", "note",
+                     "textbox", "callout", "dot", "stamp", "image", "attach", "legend", "eraser")),
     (tr("&Shapes"), ("rect", "ellipse", "circle", "cloud", "mask", "polygon", "line", "arrow",
                      "polyline", "arc", "curve", "ink")),
     (tr("M&easure"), tuple(t[0] for t in MEASURE_TOOLS)),
@@ -219,8 +222,8 @@ TOOLS_MENU_GROUPS = (
 # differentiating whether what's being edited and added is a markup vs a document change")
 PAGE_CONTENT_TOOLS = ("edittext", "image", "erasecontent", "addtext", "editobjects") + \
     tuple(t[0] for t in DRAW_TOOLS)
-MARKUP_TOOLS = ("highlight", "underline", "strikeout", "comment", "note", "textbox", "callout",
-                "dot", "rect", "ellipse", "cloud", "circle", "mask", "polygon", "line", "arrow",
+MARKUP_TOOLS = ("highlight", "areahighlight", "underline", "strikeout", "comment", "note",
+                "textbox", "callout", "dot", "rect", "ellipse", "cloud", "circle", "mask", "polygon", "line", "arrow",
                 "polyline", "arc", "curve", "ink", "stamp", "attach", "m_length", "m_dim",
                 "m_poly", "m_area", "m_angle", "m_radius", "m_perimeter", "m_volume", "m_count",
                 "space", "legend", "m_cutout", "findsimilar")
@@ -3320,7 +3323,9 @@ class MainWindow(QMainWindow):
         if QApplication.closingDown():
             return False            # the app is being torn down: nothing here is safe to touch
         if t == QEvent.Resize and obj is getattr(self, "thumbs", None):
-            QTimer.singleShot(0, self._fit_thumbs)     # after the list has laid out its new size
+            # after the list has laid out its new size (dropped if the list is gone by then: a
+            # window closed right after a resize)
+            QTimer.singleShot(0, obj, self._fit_thumbs)
         if t == QEvent.KeyPress and obj is getattr(self, "thumbs", None) and \
                 e.key() in (Qt.Key_Delete, Qt.Key_Backspace) and not e.modifiers():
             self._page_op("del")                        # Delete in the page list: those pages
@@ -6538,10 +6543,13 @@ class MainWindow(QMainWindow):
             (tr("Mouse"), "large", [self.a_mouse_standard, self.a_mouse_hand, self.a_cad_mouse]),
             (tr("Tools"), "large", [t["edittext"], t["editobjects"],
                                     Stack([t["capture"], t["erasecontent"]])]),
-            # (Underline and Strike under Highlight's arrow, as all of them on the Markup tab)
+            # (Area highlight, Underline and Strike under Highlight's arrow, Note under
+            # Comment's, Callout under Text box's: each face shows the one last used)
             (tr("Mark up text"), "small", [
-                split_button([t["highlight"], t["underline"], t["strikeout"]]), t["comment"],
-                t["note"], t["textbox"]]),
+                split_button([t["highlight"], t["areahighlight"], t["underline"],
+                              t["strikeout"]]),
+                split_button([t["comment"], t["note"]]),
+                split_button([t["textbox"], t["callout"]])]),
             (tr("Insert"), "large", [t["stamp"], t["image"], Stack([t["attach"], t["link"]])]),
             # (the status bar has the zoom too)
             (tr("Zoom"), "small", [self.a_fit_width, self.a_fit_page, self.a_actual,
@@ -6552,10 +6560,15 @@ class MainWindow(QMainWindow):
         # only markups here (PDF viewers can edit those); the Image tool and Erase content change
         # the page itself and live on the Home tab with Add text and Edit objects
         r.add_tab(tr("Markup"), [
-            (tr("Text"), "small", [t["highlight"], t["underline"], t["strikeout"], t["comment"],
-                                   t["note"], t["textbox"]]),
-            (tr("Callout & stamps"), "large", [t["callout"], t["dot"], t["stamp"], t["attach"],
-                                               t["legend"]]),
+            # (similar tools share a button, its face the one last used (the owner, 10 Dec
+            # 2026): Area highlight under Highlight, Note under Comment, Text box under
+            # Callout; the Spanish and Italian tabs were full)
+            (tr("Text"), "small", [split_button([t["highlight"], t["areahighlight"]]),
+                                   t["underline"], t["strikeout"],
+                                   split_button([t["comment"], t["note"]])]),
+            (tr("Callout & stamps"), "large", [split_button([t["callout"], t["textbox"]],
+                                                            large=True),
+                                               t["dot"], t["stamp"], t["attach"], t["legend"]]),
             (tr("Shapes"), "small", [t["rect"], t["ellipse"], t["circle"], t["cloud"], t["mask"],
                                      t["polygon"], t["line"], t["arrow"], t["polyline"], t["arc"],
                                      t["curve"], t["ink"]]),

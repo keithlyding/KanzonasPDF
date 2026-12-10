@@ -12252,6 +12252,12 @@ msgstr "¿Abrir ahora la copia más pequeña?"
 msgid "Right to left"
 msgstr "De derecha a izquierda"
 
+msgid "Area highlight"
+msgstr "Resaltado de área"
+
+msgid "Area highlight: drag a box to highlight everything in it, as with a marker (text in it stays black)"
+msgstr "Resaltado de área: arrastre un recuadro para resaltar todo lo que contiene, como con un marcador (el texto que contiene sigue negro)"
+
 msgid "Other commands"
 msgstr "Otros comandos"
 

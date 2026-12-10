@@ -215,6 +215,10 @@ a decision changes or a piece of work lands. Details of each version are in
   in the ribbon. The only override is Right to left in Edit text's right-click menu, shown
   only for a paragraph with such letters.
 
+- 1.19.1 (MrWorldAr, #179; the owner, 9 Dec 2026: "Yes on area highlight"): **Area highlight**,
+  a box highlighted as with a marker (a rectangle with no outline, its color multiplied with
+  the page), so black text in it stays black.
+
 - 1.19.3 (the owner, 10 Dec 2026: "Help file needs to have clear headings, sections,
   numbering, etc. it should also have some pictures... it needs to stay easy to read"; the
   owner chose template A, blue numbered headings and a pale yellow tip box, with a colored
@@ -245,7 +249,10 @@ The owner sets this list; nothing below is promised until it's here.
     would be better than just numbered captions"): Figure 1, 2... renumbered when pictures are
     added, deleted or moved, as in Word.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
-    the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page.
+    the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page,
+    and **resizing pages that already exist** (the owner: "Resize should be able to change
+    pages that already exist"), with a warning that the objects, text and pictures already on
+    the page keep their size (nothing is scaled).
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
     PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
     of the page, not a picture of it).

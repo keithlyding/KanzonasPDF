@@ -150,8 +150,10 @@ así que Propiedades lo cambia. Un mensaje de la barra inferior demasiado largo 
 izquierda de los controles de página termina en «...»; pase el mouse sobre él para leerlo entero. La cinta es compacta: dos filas de
 botones, y cada pestaña cabe en una pantalla de 1366 píxeles de ancho, en inglés, español e italiano. Los comandos que se usan
 menos comparten un botón con una flecha al lado: haga clic en el botón para el comando que muestra, o en la flecha para
-los demás (el botón muestra luego el último usado). En la pestaña Inicio, la flecha de Resaltado tiene Subrayado y
-Tachado, y la de Firmar tiene Iniciales; en la pestaña Páginas, la de Encabezado y pie tiene Marca de agua y Fondo, y la
+los demás (el botón muestra luego el último usado). En la pestaña Inicio, la flecha de Resaltado tiene Resaltado de
+área, Subrayado y Tachado, la de Comentario tiene Nota, la de Cuadro de texto tiene Llamada, y la de Firmar tiene
+Iniciales; en la pestaña Marcas, la de Resaltado tiene Resaltado de área, la de Comentario tiene Nota y la de Llamada
+tiene Cuadro de texto; en la pestaña Páginas, la de Encabezado y pie tiene Marca de agua y Fondo, y la
 de Extraer tiene Reemplazar. Otros están en la lista de la flecha estrecha al final de un grupo: Configuración de
 cuadrícula junto a los interruptores de ajuste, Subir y Bajar en el grupo Ordenar de la pestaña Páginas, Archivos
 adjuntos y Referencias a planos en su grupo Documento, Contraer y Nombres de grupo en el grupo Cinta de la
@@ -743,8 +745,10 @@ barra espaciadora solo escribe un espacio, como en "ajustar página"):</p>
 <b>MI</b> Simetría, <b>E</b> Eliminar (también ERASE, DEL), <b>AL</b> Alinear, <b>AR</b> Matriz, <b>TR</b> Recortar; o el
 comienzo del nombre de un comando, en inglés o en español: MOV, COP, GIR, REC...</li>
 <li>Cualquier otro comando por su nombre, como lo encuentra la paleta de comandos (Ctrl+Shift+P): "rectángulo", "nube",
-"ajustar página", "guardar como"... Mientras escribe, aparece sobre la línea una lista de comandos que coinciden; Arriba
-y Abajo eligen en ella. Solo se ejecuta una coincidencia segura: el nombre completo del comando, o al menos tres
+"ajustar página", "guardar como"... Desde la segunda letra, aparece sobre la línea una lista de los comandos cuyo
+nombre, o una de sus palabras, empieza por lo que escribió ("gi" muestra Girar y Girar página a la izquierda y a la
+derecha), con los nombres cortos de los comandos CAD y el menú y el atajo de cada comando; se acorta con cada letra que
+escribe. Elija uno con el mouse, o con Arriba y Abajo y Enter. Solo se ejecuta una coincidencia segura: el nombre completo del comando, o al menos tres
 letras con las que empieza el nombre (o una de sus palabras) de ese único comando y de ningún otro. Los acentos y las
 mayúsculas no importan. Los comandos que cierran la ventana o quitan cosas del documento (Salir, Cerrar pestaña,
 Eliminar páginas, Quitar marcas de agua...) solo se ejecutan escritos completos, para que un EX suelto nunca cierre el
