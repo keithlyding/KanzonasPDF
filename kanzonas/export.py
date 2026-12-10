@@ -356,6 +356,11 @@ _BREAK_PT = 1.5              # a ruled line broken (by a copier) by no more than
 _THIN_PT = 4                 # a ruled line is no thicker (a double border); a thicker run of
                              # ink is a filled area
 _FILL_PT = 2                 # ink solid this far beside a run of ink: it's part of a filled area
+_INKED_ALONG = 0.75          # a line with ink along less of its length than this (a row of a
+_DOTTED_BESIDE = 0.3         # shading's dots, joined by the bridging, has about half) and
+                             # ink along this much of it on both sides, near and further, is
+                             # a shading's row (a copier's pinholed underline has paper under
+                             # it)
 _DOUBLE_PT = 5               # two lines side by side this close are one (a double border)
 _GAP_PT = 8                  # a line broken (a copier's dropout) by no more than this is whole
 _MEET_PT = 6                 # a line's end this near a line the other way meets it
@@ -717,6 +722,8 @@ def _ruled_lines(rest, z, under_text, down=None, tallest=0.0, lone=None, outside
             if _in_fill(src, across, x, y, w, h, z):
                 continue                        # (a strip of a filled shape, a logo's disc
                                                 # between its letters: not a line)
+            if _shading_row(src, across, x, y, w, h, z):
+                continue                        # (a row of a shaded box's dots: not a line)
             ys, xs = np.nonzero(own)
             pos = float((ys + y).mean()) if across else float((xs + x).mean())
             segs.append({"across": across, "pos": pos, "a": float(x if across else y),
@@ -865,6 +872,29 @@ def _in_fill(ink, across, x, y, w, h, z):
                 ((side > 0).mean(axis=axis) >= 0.9).mean() >= 0.6:
             return True
     return False
+
+
+def _shading_row(ink, across, x, y, w, h, z):
+    """True when the run of ink in box x, y, w, h (pixels; across or down) is a row of a
+    shading's dots joined up: ink along less than _INKED_ALONG of its length, and ink along
+    at least _DOTTED_BESIDE of it on both sides, both within _FILL_PT and from there to twice
+    that (a shading's dots go on all round; a copier's pinholed underline, found as a few
+    thin rows, has paper under it)."""
+    axis = 0 if across else 1
+    if (ink[y:y + h, x:x + w] > 0).any(axis=axis).mean() >= _INKED_ALONG:
+        return False
+    band = max(3, int(_FILL_PT * z))           # (as far as the next row of dots)
+    for near in (1, 1 + band):
+        if across:
+            sides = (ink[max(0, y - near - band):max(0, y - near), x:x + w],
+                     ink[y + h + near:y + h + near + band, x:x + w])
+        else:
+            sides = (ink[y:y + h, max(0, x - near - band):max(0, x - near)],
+                     ink[y:y + h, x + w + near:x + w + near + band])
+        if not all(side.size and (side > 0).any(axis=axis).mean() >= _DOTTED_BESIDE
+                   for side in sides):
+            return False
+    return True
 
 
 def _underline_ends(seg, z, lines, segs, font_of):
