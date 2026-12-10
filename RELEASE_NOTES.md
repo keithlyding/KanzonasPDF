@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.7
+
+**Fixed**
+- "e-mail" is now spelled "email" in the English program and help.
+
+## 1.19.7 (es)
+
+**Correcciones**
+- En la versión en inglés del programa y de la ayuda, "e-mail" ahora se escribe "email". El español no cambia.
+
+## 1.19.7 (it)
+
+**Correzioni**
+- Nella versione inglese del programma e della guida, "e-mail" ora si scrive "email". L'italiano non cambia.
+
+## 1.19.7 (zh_CN)
+
+**修复**
+- 英文版程序和帮助中的 "e-mail" 现在写作 "email"。中文不变。
+
 ## 1.19.6
 
 **New**

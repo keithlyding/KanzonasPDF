@@ -4569,7 +4569,7 @@ msgid "Nothing (the pointer still shows it)"
 msgstr "无（指针移到其上时仍会显示）"
 
 #: link_dialog.py:53
-msgid "Web address or e-mail"
+msgid "Web address or email"
 msgstr "网址或电子邮件"
 
 #: link_dialog.py:56
@@ -13475,7 +13475,7 @@ msgstr "让所有锁定的标注可以再次移动和更改"
 msgid "Add a header and footer, page numbers or Bates numbers to the pages"
 msgstr "为页面添加页眉和页脚、页码或 Bates 编号"
 
-msgid "Find words or patterns (phone numbers, e-mail addresses...) and mark them for redaction"
+msgid "Find words or patterns (phone numbers, email addresses...) and mark them for redaction"
 msgstr "查找词语或模式（电话号码、电子邮件地址……）并标记为待涂黑"
 
 msgid "Black out for good what every redaction mark covers"
