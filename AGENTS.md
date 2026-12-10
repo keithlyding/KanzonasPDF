@@ -73,8 +73,8 @@ planned, the owner's own requests included:
 3. Can it fit without a new ribbon button or tab and without a new library?
 
 Two "no" answers: it goes to docs/REQUESTS.md (kept, in case more people ask for it), not to
-docs/ROADMAP.md. Say so plainly and push back, also when the owner asks for it: the owner can
-override, and wants the pushback when doing so. The download
+docs/ROADMAP.md. Say so plainly and push back, also when the owner asks for it (the owner: "I
+can override if I still want something but I want you to push back if I do"). The download
 size comes from the libraries bundled, not from the app's own code: never add a heavy library
 for a niche feature. Taking out a feature people already use is the owner's decision only.
 
