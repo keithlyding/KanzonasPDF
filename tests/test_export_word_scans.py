@@ -284,6 +284,121 @@ class Forms(unittest.TestCase):
         self.assertRegex(text, "\u2610\\s*Good\\s+\u2610\\s*Fair\\s+\u2612\\s*Poor")
 
 
+class UnderlinedHeadings(unittest.TestCase):
+    """Scanned headings drawn with a line under them stay bold and underlined in Word, at the
+    size they are (the underline crosses the descenders: the letters aren't cut short by it),
+    each their own paragraph above the body text."""
+
+    HEADS = (("POST THIS CITATION", "tibo"), ("CORRECT THE VIOLATIONS", "tibo"),
+             ("Employer Rights", "hebo"))
+
+    @classmethod
+    def setUpClass(cls):
+        from docx import Document
+        src = pymupdf.open()
+        p = src.new_page()
+        lines = []
+        y = 100
+        body = "The employer must post this citation near each place where the violation occurred."
+        for head, font in cls.HEADS:
+            w = pymupdf.get_text_length(head, font, 11)
+            p.insert_text((72, y), head, fontname=font, fontsize=11)
+            p.draw_line((72, y + 1.8), (72 + w, y + 1.8), width=0.8)
+            lines.append((head, (72, y), 72 + w))
+            for k in range(2):
+                p.insert_text((72, y + 18 + 13 * k), body, fontname="tiro", fontsize=10)
+                lines.append((body, (72, y + 18 + 13 * k),
+                              72 + pymupdf.get_text_length(body, "tiro", 10)))
+            y += 70
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        try:
+            cls.got = export.to_word(scan_of(src, lines).tobytes(), out)
+            cls.paras = [[(r.text, bool(r.bold), bool(r.underline),
+                           r.font.size.pt if r.font.size else None)
+                          for r in para.runs if r.text.strip()]
+                         for para in Document(out).paragraphs if para.text.strip()]
+        finally:
+            os.remove(out)
+            os.rmdir(os.path.dirname(out))
+
+    def test_bold_and_underlined_paragraphs_of_their_own(self):
+        for head, _font in self.HEADS:
+            para = [runs for runs in self.paras if head in "".join(r[0] for r in runs)]
+            self.assertEqual(len(para), 1, self.paras)
+            self.assertEqual("".join(r[0] for r in para[0]).strip(), head, self.paras)
+            for text, bold, underline, _size in para[0]:
+                self.assertTrue(bold and underline, (text, self.paras))
+
+    def test_their_size(self):
+        for head, _font in self.HEADS:
+            sizes = [r[3] for runs in self.paras for r in runs if head.split()[0] in r[0]]
+            self.assertTrue(sizes, self.paras)
+            for size in sizes:
+                self.assertAlmostEqual(size, 11, delta=0.6, msg=self.paras)
+
+    def test_the_body_text_plain(self):
+        body = [r for runs in self.paras for r in runs if "employer must" in r[0]]
+        self.assertTrue(body, self.paras)
+        for text, bold, underline, _size in body:
+            self.assertFalse(bold or underline, (text, self.paras))
+
+
+class SignatureRow(unittest.TestCase):
+    """A form's row of lines to sign and date on, each over its label just under it: the
+    lines are underscores on one row (not pictures, which Word lays out apart and the labels
+    under them cut off), a date's "__/__/__" one line of text with its slashes where they
+    stand, and the labels on the row under them."""
+
+    @classmethod
+    def setUpClass(cls):
+        from docx import Document
+        src = pymupdf.open()
+        p = src.new_page()
+        lines = []
+        t = "A COPY OF THE CITATION WAS POSTED AS REQUIRED BY THE CODE."
+        p.insert_text((40, 300), t, fontname="tibo", fontsize=9)
+        lines.append((t, (40, 300), 40 + pymupdf.get_text_length(t, "tibo", 9)))
+        y = 330
+        for a, b in ((40, 190), (240, 268), (272, 300), (304, 330), (370, 560)):
+            p.draw_line((a, y), (b, y), width=0.6)
+        for x in (268, 300):
+            p.insert_text((x, y - 1), "/", fontname="tiro", fontsize=10)
+        lines.append(("/ /", (268, y - 1), 304))
+        for label, cx in (("Employer Official's Signature", 115), ("Date", 285),
+                          ("Job Title", 465)):
+            w = pymupdf.get_text_length(label, "tibo", 8)
+            p.insert_text((cx - w / 2, y + 9), label, fontname="tibo", fontsize=8)
+            lines.append((label, (cx - w / 2, y + 9), cx + w / 2))
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        try:
+            cls.got = export.to_word(scan_of(src, lines).tobytes(), out)
+            d = Document(out)
+            cls.pictures = len(d.inline_shapes) + d.element.body.xml.count("<wp:anchor")
+            # (pdf2docx may make the row a table or paragraphs: the text in reading order,
+            # a table's row by row)
+            cls.rows = [p.text for p in d.paragraphs if p.text.strip()]
+            for table in d.tables:
+                cls.rows += [" | ".join(c.text.strip() for c in row.cells) for row in table.rows]
+        finally:
+            os.remove(out)
+            os.rmdir(os.path.dirname(out))
+
+    def test_no_pictures(self):
+        self.assertEqual(self.got, {"rebuilt": [1], "unread": []})
+        self.assertEqual(self.pictures, 0, self.rows)
+
+    def test_the_lines_on_one_row_and_the_labels_on_the_next(self):
+        lines = [i for i, r in enumerate(self.rows) if re.search(r"_{10,}", r)]
+        labels = [i for i, r in enumerate(self.rows) if "Signature" in r]
+        self.assertEqual(len(lines), 1, self.rows)
+        self.assertEqual(len(labels), 1, self.rows)
+        self.assertEqual(len(re.findall(r"_{10,}", self.rows[lines[0]].replace("/", " "))), 2,
+                         self.rows)
+        self.assertRegex(self.rows[lines[0]], r"_{4,}/_{4,}/_{4,}", self.rows)
+        self.assertEqual(labels[0], lines[0] + 1, self.rows)
+        self.assertRegex(self.rows[labels[0]], r"Signature.*Date.*Job Title", self.rows)
+
+
 class TheMessage(unittest.TestCase):
     """File > Export to > Word says which scanned pages were written from their recognized
     text (to be checked against the scan) and which had none to write (Recognize text first)."""

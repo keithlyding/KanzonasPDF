@@ -27,6 +27,7 @@ MIN_CHARS = 3            # fewer letters than this can't tell fonts apart
 INK_STEP = 60            # gray levels below the paper that count as a letter (for the color)
 MARK_STEP = 25           # ... as something printed, faint letter edges included (extent)
 FAINT_STEP = 12          # ... as a faint ruled line of a form
+RULE_BRIDGE = 1          # pixels: a ruled line broken by no wider gaps is one line (pinholes)
 GAMMA = 2.2              # scanners store gray gamma-encoded
 SURE = 0.65              # below this match score the old words (OCR text) don't fit the letters
 MIN_STRETCH, MAX_STRETCH = 0.5, 1.6   # how much narrower or wider a font may be written
@@ -140,12 +141,22 @@ class _View:
         return pymupdf.Point(pt) * self._to - self._shift
 
 
-def _longest_run(row):
-    best = cur = 0
-    for v in row:
-        cur = cur + 1 if v else 0
-        if cur > best:
-            best = cur
+def _longest_run(row, bridge=0, solid=0.9):
+    """The longest run of True in row, over gaps of no more than bridge where the runs joined
+    are at least solid ink (a line a copier printed with pinholes is one run; a row of
+    letters close together isn't, its gaps many)."""
+    edges = np.flatnonzero(np.diff(np.r_[0, np.asarray(row, bool).view(np.int8), 0]))
+    if not len(edges):
+        return 0
+    starts, ends = edges[::2], edges[1::2]
+    lengths = ends - starts
+    best, a, ink = int(lengths.max()), starts[0], 0
+    for i in range(len(starts)):
+        if i and starts[i] - ends[i - 1] > bridge:
+            a, ink = starts[i], 0
+        ink += lengths[i]
+        if ink >= solid * (ends[i] - a):
+            best = max(best, int(ends[i] - a))
     return best
 
 
@@ -191,7 +202,7 @@ def _find_ink(view, box_px, base_y, short=False):
     letter = 1.2 * (y1 - y0)
 
     def is_rule(y, a, b):                   # one unbroken faint run across most of the line
-        return _longest_run(faint[y, a:b]) > max(0.6 * (b - a), letter)
+        return _longest_run(faint[y, a:b], RULE_BRIDGE) > max(0.6 * (b - a), letter)
 
     # The line's body (its lowercase letters, or capitals): the band of rows dense with ink
     # whose bottom is nearest the text layer's baseline. OCR boxes often reach into the
@@ -236,6 +247,10 @@ def _find_ink(view, box_px, base_y, short=False):
         y0 -= 1
     while y1 < hi and text_row(y1):
         y1 += 1
+    # (stopped by a line drawn under the text, an underline: the descenders crossing it are
+    # cut off, and the letters come out shorter than they are)
+    ruled = any(y < hgt and mark[y, x0:x1].any() and is_rule(y, x0, x1)
+                for y in (y1, y1 + 1))
     # sideways over letter and word gaps (a gap wider than half the line height ends it)
     gap = max(2, int(0.5 * h_px))
     keep = [y for y in range(y0, y1) if not is_rule(y, x0, x1)]
@@ -271,7 +286,7 @@ def _find_ink(view, box_px, base_y, short=False):
         elif r and start is not None:
             bands.append((x0, y0 + start, x1, y0 + i))
             start = None
-    found = {"core": core, "bands": bands, "paper_level": paper, "mark": mark,
+    found = {"core": core, "bands": bands, "paper_level": paper, "mark": mark, "ruled": ruled,
              "paper": None, "color": None, "body": body, "h_px": h_px}
     paper_rgb = np.median(view.rgb[~mark].reshape(-1, 3), axis=0) if (~mark).any() else \
         np.array([255, 255, 255])
@@ -750,6 +765,8 @@ def analyze(page, line, old_text):
     # condensed capitals): the size that fits the letters' height, written narrower or wider
     # so the line is as long as the scanned one.
     tall = ink_h / cbox.height
+    if found.get("ruled") and tall < scale:
+        tall = scale        # (underlined: its letters' height is cut short, its width isn't)
     stretch = 1.0
     if not partial and abs(np.log(scale / tall)) >= 0.05:
         stretch = float(min(MAX_STRETCH, max(MIN_STRETCH, scale / tall)))
@@ -759,6 +776,8 @@ def analyze(page, line, old_text):
     # the baseline start: where the candidate's origin sits relative to its letters, fitted
     # to the scanned letters' box (left edge and top/bottom)
     sy = (y1 - y0) / ZOOM / cbox.height
+    if found.get("ruled") and not partial:
+        sy = tall                       # (underlined: fitted to the letters' top)
     ox = x0 / ZOOM - cbox.x0 * scale
     oy = y0 / ZOOM - cbox.y0 * sy
     origin = view.to_page(ox * ZOOM, oy * ZOOM)
