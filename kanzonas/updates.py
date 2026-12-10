@@ -1,8 +1,9 @@
 """Update check: asks GitHub for the newest KanzonasPDF release and tells the user about it.
 
-The check only tells the user. The automatic check runs at most once a day, in the background
-(Qt networking), also while KanzonasPDF stays open for days, and fails silently when offline or
-blocked. The box that tells about a new version shows the short notes (RELEASE_NOTES.md, carried
+The check only tells the user. The automatic check follows the Kanzonas apps' shared rule
+(update_schedule.py, from Kanzonas-Site's updates/: the first start of the day, and 8 AM if
+KanzonasPDF is open then), in the background (Qt networking), and says so in plain words when
+it can't reach GitHub (the failed signal: the window shows a notice with Try again). The box that tells about a new version shows the short notes (RELEASE_NOTES.md, carried
 in each release's text) of every version newer than the one running.
 
 Portable copies can also update themselves in place (PortableUpdater): download
@@ -29,7 +30,6 @@ step (a rename on the same disk) and is started again. Run from source, Linux on
 
 import hashlib
 import json
-import math
 import os
 import re
 import shutil
@@ -47,7 +47,6 @@ from .i18n import tr
 REPO = "keithlyding/KanzonasPDF"
 API = "https://api.github.com/repos/" + REPO + "/releases?per_page=20"
 RELEASES_PAGE = "https://github.com/" + REPO + "/releases"
-DAY = 24 * 3600
 PORTABLE_ZIP = "KanzonasPDF-portable.zip"
 APPIMAGE = "KanzonasPDF-x86_64.AppImage"    # the Linux release file (its name never changes)
 APPIMAGE_MAX_BYTES = 1500 * 1000 * 1000     # a download past this stops (the build allows 400 MB)
@@ -521,11 +520,30 @@ def swap_script(pid, new, app_dir):
         ""])
 
 
+def failure_text(reply):
+    """What went wrong with a check that got no list of releases, in plain words (a QNetworkReply
+    that finished with an error): no connection, GitHub didn't answer, GitHub's limit for this
+    network, or something unexpected. Never a bare error code."""
+    status = reply.attribute(QNetworkRequest.HttpStatusCodeAttribute)
+    if status in (403, 429) and (status == 429 or bytes(
+            reply.rawHeader(b"x-ratelimit-remaining")).strip() == b"0"):
+        why = tr("GitHub's limit for checks from this network was reached (it resets within "
+                 "an hour)")
+    elif reply.error() in (QNetworkReply.OperationCanceledError, QNetworkReply.TimeoutError):
+        why = tr("GitHub didn't answer")
+    elif status:
+        why = tr("GitHub sent something unexpected")
+    else:
+        why = tr("no connection to GitHub")
+    return tr("Couldn't check for updates: {why}.").format(why=why)
+
+
 class UpdateChecker(QObject):
     """found(version, url) when a newer release exists; result(text) after a manual check."""
     found = Signal(str, str)
     result = Signal(str)
     checked = Signal(str)            # an automatic check found nothing newer (a quiet note)
+    failed = Signal(str)             # an automatic check couldn't get the releases (plain words)
 
     def __init__(self, settings, parent=None):
         super().__init__(parent)
@@ -541,20 +559,18 @@ class UpdateChecker(QObject):
         default = "false" if paths.platform_updates() else "true"
         return self.settings.value("update_check", default) != "false"
 
-    def check_if_due(self):
-        if not self.enabled():
-            return
-        try:
-            last = float(self.settings.value("update_last", 0) or 0)
-        except (TypeError, ValueError):
-            last = 0
-        now = time.time()
-        if not math.isfinite(last) or last > now or now - last >= DAY:
-            # (a time in the future: the clock was changed; check rather than wait)
-            self.check(manual=False)
+    def start_check_due(self, now=None):
+        """At start-up: True when the automatic check is on and this is KanzonasPDF's first
+        start today (the shared rule, update_schedule); today is saved either way."""
+        from . import update_schedule
+        now = time.time() if now is None else now
+        due = update_schedule.start_check_due(now, self.settings.value("update_day", ""))
+        self.settings.setValue("update_day", update_schedule.today_key(now))
+        return due and self.enabled()
 
     _reply = None                    # the request on its way, and whether it was asked for
     _reply_manual = False
+    _dropped = None                  # the one stopped for a check asked for (not a failure)
 
     def check(self, manual=True):
         busy = self._reply is not None and self._reply.isRunning()
@@ -564,6 +580,7 @@ class UpdateChecker(QObject):
             return
         if busy:                        # asked for while the automatic one runs: this one
             old, self._reply = self._reply, None
+            self._dropped = old
             old.abort()
         if self.net is None:
             self.net = QNetworkAccessManager(self)
@@ -582,22 +599,21 @@ class UpdateChecker(QObject):
         if manual is None:
             manual = self.manual
         self.manual = manual            # (the window asks: answer in a box or in the notice)
-        if reply.error() == QNetworkReply.OperationCanceledError and not manual:
-            return
+        if reply is self._dropped:
+            self._dropped = None
+            return                      # (stopped for a check asked for: that one answers)
         if reply.error() != QNetworkReply.NoError:
-            if manual:
-                self.result.emit(tr("Couldn't reach GitHub to check for updates ({error}).")
-                                 .format(error=reply.errorString()))
+            (self.result if manual else self.failed).emit(failure_text(reply))
             return
         try:
             data = json.loads(bytes(reply.readAll()).decode("utf-8"))
         except (ValueError, RecursionError):
             data = None
         if not isinstance(data, list):
-            if manual:
-                self.result.emit(tr("GitHub sent an unexpected answer. Try again later."))
+            (self.result if manual else self.failed).emit(
+                tr("Couldn't check for updates: {why}.").format(
+                    why=tr("GitHub sent something unexpected")))
             return
-        self.settings.setValue("update_last", time.time())
         if sys.platform == "darwin":
             from .macos import DMG
             data = up_to_one_with(data, DMG)

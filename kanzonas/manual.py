@@ -4193,8 +4193,13 @@ with Rotate pages comes out as it's shown.</p>
 <p><b>Scanned pages</b> need their text recognized first (Tools &gt; Recognize text (OCR)..., or
 your scanner's OCR). Then:</p>
 <ul>
-<li>each line is written as text, in the font, size and color matched to the scan;</li>
+<li>each line is written as text, in the font, size and color matched to the scan; bold and
+italic words stay bold and italic, word by word, and an underlined heading stays
+underlined;</li>
 <li>the lines of a table or form become a Word table;</li>
+<li>a form's lines to write on (beside a label, or over it as for a signature) become
+underscores (______) where they are, and its check boxes become box characters (&#9744;,
+&#9746; when ticked), so you can fill the form in in Word;</li>
 <li>what else is printed (a logo, a signature, a stamp) comes in as pictures.</li>
 </ul>
 <p>Check the text against the scan: recognition can misread letters. A scanned page without
@@ -4790,15 +4795,22 @@ English).</p>
 <li><b>Update now</b> updates this copy in place (see <a href="#install-4">Update</a>; not in the
 PortableApps.com version, which its platform updates).</li>
 </ul>
-<p><b>Help &gt; Check for updates automatically</b>, ticked (the default), checks quietly once a
-day: a few seconds after the app starts, and again every day while it stays open. When there's a
-newer version, a notice at the bottom of the window offers <b>What's new</b> (the same notes),
-<b>Update now</b>, <b>Download</b>, <b>Skip this version</b> and <b>Later</b>. When there's
-nothing newer, the status bar says so for a few seconds ("Checked for updates: You have the
-latest version").</p>
+<p><b>Help &gt; Check for updates automatically</b>, ticked (the default), checks quietly:</p>
+<ul>
+<li>the first time you open KanzonasPDF each day, a few seconds after it starts (opening it
+again that day doesn't check);</li>
+<li>at 8 AM, your computer's time, if KanzonasPDF is open then (asleep at 8 AM: when the
+computer wakes).</li>
+</ul>
+<p>It never checks at other times. When there's a newer version, a notice at the bottom of the
+window offers <b>What's new</b> (the same notes), <b>Update now</b>, <b>Download</b>, <b>Skip
+this version</b> and <b>Later</b>. When there's nothing newer, the status bar says so for a few
+seconds ("Checked for updates: You have the latest version").</p>
+<p>When the check can't reach GitHub (no connection, GitHub didn't answer, or GitHub's limit
+for your network was reached), a notice at the bottom of the window says so, with <b>Try
+again</b> and <b>Close</b>. You can keep working; it doesn't try again by itself.</p>
 <p>Nothing is downloaded or installed until you click a button. Untick the automatic check to
-never contact GitHub. If your network blocks GitHub, the automatic check simply finds
-nothing.</p>
+never contact GitHub.</p>
 <h3 id="install-8">Help &gt; Report a problem or suggest an idea...</h3>
 <p><b>Help &gt; Report a problem or suggest an idea...</b> opens KanzonasPDF's page on GitHub in
 your browser, with forms for a bug report or an idea (a free GitHub account is needed to send

@@ -72,6 +72,20 @@ When the help window changes in Kanzonas-Site, nothing is done here right away (
 Dec 2026): the newest one is copied in the next time this app's help changes, or when the
 owner asks.
 
+## Update schedule
+When the app checks for updates by itself (the first start of the day, and 8 AM if it's open;
+never otherwise, no retries, and a check that can't reach GitHub always says so with Try again)
+is the Kanzonas apps' shared standard, kept in the Kanzonas-Site repository's `updates/` folder
+(`updates/SPEC.md`; the owner's decision, 10 Dec 2026). Its code, `kanzonas/update_schedule.py`,
+is copied in unchanged: never edit it here. Change it there first, then here run
+`python tools/update_schedule_source.py <that site commit>` on a branch (it records the commit
+and SHA-256 in `kanzonas/UPDATES_SOURCE.txt`; tests/test_update_source.py fails if the copy
+doesn't match that record; `.gitattributes` keeps git from giving it Windows line endings), as
+a user-facing change checked with the Kanzonas-Site session. Asking GitHub, the update box and
+Update now stay this app's own (`kanzonas/updates.py`). When the standard changes there,
+nothing is done here right away: it's built in with the next release that fixes or upgrades
+something anyway.
+
 ## Plans and decisions
 The order of work and the owner's decisions are in docs/ROADMAP.md: read it before starting a
 feature, and update it when a decision changes or a piece of work lands.

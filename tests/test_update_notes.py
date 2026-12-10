@@ -1,8 +1,9 @@
 """What changed since your version: each release's text carries short notes from
 RELEASE_NOTES.md (tools/release_notes.py, run by the Windows build), and the update box shows
 the notes of every release newer than the running copy, newest first, in its language when
-the notes have it. The automatic check also runs while KanzonasPDF stays open, and an automatic
-check that finds nothing newer says so quietly in the status bar.
+the notes have it. The automatic check follows the shared rule (the first start of the day, and
+8 AM while KanzonasPDF is open), an automatic check that finds nothing newer says so quietly in
+the status bar, and one that can't reach GitHub says so in a notice with Try again.
 
     QT_QPA_PLATFORM=offscreen python -m unittest tests.test_update_notes
 """
@@ -175,17 +176,23 @@ class OddAnswers(unittest.TestCase):
         self.assertIsNone(updates.asset_url({"assets": [1, "x", None, []]}))
         self.assertIsNone(updates.asset_digest({"assets": [1, "x", None, []]}))
 
-    def test_a_last_check_in_the_future_is_due(self):
-        import time
+    def test_the_first_start_of_the_day_checks(self):
+        from datetime import datetime
+        saved = {"update_check": "true"}
         settings = mock.Mock()
-        for last in (time.time() + 7 * 86400, float("nan"), float("inf")):
-            settings.value.side_effect = lambda k, d=None, last=last: \
-                "true" if k == "update_check" else last
-            checker = updates.UpdateChecker(settings)
-            with mock.patch.object(updates.UpdateChecker, "check") as check, \
-                    mock.patch.object(updates.UpdateChecker, "enabled", return_value=True):
-                checker.check_if_due()
-            self.assertTrue(check.called, last)
+        settings.value.side_effect = lambda k, d=None: saved.get(k, d)
+        settings.setValue.side_effect = saved.__setitem__
+        checker = updates.UpdateChecker(settings)
+        morning = datetime(2026, 12, 10, 9, 0).timestamp()
+        self.assertTrue(checker.start_check_due(morning))
+        self.assertEqual(saved["update_day"], "2026-12-10")
+        self.assertFalse(checker.start_check_due(morning + 4 * 3600))      # (again that day)
+        self.assertTrue(checker.start_check_due(morning + 24 * 3600))      # (the next day)
+        saved["update_day"] = "2026-12-12"                                 # (clock set back)
+        self.assertTrue(checker.start_check_due(morning))
+        saved["update_check"] = "false"                                    # (turned off)
+        self.assertFalse(checker.start_check_due(morning + 48 * 3600))
+        self.assertEqual(saved["update_day"], "2026-12-12")
 
     def test_one_download_at_a_time_and_none_left_when_abandoned(self):
         import tempfile
@@ -233,13 +240,82 @@ class UpdateBox(unittest.TestCase):
 
     def test_checked_while_open_and_said_quietly(self):
         w = self.window()
-        with mock.patch.object(updates.UpdateChecker, "check_if_due") as due:
+        with mock.patch.object(updates.UpdateChecker, "start_check_due", return_value=True), \
+                mock.patch.object(updates.UpdateChecker, "check") as check:
             w.start_update_check()
-        self.assertTrue(due.called)
-        self.assertEqual(w._update_timer.interval(), 3600 * 1000)
+        check.assert_called_once_with(manual=False)
+        self.assertTrue(w._update_timer.isSingleShot())
         self.assertTrue(w._update_timer.isActive())
+        self.assertLessEqual(w._update_timer.interval(), 3600 * 1000)
         w._upd.checked.emit("You have the latest version (1.5).")
         self.assertIn("latest version", w.statusBar().currentMessage())
+
+    def test_not_the_first_start_today_no_check(self):
+        w = self.window()
+        with mock.patch.object(updates.UpdateChecker, "start_check_due", return_value=False), \
+                mock.patch.object(updates.UpdateChecker, "check") as check:
+            w.start_update_check()
+        self.assertFalse(check.called)
+        self.assertTrue(w._update_timer.isActive())
+
+    def test_at_eight_and_not_before(self):
+        import time
+        w = self.window()
+        with mock.patch.object(updates.UpdateChecker, "start_check_due", return_value=False):
+            w.start_update_check()
+        target = w._update_target
+        with mock.patch.object(updates.UpdateChecker, "check") as check, \
+                mock.patch.object(updates.UpdateChecker, "enabled", return_value=True), \
+                mock.patch.object(time, "time", return_value=target - 60):
+            w._update_timer_fired()             # (looked at the clock early: nothing)
+        self.assertFalse(check.called)
+        self.assertEqual(w._update_target, target)
+        with mock.patch.object(updates.UpdateChecker, "check") as check, \
+                mock.patch.object(updates.UpdateChecker, "enabled", return_value=True), \
+                mock.patch.object(time, "time", return_value=target + 1):
+            w._update_timer_fired()
+        check.assert_called_once_with(manual=False)
+        self.assertGreater(w._update_target, target + 23 * 3600)          # (tomorrow's 8 AM)
+        with mock.patch.object(updates.UpdateChecker, "check") as check, \
+                mock.patch.object(updates.UpdateChecker, "enabled", return_value=False), \
+                mock.patch.object(time, "time", return_value=w._update_target + 1):
+            w._update_timer_fired()             # (the automatic check turned off)
+        self.assertFalse(check.called)
+
+    def test_a_check_that_fails_says_so_with_try_again(self):
+        from PySide6.QtWidgets import QLabel, QPushButton
+        w = self.window()
+        w._updater().failed.emit("Couldn't check for updates: no connection to GitHub.")
+        bar = w._update_problem
+        self.assertIsNotNone(bar)
+        self.assertIn("no connection", bar.findChild(QLabel).text())
+        again = [b for b in bar.findChildren(QPushButton) if b.text() == "Try again"]
+        self.assertEqual(len(again), 1)
+        with mock.patch.object(updates.UpdateChecker, "check") as check:
+            again[0].click()
+        check.assert_called_once_with(manual=False)
+        self.assertIsNone(w._update_problem)
+        w._upd.failed.emit("Couldn't check for updates: GitHub didn't answer.")
+        w._upd.checked.emit("You have the latest version (1.5).")       # (a check that worked)
+        self.assertIsNone(w._update_problem)
+
+    def test_failures_in_plain_words(self):
+        from PySide6.QtNetwork import QNetworkReply, QNetworkRequest
+        cases = ((QNetworkReply.HostNotFoundError, None, b"", "no connection"),
+                 (QNetworkReply.OperationCanceledError, None, b"", "didn't answer"),
+                 (QNetworkReply.ContentAccessDenied, 403, b"0", "limit"),
+                 (QNetworkReply.ContentAccessDenied, 403, b"12", "unexpected"),
+                 (QNetworkReply.UnknownContentError, 429, b"", "limit"),
+                 (QNetworkReply.InternalServerError, 502, b"", "unexpected"))
+        for error, status, left, words in cases:
+            reply = mock.Mock()
+            reply.error.return_value = error
+            reply.attribute.side_effect = lambda a, s=status: \
+                s if a == QNetworkRequest.HttpStatusCodeAttribute else None
+            reply.rawHeader.return_value = left
+            text = updates.failure_text(reply)
+            self.assertIn(words, text, (error, status))
+            self.assertNotRegex(text, r"\d{3}|Error")
 
 
 class MacWithoutDiskImage(unittest.TestCase):

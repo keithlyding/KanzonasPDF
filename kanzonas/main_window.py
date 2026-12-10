@@ -1577,7 +1577,7 @@ class MainWindow(QMainWindow):
         self.a_check_updates = self._act(tr("&Check for updates..."), self.check_updates,
                                          tip=tr("Ask GitHub whether a newer KanzonasPDF is out"))
         self.a_auto_updates = QAction(tr("Check for updates &automatically"), self, checkable=True)
-        self.a_auto_updates.setToolTip(tr("Once a day at start-up; only tells you, never installs"))
+        self.a_auto_updates.setToolTip(tr("At the first start of the day and at 8 AM; only tells you, never installs"))
         from .updates import UpdateChecker
         self.a_auto_updates.setChecked(UpdateChecker(self.settings).enabled())
         self.a_auto_updates.toggled.connect(self._toggle_auto_updates)
@@ -7037,22 +7037,80 @@ class MainWindow(QMainWindow):
             self._upd.found.connect(self._update_found)
             self._upd.result.connect(
                 lambda t: QMessageBox.information(self, tr("Check for updates"), t))
-            self._upd.checked.connect(lambda t: self.statusBar().showMessage(
-                tr("Checked for updates: {result}").format(result=t), 8000))
+            self._upd.checked.connect(self._update_checked)
+            self._upd.failed.connect(self._update_failed)
+            self._upd.found.connect(lambda *_a: self._update_failed(None))
         return self._upd
 
     def start_update_check(self):
-        """Called a few seconds after start-up: checks at most once a day, if enabled. While
-        KanzonasPDF stays open, it looks again every hour whether a day has passed. First, after
-        Update now ran a setup, says if the update didn't take."""
+        """Called a few seconds after start-up. The automatic check follows the Kanzonas apps'
+        shared rule (update_schedule): the first start of the day checks, and while KanzonasPDF
+        is open it checks at 8 AM; never at another time, and never again by itself after a
+        check that failed (the notice's Try again does). First, after Update now ran a setup,
+        says if the update didn't take."""
         self._update_outcome()
-        self._updater().check_if_due()
+        if self._updater().start_check_due():
+            self._upd.check(manual=False)
         if getattr(self, "_update_timer", None) is None:
             self._update_timer = QTimer(self)
-            self._update_timer.timeout.connect(lambda: self._updater().check_if_due())
-            self._update_timer.start(3600 * 1000)
+            self._update_timer.setSingleShot(True)
+            self._update_timer.timeout.connect(self._update_timer_fired)
+        self._aim_update_timer()
+
+    def _aim_update_timer(self, now=None):
+        """The timer aimed at the next 8 AM, but looking at the clock at least once an hour (a
+        timer may not count time asleep; a time zone or daylight saving change moves 8 AM)."""
+        from . import update_schedule
+        now = time.time() if now is None else now
+        self._update_target = update_schedule.next_eight(now)
+        self._update_timer.start(update_schedule.wait_ms(now, self._update_target))
+
+    def _update_timer_fired(self):
+        from . import update_schedule
+        now = time.time()
+        if update_schedule.eight_due(now, getattr(self, "_update_target", None)) and \
+                self._updater().enabled():
+            self._upd.check(manual=False)
+        self._aim_update_timer(now)
+
+    def _update_checked(self, text):
+        """An automatic check found nothing newer: said in the status bar for a few seconds."""
+        self._update_failed(None)
+        self.statusBar().showMessage(tr("Checked for updates: {result}").format(result=text),
+                                     8000)
+
+    def _update_failed(self, text):
+        """An automatic check couldn't reach GitHub: a notice at the bottom of the window that
+        stays (nothing to close before going on) until it's closed or a check succeeds, with
+        Try again. text None takes it away."""
+        old = getattr(self, "_update_problem", None)
+        if old is not None:
+            self.statusBar().removeWidget(old)
+            old.deleteLater()
+            self._update_problem = None
+        if text is None:
+            return
+        bar = QWidget()
+        h = QHBoxLayout(bar)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.addWidget(QLabel(text))
+        again = QPushButton(tr("Try again"))
+        again.setToolTip(tr("Ask GitHub again now"))
+        close = QPushButton(tr("Close"))
+        again.clicked.connect(lambda: (self._update_failed(None),
+                                       self.statusBar().showMessage(
+                                           tr("Checking for updates..."), 4000),
+                                       self._updater().check(manual=False)))
+        close.clicked.connect(lambda: self._update_failed(None))
+        h.addWidget(again)
+        h.addWidget(close)
+        self._update_problem = bar
+        self.statusBar().clearMessage()      # a status message would keep the notice hidden
+        self.statusBar().addWidget(bar)
+        bar.show()
 
     def check_updates(self):
+        self._update_failed(None)
         self.statusBar().showMessage(tr("Checking for updates..."), 4000)
         self._updater().check(manual=True)
 

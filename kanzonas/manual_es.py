@@ -4565,8 +4565,13 @@ girada con Girar páginas sale tal como se ve.</p>
 texto (OCR)..., o el OCR de su escáner). Entonces:</p>
 <ul>
 <li>cada línea se escribe como texto, con la fuente, el tamaño y el color que coinciden con el
-escaneo;</li>
+escaneo; las palabras en negrita y en cursiva siguen en negrita y en cursiva, palabra por
+palabra, y un título subrayado sigue subrayado;</li>
 <li>las líneas de una tabla o un formulario pasan a ser una tabla de Word;</li>
+<li>las líneas para escribir de un formulario (junto a una etiqueta, o encima de ella como para
+una firma) pasan a ser guiones bajos (______) donde están, y sus casillas pasan a ser caracteres
+de casilla (&#9744;, &#9746; si están marcadas), para que pueda rellenar el formulario en
+Word;</li>
 <li>lo demás que está impreso (un logotipo, una firma, un sello) entra como imágenes.</li>
 </ul>
 <p>Compare el texto con el escaneo: el reconocimiento puede leer mal algunas letras. Una página
@@ -5226,15 +5231,24 @@ idioma y las notas lo tienen; si no, en inglés).</p>
 actualiza).</li>
 </ul>
 <p><b>Ayuda &gt; Buscar actualizaciones automáticamente</b>, marcado (el valor predeterminado),
-busca discretamente una vez al día: unos segundos después de iniciarse la aplicación, y otra vez
-cada día mientras sigue abierta. Cuando hay una versión más reciente, un aviso en la parte
+busca discretamente:</p>
+<ul>
+<li>la primera vez que abre KanzonasPDF cada día, unos segundos después de iniciarse (abrirlo
+otra vez ese día no busca);</li>
+<li>a las 8 de la mañana, hora de su computadora, si KanzonasPDF está abierto entonces (si la
+computadora está suspendida a las 8: cuando se reactiva).</li>
+</ul>
+<p>Nunca busca en otros momentos. Cuando hay una versión más reciente, un aviso en la parte
 inferior de la ventana ofrece <b>Novedades</b> (las mismas notas), <b>Actualizar ahora</b>,
 <b>Descargar</b>, <b>Omitir esta versión</b> y <b>Más tarde</b>. Cuando no hay nada más reciente,
 la barra de estado lo dice durante unos segundos ("Actualizaciones comprobadas: Tiene la versión
 más reciente").</p>
+<p>Cuando la búsqueda no puede comunicarse con GitHub (sin conexión, GitHub no respondió o se
+alcanzó el límite de GitHub para su red), un aviso en la parte inferior de la ventana lo dice,
+con <b>Reintentar</b> y <b>Cerrar</b>. Puede seguir trabajando; no vuelve a intentarlo por sí
+sola.</p>
 <p>No se descarga ni se instala nada hasta que hace clic en un botón. Desmarque la búsqueda
-automática para no contactar nunca con GitHub. Si su red bloquea GitHub, la búsqueda automática
-simplemente no encuentra nada.</p>
+automática para no contactar nunca con GitHub.</p>
 <h3 id="install-8">Ayuda &gt; Informar un problema o sugerir una idea...</h3>
 <p><b>Ayuda &gt; Informar un problema o sugerir una idea...</b> abre la página de KanzonasPDF en
 GitHub en su navegador, con formularios para informar un error o proponer una idea (se necesita
