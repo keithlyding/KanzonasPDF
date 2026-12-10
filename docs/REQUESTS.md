@@ -45,25 +45,6 @@ clutter for everyone for a feature few would use. Kept here in case more people 
   new pages from a template, Xournal++-style style and content layers): making slides is a
   presentation program's job.
 
-### Not planned: outside the app's scope (the owner, 10 Dec 2026)
-Each failed the scope test in AGENTS.md (two or more "no" answers): it would add weight and
-clutter for everyone for a feature few would use. Kept here in case more people ask for one.
-- **Laser pointer with a trail, and a pen whose strokes fade after a few seconds**, for
-  teaching: presentation software (PowerPoint). The laser pointer in presentation mode (L)
-  stays.
-- **A custom ribbon tab** ("My tools", filled with commands from a list): a customization
-  screen to build and keep working for few users.
-- **Reading modes** (Sepia, a green "eye comfort" mode, a dark gray one): Night mode covers
-  reading in the dark; each mode is another command to keep.
-- **Icons from symbol fonts** (Material Symbols, SF Symbols): the font files would add to the
-  download; Stamps and the Image tool (SVG) place symbols today.
-- **Auto-numbered captions under pictures** (Figure 1, 2..., renumbered as in Word): a word
-  processor's feature.
-- **Presentations, as an alternative to LaTeX Beamer** (a ribbon tab for templates and themes,
-  new pages from a template, Xournal++-style style and content layers): making slides is a
-  presentation program's job. "Better links between pages and areas": asked what they mean
-  beyond the Links tool (9 Dec 2026, on #179); no answer yet.
-
 Already in the app: Crop pages, Full screen, the laser pointer in presentation mode (L), SVG
 through the Image tool, Fill opacity. Fixed: the Pen staying picked (1.18.2); Arabic in headers,
 footers and watermarks (1.18.2, copied and searched as typed in 1.18.4). #182 item 9 (the Pen
