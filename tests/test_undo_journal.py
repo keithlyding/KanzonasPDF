@@ -331,6 +331,53 @@ class Journal(Quiet):
         d.get_new_xref()
         self.assertEqual(d.page_count, 4)
 
+    def test_a_form_field_brought_back_by_an_undo_isnt_drawn_again(self):
+        # (issue #185's nightly run, seed 2026120902: MuPDF marks a field whose value it set
+        # as needing a new appearance, drawn when its page is next loaded; an undo brought
+        # the field back with that mark, and loading its page after the undo drew the field
+        # again, a change that dropped every step to redo)
+        d = pymupdf.open()
+        page = d.new_page()
+        w = pymupdf.Widget()
+        w.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+        w.field_name = "f1"
+        w.rect = pymupdf.Rect(50, 50, 200, 70)
+        w.field_value = "one"
+        page.add_widget(w)
+        d.new_page()
+        doc = pymupdf.open("pdf", d.tobytes())
+        self.addCleanup(doc.close)
+        j = UJ.Journal(doc)
+
+        def state():
+            j._close()
+            try:
+                return tuple(m.pdf_undoredo_state(j.pdf))
+            finally:
+                j._open()
+
+        def set_value(text):
+            pg = doc[0]
+            m.pdf_set_text_field_value(m.pdf_first_widget(m.pdf_page_from_fz_page(pg.this)),
+                                       text)
+
+        def mark_page_2():
+            doc.xref_set_key(doc.page_xref(1), "KZTest", "true")
+        steps = []
+        for do in (lambda: set_value("two"), mark_page_2, lambda: set_value("three"),
+                   mark_page_2):
+            j.begin()
+            do()
+            steps.append(j.end())
+        self.assertEqual(state(), (4, 4))
+        for k, names in enumerate(reversed(steps)):
+            self.assertTrue(j.undo(names))
+            doc[0]                      # (its page loaded, as the status bar's scale does)
+            self.assertEqual(state(), (3 - k, 4))
+        for names in steps:
+            self.assertTrue(j.redo(names))
+        self.assertEqual(doc[0].first_widget.field_value, "three")
+
     def test_protected_file(self):
         d = self.doc()
         out = io.BytesIO()

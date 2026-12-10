@@ -185,6 +185,41 @@ def follow_layers(doc):
     doc._kz_layers = now
 
 
+FIELDS_LIMIT = 100000       # form fields looked at after an undo, at most
+
+
+def settle_fields(pdf):
+    """Clear MuPDF's in-memory 'dirty' mark on the form's fields after an undo or redo.
+    MuPDF marks a form field whose value it set as needing a new appearance, and draws one
+    the next time its page is loaded. An undo brings objects back with the mark they had
+    when the journal kept them, so loading the page after the undo drew the field again: a
+    change, which MuPDF folds into the latest step, dropping every step to redo (issue #185,
+    the nightly run's seed 2026120902). What an undo brings back is the document as it was,
+    appearance included. The mark lives only in memory: clearing it changes nothing in the
+    document. Only form fields get the mark, so the form's field tree is walked (/Fields and
+    their /Kids), not every markup: 80 ms per undo on 1,000 pages of markups otherwise."""
+    root = m.pdf_dict_get(m.pdf_trailer(pdf), m.pdf_new_name("Root"))
+    form = m.pdf_dict_get(root, m.pdf_new_name("AcroForm"))
+    kids_key = m.pdf_new_name("Kids")
+    todo = [m.pdf_dict_get(form, m.pdf_new_name("Fields"))]
+    seen, n = set(), 0
+    while todo and n < FIELDS_LIMIT:
+        arr = todo.pop()
+        for k in range(m.pdf_array_len(arr)):
+            f = m.pdf_array_get(arr, k)
+            num = m.pdf_to_num(f)
+            if num:
+                if num in seen:
+                    continue            # (a field listed twice, or a loop in the tree)
+                seen.add(num)
+            n += 1
+            if m.pdf_obj_is_dirty(f):
+                m.pdf_clean_obj(f)
+            kids = m.pdf_dict_get(f, kids_key)
+            if m.pdf_array_len(kids):
+                todo.append(kids)
+
+
 def reset_resources(doc_or_pdf):
     """Empty MuPDF's tables of the fonts, images and color spaces added to the document
     (they are made again as needed): after an undo, an entry may name an object that is
@@ -707,6 +742,13 @@ class Journal:
         doc = self.doc
         try:
             m.ll_pdf_drop_page_tree_internal(self.raw)
+        except Exception:
+            pass  # (MuPDF can't refresh this now: what it has loaded stays as it is)
+        try:
+            settle_fields(self.pdf)
+        except Exception:
+            pass  # (a page MuPDF can't read: its fields may be drawn again when it loads)
+        try:
             m.pdf_sync_open_pages(self.pdf)
         except Exception:
             pass  # (MuPDF can't refresh this now: what it has loaded stays as it is)
