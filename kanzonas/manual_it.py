@@ -2460,8 +2460,16 @@ comandi della scheda CAD la modificano (vedi <a href="#cad">Modalità CAD</a>).<
 cambiane le parole, il carattere e la dimensione con Modifica testo. Le immagini e le linee sotto
 di esso restano.</p>
 <p class="tip">Se un altro testo lo sovrappone così da vicino che anche alcune delle sue lettere
-verrebbero rimosse, KanzonasPDF chiede prima conferma. Il testo invisibile (il livello di testo
-riconosciuto di uno scanner) non viene selezionato.</p>
+verrebbero rimosse, KanzonasPDF chiede prima conferma.</p>
+<p><b>Pagine scansionate:</b> il testo riconosciuto su una scansione (OCR) si sceglie qui, anche
+nella modalità CAD, come le parole che si vedono nella scansione: il puntatore sopra di esse le
+contorna, e un clic, un riquadro o un lazo le prende. Spostate o eliminate da sole, anche le parole
+nella scansione si spostano o spariscono, come con Modifica testo
+(vedi <a href="#edittext-13">Pagine scansionate</a>). Prese insieme all'immagine della scansione (un
+riquadro attorno all'intera tavola), si spostano con essa così come sono. Il loro colore, font e
+dimensione non si cambiano qui: usa Modifica testo. Altro testo invisibile, come la copia
+ricercabile del testo di un disegno CAD, non viene selezionato: un clic lì prende le linee
+disegnate.</p>
 <h3 id="editobjects-2">Gruppi</h3>
 <p>Un gruppo di disegno che la pagina posiziona come un unico pezzo (le annotazioni appiattite e i
 timbri diventano gruppi di questo tipo, e alcuni programmi esportano un intero disegno come un solo

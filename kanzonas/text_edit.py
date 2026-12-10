@@ -284,12 +284,13 @@ def _join_spread_pieces(rows):
     return out
 
 
-def text_blocks(lines):
+def text_blocks(lines, hidden=False):
     """The page's visible text as paragraphs: [(rect, [(rect, line), ...])], lines in
     order. Lines join a paragraph when they run the same way, are about the same size and
     sit one under the other at a normal line spacing (so what Add text wrote in one go is
-    one paragraph). For Edit objects: select, move and delete text as one piece."""
-    rows = _join_spread_pieces([(r, ln) for r, ln in lines if visible(ln)])
+    one paragraph). For Edit objects: select, move and delete text as one piece. hidden:
+    the lines are invisible text to take as they are (a scan's recognized text)."""
+    rows = _join_spread_pieces([(r, ln) for r, ln in lines if hidden or visible(ln)])
     rows.sort(key=lambda h: (round(h[1]["dir"][0], 2), round(h[1]["dir"][1], 2),
                              _baseline(h[1]), _along(h[0], h[1])[0]))
     blocks = []

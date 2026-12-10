@@ -13666,3 +13666,6 @@ msgstr "所有命令"
 
 msgid "{n} found"
 msgstr "找到 {n} 处"
+
+msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
+msgstr "扫描件上识别出的文本在此保持原样：请用“编辑文本”修改其文字（双击这些文字）。"
