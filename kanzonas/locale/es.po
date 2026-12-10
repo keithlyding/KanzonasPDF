@@ -1779,7 +1779,7 @@ msgid "Add link"
 msgstr "Agregar vínculo"
 
 #: link_dialog.py:53
-msgid "Web address or e-mail"
+msgid "Web address or email"
 msgstr "Dirección web o correo electrónico"
 
 #: link_dialog.py:56
@@ -12360,7 +12360,7 @@ msgstr "Permitir de nuevo mover y cambiar todas las marcas bloqueadas"
 msgid "Add a header and footer, page numbers or Bates numbers to the pages"
 msgstr "Añadir a las páginas un encabezado y pie de página, números de página o números Bates"
 
-msgid "Find words or patterns (phone numbers, e-mail addresses...) and mark them for redaction"
+msgid "Find words or patterns (phone numbers, email addresses...) and mark them for redaction"
 msgstr "Buscar palabras o patrones (números de teléfono, direcciones de correo...) y marcarlos para censurar"
 
 msgid "Black out for good what every redaction mark covers"
