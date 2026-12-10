@@ -30,6 +30,10 @@ ACCURACY_LABELS = {"auto": tr("Auto (fast, redo sharper if needed)"),
                    "high": tr("High (400 dpi, checks every orientation: small print, poor "
                               "scans)")}
 
+# how much surer (the recognizer's confidence, 0..1) a line must read turned upside down to be
+# taken as upside down on a page that reads the right way up (see _watch_turns)
+_TURN_MARGIN = 0.1
+
 ENGINE_IDLE_S = 120     # the engine (~45 MB) is let go this long after the last OCR job
 
 _engine = None
@@ -128,7 +132,25 @@ def _watch_turns(engine):
     def classify_turns(img_list):
         out = classify(img_list)
         least = getattr(classify, "cls_thresh", 0.9)
-        engine.kz_flips = ["180" in str(label) and float(conf) > least for label, conf in out[1]]
+        flips = ["180" in str(label) and float(conf) > least for label, conf in out[1]]
+        engine.kz_flips = flips
+        read = getattr(engine, "text_recognizer", None)
+        turned = [i for i, f in enumerate(flips) if f]
+        if turned and read is not None and len(turned) * 2 < len(flips):
+            # on a picture read mostly the right way up, a line it turned is read both ways
+            # and stays upright unless turned reads clearly better: the classifier alone
+            # takes a short word that still looks like letters upside down ("pump" for
+            # "dwnd") for one, and the recognizer then reads both about as surely; a line
+            # really upside down reads as nonsense the wrong way. (A picture mostly upside
+            # down is read turned whole: read_page.)
+            try:
+                both, _t = read([img_list[i] for i in turned] + [out[0][i] for i in turned])
+                for j, i in enumerate(turned):
+                    if float(both[len(turned) + j][1]) < float(both[j][1]) + _TURN_MARGIN:
+                        out[0][i] = img_list[i]
+                        flips[i] = False
+            except Exception:
+                pass    # (the classifier's word stands)
         return out
     engine.get_crop_img_list = crop_list
     engine.text_cls = classify_turns
@@ -237,24 +259,80 @@ def _starts(length):
     return starts
 
 
-# Helvetica's letter widths (thousandths of the type size, Adobe's AFM for the standard PDF
-# font), ASCII space to tilde: how wide each letter is next to the others, to tell where the
-# gaps seen between words fall in the text. (A table, not PyMuPDF: tiles are read on worker
-# threads.)
+# The standard PDF fonts' letters, Helvetica, Times and Courier (thousandths of the type size),
+# ASCII space to tilde: their widths, and the blank on their left and right (side bearings),
+# to tell where the gaps seen between words fall in the text and how wide a gap two letters
+# leave without a space ("1:" leaves a wide one). A line is matched with the one whose
+# proportions fit it best (Courier's letters are all as wide). (Tables, not PyMuPDF: tiles
+# are read on worker threads.)
 _HELV = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
          556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
          1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
          667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
          333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
          556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584]
+_HELV_LEFT = [0, 124, 52, 14, 33, 29, 52, 48, 73, 38, 40, 50, 87, 46, 87, -8, 43, 102, 34, 32,
+              28, 35, 43, 46, 37, 38, 110, 110, 45, 50, 50, 77, 34, 17, 79, 48, 89, 90, 90,
+              44, 83, 100, 17, 79, 80, 75, 76, 38, 91, 38, 93, 48, 21, 85, 30, 22, 22, 13,
+              28, 64, -8, 23, 44, -22, 22, 42, 54, 31, 26, 40, 18, 35, 70, 66, -18, 58, 68,
+              70, 70, 36, 54, 26, 69, 34, 14, 65, 10, 6, 17, 20, 31, 43, 100, 29, 75]
+_HELV_RIGHT = [0, 70, 50, 14, 31, 30, 30, 49, 42, 77, 46, 50, 86, 49, 87, -6, 49, 209, 45, 50,
+               36, 43, 43, 36, 43, 47, 64, 63, 50, 50, 45, 47, 64, 14, 44, 45, 55, 54, 32, 69,
+               78, 84, 74, 9, 23, 72, 76, 36, 50, 36, 43, 46, 18, 77, 22, 15, 18, 6, 28, 28,
+               -6, 69, 44, -22, 102, 21, 33, 23, 61, 43, 20, 75, 70, 72, 69, -2, 70, 71, 69,
+               46, 33, 61, 12, 41, 24, 74, 14, 14, 27, 22, 43, 58, 100, 72, 76]
 
-
-_NUMBER = set("0123456789.,")
+_TIRO = [250, 333, 408, 500, 500, 833, 778, 180, 333, 333, 500, 564, 250, 333, 250, 278, 500,
+        500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444, 921,
+        722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722, 556,
+        722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500, 333,
+        444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500, 500,
+        500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541]
+_TIRO_LEFT = [0, 130, 77, 5, 44, 61, 42, 48, 48, 29, 69, 30, 56, 39, 70, -9, 24, 111, 30, 43,
+             12, 32, 34, 20, 56, 30, 81, 80, 76, 30, 76, 68, 116, 15, 17, 28, 16,
+             12, 12, 32, 19, 18, 10, 34, 12, 12, 12, 34, 16, 34, 17, 42, 17, 14,
+             16, 5, 10, 22, 9, 88, -9, 34, 25, 2, 19, 37, 3, 25, 27, 25, 20, 28, 9,
+             16, -70, 7, 19, 16, 16, 29, 5, 24, 5, 51, 13, 9, 19, 21, 17, 14, 27,
+             100, 67, 130, 42]
+_TIRO_RIGHT = [0, 95, 77, 4, 43, 61, 28, 47, 29, 48, 68, 30, 55, 48, 69, -9, 24, 106, 25, 69,
+              28, 62, 32, 51, 55, 41, 86, 59, 76, 30, 76, 30, 112, 16, 74, 34, 37,
+              14, 10, 13, 20, 18, 19, -1, 13, 26, 15, 34, 14, 21, 8, 65, 18, 17,
+              25, 12, 18, 19, 14, 34, -9, 88, 25, 1, 91, 2, 32, 32, 9, 20, -50,
+              30, 13, 25, 84, -5, 21, 3, 15, 30, 30, 12, -2, 41, -1, 21, 23, 28,
+              21, 25, 26, 130, 67, 100, 40]
+_COUR = [600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+_COUR_LEFT = [0, 235, 140, 87, 108, 84, 100, 230, 289, 142, 108, 67, 130, 67, 221, 108, 108,
+             108, 79, 91, 100, 91, 131, 100, 108, 131, 221, 134, 60, 46, 66, 129,
+             100, 4, 38, 58, 38, 38, 38, 58, 48, 108, 79, 38, 58, 6, 17, 46, 38,
+             46, 38, 87, 67, 35, 4, 15, 35, 46, 98, 275, 108, 150, 108, -17, 150,
+             67, 17, 79, 58, 58, 100, 58, 38, 87, 142, 58, 87, 6, 48, 67, 17, 58,
+             79, 98, 38, 38, 25, 25, 46, 46, 110, 192, 275, 192, 87]
+_COUR_RIGHT = [0, 234, 140, 86, 107, 85, 116, 230, 136, 283, 107, 66, 251, 66, 220, 107, 107,
+              107, 116, 96, 116, 95, 84, 116, 107, 84, 220, 244, 72, 45, 66, 107,
+              116, 3, 53, 60, 74, 74, 74, 32, 44, 107, 11, 22, 53, 1, 32, 45, 95,
+              45, 5, 86, 66, 34, 3, 14, 34, 45, 97, 149, 107, 274, 107, -18, 274,
+              53, 53, 59, 11, 74, 53, 32, 43, 86, 134, 53, 86, 1, 54, 66, 53, 11,
+              53, 97, 95, 53, 24, 24, 45, 45, 105, 191, 274, 191, 86]
+# (name: widths, left and right bearings, a space's width)
+_MODELS = (("helv", _HELV, _HELV_LEFT, _HELV_RIGHT), ("tiro", _TIRO, _TIRO_LEFT, _TIRO_RIGHT),
+           ("cour", _COUR, _COUR_LEFT, _COUR_RIGHT))
 
 
 def _width(c):
     o = ord(c)
     return _HELV[o - 32] if 32 <= o <= 126 else 556
+
+
+def _metrics(c, widths, left, right):
+    o = ord(c)
+    if 32 <= o <= 126:
+        return widths[o - 32], left[o - 32], right[o - 32]
+    return widths[16], 40, 40                  # (another letter: as wide as a digit)
 
 
 def _spaced(gray, box, text):
@@ -264,8 +342,8 @@ def _spaced(gray, box, text):
     only). Spaces it read are kept; a line it spaced as the picture shows is left alone."""
     import numpy as np
     (ax, ay), (bx, by) = box[0], box[1]                  # top edge, in reading order
-    if bx - ax <= 0 or abs(by - ay) > 0.1 * (bx - ax):
-        return text                    # (only lines running level, left to right)
+    if abs(by - ay) > 0.1 * abs(bx - ax) or bx == ax:
+        return text                    # (only lines running level: across or upside down)
     words = text.split()
     if not words or not any(c.isalnum() for c in text):
         return text
@@ -276,6 +354,8 @@ def _spaced(gray, box, text):
     if tall < 6 or right - left < 2 * tall:
         return text
     g = gray[top:bottom, left:right]
+    if bx < ax:
+        g = g[::-1, ::-1]                      # (upside down: turned to read)
     paper, dark = float(np.percentile(g, 90)), float(np.percentile(g, 2))
     if paper - dark < 40:
         return text
@@ -296,54 +376,76 @@ def _spaced(gray, box, text):
             start = None
     if not runs:
         return text
-    # a word gap: well wider than the gaps between letters, and a fair part of the letters'
-    # height (a space is about a quarter of an em; capitals are 0.7 em tall, a line with
-    # ascenders and descenders 0.9)
+    # gaps that may be between words: well wider than the gaps between letters, and a fair
+    # part of the letters' height (a space is about a quarter of an em; capitals are 0.7 em
+    # tall, a line with ascenders and descenders 0.9)
     letter_gap = float(np.median([b - a for a, b in runs]))
     gaps = [(a, b) for a, b in runs if b - a >= max(0.2 * tall, 2.5 * letter_gap)]
     if len(gaps) <= len(words) - 1:
         return text
-    # the words in the picture: ink between those gaps; the letters shared out among them by
-    # their widths (the gaps themselves left out of both)
     edges = [0] + [x for gap in gaps for x in gap] + [len(cols)]
-    pieces = [edges[i + 1] - edges[i] for i in range(0, len(edges), 2)]
+    pieces = np.array([edges[i + 1] - edges[i] for i in range(0, len(edges), 2)], float)
     letters = "".join(words)
     n = len(letters)
     if n < len(pieces):
         return text
-    # each piece of ink gets a run of letters as wide as it is, all fitted at once (a
-    # running total would carry one word's error into the next: fonts aren't Helvetica)
-    at = np.concatenate([[0], np.cumsum([_width(c) for c in letters])]).astype(float)
-    at *= sum(pieces) / at[-1]
-    run = at[None, :] - at[:, None]           # run[a, b]: letters a..b-1 drawn this wide
-    ok = np.triu(np.ones((n + 1, n + 1), bool), 1)
-    cost = np.full(n + 1, np.inf)
-    cost[0] = 0.0
-    back = []
-    for piece in pieces:
-        step = np.where(ok, cost[:, None] + (run - piece) ** 2, np.inf)
-        back.append(np.argmin(step, axis=0))
-        cost = step[back[-1], np.arange(n + 1)]
-    found, b = {}, n                           # letters before each gap: the gap's width
-    for j in range(len(pieces) - 1, 0, -1):
-        b = int(back[j][b])
-        found[b] = gaps[j - 1][1] - gaps[j - 1][0]
-    read, n = set(), 0
+    read, k = set(), 0
     for w in words[:-1]:                       # the spaces it read
-        n += len(w)
-        read.add(n)
-    # how wide a space is here: the gaps where it read one too, or else most of the gaps; a
-    # narrower gap is inside a word ("120" in Helvetica: the 1 stands well clear of the 2)
-    seen = [w for k, w in found.items() if k in read] or \
-        (list(found.values()) if len(found) > 2 else [])
-    least = 0.7 * float(np.median(seen)) if seen else 0
-    if not seen:
-        # nothing to tell a space's width by: a number isn't split ("$1350.00", the gap
-        # after a 1 is almost a space's)
-        found = {k: w for k, w in found.items()
-                 if not (letters[k - 1] in _NUMBER and letters[k] in _NUMBER)}
-    cuts = read | {k for k, w in found.items() if w >= least}
-    return " ".join(letters[a:b] for a, b in zip([0] + sorted(cuts), sorted(cuts) + [None]))
+        k += len(w)
+        read.add(k)
+    ok = np.triu(np.ones((n + 1, n + 1), bool), 1)
+    # not starting a piece where it read a space costs a little: a near tie goes its way
+    off = np.array([0.0 if a in read else 1.0 for a in range(n + 1)])
+
+    def fit(units, scale, nudge):
+        """Each piece of ink gets a run of letters as wide as it is, all fitted at once (a
+        running total would carry one word's error into the next): (the letters before
+        each gap, in order; how far off the fit is)."""
+        run = units * scale
+        cost = np.full(n + 1, np.inf)
+        cost[0] = 0.0
+        back = []
+        for j, piece in enumerate(pieces):
+            step = np.where(ok, cost[:, None] + (run - piece) ** 2 +
+                            (nudge * off[:, None] if j else 0.0), np.inf)
+            back.append(np.argmin(step, axis=0))
+            cost = step[back[-1], np.arange(n + 1)]
+        cuts, b = [], n
+        for j in range(len(pieces) - 1, 0, -1):
+            b = int(back[j][b])
+            cuts.append(b)
+        return cuts[::-1], float(cost[n])
+
+    best = None
+    for _name, widths, left, right in _MODELS:
+        adv, lsb, rsb = (np.array(v, float) for v in
+                         zip(*(_metrics(c, widths, left, right) for c in letters)))
+        at = np.concatenate([[0], np.cumsum(adv)])
+        # units[a, b]: how wide the ink of letters a..b-1 is (thousandths of the type size)
+        units = at[None, :] - at[:, None] - np.concatenate([lsb, [0]])[:, None] - \
+            np.concatenate([[0], rsb])[None, :]
+        scale = pieces.sum() / max(1.0, units[0, n])
+        for _again in range(2):                # (the scale again from the letters' runs)
+            cuts, cost = fit(units, scale, (0.3 * float(adv.mean()) * scale) ** 2)
+            bounds = [0] + cuts + [n]
+            drawn = sum(units[bounds[i], bounds[i + 1]] for i in range(len(pieces)))
+            scale = pieces.sum() / max(1.0, drawn)       # pixels per thousandth of the size
+        # (Helvetica's proportions unless another font's fit better by more than chance:
+        # on a short line a wrong one can fit about as well)
+        if best is None or cost < 0.85 * best[0]:
+            best = (cost, cuts, scale, lsb, rsb, widths[0])
+    _cost, cuts, scale, lsb, rsb, space = best
+    # a gap is a space when it's clearly wider than the two letters leave without one (their
+    # side bearings) and half a space more; on a line it spaced, also nearly as wide as the
+    # narrowest space it read
+    spaced = [b - a for (a, b), k in zip(gaps, cuts) if k in read]
+    least = 0.8 * min(spaced) if spaced else 0
+    out = set(read)
+    for (a, b), k in zip(gaps, cuts):
+        if 0 < k < n and b - a >= max(least, (rsb[k - 1] + lsb[k] + 0.5 * space) * scale):
+            out.add(k)
+    out = sorted(out)
+    return " ".join(letters[a:b] for a, b in zip([0] + out, out + [None]))
 
 
 def _read_tile(tile, tx, ty, x0, y0, xs, ys):
