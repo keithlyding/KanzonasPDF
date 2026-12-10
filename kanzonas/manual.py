@@ -53,18 +53,18 @@ pages from file offers <b>Make the pictures searchable (recognize text, OCR)</b>
 from images does (the same choice, remembered): the pages made from pictures get their text
 recognized once they're in.</p>
 <h3 id="start-2">Save</h3>
-<p class="shortcut">Ctrl+S; Save As: Ctrl+Shift+S</p>
+<p class="shortcut">Ctrl+S</p>
 <p class="where">File &gt; Save; File &gt; Save As...</p>
-<p>Save is grayed out while there's nothing to save (no changes since the last save). For an
+<p><b>Save As...</b> (Ctrl+Shift+S) saves under another name or in another folder. Save is grayed out while there's nothing to save (no changes since the last save). For an
 archival copy, see <b>Save as PDF/A</b> in <a href="#document">Document tools</a>.</p>
 <p>A file that's open in a tab is never written over: Save As, Save as PDF/A, Extract pages,
 Combine files, the copies saved by Compress, Timestamp and digital signing, and a saved
 attachment say the file is open and write nothing. Close its tab first, or save under another
 name. (Save As with the document's own name just saves it.)</p>
 <h3 id="start-undo">Undo and redo</h3>
-<p class="shortcut">Ctrl+Z; Redo: Ctrl+Y or Ctrl+Shift+Z</p>
+<p class="shortcut">Ctrl+Z</p>
 <p class="where">Edit &gt; Undo; Edit &gt; Redo; the arrows left of the ribbon tabs</p>
-<p>What was selected stays selected through an undo or redo (unless the step took it away). Up
+<p><b>Redo</b> is Ctrl+Y or Ctrl+Shift+Z. What was selected stays selected through an undo or redo (unless the step took it away). Up
 to 100 steps are kept. Each step keeps only what the edit changed, so undo and redo are quick
 and all 100 steps fit even on very large PDFs. The history still stays within a memory budget
 (256 MB per document, 512 MB for all open documents together; the oldest steps go first).</p>
@@ -139,9 +139,8 @@ it.</p>
 <p class="tip">A message on the bottom bar too long for the room left of the page controls ends
 in "...": hover over it to read all of it.</p>
 <h3 id="start-3">Panels</h3>
-<p class="shortcut">Pages F4, Bookmarks F9, Properties F6, Tool chest F8, Markups list F7, Split
-view F10</p>
 <p class="where">View menu; the panel strip on the left edge</p>
+<p>Keys: F4 Pages, F9 Bookmarks, F6 Properties, F8 Tool chest, F7 Markups list, F10 Split view.</p>
 <p>Pages, Bookmarks, Layers, Objects and Sets start on the left, Properties and the Tool chest on
 the right, the Markups list at the bottom. <b>View &gt; Layers panel</b>, <b>Objects panel</b>
 and <b>Sets panel</b> open and close the other three (View &gt; Keyboard shortcuts... can give
@@ -379,10 +378,9 @@ from any folder but stores settings on the computer like the installed version.<
 <p class="intro">Turn pages, jump and come back, zoom and pan, follow and make links, find and
 replace text, and see two places at once.</p>
 <h3 id="navigate-0">Next / previous page</h3>
-<p class="shortcut">Right / Left arrow or Page Down / Page Up; first and last page: Home / End;
-Go to page: Ctrl+G</p>
 <p class="where">View &gt; Go to; the &#9664; &#9654; buttons beside the page number on the bottom
 bar</p>
+<ul><li>Next or previous page: Right or Left arrow, Page Down or Page Up.</li><li>First or last page: Home or End.</li><li>Go to page: Ctrl+G.</li></ul>
 <p>Type a page number in the page box and press Enter to go there. <b>View &gt; Go to &gt; Go to
 page...</b> (Ctrl+G) puts the cursor in the page box, ready for a number. With the classic
 toolbars, the buttons and the page box are in the toolbar.</p>
@@ -419,10 +417,10 @@ is view-only too.</p>
 <p class="tip">Holding the wheel down and dragging still moves the page: only a click with the
 middle button opens the link.</p>
 <h3 id="navigate-3">Zoom in / Zoom out</h3>
-<p class="shortcut">Ctrl+Plus / Ctrl+Minus or Ctrl+mouse wheel; Fit width: Ctrl+2; Fit page:
-Ctrl+0; Actual size: Ctrl+1</p>
+<p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
 <p class="where">View menu; Home tab &gt; Zoom; the zoom slider and zoom box on the bottom
 bar</p>
+<p>Ctrl+mouse wheel zooms too. <b>Fit width</b> is Ctrl+2, <b>Fit page</b> Ctrl+0 and <b>Actual size</b> Ctrl+1.</p>
 <p>In the zoom box, type a percent from 10% to 6400%: 25.5 and 25,5 both work, and so does 1,000
 for 1000%. A zoom that isn't a whole percent shows one decimal.</p>
 <p>With the mouse wheel the page follows at once, a little blurred, and is drawn sharp as soon
@@ -441,7 +439,7 @@ must stay within the largest size a window can draw.</p>
 (Back comes back). See <a href="#pages">Pages</a> for moving, adding and deleting pages
 there.</p>
 <h3 id="navigate-5">Links in the PDF</h3>
-<p class="shortcut">Ctrl+click a link; with the Hand tool, a plain click</p>
+
 <p>Point at a link to see where it goes. With the <b>Hand</b> tool, click it (the pointer becomes
 a hand). With any other tool, in every mouse mode, <b>Ctrl+click</b> it (holding Ctrl over a link
 shows a hand and where it goes).</p>
@@ -450,8 +448,7 @@ then opens in your browser or e-mail program (tick <b>Don't ask again</b> to ski
 from then on).</li><li>A link to another PDF opens it in a new tab; one to a named spot in it
 opens it at that spot.</li><li>A link to another kind of file asks before opening it. Only common
 documents, pictures, media and drawings are opened: links that would start a program, a script
-or a file with macros are refused.</li><li>A link to a file on another computer (a network
-share) asks first, because opening it sends your Windows sign-in to that computer.</li></ul>
+or a file with macros are refused.</li><li>A link to a file on another computer (a network share) asks first; on Windows, opening it sends your Windows sign-in to that computer.</li></ul>
 <p>Links written by AutoCAD and other CAD programs when plotting a sheet set work this way,
 including links to files whose names have spaces.</p>
 <p><b>When the linked file isn't where the link says</b> (an index made on another person's
@@ -506,19 +503,17 @@ changing, with <b>Delete link</b>.</p>
 <p class="tip">For a whole drawing set, <b>Pages &gt; Link sheet callouts...</b> makes the links
 for you from the sheet numbers.</p>
 <h3 id="navigate-10">Pan</h3>
-<p class="shortcut">Hand tool: H; hold Space and drag; hold the mouse wheel down and drag;
-sideways: Shift+wheel or Shift+Left / Shift+Right</p>
+<p class="shortcut">H</p>
 <p class="where">Tools &gt; Hand; the scroll bars</p>
-<p>Holding the wheel down or holding Space works with any tool: the pointer is a hand while
+<p>Pick the Hand tool and drag the page, or use the scroll bars. With any tool, <b>hold Space and drag</b> or <b>hold the mouse wheel down and drag</b>: the pointer is a hand while
 Space is held, and letting go of Space gives the tool back (a space typed in a text box or a
-field stays a space). <b>Shift+wheel</b> always scrolls left and right, in every mouse mode, and
-also where one wheel step would otherwise turn the page. KanzonasPDF starts with the Hand tool in
+field stays a space). <b>Shift+wheel</b> (or Shift+Left and Shift+Right) always scrolls left and right, in every mouse mode, and also where one wheel step would otherwise turn the page. KanzonasPDF starts with the Hand tool in
 the Hand mouse mode.</p>
 <p class="tip">Over a dropdown or a number box with up and down arrows, in a window, a panel or
 the ribbon, the wheel scrolls what it's in and leaves its value alone: click it, or use the arrow
 keys or its arrows, to change it.</p>
 <h3 id="navigate-11">Mouse mode</h3>
-<p class="shortcut">CAD mode on and off: F11</p>
+<p class="shortcut">F11</p>
 <p class="where">Home tab &gt; Mouse (Select, Hand and CAD); the View menu; Preferences &gt;
 Mouse</p>
 <p>Three ways to work, each with its own options (see <a href="#preferences">Preferences</a>).
@@ -554,10 +549,9 @@ window, the wheel scrolls normally. Turn it off for smooth scrolling. Each mouse
 its own setting; in CAD mode the wheel zooms instead.</p>
 <p class="tip">Hold <b>Shift</b> to scroll left and right instead of turning the page.</p>
 <h3 id="navigate-14">Find text</h3>
-<p class="shortcut">Ctrl+F; Find next: Enter or F3; Find previous: Shift+Enter or Shift+F3</p>
+<p class="shortcut">Ctrl+F</p>
 <p class="where">Edit &gt; Find; the Find box right of the ribbon tabs</p>
-<ol><li>Press Ctrl+F.</li><li>Type what to find.</li><li>Press Enter for each next match, or use
-the up and down arrows beside the box.</li></ol>
+<ol><li>Press Ctrl+F.</li><li>Type what to find.</li><li>Press Enter (or F3, <b>Find next</b>) for the next match and Shift+Enter (or Shift+F3, <b>Find previous</b>) for the previous one, or use the up and down arrows beside the box.</li></ol>
 <p>The count beside the box shows which match you're on and how many there are ("3 of 120"; "No
 matches" when there are none). A word split by a hyphen at a line's end counts as one match.</p>
 <p>The search starts at the page you're on and shows the first match as soon as it finds it. On

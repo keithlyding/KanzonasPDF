@@ -49,9 +49,9 @@ file ci sono immagini, Inserisci pagine da file offre <b>Rendi le immagini ricer
 (riconoscimento del testo, OCR)</b>, come Crea PDF da immagini (la stessa scelta, ricordata):
 sulle pagine create dalle immagini il testo viene riconosciuto una volta inserite.</p>
 <h3 id="start-2">Salva</h3>
-<p class="shortcut">Ctrl+S; Salva con nome: Ctrl+Shift+S</p>
+<p class="shortcut">Ctrl+S</p>
 <p class="where">File &gt; Salva; File &gt; Salva con nome...</p>
-<p>Salva è in grigio quando non c'è niente da salvare (nessuna modifica dall'ultimo salvataggio).
+<p><b>Salva con nome...</b> (Ctrl+Shift+S) salva con un altro nome o in un'altra cartella. Salva è in grigio quando non c'è niente da salvare (nessuna modifica dall'ultimo salvataggio).
 Per una copia d'archivio, vedi <b>Salva come PDF/A</b> in <a href="#document">Strumenti per i
 documenti</a>.</p>
 <p>Un file aperto in una scheda non viene mai sovrascritto: Salva con nome, Salva come PDF/A,
@@ -59,10 +59,10 @@ Estrai pagine, Combina file, le copie salvate da Comprimi, Marca temporale e fir
 allegato salvato avvisano che il file è aperto e non scrivono nulla. Chiudi prima la sua scheda o
 salva con un altro nome. (Salva con nome con il nome del documento stesso lo salva e basta.)</p>
 <h3 id="start-undo">Annulla e ripeti</h3>
-<p class="shortcut">Ctrl+Z; Ripeti: Ctrl+Y o Ctrl+Shift+Z</p>
+<p class="shortcut">Ctrl+Z</p>
 <p class="where">Modifica &gt; Annulla; Modifica &gt; Ripeti; le frecce a sinistra delle schede
 della barra multifunzione</p>
-<p>Ciò che era selezionato resta selezionato dopo Annulla o Ripeti (a meno che il passo non lo
+<p><b>Ripeti</b> è Ctrl+Y o Ctrl+Shift+Z. Ciò che era selezionato resta selezionato dopo Annulla o Ripeti (a meno che il passo non lo
 tolga). Vengono conservati fino a 100 passaggi. Ogni passaggio conserva solo ciò che la modifica
 ha cambiato, quindi annullare e ripetere è rapido e tutti i 100 passaggi entrano anche in PDF
 molto grandi. La cronologia resta comunque entro un limite di memoria (256 MB per documento, 512 MB
@@ -145,9 +145,8 @@ ciò che hai disegnato resta selezionato, così Proprietà lo modifica.</p>
 <p class="tip">Un messaggio della barra inferiore troppo lungo per lo spazio a sinistra dei
 controlli di pagina termina con "...": passaci sopra con il mouse per leggerlo per intero.</p>
 <h3 id="start-3">Pannelli</h3>
-<p class="shortcut">Pagine F4, Segnalibri F9, Proprietà F6, Cassetta degli attrezzi F8, Elenco
-annotazioni F7, Vista divisa F10</p>
 <p class="where">Menu Visualizza; la barra dei pannelli sul bordo sinistro</p>
+<p>Tasti: F4 Pagine, F9 Segnalibri, F6 Proprietà, F8 Cassetta degli attrezzi, F7 Elenco annotazioni, F10 Vista divisa.</p>
 <p>Pagine, Segnalibri, Livelli, Oggetti e Raccolte partono a sinistra, Proprietà e la Cassetta
 degli attrezzi a destra, l'Elenco annotazioni in basso. <b>Visualizza &gt; Pannello Livelli</b>,
 <b>Pannello Oggetti</b> e <b>Pannello Raccolte</b> aprono e chiudono gli altri tre (Visualizza
@@ -400,10 +399,9 @@ da qualsiasi cartella ma salva le impostazioni sul computer come la versione ins
 <p class="intro">Girare le pagine, saltare e tornare indietro, ingrandire e spostare la vista,
 seguire e creare collegamenti, trovare e sostituire testo, e vedere due punti insieme.</p>
 <h3 id="navigate-0">Pagina successiva / precedente</h3>
-<p class="shortcut">Freccia destra / sinistra o Page Down / Page Up; prima e ultima pagina:
-Home / End; Vai a pagina: Ctrl+G</p>
 <p class="where">Visualizza &gt; Vai a; i pulsanti &#9664; &#9654; accanto al numero di pagina
 nella barra inferiore</p>
+<ul><li>Pagina successiva o precedente: freccia destra o sinistra, Page Down o Page Up.</li><li>Prima o ultima pagina: Home o End.</li><li>Vai a pagina: Ctrl+G.</li></ul>
 <p>Digita un numero di pagina nella casella della pagina e premi Invio per andarci.
 <b>Visualizza &gt; Vai a &gt; Vai a pagina...</b> (Ctrl+G) mette il cursore nella casella della
 pagina, pronta per un numero. Con le barre degli strumenti classiche, i pulsanti e la casella
@@ -445,10 +443,10 @@ lettura.</p>
 <p class="tip">Tenere premuta la rotellina e trascinare continua a spostare la pagina: solo un
 clic con il tasto centrale apre il collegamento.</p>
 <h3 id="navigate-3">Ingrandisci / Riduci</h3>
-<p class="shortcut">Ctrl+Più / Ctrl+Meno o Ctrl+rotellina del mouse; Adatta alla larghezza:
-Ctrl+2; Adatta alla pagina: Ctrl+0; Dimensioni reali: Ctrl+1</p>
+<p class="shortcut">Ctrl+Più / Ctrl+Meno</p>
 <p class="where">Menu Visualizza; scheda Home &gt; Zoom; il cursore e la casella dello zoom
 nella barra inferiore</p>
+<p>Anche Ctrl+rotellina del mouse esegue lo zoom. <b>Adatta alla larghezza</b> è Ctrl+2, <b>Adatta alla pagina</b> Ctrl+0 e <b>Dimensioni reali</b> Ctrl+1.</p>
 <p>Nella casella dello zoom, digita una percentuale dal 10% al 6400%: 25.5 e 25,5 funzionano
 entrambi, e anche 1,000 vale 1000%. Uno zoom non intero viene mostrato con un decimale.</p>
 <p>Con la rotellina del mouse la pagina segue subito, un po' sfocata, e torna nitida appena la
@@ -471,7 +469,7 @@ barra dei pannelli</p>
 andare a quella pagina (Indietro ti riporta indietro). Vedi <a href="#pages">Pagine</a> per
 spostare, aggiungere ed eliminare pagine da lì.</p>
 <h3 id="navigate-5">Collegamenti nel PDF</h3>
-<p class="shortcut">Ctrl+clic su un collegamento; con lo strumento Mano, un clic semplice</p>
+
 <p>Punta un collegamento per vedere dove porta. Con lo strumento <b>Mano</b>, fai clic su di esso
 (il puntatore diventa una mano). Con qualsiasi altro strumento, in ogni modalità del mouse, fai
 <b>Ctrl+clic</b> su di esso (tenendo premuto Ctrl sopra un collegamento compaiono una mano e la
@@ -483,8 +481,7 @@ altro PDF lo apre in una nuova scheda; uno a un punto con nome nell'altro file l
 punto.</li><li>Un collegamento a un altro tipo di file chiede conferma prima di aprirlo. Si aprono
 solo documenti, immagini, file multimediali e disegni comuni: i collegamenti che avvierebbero un
 programma, uno script o un file con macro vengono rifiutati.</li><li>Un collegamento a un file su
-un altro computer (una condivisione di rete) chiede prima conferma, perché aprirlo invia a quel
-computer le tue credenziali di accesso a Windows.</li></ul>
+un altro computer (una condivisione di rete) chiede prima conferma; su Windows, aprirlo invia a quel computer le tue credenziali di accesso a Windows.</li></ul>
 <p>I collegamenti scritti da AutoCAD e da altri programmi CAD quando stampano un gruppo di tavole
 funzionano così, compresi i collegamenti a file con spazi nel nome.</p>
 <p><b>Quando il file collegato non è dove dice il collegamento</b> (un indice creato sul computer
@@ -550,21 +547,19 @@ annulla ognuna di queste operazioni.</p>
 <p class="tip">Per un'intera serie di disegni, <b>Pagine &gt; Collega i richiami alle
 tavole...</b> crea i collegamenti per te a partire dai numeri delle tavole.</p>
 <h3 id="navigate-10">Panoramica</h3>
-<p class="shortcut">Strumento Mano: H; tieni premuta la barra spaziatrice e trascina; tieni premuta
-la rotellina del mouse e trascina; in orizzontale: Shift+rotellina o Shift+Left /
-Shift+Right</p>
+<p class="shortcut">H</p>
 <p class="where">Strumenti &gt; Mano; le barre di scorrimento</p>
-<p>Tenere premuta la rotellina o la barra spaziatrice funziona con qualsiasi strumento: il
+<p>Scegli lo strumento Mano e trascina la pagina, oppure usa le barre di scorrimento. Con qualsiasi strumento, <b>tieni premuta la barra spaziatrice e trascina</b> oppure <b>tieni premuta la rotellina del mouse e trascina</b>: il
 puntatore è una mano mentre tieni premuta la barra spaziatrice, e rilasciandola torna lo
 strumento (uno spazio scritto in una casella di testo o in un campo resta uno spazio).
-<b>Shift+rotellina</b> scorre sempre a sinistra e a destra, in ogni modalità del mouse, anche
+<b>Shift+rotellina</b> (o Shift+Left e Shift+Right) scorre sempre a sinistra e a destra, in ogni modalità del mouse, anche
 dove uno scatto della rotellina altrimenti girerebbe pagina. KanzonasPDF parte con lo strumento
 Mano nella modalità del mouse Mano.</p>
 <p class="tip">Sopra un elenco a discesa o una casella numerica con le frecce su e giù, in una
 finestra, un pannello o la barra multifunzione, la rotellina scorre ciò che li contiene e ne
 lascia stare il valore: fai clic, oppure usa i tasti freccia o le sue frecce, per cambiarlo.</p>
 <h3 id="navigate-11">Modalità del mouse</h3>
-<p class="shortcut">Attivare e disattivare la modalità CAD: F11</p>
+<p class="shortcut">F11</p>
 <p class="where">Scheda Home &gt; Mouse (Seleziona, Mano e CAD); il menu Visualizza; Preferenze
 &gt; Mouse</p>
 <p>Tre modi di lavorare, ognuno con le sue opzioni (vedi <a href="#preferences">Preferenze</a>). La scelta viene ricordata.</p>
@@ -606,12 +601,10 @@ esegue invece lo zoom.</p>
 <p class="tip">Tieni premuto <b>Shift</b> per scorrere a sinistra e a destra invece di girare
 pagina.</p>
 <h3 id="navigate-14">Trova testo</h3>
-<p class="shortcut">Ctrl+F; Trova successivo: Invio o F3; Trova precedente: Shift+Invio o
-Shift+F3</p>
+<p class="shortcut">Ctrl+F</p>
 <p class="where">Modifica &gt; Trova; la casella Trova a destra delle schede della barra
 multifunzione</p>
-<ol><li>Premi Ctrl+F.</li><li>Digita cosa cercare.</li><li>Premi Invio per ogni corrispondenza
-successiva, oppure usa le frecce su e giù accanto alla casella.</li></ol>
+<ol><li>Premi Ctrl+F.</li><li>Digita cosa cercare.</li><li>Premi Invio (o F3, <b>Trova successivo</b>) per la corrispondenza successiva e Shift+Invio (o Shift+F3, <b>Trova precedente</b>) per la precedente, oppure usa le frecce su e giù accanto alla casella.</li></ol>
 <p>Il contatore accanto alla casella mostra a quale corrispondenza sei e quante ce ne sono ("3 di
 120"; "Nessuna corrispondenza" quando non ce ne sono). Una parola divisa da un trattino a fine
 riga conta come una sola corrispondenza.</p>

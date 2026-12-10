@@ -52,9 +52,9 @@ elija. Cuando los archivos incluyen imágenes, Insertar páginas desde archivo o
 imágenes buscables (reconocer texto, OCR)</b>, como Crear PDF desde imágenes (la misma opción,
 recordada): las páginas hechas a partir de imágenes reconocen su texto una vez insertadas.</p>
 <h3 id="start-2">Guardar</h3>
-<p class="shortcut">Ctrl+S; Guardar como: Ctrl+Shift+S</p>
+<p class="shortcut">Ctrl+S</p>
 <p class="where">Archivo &gt; Guardar; Archivo &gt; Guardar como...</p>
-<p>Guardar está atenuado mientras no hay nada que guardar (ningún cambio desde la última vez que
+<p><b>Guardar como...</b> (Ctrl+Shift+S) guarda con otro nombre o en otra carpeta. Guardar está atenuado mientras no hay nada que guardar (ningún cambio desde la última vez que
 se guardó). Para una copia de archivo, vea <b>Guardar como PDF/A</b> en
 <a href="#document">Herramientas de documento</a>.</p>
 <p>Un archivo abierto en una pestaña nunca se sobrescribe: Guardar como, Guardar como PDF/A,
@@ -63,10 +63,10 @@ digital, y un archivo adjunto guardado avisan de que el archivo está abierto y 
 Cierre antes su pestaña o guarde con otro nombre. (Guardar como con el nombre del propio
 documento simplemente lo guarda.)</p>
 <h3 id="start-undo">Deshacer y rehacer</h3>
-<p class="shortcut">Ctrl+Z; Rehacer: Ctrl+Y o Ctrl+Shift+Z</p>
+<p class="shortcut">Ctrl+Z</p>
 <p class="where">Editar &gt; Deshacer; Editar &gt; Rehacer; las flechas a la izquierda de las
 pestañas de la cinta</p>
-<p>Lo que estaba seleccionado sigue seleccionado al deshacer o rehacer (salvo que el paso lo
+<p><b>Rehacer</b> es Ctrl+Y o Ctrl+Shift+Z. Lo que estaba seleccionado sigue seleccionado al deshacer o rehacer (salvo que el paso lo
 quite). Se conservan hasta 100 pasos. Cada paso guarda solo lo que cambió la edición, así que
 deshacer y rehacer son rápidos y los 100 pasos caben incluso en PDF muy grandes. El historial
 sigue sin superar un límite de memoria (256 MB por documento, 512 MB para todos los documentos
@@ -148,9 +148,8 @@ dibujó queda seleccionado, así que Propiedades lo cambia.</p>
 <p class="tip">Un mensaje de la barra inferior demasiado largo para el espacio a la izquierda de
 los controles de página termina en «...»: pase el mouse sobre él para leerlo entero.</p>
 <h3 id="start-3">Paneles</h3>
-<p class="shortcut">Páginas F4, Marcadores F9, Propiedades F6, Caja de herramientas F8, Lista de
-marcas F7, Vista dividida F10</p>
 <p class="where">Menú Ver; la franja de paneles del borde izquierdo</p>
+<p>Teclas: F4 Páginas, F9 Marcadores, F6 Propiedades, F8 Caja de herramientas, F7 Lista de marcas, F10 Vista dividida.</p>
 <p>Páginas, Marcadores, Capas, Objetos y Conjuntos empiezan a la izquierda, Propiedades y la Caja
 de herramientas a la derecha, la Lista de marcas abajo. <b>Ver &gt; Panel de capas</b>, <b>Panel
 de objetos</b> y <b>Panel de conjuntos</b> abren y cierran los otros tres (Ver &gt; Métodos
@@ -401,10 +400,9 @@ desde cualquier carpeta, pero guarda la configuración en el equipo, como la ver
 <p class="intro">Pasar páginas, saltar y volver, acercar y desplazar, seguir y crear vínculos,
 buscar y reemplazar texto, y ver dos lugares a la vez.</p>
 <h3 id="navigate-0">Página siguiente / anterior</h3>
-<p class="shortcut">Flecha derecha / izquierda o Av Pág / Re Pág; primera y última página:
-Inicio / Fin; Ir a la página: Ctrl+G</p>
 <p class="where">Ver &gt; Ir a; los botones &#9664; &#9654; junto al número de página en la
 barra inferior</p>
+<ul><li>Página siguiente o anterior: flecha derecha o izquierda, Av Pág o Re Pág.</li><li>Primera o última página: Inicio o Fin.</li><li>Ir a la página: Ctrl+G.</li></ul>
 <p>Escriba un número de página en el cuadro de página y presione Enter para ir a ella. <b>Ver
 &gt; Ir a &gt; Ir a la página...</b> (Ctrl+G) pone el cursor en el cuadro de página, listo para
 un número. Con las barras de herramientas clásicas, los botones y el cuadro de página están en la
@@ -445,10 +443,10 @@ lectura.</p>
 <p class="tip">Mantener presionada la rueda y arrastrar sigue moviendo la página: solo un clic con
 el botón central abre el vínculo.</p>
 <h3 id="navigate-3">Acercar / Alejar</h3>
-<p class="shortcut">Ctrl+Plus / Ctrl+Minus o Ctrl+rueda del mouse; Ajustar al ancho: Ctrl+2;
-Ajustar página: Ctrl+0; Tamaño real: Ctrl+1</p>
+<p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
 <p class="where">Menú Ver; pestaña Inicio &gt; Zoom; el control deslizante y el cuadro de zoom
 de la barra inferior</p>
+<p>Ctrl+rueda del mouse también acerca y aleja. <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0 y <b>Tamaño real</b> Ctrl+1.</p>
 <p>En el cuadro de zoom, escriba un porcentaje del 10% al 6400%: 25.5 y 25,5 funcionan igual, y
 1,000 es 1000%. Un zoom que no es un porcentaje entero se muestra con un decimal.</p>
 <p>Con la rueda del mouse la página sigue al instante, algo borrosa, y se dibuja nítida en cuanto
@@ -470,7 +468,7 @@ paneles</p>
 ir a esa página (Atrás vuelve). Vea <a href="#pages">Páginas</a> para mover, agregar y eliminar
 páginas allí.</p>
 <h3 id="navigate-5">Vínculos del PDF</h3>
-<p class="shortcut">Ctrl+clic en un vínculo; con la herramienta Mano, un clic normal</p>
+
 <p>Coloque el puntero sobre un vínculo para ver a dónde lleva. Con la herramienta <b>Mano</b>,
 haga clic en él (el puntero se convierte en una mano). Con cualquier otra herramienta, en todos
 los modos del mouse, haga <b>Ctrl+clic</b> en él (al mantener Ctrl sobre un vínculo se ve una
@@ -482,8 +480,7 @@ vínculo a otro PDF lo abre en una pestaña nueva; uno a un lugar con nombre del
 abre en ese lugar.</li><li>Un vínculo a otro tipo de archivo pregunta antes de abrirlo. Solo se
 abren documentos, imágenes, archivos multimedia y dibujos comunes: los vínculos que iniciarían un
 programa, un script o un archivo con macros se rechazan.</li><li>Un vínculo a un archivo de otro
-equipo (un recurso compartido de red) pregunta primero, porque abrirlo envía su inicio de sesión
-de Windows a ese equipo.</li></ul>
+equipo (un recurso compartido de red) pregunta primero; en Windows, abrirlo envía su inicio de sesión de Windows a ese equipo.</li></ul>
 <p>Los vínculos que escriben AutoCAD y otros programas de CAD al trazar un conjunto de planos
 funcionan así, incluidos los vínculos a archivos cuyos nombres tienen espacios.</p>
 <p><b>Cuando el archivo vinculado no está donde dice el vínculo</b> (un índice creado en el
@@ -546,21 +543,19 @@ cualquiera de estas acciones.</p>
 <p class="tip">Para todo un juego de planos, <b>Páginas &gt; Vincular referencias a planos...</b>
 crea los vínculos por usted a partir de los números de plano.</p>
 <h3 id="navigate-10">Desplazar</h3>
-<p class="shortcut">Herramienta Mano: H; mantenga presionada la barra espaciadora y arrastre;
-mantenga presionada la rueda del mouse y arrastre; a los lados: Shift+rueda o Shift+Left /
-Shift+Right</p>
+<p class="shortcut">H</p>
 <p class="where">Herramientas &gt; Mano; las barras de desplazamiento</p>
-<p>Mantener presionada la rueda o la barra espaciadora funciona con cualquier herramienta: el
+<p>Elija la herramienta Mano y arrastre la página, o use las barras de desplazamiento. Con cualquier herramienta, <b>mantenga presionada la barra espaciadora y arrastre</b> o <b>mantenga presionada la rueda del mouse y arrastre</b>: el
 puntero es una mano mientras mantiene la barra espaciadora, y al soltarla vuelve la herramienta
 (un espacio escrito en un cuadro de texto o en un campo sigue siendo un espacio).
-<b>Shift+rueda</b> siempre desplaza a la izquierda y a la derecha, en todos los modos del mouse,
+<b>Shift+rueda</b> (o Shift+Left y Shift+Right) siempre desplaza a la izquierda y a la derecha, en todos los modos del mouse,
 también donde un paso de la rueda pasaría de página. KanzonasPDF se inicia con la herramienta
 Mano en el modo del mouse Mano.</p>
 <p class="tip">Sobre una lista desplegable o un cuadro numérico con flechas arriba y abajo, en una
 ventana, un panel o la cinta, la rueda desplaza lo que lo contiene y deja su valor como está:
 haga clic en él, o use las teclas de flecha o sus flechas, para cambiarlo.</p>
 <h3 id="navigate-11">Modo del mouse</h3>
-<p class="shortcut">Activar y desactivar el modo CAD: F11</p>
+<p class="shortcut">F11</p>
 <p class="where">Pestaña Inicio &gt; Mouse (Seleccionar, Mano y CAD); el menú Ver; Preferencias
 &gt; Mouse</p>
 <p>Tres maneras de trabajar, cada una con sus propias opciones (vea <a href="#preferences">Preferencias</a>). Su elección se recuerda.</p>
@@ -600,12 +595,10 @@ acerca y aleja en su lugar.</p>
 <p class="tip">Mantenga presionada <b>Shift</b> para desplazarse a la izquierda y a la derecha en
 lugar de pasar de página.</p>
 <h3 id="navigate-14">Buscar texto</h3>
-<p class="shortcut">Ctrl+F; Buscar siguiente: Enter o F3; Buscar anterior: Shift+Enter o
-Shift+F3</p>
+<p class="shortcut">Ctrl+F</p>
 <p class="where">Editar &gt; Buscar; el cuadro Buscar a la derecha de las pestañas de la
 cinta</p>
-<ol><li>Presione Ctrl+F.</li><li>Escriba lo que busca.</li><li>Presione Enter para cada
-coincidencia siguiente, o use las flechas arriba y abajo junto al cuadro.</li></ol>
+<ol><li>Presione Ctrl+F.</li><li>Escriba lo que busca.</li><li>Presione Enter (o F3, <b>Buscar siguiente</b>) para la coincidencia siguiente y Shift+Enter (o Shift+F3, <b>Buscar anterior</b>) para la anterior, o use las flechas arriba y abajo junto al cuadro.</li></ol>
 <p>El contador junto al cuadro muestra en qué coincidencia está y cuántas hay ("3 de 120"; "Sin
 coincidencias" cuando no hay ninguna). Una palabra dividida con un guion al final de una línea
 cuenta como una sola coincidencia.</p>
