@@ -265,11 +265,16 @@ def _letters(view, found, core):
     # how much ink, over the letters' whole area (blurred halo included): blur moves ink but
     # keeps its amount. Measured this way, regular and bold scans of real documents fall
     # on the regular and bold fonts' ink shares.
+    # The paper is its middle gray between the letters: grain and noise lighten and darken
+    # it alike and cancel out (the paper's top gray, or leaving out what's lighter, would
+    # count its grain as ink and make regular letters look bold).
     lin = (g / 255.0) ** GAMMA
-    lp, lf = (paper / 255.0) ** GAMMA, (float(np.percentile(g, 2)) / 255.0) ** GAMMA
+    blank = g[~(g < paper - MARK_STEP)]
+    lp = (float(np.median(blank)) / 255.0) ** GAMMA if blank.size else (paper / 255.0) ** GAMMA
+    lf = (float(np.percentile(g, 2)) / 255.0) ** GAMMA
     found.update(core=core, fit=(x0 + k0, y0 + r0, x0 + k1, y0 + r1),
                  color=tuple(float(c) / 255 for c in text_rgb), mask=mask[r0:r1, k0:k1],
-                 mass=float(np.clip((lp - lin) / max(1e-6, lp - lf), 0, 1).mean()))
+                 mass=float(np.clip((lp - lin) / max(1e-6, lp - lf), None, 1).mean()))
     return True
 
 
@@ -373,6 +378,17 @@ def _grow(m):
     return g
 
 
+def _squeeze(mask):
+    """The letters with every gap between them cut to at most a sliver: OCR often loses or
+    adds the spaces between words ("GENERALNOTES"), so the candidate fonts' drawing of the
+    OCR text and the scanned letters are compared, and fitted by width, without them."""
+    cap = max(1, int(round(0.15 * mask.shape[0])))
+    at = np.arange(mask.shape[1])
+    # how far each column is from the last inked one (0 on ink): a gap keeps its first columns
+    run = at - np.maximum.accumulate(np.where(mask.any(axis=0), at, -1))
+    return mask[:, run <= cap]
+
+
 def _score(scan, drawn, h_ratio):
     """How alike the scanned letters and a candidate's are: (shape 0-1, the candidate's ink
     share). Shape = overlap of the letters (a pixel of slack), and how tall they come out at
@@ -385,6 +401,21 @@ def _score(scan, drawn, h_ratio):
     recall = (scan & _grow(cand)).sum() / a
     shape = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     return float(shape * h_ratio ** 2), float(cand.mean())
+
+
+def _plain_size(text, ink_h, found):
+    """The size of Helvetica whose letters are as tall as the scanned ones (ink_h points
+    tall), for a line no candidate matched: Helvetica drawing the line's own words, so
+    capitals, ascenders and descenders count as they do in the scan. Without usable words,
+    from the height of the line's body (its lowercase letters, or capitals when it has none)."""
+    guess = found["body"] / ZOOM / 0.52
+    drawn = _drawn(BUILTIN[0] + (None,), text) if text.strip() else None
+    if drawn is not None:
+        size = REF_SIZE * ink_h / drawn[1].height
+        # (words misread as marks only, "---" or ",,", are much shorter than the letters)
+        if 0.6 < size / guess < 1.6:
+            return round(size, 1)
+    return round(guess, 1)
 
 
 def analyze(page, line, old_text):
@@ -455,28 +486,48 @@ def analyze(page, line, old_text):
     if len([c for c in text if c.strip()]) < MIN_CHARS:
         if not all(_invisible(sp) for sp in spans):
             return None                  # too little to tell it's the scan's own words
-        result["size"] = round(found["body"] / ZOOM / 0.52, 1)
+        result["size"] = _plain_size("" if partial else text, ink_h, found)
         return result
     # 1) the typeface by the letters' shape; 2) regular, bold or italic of it by how much ink
     # the letters hold (blur thickens or thins strokes, but keeps the amount of ink)
-    tried = []
+    tried = []                         # (shape, candidate, its box, scale, ink, letter shape)
+    squeezed = _squeeze(found["mask"])
     for cand in candidates():
         drawn = _drawn(cand, text)
         if drawn is None:
             continue
         mask, cbox, font = drawn
-        scale = ink_h / cbox.height if partial else ink_w / cbox.width   # REF_SIZE -> scan
-        h_ratio = 1.0 if partial else \
-            min(cbox.height * scale, ink_h) / max(cbox.height * scale, ink_h)
-        shape, ink = _score(found["mask"], mask, h_ratio)
-        tried.append((shape, cand, cbox, scale, ink))
+        if partial:
+            scale = ink_h / cbox.height                     # REF_SIZE -> scan
+            shape, ink = _score(found["mask"], mask, 1.0)
+            letters = shape
+        else:
+            # fitted by width, the words as the OCR spaced them; or, when it lost or added
+            # spaces between words, the letters without the gaps between them
+            fits = []
+            tight = _squeeze(mask)
+            for scan, drawn_mask, w_scan, w_cand in (
+                    (found["mask"], mask, ink_w, cbox.width),
+                    (squeezed, tight, squeezed.shape[1] / ZOOM, tight.shape[1])):
+                k = w_scan / w_cand
+                h_ratio = min(cbox.height * k, ink_h) / max(cbox.height * k, ink_h)
+                one, ink = _score(scan, drawn_mask, 1.0)
+                fits.append((one * h_ratio ** 2, ink, k, one))
+            (shape, ink, scale, letters), alt = fits
+            if alt[0] > shape + 0.02:
+                shape, ink, scale, letters = alt
+        tried.append((shape, cand, cbox, scale, ink, letters))
     if not tried:
         return result if all(_invisible(sp) for sp in spans) else None
     family = max(tried, key=lambda t: t[0] * (1.01 if t[1][5] is None else 1.0))[1][1]
     same = [t for t in tried if t[1][1] == family]
     shape0 = max(t[0] for t in same)
+    # the weight: the one holding as much ink as the scan among those whose letters have its
+    # shape (not counting how tall they come out: a typeface that isn't among the candidates
+    # has other proportions, and the wider bold would fit that better than the right weight)
+    letters0 = max(t[5] for t in same)
     best = min(same, key=lambda t: abs(np.log(max(1e-6, found["mass"]) / max(1e-6, t[4])))
-               - (0.5 if t[0] >= shape0 - 0.03 else 0.0))
+               - (0.5 if t[5] >= letters0 - 0.05 else 0.0))
     best = (best[0], best[1], best[2], best[3], shape0)
     sc, cand, cbox, scale, shape = best
     if shape < SURE:
@@ -484,10 +535,18 @@ def analyze(page, line, old_text):
             # visible text whose words aren't the letters under it (text added over the
             # scan): not a scanned line; leave the picture alone
             return None
-        # the OCR text doesn't fit the letters (misread): Helvetica with the same x-height
-        result.update(size=round(found["body"] / ZOOM / 0.52, 1), unsure=True)
+        # the OCR text doesn't fit the letters (misread, or a typeface unlike all the
+        # candidates): Helvetica with letters as tall as the scanned ones
+        result.update(size=_plain_size("" if partial else text, ink_h, found), unsure=True)
         return result
-    size = REF_SIZE * scale
+    # The size: the one that fits the width (measured along the whole line, the surest) when
+    # the letters then come out as tall as the scanned ones, as they do in the scan's own
+    # font. A typeface that isn't among the candidates has other proportions: halfway (in
+    # ratio) between the size that fits the width and the one that fits the letters' height,
+    # so neither is far off.
+    tall = ink_h / cbox.height
+    size = REF_SIZE * (scale if partial or abs(np.log(tall / scale)) < 0.05
+                       else np.sqrt(scale * tall))
     # the baseline start: where the candidate's origin sits relative to its letters, fitted
     # to the scanned letters' box (left edge and top/bottom)
     sy = (y1 - y0) / ZOOM / cbox.height

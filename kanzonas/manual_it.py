@@ -123,8 +123,8 @@ della barra multifunzione contiene tutti i menu, e tutte le scorciatoie da tasti
 funzionare.</li>
 <li><b>Visualizza &gt; Comprimi barra multifunzione</b> (Ctrl+F1, o doppio clic su una scheda)
 mostra solo i nomi delle schede. Fai clic su una scheda per aprirla per un momento: si richiude
-quando usi un comando, fai clic altrove nella finestra o premi Esc (quel clic la chiude e
-basta). Fai doppio clic su una scheda per lasciare aperta la barra.</li>
+quando usi un comando, fai clic altrove nella finestra o premi Esc (quel clic non fa
+altro). Fai doppio clic su una scheda per lasciare aperta la barra.</li>
 <li>Togli la spunta da <b>Visualizza &gt; Barra multifunzione (al posto delle barre degli
 strumenti)</b> per le classiche barre degli strumenti compatte (zoom, numero di pagina e Trova
 tornano allora nella barra degli strumenti superiore).</li>
@@ -2462,8 +2462,19 @@ comandi della scheda CAD la modificano (vedi <a href="#cad">Modalità CAD</a>).<
 cambiane le parole, il carattere e la dimensione con Modifica testo. Le immagini e le linee sotto
 di esso restano.</p>
 <p class="tip">Se un altro testo lo sovrappone così da vicino che anche alcune delle sue lettere
-verrebbero rimosse, KanzonasPDF chiede prima conferma. Il testo invisibile (il livello di testo
-riconosciuto di uno scanner) non viene selezionato.</p>
+verrebbero rimosse, KanzonasPDF chiede prima conferma.</p>
+<p><b>Pagine scansionate:</b> il testo riconosciuto su una scansione (OCR) si sceglie qui, anche
+nella modalità CAD, come le parole che si vedono nella scansione.</p>
+<ul>
+<li>Il puntatore le contorna; un clic, un riquadro o un lazo le prende.</li>
+<li>Spostate o eliminate da sole, anche le parole nella scansione si spostano o spariscono, come
+con Modifica testo (vedi <a href="#edittext-13">Pagine scansionate</a>).</li>
+<li>Prese insieme all'immagine della scansione (un riquadro attorno all'intera tavola), si spostano
+con essa così come sono.</li>
+<li>Il loro colore, font e dimensione si cambiano con Modifica testo, non qui.</li>
+</ul>
+<p>Altro testo invisibile, come la copia ricercabile del testo di un disegno CAD, non viene
+selezionato: un clic lì prende le linee disegnate.</p>
 <h3 id="editobjects-2">Gruppi</h3>
 <p>Un gruppo di disegno che la pagina posiziona come un unico pezzo (le annotazioni appiattite e i
 timbri diventano gruppi di questo tipo, e alcuni programmi esportano un intero disegno come un solo

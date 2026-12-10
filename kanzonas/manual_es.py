@@ -125,7 +125,7 @@ Archivo, Editar, Ver... Cuando está oculta, el botón &#9776; a la derecha de l
 cinta tiene todos los menús, y todos los métodos abreviados de teclado siguen funcionando.</li>
 <li><b>Ver &gt; Contraer cinta</b> (Ctrl+F1, o doble clic en una pestaña) muestra solo los nombres
 de las pestañas. Haga clic en una pestaña para abrirla un momento: se cierra de nuevo al usar
-un comando, hacer clic en otro lugar de la ventana o pulsar Escape (ese clic solo la cierra).
+un comando, hacer clic en otro lugar de la ventana o pulsar Escape (ese clic no hace nada más).
 Haga doble clic en una pestaña para dejar la cinta abierta.</li>
 <li>Desmarque <b>Ver &gt; Cinta (en lugar de barras de herramientas)</b> para usar las barras de
 herramientas compactas clásicas (el zoom, el número de página y Buscar vuelven entonces a la barra
@@ -2436,8 +2436,19 @@ y los comandos de la pestaña CAD la cambian (vea <a href="#cad">Modo CAD</a>).<
 <p>Aquí el texto no se redimensiona, no se gira ni se reordena en la pila: cambie sus palabras, su
 fuente y su tamaño con Editar texto. Las imágenes y las líneas que tiene debajo se quedan.</p>
 <p class="tip">Si otro texto se superpone tanto que algunas de sus letras también desaparecerían,
-KanzonasPDF pregunta primero. El texto invisible (la capa de texto reconocido de un escáner) no se
-selecciona.</p>
+KanzonasPDF pregunta primero.</p>
+<p><b>Páginas escaneadas:</b> el texto reconocido en un escaneo (OCR) se elige aquí, también en el
+modo CAD, como las palabras que se ven en el escaneo.</p>
+<ul>
+<li>El puntero las contornea; un clic, un recuadro o un lazo las toma.</li>
+<li>Movidas o eliminadas por sí solas, las palabras del escaneo también se mueven o desaparecen,
+como con Editar texto (vea <a href="#edittext-13">Páginas escaneadas</a>).</li>
+<li>Tomadas junto con la imagen del escaneo (un recuadro alrededor de toda la hoja), se mueven con
+ella tal como están.</li>
+<li>Su color, fuente y tamaño se cambian con Editar texto, no aquí.</li>
+</ul>
+<p>Otro texto invisible, como la copia buscable del texto de un dibujo CAD, no se selecciona: un
+clic ahí toma las líneas dibujadas.</p>
 <h3 id="editobjects-2">Grupos</h3>
 <p>Un grupo de dibujo que la página coloca como una sola pieza (las marcas y los sellos acoplados
 se convierten en esto, y algunos programas exportan un dibujo entero como uno solo) se selecciona,

@@ -771,7 +771,7 @@ class Battery:
             (self.op_add_text, 3), (self.op_edit_text, 3), (self.op_styled_text, 3),
             (self.op_added_block, 3), (self.op_page_text_clip, 3),
             (self.op_object_clip, 3), (self.op_across_pages, 2),
-            (self.op_replace_text, 1), (self.op_scan, 1),
+            (self.op_replace_text, 1), (self.op_scan, 1), (self.op_ocr_text, 1),
             (self.op_picture, 2), (self.op_objects, 4), (self.op_erase_content, 1),
             (self.op_field, 2), (self.op_form, 4), (self.op_rotate_page, 3),
             (self.op_insert_blank, 2),
@@ -1643,6 +1643,41 @@ class Battery:
             ed.text.setTextCursor(cur)
             ed.text.insertPlainText(" " + self.typed())
         ed.commit()
+
+    def op_ocr_text(self):
+        """Tools > Recognize text (OCR) on a scanned page (one made by op_scan, else one is
+        scanned first): a few lines of invisible text over the picture, as ocr.add_text_layer
+        writes them, in one step. Edit objects then picks them as the page's text (and moving
+        or deleting them alone changes the scan: DocumentView._rewrite_scan_lines)."""
+        from kanzonas import ocr
+        v = self.v
+        scans = []
+        for i in range(v.doc.page_count):
+            page = v.doc[i]
+            area = abs(page.rect)
+            if any(abs(pymupdf.Rect(info["bbox"])) >= 0.5 * area
+                   for info in page.get_image_info()):
+                scans.append(i)
+        if not scans:
+            return self.op_scan()
+        i = self.rnd.choice(scans)
+        r = v.doc[i].rect * v.doc[i].derotation_matrix
+
+        class Rendering:            # (the results in page points, as shown)
+            def to_display(self, x, y):
+                return pymupdf.Point(x, y)
+        results = []
+        for _ in range(self.rnd.randint(1, 3)):
+            text = " ".join(self.rnd.choice(["PUMP", "valve", "Line", "12", "NOTE:", "see",
+                                             "detail", "A-4", "drain"])
+                            for _ in range(self.rnd.randint(1, 4)))
+            h = self.rnd.uniform(8, 20)
+            w = h * 0.5 * len(text)
+            x = self.rnd.uniform(10, max(11, r.width - w - 10))
+            y = self.rnd.uniform(10, max(11, r.height - h - 10))
+            results.append(([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], text, 0.99))
+        v.goto_page(i)
+        v.modify(lambda: ocr.add_text_layer(v.doc[i], results, Rendering()), [i])
 
     def op_scan(self):
         """File > Scan, Done into the current document: scanned pictures (made here, JPEG or

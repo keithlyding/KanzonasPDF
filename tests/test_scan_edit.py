@@ -97,7 +97,65 @@ KIND = {"helv": ("sans", False), "hebo": ("sans", True), "tiro": ("serif", False
         "tibo": ("serif", True), "cour": ("mono", False)}
 
 
+def grainy_scan(lines):
+    """A scan as a scanner makes one of an office printout: gray paper with grain, soft
+    letters, and an OCR text layer that lost the spaces between some words, as OCR often
+    does. lines: [(printed text, OCR text, font, size, (x, y))]."""
+    src = pymupdf.open()
+    p = src.new_page()
+    for t, _ocr, f, s, (x, y) in lines:
+        p.insert_text((x, y), t, fontsize=s, fontname=f)
+    pix = p.get_pixmap(dpi=300, colorspace=pymupdf.csGRAY)
+    a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.stride)[:, :pix.width]
+    a = a.astype(float)
+    a = (a + np.roll(a, 1, 0) + np.roll(a, 1, 1) + np.roll(a, -1, 0) + np.roll(a, -1, 1)) / 5
+    a = a * 0.92 + 12 + np.random.default_rng(7).normal(0, 6, a.shape)
+    gray = pymupdf.Pixmap(pymupdf.csGRAY, pix.width, pix.height,
+                          np.clip(a, 0, 255).astype(np.uint8).tobytes(), False)
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_image(page.rect, pixmap=gray)
+    for t, ocr_text, f, s, (x, y) in lines:
+        o = pymupdf.Point(x, y)
+        w = pymupdf.get_text_length(t, f, s)
+        nat = pymupdf.get_text_length(ocr_text, "helv", s)
+        page.insert_text(o, ocr_text, fontsize=s, fontname="helv", render_mode=3,
+                         morph=(o, pymupdf.Matrix(w / nat, 1)))
+    return doc
+
+
 class Matching(unittest.TestCase):
+    def test_ocr_text_without_its_spaces_on_grainy_paper(self):
+        """The OCR text lost the spaces between words, and the paper has grain: the size
+        still comes out right (it fell back to a guess from the letters' middle, half as
+        large again for capitals), and regular letters aren't taken for bold (the grain
+        counted as ink)."""
+        lines = [("GENERAL NOTES AND SPECIFICATIONS", "GENERALNOTESANDSPECIFICATIONS",
+                  "hebo", 14, (72, 100)),
+                 ("Contractor to coordinate with the owner before work.",
+                  "Contractortocoordinatewiththeownerbeforework.", "helv", 11, (72, 140)),
+                 ("Drain lines slope one quarter inch per foot.",
+                  "Drain lines slope one quarter inch per foot.", "helv", 10, (72, 170)),
+                 ("All welding shall conform to the code.",
+                  "Allwelding shall conformto the code.", "tiro", 12, (72, 200))]
+        page = grainy_scan(lines)[0]
+        with builtin_only():
+            for t, ocr_text, f, s, (x, y) in lines:
+                line = line_near(page, x + 30, y - s * 0.3)
+                r = S.analyze(page, line, T.line_text(line))
+                self.assertIsNotNone(r, t)
+                self.assertFalse(r["unsure"], t)
+                self.assertEqual((r["kind"], r["bold"]), KIND[f], t)
+                self.assertAlmostEqual(r["size"], s, delta=s * 0.04, msg=t)
+
+    def test_a_line_too_short_to_match_gets_its_letters_height(self):
+        """Two capitals can't tell fonts apart: Helvetica as tall as they are (not a size
+        guessed from their middle as if they were lowercase letters, half as large again)."""
+        page = scan([("NO", "helv", 16, BLACK, (72, 120))])[0]
+        line = line_near(page, 80, 112)
+        r = S.analyze(page, line, T.line_text(line))
+        self.assertAlmostEqual(r["size"], 16, delta=16 * 0.06)
+
     def test_font_weight_size_color_and_baseline_match_the_scan(self):
         page = scan(SPEC)[0]
         self.assertTrue(S.scanned_page(page))
