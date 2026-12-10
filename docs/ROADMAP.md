@@ -231,7 +231,13 @@ a decision changes or a piece of work lands. Details of each version are in
   (command_help.py; the owner: "all the commands for cad mode and the command palette need to
   be listed together with a description"), so it can't fall behind. The chapters are being
   rewritten in the new style one at a time (the owner: "one chapter at a time"); Text markup
-  and comments is first.
+  and comments is first. How it looks (colors, sizes, spacing) is Kanzonas-Site's help
+  template (the owner, 10 Dec 2026: "Template lives here. Contents stay in the respective chat
+  sessions and their repos"), copied in unchanged as kanzonas/help_template.json by
+  tools/update_help_template.py, with wider line spacing than the first draft (the owner: "the
+  lines are spaced way too tightly"); the window's code and the manual are this app's own
+  (AGENTS.md, Help template).
+
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from

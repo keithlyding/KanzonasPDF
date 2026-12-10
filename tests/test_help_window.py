@@ -250,10 +250,10 @@ class AllCommands(unittest.TestCase):
             self.assertTrue(known.get(name), name)
 
 
-
-class SharedTemplate(unittest.TestCase):
-    """help_window.py is the Kanzonas help template, shared by the apps from Kanzonas-Site:
-    nothing of KanzonasPDF's in it."""
+class WindowOnItsOwn(unittest.TestCase):
+    """help_window.py takes the manual, pictures, icons, dark mode, settings and translator
+    from its caller (help.py), and how it looks from help_template.json: nothing else from the
+    app."""
 
     def test_it_takes_nothing_from_the_app(self):
         import ast
@@ -268,7 +268,6 @@ class SharedTemplate(unittest.TestCase):
             elif isinstance(node, ast.Import):
                 for a in node.names:
                     self.assertIn(a.name.split(".")[0], sys.stdlib_module_names, a.name)
-        self.assertNotIn("KanzonasPDF", text)
 
     def test_it_works_on_its_own(self):
         manual = ('<h1>Manual</h1><p>Intro.</p><h2 id="one">One</h2><h3 id="one-a">First</h3>'
@@ -288,6 +287,7 @@ class SharedTemplate(unittest.TestCase):
         d.find.setText("second")
         d._search()
         self.assertEqual(len(d.matches), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

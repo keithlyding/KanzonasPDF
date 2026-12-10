@@ -1,0 +1,43 @@
+{
+  "version": "2.0",
+  "about": "The Kanzonas help template: colors, sizes and style sheet every Kanzonas app's help window uses. Kept in Kanzonas-Site/help (single source of truth); apps copy it in unchanged. See help/SPEC.md.",
+  "colors": {
+    "light": {"accent": "#1f5fa8", "tipbg": "#fff6d6", "tip": "#9a6b00", "key": "#e6e9ee",
+              "gray": "#707070", "found": "#fff17a", "here": "#ffb347"},
+    "dark":  {"accent": "#7fb2ff", "tipbg": "#3a3520", "tip": "#e0b84a", "key": "#3a3f47",
+              "gray": "#9a9a9a", "found": "#6b5a00", "here": "#a86400"}
+  },
+  "sizes": {
+    "steps_pt": [9, 10, 11, 12, 13, 14, 16, 18, 20],
+    "default_pt": 11,
+    "column_px": 760,
+    "h1": 2.0,
+    "h2": 1.8,
+    "h3": 1.3
+  },
+  "style_sheet": [
+    "body { font-size: ${size}pt; }",
+    "h1 { color: ${accent}; font-size: ${h1}pt; margin-bottom: 8px; }",
+    "h2 { color: ${accent}; font-size: ${h2}pt; margin-top: 18px; margin-bottom: 8px; }",
+    "h3 { color: ${accent}; font-size: ${h3}pt; margin-top: ${h3_gap}px; margin-bottom: 4px; }",
+    "p, li { line-height: 150%; }",
+    "p { margin-top: 4px; margin-bottom: 12px; }",
+    "li { margin-bottom: 6px; }",
+    ".where { color: ${gray}; margin-top: 0px; }",
+    ".key { background-color: ${key}; font-family: monospace; }",
+    ".crumb { color: ${gray}; font-size: ${small}pt; }",
+    ".cap { color: ${gray}; font-size: ${small}pt; }",
+    ".intro { font-size: ${large}pt; }",
+    "td { padding: 3px; }"
+  ],
+  "placeholders": {
+    "size": "the text size in points",
+    "h1": "round(size * sizes.h1)",
+    "h2": "round(size * sizes.h2)",
+    "h3": "round(size * sizes.h3)",
+    "h3_gap": "size * 2 (pixels)",
+    "small": "size - 1",
+    "large": "size + 1",
+    "accent, tipbg, tip, key, gray, found, here": "the colors of the theme shown (light or dark)"
+  }
+}

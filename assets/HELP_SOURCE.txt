@@ -1,0 +1,6 @@
+# KanzonasPDF's help template comes from Kanzonas-Site, its single source of
+# truth. Written by tools/update_help_template.py: don't edit by hand.
+repo: https://github.com/keithlyding/Kanzonas-Site
+commit: 6ae810879262ef76e62d0cfc0b70a94e5a2aefa6
+path: help/template.json
+sha256: 98712a6ac87ebc707e878ed4ff60bf83a5fdeb9919bdbbd5b6295e3e743c65dd

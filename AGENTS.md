@@ -57,6 +57,19 @@ on a branch (it copies `brand/out/kanzonas-logo-source.png` into `assets/` and
 tests/test_logo_source.py fails if the logo here doesn't match that record), as a user-facing
 change. (The app icon is still drawn by `tools_make_assets.py` here.)
 
+## Help template
+How the user manual looks (its colors, text sizes, spacing and style sheet) comes from the
+Kanzonas-Site repository's `help/` folder, the single source of truth for every Kanzonas app's
+help (the owner's decision, 10 Dec 2026): `help/template.json`, with the rules for writing a
+manual in `help/SPEC.md`. Never edit `kanzonas/help_template.json` here: change the template
+there (approvals go through the Kanzonas-Site session), then here run
+`python tools/update_help_template.py <that site commit>` on a branch (it copies the file in
+unchanged and records the commit and SHA-256 in `assets/HELP_SOURCE.txt`;
+tests/test_help_template.py fails if the copy doesn't match that record or the window stops
+following it), as a user-facing change. The window's code (`kanzonas/help_window.py`, with
+KanzonasPDF's side in `kanzonas/help.py`) and the manual's contents are this app's own: write
+them by help/SPEC.md.
+
 ## Plans and decisions
 The order of work and the owner's decisions are in docs/ROADMAP.md: read it before starting a
 feature, and update it when a decision changes or a piece of work lands.

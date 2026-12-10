@@ -1,9 +1,10 @@
 """KanzonasPDF's side of the help window (Help > User manual, F1).
 
-help_window.py is the Kanzonas help template, copied unchanged from Kanzonas-Site; what is
-KanzonasPDF's own comes from here: the manual (manual.py, manual_es.py, manual_it.py), the All
-commands chapter made from the menus (command_help.py), the pictures, the icons, dark mode,
-the text size setting and the translator.
+help_window.py is the window; it looks as help_template.json says (Kanzonas-Site's help
+template, copied in unchanged by tools/update_help_template.py). What it shows comes from
+here: the manual (manual.py, manual_es.py, manual_it.py), the All commands chapter made from
+the menus (command_help.py), the pictures, the icons, dark mode, the text size setting and the
+translator.
 """
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QLabel, QWidget
