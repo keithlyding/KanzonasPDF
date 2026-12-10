@@ -80,6 +80,9 @@ TOOLS = [  # (id, label, shortcut, tooltip)
     ("hand", tr("Hand"), "H", tr("Pan the page (H)")),
     ("edittext", tr("Edit text"), "Ctrl+E", tr("Edit and add text: click text to select it, double-click to type in it, click an empty spot to add text there (Ctrl+E)")),
     ("highlight", tr("Highlight"), "Ctrl+Shift+H", tr("Highlight text")),
+    ("areahighlight", tr("Area highlight"), "", tr("Area highlight: drag a box to highlight "
+                                                   "everything in it, as with a marker (text "
+                                                   "in it stays black)")),
     ("underline", tr("Underline"), "Ctrl+Shift+U", tr("Underline text")),
     ("strikeout", tr("Strike"), "Ctrl+Shift+X", tr("Strike out text (Ctrl+Shift+X)")),
     ("comment", tr("Comment"), "C", tr("Comment on text: select text, it's highlighted with a note (C)")),
@@ -204,8 +207,8 @@ TOOLS_MENU_FIRST = ("select", "hand", "edittext", "editobjects")
 # two"); it stays a tool for what Edit text's click starts and for settings saved before
 HIDDEN_TOOLS = ("addtext",)
 TOOLS_MENU_GROUPS = (
-    (tr("&Markup"), ("highlight", "underline", "strikeout", "comment", "note", "textbox",
-                     "callout", "dot", "stamp", "image", "attach", "legend", "eraser")),
+    (tr("&Markup"), ("highlight", "areahighlight", "underline", "strikeout", "comment", "note",
+                     "textbox", "callout", "dot", "stamp", "image", "attach", "legend", "eraser")),
     (tr("&Shapes"), ("rect", "ellipse", "circle", "cloud", "mask", "polygon", "line", "arrow",
                      "polyline", "arc", "curve", "ink")),
     (tr("M&easure"), tuple(t[0] for t in MEASURE_TOOLS)),
@@ -219,8 +222,8 @@ TOOLS_MENU_GROUPS = (
 # differentiating whether what's being edited and added is a markup vs a document change")
 PAGE_CONTENT_TOOLS = ("edittext", "image", "erasecontent", "addtext", "editobjects") + \
     tuple(t[0] for t in DRAW_TOOLS)
-MARKUP_TOOLS = ("highlight", "underline", "strikeout", "comment", "note", "textbox", "callout",
-                "dot", "rect", "ellipse", "cloud", "circle", "mask", "polygon", "line", "arrow",
+MARKUP_TOOLS = ("highlight", "areahighlight", "underline", "strikeout", "comment", "note",
+                "textbox", "callout", "dot", "rect", "ellipse", "cloud", "circle", "mask", "polygon", "line", "arrow",
                 "polyline", "arc", "curve", "ink", "stamp", "attach", "m_length", "m_dim",
                 "m_poly", "m_area", "m_angle", "m_radius", "m_perimeter", "m_volume", "m_count",
                 "space", "legend", "m_cutout", "findsimilar")
@@ -6539,7 +6542,8 @@ class MainWindow(QMainWindow):
                                     Stack([t["capture"], t["erasecontent"]])]),
             # (Underline and Strike under Highlight's arrow, as all of them on the Markup tab)
             (tr("Mark up text"), "small", [
-                split_button([t["highlight"], t["underline"], t["strikeout"]]), t["comment"],
+                split_button([t["highlight"], t["areahighlight"], t["underline"],
+                              t["strikeout"]]), t["comment"],
                 t["note"], t["textbox"]]),
             (tr("Insert"), "large", [t["stamp"], t["image"], Stack([t["attach"], t["link"]])]),
             # (the status bar has the zoom too)
@@ -6551,10 +6555,14 @@ class MainWindow(QMainWindow):
         # only markups here (PDF viewers can edit those); the Image tool and Erase content change
         # the page itself and live on the Home tab with Add text and Edit objects
         r.add_tab(tr("Markup"), [
-            (tr("Text"), "small", [t["highlight"], t["underline"], t["strikeout"], t["comment"],
-                                   t["note"], t["textbox"]]),
-            (tr("Callout & stamps"), "large", [t["callout"], t["dot"], t["stamp"], t["attach"],
-                                               t["legend"]]),
+            # (Area highlight under Highlight's arrow)
+            (tr("Text"), "small", [split_button([t["highlight"], t["areahighlight"]]),
+                                   t["underline"], t["strikeout"], t["comment"], t["note"],
+                                   t["textbox"]]),
+            # (Numbered dot, Attach and Legend stacked small, used less: room for Area
+            # highlight, the Spanish and Italian tabs were full)
+            (tr("Callout & stamps"), "large", [t["callout"], t["stamp"],
+                                               Stack([t["dot"], t["attach"], t["legend"]])]),
             (tr("Shapes"), "small", [t["rect"], t["ellipse"], t["circle"], t["cloud"], t["mask"],
                                      t["polygon"], t["line"], t["arrow"], t["polyline"], t["arc"],
                                      t["curve"], t["ink"]]),

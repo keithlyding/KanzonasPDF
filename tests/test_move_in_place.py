@@ -47,6 +47,8 @@ def every_kind(rotation):
     add(p, "rect", rect=pymupdf.Rect(50, 80, 150, 150))
     add(p, "ellipse", rect=pymupdf.Rect(200, 80, 300, 150))
     add(p, "rect", rect=pymupdf.Rect(350, 80, 450, 150), props={"cloud": True})
+    add(p, "rect", rect=pymupdf.Rect(250, 720, 400, 780),                # (an area highlight)
+        props=annotations.DEFAULTS["areahighlight"])
     add(p, "polygon", points=[P(500, 80), P(600, 80), P(550, 150)])
     add(p, "polyline", points=[P(50, 200), P(100, 250), P(150, 200)])
     add(p, "opencloud", points=[P(50, 600), P(50, 700), P(200, 700)],     # (a trimmed cloud)

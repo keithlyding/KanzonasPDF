@@ -12315,3 +12315,9 @@ msgstr "Aprire ora la copia più piccola?"
 
 msgid "Right to left"
 msgstr "Da destra a sinistra"
+
+msgid "Area highlight"
+msgstr "Evidenzia area"
+
+msgid "Area highlight: drag a box to highlight everything in it, as with a marker (text in it stays black)"
+msgstr "Evidenzia area: trascina un riquadro per evidenziare tutto ciò che contiene, come con un evidenziatore (il testo al suo interno resta nero)"

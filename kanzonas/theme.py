@@ -35,7 +35,7 @@ ICONS = {
     "note": "note-text-outline", "textbox": "format-textbox", "callout": "message-text-outline",
     "dot": "circle-medium",
     "rect": "rectangle-outline", "ellipse": "ellipse-outline", "cloud": "cloud-outline",
-    "circle": "circle-outline", "mask": "square-opacity",
+    "circle": "circle-outline", "mask": "square-opacity", "areahighlight": "format-color-highlight",
     "polygon": "vector-polygon", "line": "vector-line", "arrow": "arrow-top-right",
     "polyline": "vector-polyline", "ink": "draw", "stamp": "stamper", "eraser": "eraser",
     "erasecontent": "eraser-variant", "capture": "camera-outline", "crop": "crop", "link": "link-variant",

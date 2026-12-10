@@ -893,6 +893,10 @@ or a paste into the same document (in another document it's left out).</li>
 <ul>
 <li><b>Highlight</b> (Ctrl+Shift+H), <b>Underline</b> (Ctrl+Shift+U), <b>Strike</b>
 (Ctrl+Shift+X): drag across the text. Selection works letter by letter.</li>
+<li><b>Area highlight</b> (under Highlight's arrow on the Home and Markup tabs; Tools &gt; Markup): drag a box to
+highlight everything in it, as with a marker: a scanned page, a drawing, a table, a picture.
+Its color is mixed with what's under it the way a marker's ink is, so black text in it stays black.
+It's a rectangle with no border: move or resize it, change its color or opacity in Properties.</li>
 <li><b>Comment</b> (C): select text, type your comment. The text is marked (highlight,
 underline, strike or squiggly: choose in Properties) and the comment shows in a box beside it.
 Hide the boxes with View &gt; Show comment boxes.</li>

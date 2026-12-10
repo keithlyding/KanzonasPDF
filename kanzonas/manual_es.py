@@ -871,6 +871,11 @@ o al pegar en el mismo documento (en otro documento se omite).</li>
 <ul>
 <li><b>Resaltado</b> (Ctrl+Shift+H), <b>Subrayado</b> (Ctrl+Shift+U), <b>Tachado</b>
 (Ctrl+Shift+X): arrastre sobre el texto. La selección funciona letra por letra.</li>
+<li><b>Resaltado de área</b> (en la flecha de Resaltado, en las pestañas Inicio y Marcas; Herramientas &gt; Marcas):
+arrastre un recuadro para resaltar todo lo que contiene, como con un marcador: una página
+escaneada, un plano, una tabla, una imagen. Su color se mezcla con lo que hay debajo como la tinta
+de un marcador, así que el texto negro sigue negro. Es un rectángulo sin borde: muévalo,
+cambie su tamaño, su color o su opacidad en Propiedades.</li>
 <li><b>Comentario</b> (C): seleccione texto y escriba su comentario. El texto se marca (resaltado,
 subrayado, tachado o subrayado ondulado: elíjalo en Propiedades) y el comentario se muestra en un cuadro a su lado.
 Oculte los cuadros con Ver &gt; Mostrar cuadros de comentario.</li>

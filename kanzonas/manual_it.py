@@ -878,6 +878,11 @@ o in un incollaggio nello stesso documento (in un altro documento viene omesso).
 <ul>
 <li><b>Evidenzia</b> (Ctrl+Shift+H), <b>Sottolinea</b> (Ctrl+Shift+U), <b>Barrato</b>
 (Ctrl+Shift+X): trascina sul testo. La selezione procede lettera per lettera.</li>
+<li><b>Evidenzia area</b> (nella freccia di Evidenzia, nelle schede Home e Annotazioni; Strumenti &gt; Annotazioni):
+trascina un riquadro per evidenziare tutto ciò che contiene, come con un evidenziatore: una pagina
+scansionata, un disegno, una tabella, un'immagine. Il suo colore si mescola con ciò che c'è sotto
+come l'inchiostro di un evidenziatore, quindi il testo nero resta nero. È un rettangolo senza
+bordo: spostalo, ridimensionalo, cambiane colore o opacità in Proprietà.</li>
 <li><b>Commento</b> (C): seleziona il testo e scrivi il commento. Il testo viene segnato (evidenziazione,
 sottolineatura, barratura o linea ondulata: scegli in Proprietà) e il commento compare in una casella accanto.
 Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</li>

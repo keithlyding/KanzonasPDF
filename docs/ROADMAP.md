@@ -214,6 +214,10 @@ a decision changes or a piece of work lands. Details of each version are in
   first letter that has one, so Western text behaves exactly as before; no button or setting
   in the ribbon. The only override is Right to left in Edit text's right-click menu, shown
   only for a paragraph with such letters.
+
+- 1.19.1 (MrWorldAr, #179; the owner, 9 Dec 2026: "Yes on area highlight"): **Area highlight**,
+  a box highlighted as with a marker (a rectangle with no outline, its color multiplied with
+  the page), so black text in it stays black.
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
@@ -235,9 +239,6 @@ The owner sets this list; nothing below is promised until it's here.
     and **resizing pages that already exist** (the owner: "Resize should be able to change
     pages that already exist"), with a warning that the objects, text and pictures already on
     the page keep their size (nothing is scaled).
-  - **Area highlight** (the owner, 9 Dec 2026: "Yes on area highlight"): a rectangle with no
-    border and a see-through fill that blends like a marker (multiply), so black text under
-    it stays black, as Foxit's and Bluebeam's.
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
     PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
     of the page, not a picture of it).

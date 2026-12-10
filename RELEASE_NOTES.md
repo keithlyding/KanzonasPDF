@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.1
+
+**New**
+- Area highlight (under Highlight's arrow on the Home and Markup tabs): drag a box to highlight everything in it, as with a marker. Black text in it stays black.
+
+## 1.19.1 (es)
+
+**Novedades**
+- Resaltado de área (en la flecha de Resaltado, en las pestañas Inicio y Marcas): arrastre un recuadro para resaltar todo lo que contiene, como con un marcador. El texto negro que contiene sigue negro.
+
+## 1.19.1 (it)
+
+**Novità**
+- Evidenzia area (nella freccia di Evidenzia, nelle schede Home e Annotazioni): trascina un riquadro per evidenziare tutto ciò che contiene, come con un evidenziatore. Il testo nero al suo interno resta nero.
+
+## 1.19.1 (zh_CN)
+
+**新功能**
+- 区域高亮（“开始”和“标注”选项卡中“高亮”的箭头下）：拖出一个框，像用荧光笔一样高亮其中的所有内容。框内的黑色文字保持黑色。
+
 ## 1.19
 
 **New**

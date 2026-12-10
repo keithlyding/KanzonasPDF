@@ -22,7 +22,8 @@ here, with where they stand:
    does well. Xournal++-style layers (a page style layer and a content layer) are the template
    part of this: a master slide. Links: asked him what he means (9 Dec 2026, on #179).
 2. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
-    and the translations.
+    and the translations. MrWorldAr (#179, 9 Dec 2026): "its good but its not much usefull (at
+    least for me)": what he asked for was right-to-left text in Edit text (done in 1.19).
 
 Already in the app: Crop pages, Full screen, the laser pointer in presentation mode (L), SVG
 through the Image tool, Fill opacity. Fixed: the Pen staying picked (1.18.2); Arabic in headers,
