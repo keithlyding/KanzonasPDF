@@ -9,6 +9,50 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.3
+
+**New**
+- A new help window (Help > User manual, F1): one chapter at a time, with numbered topics, each topic's shortcut and where to find it, tips in a yellow box, and pictures of the ribbon and of sample pages. The contents are on the left.
+- Search lists every place it finds; Enter goes to the next one and Shift+Enter to the one before. Back and Forward (Alt+Left, Alt+Right) go through the places you've opened, and the text size you pick is remembered.
+- A new last chapter, All commands, lists every command in the menus and every CAD command, with its shortcut and what it does.
+- The Text markup and comments chapter is rewritten with steps, tips and pictures; the other chapters follow in the next versions.
+
+**Fixed**
+- Enter in the manual's search box skipped every other match.
+
+## 1.19.3 (es)
+
+**Novedades**
+- Una nueva ventana de ayuda (Ayuda > Manual del usuario, F1): un capítulo cada vez, con temas numerados, el método abreviado de cada tema y dónde encontrarlo, consejos en un recuadro amarillo e imágenes de la cinta y de páginas de ejemplo. El contenido está a la izquierda.
+- La búsqueda muestra todos los lugares que encuentra; Enter va al siguiente y Shift+Enter al anterior. Atrás y Adelante (Alt+Izquierda, Alt+Derecha) recorren los lugares que ha abierto, y se recuerda el tamaño de texto que elija.
+- Un nuevo último capítulo, Todos los comandos, muestra cada comando de los menús y cada comando CAD, con su método abreviado y lo que hace.
+- El capítulo Marcas de texto y comentarios está reescrito con pasos, consejos e imágenes; los demás capítulos siguen en las próximas versiones.
+
+**Correcciones**
+- Enter en el cuadro de búsqueda del manual se saltaba una de cada dos coincidencias.
+
+## 1.19.3 (it)
+
+**Novità**
+- Una nuova finestra della guida (Guida > Manuale utente, F1): un capitolo alla volta, con argomenti numerati, la scorciatoia di ogni argomento e dove trovarlo, suggerimenti in un riquadro giallo e immagini della barra multifunzione e di pagine di esempio. Il sommario è a sinistra.
+- La ricerca elenca tutti i punti che trova; Invio va al successivo e Shift+Invio al precedente. Indietro e Avanti (Alt+Sinistra, Alt+Destra) ripercorrono i punti che hai aperto, e la dimensione del testo che scegli viene ricordata.
+- Un nuovo ultimo capitolo, Tutti i comandi, elenca ogni comando dei menu e ogni comando CAD, con la sua scorciatoia e ciò che fa.
+- Il capitolo Annotazioni di testo e commenti è riscritto con passaggi, suggerimenti e immagini; gli altri capitoli seguiranno nelle prossime versioni.
+
+**Correzioni**
+- Invio nella casella di ricerca del manuale saltava una corrispondenza su due.
+
+## 1.19.3 (zh_CN)
+
+**新功能**
+- 全新的帮助窗口（帮助 > 用户手册，F1）：每次显示一章，主题带编号，列出每个主题的快捷键和所在位置，提示放在黄色框中，并配有功能区和示例页面的图片。目录在左侧。用户手册目前仍为英文。
+- 搜索会列出找到的每一处；Enter 转到下一处，Shift+Enter 转到上一处。后退和前进（Alt+左、Alt+右）可在打开过的位置之间来回，所选的文字大小会被记住。
+- 新增最后一章“所有命令”，列出菜单中的每个命令和每个 CAD 命令，以及它的快捷键和作用。
+- Text markup and comments 一章已用步骤、提示和图片重写；其他章节将在后续版本中陆续更新。
+
+**修复**
+- 在手册的搜索框中按 Enter 会每隔一处跳过一个匹配项。
+
 ## 1.19.2
 
 **New**

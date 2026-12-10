@@ -57,9 +57,41 @@ on a branch (it copies `brand/out/kanzonas-logo-source.png` into `assets/` and
 tests/test_logo_source.py fails if the logo here doesn't match that record), as a user-facing
 change. (The app icon is still drawn by `tools_make_assets.py` here.)
 
+## Help template
+The help window (`kanzonas/help_window.py`: how the user manual is shown, its colors, sizes and
+spacing) comes from the Kanzonas-Site repository's `help/` folder, the single source of truth
+for every Kanzonas app's help (the owner's decision, 10 Dec 2026): `help/help_window.py`, with
+the rules for writing a manual in `help/SPEC.md`. Never edit `kanzonas/help_window.py` here:
+change it there first, then here run `python tools/update_help.py <that site commit>` on a
+branch (it copies the file in unchanged and records the commit and SHA-256 in
+`kanzonas/HELP_SOURCE.txt`; tests/test_help_source.py fails if the copy doesn't match that
+record; `.gitattributes` keeps git from giving it Windows line endings), as a user-facing
+change. What it shows is this app's own (`kanzonas/help.py`, the
+manual, the All commands chapter), written by help/SPEC.md.
+When the help window changes in Kanzonas-Site, nothing is done here right away (the owner, 10
+Dec 2026): the newest one is copied in the next time this app's help changes, or when the
+owner asks.
+
 ## Plans and decisions
 The order of work and the owner's decisions are in docs/ROADMAP.md: read it before starting a
 feature, and update it when a decision changes or a piece of work lands.
+
+## Scope: what the app is for (the owner, 10 Dec 2026)
+KanzonasPDF is a fast, light PDF reader and editor: reading, marking up, editing and producing
+PDFs, with tools for engineering drawings (CAD mode, measuring, takeoff). It is not a
+presentation program, a word processor or a drawing program, and it must not grow clunky or
+heavy to download. Every new feature request goes through three questions before it is
+planned, the owner's own requests included:
+1. Is it about reading, marking up, editing or producing PDFs, or working with engineering
+   drawings?
+2. Would a typical user notice it's missing?
+3. Can it fit without a new ribbon button or tab and without a new library?
+
+Two "no" answers: it goes to docs/REQUESTS.md (kept, in case more people ask for it), not to
+docs/ROADMAP.md. Say so plainly and push back, also when the owner asks for it (the owner: "I
+can override if I still want something but I want you to push back if I do"). The download
+size comes from the libraries bundled, not from the app's own code: never add a heavy library
+for a niche feature. Taking out a feature people already use is the owner's decision only.
 
 ## Every user-facing change must update, in the same commit:
 1. **The user manual** `kanzonas/manual.py` (Help > User manual, F1). Describe new or changed
@@ -67,6 +99,11 @@ feature, and update it when a decision changes or a piece of work lands.
    (including the keyboard shortcut table). Name menu commands exactly as the menu shows them.
    The self-test check "user manual covers every command" fails the Windows build if a menu
    command is missing from the manual, but it cannot catch wording that has become wrong.
+   **Every change to the help is checked with the Kanzonas-Site session before it merges**
+   (the owner, 10 Dec 2026): the manual's text, the help window, the All commands chapter and
+   the CAD command line's list of commands. Send it what changes (with a picture when it
+   shows); it checks it against help/SPEC.md and answers, and takes to the owner anything
+   that would change the help window itself (AGENTS.md, Help template).
 2. **The version**: bump `__version__` in `kanzonas/__init__.py` (see "Take the version
    number at merge time" above).
 3. **CHANGELOG.md**: add a row for the new version (and fill in the previous row's commit).

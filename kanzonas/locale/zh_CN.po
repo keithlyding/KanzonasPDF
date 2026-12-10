@@ -13372,3 +13372,297 @@ msgstr "区域高亮"
 
 msgid "Area highlight: drag a box to highlight everything in it, as with a marker (text in it stays black)"
 msgstr "区域高亮：拖出一个框，像用荧光笔一样高亮其中的所有内容（框内的黑色文字保持黑色）"
+
+msgid "Other commands"
+msgstr "其他命令"
+
+msgid "Save the document under another name or in another folder"
+msgstr "以其他名称或在其他文件夹中保存文档"
+
+msgid "Print the document"
+msgstr "打印文档"
+
+msgid "Close the document shown (it asks first when there are unsaved changes)"
+msgstr "关闭当前显示的文档（有未保存的更改时会先询问）"
+
+msgid "Close the program"
+msgstr "关闭程序"
+
+msgid "Delete the selected markups"
+msgstr "删除所选标注"
+
+msgid "The name recorded on your markups and printed on stamps"
+msgstr "记录在您的标注上并打印在图章上的名称"
+
+msgid "Find a word or phrase in the document"
+msgstr "在文档中查找词语或短语"
+
+msgid "Go to the next place the word searched for is found"
+msgstr "转到下一个找到所搜索词语的位置"
+
+msgid "Go to the place before, where the word searched for is found"
+msgstr "转到上一个找到所搜索词语的位置"
+
+msgid "Show the page larger"
+msgstr "放大显示页面"
+
+msgid "Show the page smaller"
+msgstr "缩小显示页面"
+
+msgid "Show the page at its printed size (100%)"
+msgstr "按打印尺寸显示页面（100%）"
+
+msgid "Show or hide the Pages panel: a small picture of each page"
+msgstr "显示或隐藏“页面”面板：每页的小图"
+
+msgid "Show or hide the Bookmarks panel"
+msgstr "显示或隐藏“书签”面板"
+
+msgid "Show or hide the Properties panel: the color, border and style of what's selected or of the tool"
+msgstr "显示或隐藏“属性”面板：所选内容或工具的颜色、边框和样式"
+
+msgid "Show or hide the Tool chest: your saved markups, ready to place"
+msgstr "显示或隐藏“工具箱”：您保存的标注，可随时放置"
+
+msgid "Show or hide the list of the document's markups"
+msgstr "显示或隐藏文档的标注列表"
+
+msgid "Show the document twice, side by side, to see two places at once"
+msgstr "并排显示文档两次，以便同时查看两个位置"
+
+msgid "The grid's spacing, color and whether markups snap to it"
+msgstr "网格的间距、颜色以及标注是否对齐到网格"
+
+msgid "Light or dark, as the operating system is set"
+msgstr "浅色或深色，跟随操作系统设置"
+
+msgid "Light or dark, as Windows is set"
+msgstr "浅色或深色，跟随 Windows 设置"
+
+msgid "Dark text on a light background"
+msgstr "浅色背景上的深色文字"
+
+msgid "Light text on a dark background"
+msgstr "深色背景上的浅色文字"
+
+msgid "Show each toolbar button's name beside its icon"
+msgstr "在工具栏按钮图标旁显示其名称"
+
+msgid "See and change the keyboard shortcuts of every command"
+msgstr "查看并更改每个命令的键盘快捷键"
+
+msgid "Line the selected items up on their centers, one above the other"
+msgstr "将所选项目按中心对齐，上下排列"
+
+msgid "Line the selected items up on their middles, side by side"
+msgstr "将所选项目按中线对齐，左右排列"
+
+msgid "Align to the item selected first"
+msgstr "对齐到最先选择的项目"
+
+msgid "Align to the item selected last"
+msgstr "对齐到最后选择的项目"
+
+msgid "Align to the box around everything selected"
+msgstr "对齐到包围所有所选内容的框"
+
+msgid "Align to the page's edges and center"
+msgstr "对齐到页面的边缘和中心"
+
+msgid "Let every locked markup be moved and changed again"
+msgstr "让所有锁定的标注可以再次移动和更改"
+
+msgid "Add a header and footer, page numbers or Bates numbers to the pages"
+msgstr "为页面添加页眉和页脚、页码或 Bates 编号"
+
+msgid "Find words or patterns (phone numbers, e-mail addresses...) and mark them for redaction"
+msgstr "查找词语或模式（电话号码、电子邮件地址……）并标记为待涂黑"
+
+msgid "Black out for good what every redaction mark covers"
+msgstr "永久涂黑每个涂黑标记所覆盖的内容"
+
+msgid "Save a copy of the document that takes less space"
+msgstr "保存一份占用空间更小的文档副本"
+
+msgid "Set the drawing's scale, so measurements read in real units"
+msgstr "设置图纸比例，使测量值以实际单位显示"
+
+msgid "A list of the document's measurements, with totals"
+msgstr "文档测量的列表，含合计"
+
+msgid "Sign the document with a digital certificate, so changes after signing can be detected"
+msgstr "使用数字证书签署文档，以便检测签署后的更改"
+
+msgid "Who signed the document, when, and whether it was changed after"
+msgstr "谁签署了文档、何时签署，以及之后是否被更改"
+
+msgid "This manual"
+msgstr "本手册"
+
+msgid "The program's version, license and credits"
+msgstr "程序的版本、许可证和致谢"
+
+msgid "Copy the pages selected in the page list, to paste them in this document or another"
+msgstr "复制页面列表中所选的页面，以便粘贴到此文档或其他文档"
+
+msgid "Cut the pages selected in the page list, to paste them somewhere else"
+msgstr "剪切页面列表中所选的页面，以便粘贴到别处"
+
+msgid "Paste the pages copied or cut after the page selected in the page list"
+msgstr "将复制或剪切的页面粘贴到页面列表中所选页面之后"
+
+msgid "Insert the pages of another PDF (or pictures) into this document"
+msgstr "将另一个 PDF 的页面（或图片）插入此文档"
+
+msgid "Add an empty page, the size of the current one, after it"
+msgstr "在当前页之后添加一个与其大小相同的空白页"
+
+msgid "Save the selected pages as a new PDF"
+msgstr "将所选页面另存为新的 PDF"
+
+msgid "Show or hide the boxes beside the page with the comments' text"
+msgstr "显示或隐藏页面旁显示注释文字的框"
+
+msgid "Draw, type or load your signature, kept for signing documents"
+msgstr "绘制、输入或载入您的签名，保存以便签署文档"
+
+msgid "Draw, type or load your initials, kept for initialing pages"
+msgstr "绘制、输入或载入您的姓名缩写，保存以便在页面上签缩写"
+
+msgid "Remove the document's password and restrictions (you need its owner password)"
+msgstr "删除文档的密码和限制（需要其所有者密码）"
+
+msgid "Remove every digital signature from the document"
+msgstr "删除文档中的所有数字签名"
+
+msgid "Place your signature or initials on many pages at once"
+msgstr "一次在多个页面上放置您的签名或姓名缩写"
+
+msgid "Sign or initial every signature placeholder in the document"
+msgstr "在文档中的每个签名占位符处签名或签缩写"
+
+msgid "Black out for good what the selected redaction marks cover"
+msgstr "永久涂黑所选涂黑标记所覆盖的内容"
+
+msgid "Delete the document's comments and markups (you choose which)"
+msgstr "删除文档的注释和标注（由您选择删除哪些）"
+
+msgid "Set the selected comment's review status to Accepted"
+msgstr "将所选注释的审阅状态设为“已接受”"
+
+msgid "Set the selected comment's review status to Rejected"
+msgstr "将所选注释的审阅状态设为“已拒绝”"
+
+msgid "Set the selected comment's review status to Cancelled"
+msgstr "将所选注释的审阅状态设为“已取消”"
+
+msgid "Set the selected comment's review status to Completed"
+msgstr "将所选注释的审阅状态设为“已完成”"
+
+msgid "Take the review status off the selected comment"
+msgstr "清除所选注释的审阅状态"
+
+msgid "Mark or unmark the selected comment (a check mark only you use)"
+msgstr "标记或取消标记所选注释（仅供您自己使用的勾选标记）"
+
+msgid "Open a protected document's restricted features with its password"
+msgstr "使用密码解锁受保护文档的受限功能"
+
+msgid "Save the document as a Word file"
+msgstr "将文档保存为 Word 文件"
+
+msgid "Save the document's tables as an Excel file"
+msgstr "将文档中的表格保存为 Excel 文件"
+
+msgid "Save each page as a PowerPoint slide"
+msgstr "将每页保存为一张 PowerPoint 幻灯片"
+
+msgid "Save the pages' lines and text as an AutoCAD drawing"
+msgstr "将页面的线条和文字保存为 AutoCAD 图纸"
+
+msgid "Save each page as a PNG picture"
+msgstr "将每页保存为 PNG 图片"
+
+msgid "Save each page as a JPEG picture"
+msgstr "将每页保存为 JPEG 图片"
+
+msgid "Save the document's text as a plain text file"
+msgstr "将文档的文字保存为纯文本文件"
+
+msgid "Add a text or picture watermark to the pages"
+msgstr "为页面添加文字或图片水印"
+
+msgid "Remove a background color or picture from the pages"
+msgstr "删除页面的背景颜色或背景图片"
+
+msgid "Put the bookmarks in the order of the pages they go to"
+msgstr "按书签指向的页面顺序排列书签"
+
+msgid "Put the bookmarks in alphabetical order"
+msgstr "按字母顺序排列书签"
+
+msgid "Open every bookmark that has bookmarks under it"
+msgstr "展开所有包含子书签的书签"
+
+msgid "Close every bookmark that has bookmarks under it"
+msgstr "折叠所有包含子书签的书签"
+
+msgid "Make the selected bookmark bold, or plain again"
+msgstr "将所选书签设为粗体，或恢复为普通"
+
+msgid "Make the selected bookmark italic, or plain again"
+msgstr "将所选书签设为斜体，或恢复为普通"
+
+msgid "Choose the selected bookmark's color"
+msgstr "选择所选书签的颜色"
+
+msgid "Every command of the program, by menu, with its shortcut and what it does. Type any of them in the command palette (Help > Command palette, Ctrl+Shift+P), or, in CAD mode, on the command line at the bottom of the window: from the second letter it lists the commands whose name starts with what you typed."
+msgstr "程序的所有命令，按菜单排列，并附快捷键和作用说明。可以在命令面板（帮助 > 命令面板，Ctrl+Shift+P）中输入任一命令；在 CAD 模式下，也可以在窗口底部的命令行中输入：从第二个字母起，会列出名称以所输入内容开头的命令。"
+
+msgid "In CAD mode, type a command's short name or the start of its name over the drawing and press Enter. Enter on an empty line repeats the last command."
+msgstr "在 CAD 模式下，在图纸上直接输入命令的简称或名称开头，然后按 Enter。在空行上按 Enter 会重复上一个命令。"
+
+msgid "Short names"
+msgstr "简称"
+
+msgid "What it does"
+msgstr "作用"
+
+msgid "Back (Alt+Left)"
+msgstr "后退 (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "前进 (Alt+Right)"
+
+msgid "Search the manual: Enter for the next place, Shift+Enter for the one before"
+msgstr "搜索手册：按 Enter 转到下一处，按 Shift+Enter 转到上一处"
+
+msgid "Search the manual"
+msgstr "搜索手册"
+
+msgid "Smaller text (Ctrl+minus)"
+msgstr "缩小文字 (Ctrl+减号)"
+
+msgid "Larger text (Ctrl+plus)"
+msgstr "放大文字 (Ctrl+加号)"
+
+msgid "Places found"
+msgstr "找到的位置"
+
+msgid "Previous chapter"
+msgstr "上一章"
+
+msgid "Next chapter"
+msgstr "下一章"
+
+msgid "Shortcut:"
+msgstr "快捷键："
+
+msgid "Tip:"
+msgstr "提示："
+
+msgid "All commands"
+msgstr "所有命令"
+
+msgid "{n} found"
+msgstr "找到 {n} 处"

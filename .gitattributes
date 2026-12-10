@@ -1,0 +1,3 @@
+# Files copied in unchanged from Kanzonas-Site and checked by SHA-256: no line-ending
+# conversion on checkout (Windows would give them CRLF, another file than the one recorded)
+kanzonas/help_window.py -text

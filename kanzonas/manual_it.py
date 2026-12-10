@@ -6,8 +6,7 @@ tables, lists and links, and the menu commands named as the Italian interface na
 
 MANUAL = """
 <h1>Manuale utente di KanzonasPDF</h1>
-<p>Un lettore ed editor di PDF gratuito. Usa l'indice a sinistra oppure scrivi nella casella
-<b>Trova nel manuale</b> qui sopra.</p>
+<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio (o F3) va al successivo e Shift+Invio (Shift+F3) al precedente. Le frecce in alto, o Alt+Sinistra e Alt+Destra, tornano indietro e avanti tra i punti che hai aperto. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+meno, Ctrl+più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
 
 <h2 id="audit-fixes">Protezione del documento e modifica sicura</h2>
 <p>Applica oscuramenti rimuove qualsiasi tracciato vettoriale che tocca un segno, anche la parte del
@@ -56,16 +55,17 @@ calibrazione del disegno. Appiattisci lascia come segni i segni di oscuramento n
 letterale nelle celle, compreso il testo che inizia con un segno di uguale. L'OCR disattiva la telemetria di ONNX Runtime
 prima di creare le sessioni di riconoscimento.</p>
 <h2 id="start">Primi passi</h2>
-<ul>
-<li><b>Aprire un PDF:</b> File &gt; Apri (Ctrl+O), trascina un file sulla finestra oppure scegline uno in
+<h3 id="start-0">Aprire un PDF</h3>
+<p>File &gt; Apri (Ctrl+O), trascina un file sulla finestra oppure scegline uno in
 File &gt; Apri recenti. Ogni file si apre in una propria scheda, alla pagina e con lo zoom in cui l'avevi lasciato (la
 scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui). La freccia
 all'estremità destra delle schede elenca tutti i documenti aperti: scegline uno per mostrarlo, per quanti ce ne siano. Se
 KanzonasPDF è già aperto, un PDF aperto da Esplora file, da un'e-mail o da un browser si apre in una nuova scheda
 al suo interno e la finestra passa in primo piano (ripristinata se era ridotta a icona). Se apri un file
 già aperto passi alla sua scheda; se il file è cambiato sul disco da quando è stato aperto, la scheda
-lo mostra com'è adesso (chiedendo prima se la scheda ha modifiche non salvate).</li>
-<li><b>Creare un nuovo PDF:</b> File &gt; <b>Nuovo PDF...</b> (Ctrl+N, oppure scheda Pagine &gt; Nuovo PDF)
+lo mostra com'è adesso (chiedendo prima se la scheda ha modifiche non salvate).</p>
+<h3 id="start-1">Creare un nuovo PDF</h3>
+<p>File &gt; <b>Nuovo PDF...</b> (Ctrl+N, oppure scheda Pagine &gt; Nuovo PDF)
 chiede il formato della pagina (Lettera, Legale, Tabloid, da ANSI C a E, da ARCH A a E, da A4 ad A0) e
 l'orientamento verticale o orizzontale, poi apre una scheda chiamata Senza titolo 1 con una pagina vuota. Aggiungi pagine con
 Inserisci pagina vuota dopo la corrente o Inserisci pagine da file (PDF e immagini), disegna, scrivi o
@@ -76,8 +76,9 @@ Preferenze &gt; Pagine e visualizzazione &gt; Formato pagina del nuovo PDF. Senz
 vuota crea un nuovo PDF allo stesso modo, e Inserisci pagine da file crea un nuovo PDF non salvato a partire
 dai file che scegli. Quando tra i file ci sono immagini, Inserisci pagine da file offre <b>Rendi le immagini
 ricercabili (riconoscimento del testo, OCR)</b>, come Crea PDF da immagini (la stessa scelta,
-ricordata): sulle pagine create dalle immagini il testo viene riconosciuto una volta inserite.</li>
-<li><b>Salva:</b> Ctrl+S (in grigio quando non c'è niente da salvare: nessuna modifica dall'ultimo salvataggio). <b>Salva con nome:</b> Ctrl+Shift+S. (Per una copia d'archivio, vedi Salva come PDF/A
+ricordata): sulle pagine create dalle immagini il testo viene riconosciuto una volta inserite.</p>
+<h3 id="start-2">Salva</h3>
+<p>Ctrl+S (in grigio quando non c'è niente da salvare: nessuna modifica dall'ultimo salvataggio). <b>Salva con nome:</b> Ctrl+Shift+S. (Per una copia d'archivio, vedi Salva come PDF/A
 in Strumenti per i documenti.) Un file aperto in una scheda non viene mai sovrascritto: Salva con
 nome, Salva come PDF/A, Estrai pagine, Combina file, le copie salvate da Comprimi, Marca temporale
 e firma digitale, e un allegato salvato avvisano che il file è aperto e non scrivono nulla. Chiudi
@@ -89,8 +90,9 @@ e tutti i 100 passaggi entrano anche in PDF molto grandi; la cronologia resta co
 (256 MB per documento, 512 MB per tutti i documenti aperti insieme; i passaggi più vecchi vengono eliminati per primi).
 Se Annulla diventa grigio prima di tornare al punto di partenza, i passaggi precedenti sono oltre i
 100 conservati (o il limite di memoria) e non si possono annullare; il file com'era all'apertura
-resta sul disco finché non lo salvi sopra.</li>
-<li><b>Pannelli:</b> Pagine (F4), Segnalibri (F9), Livelli, Oggetti e Raccolte partono a sinistra,
+resta sul disco finché non lo salvi sopra.</p>
+<h3 id="start-3">Pannelli</h3>
+<p>Pagine (F4), Segnalibri (F9), Livelli, Oggetti e Raccolte partono a sinistra,
 Proprietà (F6) e la Cassetta degli attrezzi (F8) a destra, l'Elenco annotazioni (F7) in basso; la
 Vista divisa è F10. Visualizza &gt; <b>Pannello Livelli</b>, <b>Pannello Oggetti</b> e <b>Pannello Raccolte</b>
 aprono e chiudono gli altri tre (Visualizza &gt; Scorciatoie da tastiera può assegnare loro dei tasti).
@@ -104,8 +106,10 @@ sinistro</b> / <b>Sposta sul lato destro</b>; il resto di quel menu elenca i pan
 degli strumenti da mostrare o nascondere. I pannelli che avevi aperti quando hai chiuso
 KanzonasPDF (i loro lati, le loro dimensioni e quale è in primo piano dove i pannelli sono schede)
 ricompaiono al successivo avvio; una finestra in cui si estrae una scheda parte con i pannelli della
-finestra da cui proviene. La Vista divisa all'avvio è sempre chiusa.</li>
-<li><b>Un documento in una finestra a sé</b> (per un secondo monitor): trascina la sua scheda verso l'alto o verso il basso fuori
+finestra da cui proviene. La Vista divisa all'avvio è sempre chiusa.</p>
+<h3 id="start-4">Un documento in una finestra a sé</h3>
+<p class="where">per un secondo monitor</p>
+<p>Trascina la sua scheda verso l'alto o verso il basso fuori
 dalla barra delle schede e rilasciala, oppure fai clic destro sulla scheda &gt; <b>Sposta in una nuova finestra</b>, oppure Visualizza &gt;
 <b>Sposta scheda in una nuova finestra</b> (Ctrl+Shift+N). Il documento non viene riaperto: le modifiche non salvate
 e la cronologia degli annullamenti lo seguono. Rilascia una scheda sulle schede di un'altra finestra di KanzonasPDF (oppure fai clic destro
@@ -115,14 +119,16 @@ finestra; chiudere la finestra principale (la prima) le chiude tutte, e la riape
 file all'avvio riporta i documenti di tutte le finestre nella finestra principale. Chiudere una
 finestra separata con più documenti chiede conferma solo per i documenti di quella finestra. Le opzioni di visualizzazione
 (griglia, aggancio, caselle dei commenti, evidenziazione dei campi modulo, visualizzazione delle annotazioni, controllo ortografico, tema, modalità del
-mouse) sono le stesse in tutte le finestre: se ne cambi una, il menu di ogni finestra si adegua.</li>
-<li><b>Chiudere KanzonasPDF:</b> con un solo documento aperto, ti viene chiesto di salvarlo se ha
+mouse) sono le stesse in tutte le finestre: se ne cambi una, il menu di ogni finestra si adegua.</p>
+<h3 id="start-5">Chiudere KanzonasPDF</h3>
+<p>Con un solo documento aperto, ti viene chiesto di salvarlo se ha
 modifiche non salvate. Con più documenti aperti ricevi una sola domanda: elenca quelli con
 modifiche non salvate e propone <b>Salva tutto</b>, <b>Non salvare</b> o <b>Annulla</b> (Annulla lascia
 tutto aperto); se nessuno ha modifiche non salvate chiede "Chiuderli tutti e uscire?" (puoi disattivare questa domanda
 in Preferenze &gt; Avvio e apertura &gt; <b>Chiedi prima di chiudere KanzonasPDF con più documenti
-aperti</b>). Chiudere una scheda chiede conferma solo per quel documento.</li>
-<li><b>Barra multifunzione:</b> i comandi sono raggruppati in schede: Home, Annotazioni, Misure, Disponi, Revisione,
+aperti</b>). Chiudere una scheda chiede conferma solo per quel documento.</p>
+<h3 id="start-6">Barra multifunzione</h3>
+<p>I comandi sono raggruppati in schede: Home, Annotazioni, Misure, Disponi, Revisione,
 Proteggi, Moduli, Pagine, Stampa e Visualizza. La scheda <b>Annotazioni</b> contiene solo annotazioni: commenti, note, caselle
 di testo, richiami, timbri, legende, forme e icone di file allegati. Le annotazioni restano modificabili in qualsiasi visualizzatore
 PDF (Adobe Reader, browser) finché non le appiattisci. Tutto il resto che aggiungi (immagini,
@@ -156,37 +162,46 @@ nasconde o mostra la barra dei menu File, Modifica, Visualizza...; quando è nas
 delle schede della barra multifunzione contiene tutti i menu, e tutte le scorciatoie da tastiera continuano a funzionare. <b>Comprimi barra multifunzione</b>
 (Ctrl+F1, o doppio clic su una scheda) mostra solo i nomi delle schede; fai clic su una scheda per riaprirla. Togli la spunta da
 Visualizza &gt; <b>Barra multifunzione (al posto delle barre degli strumenti)</b> per le classiche barre degli strumenti compatte (zoom, numero di pagina
-e Trova tornano allora nella barra degli strumenti superiore). I menu contengono sempre tutti i comandi. Il menu <b>Strumenti</b> contiene tutti gli strumenti: prima Seleziona, Mano, Modifica testo e Modifica oggetti, poi gli altri in sottomenu per tipo: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Disegno.</li>
-<li><b>Barra dei pannelli:</b> le icone sul bordo sinistro aprono i pannelli Pagine, Segnalibri, Livelli, Oggetti,
+e Trova tornano allora nella barra degli strumenti superiore). I menu contengono sempre tutti i comandi. Il menu <b>Strumenti</b> contiene tutti gli strumenti: prima Seleziona, Mano, Modifica testo e Modifica oggetti, poi gli altri in sottomenu per tipo: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Disegno.</p>
+<h3 id="start-7">Barra dei pannelli</h3>
+<p>Le icone sul bordo sinistro aprono i pannelli Pagine, Segnalibri, Livelli, Oggetti,
 Raccolte, Proprietà, Cassetta degli attrezzi ed Elenco annotazioni, quanti ne vuoi insieme; un'icona illuminata
 è un pannello visibile. Fai di nuovo clic su un'icona illuminata per chiudere il suo pannello e avere più spazio
 per la pagina (un pannello che è una scheda dietro un altro passa prima in primo piano). C'è anche l'icona
 Allegati. Visualizza &gt; <b>Mostra barra dei pannelli (bordo sinistro)</b> nasconde la barra; il menu
-Visualizza e il pulsante di chiusura di ogni pannello continuano ad aprire e chiudere i pannelli.</li>
-<li><b>Tavolozza dei comandi</b> (Ctrl+Shift+P; menu Guida, scheda Visualizza): digita alcune lettere di ciò che
+Visualizza e il pulsante di chiusura di ogni pannello continuano ad aprire e chiudere i pannelli.</p>
+<h3 id="start-8">Tavolozza dei comandi</h3>
+<p class="where">Ctrl+Shift+P; menu Guida, scheda Visualizza</p>
+<p>Digita alcune lettere di ciò che
 vuoi fare e scegli il comando dall'elenco; Invio lo esegue. Ogni comando di menu e ogni strumento è
 presente con il suo menu e la sua scorciatoia, quindi non devi cercare nulla nella barra multifunzione. Le lettere
 devono solo comparire nell'ordine giusto ("sal nom" trova Salva con nome, "ruo sin" trova Ruota pagina a sinistra), e i
-comandi eseguiti di recente dalla tavolozza compaiono per primi.</li>
-<li><b>Modalità notturna (linee bianche su nero)</b> (F12; menu Visualizza, scheda Visualizza, Preferenze &gt; Pagine
-e visualizzazione): disegna le pagine come uno schermo CAD. La luminosità viene invertita e i colori vengono mantenuti, quindi
+comandi eseguiti di recente dalla tavolozza compaiono per primi.</p>
+<h3 id="start-9">Modalità notturna (linee bianche su nero)</h3>
+<p class="where">F12; menu Visualizza, scheda Visualizza, Preferenze &gt; Pagine
+e visualizzazione</p>
+<p>Disegna le pagine come uno schermo CAD. La luminosità viene invertita e i colori vengono mantenuti, quindi
 linee e testo neri diventano bianchi su un foglio nero, mentre una linea rossa resta rossa e un'evidenziazione
 gialla resta gialla. Anche immagini e scansioni vengono invertite, come un negativo. Cambia solo lo schermo:
 stampa, esportazione, Cattura area e file salvato restano quelli di sempre. La tua scelta
-viene ricordata.</li>
-<li><b>Migliora linee sottili</b> (menu Visualizza, Preferenze &gt; Pagine e visualizzazione; attivo per impostazione predefinita):
-ogni linea viene disegnata larga almeno un pixel dello schermo, come l'opzione omonima di Acrobat. I disegni
+viene ricordata.</p>
+<h3 id="start-10">Migliora linee sottili</h3>
+<p class="where">menu Visualizza, Preferenze &gt; Pagine e visualizzazione; attivo per impostazione predefinita</p>
+<p>Ogni linea viene disegnata larga almeno un pixel dello schermo, come l'opzione omonima di Acrobat. I disegni
 CAD usano linee molto sottili (un decimo di punto o meno); alla loro larghezza reale coprono solo
 una parte di un pixel dello schermo quando lo zoom è ridotto e appaiono grigio chiaro. Con questa opzione attiva restano scure e
 leggibili a qualsiasi zoom. Cambia solo lo schermo: stampa, esportazione, OCR, Confronta e file
-salvato usano le larghezze reali delle linee. La tua scelta viene ricordata.</li>
-<li><b>Mostra spessori di linea</b> (menu Visualizza, la freccia del gruppo Visualizzazione della scheda Visualizza, Preferenze &gt; Pagine e visualizzazione;
-attivo per impostazione predefinita): le linee vengono disegnate con lo spessore che dà loro il disegno. Disattivalo per disegnare
+salvato usano le larghezze reali delle linee. La tua scelta viene ricordata.</p>
+<h3 id="start-11">Mostra spessori di linea</h3>
+<p class="where">menu Visualizza, la freccia del gruppo Visualizzazione della scheda Visualizza, Preferenze &gt; Pagine e visualizzazione;
+attivo per impostazione predefinita</p>
+<p>Le linee vengono disegnate con lo spessore che dà loro il disegno. Disattivalo per disegnare
 ogni linea del disegno della pagina sottile, larga un pixel dello schermo, come fanno i programmi CAD con gli spessori di linea
 nascosti: un contorno spesso e una linea di quota sottile appaiono uguali, e le linee vicine restano separate quando
 lo zoom è ridotto. Le annotazioni mantengono la propria larghezza. Cambia solo lo schermo: stampa, esportazione, OCR,
-Confronta e file salvato usano le larghezze reali delle linee. La tua scelta viene ricordata.</li>
-<li><b>Annotazioni fuori dalla pagina:</b> metti annotazioni, immagini e disegni catturati ovunque nel grigio
+Confronta e file salvato usano le larghezze reali delle linee. La tua scelta viene ricordata.</p>
+<h3 id="start-12">Annotazioni fuori dalla pagina</h3>
+<p>Metti annotazioni, immagini e disegni catturati ovunque nel grigio
 attorno a una pagina: accanto a un disegno, oppure altre tavole incollate a fianco per ricomporre un disegno diviso su
 più fogli (Cattura area, Shift+P, le mantiene nitide). Il grigio funziona come sempre; una pagina con annotazioni accanto
 riceve solo lo spazio che serve, su quei lati (lo stesso a sinistra e a destra, così le pagine restano allineate; con
@@ -203,13 +218,14 @@ Sanifica documento e Rimuovi le informazioni nascoste (quando applichi gli oscur
 tutto fuori da una pagina. La prima volta in un documento che qualcosa che disegni, incolli o sposti esce dalla
 pagina, KanzonasPDF chiede come stampare queste annotazioni: <b>Non stamparle</b>, <b>Stesso foglio</b> o
 <b>Foglio aggiuntivo</b>; la tua risposta è l'impostazione iniziale della finestra Stampa (lì puoi cambiarla).
-Seleziona <b>Non chiedere più</b> perché non lo chieda più.</li>
-<li><b>Tema:</b> Visualizza &gt; Tema (Come Windows, oppure Come il sistema su Linux e macOS; Chiaro, Scuro). I menu, anche quelli del clic destro, seguono il tema; il grigio intorno alle pagine resta grigio. Visualizza &gt; Mostra etichette di testo sulle
+Seleziona <b>Non chiedere più</b> perché non lo chieda più.</p>
+<h3 id="start-13">Tema</h3>
+<p>Visualizza &gt; Tema (Come Windows, oppure Come il sistema su Linux e macOS; Chiaro, Scuro). I menu, anche quelli del clic destro, seguono il tema; il grigio intorno alle pagine resta grigio. Visualizza &gt; Mostra etichette di testo sulle
 barre degli strumenti aggiunge i nomi sotto le icone. Passa con il mouse su qualsiasi pulsante o casella della barra degli strumenti o della barra multifunzione per una
 descrizione comando che indica cosa fa e la sua scorciatoia da tastiera (quella impostata in Scorciatoie da tastiera);
 un pulsante che raccoglie più strumenti (Forme, Misure) indica lo strumento che mostra e il suo tasto. Nella
-scheda CAD la descrizione indica le lettere da digitare nella riga di comando (Sposta: digita M e premi Invio).</li>
-</ul>
+scheda CAD la descrizione indica le lettere da digitare nella riga di comando (Sposta: digita M e premi Invio).</p>
+
 
 <h2 id="free">Gratuito</h2>
 <p>Le versioni ufficiali di KanzonasPDF restano gratuite per uso personale e commerciale: niente abbonamenti, scadenze di prova, livelli di funzioni a pagamento, account obbligatori o servizi cloud a pagamento obbligatori. Le donazioni facoltative non sbloccano mai funzioni. Il codice sorgente è disponibile con licenza GNU AGPL-3.0.</p>
@@ -220,9 +236,12 @@ scheda CAD la descrizione indica le lettere da digitare nella riga di comando (S
 installato per il tuo account Windows (scegli "tutti gli utenti" nella prima pagina se sei un amministratore e
 lo preferisci). Aggiunge un collegamento nel menu Start, facoltativamente un collegamento sul desktop, e propone
 KanzonasPDF come app per aprire i PDF.</li>
-<li><b>Impostarlo come app PDF predefinita:</b> Windows non consente ai programmi di installazione di farlo in automatico. Fai clic destro su
-un PDF qualsiasi &gt; Apri con &gt; Scegli un'altra app &gt; KanzonasPDF, e spunta "Usa sempre questa app".</li>
-<li><b>Miniature in Esplora file:</b> quando KanzonasPDF è la tua app predefinita per i PDF, le
+</ul>
+<h3 id="install-1">Impostarlo come app PDF predefinita</h3>
+<p>Windows non consente ai programmi di installazione di farlo in automatico. Fai clic destro su
+un PDF qualsiasi &gt; Apri con &gt; Scegli un'altra app &gt; KanzonasPDF, e spunta "Usa sempre questa app".</p>
+<h3 id="install-2">Miniature in Esplora file</h3>
+<p>Quando KanzonasPDF è la tua app predefinita per i PDF, le
 cartelle di Esplora file mostrano la prima pagina di ogni PDF al posto dell'icona di KanzonasPDF
 (nella visualizzazione Icone medie o più grandi). Sono disegnate con lo stesso motore PDF di
 KanzonasPDF, e Windows le esegue fuori da Esplora file stesso. Un PDF con password mostra l'icona.
@@ -232,9 +251,12 @@ tutto il computer, quindi KanzonasPDF non ne aggiunge uno suo (con uno, Outlook 
 visualizzatore installato" per i PDF). Se una cartella mostra ancora le icone, Windows
 sta mostrando le immagini che aveva conservato: vengono ridisegnate quando i file cambiano, o
 subito dopo aver eliminato le "Anteprime" con Pulizia disco. Le versioni portatili non le
-aggiungono (non cambiano nulla in Windows).</li>
+aggiungono (non cambiano nulla in Windows).</p>
+<ul>
 <li>Se apri un altro PDF mentre KanzonasPDF è in esecuzione, si apre in una nuova scheda della stessa finestra.</li>
-<li><b>Aggiornare:</b> usa <b>Aggiorna ora</b> nell'avviso di aggiornamento o in Guida &gt; Verifica
+</ul>
+<h3 id="install-4">Aggiornare</h3>
+<p>Usa <b>Aggiorna ora</b> nell'avviso di aggiornamento o in Guida &gt; Verifica
 aggiornamenti. KanzonasPDF scarica il nuovo programma di installazione solo da GitHub e lo esegue solo se lo
 sha256 del file corrisponde all'impronta pubblicata con quella versione; chiede di salvare i documenti aperti, si chiude,
 installa la nuova versione sopra quella attuale (per te, o per tutti gli utenti con la richiesta di amministratore di Windows
@@ -245,8 +267,10 @@ impostazioni, firme, timbri e cassetta degli attrezzi. Windows tiene caricata la
 programma di installazione lo chiude (Windows lo riavvia quando serve); se lo esegui tu, il programma di
 installazione lo elenca in "Preparazione all'installazione", con <b>Chiudi automaticamente le applicazioni</b>
 scelto. Se un aggiornamento non si completa, KanzonasPDF lo dice al successivo avvio, con il registro del
-programma di installazione, e propone di eseguirlo con le sue finestre, che mostrano cosa lo impedisce. <b>Disinstallare:</b> Impostazioni di Windows &gt; App, oppure il programma di disinstallazione nella cartella di installazione.</li>
-<li><b>Versione portatile</b> (<b>KanzonasPDF-portable.zip</b>): nessuna installazione. Estrai la cartella KanzonasPDF
+programma di installazione, e propone di eseguirlo con le sue finestre, che mostrano cosa lo impedisce. <b>Disinstallare:</b> Impostazioni di Windows &gt; App, oppure il programma di disinstallazione nella cartella di installazione.</p>
+<h3 id="install-5">Versione portatile</h3>
+<p class="where"><b>KanzonasPDF-portable.zip</b></p>
+<p>Nessuna installazione. Estrai la cartella KanzonasPDF
 dove vuoi (una chiavetta USB, un'unità di rete, i tuoi Documenti) ed esegui KanzonasPDF.exe. Grazie al
 file portable.txt al suo interno, impostazioni, firme, immagini dei timbri e certificato vengono conservati in una
 cartella <b>data</b> accanto al programma anziché nel registro e nelle cartelle utente del computer, quindi
@@ -260,14 +284,16 @@ aperti, si chiude, sostituisce i propri file di programma nella stessa cartella 
 KanzonasPDF ed estrai il nuovo download nella stessa cartella, sovrascrivendo i file. La cartella data viene mantenuta e, se hai impostato KanzonasPDF.exe come app PDF
 predefinita (Impostazioni di Windows &gt; App &gt; App predefinite), resta quella predefinita. Suggerimento: se Estrai tutto di
 Windows propone il nome di una nuova cartella, cambialo con quello della cartella che usi già.
-(L'apertura di un file allegato usa comunque la cartella temporanea di Windows.)</li>
-<li><b>Versione PortableApps.com</b> (KanzonasPDF Portable, per la piattaforma PortableApps.com):
-impostazioni e file vengono conservati nella cartella <b>Data</b> del pacchetto, ed è la piattaforma PortableApps.com
+(L'apertura di un file allegato usa comunque la cartella temporanea di Windows.)</p>
+<h3 id="install-6">Versione PortableApps.com</h3>
+<p class="where">KanzonasPDF Portable, per la piattaforma PortableApps.com</p>
+<p>Impostazioni e file vengono conservati nella cartella <b>Data</b> del pacchetto, ed è la piattaforma PortableApps.com
 ad aggiornarlo, quindi KanzonasPDF non verifica gli aggiornamenti né propone Aggiorna ora, a meno che tu non
 riattivi Guida &gt; Verifica aggiornamenti automaticamente. Entrambe le versioni portatili seguono la chiavetta
 USB su una nuova lettera di unità: se Apri recenti elenca E:\\Docs\\plan.pdf e ora la chiavetta è F:,
-apre F:\\Docs\\plan.pdf.</li>
-<li><b>Guida &gt; Verifica aggiornamenti:</b> chiede a GitHub se è stata pubblicata una versione più recente di KanzonasPDF.
+apre F:\\Docs\\plan.pdf.</p>
+<h3 id="install-7">Guida &gt; Verifica aggiornamenti</h3>
+<p>Chiede a GitHub se è stata pubblicata una versione più recente di KanzonasPDF.
 Una finestra ti mostra la risposta. Se c'è una versione più recente, elenca <b>le novità rispetto alla tua
 versione</b>: le note brevi di ogni versione più recente della tua, dalla più nuova (in italiano o in spagnolo quando
 KanzonasPDF è in quella lingua e le note ci sono; altrimenti in inglese); <b>Scarica</b> apre la pagina della versione nel browser e
@@ -279,50 +305,68 @@ Con Guida &gt; <b>Verifica aggiornamenti automaticamente</b> spuntato (impostazi
 in silenzio una volta al giorno: pochi secondi dopo l'avvio, e di nuovo ogni giorno finché resta aperta.
 Quando non c'è nulla di più recente, la barra di stato lo segnala per qualche secondo ("Verifica aggiornamenti:
 Hai già la versione più recente"). Togli la spunta per non contattare mai GitHub. Se la tua rete blocca
-GitHub, la verifica automatica semplicemente non trova nulla.</li>
-<li><b>Guida &gt; Segnala un problema o suggerisci un'idea...</b> apre la pagina di KanzonasPDF su GitHub nel
+GitHub, la verifica automatica semplicemente non trova nulla.</p>
+<h3 id="install-8">Guida &gt; Segnala un problema o suggerisci un'idea...</h3>
+<p>Apre la pagina di KanzonasPDF su GitHub nel
 browser, con moduli per segnalare un bug o proporre un'idea (per inviarli serve un account GitHub
 gratuito). Descrivi cosa hai fatto e cosa è successo; per favore non allegare PDF riservati. I problemi
-di sicurezza (oscuramento, password, firme) hanno lì un loro modulo privato.</li>
+di sicurezza (oscuramento, password, firme) hanno lì un loro modulo privato.</p>
+<ul>
 <li>Il download <b>KanzonasPDF-windows.zip</b> è lo stesso programma senza il file portable.txt: funziona
 da qualsiasi cartella ma salva le impostazioni sul computer come la versione installata.</li>
 </ul>
 
 <h2 id="linux">KanzonasPDF su Linux</h2>
-<ul>
-<li><b>Installare:</b> scarica <b>KanzonasPDF-x86_64.AppImage</b> dalla pagina Releases, rendilo eseguibile (clic destro &gt; Proprietà &gt; Permessi &gt; Consenti l'esecuzione del file come programma, oppure <code>chmod +x KanzonasPDF-x86_64.AppImage</code>) e fai doppio clic su di esso. Non servono installazione né diritti di amministratore. Se non si avvia e cita FUSE o libfuse.so.2, installa FUSE 2 (Ubuntu 22.04 e Debian 12: <code>sudo apt install libfuse2</code>; Ubuntu 24.04 e successivi: <code>sudo apt install libfuse2t64</code>; Fedora: <code>sudo dnf install fuse-libs</code>) oppure avvialo con <code>--appimage-extract-and-run</code>.</li>
-<li><b>Menu delle applicazioni e app PDF predefinita:</b> File &gt; Preferenze &gt; Generale &gt; <b>Aggiungi KanzonasPDF al menu delle applicazioni e usalo per aprire i PDF</b> aggiunge una voce di menu e un'icona solo per il tuo utente (in ~/.local/share) e rende KanzonasPDF l'app che apre i file PDF. Togli la spunta per rimuoverle; l'app che apriva i PDF in precedenza torna a essere quella predefinita. Se avevi creato tu una voce di menu chiamata kanzonaspdf.desktop, viene messa da parte finché c'è quella di KanzonasPDF e torna quando togli la spunta all'opzione. Alcuni desktop mostrano la nuova voce solo dopo aver chiuso e riaperto la sessione. Se sposti l'AppImage, avviala una volta dalla nuova posizione e la voce di menu la segue.</li>
-<li><b>Aggiornare:</b> <b>Aggiorna ora</b> (nell'avviso di aggiornamento o in Guida &gt; Verifica aggiornamenti) scarica la nuova AppImage solo da GitHub, controlla che il suo sha256 corrisponda all'impronta pubblicata con la versione, la mette al posto del vecchio file (stesso nome e stessa posizione, così la voce di menu e l'app predefinita continuano a funzionare), chiede di salvare i documenti aperti, si chiude e avvia la nuova versione. Se tieni aperto un documento, la nuova versione parte alla successiva apertura di KanzonasPDF. Se l'AppImage si trova in una cartella che non puoi modificare, si apre invece la pagina della versione: scarica il nuovo file e sostituisci tu quello vecchio. Se avvii l'AppImage con --appimage-extract-and-run, la nuova versione viene avviata allo stesso modo. Se lo esegui dal codice sorgente, KanzonasPDF si limita a segnalarti le nuove versioni.</li>
-<li><b>I tuoi file:</b> le impostazioni sono conservate in ~/.config/KanzonasPDF/KanzonasPDF.conf; firme, immagini dei timbri, certificato e backup in ~/.local/share/KanzonasPDF/KanzonasPDF (Preferenze &gt; Generale mostra entrambi i percorsi). Se chiudi la sessione o spegni il computer (o premi Ctrl+C o chiudi il terminale da cui è stato avviato KanzonasPDF) con modifiche non salvate, vengono conservate copie di backup, che ti vengono proposte all'avvio successivo, come su Windows.</li>
-<li><b>Font:</b> Modifica testo usa i font installati per fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): i font TrueType e OpenType vengono incorporati (anche le raccolte TrueType, .ttc, come la maggior parte dei font cinesi, giapponesi e coreani: il primo font del file); un font Type 1 no, e al suo posto si usa Helvetica. Sans Serif, Serif e Monospace usano il font che il sistema mostra per ciascuno.</li>
-<li><b>Differenze rispetto a Windows:</b> la prima scelta di Visualizza &gt; Tema è <b>Come il sistema</b> (l'impostazione chiara o scura del desktop); la firma digitale usa il tuo certificato personale o un file .pfx/.p12 (non c'è l'archivio certificati di Windows); per stampare serve una stampante configurata nel sistema (CUPS); le finestre Apri e Salva sono quelle del desktop o quelle di Qt.</li>
-<li><b>Rimuovere:</b> togli la spunta all'opzione delle Preferenze indicata sopra, poi elimina l'AppImage. Per rimuovere anche impostazioni e file, elimina ~/.config/KanzonasPDF e ~/.local/share/KanzonasPDF.</li>
-</ul>
+<h3 id="linux-0">Installare</h3>
+<p>Scarica <b>KanzonasPDF-x86_64.AppImage</b> dalla pagina Releases, rendilo eseguibile (clic destro &gt; Proprietà &gt; Permessi &gt; Consenti l'esecuzione del file come programma, oppure <code>chmod +x KanzonasPDF-x86_64.AppImage</code>) e fai doppio clic su di esso. Non servono installazione né diritti di amministratore. Se non si avvia e cita FUSE o libfuse.so.2, installa FUSE 2 (Ubuntu 22.04 e Debian 12: <code>sudo apt install libfuse2</code>; Ubuntu 24.04 e successivi: <code>sudo apt install libfuse2t64</code>; Fedora: <code>sudo dnf install fuse-libs</code>) oppure avvialo con <code>--appimage-extract-and-run</code>.</p>
+<h3 id="linux-1">Menu delle applicazioni e app PDF predefinita</h3>
+<p>File &gt; Preferenze &gt; Generale &gt; <b>Aggiungi KanzonasPDF al menu delle applicazioni e usalo per aprire i PDF</b> aggiunge una voce di menu e un'icona solo per il tuo utente (in ~/.local/share) e rende KanzonasPDF l'app che apre i file PDF. Togli la spunta per rimuoverle; l'app che apriva i PDF in precedenza torna a essere quella predefinita. Se avevi creato tu una voce di menu chiamata kanzonaspdf.desktop, viene messa da parte finché c'è quella di KanzonasPDF e torna quando togli la spunta all'opzione. Alcuni desktop mostrano la nuova voce solo dopo aver chiuso e riaperto la sessione. Se sposti l'AppImage, avviala una volta dalla nuova posizione e la voce di menu la segue.</p>
+<h3 id="linux-2">Aggiornare</h3>
+<p><b>Aggiorna ora</b> (nell'avviso di aggiornamento o in Guida &gt; Verifica aggiornamenti) scarica la nuova AppImage solo da GitHub, controlla che il suo sha256 corrisponda all'impronta pubblicata con la versione, la mette al posto del vecchio file (stesso nome e stessa posizione, così la voce di menu e l'app predefinita continuano a funzionare), chiede di salvare i documenti aperti, si chiude e avvia la nuova versione. Se tieni aperto un documento, la nuova versione parte alla successiva apertura di KanzonasPDF. Se l'AppImage si trova in una cartella che non puoi modificare, si apre invece la pagina della versione: scarica il nuovo file e sostituisci tu quello vecchio. Se avvii l'AppImage con --appimage-extract-and-run, la nuova versione viene avviata allo stesso modo. Se lo esegui dal codice sorgente, KanzonasPDF si limita a segnalarti le nuove versioni.</p>
+<h3 id="linux-3">I tuoi file</h3>
+<p>Le impostazioni sono conservate in ~/.config/KanzonasPDF/KanzonasPDF.conf; firme, immagini dei timbri, certificato e backup in ~/.local/share/KanzonasPDF/KanzonasPDF (Preferenze &gt; Generale mostra entrambi i percorsi). Se chiudi la sessione o spegni il computer (o premi Ctrl+C o chiudi il terminale da cui è stato avviato KanzonasPDF) con modifiche non salvate, vengono conservate copie di backup, che ti vengono proposte all'avvio successivo, come su Windows.</p>
+<h3 id="linux-4">Font</h3>
+<p>Modifica testo usa i font installati per fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): i font TrueType e OpenType vengono incorporati (anche le raccolte TrueType, .ttc, come la maggior parte dei font cinesi, giapponesi e coreani: il primo font del file); un font Type 1 no, e al suo posto si usa Helvetica. Sans Serif, Serif e Monospace usano il font che il sistema mostra per ciascuno.</p>
+<h3 id="linux-5">Differenze rispetto a Windows</h3>
+<p>La prima scelta di Visualizza &gt; Tema è <b>Come il sistema</b> (l'impostazione chiara o scura del desktop); la firma digitale usa il tuo certificato personale o un file .pfx/.p12 (non c'è l'archivio certificati di Windows); per stampare serve una stampante configurata nel sistema (CUPS); le finestre Apri e Salva sono quelle del desktop o quelle di Qt.</p>
+<h3 id="linux-6">Rimuovere</h3>
+<p>Togli la spunta all'opzione delle Preferenze indicata sopra, poi elimina l'AppImage. Per rimuovere anche impostazioni e file, elimina ~/.config/KanzonasPDF e ~/.local/share/KanzonasPDF.</p>
+
 
 <h2 id="macos">KanzonasPDF su macOS</h2>
-<ul>
-<li><b>Installare:</b> dalla pagina Releases, scarica <b>KanzonasPDF-macos-arm64.dmg</b>. È per i Mac con Apple silicon (M1 o successivi: menu Apple &gt; Informazioni su questo Mac indica Chip Apple M...) e macOS 14.4 (Sonoma) o successivo. Non esiste ancora una versione per i Mac con processore Intel; potrebbe arrivare più avanti se viene richiesta. Apri l'immagine disco, trascina KanzonasPDF sulla cartella Applicazioni accanto, poi espelli l'immagine disco (avvia KanzonasPDF da Applicazioni, non dall'immagine disco).</li>
-<li><b>La prima apertura (Apri comunque):</b> KanzonasPDF non è ancora firmato e autenticato da Apple, quindi la prima volta macOS lo blocca e avvisa che Apple non ha potuto verificare che sia privo di malware. Fai clic su <b>Fine</b> (non su Sposta nel Cestino). Poi apri Impostazioni di Sistema &gt; <b>Privacy e sicurezza</b>, scorri fino a Sicurezza, dove è indicato che KanzonasPDF è stato bloccato, fai clic su <b>Apri comunque</b>, conferma con la password o con Touch ID e fai clic ancora una volta su <b>Apri comunque</b>. Da quel momento si apre come qualsiasi altra app. macOS lo chiede di nuovo dopo l'installazione di una nuova versione. Fallo solo con un'immagine disco presa dalla pagina Releases di questo progetto; puoi verificarla prima nel Terminale con <code>shasum -a 256 KanzonasPDF-macos-arm64.dmg</code>: il risultato deve corrispondere alla riga del file in SHA256SUMS.txt della versione.</li>
-<li><b>Aprire i PDF:</b> fai doppio clic su un PDF, usa Apri con nel Finder, trascina i PDF su KanzonasPDF nel Dock oppure usa File &gt; Apri. Un PDF aperto mentre KanzonasPDF è in esecuzione si apre in una nuova scheda della stessa finestra. Per aprire tutti i PDF con KanzonasPDF: seleziona un PDF nel Finder, scegli File &gt; Ottieni informazioni, scegli KanzonasPDF in Apri con e fai clic su <b>Modifica tutto...</b>.</li>
-<li><b>Tasti:</b> dove questo manuale dice Ctrl, premi Comando (&#8984;), e dove dice Alt, premi Opzione (&#8997;): Ctrl+S è Comando-S, Ctrl+clic è Comando-clic, Alt+clic è Opzione-clic, Ctrl+rotellina è Comando con la rotellina del mouse. I menu, le descrizioni comando e la tabella Scorciatoie da tastiera di questo manuale mostrano i tasti del Mac. Informazioni, Preferenze (Comando-K) e <b>Esci</b> (Comando-Q, che chiude tutte le finestre chiedendo delle modifiche non salvate) si trovano nel menu KanzonasPDF, a sinistra di File. Sostituisci testo è Comando-Opzione-F (Comando-H nasconde l'app su un Mac). Per i tasti funzione (F1 questo manuale, F11 modalità CAD, F12 modalità notturna...) tieni premuto fn sulla maggior parte delle tastiere Mac; se macOS usa un tasto per sé, cambialo in Visualizza &gt; Scorciatoie da tastiera o in Impostazioni di Sistema &gt; Tastiera. Il tasto Elimina (&#9003;) elimina ciò che è selezionato.</li>
-<li><b>Aggiornare:</b> KanzonasPDF ti avvisa quando c'è una nuova versione (Guida &gt; Verifica aggiornamenti); su un Mac non si sostituisce da solo. <b>Scarica</b> apre la pagina della versione: scarica la nuova immagine disco, trascina KanzonasPDF su Applicazioni e scegli Sostituisci. Le impostazioni vengono mantenute. Se macOS blocca la nuova versione, consentila di nuovo con Apri comunque (vedi sopra). Ogni tanto una versione non ha il download per Mac (GitHub non aveva un Mac libero per crearla); KanzonasPDF su un Mac ti avvisa solo delle versioni che lo hanno, quindi aspetta la successiva.</li>
-<li><b>I tuoi file:</b> le impostazioni sono conservate in ~/Library/Preferences/com.kanzonaspdf.KanzonasPDF.plist; firme, immagini dei timbri, certificato e backup in ~/Library/Application Support/KanzonasPDF/KanzonasPDF (Preferenze &gt; Generale mostra entrambi i percorsi).</li>
-<li><b>Font:</b> Modifica testo usa i font in /System/Library/Fonts, /Library/Fonts e nella tua ~/Library/Fonts: i font TrueType e OpenType e le raccolte TrueType (.ttc: il primo font del file) vengono incorporati; gli altri tipi (.dfont, Type 1) no, e al loro posto si usa Helvetica.</li>
-<li><b>Differenze rispetto a Windows:</b> la prima scelta di Visualizza &gt; Tema è <b>Come il sistema</b> (l'aspetto Chiaro o Scuro del Mac); la firma digitale usa il tuo certificato personale o un file .pfx/.p12 (non c'è l'archivio certificati di Windows e il portachiavi di macOS non viene usato); la barra dei menu è sempre in alto sullo schermo, quindi Visualizza &gt; Mostra barra dei menu non è disponibile; non esiste una versione portatile.</li>
-<li><b>Rimuovere:</b> trascina KanzonasPDF da Applicazioni al Cestino. Per rimuovere anche impostazioni e file, elimina le due posizioni indicate sopra.</li>
-</ul>
+<h3 id="macos-0">Installare</h3>
+<p>Dalla pagina Releases, scarica <b>KanzonasPDF-macos-arm64.dmg</b>. È per i Mac con Apple silicon (M1 o successivi: menu Apple &gt; Informazioni su questo Mac indica Chip Apple M...) e macOS 14.4 (Sonoma) o successivo. Non esiste ancora una versione per i Mac con processore Intel; potrebbe arrivare più avanti se viene richiesta. Apri l'immagine disco, trascina KanzonasPDF sulla cartella Applicazioni accanto, poi espelli l'immagine disco (avvia KanzonasPDF da Applicazioni, non dall'immagine disco).</p>
+<h3 id="macos-1">La prima apertura (Apri comunque)</h3>
+<p>KanzonasPDF non è ancora firmato e autenticato da Apple, quindi la prima volta macOS lo blocca e avvisa che Apple non ha potuto verificare che sia privo di malware. Fai clic su <b>Fine</b> (non su Sposta nel Cestino). Poi apri Impostazioni di Sistema &gt; <b>Privacy e sicurezza</b>, scorri fino a Sicurezza, dove è indicato che KanzonasPDF è stato bloccato, fai clic su <b>Apri comunque</b>, conferma con la password o con Touch ID e fai clic ancora una volta su <b>Apri comunque</b>. Da quel momento si apre come qualsiasi altra app. macOS lo chiede di nuovo dopo l'installazione di una nuova versione. Fallo solo con un'immagine disco presa dalla pagina Releases di questo progetto; puoi verificarla prima nel Terminale con <code>shasum -a 256 KanzonasPDF-macos-arm64.dmg</code>: il risultato deve corrispondere alla riga del file in SHA256SUMS.txt della versione.</p>
+<h3 id="macos-2">Aprire i PDF</h3>
+<p>Fai doppio clic su un PDF, usa Apri con nel Finder, trascina i PDF su KanzonasPDF nel Dock oppure usa File &gt; Apri. Un PDF aperto mentre KanzonasPDF è in esecuzione si apre in una nuova scheda della stessa finestra. Per aprire tutti i PDF con KanzonasPDF: seleziona un PDF nel Finder, scegli File &gt; Ottieni informazioni, scegli KanzonasPDF in Apri con e fai clic su <b>Modifica tutto...</b>.</p>
+<h3 id="macos-3">Tasti</h3>
+<p>Dove questo manuale dice Ctrl, premi Comando (&#8984;), e dove dice Alt, premi Opzione (&#8997;): Ctrl+S è Comando-S, Ctrl+clic è Comando-clic, Alt+clic è Opzione-clic, Ctrl+rotellina è Comando con la rotellina del mouse. I menu, le descrizioni comando e la tabella Scorciatoie da tastiera di questo manuale mostrano i tasti del Mac. Informazioni, Preferenze (Comando-K) e <b>Esci</b> (Comando-Q, che chiude tutte le finestre chiedendo delle modifiche non salvate) si trovano nel menu KanzonasPDF, a sinistra di File. Sostituisci testo è Comando-Opzione-F (Comando-H nasconde l'app su un Mac). Per i tasti funzione (F1 questo manuale, F11 modalità CAD, F12 modalità notturna...) tieni premuto fn sulla maggior parte delle tastiere Mac; se macOS usa un tasto per sé, cambialo in Visualizza &gt; Scorciatoie da tastiera o in Impostazioni di Sistema &gt; Tastiera. Il tasto Elimina (&#9003;) elimina ciò che è selezionato.</p>
+<h3 id="macos-4">Aggiornare</h3>
+<p>KanzonasPDF ti avvisa quando c'è una nuova versione (Guida &gt; Verifica aggiornamenti); su un Mac non si sostituisce da solo. <b>Scarica</b> apre la pagina della versione: scarica la nuova immagine disco, trascina KanzonasPDF su Applicazioni e scegli Sostituisci. Le impostazioni vengono mantenute. Se macOS blocca la nuova versione, consentila di nuovo con Apri comunque (vedi sopra). Ogni tanto una versione non ha il download per Mac (GitHub non aveva un Mac libero per crearla); KanzonasPDF su un Mac ti avvisa solo delle versioni che lo hanno, quindi aspetta la successiva.</p>
+<h3 id="macos-5">I tuoi file</h3>
+<p>Le impostazioni sono conservate in ~/Library/Preferences/com.kanzonaspdf.KanzonasPDF.plist; firme, immagini dei timbri, certificato e backup in ~/Library/Application Support/KanzonasPDF/KanzonasPDF (Preferenze &gt; Generale mostra entrambi i percorsi).</p>
+<h3 id="macos-6">Font</h3>
+<p>Modifica testo usa i font in /System/Library/Fonts, /Library/Fonts e nella tua ~/Library/Fonts: i font TrueType e OpenType e le raccolte TrueType (.ttc: il primo font del file) vengono incorporati; gli altri tipi (.dfont, Type 1) no, e al loro posto si usa Helvetica.</p>
+<h3 id="macos-7">Differenze rispetto a Windows</h3>
+<p>La prima scelta di Visualizza &gt; Tema è <b>Come il sistema</b> (l'aspetto Chiaro o Scuro del Mac); la firma digitale usa il tuo certificato personale o un file .pfx/.p12 (non c'è l'archivio certificati di Windows e il portachiavi di macOS non viene usato); la barra dei menu è sempre in alto sullo schermo, quindi Visualizza &gt; Mostra barra dei menu non è disponibile; non esiste una versione portatile.</p>
+<h3 id="macos-8">Rimuovere</h3>
+<p>Trascina KanzonasPDF da Applicazioni al Cestino. Per rimuovere anche impostazioni e file, elimina le due posizioni indicate sopra.</p>
+
 
 <h2 id="navigate">Spostarsi nel documento</h2>
-<ul>
-<li><b>Pagina successiva / precedente:</b> i pulsanti &#9664; &#9654; accanto al numero di pagina (in basso a destra
+<h3 id="navigate-0">Pagina successiva / precedente</h3>
+<p>I pulsanti &#9664; &#9654; accanto al numero di pagina (in basso a destra
 con la barra multifunzione, nella barra degli strumenti con le barre degli strumenti classiche), i tasti freccia destra /
 sinistra o Page Down / Page Up, oppure digita un numero di pagina e premi Invio. <b>Home</b> ed <b>End</b> vanno alla
 prima e all'ultima pagina. Gli stessi comandi sono in <b>Visualizza &gt; Vai a</b>: <b>Pagina successiva</b>,
 <b>Pagina precedente</b>, <b>Prima pagina</b>, <b>Ultima pagina</b> e <b>Vai a pagina...</b> (Ctrl+G: la casella della
 pagina, pronta per un numero), così li trovano anche la tavolozza dei comandi e la riga di comando CAD ("pagina
-successiva", "ultima pagina").</li>
-<li><b>Indietro / Avanti</b> (Alt+Left / Alt+Right; le frecce accanto ad Annulla e Ripeti, a sinistra delle schede;
-Visualizza &gt; Vai a; e le prime due voci quando fai clic destro sulla pagina): torna dov'eri prima di un salto, e di
+successiva", "ultima pagina").</p>
+<h3 id="navigate-1">Indietro / Avanti</h3>
+<p class="where">Alt+Left / Alt+Right; le frecce accanto ad Annulla e Ripeti, a sinistra delle schede;
+Visualizza &gt; Vai a; e le prime due voci quando fai clic destro sulla pagina</p>
+<p>Torna dov'eri prima di un salto, e di
 nuovo avanti dopo Indietro, nello stesso punto e con lo stesso zoom. Un salto è seguire un collegamento (anche un
 collegamento a un altro PDF: Indietro torna al documento in cui eri, riaprendolo se ne hai chiuso la scheda), un
 segnalibro, Vai a pagina, Prima pagina o Ultima pagina, una pagina scelta nell'elenco delle pagine, un'annotazione scelta
@@ -330,8 +374,9 @@ nell'elenco delle annotazioni o con Commento successivo / precedente, un foglio 
 corrispondenza di una ricerca (le successive non aggiungono passi). Scorrere e la pagina successiva / precedente non sono
 salti. Si tengono fino a 100 passi in ciascun senso; un nuovo salto dopo Indietro riparte da lì. Un collegamento a una
 pagina mostra quella pagina dal punto indicato dal collegamento, anche sui fogli ruotati di un quarto di giro, e mai così
-in basso che la pagina esca dalla finestra.</li>
-<li><b>Il punto di un collegamento a parte:</b> fai clic con il tasto centrale su un collegamento a una pagina dello stesso
+in basso che la pagina esca dalla finestra.</p>
+<h3 id="navigate-2">Il punto di un collegamento a parte</h3>
+<p>Fai clic con il tasto centrale su un collegamento a una pagina dello stesso
 documento (con Ctrl premuto, come serve per il clic sinistro, tranne con lo strumento Mano) per vedere dove porta senza
 lasciare il punto in cui sei: in una <b>nuova scheda</b> del documento, a destra della sua scheda, o nella <b>vista
 divisa</b>. La nuova scheda è di sola lettura, e il suo nome lo dice: "(sola lettura)". La prima volta KanzonasPDF chiede quale, con Ricorda la mia scelta;
@@ -339,8 +384,9 @@ Preferenze &gt; Mouse, <b>Il clic centrale su un collegamento apre</b>, la cambi
 segue ogni modifica fatta nella scheda propria del documento, ma modifichi, annoti, salvi e annulli lì (Salva e Annulla
 nella scheda di sola lettura agiscono su di essa); chiudere la scheda di sola lettura lascia aperto il documento, e
 chiudere il documento ne chiude le schede di sola lettura. Anche la vista divisa è di sola lettura. Tenere premuta la
-rotellina e trascinare continua a spostare la pagina.</li>
-<li><b>Ingrandisci / Riduci:</b> Ctrl+Più / Ctrl+Meno, Ctrl+rotellina del mouse, il cursore dello zoom o la casella dello zoom
+rotellina e trascinare continua a spostare la pagina.</p>
+<h3 id="navigate-3">Ingrandisci / Riduci</h3>
+<p>Ctrl+Più / Ctrl+Meno, Ctrl+rotellina del mouse, il cursore dello zoom o la casella dello zoom
 (digita una percentuale, dal 10% al 6400%; 25.5 e 25,5 funzionano entrambi, e anche 1,000 vale 1000%; uno
 zoom non intero viene mostrato con un decimale). Con la rotellina del mouse la pagina segue subito, un po' sfocata, e
 torna nitida appena la rotellina si ferma. I disegni pesanti e le scansioni grandi si completano allo stesso modo dopo
@@ -350,9 +396,11 @@ massima che Windows riesce a disegnare.
 Adatta alla larghezza (Ctrl+2), Adatta alla pagina (Ctrl+0), Dimensioni reali (Ctrl+1). I documenti si aprono con
 Adatta alla larghezza, alla pagina in cui eri l'ultima volta; puoi cambiarlo in File &gt; Preferenze &gt; Avvio e apertura.
 Adatta alla larghezza e Adatta alla pagina continuano ad adattare la vista quando la finestra o un pannello laterale
-cambiano dimensione, finché non scegli tu uno zoom.</li>
-<li><b>Miniature delle pagine</b> (F4) mostra o nasconde il pannello Pagine.</li>
-<li><b>Collegamenti nel PDF:</b> punta un collegamento per vedere dove porta. Con lo strumento <b>Mano</b>, fai clic
+cambiano dimensione, finché non scegli tu uno zoom.</p>
+<h3 id="navigate-4">Miniature delle pagine</h3>
+<p>(F4) mostra o nasconde il pannello Pagine.</p>
+<h3 id="navigate-5">Collegamenti nel PDF</h3>
+<p>Punta un collegamento per vedere dove porta. Con lo strumento <b>Mano</b>, fai clic
 su di esso (il puntatore diventa una mano). Con qualsiasi altro strumento, in ogni modalità del mouse (Standard, Mano,
 CAD), fai <b>Ctrl+clic</b> su di esso (tenendo premuto Ctrl sopra un collegamento compaiono una mano e la destinazione):
 un clic semplice seleziona, disegna o modifica ciò su cui si trova il collegamento, così lavorando su testo, immagini
@@ -371,47 +419,54 @@ cartelle e il nome del file (Drawings\\14854940.pdf) in quella cartella o qualch
 file, lo apre e la barra di stato indica quale file ha aperto; altrimenti il messaggio dice dove punta il collegamento
 e, su Windows, quando si tratta della cartella utente di un'altra persona. Un collegamento a un file su un altro
 computer (una condivisione di rete) chiede prima conferma, perché aprirlo invia a quel computer le tue credenziali di
-accesso a Windows.</li>
-<li><b>Trasforma qualsiasi cosa in un collegamento:</b> selezionala, fai clic con il tasto destro e scegli <b>Aggiungi
+accesso a Windows.</p>
+<h3 id="navigate-6">Trasforma qualsiasi cosa in un collegamento</h3>
+<p>Selezionala, fai clic con il tasto destro e scegli <b>Aggiungi
 collegamento...</b>, poi digita un indirizzo web o e-mail (www.example.com va bene; https:// viene aggiunto) oppure
 scegli una pagina di questo documento. Funziona con le <b>parole</b> selezionate con lo strumento Seleziona (diventano
 cliccabili solo quelle parole; una selezione su più righe crea un unico collegamento), con le <b>annotazioni</b>
 (timbri, caselle di testo, forme, immagini, firme) e con <b>immagini, forme e testo</b> della pagina stessa selezionati
 con Modifica oggetti. <b>Aspetto</b>: <b>Sottolineatura</b> (una sottile linea blu disegnata nella pagina; la scelta
 predefinita per le parole), <b>Riquadro intorno</b> o <b>Niente</b> (la scelta predefinita per immagini, forme e
-annotazioni; il puntatore lo trova comunque). Le parole, l'immagine o l'annotazione in sé non cambiano.</li>
-<li><b>I collegamenti restano con ciò su cui si trovano:</b> sposta, ridimensiona o ruota un'annotazione, un'immagine,
+annotazioni; il puntatore lo trova comunque). Le parole, l'immagine o l'annotazione in sé non cambiano.</p>
+<h3 id="navigate-7">I collegamenti restano con ciò su cui si trovano</h3>
+<p>Sposta, ridimensiona o ruota un'annotazione, un'immagine,
 una forma o un paragrafo con un collegamento, oppure sposta con Modifica testo una riga con un collegamento, e il
 collegamento (con la sua sottolineatura) si sposta insieme; eliminali e sparisce anche il loro collegamento. Un
 collegamento ricorda su cosa è stato creato, quindi si sposta solo con quello: una nuvola o un riquadro disegnato
 attorno a parole con un collegamento non si porta dietro il collegamento delle parole quando viene spostato o eliminato.
 Dove i collegamenti si sovrappongono, Rimuovi collegamento e Modifica collegamento agiscono sul più piccolo sotto il
 puntatore (il collegamento delle parole, non quello di una nuvola che le circonda). Se modifichi con Modifica testo parole con un collegamento, il collegamento resta,
-compresi i collegamenti che AutoCAD scrive su un gruppo di tavole.</li>
-<li><b>Nuovo testo con collegamento:</b> con lo strumento <b>Collegamenti</b> (scheda Home &gt; Inserisci, menu
+compresi i collegamenti che AutoCAD scrive su un gruppo di tavole.</p>
+<h3 id="navigate-8">Nuovo testo con collegamento</h3>
+<p>Con lo strumento <b>Collegamenti</b> (scheda Home &gt; Inserisci, menu
 Strumenti), fai clic su un punto vuoto del foglio o trascinaci sopra un riquadro: nella finestra l'opzione <b>Scrivi
 questo testo sulla pagina</b> è selezionata, e il testo mostra l'indirizzo mentre lo digiti; se preferisci, digita
 invece parole tue ("Il nostro sito"). Il testo viene scritto nella pagina, in blu e sottolineato, con la dimensione di
 Modifica testo per il testo nuovo (o adattato al riquadro), e il collegamento copre esattamente quel testo. Trascina un riquadro su ciò
-che è già nella pagina (un disegno, una scansione) per rendere cliccabile quell'area senza scrivere nulla.</li>
-<li><b>Modificare o rimuovere un collegamento:</b> fai clic destro su di esso &gt; <b>Modifica collegamento...</b>
+che è già nella pagina (un disegno, una scansione) per rendere cliccabile quell'area senza scrivere nulla.</p>
+<h3 id="navigate-9">Modificare o rimuovere un collegamento</h3>
+<p>Fai clic destro su di esso &gt; <b>Modifica collegamento...</b>
 (dove porta, il suo aspetto e le parole che ha scritto) oppure <b>Rimuovi collegamento</b> (il collegamento e la sua
 sottolineatura spariscono; le parole o l'immagine su cui si trovava restano; le parole scritte dal collegamento stesso
 spariscono con lui). Anche un clic su un collegamento con lo strumento Collegamenti lo apre per la modifica, con
 <b>Elimina collegamento</b>. Lo strumento Collegamenti mostra i collegamenti della pagina come riquadri blu
 tratteggiati. Tutte le parti di uno stesso collegamento (su più righe) cambiano e spariscono insieme. Ctrl+Z annulla
 ognuna di queste operazioni. Per un'intera serie di disegni, <b>Collega i richiami alle tavole</b> (menu Pagine) crea i
-collegamenti per te a partire dai numeri delle tavole.</li>
-<li><b>Panoramica:</b> strumento Mano (H; KanzonasPDF parte con questo strumento nella modalità del mouse Mano), le barre di scorrimento, <b>tieni premuta la rotellina del mouse e trascina</b>
+collegamenti per te a partire dai numeri delle tavole.</p>
+<h3 id="navigate-10">Panoramica</h3>
+<p>Strumento Mano (H; KanzonasPDF parte con questo strumento nella modalità del mouse Mano), le barre di scorrimento, <b>tieni premuta la rotellina del mouse e trascina</b>
 oppure <b>tieni premuta la barra spaziatrice e trascina</b> (entrambi funzionano con qualsiasi strumento: il puntatore è una
 mano mentre tieni premuta la barra spaziatrice, e rilasciandola torna lo strumento; uno spazio scritto in una casella di
 testo o in un campo resta uno spazio). <b>Shift+rotellina</b> scorre sempre a sinistra e a destra, in ogni modalità del
 mouse e anche quando uno scatto della rotellina altrimenti girerebbe pagina. Anche Shift+Left/Right scorre in
 orizzontale. Sopra un elenco a discesa o una casella numerica con le frecce su e giù, in una finestra, un pannello o
 la barra multifunzione, la rotellina scorre ciò che li contiene e ne lascia stare il valore: fai clic, oppure usa i
-tasti freccia o le sue frecce, per cambiarlo.</li>
-<li><b>Modalità del mouse</b> (i primi tre pulsanti della scheda Home, <b>Seleziona</b>, <b>Mano</b> e
-<b>CAD</b>; il menu Visualizza; Preferenze &gt; Mouse): tre modi di lavorare, ognuno con le sue opzioni (vedi
+tasti freccia o le sue frecce, per cambiarlo.</p>
+<h3 id="navigate-11">Modalità del mouse</h3>
+<p class="where">i primi tre pulsanti della scheda Home, <b>Seleziona</b>, <b>Mano</b> e
+<b>CAD</b>; il menu Visualizza; Preferenze &gt; Mouse</p>
+<div>Tre modi di lavorare, ognuno con le sue opzioni (vedi
 Preferenze più avanti).
 <ul>
 <li><b>Mouse: Standard (freccia, la rotellina scorre)</b>: KanzonasPDF parte con lo strumento Seleziona (la freccia)
@@ -432,19 +487,24 @@ compare la scheda <b>CAD</b>, in primo piano, con Sposta, Copia, Ruota e gli alt
 <b>Modalità CAD</b> più avanti.</li>
 </ul>
 La scelta viene ricordata. (Prima della versione 1.5 c'erano l'opzione del mouse in stile CAD e uno strumento
-predefinito; le tue scelte vengono mantenute.)</li>
-<li><b>Movimento libero della pagina (trascina la pagina oltre i bordi)</b> (menu Visualizza, o sotto la freccia del
-gruppo Visualizzazione della scheda Visualizza): un'area di lavoro aperta intorno alle pagine, così lo strumento Mano (o la rotellina tenuta
+predefinito; le tue scelte vengono mantenute.)</div>
+<h3 id="navigate-12">Movimento libero della pagina (trascina la pagina oltre i bordi)</h3>
+<p class="where">menu Visualizza, o sotto la freccia del
+gruppo Visualizzazione della scheda Visualizza</p>
+<p>Un'area di lavoro aperta intorno alle pagine, così lo strumento Mano (o la rotellina tenuta
 premuta) trascina la pagina ovunque, in alto, in basso e di lato, anche quando l'intera pagina entra nella finestra,
 per esempio dopo Adatta alla pagina. Il menu lo attiva o disattiva per la modalità del mouse in uso; ogni modalità
-ricorda la propria impostazione (attivo in modalità Mano, disattivato in modalità Standard, attivo in modalità CAD).</li>
-<li><b>Scorri una pagina per scatto della rotellina</b> (menu Visualizza): quando l'intera pagina entra nella finestra,
+ricorda la propria impostazione (attivo in modalità Mano, disattivato in modalità Standard, attivo in modalità CAD).</p>
+<h3 id="navigate-13">Scorri una pagina per scatto della rotellina</h3>
+<p class="where">menu Visualizza</p>
+<p>Quando l'intera pagina entra nella finestra,
 in altezza e in larghezza (per esempio dopo <b>Adatta alla pagina</b>), ogni scatto della rotellina passa alla pagina
 successiva o precedente, centrata, invece di scorrere di poco. Appena ingrandisci tanto che un bordo della pagina esce
 dalla finestra, la rotellina scorre normalmente. Tieni premuto
 <b>Shift</b> per scorrere a sinistra e a destra invece di girare pagina. Attivo per impostazione predefinita; disattivalo per uno scorrimento fluido. Ogni modalità del mouse ricorda la propria impostazione. (In modalità CAD la
-rotellina esegue invece lo zoom.)</li>
-<li><b>Trova testo:</b> Ctrl+F, poi Invio / F3 per la corrispondenza successiva (Trova successivo) e Shift+Invio /
+rotellina esegue invece lo zoom.)</p>
+<h3 id="navigate-14">Trova testo</h3>
+<p>Ctrl+F, poi Invio / F3 per la corrispondenza successiva (Trova successivo) e Shift+Invio /
 Shift+F3 per la precedente (Trova precedente); le frecce su e giù accanto alla casella Trova fanno lo stesso. Il contatore accanto
 alla casella mostra a quale corrispondenza sei e quante ce ne sono ("3 di 120"; "Nessuna corrispondenza" quando non ce
 ne sono; una parola divisa da un trattino a fine riga conta come una sola corrispondenza). La ricerca parte dalla pagina in cui sei e mostra la prima corrispondenza appena
@@ -453,16 +513,19 @@ di stato mostra quante pagine sono state esaminate) mentre continui a lavorare. 
 in arancione con una spessa cornice arancione, che resta abbastanza grande da notarla anche quando la vista è ridotta e
 il testo è minuscolo. Nella vista <b>Adatta alla pagina</b>, ogni corrispondenza porta in primo piano la sua pagina
 intera, centrata. Se cambi il testo
-o modifichi il documento, la ricerca riparte da capo.</li>
-<li><b>Sostituisci testo...</b> (menu Modifica, Ctrl+H): digita cosa trovare e con cosa sostituirlo,
+o modifichi il documento, la ricerca riparte da capo.</p>
+<h3 id="navigate-15">Sostituisci testo...</h3>
+<p class="where">menu Modifica, Ctrl+H</p>
+<p>Digita cosa trovare e con cosa sostituirlo,
 seleziona <b>Maiuscole/minuscole</b> o <b>Solo parole intere</b> se serve, scegli <b>Tutte le pagine</b> o questa
 pagina e fai clic su <b>Sostituisci tutto</b>. Cambia il testo del PDF stesso (non i commenti). Ogni riga che cambia
 viene riscritta come fa Modifica testo, nel carattere della riga quando questo contiene i caratteri necessari, con ogni
 parola nel suo stile (grassetto, corsivo, colore...). Una riga viene riscritta sul posto e non va a capo di nuovo: quando il nuovo testo finisce sopra altro
 testo o oltre il bordo della pagina, Sostituisci testo indica in quali pagine (Ctrl+Z lo annulla; Modifica testo
 può reimpaginare il paragrafo). Le pagine con segni di oscuramento non ancora applicati vengono saltate (indica quali).
-Ctrl+Z annulla l'intera sostituzione.</li>
-<li><b>Vista divisa</b> (F10) mostra una seconda vista, che scorre in modo indipendente, sotto i documenti,
+Ctrl+Z annulla l'intera sostituzione.</p>
+<h3 id="navigate-16">Vista divisa</h3>
+<p>(F10) mostra una seconda vista, che scorre in modo indipendente, sotto i documenti,
 o accanto a loro con <b>Affiancate</b> sulla sua barra (ricordato); trascina la barra tra le due per
 dividere lo spazio. Serve solo per guardare: apporta le modifiche nella vista principale (si vedono in
 entrambe). Il suo elenco mostra <b>Il documento in primo piano</b> (segue le schede) o un altro documento
@@ -471,31 +534,35 @@ documento viene chiuso, mostra quello in primo piano. Spunta <b>Sincronizza</b> 
 le due viste insieme, come Sync di Bluebeam: <b>Per numero di pagina</b> tiene la stessa pagina in
 entrambe (due revisioni di una serie di tavole); <b>Per le pagine visibili</b> tiene abbinate le due
 pagine mostrate quando l'hai spuntato, ai loro zoom (una pianta e il suo dettaglio), e muovere una vista
-muove l'altra.</li>
-<li><b>Righelli</b> (menu Visualizza, o il gruppo Visualizzazione della scheda Visualizza; Ctrl+R) mette
+muove l'altra.</p>
+<h3 id="navigate-17">Righelli</h3>
+<p>(menu Visualizza, o il gruppo Visualizzazione della scheda Visualizza; Ctrl+R) mette
 dei righelli lungo il bordo superiore e sinistro del documento. Misurano la pagina sotto il puntatore (o
 la pagina visibile) dal suo angolo in alto a sinistra come viene mostrata, in unità della carta: la
 lunghezza della pagina è la fascia più chiara, e una linea segna dove si trova il puntatore. Fai clic
 destro su un righello (o sul quadrato dove si incontrano) per scegliere Pollici, Millimetri o Punti; la
 posizione del puntatore nella barra di stato usa le stesse unità. La prima volta sono pollici dove il
 computer misura in pollici, millimetri altrove. Restano attivi per ogni documento finché non li
-disattivi.</li>
-</ul>
+disattivi.</p>
+
 
 <h2 id="reading">Leggere comodamente</h2>
 <p>Il menu Visualizza e la scheda <b>Lettura</b> della barra multifunzione offrono modi per leggere un documento più
 comodamente: su tutto lo schermo, una pagina o due affiancate, come testo semplice in caratteri grandi oppure ad alta
 voce.</p>
-<ul>
-<li><b>Schermo intero</b> (menu Visualizza, Ctrl+Shift+L): solo le pagine, su tutto lo schermo: le barre degli
+<h3 id="reading-0">Schermo intero</h3>
+<p class="where">menu Visualizza, Ctrl+Shift+L</p>
+<p>Solo le pagine, su tutto lo schermo: le barre degli
 strumenti o la barra multifunzione, la barra dei menu, i pannelli, le schede e la barra di stato sono nascosti. Porta il
 puntatore sul bordo superiore dello schermo e scende una barra sottile con pagina precedente e successiva, zoom, i
 layout di pagina, Modalità lettura, Leggi questa pagina ed <b>Esci da schermo intero</b>; scompare quando il puntatore
 torna giù. <b>Esc</b> esce dallo schermo intero (quando è scelto uno strumento, il primo Esc lo rilascia, come al
 solito, e il successivo esce; anche in Modalità lettura), e lo stesso fa di nuovo Ctrl+Shift+L.
 Tutto torna com'era. (F11, che molti programmi usano per questo, in KanzonasPDF attiva la modalità del mouse CAD, e
-Ctrl+L blocca le annotazioni; Ctrl+Shift+L è libero e vicino al Ctrl+L di Acrobat.)</li>
-<li><b>Presentazione</b> (menu Visualizza, F5): le pagine una alla volta, ognuna adattata a tutto lo schermo su sfondo
+Ctrl+L blocca le annotazioni; Ctrl+Shift+L è libero e vicino al Ctrl+L di Acrobat.)</p>
+<h3 id="reading-1">Presentazione</h3>
+<p class="where">menu Visualizza, F5</p>
+<p>Le pagine una alla volta, ognuna adattata a tutto lo schermo su sfondo
 nero, da mostrare a un pubblico. Pagina successiva: clic, Spazio, freccia destra o giù, Page Down, Invio o N (oppure
 gira la rotellina). Pagina precedente: clic destro, Backspace, freccia sinistra o su, Page Up o P. <b>Home</b> ed
 <b>End</b> vanno alla prima e all'ultima pagina; digita un numero di pagina e premi Invio per andarci. <b>B</b> (o il
@@ -505,8 +572,9 @@ segue il mouse. Il puntatore del mouse si nasconde dopo due secondi di immobilit
 e la finestra mostra la pagina su cui hai finito. Le annotazioni appaiono come sono sulla pagina (a meno che Mostra
 annotazioni sia disattivato). La presentazione mostra soltanto il documento: nulla al suo interno modifica il file. Una
 modifica fatta nel frattempo nella finestra (con la presentazione su un secondo schermo) compare
-subito, anche Applica oscuramenti e Annulla. Premendo di nuovo F5 la presentazione torna in primo piano.</li>
-<li><b>Layout di pagina</b> (menu Visualizza), ricordato per ogni documento come la pagina e lo zoom:
+subito, anche Applica oscuramenti e Annulla. Premendo di nuovo F5 la presentazione torna in primo piano.</p>
+<h3 id="reading-2">Layout di pagina</h3>
+<div>(menu Visualizza), ricordato per ogni documento come la pagina e lo zoom:
 <ul>
 <li><b>Pagina singola</b> (Ctrl+5): una pagina alla volta. Scorri fino alla sua fine (rotellina, Page Down o freccia
 giù in fondo alla pagina) e la pagina successiva ne prende il posto; in cima, Page Up o la freccia su tornano alla fine
@@ -525,15 +593,18 @@ doppia pagina; Adatta alla larghezza adatta le due pagine alla larghezza della f
 doppia pagina. Ogni strumento funziona in ogni layout, e anche a schermo intero (ogni modifica è un passo che Annulla
 può annullare). Con due pagine affiancate, <b>Incolla</b> (Ctrl+V) di Modifica oggetti mette ciò che hai copiato sulla
 pagina sotto il puntatore, una selezione trascinata da una pagina a quella accanto si sposta lì, e <b>Sposta</b> e
-<b>Copia</b> della modalità CAD la portano sull'altra pagina quando il secondo punto viene cliccato lì.</li>
-<li><b>Modalità lettura</b> (menu Visualizza, Ctrl+4): il testo della pagina in un pannello laterale, reimpaginato come
+<b>Copia</b> della modalità CAD la portano sull'altra pagina quando il secondo punto viene cliccato lì.</div>
+<h3 id="reading-3">Modalità lettura</h3>
+<p class="where">menu Visualizza, Ctrl+4</p>
+<p>Il testo della pagina in un pannello laterale, reimpaginato come
 semplici paragrafi in caratteri grandi che vanno a capo secondo la larghezza del pannello, per uno schermo piccolo o
 per occhi stanchi. I titoli sono più grandi, come nella pagina; le immagini vengono omesse. Le colonne vengono lette in
 ordine (prima la colonna di sinistra, poi quella di destra), per quanto lo permette il testo della pagina. Ingrandisci o
 riduci il testo con <b>A+</b> e <b>A&minus;</b> o con Ctrl+rotellina nel pannello (l'impostazione viene ricordata).
 Il pannello segue la pagina in cui sei e il PDF non viene modificato. Una pagina scansionata non ha testo da mostrare
-finché non passa per Riconosci testo (OCR).</li>
-<li><b>Leggi ad alta voce</b> (menu Visualizza), con le voci del computer (le voci di Windows su Windows, le voci di
+finché non passa per Riconosci testo (OCR).</p>
+<h3 id="reading-4">Leggi ad alta voce</h3>
+<div>(menu Visualizza), con le voci del computer (le voci di Windows su Windows, le voci di
 sistema su macOS, Speech Dispatcher su Linux):
 <ul>
 <li><b>Leggi questa pagina</b> (Ctrl+Shift+V) legge la pagina in cui sei.</li>
@@ -546,11 +617,13 @@ Il testo viene letto una frase alla volta, nell'ordine in cui lo segue un lettor
 dopo l'altra). La frase in lettura è ombreggiata in azzurro sulla pagina e la parola pronunciata in un blu più scuro
 (con le voci che indicano a quale parola sono arrivate), e la pagina scorre per seguirla. Scegli la voce e la velocità
 in File &gt; Preferenze &gt; Lettura. Su Linux, installa Speech Dispatcher (il pacchetto speech-dispatcher, con una
-voce come espeak-ng) se la lettura indica che la sintesi vocale non è disponibile.</li>
-<li><b>Scorrimento automatico</b> (menu Visualizza, Ctrl+Shift+A): il documento scorre lentamente da solo. Le frecce
+voce come espeak-ng) se la lettura indica che la sintesi vocale non è disponibile.</div>
+<h3 id="reading-5">Scorrimento automatico</h3>
+<p class="where">menu Visualizza, Ctrl+Shift+A</p>
+<p>Il documento scorre lentamente da solo. Le frecce
 su e giù lo rallentano o lo accelerano (la velocità viene ricordata), ed Esc o di nuovo Scorrimento
-automatico lo fermano. In Pagina singola e Due pagine gira anche le pagine.</li>
-</ul>
+automatico lo fermano. In Pagina singola e Due pagine gira anche le pagine.</p>
+
 
 <h2 id="cad">Modalità CAD: selezione e scheda CAD</h2>
 <p>Nella modalità del mouse <b>CAD</b> (Visualizza &gt; Mouse: CAD, F11) KanzonasPDF seleziona e modifica come un
@@ -568,11 +641,12 @@ pulsante (ciò che stai facendo segue il puntatore, così lo vedi prima che veng
 un clic e uno spostamento: al rilascio non succede nulla, il clic successivo lo completa. Ogni clic, sposta, clic si
 annulla con un solo Ctrl+Z. Tenere premuta la <b>rotellina</b> e trascinare sposta ancora la vista, anche a metà.
 (Preferenze &gt; Mouse, CAD: disattiva <b>Clic, sposta, clic</b> per trascinare invece.)</p>
-<ul>
-<li><b>Fai clic</b> su un elemento per aggiungerlo alla selezione. <b>Shift+clic</b> lo toglie.
+<h3 id="cad-0">Fai clic</h3>
+<p>Su un elemento per aggiungerlo alla selezione. <b>Shift+clic</b> lo toglie.
 <b>Esc</b> annulla l'intera selezione, anche subito dopo una lettera scritta per la riga di comando o un clic che ha
 iniziato un riquadro di selezione. Un clic su un punto vuoto del foglio mantiene la selezione. Un'annotazione sta
-sopra il disegno, quindi un clic su di essa prende l'annotazione. Un'annotazione bloccata non viene presa. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi.</li>
+sopra il disegno, quindi un clic su di essa prende l'annotazione. Un'annotazione bloccata non viene presa. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi.</p>
+<ul>
 <li>I <b>tasti freccia</b> spostano di poco l'intera selezione, gli oggetti del disegno e le annotazioni insieme. Fai
 clic destro su un'annotazione per il suo menu, sugli oggetti del disegno per il loro.
 <b>Ridimensionamento:</b> una sola annotazione selezionata mostra le sue maniglie (gli angoli e i lati di un
@@ -593,7 +667,9 @@ o, con Modifica oggetti, una linea, un testo o un'immagine del disegno) la croce
 mentre il puntatore ci passa sopra, così vedi cosa prenderanno Sposta, Copia, Specchia, Scala e gli altri comandi. Un
 elemento già selezionato non si sbiadisce (è tratteggiato), un'annotazione bloccata non ha né l'uno né l'altro, e
 nessuno dei due compare mentre un comando chiede dei punti.</li>
-<li><b>Clic, sposta, clic</b>: fai clic su un punto vuoto del foglio, sposta il puntatore (il riquadro lo segue) e fai
+</ul>
+<h3 id="cad-3">Clic, sposta, clic</h3>
+<p>Fai clic su un punto vuoto del foglio, sposta il puntatore (il riquadro lo segue) e fai
 di nuovo clic. Da sinistra a destra è una <b>finestra blu</b> a tratto continuo: prende ciò che sta interamente al suo
 interno. Da destra a sinistra è un <b>riquadro di intersezione verde</b> tratteggiato: prende tutto ciò che tocca,
 compresa una linea che lo attraversa. Il primo angolo viene segnato appena fai clic, e la barra di stato chiede l'altro
@@ -603,18 +679,22 @@ suo altro angolo è il clic successivo. Esc elimina un riquadro iniziato. Tieni 
 gli elementi. Un riquadro (o un lazo) può anche iniziare e finire nell'<b>area grigia intorno alla pagina</b>, comodo
 quando la tavola è tutta coperta. Una forma piena o un'immagine che copre l'intera tavola (uno sfondo, una scansione)
 qui conta come foglio vuoto: un clic su di essa avvia un riquadro, e solo una finestra attorno all'intera tavola la
-prende (una forma piena anche un clic proprio sul suo bordo).</li>
-<li><b>Lazo</b>, l'unica cosa della modalità CAD che tiene premuto il pulsante, quindi è disattivato a meno che tu non
+prende (una forma piena anche un clic proprio sul suo bordo).</p>
+<h3 id="cad-4">Lazo</h3>
+<p>, l'unica cosa della modalità CAD che tiene premuto il pulsante, quindi è disattivato a meno che tu non
 attivi <b>Tieni premuto il pulsante e trascina per disegnare un lazo</b> in Preferenze &gt; Mouse: allora tenendo premuto
 il pulsante e trascinando da un punto vuoto del foglio disegni un lazo che segue il puntatore. Se all'inizio lo disegni
 verso destra è un lazo a finestra blu (prende ciò che sta interamente al suo interno); verso sinistra, un lazo di
-intersezione verde (prende ciò che tocca). Shift+lazo toglie gli elementi.</li>
+intersezione verde (prende ciò che tocca). Shift+lazo toglie gli elementi.</p>
+<ul>
 <li>Con Seleziona, un riquadro o un lazo che non prende annotazioni seleziona il testo: i caratteri dentro una
 finestra, o quelli toccati da un riquadro di intersezione (Ctrl+C li copia).</li>
 <li>Mentre disegni un riquadro o un lazo, ciò che prenderebbe si <b>illumina</b> (in blu per una finestra,
 in verde per un riquadro di intersezione), così vedi cosa otterrai prima del secondo clic (o, con un lazo, prima di rilasciare
 il pulsante); una volta preso, viene disegnato tratteggiato con i grip. In un disegno molto grande si completa in un attimo mentre ti muovi.</li>
-<li><b>Spostare:</b> fai clic su ciò che è selezionato per sollevarlo: sopra un elemento selezionato il puntatore è la
+</ul>
+<h3 id="cad-7">Spostare</h3>
+<p>Fai clic su ciò che è selezionato per sollevarlo: sopra un elemento selezionato il puntatore è la
 freccia a quattro punte, e dopo il clic l'intera selezione (annotazioni e linee, testo e immagini della pagina insieme)
 segue il puntatore, con il contorno tratteggiato, senza tenere premuto alcun pulsante. Fai clic dove deve andare per
 posarla (aggancio come nel disegno; anche fuori, nel grigio accanto alla pagina), oppure digita una
@@ -622,12 +702,14 @@ distanza nella riga di comando e premi Invio: si sposta di quella distanza verso
 della pagina (va bene anche 12'-6"), come l'immissione diretta della distanza di AutoCAD. Un solo passaggio di
 annullamento; Esc o un clic destro la rimette dov'era. Un clic in un altro punto seleziona, o avvia un riquadro, e non
 sposta nulla. Il doppio clic su un'annotazione selezionata ne modifica ancora il testo. <b>Sposta</b> della scheda CAD
-sposta da un punto base.</li>
-<li>I <b>grip</b> funzionano allo stesso modo: fai clic su uno per attivarlo, sposta il mouse, fai clic dove deve
+sposta da un punto base.</p>
+<h3 id="cad-8">Grip</h3>
+<p>I <b>grip</b> funzionano allo stesso modo: fai clic su uno per attivarlo, sposta il mouse, fai clic dove deve
 andare. Sono le maniglie quadrate che ridimensionano un'annotazione, gli oggetti del disegno o il riquadro intorno a più
 elementi, le due estremità di una linea e il rombo al centro che la curva, gli angoli di un poligono, di una polilinea o
 di una misura, e la maniglia rotonda sopra una forma che la <b>ruota</b> (l'angolo si vede mentre sposti il mouse;
-Shift: passi di 15&deg;). La barra di stato dice cosa fa il clic successivo.</li>
+Shift: passi di 15&deg;). La barra di stato dice cosa fa il clic successivo.</p>
+<ul>
 <li>Preferenze &gt; Mouse attiva o disattiva ciascuna di queste funzioni (vedi Preferenze).</li>
 </ul>
 <p>La scheda <b>CAD</b> (e il menu CAD) compare solo in modalità CAD. Come in AutoCAD, puoi selezionare prima e poi
@@ -688,24 +770,31 @@ nulla, le scorciatoie con Ctrl e Alt (Ctrl+S, Ctrl+Z...) funzionano come sempre,
 il nome ("mano", "seleziona"). Invio termina ancora un poligono o un'area in corso di disegno, e Spazio e Invio
 compilano ancora il campo modulo raggiunto con Tab.</li>
 </ul>
-<ul>
-<li><b>Sposta</b>: fai clic sul punto base, poi su dove va, in questa pagina o in un'altra: su un'altra pagina la
+<h3 id="cad-17">Sposta</h3>
+<p>Fai clic sul punto base, poi su dove va, in questa pagina o in un'altra: su un'altra pagina la
 selezione (le linee, le immagini e il testo del disegno, insieme alle annotazioni) va lì, alla stessa distanza dal
 punto cliccato lì che aveva dal punto base, come sono mostrate le pagine (anche su una pagina ruotata diversamente). I
 contorni seguono il puntatore sull'altra pagina, e lì i clic si agganciano alle linee di quella pagina. Un solo
-Ctrl+Z la riporta sulla sua pagina.</li>
-<li><b>Copia</b>: fai clic sul punto base, poi su dove va ogni copia, quante ne vuoi, in questa pagina o in altre (come
-Sposta); Invio, Esc o Fatto termina il comando.</li>
-<li><b>Ruota</b>: fai clic sul punto base, poi digita l'angolo in gradi (in senso antiorario; -90 ruota in senso
-orario) e premi Invio, oppure fai clic su un punto: la selezione ruota in modo che l'"est" punti lì.</li>
-<li><b>Scala</b>: fai clic sul punto base, poi digita il fattore (2 = il doppio, 0.5 = la metà; da 0.001 a 1000) e premi
-Invio, oppure fai clic su un punto a una distanza nota, poi sul punto alla distanza che deve diventare.</li>
-<li><b>Specchia</b>: fai clic su due punti della linea di specchiatura, poi su <b>Mantienili</b> (una copia specchiata)
-(digita N o No, o premi Invio) o su <b>Eliminali</b> (gli originali vengono sostituiti; digita S o Sì).</li>
-<li><b>Elimina</b>: elimina la selezione.</li>
-<li><b>Allinea</b>: fai clic su un punto della selezione e su dove va, poi su un secondo punto e su dove va; poi su
-<b>Scala</b> (così coincidono anche i secondi punti; S o Sì) o su <b>Non scalare</b> (N, No o Invio).</li>
-<li><b>Serie</b>: scegli le righe e le colonne (fino a 50 ciascuna), poi fai clic sul punto base, su dove va la copia
+Ctrl+Z la riporta sulla sua pagina.</p>
+<h3 id="cad-18">Copia</h3>
+<p>Fai clic sul punto base, poi su dove va ogni copia, quante ne vuoi, in questa pagina o in altre (come
+Sposta); Invio, Esc o Fatto termina il comando.</p>
+<h3 id="cad-19">Ruota</h3>
+<p>Fai clic sul punto base, poi digita l'angolo in gradi (in senso antiorario; -90 ruota in senso
+orario) e premi Invio, oppure fai clic su un punto: la selezione ruota in modo che l'"est" punti lì.</p>
+<h3 id="cad-20">Scala</h3>
+<p>Fai clic sul punto base, poi digita il fattore (2 = il doppio, 0.5 = la metà; da 0.001 a 1000) e premi
+Invio, oppure fai clic su un punto a una distanza nota, poi sul punto alla distanza che deve diventare.</p>
+<h3 id="cad-21">Specchia</h3>
+<p>Fai clic su due punti della linea di specchiatura, poi su <b>Mantienili</b> (una copia specchiata)
+(digita N o No, o premi Invio) o su <b>Eliminali</b> (gli originali vengono sostituiti; digita S o Sì).</p>
+<h3 id="cad-22">Elimina</h3>
+<p>Elimina la selezione.</p>
+<h3 id="cad-23">Allinea</h3>
+<p>Fai clic su un punto della selezione e su dove va, poi su un secondo punto e su dove va; poi su
+<b>Scala</b> (così coincidono anche i secondi punti; S o Sì) o su <b>Non scalare</b> (N, No o Invio).</p>
+<h3 id="cad-24">Serie</h3>
+<p>Scegli le righe e le colonne (fino a 50 ciascuna), poi fai clic sul punto base, su dove va la copia
 della colonna successiva e su dove va la copia della riga successiva (conta anche la direzione). Una serie che
 creerebbe più di 20.000 oggetti chiede prima conferma (un gruppo conta tutti gli oggetti che disegna). Una serie grande (più di 20 copie di
 una selezione ampia) viene creata come i programmi CAD creano i blocchi: la selezione entra nel file una volta sola,
@@ -715,8 +804,9 @@ immagini semplici che hanno tutte lo stesso ritaglio e stanno nello stesso livel
 copiare ogni oggetto; tutto il resto (gruppi, oggetti in livelli diversi) viene copiato oggetto per oggetto, il che
 richiede più tempo. Le copie di una selezione di questo tipo (Copia, la copia di Specchia e serie di qualsiasi
 dimensione) vengono disegnate insieme sopra gli originali, come i programmi CAD disegnano i nuovi oggetti; una
-selezione distribuita su livelli o ritagli diversi tiene ogni copia subito sopra il suo originale.</li>
-<li><b>Taglia</b>: come in AutoCAD, prima i <b>bordi di taglio</b>: le linee selezionate prima di TR,
+selezione distribuita su livelli o ritagli diversi tiene ogni copia subito sopra il suo originale.</p>
+<h3 id="cad-25">Taglia</h3>
+<p>Come in AutoCAD, prima i <b>bordi di taglio</b>: le linee selezionate prima di TR,
 o quelle che selezioni quando te lo chiede, poi Invio (Invio senza selezione: tagliano tutte le linee).
 Poi fai clic sulla parte di una linea da eliminare: viene tagliata fino ai bordi di taglio più vicini che la
 attraversano su ciascun lato (o fino alla sua estremità, se nessuno la attraversa da quel lato). Senza bordi di taglio
@@ -739,8 +829,8 @@ polilinea (stesso colore, spessore e opacità; i suoi angoli continuano a fare d
 nuvola, con i lati rimanenti identici a prima (si sposta, ruota, specchia, cambia stile e si taglia come qualsiasi
 annotazione; gli altri lettori PDF la mostrano come disegnata). Un'ellisse a nuvola viene tagliata solo dove le linee
 la incrociano. Un clic proprio su un angolo viene invece segnalato (fai clic sul lato, un po' lontano dall'angolo). Le
-forme piene (anche una Maschera, ma non le barre sottili descritte sopra) e le immagini non vengono tagliate.</li>
-</ul>
+forme piene (anche una Maschera, ma non le barre sottili descritte sopra) e le immagini non vengono tagliate.</p>
+
 <p>In un disegno grande, la modalità CAD legge in background le linee della pagina mentre non stai facendo nulla, un
 po' alla volta così la finestra risponde sempre, quindi il primo riquadro, lazo o comando parte subito; mentre un
 comando lavora, il puntatore mostra il cursore di attesa. Un
@@ -753,8 +843,8 @@ le altre annotazioni di testo restano sulle loro parole, quindi si possono solo 
 timbro specchiati continuano a leggersi nel verso giusto, e le caselle di testo ruotano di un quarto di giro alla volta.</p>
 
 <h2 id="select">Selezionare e modificare le annotazioni</h2>
-<ul>
-<li><b>Strumento Seleziona (V):</b> trascina sul testo per selezionarlo, anche attraverso lo spazio tra le
+<h3 id="select-0">Strumento Seleziona (V)</h3>
+<p>Trascina sul testo per selezionarlo, anche attraverso lo spazio tra le
 pagine (resta evidenziato; vedi Copiare, tagliare e incollare più avanti). Il suo puntatore è la freccia, e il cursore
 di testo sopra il testo che un trascinamento seleziona (non nella modalità del mouse CAD, dove il puntatore resta la
 croce o la freccia: lì il cursore di testo compare solo con gli strumenti che lavorano sul testo, Modifica testo,
@@ -763,7 +853,8 @@ poi trascinala per spostarla, trascina una maniglia quadrata per ridimensionarla
 Proprietà.
 Nella modalità del mouse <b>CAD</b>, invece, Seleziona funziona come in AutoCAD: finestre blu e riquadri di
 intersezione verdi, un lazo, clic che aggiungono alla selezione, Shift per togliere, Esc per annullare la selezione,
-e il trascinamento non sposta nulla (vedi Modalità CAD).</li>
+e il trascinamento non sposta nulla (vedi Modalità CAD).</p>
+<ul>
 <li>Con uno strumento di disegno attivo (rettangolo, linea, richiamo, ...), anche un clic su un'annotazione esistente la
 seleziona, così non devi tornare alla freccia (non in modalità CAD, dove uno strumento di disegno disegna sempre, né con
 la Penna, che disegna sempre: la scrittura a mano incrocia i propri tratti; prendi un tratto con Seleziona). Lo
@@ -776,17 +867,21 @@ clic su un campo di un modulo lo compila. Nella modalità del mouse Standard non
 Un'annotazione trasformata in collegamento apre il suo collegamento con Ctrl+clic con qualsiasi altro strumento (un clic
 semplice con Seleziona la seleziona); un'annotazione su un collegamento già presente nel PDF si seleziona con Seleziona: fai
 clic sul collegamento accanto all'annotazione per aprirlo.</li>
-<li><b>Contorni e riempimenti:</b> un rettangolo, un'ellisse, una nuvola, un poligono o una misura di area senza
+</ul>
+<h3 id="select-2">Contorni e riempimenti</h3>
+<p>Un rettangolo, un'ellisse, una nuvola, un poligono o una misura di area senza
 riempimento si prende dal contorno (entro pochi pixel a qualsiasi zoom, o dall'etichetta di un'area), come in Bluebeam;
 uno pieno in qualsiasi punto al suo interno. Così, con uno strumento di disegno o di misura, premendo all'interno di una
 stanza delimitata da un'Area o da una nuvola disegni lì (una Lunghezza attraverso la stanza, un Conteggio, un'altra
-nuvola) invece di spostare il contorno.</li>
-<li><b>Più annotazioni:</b> fai Ctrl+clic su ciascuna, oppure trascina un riquadro partendo da uno spazio vuoto con lo
+nuvola) invece di spostare il contorno.</p>
+<h3 id="select-3">Più annotazioni</h3>
+<p>Fai Ctrl+clic su ciascuna, oppure trascina un riquadro partendo da uno spazio vuoto con lo
 strumento Seleziona (Ctrl+trascinamento disegna sempre un riquadro di selezione). Ctrl+clic su un'annotazione
 trasformata in collegamento apre il collegamento; per quella, trascina invece un riquadro intorno. Trascina una
 qualsiasi annotazione selezionata per spostarle tutte; Canc le rimuove tutte; le modifiche in Proprietà si applicano a
-tutte. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi. Un clic normale ricomincia da capo.</li>
-<li><b>Elimina:</b> Canc o Backspace, oppure clic destro sull'annotazione &gt; <b>Elimina</b>.
+tutte. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi. Un clic normale ricomincia da capo.</p>
+<h3 id="select-4">Elimina</h3>
+<p>Canc o Backspace, oppure clic destro sull'annotazione &gt; <b>Elimina</b>.
 <b>Modificare il testo di un commento:</b> fai doppio clic su di esso, oppure clic destro &gt; <b>Modifica testo...</b>.
 Misure, timbri, legende e segnaposto di firma mostrano un testo generato da ciò che sono, quindi
 non offrono Modifica testo (fai doppio clic su un timbro compilabile per cambiarne i valori); per commentarli aggiungi
@@ -795,21 +890,23 @@ Se fai clic destro su un testo evidenziato che è selezionato, il menu offre <b>
 Nell'Elenco annotazioni (F7), fai doppio clic su una riga per modificarne il testo; fai clic destro su una riga per
 <b>Modifica testo...</b> (quando il testo è modificabile) ed <b>Elimina</b>, oppure premi Canc.
 L'eliminazione di un'annotazione con risposte chiede prima conferma, e porta via con sé le risposte e gli stati
-(un solo Ctrl+Z li ripristina tutti).</li>
-<li><b>Spostare con i tasti freccia:</b> con annotazioni selezionate (o immagini e forme selezionate con
+(un solo Ctrl+Z li ripristina tutti).</p>
+<h3 id="select-5">Spostare con i tasti freccia</h3>
+<p>Con annotazioni selezionate (o immagini e forme selezionate con
 Modifica oggetti), ogni pressione di un tasto freccia le sposta di 1 pt; <b>Shift+freccia</b> sposta di 10 pt e
 <b>Ctrl+freccia</b> di 0,1 pt, per le regolazioni fini. Una serie di pressioni si annulla con un solo Ctrl+Z. Le
 annotazioni legate al testo (evidenziazioni, sottolineature, barrature) restano con il loro testo. Senza nulla di
-selezionato, le frecce sinistra e destra girano pagina come al solito.</li>
-<li><b>Esc</b> annulla la selezione. Senza nulla di selezionato, Esc rilascia lo strumento scelto (un timbro, una
+selezionato, le frecce sinistra e destra girano pagina come al solito.</p>
+<h3 id="select-6">Esc</h3>
+<p>Annulla la selezione. Senza nulla di selezionato, Esc rilascia lo strumento scelto (un timbro, una
 forma, una misura, Ritaglia...) e torna al tuo strumento predefinito: la Mano nella modalità del mouse Mano, Seleziona
 nella modalità Standard, Modifica oggetti nella modalità CAD. Funziona anche subito dopo
-che una finestra di dialogo o un clic sulla barra degli strumenti ha preso il focus della tastiera.</li>
-</ul>
+che una finestra di dialogo o un clic sulla barra degli strumenti ha preso il focus della tastiera.</p>
+
 
 <h2 id="clipboard">Copiare, tagliare e incollare</h2>
-<ul>
-<li><b>Testo:</b> con lo strumento Seleziona, trascina sul testo; la selezione resta evidenziata.
+<h3 id="clipboard-0">Testo</h3>
+<p>Con lo strumento Seleziona, trascina sul testo; la selezione resta evidenziata.
 <b>Fai doppio clic</b> su una parola per selezionarla e fai clic una <b>terza volta</b> per selezionarne l'intera riga.
 Il trascinamento può superare lo spazio tra una pagina e l'altra, e include le pagine intermedie.
 <b>Copia</b> (Ctrl+C) lo mette negli appunti, con una riga vuota tra una pagina e l'altra;
@@ -817,20 +914,26 @@ Il trascinamento può superare lo spazio tra una pagina e l'altra, e include le 
 dalla pagina (Annulla le riporta); le righe sopra e sotto mantengono le loro, anche nel testo
 molto compatto. In una pagina con segni di oscuramento non ancora applicati, Taglia lascia il testo dov'è
 (tagliare applicherebbe i segni): prima applicali o rimuovili. <b>Seleziona tutto il testo</b> (Ctrl+A) seleziona tutto il
-testo della pagina. Esc o un clic altrove annulla la selezione.</li>
-<li><b>Menu contestuale:</b> fai clic con il tasto destro sulla pagina per Taglia, Copia, Incolla, Elimina (per le
+testo della pagina. Esc o un clic altrove annulla la selezione.</p>
+<h3 id="clipboard-1">Menu contestuale</h3>
+<p>Fai clic con il tasto destro sulla pagina per Taglia, Copia, Incolla, Elimina (per le
 annotazioni selezionate) e Seleziona tutto il testo. Con del testo selezionato, offre anche Evidenzia, Sottolinea, Barrato,
 Commenta il testo... e Segna per l'oscuramento per quel testo. Il clic con il tasto destro su un'annotazione prima la
-seleziona.</li>
-<li><b>Annotazioni:</b> seleziona una o più annotazioni, poi Copia o Taglia. <b>Incolla</b> (Ctrl+V) le mette
+seleziona.</p>
+<h3 id="clipboard-2">Annotazioni</h3>
+<p>Seleziona una o più annotazioni, poi Copia o Taglia. <b>Incolla</b> (Ctrl+V) le mette
 dove si trova il mouse, su qualsiasi pagina o in un altro documento aperto. Se le incolli su una pagina girata
 in un altro verso (una pagina ruotata), vengono girate per apparire come erano dove le hai copiate; una casella
 di testo resta comunque dritta. Un'annotazione tagliata e incollata mantiene le sue risposte e i suoi stati di revisione
-(con autori e date); una copia viene incollata senza.</li>
-<li><b>Duplica</b> (Ctrl+D): le copie delle annotazioni selezionate compaiono leggermente spostate, selezionate
+(con autori e date); una copia viene incollata senza.</p>
+<h3 id="clipboard-3">Duplica</h3>
+<p class="shortcut">Ctrl+D</p>
+<p>Le copie delle annotazioni selezionate compaiono leggermente spostate, selezionate
 così puoi trascinarle al loro posto. Nell'elenco delle pagine, Ctrl+D duplica le pagine selezionate; con
-lo strumento Modifica oggetti, il testo, le immagini e le forme selezionati della pagina.</li>
-<li><b>Il testo della pagina</b> (strumento Modifica oggetti o Modifica testo): seleziona il testo (un clic) e usa <b>Copia</b> (Ctrl+C),
+lo strumento Modifica oggetti, il testo, le immagini e le forme selezionati della pagina.</p>
+<h3 id="clipboard-4">Il testo della pagina</h3>
+<p class="where">strumento Modifica oggetti o Modifica testo</p>
+<p>Seleziona il testo (un clic) e usa <b>Copia</b> (Ctrl+C),
 <b>Taglia</b> (Ctrl+X) o <b>Duplica</b> (Ctrl+D), con i tasti, dal menu Modifica o dal menu
 contestuale. <b>Incolla</b> (Ctrl+V) lo scrive nella pagina dove si trova il mouse, su qualsiasi pagina o in un altro
 documento aperto, come il testo nuovo scritto con Modifica testo: con il suo carattere (incorporato insieme al testo, così appare uguale anche se
@@ -838,9 +941,11 @@ l'altro documento non lo ha), la dimensione, il colore, il grassetto, il corsivo
 larghezza a cui va a capo e le sue interruzioni di riga. Ogni parte incollata diventa poi un unico blocco per Modifica testo (vedi
 <b>Modifica il testo che hai aggiunto</b>). Gli altri programmi ricevono solo le parole. Viene copiato anche il testo del PDF
 non aggiunto qui: il testo continuo va ancora a capo alla sua larghezza, le altre righe mantengono le loro
-interruzioni di riga, allineate a sinistra. Ctrl+Z annulla un incollaggio, un taglio o una duplicazione in un solo passaggio.</li>
-<li><b>Le immagini e le forme della pagina</b> (strumento Modifica oggetti, o la selezione della modalità mouse
-CAD): selezionale, anche insieme al testo se vuoi, e usa <b>Copia</b> (Ctrl+C) o <b>Taglia</b>
+interruzioni di riga, allineate a sinistra. Ctrl+Z annulla un incollaggio, un taglio o una duplicazione in un solo passaggio.</p>
+<h3 id="clipboard-5">Le immagini e le forme della pagina</h3>
+<p class="where">strumento Modifica oggetti, o la selezione della modalità mouse
+CAD</p>
+<p>Selezionale, anche insieme al testo se vuoi, e usa <b>Copia</b> (Ctrl+C) o <b>Taglia</b>
 (Ctrl+X); <b>Incolla</b> (Ctrl+V) le mette nella pagina dove si trova il mouse (con il loro angolo in alto a
 sinistra in quel punto), su qualsiasi pagina, su una pagina girata in un altro verso o in un altro documento aperto,
 esattamente come erano: colori, spessori e tratteggi delle linee, trasparenza, immagini con le loro
@@ -852,13 +957,16 @@ contenuto incollato resta nel suo livello. In un altro documento, ogni immagine 
 di nuovo viene riutilizzata) e lì il contenuto non è su alcun livello (l'altro documento non ha
 quel livello: mettilo su uno con il pannello Livelli, se serve). In modalità CAD, vengono incollate anche le annotazioni
 selezionate insieme. Gli altri programmi ricevono un'immagine di ciò che è stato copiato (non per un
-disegno grande, che richiederebbe troppo tempo). Ctrl+Z annulla un incollaggio o un taglio in un solo passaggio.</li>
-<li><b>Immagini e testo da altri programmi:</b> Incolla mette un'immagine copiata (ad esempio una schermata)
+disegno grande, che richiederebbe troppo tempo). Ctrl+Z annulla un incollaggio o un taglio in un solo passaggio.</p>
+<h3 id="clipboard-6">Immagini e testo da altri programmi</h3>
+<p>Incolla mette un'immagine copiata (ad esempio una schermata)
 come annotazione immagine, o il testo copiato come casella di testo, dove si trova il mouse. Con lo strumento Modifica
 oggetti, il testo copiato va invece nella pagina stessa, con il carattere, la dimensione e il colore di Modifica testo per il
-testo nuovo.</li>
-<li><b>Colori del disegno e del testo propri della pagina</b> (strumento Modifica oggetti, o la
-selezione della modalità del mouse CAD): seleziona forme o testo, fai clic con il tasto destro e
+testo nuovo.</p>
+<h3 id="clipboard-7">Colori del disegno e del testo propri della pagina</h3>
+<p class="where">strumento Modifica oggetti, o la
+selezione della modalità del mouse CAD</p>
+<p>Seleziona forme o testo, fai clic con il tasto destro e
 scegli <b>Colore linea...</b> (il contorno delle forme selezionate), <b>Colore riempimento...</b>
 (l'interno delle forme piene) o <b>Colore testo...</b> (il testo selezionato; ogni parola
 mantiene carattere, dimensione, grassetto e corsivo). Ognuno è un solo passo per tutto ciò che è
@@ -866,8 +974,9 @@ selezionato (Ctrl+Z lo annulla), e la selezione resta. Un comando è disattivato
 ciò che è selezionato lo ha (Colore riempimento per linee senza riempimento, Colore testo senza
 testo); viene proposto per primo l'ultimo colore scelto per ciascuno. Le immagini e i gruppi
 mantengono i loro colori (prima Separa per colorare le forme di un gruppo). Per colorare solo
-alcune parole di una riga, usa Modifica testo e Colore testo in Proprietà.</li>
-<li><b>Pagine:</b> sblocca l'elenco delle pagine (pulsante con il lucchetto sopra le miniature), seleziona le miniature
+alcune parole di una riga, usa Modifica testo e Colore testo in Proprietà.</p>
+<h3 id="clipboard-8">Pagine</h3>
+<p>Sblocca l'elenco delle pagine (pulsante con il lucchetto sopra le miniature), seleziona le miniature
 (Ctrl+clic aggiunge o toglie una pagina, Shift+clic seleziona una serie di pagine), poi fai clic con il tasto destro su
 una qualsiasi delle pagine selezionate (l'intera selezione resta selezionata) o usa il menu Pagine:
 <b>Copia pagine</b>, <b>Taglia pagine</b>, <b>Incolla pagine dopo quelle selezionate</b>, <b>Duplica pagine</b>
@@ -875,111 +984,195 @@ ed <b>Elimina pagine</b>. Dopo un clic sull'elenco delle pagine, Ctrl+C, Ctrl+X,
 pagine, e Canc (o Backspace) elimina le pagine selezionate, dopo aver chiesto conferma. Puoi incollare
 le pagine anche in un altro documento aperto. I collegamenti delle pagine copiate le seguono: un collegamento a
 un'altra pagina copiata porta alla sua copia, e un collegamento a una pagina non copiata funziona ancora in un duplicato
-o in un incollaggio nello stesso documento (in un altro documento viene omesso).</li>
-</ul>
+o in un incollaggio nello stesso documento (in un altro documento viene omesso).</p>
+
 
 <h2 id="markup">Annotazioni di testo e commenti</h2>
+<p class="intro">Segna il testo di una pagina e lascia commenti. Sono annotazioni: chiunque può
+vederle, spostarle o rispondere in qualsiasi visualizzatore PDF, finché non vengono appiattite
+nella pagina.</p>
+<p align="center"><img src="kz:page/markup"><br><span class="cap">Evidenziazione,
+sottolineatura, barratura, una nota adesiva e un richiamo</span></p>
+<h3 id="markup-highlight">Evidenzia, Sottolinea e Barrato</h3>
+<p class="shortcut">Ctrl+Shift+H, Ctrl+Shift+U, Ctrl+Shift+X</p>
+<p class="where">Scheda Home, gruppo Annota testo; scheda Annotazioni; Strumenti &gt; Annotazioni</p>
+<ol>
+<li>Scegli <b>Evidenzia</b>, <b>Sottolinea</b> o <b>Barrato</b>.</li>
+<li>Trascina sul testo. La selezione procede lettera per lettera.</li>
+</ol>
+<p align="center"><img src="kz:ribbon/Home/Mark up text"></p>
+<p class="tip">Nella scheda Home, Evidenzia, Evidenzia area, Sottolinea e Barrato condividono un
+pulsante: mostra l'ultimo che hai usato, gli altri sono nella sua freccia.</p>
+<h3 id="markup-area">Evidenzia area</h3>
+<p class="where">Nella freccia di Evidenzia, nelle schede Home e Annotazioni; Strumenti &gt;
+Annotazioni</p>
+<ol>
+<li>Scegli <b>Evidenzia area</b>.</li>
+<li>Trascina un riquadro su ciò che vuoi evidenziare: una pagina scansionata, un disegno, una
+tabella, un'immagine.</li>
+</ol>
+<p>Il suo colore si mescola con ciò che c'è sotto come l'inchiostro di un evidenziatore, quindi
+il testo nero resta nero. È un rettangolo senza bordo: spostalo, ridimensionalo, e cambiane colore
+o opacità in Proprietà.</p>
+<h3 id="markup-comment">Commento</h3>
+<p class="shortcut">C</p>
+<ol>
+<li>Scegli <b>Commento</b>.</li>
+<li>Seleziona il testo.</li>
+<li>Scrivi il commento.</li>
+</ol>
+<p>Il testo viene segnato (evidenziazione, sottolineatura, barratura o linea ondulata: scegli in
+Proprietà) e il commento compare in una casella accanto.</p>
+<p class="tip">Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</p>
+<h3 id="markup-note">Nota adesiva</h3>
+<p class="shortcut">N</p>
+<ol>
+<li>Scegli <b>Nota</b>.</li>
+<li>Fai clic dove va messa e scrivi.</li>
+</ol>
+<p class="tip">Commento e Nota condividono un pulsante nelle schede Home e Annotazioni: mostra
+l'ultimo che hai usato, l'altro è nella sua freccia.</p>
+<h3 id="markup-textbox">Casella di testo</h3>
+<p class="shortcut">T</p>
+<ol>
+<li>Scegli <b>Casella di testo</b>.</li>
+<li>Trascina un riquadro, o fai clic.</li>
+<li>Scrivi. Ctrl+Invio termina la scrittura.</li>
+</ol>
+<p>Una casella di testo è un commento (un'annotazione): chiunque può spostarla, modificarla o
+eliminarla in qualsiasi visualizzatore PDF finché non viene appiattita. Il suo carattere può
+essere Helvetica, Times o Courier (Proprietà &gt; Carattere): sono i caratteri che ogni
+visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le lettere che quei
+caratteri non hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri
+inclusi nell'app, tutte.</p>
+<p>Ogni paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge
+da destra a sinistra ed è allineato a destra.</p>
+<p class="tip">Per scrivere testo che fa parte della pagina, fai clic su un punto vuoto con
+<b>Modifica testo</b> (vedi <a href="#edittext">Modificare il testo del PDF</a>).</p>
+<h3 id="markup-callout">Richiamo</h3>
+<p class="shortcut">K</p>
+<ol>
+<li>Scegli <b>Richiamo</b>.</li>
+<li>Premi sul punto che vuoi indicare.</li>
+<li>Trascina fino a dove va il testo.</li>
+</ol>
+<p class="tip">Casella di testo e Richiamo condividono un pulsante nelle schede Home e Annotazioni:
+mostra l'ultimo che hai usato, l'altro è nella sua freccia.</p>
+<h3 id="markup-leaders">Più linee guida su un richiamo</h3>
+<p class="where">Come Add Leader di Bluebeam</p>
+<ol>
+<li>Seleziona il richiamo.</li>
+<li>Fai clic destro dove deve puntare un'altra linea guida e scegli <b>Aggiungi linea
+guida</b>.</li>
+</ol>
+<p>Con clic destro sul suo riquadro, la nuova linea guida punta lontano dal riquadro, dal lato
+opposto alla prima. Ogni linea guida arriva al centro del lato più vicino del riquadro e ha la
+punta di freccia e la Dimensione punta di freccia della prima; trascina il punto di presa della sua
+estremità per farla puntare altrove. <b>Rimuovi linea guida</b> toglie la linea guida aggiunta più
+vicina a dove hai fatto clic destro (la prima resta).</p>
+<p>Sono disegnate nel richiamo stesso, quindi anche gli altri visualizzatori PDF le mostrano; uno
+che ridisegna il richiamo dalle sue impostazioni mostra solo la prima.</p>
+<h3 id="markup-fit">Le caselle di testo e i richiami si adattano al testo</h3>
+<p>Il riquadro mantiene la larghezza ed è alto quanto il suo testo, che va a capo al suo interno,
+quando lo crei, quando cambi il testo o la dimensione del carattere e quando trascini un suo lato
+per allargarlo o restringerlo. Trascina il bordo superiore o inferiore (o un angolo) per dargli
+un'altezza tua: da quel momento mantiene quel riquadro.</p>
 <ul>
-<li><b>Evidenzia</b> (Ctrl+Shift+H), <b>Sottolinea</b> (Ctrl+Shift+U), <b>Barrato</b>
-(Ctrl+Shift+X): trascina sul testo. La selezione procede lettera per lettera.</li>
-<li><b>Evidenzia area</b> (nella freccia di Evidenzia, nelle schede Home e Annotazioni; Strumenti &gt; Annotazioni):
-trascina un riquadro per evidenziare tutto ciò che contiene, come con un evidenziatore: una pagina
-scansionata, un disegno, una tabella, un'immagine. Il suo colore si mescola con ciò che c'è sotto
-come l'inchiostro di un evidenziatore, quindi il testo nero resta nero. È un rettangolo senza
-bordo: spostalo, ridimensionalo, cambiane colore o opacità in Proprietà.</li>
-<li><b>Commento</b> (C): seleziona il testo e scrivi il commento. Il testo viene segnato (evidenziazione,
-sottolineatura, barratura o linea ondulata: scegli in Proprietà) e il commento compare in una casella accanto.
-Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</li>
-<li><b>Nota adesiva</b> (N): fai clic dove va messa e scrivi.</li>
-<li><b>Casella di testo</b> (T): trascina un riquadro (o fai clic) e scrivi. Ctrl+Invio termina la scrittura. Una casella di testo
-è un commento (un'annotazione): chiunque può spostarla, modificarla o eliminarla in qualsiasi visualizzatore PDF finché non viene
-appiattita. Il suo carattere può essere Helvetica, Times o Courier (Proprietà > Carattere): sono i caratteri che
-ogni visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le lettere che quei caratteri non
-hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri inclusi nell'app, tutte. Ogni
-paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge da destra
-a sinistra ed è allineato a destra. Per scrivere testo che fa parte
-della pagina, fai clic su un punto vuoto con <b>Modifica testo</b> (più avanti).</li>
-<li><b>Richiamo</b> (K): premi sul punto che vuoi indicare e trascina fino a dove va il testo.</li>
-<li><b>Più linee guida su un richiamo</b> (come Add Leader di Bluebeam): seleziona il richiamo, fai clic destro dove
-deve puntare un'altra linea guida e scegli <b>Aggiungi linea guida</b> (con clic destro sul suo riquadro, la nuova linea
-guida punta lontano dal riquadro, dal lato opposto alla prima). Ogni linea guida arriva al centro del lato più vicino del
-riquadro e ha la punta di freccia e la Dimensione punta di freccia della prima; trascina il punto di presa della sua
-estremità per farla puntare altrove. <b>Rimuovi linea guida</b> toglie la linea guida aggiunta più vicina a dove hai fatto
-clic destro (la prima resta). Sono disegnate nel richiamo stesso, quindi anche gli altri visualizzatori PDF le mostrano;
-uno che ridisegna il richiamo dalle sue impostazioni mostra solo la prima.</li>
-<li><b>Le caselle di testo e i richiami si adattano al testo:</b> il riquadro mantiene la larghezza ed è alto
-quanto il suo testo, che va a capo al suo interno, quando lo crei, quando cambi il testo o la dimensione del
-carattere e quando trascini un suo lato per allargarlo o restringerlo. Trascina il bordo superiore o inferiore
-(o un angolo) per dargli un'altezza tua: da quel momento mantiene quel riquadro. <b>Adatta riquadro al testo</b>
-(clic destro) allarga o restringe il riquadro attorno al testo: alto quanto il testo e stretto quanto la sua riga
-più lunga (le righe vanno a capo dove andavano), e fa sì che uno creato prima di questa versione, o con un altro
-programma, segua il suo testo da allora in poi. <b>Adatta testo al riquadro</b> (clic destro) fa il contrario: il
-riquadro resta com'è e il testo diventa grande quanto ci sta (la dimensione del carattere, al decimo di punto). È
-la casella <b>Adatta il riquadro al testo</b> in Proprietà, parte dello stile dello strumento (Imposta come
-predefinito la conserva), attiva all'inizio.</li>
-<li><b>Modificare il testo di una casella di testo o di un richiamo:</b> doppio clic con Seleziona, oppure un clic
-con lo strumento Casella di testo o Richiamo (che resta scelto dopo averne disegnato uno; trascinarlo lo
-sposta): il testo si apre per cambiarlo, e un riquadro adattato al testo lo segue.</li>
-<li><b>Punto numerato</b> (B): ogni clic mette un punto con il numero successivo (1, 2, 3...), per
-segnare punti in ordine, ad esempio quote su una pianta (per contare elementi per gruppo, con i
-totali, usa Conteggio, più avanti). Mentre li metti, Proprietà mostra le impostazioni dello
-strumento, così una modifica lì vale per i punti successivi; per cambiare un punto, selezionalo. In
-Proprietà scegli <b>Pieno</b> o <b>Solo bordo</b>, il colore, la dimensione e lo spessore del
-bordo, e cosa <b>Mostra</b>: niente, il numero, un testo, oppure il numero e un testo.
-<b>Posizione</b> li mette a destra, sotto, a sinistra o sopra il punto; con entrambi, il testo va
-lì e il numero dall'altra parte. Oppure spunta <b>Numero dentro il punto</b> (il punto si allarga
-per contenerlo; su un punto pieno il colore del testo diventa bianco se era nero, e si può
-scegliere qualsiasi colore). Ogni nuovo punto prende il numero
-successivo al più alto del documento, e così le copie (Duplica, copia e incolla) e i punti delle
-pagine copiate con Duplica pagine, o con Copia pagine e Incolla pagine dopo quelle selezionate (le
-pagine tagliate con Taglia pagine e incollate di nuovo tengono i loro numeri); per cambiare il
-numero di un punto, selezionalo e imposta <b>Numero</b>. Se il punto mostra un testo, lo scrivi
-dopo il clic (Annulla non mette niente); fai doppio clic su un punto per cambiarlo. Un punto già messo che passa a mostrare un testo
-in Proprietà chiede il suo testo se non ne ha. Sulle pagine
-ruotate il numero e il testo restano dritti.</li>
-<li><b>Nome dell'autore:</b> Modifica &gt; Nome dell'autore delle annotazioni. Viene registrato sulle tue annotazioni e
-stampato sui timbri.</li>
-<li><b>Controllo ortografico</b> (menu Modifica, attivo all'inizio): mentre scrivi un commento, una casella di testo, un
-campo modulo su più righe, o con Modifica testo, le parole errate ricevono una sottolineatura rossa
-ondulata (inglese americano). Fai clic con il tasto destro su una di esse per le correzioni, o scegli <b>Aggiungi al
-dizionario</b> per non segnalarla più (le tue parole vengono ricordate). Se il clic cade appena
-accanto alla parola, le correzioni riguardano la parola in cui si trova il cursore di testo. Le abbreviazioni in maiuscolo
-(HVAC) e i nomi con maiuscole all'interno (KanzonasPDF) non vengono segnalati. Fai di nuovo clic su Controllo ortografico
-per disattivarlo.</li>
+<li><b>Adatta riquadro al testo</b> (clic destro) allarga o restringe il riquadro attorno al testo:
+alto quanto il testo e stretto quanto la sua riga più lunga (le righe vanno a capo dove andavano),
+e fa sì che uno creato prima di questa versione, o con un altro programma, segua il suo testo da
+allora in poi.</li>
+<li><b>Adatta testo al riquadro</b> (clic destro) fa il contrario: il riquadro resta com'è e il
+testo diventa grande quanto ci sta (la dimensione del carattere, al decimo di punto).</li>
 </ul>
+<p>È la casella <b>Adatta il riquadro al testo</b> in Proprietà, parte dello stile dello strumento
+(Imposta come predefinito la conserva), attiva all'inizio.</p>
+<h3 id="markup-edit">Modificare il testo di una casella di testo o di un richiamo</h3>
+<p>Doppio clic con Seleziona, oppure un clic con lo strumento Casella di testo o Richiamo (che resta
+scelto dopo averne disegnato uno; trascinarlo lo sposta): il testo si apre per cambiarlo, e un
+riquadro adattato al testo lo segue.</p>
+<h3 id="markup-dot">Punto numerato</h3>
+<p class="shortcut">B</p>
+<ol>
+<li>Scegli <b>Punto numerato</b>.</li>
+<li>Fai clic su ogni punto in ordine: ogni clic mette un punto con il numero successivo (1, 2,
+3...).</li>
+</ol>
+<p>Serve a segnare punti in ordine, ad esempio quote su una pianta. Mentre li metti, Proprietà
+mostra le impostazioni dello strumento, così una modifica lì vale per i punti successivi; per
+cambiare un punto, selezionalo.</p>
+<ul>
+<li>In Proprietà scegli <b>Pieno</b> o <b>Solo bordo</b>, il colore, la dimensione e lo spessore
+del bordo, e cosa <b>Mostra</b>: niente, il numero, un testo, oppure il numero e un testo.</li>
+<li><b>Posizione</b> li mette a destra, sotto, a sinistra o sopra il punto; con entrambi, il testo
+va lì e il numero dall'altra parte. Oppure spunta <b>Numero dentro il punto</b> (il punto si
+allarga per contenerlo; su un punto pieno il colore del testo diventa bianco se era nero, e si può
+scegliere qualsiasi colore).</li>
+<li>Ogni nuovo punto prende il numero successivo al più alto del documento, e così le copie
+(Duplica, copia e incolla) e i punti delle pagine copiate con Duplica pagine, o con Copia pagine e
+Incolla pagine dopo quelle selezionate (le pagine tagliate con Taglia pagine e incollate di nuovo
+tengono i loro numeri); per cambiare il numero di un punto, selezionalo e imposta
+<b>Numero</b>.</li>
+<li>Se il punto mostra un testo, lo scrivi dopo il clic (Annulla non mette niente); fai doppio clic
+su un punto per cambiarlo. Un punto già messo che passa a mostrare un testo in Proprietà chiede il
+suo testo se non ne ha.</li>
+<li>Sulle pagine ruotate il numero e il testo restano dritti.</li>
+</ul>
+<p class="tip">Per contare elementi per gruppo, con i totali, usa Conteggio (vedi
+<a href="#measure">Misurazioni</a>).</p>
+<h3 id="markup-author">Nome dell'autore</h3>
+<p class="where">Modifica &gt; Nome dell'autore delle annotazioni</p>
+<p>Viene registrato sulle tue annotazioni e stampato sui timbri.</p>
+<h3 id="markup-spelling">Controllo ortografico</h3>
+<p class="where">Menu Modifica, attivo all'inizio</p>
+<p>Mentre scrivi un commento, una casella di testo, un campo modulo su più righe, o con Modifica
+testo, le parole errate ricevono una sottolineatura rossa ondulata (inglese americano). Fai clic con
+il tasto destro su una di esse per le correzioni, o scegli <b>Aggiungi al dizionario</b> per non
+segnalarla più (le tue parole vengono ricordate). Se il clic cade appena accanto alla parola, le
+correzioni riguardano la parola in cui si trova il cursore di testo.</p>
+<p>Le abbreviazioni in maiuscolo (HVAC) e i nomi con maiuscole all'interno (KanzonasPDF) non
+vengono segnalati. Fai di nuovo clic su Controllo ortografico per disattivarlo.</p>
 
 <h2 id="review">Revisione dei commenti (menu Revisione)</h2>
-<ul>
-<li><b>Aggiungere:</b> lo strumento Commento (C) segna il testo e aggiunge un commento accanto; lo strumento Nota (N)
-aggiunge una nota adesiva in qualsiasi punto.</li>
-<li><b>Commento successivo</b> (Alt+Down) e <b>Commento precedente</b> (Alt+Up) scorrono tutti i
+<h3 id="review-0">Aggiungere</h3>
+<p>Lo strumento Commento (C) segna il testo e aggiunge un commento accanto; lo strumento Nota (N)
+aggiunge una nota adesiva in qualsiasi punto.</p>
+<h3 id="review-1">Commento successivo</h3>
+<p>(Alt+Down) e <b>Commento precedente</b> (Alt+Up) scorrono tutti i
 commenti e le annotazioni in ordine di lettura, pagina per pagina, selezionandoli uno alla volta. La barra di stato mostra
-"Annotazione 3 di 12". Alla fine ricomincia dall'inizio.</li>
-<li><b>Elenco annotazioni</b> (F7): tutte le annotazioni in una tabella, a partire da pagina 1 (fai clic sull'intestazione di
+"Annotazione 3 di 12". Alla fine ricomincia dall'inizio.</p>
+<h3 id="review-2">Elenco annotazioni</h3>
+<p class="shortcut">F7</p>
+<p>Tutte le annotazioni in una tabella, a partire da pagina 1 (fai clic sull'intestazione di
 una colonna per ordinare in base a essa); filtra, fai clic per andarci, esporta in CSV (nell'ordine mostrato; se il file non si può
 scrivere, perché è aperto in Excel ad esempio, un messaggio te lo segnala). Il clic su un'annotazione bloccata porta a essa senza
-selezionarla, e il pulsante Elimina dell'elenco la lascia: prima sbloccala.</li>
-<li><b>Mostra annotazioni:</b> togli la spunta per nascondere tutti i commenti e le annotazioni e vedere la pagina come se
+selezionarla, e il pulsante Elimina dell'elenco la lascia: prima sbloccala.</p>
+<h3 id="review-3">Mostra annotazioni</h3>
+<p>Togli la spunta per nascondere tutti i commenti e le annotazioni e vedere la pagina come se
 non fosse annotata. Non viene eliminato nulla; rimetti la spunta per farli ricomparire. <b>Mostra caselle dei commenti</b>
-nasconde solo le caselle gialle accanto al testo commentato.</li>
-<li><b>Rispondi...</b> (menu Revisione, menu contestuale di un'annotazione o una riga dell'Elenco annotazioni):
-risponde all'annotazione selezionata, o a una risposta, con il tuo nome (Modifica &gt; Nome dell'autore delle annotazioni...) e la data. Le risposte vengono salvate nel modo standard dei PDF (una nota "in risposta a" l'annotazione),
+nasconde solo le caselle gialle accanto al testo commentato.</p>
+<h3 id="review-4">Rispondi...</h3>
+<p class="where">menu Revisione, menu contestuale di un'annotazione o una riga dell'Elenco annotazioni</p>
+<p>Risponde all'annotazione selezionata, o a una risposta, con il tuo nome (Modifica &gt; Nome dell'autore delle annotazioni...) e la data. Le risposte vengono salvate nel modo standard dei PDF (una nota "in risposta a" l'annotazione),
 così Acrobat, PDF-XChange e Bluebeam le mostrano come la stessa conversazione, e le loro compaiono qui.
 Una risposta non è mai un'icona sulla pagina: compare nell'Elenco annotazioni, rientrata sotto la sua annotazione,
 e sopra il testo quando apri l'annotazione (con un doppio clic, o con Modifica testo...). Spostando
 l'annotazione si spostano anche le sue risposte; per cambiare o rimuovere una risposta, fai clic con il tasto destro su di essa nell'Elenco annotazioni
-&gt; <b>Modifica risposta...</b> o <b>Elimina risposta</b> (vengono rimosse anche le risposte a essa).</li>
-<li><b>Imposta stato:</b> Accettato, Rifiutato, Annullato, Completato o Nessuno stato, e una spunta separata
+&gt; <b>Modifica risposta...</b> o <b>Elimina risposta</b> (vengono rimosse anche le risposte a essa).</p>
+<h3 id="review-5">Imposta stato</h3>
+<p>Accettato, Rifiutato, Annullato, Completato o Nessuno stato, e una spunta separata
 <b>Contrassegnato</b> (un segno di spunta per un tuo promemoria), per le annotazioni selezionate, dal
 menu Revisione o dai menu contestuali. Ogni modifica viene conservata, con chi l'ha fatta e quando (visibile
 quando apri l'annotazione), e la più recente è lo stato dell'annotazione. Gli stati vengono salvati come li salva
-Acrobat, quindi viaggiano con il file.</li>
-<li><b>Elenco annotazioni</b>, conversazioni e stati: la colonna Risposte mostra quante risposte ha
+Acrobat, quindi viaggiano con il file.</p>
+<h3 id="review-6">Elenco annotazioni</h3>
+<p>, conversazioni e stati: la colonna Risposte mostra quante risposte ha
 un'annotazione; fai clic per comprimerle o espanderle. La colonna Stato mostra il suo stato (un segno di spunta
 se è contrassegnata), e il secondo filtro mostra solo le annotazioni con un certo stato (o senza stato, o
 contrassegnate, o non contrassegnate). Il filtro di testo trova un'annotazione anche dalle parole delle sue risposte. L'ordinamento in base a
-qualsiasi colonna mantiene ogni conversazione sotto la sua annotazione.</li>
-<li><b>Esporta commenti...</b> salva i commenti (le annotazioni con le loro risposte e i loro stati) come
+qualsiasi colonna mantiene ogni conversazione sotto la sua annotazione.</p>
+<h3 id="review-7">Esporta commenti...</h3>
+<p>Salva i commenti (le annotazioni con le loro risposte e i loro stati) come
 file XFDF (il formato XML che leggono Acrobat e altri programmi; o FDF, la sua forma PDF), per inviarli
 senza l'intero PDF. Il pulsante <b>Esporta commenti...</b> dell'Elenco annotazioni esporta solo le
 annotazioni che mostra (filtra prima). Le immagini e i file allegati non vengono esportati: restano nel
@@ -993,14 +1186,17 @@ non può eseguire nulla: collegamenti, script e altre azioni al suo interno veng
 dichiara entità XML o supera i 64 MB non viene letto. Un commento la cui posizione o dimensione non è
 un numero utilizzabile (NaN, infinito od oltre 10 milioni di punti) viene saltato ed elencato nel
 messaggio; gli altri vengono importati. Un timbro immagine in un file di commenti viene disegnato solo dalla tua
-raccolta di timbri, in base al nome, mai da un'altra posizione del computer o della rete.</li>
-<li><b>Riepiloga commenti...</b> crea un nuovo PDF che elenca ogni commento: pagina, tipo, autore,
+raccolta di timbri, in base al nome, mai da un'altra posizione del computer o della rete.</p>
+<h3 id="review-8">Riepiloga commenti...</h3>
+<p>Crea un nuovo PDF che elenca ogni commento: pagina, tipo, autore,
 data, stato e testo, con le risposte rientrate sotto. Ordinalo per pagina (con la miniatura di ogni pagina
 accanto ai suoi commenti, come fa il riepilogo di Acrobat; togli la spunta da Miniature delle pagine per avere solo un elenco),
-per autore, data o tipo. Si apre in una nuova scheda: stampalo (Ctrl+P) o salvalo (Ctrl+S).</li>
-<li><b>Elimina commenti:</b> quelli di tutti, solo i tuoi o solo quelli di una persona, su tutte le pagine o sulla
-pagina corrente. Annulla li riporta.</li>
-<li><b>Appiattisci commenti:</b> rende i commenti e le annotazioni parte permanente della pagina, mentre i campi
+per autore, data o tipo. Si apre in una nuova scheda: stampalo (Ctrl+P) o salvalo (Ctrl+S).</p>
+<h3 id="review-9">Elimina commenti</h3>
+<p>Quelli di tutti, solo i tuoi o solo quelli di una persona, su tutte le pagine o sulla
+pagina corrente. Annulla li riporta.</p>
+<h3 id="review-10">Appiattisci commenti</h3>
+<p>Rende i commenti e le annotazioni parte permanente della pagina, mentre i campi
 modulo restano compilabili. (Documento &gt; Appiattisci appiattisce anche i campi modulo.) Il testo di una casella di testo
 o di un richiamo appiattiti, in qualsiasi lingua, si copia e si cerca ancora così come è stato scritto. I segni di oscuramento non
 ancora applicati non vengono mai appiattiti: impressi nella pagina, sembrerebbero un oscuramento con il
@@ -1014,30 +1210,38 @@ annotazione appiattita come un gruppo; Modifica testo ne cambia il testo); appia
 in Acrobat e Bluebeam). Serve a inviare un file le cui annotazioni tutti vedono e stampano esattamente
 come le hai fatte. Per rendere rilevabile qualsiasi modifica successiva, firma digitalmente il PDF con il blocco
 contro le modifiche (certifica): i lettori PDF che verificano le firme (Acrobat, PDF-XChange, KanzonasPDF)
-segnalano allora qualsiasi modifica successiva.</li>
-</ul>
+segnalano allora qualsiasi modifica successiva.</p>
+
 
 <h2 id="shapes">Forme, linee e penna</h2>
 <ul>
 <li>Rettangolo (R), Ellisse (E), Cerchio (O), Nuvola (D), Maschera, Poligono (Y), Linea (L), Freccia (A),
 Polilinea (Shift+L), Arco, Curva, Penna (P). Le forme condividono un unico pulsante della barra degli strumenti: fai clic sulla sua freccia per sceglierne un'altra.
 Sono annotazioni; per disegnare nella pagina stessa, usa la scheda Disegno (vedi Scheda Disegno).</li>
-<li><b>Arco</b> (come l'ARC a tre punti di AutoCAD; nella scheda CAD sotto la freccia di Cerchio): fai clic sull'inizio, su un punto
-per cui passa l'arco, poi sulla fine; l'arco segue il puntatore prima dell'ultimo clic. Trascina i suoi tre punti per cambiarne la forma.</li>
-<li><b>Curvare una linea o una freccia:</b> selezionala e trascina il rombo al centro (in modalità CAD: clic su di
+</ul>
+<h3 id="shapes-1">Arco</h3>
+<p class="where">come l'ARC a tre punti di AutoCAD; nella scheda CAD sotto la freccia di Cerchio</p>
+<p>Fai clic sull'inizio, su un punto
+per cui passa l'arco, poi sulla fine; l'arco segue il puntatore prima dell'ultimo clic. Trascina i suoi tre punti per cambiarne la forma.</p>
+<h3 id="shapes-2">Curvare una linea o una freccia</h3>
+<p>Selezionala e trascina il rombo al centro (in modalità CAD: clic su di
 esso, sposta, clic): diventa una curva morbida che passa per quel
 punto; le estremità restano dove sono e la punta di freccia segue la curva. Trascina di nuovo il rombo sulla linea retta per
-raddrizzarla. Lo strumento <b>Curva</b> ne disegna una direttamente: fai clic sull'inizio, sulla fine, poi sul punto verso cui si piega.</li>
-<li><b>Cerchio</b> (O): trascina dal centro a un punto della circonferenza. In modalità CAD, fai clic sul
+raddrizzarla. Lo strumento <b>Curva</b> ne disegna una direttamente: fai clic sull'inizio, sulla fine, poi sul punto verso cui si piega.</p>
+<h3 id="shapes-3">Cerchio</h3>
+<p class="shortcut">O</p>
+<p>Trascina dal centro a un punto della circonferenza. In modalità CAD, fai clic sul
 centro, poi su un punto della circonferenza, oppure digita il raggio nella riga di comando e premi Invio (nell'unità
 di misura della pagina, come la mostra Misure &gt; Imposta scala; funziona anche 12'-6", come pure una virgola decimale, 2,5; pollici sulla carta
 quando non è impostata una scala). Crea un'annotazione ellisse, quindi Proprietà, il bordo a nuvola, lo spostamento e il
-ridimensionamento funzionano come per un'ellisse.</li>
-<li><b>Maschera</b>: trascina un riquadro su ciò che vuoi nascondere; viene coperto da un riquadro bianco senza contorno (come il
+ridimensionamento funzionano come per un'ellisse.</p>
+<h3 id="shapes-4">Maschera</h3>
+<p>Trascina un riquadro su ciò che vuoi nascondere; viene coperto da un riquadro bianco senza contorno (come il
 Wipeout di AutoCAD). Proprietà può cambiarne il colore di riempimento o dargli un contorno (Nessun bordo toglie di nuovo il contorno). Nasconde ciò che c'è
 sotto sullo schermo e in stampa, ma quel contenuto resta nel file: usa Oscura per rimuoverlo
-definitivamente.</li>
-<li><b>In modalità CAD</b> gli strumenti che disegnano da un punto a un altro (Linea, Freccia, Rettangolo,
+definitivamente.</p>
+<h3 id="shapes-5">In modalità CAD</h3>
+<p>Gli strumenti che disegnano da un punto a un altro (Linea, Freccia, Rettangolo,
 Ellisse, Cerchio, Nuvola, Maschera, Casella di testo, Richiamo, Lunghezza, Raggio, Calibra metro a nastro, il
 riquadro della Gomma, Cancella contenuto, Cattura area, Ritaglia pagine, Collegamenti, segnaposto firma, legende) funzionano come in
 AutoCAD: fai clic dove inizia, sposta il mouse (la forma segue il puntatore senza tenere premuto alcun pulsante) e
@@ -1051,9 +1255,11 @@ predefinite. Nota, Timbro, Conteggio, Punto numerato e Immagine si posizionano a
 disegna da un clic al successivo: fai clic per iniziare, sposta il mouse per disegnare (senza tenere premuto alcun
 pulsante) e fai clic per finire; Esc elimina il tratto. <b>Evidenzia</b> e gli altri strumenti per il testo (Sottolinea, Barrato,
 Oscura...) segnano da un clic sulla prima lettera a un clic sull'ultima. Anche i punti di una <b>Quota</b> sono clic (nelle altre
-modalità un trascinamento dà i primi due).</li>
-<li><b>Poligono / polilinea:</b> fai clic su ogni punto; doppio clic o Invio per terminare, Backspace per togliere l'ultimo punto,
-Esc per annullare.</li>
+modalità un trascinamento dà i primi due).</p>
+<h3 id="shapes-6">Poligono / polilinea</h3>
+<p>Fai clic su ogni punto; doppio clic o Invio per terminare, Backspace per togliere l'ultimo punto,
+Esc per annullare.</p>
+<ul>
 <li>Con uno strumento di disegno (tranne la Penna, che disegna sempre), un clic su un'annotazione esistente la seleziona, e il trascinamento sposta l'annotazione o i suoi
 punti, senza cambiare strumento. <b>Shift+clic su un'annotazione</b> ne inizia invece una nuova proprio lì
 (per iniziare una linea alla fine di un'altra, ad esempio): nulla viene selezionato o spostato, e il
@@ -1061,24 +1267,33 @@ punto si aggancia all'estremità o all'angolo dell'annotazione quando l'aggancio
 disegno mentre tieni premuto Shift. <b>In modalità CAD</b> uno strumento di disegno disegna sempre, come in AutoCAD, senza
 bisogno di Shift: un clic su un'annotazione inizia lì quella nuova (agganciata alla sua estremità o al suo angolo); seleziona
 le annotazioni con Modifica oggetti o Seleziona.</li>
-<li><b>Tieni premuto Shift</b> mentre disegni:
+</ul>
+<h3 id="shapes-8">Tieni premuto Shift</h3>
+<div>Mentre disegni:
   <ul>
   <li>linee, frecce, misure e segmenti di polilinea si agganciano a passi di 45&deg; (orizzontale,
   verticale o diagonale);</li>
   <li>rettangoli, ellissi e nuvole diventano quadrati e cerchi perfetti.</li>
-  </ul></li>
-<li><b>Tieni premuto Shift mentre ridimensioni</b> da un angolo: quadrati e cerchi restano perfetti, le altre
-annotazioni mantengono le proporzioni. Shift mentre trascini l'estremità di una linea la mantiene a passi di 45&deg;. Shift mentre trascini un vertice di un poligono, una polilinea o una misura ne mantiene dritti i lati (0, 45 o 90&deg;): vicino a un punto in cui entrambi i lati risultano dritti, si posiziona lì (un angolo retto); altrove scorre lungo il lato dritto più vicino, che si allunga o si accorcia.</li>
-<li><b>Gomma</b> (X): fai clic su un'annotazione per eliminarla, o trascina un riquadro per eliminare tutto ciò che contiene.</li>
-<li><b>Cancella contenuto</b> (Shift+E; scheda Home, menu Strumenti): come quello di Bluebeam,
+  </ul></div>
+<h3 id="shapes-9">Tieni premuto Shift mentre ridimensioni</h3>
+<p>Da un angolo: quadrati e cerchi restano perfetti, le altre
+annotazioni mantengono le proporzioni. Shift mentre trascini l'estremità di una linea la mantiene a passi di 45&deg;. Shift mentre trascini un vertice di un poligono, una polilinea o una misura ne mantiene dritti i lati (0, 45 o 90&deg;): vicino a un punto in cui entrambi i lati risultano dritti, si posiziona lì (un angolo retto); altrove scorre lungo il lato dritto più vicino, che si allunga o si accorcia.</p>
+<h3 id="shapes-10">Gomma</h3>
+<p class="shortcut">X</p>
+<p>Fai clic su un'annotazione per eliminarla, o trascina un riquadro per eliminare tutto ciò che contiene.</p>
+<h3 id="shapes-11">Cancella contenuto</h3>
+<p class="where">Shift+E; scheda Home, menu Strumenti</p>
+<p>Come quello di Bluebeam,
 trascina un riquadro per eliminare definitivamente il contenuto della pagina al suo interno: testo, immagini e linee.
 Le linee e le curve che attraversano il bordo del riquadro vengono tagliate lì, così un muro che passa attraverso il riquadro
 mantiene le parti esterne. Una forma piena che attraversa il bordo (un colore pieno, un tratteggio o una
 sfumatura) mantiene la parte esterna e perde ciò che era dentro il riquadro; una forma interamente dentro viene
 rimossa. Le annotazioni non vengono toccate (per quelle usa la Gomma, che elimina un'annotazione intera). Ctrl+Z
 lo annulla. A differenza dell'oscuramento non lascia alcun riquadro nero; per le informazioni riservate usa Oscura, che
-pulisce anche le copie nascoste (Cancella contenuto conserva nel file, nascosto, il contorno di un riempimento tagliato).</li>
-<li><b>Cattura area</b> (Shift+P; scheda Home, menu Strumenti): come lo Snapshot di Bluebeam, trascina un riquadro per
+pulisce anche le copie nascoste (Cancella contenuto conserva nel file, nascosto, il contorno di un riempimento tagliato).</p>
+<h3 id="shapes-12">Cattura area</h3>
+<p class="where">Shift+P; scheda Home, menu Strumenti</p>
+<p>Come lo Snapshot di Bluebeam, trascina un riquadro per
 copiare quell'area, annotazioni incluse. Ctrl+V in KanzonasPDF la incolla alle stesse dimensioni, su qualsiasi
 pagina o in un altro documento, <b>dentro la pagina stessa</b> (contenuto della pagina, non un'annotazione):
 <b>Modifica oggetti</b> (Shift+O) la sposta, la ridimensiona o la elimina, e <b>Cancella contenuto</b> cancella al suo
@@ -1093,32 +1308,41 @@ immediata: le sue immagini vengono ritagliate sull'area in background, pronte pr
 dopo la cattura di una scansione grande attende un attimo). Le catture incollate prima che catturi di nuovo restano
 come sono dentro la nuova (le linee restano linee); dopo molte catture di catture dello stesso punto, quelle che ne
 contengono di più vengono tenute come un'immagine ciascuna, alla loro risoluzione, perché la pagina resti veloce da
-disegnare. La cattura si incolla anche come immagine in Word, Excel, nelle email e in altri programmi.</li>
-</ul>
+disegnare. La cattura si incolla anche come immagine in Word, Excel, nelle email e in altri programmi.</p>
+
 
 <h2 id="snap">Griglia e aggancio</h2>
-<ul>
-<li><b>Mostra griglia</b> (menu Visualizza o barra degli strumenti) disegna una griglia sulla pagina. È solo sullo schermo:
-non viene salvata nel PDF né stampata con esso.</li>
-<li><b>Impostazioni griglia</b> (menu Visualizza; nella barra multifunzione sotto la freccia a destra dei pulsanti
-di aggancio): la spaziatura in pollici, millimetri o punti, misurata sulla
+<h3 id="snap-0">Mostra griglia</h3>
+<p>(menu Visualizza o barra degli strumenti) disegna una griglia sulla pagina. È solo sullo schermo:
+non viene salvata nel PDF né stampata con esso.</p>
+<h3 id="snap-1">Impostazioni griglia</h3>
+<p class="where">menu Visualizza; nella barra multifunzione sotto la freccia a destra dei pulsanti
+di aggancio</p>
+<p>La spaziatura in pollici, millimetri o punti, misurata sulla
 carta, e ogni quante linee ne viene disegnata una più scura. Con uno zoom molto ridotto, vengono mostrate solo le linee
-più scure.</li>
-<li><b>Aggancia alla griglia:</b> i punti che disegni o trascini saltano all'intersezione della griglia più vicina.</li>
-<li><b>Aggancia agli oggetti:</b> i punti saltano agli angoli, ai punti medi dei lati, ai centri e alle estremità delle
-linee delle annotazioni vicine, alle estremità delle linee, ai punti medi e agli angoli del disegno stesso (utile sulle tavole CAD), e agli angoli, ai punti medi dei lati e al centro delle immagini della pagina (anche ruotate), così il punto base di un comando CAD può essere l'angolo di un'immagine.</li>
+più scure.</p>
+<h3 id="snap-2">Aggancia alla griglia</h3>
+<p>I punti che disegni o trascini saltano all'intersezione della griglia più vicina.</p>
+<h3 id="snap-3">Aggancia agli oggetti</h3>
+<p>I punti saltano agli angoli, ai punti medi dei lati, ai centri e alle estremità delle
+linee delle annotazioni vicine, alle estremità delle linee, ai punti medi e agli angoli del disegno stesso (utile sulle tavole CAD), e agli angoli, ai punti medi dei lati e al centro delle immagini della pagina (anche ruotate), così il punto base di un comando CAD può essere l'angolo di un'immagine.</p>
+<ul>
 <li>Le opzioni di aggancio si trovano nel menu Visualizza e nella barra degli strumenti, nel gruppo <b>Griglia e aggancio</b> della
 scheda Visualizza della barra multifunzione, nel gruppo <b>Scala e aggancio</b> della scheda Misure e nel gruppo <b>Aggancio</b>
 della scheda Disponi, in Impostazioni griglia e in Preferenze &gt; Pagine e visualizzazione.</li>
-<li><b>Aggancia alla pagina</b>:
-i punti saltano agli angoli della pagina, ai punti medi dei suoi lati e al suo centro, e sui suoi bordi,
-così un'annotazione può essere allineata esattamente al bordo o al centro della pagina.</li>
+</ul>
+<h3 id="snap-5">Aggancia alla pagina</h3>
+<p>I punti saltano agli angoli della pagina, ai punti medi dei suoi lati e al suo centro, e sui suoi bordi,
+così un'annotazione può essere allineata esattamente al bordo o al centro della pagina.</p>
+<ul>
 <li>Un quadrato rosa indica un aggancio a un oggetto, un cerchio verde un aggancio alla pagina, una croce blu un aggancio alla griglia.
 Quando ne sono attivi diversi, prevale un oggetto vicino, poi la pagina, poi la griglia.</li>
 <li>L'aggancio funziona per forme, linee, misure, poligoni, richiami, caselle di testo, timbri,
 note e conteggi, e quando sposti o ridimensioni le annotazioni. La penna e gli strumenti di annotazione del testo non
 si agganciano.</li>
-<li><b>Trascinando un'annotazione o un'immagine</b> (anche un'immagine o un altro elemento della pagina stessa, spostato
+</ul>
+<h3 id="snap-8">Trascinando un'annotazione o un'immagine</h3>
+<p>(anche un'immagine o un altro elemento della pagina stessa, spostato
 con Modifica oggetti) si aggancia il suo intero riquadro: con Aggancia alla pagina, il suo bordo sinistro, il centro o il bordo destro
 si allineano al bordo sinistro, al centro o al bordo destro della pagina, e il suo lato superiore, il centro o il lato inferiore a quelli della
 pagina, ogni direzione per conto suo, e una guida tratteggiata verde mostra a cosa si è allineato (rilascia un'immagine
@@ -1126,35 +1350,40 @@ vicino al centro del foglio e si sistema esattamente al centro); con Aggancia ag
 angoli, dei punti medi dei lati o il centro va su un punto di un'annotazione vicina o su un punto del disegno
 stesso (estremità e punti medi delle linee, angoli; per gli elementi della pagina spostati con Modifica oggetti,
 non i loro stessi punti dov'erano; con entrambi attivi, quello più vicino); con Aggancia alla griglia, il suo
-angolo in alto a sinistra va sulla griglia.</li>
-<li><b>Tieni premuto Alt</b> mentre disegni o trascini per posizionare un punto liberamente, senza aggancio.</li>
-</ul>
+angolo in alto a sinistra va sulla griglia.</p>
+<h3 id="snap-9">Tieni premuto Alt</h3>
+<p>Mentre disegni o trascini per posizionare un punto liberamente, senza aggancio.</p>
+
 
 <h2 id="kinds">Annotazione o contenuto della pagina</h2>
 <p>Ciò che aggiungi a un PDF è di uno di due tipi, e KanzonasPDF dice quale a ogni passo.</p>
-<ul>
-<li><b>Le annotazioni</b> (evidenziazioni, commenti, note, forme e linee disegnate con gli
+<h3 id="kinds-0">Le annotazioni</h3>
+<p>(evidenziazioni, commenti, note, forme e linee disegnate con gli
 strumenti della scheda Annotazioni, timbri, misure) stanno <b>sopra la pagina</b>. Si possono
 spostare, nascondere, eliminare, mettere su livelli o appiattire, e la pagina sotto resta
-com'era; gli altri lettori PDF le elencano come commenti.</li>
-<li><b>Il contenuto della pagina</b> è la pagina stessa: il suo testo, le sue linee e le sue
+com'era; gli altri lettori PDF le elencano come commenti.</p>
+<h3 id="kinds-1">Il contenuto della pagina</h3>
+<p>È la pagina stessa: il suo testo, le sue linee e le sue
 immagini. <b>Modifica testo</b> (anche il testo nuovo), <b>Modifica oggetti</b>, lo strumento
 <b>Immagine</b>, <b>Cancella contenuto</b> e gli strumenti della scheda <b>Disegno</b> lo cambiano. Ciò che scrivono fa parte della pagina:
-ogni lettore lo mostra e lo stampa, e non si può nascondere né togliere come un'annotazione.</li>
-<li><b>Come capirlo:</b> il pannello Proprietà mostra un'etichetta sopra il titolo,
+ogni lettore lo mostra e lo stampa, e non si può nascondere né togliere come un'annotazione.</p>
+<h3 id="kinds-2">Come capirlo</h3>
+<p>Il pannello Proprietà mostra un'etichetta sopra il titolo,
 <b>Annotazione: sopra la pagina</b> (viola) o <b>Contenuto della pagina: cambia la pagina
 stessa</b> (verde acqua), per ciò che è selezionato e per lo strumento che stai per usare. Anche
 la descrizione di ogni strumento comincia con <b>Annotazione:</b> o <b>Contenuto della
-pagina:</b>.</li>
-<li><b>Evidenziare il testo in due modi:</b> lo strumento <b>Evidenzia</b> (scheda Annotazioni)
+pagina:</b>.</p>
+<h3 id="kinds-3">Evidenziare il testo in due modi</h3>
+<p>Lo strumento <b>Evidenzia</b> (scheda Annotazioni)
 aggiunge un'annotazione di evidenziazione sulle parole: si può togliere, e un revisore la vede
 come un commento. <b>Sfondo del testo</b> (Proprietà, o il pulsante <b>ab</b> sopra la casella
 mentre modifichi il testo) colora lo sfondo delle parole nella pagina stessa, come un
 evidenziatore sulla carta: fa parte dello stile di ogni parola, quindi si sposta e va a capo con
 le sue parole, si stampa sempre e non è un commento. Lo stesso vale per <b>Sottolinea</b> e
 <b>Barrato</b>: quelli della scheda Annotazioni sono annotazioni; quelli in Proprietà mentre
-modifichi il testo cambiano il testo stesso.</li>
-<li><b>Il testo della pagina in Proprietà:</b> seleziona del testo con Modifica oggetti (o in
+modifichi il testo cambiano il testo stesso.</p>
+<h3 id="kinds-4">Il testo della pagina in Proprietà</h3>
+<p>Seleziona del testo con Modifica oggetti (o in
 modalità CAD) e Proprietà mostra il suo <b>Font</b>, la <b>Dimensione carattere</b>,
 <b>Grassetto</b>, <b>Corsivo</b>, <b>Sottolinea</b>, <b>Barrato</b>, <b>Colore testo</b> e
 <b>Sfondo del testo</b> (vuoti, o "diversi", quando il testo selezionato è diverso). Una
@@ -1165,55 +1394,62 @@ Modifica testo; una sola riga (un'etichetta), il testo di lato e i blocchi di te
 vengono riscritti dove sono, con le righe allontanate (o avvicinate) quanto cresce (o cala) la
 dimensione. Il testo inclinato di un angolo che non è un quarto di giro (una filigrana in
 diagonale) non ha sottolineatura, barrato né sfondo. Per cambiare singole parole, modifica il
-testo (Modifica testo) e selezionale nella casella.</li>
-</ul>
+testo (Modifica testo) e selezionale nella casella.</p>
+
 
 <h2 id="drawing">Scheda Disegno: linee e forme disegnate nella pagina</h2>
 <p>La scheda <b>Disegno</b> disegna linee e forme nella pagina stessa, come suo disegno
 vettoriale, così come le linee di un programma CAD fanno parte di una tavola stampata. Le forme
 della scheda Annotazioni restano annotazioni, sopra la pagina (vedi Annotazione o contenuto della
 pagina).</p>
-<ul>
-<li><b>Strumenti:</b> Linea, Freccia, Polilinea, Poligono, Rettangolo, Ellisse, Cerchio, Arco,
+<h3 id="drawing-0">Strumenti</h3>
+<p>Linea, Freccia, Polilinea, Poligono, Rettangolo, Ellisse, Cerchio, Arco,
 Nuvola e Penna (anche in Strumenti &gt; Disegno). Si disegnano come le forme con lo stesso nome
 della scheda Annotazioni: trascinando (in modalità CAD, clic, sposta, clic); Polilinea e Poligono
 con un clic su ogni punto, doppio clic o Invio per finire; Arco con l'inizio, un punto da cui
 passa e la fine. Le anteprime, l'aggancio, Shift (passi di 45&deg;, quadrati e cerchi) e la riga
 di comando CAD funzionano allo stesso modo. Uno strumento di Disegno disegna sempre: un clic su
 un'annotazione non la seleziona. Nella riga di comando CAD, "rett" resta il Rettangolo della
-scheda Annotazioni: scrivi "drawing rect" (il suo nome inglese) per questo.</li>
-<li><b>Stile:</b> con uno strumento di Disegno scelto, il pannello Proprietà mostra lo stile di
+scheda Annotazioni: scrivi "drawing rect" (il suo nome inglese) per questo.</p>
+<h3 id="drawing-1">Stile</h3>
+<p>Con uno strumento di Disegno scelto, il pannello Proprietà mostra lo stile di
 quello strumento per le prossime forme: Colore linea, Riempimento (e Nessun bordo, Nessun
 riempimento), Spessore linea, Stile linea, la Punta di freccia iniziale e finale e la Freccia
 centrale delle linee (nessuna, aperta o chiusa), Opacità e Opacità del riempimento. Nero, da 1 pt,
 per impostazione predefinita, come sono di solito le linee di un disegno; salvato per la volta
 successiva, a parte gli stili degli strumenti di annotazione. Una forma senza colore della linea
-né riempimento non disegna nulla.</li>
-<li><b>Il suo livello:</b> tutto ciò che disegna la scheda Disegno va su un livello del PDF,
+né riempimento non disegna nulla.</p>
+<h3 id="drawing-2">Il suo livello</h3>
+<p>Tutto ciò che disegna la scheda Disegno va su un livello del PDF,
 <b>KanzonasPDF drawing</b>, creato la prima volta che disegni. Il pannello Livelli lo elenca:
 togli la spunta per nascondere il disegno, a schermo e in stampa, come fanno gli altri programmi
-PDF che mostrano i livelli. Se disegni di nuovo mentre è nascosto, torna visibile.</li>
-<li><b>Come distinguerlo dalle annotazioni:</b> la sua scheda, il suo livello, l'etichetta di
+PDF che mostrano i livelli. Se disegni di nuovo mentre è nascosto, torna visibile.</p>
+<h3 id="drawing-3">Come distinguerlo dalle annotazioni</h3>
+<p>La sua scheda, il suo livello, l'etichetta di
 Proprietà <b>Contenuto della pagina: cambia la pagina stessa</b> per i suoi strumenti e per ciò
 che hanno disegnato, e una selezione <b>arancione</b> quando Modifica oggetti o la modalità CAD
 lo selezionano (le altre linee e forme della pagina appaiono in blu); Proprietà dice anche che è
-sul livello KanzonasPDF drawing.</li>
-<li><b>Cambiarlo dopo:</b> è il disegno della pagina stessa, quindi <b>Modifica oggetti</b>
+sul livello KanzonasPDF drawing.</p>
+<h3 id="drawing-4">Cambiarlo dopo</h3>
+<p>È il disegno della pagina stessa, quindi <b>Modifica oggetti</b>
 (anche nella scheda Disegno) lavora su di esso come su qualsiasi linea della pagina: selezionalo,
 spostalo, ridimensionalo, ruotalo, eliminalo e copialo; cambia Colore linea, Colore riempimento,
 Spessore linea, Stile linea e punte di freccia in Proprietà; portalo In cima, Avanti, Indietro o
 In fondo; raggruppalo con le linee del disegno stesso (ognuna mantiene il suo livello nel gruppo)
 e separalo. Non compare nell'elenco annotazioni e non si può appiattire: fa già parte della
-pagina.</li>
-<li><b>Converti in disegno</b> (scheda Disegno, Strumenti &gt; Disegno, il menu del clic destro
-di un'annotazione): le annotazioni di forme e linee selezionate (rettangoli, ellissi, cerchi,
+pagina.</p>
+<h3 id="drawing-5">Converti in disegno</h3>
+<p class="where">scheda Disegno, Strumenti &gt; Disegno, il menu del clic destro
+di un'annotazione</p>
+<p>Le annotazioni di forme e linee selezionate (rettangoli, ellissi, cerchi,
 nuvole, poligoni, linee, frecce, polilinee, archi e tratti di penna) diventano disegno della
 pagina sul livello KanzonasPDF drawing, con lo stesso identico aspetto, e non sono più
 annotazioni. Misure, note, timbri, caselle di testo, richiami ed evidenziazioni restano
-annotazioni.</li>
-<li><b>Annulla:</b> ogni forma disegnata è un passo, e così ogni Converti in disegno. Salva li
-conserva, e il file riaperto li ha sul loro livello.</li>
-</ul>
+annotazioni.</p>
+<h3 id="drawing-6">Annulla</h3>
+<p>Ogni forma disegnata è un passo, e così ogni Converti in disegno. Salva li
+conserva, e il file riaperto li ha sul loro livello.</p>
+
 
 <h2 id="properties">Colori, bordi e stili (pannello Proprietà)</h2>
 <ul>
@@ -1221,27 +1457,40 @@ conserva, e il file riaperto li ha sul loro livello.</li>
 per la volta successiva. Con un'annotazione selezionata, modifica <b>quell'annotazione</b>. Il titolo del pannello
 dice quale: <b>Selezionato: Rettangolo</b> su una striscia blu (l'annotazione sulla pagina), oppure <b>Rettangolo:
 stile predefinito</b> su una striscia ambra (le prossime che crei con lo strumento).</li>
-<li><b>Ciò che hai appena disegnato resta selezionato</b>, con il suo strumento ancora scelto: cambia subito colore,
+</ul>
+<h3 id="properties-1">Ciò che hai appena disegnato resta selezionato</h3>
+<p>, con il suo strumento ancora scelto: cambia subito colore,
 spessore o opacità in Proprietà, e trascina di nuovo per disegnare la successiva (che diventa quella selezionata).
 Fai clic in un punto vuoto o premi Esc per deselezionarla; Proprietà torna allora a impostare lo stile dello
-strumento. (In modalità CAD, come in AutoCAD, ciò che disegni non resta selezionato.)</li>
-<li><b>Imposta come predefinito</b> (clic destro su un'annotazione): il suo stile diventa lo stile predefinito del
-suo strumento, per le prossime che crei con esso (come Set as Default di Bluebeam).</li>
+strumento. (In modalità CAD, come in AutoCAD, ciò che disegni non resta selezionato.)</p>
+<h3 id="properties-2">Imposta come predefinito</h3>
+<p class="where">clic destro su un'annotazione</p>
+<p>Il suo stile diventa lo stile predefinito del
+suo strumento, per le prossime che crei con esso (come Set as Default di Bluebeam).</p>
+<ul>
 <li>Il cursore <b>Opacità</b> si applica quando lo rilasci, quando fai clic sulla sua guida o quando premi le frecce
 della tastiera su di esso. Anche le annotazioni immagine, comprese le catture incollate nel grigio accanto a una
 pagina, hanno un'opacità.</li>
-<li><b>Opacità del riempimento</b> (caselle di testo, richiami, rettangoli, ellissi, poligoni, nuvole, Area,
-Perimetro e Volume): quanto è pieno il riempimento, da 100 (pieno) a 0 (nessuno), mentre il contorno e il
+</ul>
+<h3 id="properties-4">Opacità del riempimento</h3>
+<p class="where">caselle di testo, richiami, rettangoli, ellissi, poligoni, nuvole, Area,
+Perimetro e Volume</p>
+<p>Quanto è pieno il riempimento, da 100 (pieno) a 0 (nessuno), mentre il contorno e il
 testo mantengono l'<b>Opacità</b>; il riempimento è disegnato con entrambe insieme (un'opacità del
 riempimento di 50 su un'annotazione con opacità 50 è piena per un quarto). È disegnata nell'annotazione
-stessa, quindi anche gli altri visualizzatori PDF la mostrano.</li>
+stessa, quindi anche gli altri visualizzatori PDF la mostrano.</p>
+<ul>
 <li>Colore della linea, riempimento (o <b>Nessun riempimento</b>), <b>Nessun bordo</b> per riquadri e forme, colore del testo,
 spessore della linea, dimensione del carattere, punte di freccia, bordo a nuvola, opacità.</li>
-<li><b>Dimensione punta di freccia</b> (linee, frecce, polilinee, archi, curve, richiami e quote): le sue punte di
+</ul>
+<h3 id="properties-6">Dimensione punta di freccia</h3>
+<p class="where">linee, frecce, polilinee, archi, curve, richiami e quote</p>
+<p>Le sue punte di
 freccia e le altre estremità di linea, e la sua freccia centrale, dal 25% al 500% della dimensione data dal suo spessore
 di linea (100%), così una linea sottile può avere punte grandi. Gli altri programmi PDF conoscono le sue estremità; uno
-che ridisegna l'annotazione dalle sue impostazioni le disegna alla dimensione solita.</li>
-<li><b>Scegliere un colore</b>: ogni pulsante e comando di colore (Proprietà, <b>Colore linea...</b>,
+che ridisegna l'annotazione dalle sue impostazioni le disegna alla dimensione solita.</p>
+<h3 id="properties-7">Scegliere un colore</h3>
+<p>Ogni pulsante e comando di colore (Proprietà, <b>Colore linea...</b>,
 <b>Colore riempimento...</b> e <b>Colore testo...</b> di Modifica oggetti, il riquadro di modifica del testo,
 <b>Colore segnalibro...</b>, Filigrana, Sfondo, Elaborazione batch) apre la stessa finestra dei colori. Sopra il consueto
 selettore di colore ha due file di campioni: <b>Recenti</b>, gli ultimi 12 colori scelti ovunque in KanzonasPDF,
@@ -1249,7 +1498,8 @@ il più recente per primo (restano dopo un riavvio), e <b>In questo documento</b
 del documento aperto (i loro colori di linea, riempimento e testo), il più usato per primo. Fai clic su un campione
 per sceglierne il colore; puntaci sopra per vederne il valore (#rrggbb). Qualsiasi colore scelto, da un campione o
 dal selettore, passa in testa a Recenti. Una fila compare solo quando ha dei colori (nessun documento aperto:
-nessuna fila In questo documento).</li>
+nessuna fila In questo documento).</p>
+<ul>
 <li>Linee (Linea, Freccia, Polilinea, Arco, Curva): <b>Punta di freccia iniziale</b> e <b>Punta di freccia finale</b>,
 ciascuna del proprio tipo (aperta, chiusa, invertita, cerchio, quadrato, rombo, barra o nessuna), così una linea può
 puntare in entrambi i sensi; <b>Freccia centrale</b> (aperta o chiusa), a metà della linea, nel senso in cui è stata
@@ -1258,8 +1508,12 @@ la linea. Quando un'estremità è chiusa (piena), un cerchio, quadrato o rombo a
 una linea PDF ha un solo colore di riempimento per le estremità. La freccia centrale è disegnata nell'annotazione stessa,
 perché il PDF non ha una punta di freccia centrale: KanzonasPDF la mantiene, ma un altro programma che ridisegna
 l'annotazione dalle sue impostazioni mostra la linea senza.</li>
-<li><b>Ripristina predefiniti</b> riporta uno strumento al suo stile originale.</li>
-<li><b>Cassetta degli attrezzi</b> (F8, o la scheda Visualizza): i tuoi stili di annotazione preferiti, a un clic di distanza. F8
+</ul>
+<h3 id="properties-9">Ripristina predefiniti</h3>
+<p>Riporta uno strumento al suo stile originale.</p>
+<h3 id="properties-10">Cassetta degli attrezzi</h3>
+<p class="where">F8, o la scheda Visualizza</p>
+<p>I tuoi stili di annotazione preferiti, a un clic di distanza. F8
 o il pulsante la apre e, quando è visibile, la richiude (se è dietro la scheda Proprietà,
 viene portata davanti). Fai clic su una voce, poi
 disegna: ottieni quello strumento con quel colore e quella dimensione, e le impostazioni normali dello strumento restano com'erano.
@@ -1267,8 +1521,8 @@ All'inizio contiene alcune voci pronte (nuvola di revisione rossa, evidenziazion
 freccia rossa, rettangolo blu, casella di testo rossa, richiamo giallo, timbri APPROVATO e RIFIUTATO); rinominale
 o eliminale (tasto destro). Per salvare le tue: disegna un'annotazione e dalle uno stile, selezionala e fai clic su
 <b>Aggiungi</b>. <b>Altro</b> &gt; Aggiungi gli strumenti iniziali riporta quelle pronte; Esporta /
-Importa cassetta degli attrezzi condivide una cassetta con altre persone.</li>
-</ul>
+Importa cassetta degli attrezzi condivide una cassetta con altre persone.</p>
+
 
 <h2 id="rotate">Ruotare le annotazioni</h2>
 <ul>
@@ -1285,17 +1539,22 @@ Allinea al centro (orizzontalmente), Allinea a destra, Allinea in alto, Allinea 
 Gli elementi possono essere di qualsiasi tipo e misti: annotazioni, e linee, forme, immagini e
 testo della pagina stessa selezionati con Modifica oggetti o con un riquadro di selezione in modalità CAD. Il testo della pagina viene solo spostato (il suo
 riquadro mantiene le dimensioni). L'intera modifica si annulla con un solo Ctrl+Z.</li>
-<li><b>Allinea rispetto a:</b> Allinea alla prima selezionata (predefinito), Allinea all'ultima selezionata,
+</ul>
+<h3 id="arrange-1">Allinea rispetto a</h3>
+<p>Allinea alla prima selezionata (predefinito), Allinea all'ultima selezionata,
 Allinea all'intera selezione o Allinea alla pagina. Sceglilo nel menu a discesa della barra degli strumenti o in Disponi &gt;
 Allinea rispetto a. La prima e l'ultima seguono l'ordine in cui hai selezionato gli elementi, sia annotazioni sia oggetti
-della pagina. L'annotazione selezionata per prima ha un contorno più marcato.</li>
-<li><b>Distribuisci orizzontalmente</b> / <b>Distribuisci verticalmente</b> (tre o più elementi): spazi uguali,
-i due elementi esterni restano fermi.</li>
-<li><b>Porta in primo piano</b> (Ctrl+Shift+]), <b>Porta avanti</b> (Ctrl+]),
+della pagina. L'annotazione selezionata per prima ha un contorno più marcato.</p>
+<h3 id="arrange-2">Distribuisci orizzontalmente</h3>
+<p>/ <b>Distribuisci verticalmente</b> (tre o più elementi): spazi uguali,
+i due elementi esterni restano fermi.</p>
+<h3 id="arrange-3">Porta in primo piano</h3>
+<p>(Ctrl+Shift+]), <b>Porta avanti</b> (Ctrl+]),
 <b>Porta indietro</b> (Ctrl+[), <b>Porta in fondo</b> (Ctrl+Shift+[). Con immagini o forme
 della pagina stessa selezionate (strumento Modifica oggetti), questi comandi cambiano invece il loro ordine nella pagina
-(vedi Modificare immagini, forme e testo del PDF).</li>
-<li><b>Raggruppa</b> (Ctrl+Shift+G; menu Disponi, il gruppo Gruppo della scheda Disponi o il menu del clic
+(vedi Modificare immagini, forme e testo del PDF).</p>
+<h3 id="arrange-4">Raggruppa</h3>
+<p>(Ctrl+Shift+G; menu Disponi, il gruppo Gruppo della scheda Disponi o il menu del clic
 destro) fa delle annotazioni selezionate un solo gruppo: un clic su una qualsiasi le seleziona tutte, così si
 spostano, si copiano, cambiano stile (Proprietà) e si eliminano insieme, e anche le copie sono un gruppo.
 <b>Separa</b> (Ctrl+Alt+G) le rende di nuovo indipendenti. Raggruppare gruppi già raggruppati tra loro crea un
@@ -1319,27 +1578,33 @@ pagina non possono formare un unico gruppo (un PDF li tiene separati): se selezi
 disattivato e il suo suggerimento spiega perché. Un gruppo selezionato appare come un unico riquadro, e
 Proprietà lo indica con ciò che contiene, per esempio <b>Selezionato: Gruppo (31 oggetti)</b> (contando anche
 gli oggetti dei gruppi al suo interno). Su un disegno grande raggruppare e spostare un gruppo è rapido: si
-parte dagli oggetti già letti.</li>
-<li><b>Rifletti orizzontalmente</b> / <b>Rifletti verticalmente</b> (menu Disponi, il gruppo Gruppo o il
+parte dagli oggetti già letti.</p>
+<h3 id="arrange-5">Rifletti orizzontalmente</h3>
+<p>/ <b>Rifletti verticalmente</b> (menu Disponi, il gruppo Gruppo o il
 menu del clic destro) specchiano la selezione da sinistra a destra o dall'alto in basso attorno al suo centro,
 come viene mostrata la pagina; un gruppo si riflette come un tutt'uno (ogni parte al suo posto speculare), e
 anche gli oggetti della pagina selezionati con Modifica oggetti si riflettono. Specchia della modalità CAD fa lo
-stesso attorno a qualsiasi linea su cui fai clic. Il testo continua a leggersi nel verso giusto.</li>
-</ul>
+stesso attorno a qualsiasi linea su cui fai clic. Il testo continua a leggersi nel verso giusto.</p>
+
 
 <h2 id="objects">Pannello Oggetti e blocco</h2>
-<ul>
-<li>Pannello <b>Oggetti</b> (Visualizza &gt; Pannello Oggetti, o la sua icona sulla barra dei pannelli): tutte le annotazioni della
+<h3 id="objects-0">Pannello Oggetti</h3>
+<p class="where">Visualizza &gt; Pannello Oggetti, o la sua icona sulla barra dei pannelli</p>
+<p>Tutte le annotazioni della
 pagina corrente, dalla più in primo piano (in cima all'elenco) alla più in fondo. Fai clic su una riga per selezionare quell'annotazione anche
 quando è completamente coperta da altre; Ctrl/Shift+clic ne seleziona diverse. Primo piano, Su, Giù
-e Secondo piano cambiano l'ordine di sovrapposizione.</li>
-<li>Colonna <b>Blocca</b>, o Disponi &gt; <b>Blocca selezionate</b> (Ctrl+L): un'annotazione bloccata si comporta
+e Secondo piano cambiano l'ordine di sovrapposizione.</p>
+<h3 id="objects-1">Colonna Blocca</h3>
+<p class="where">Disponi &gt; <b>Blocca selezionate</b> (Ctrl+L)</p>
+<p>Un'annotazione bloccata si comporta
 come se facesse parte della pagina. Non puoi farci clic sopra, spostarla, selezionarla o cancellarla, e trascinare
 su di essa avvia invece un riquadro di selezione o una nuova annotazione. Togli la spunta da Blocca (o Disponi &gt;
 <b>Sblocca tutte le annotazioni</b>) per modificarla di nuovo. Il blocco è il flag standard "locked" dei PDF, quindi
-anche Acrobat e PDF-XChange lo rispettano.</li>
-<li>Colonna <b>Mostra</b>: nasconde una singola annotazione (resta nel file; togliere la spunta da Mostra annotazioni nel
-menu Revisione le nasconde tutte).</li>
+anche Acrobat e PDF-XChange lo rispettano.</p>
+<h3 id="objects-2">Colonna Mostra</h3>
+<p>Nasconde una singola annotazione (resta nel file; togliere la spunta da Mostra annotazioni nel
+menu Revisione le nasconde tutte).</p>
+<ul>
 <li>L'ultima riga, <b>Contenuto della pagina</b>, è il PDF originale stesso. Il suo testo e il suo disegno non sono
 oggetti separati che puoi scegliere (una tavola CAD può contenere oltre 100.000 segmenti di linea); usa Modifica
 testo per il suo testo e la scheda Livelli per i livelli CAD.</li>
@@ -1349,45 +1614,53 @@ testo per il suo testo e la scheda Livelli per i livelli CAD.</li>
 <ul>
 <li>Strumento Timbro (M): scegli un timbro in Proprietà (APPROVATO, BOZZA, ... o digita il tuo testo),
 poi fai clic per posizionarlo.</li>
-<li><b>Aggiungi il mio nome</b> e <b>Aggiungi la data</b> sono caselle di controllo separate. Se le cambi su un
-timbro già posizionato, il timbro viene ridisegnato (una data aggiunta di nuovo mostra la data di oggi).</li>
-<li><b>Aggiungi timbro immagine...</b> aggiunge una tua immagine (PNG/JPG) all'elenco dei timbri. Un timbro mostra
-al massimo 200 caratteri del suo testo, e un timbro da compilare al massimo 20 righe.</li>
-<li><b>Timbri da compilare:</b> <b>Da compilare: N. ordine / Data ordine</b> e <b>Da compilare: N. richiesta / Data
+</ul>
+<h3 id="stamps-1">Aggiungi il mio nome</h3>
+<p>E <b>Aggiungi la data</b> sono caselle di controllo separate. Se le cambi su un
+timbro già posizionato, il timbro viene ridisegnato (una data aggiunta di nuovo mostra la data di oggi).</p>
+<h3 id="stamps-2">Aggiungi timbro immagine...</h3>
+<p>Aggiunge una tua immagine (PNG/JPG) all'elenco dei timbri. Un timbro mostra
+al massimo 200 caratteri del suo testo, e un timbro da compilare al massimo 20 righe.</p>
+<h3 id="stamps-3">Timbri da compilare</h3>
+<p><b>Da compilare: N. ordine / Data ordine</b> e <b>Da compilare: N. richiesta / Data
 invio</b> nell'elenco dei timbri. Quando fai clic per posizionarne uno, una finestra chiede il numero e la
 data (la data parte da oggi, nel formato data di Preferenze &gt; Utente). Fai doppio clic su un timbro già
 posizionato per cambiarne il contenuto; si ridimensiona per adattarsi. Il suo testo di commento (nell'Elenco annotazioni, nel suo CSV
-e negli altri programmi PDF) è del tipo "N. ordine PO-4471, Data ordine 26/10/2026".</li>
-</ul>
+e negli altri programmi PDF) è del tipo "N. ordine PO-4471, Data ordine 26/10/2026".</p>
+
 
 <h2 id="legends">Legende</h2>
-<ul>
-<li><b>Legenda</b> (scheda Annotazioni, Strumenti &gt; Annotazioni &gt; Legenda; nella scheda CAD sotto la freccia di Timbro), come in
+<h3 id="legends-0">Legenda</h3>
+<p>(scheda Annotazioni, Strumenti &gt; Annotazioni &gt; Legenda; nella scheda CAD sotto la freccia di Timbro), come in
 Bluebeam: fai clic dove va il suo angolo in alto a sinistra, o trascina un riquadro per impostarne la larghezza (il testo viene
 dimensionato per adattarsi). Posiziona un riquadro che elenca i tipi di annotazioni usati: ogni riga ha un piccolo campione
 disegnato nello stile proprio di quell'annotazione (colore, spessore della linea, riempimento, nuvola, punta di freccia...), la sua etichetta (il
 nome dello strumento, o l'oggetto dell'annotazione quando ne ha uno, come accade spesso con le annotazioni di Bluebeam; il
 nome del gruppo di un conteggio; la parola di un timbro) e quante ce ne sono. Le annotazioni dello stesso tipo in
 stili diversi (nuvole rosse e nuvole blu) hanno una riga ciascuna. Le misure mostrano anche la lunghezza,
-l'area o il volume totali, nelle unità della pagina (Misure &gt; Imposta scala).</li>
-<li><b>Si aggiorna da sola</b> quando le annotazioni vengono aggiunte, modificate o eliminate, all'interno della stessa
+l'area o il volume totali, nelle unità della pagina (Misure &gt; Imposta scala).</p>
+<h3 id="legends-1">Si aggiorna da sola</h3>
+<p>Quando le annotazioni vengono aggiunte, modificate o eliminate, all'interno della stessa
 modifica: Ctrl+Z annulla insieme l'annotazione e l'aggiornamento della legenda, e Ripeti li ripristina entrambi.
 Non conta mai sé stessa o un'altra legenda, né le annotazioni nascoste, i segni di oscuramento, i segnaposto
 firma, o le risposte e gli stati di revisione di una conversazione di commenti (fanno parte dell'annotazione
-a cui rispondono). L'applicazione degli oscuramenti la ridisegna con le annotazioni rimaste (vedi Oscuramento).</li>
-<li><b>Opzioni</b> (pannello Proprietà: impostale prima di posizionarla, con lo strumento Legenda scelto, o su
-una legenda selezionata): <b>Titolo</b> (all'inizio Legenda; vuoto per nessun titolo), <b>Annotazioni da</b>
+a cui rispondono). L'applicazione degli oscuramenti la ridisegna con le annotazioni rimaste (vedi Oscuramento).</p>
+<h3 id="legends-2">Opzioni</h3>
+<p class="where">pannello Proprietà: impostale prima di posizionarla, con lo strumento Legenda scelto, o su
+una legenda selezionata</p>
+<p><b>Titolo</b> (all'inizio Legenda; vuoto per nessun titolo), <b>Annotazioni da</b>
 <b>Questa pagina</b> o <b>Tutto il documento</b> (tutte le pagine, con i totali nelle unità di questa pagina),
 <b>Mostra il conteggio</b>, <b>Mostra i totali delle misure</b>, <b>Dimensione testo</b>, <b>Bordo</b> e il suo
-colore, il riempimento e il colore del testo.</li>
+colore, il riempimento e il colore del testo.</p>
+<ul>
 <li>Si sposta, si ridimensiona (il testo cresce o si riduce con il riquadro), si copia, si blocca e si annulla come
 qualsiasi annotazione. È un'annotazione timbro standard con un proprio aspetto, quindi gli altri programmi PDF la mostrano e
 la stampano come appare qui, e Appiattisci commenti la rende parte della pagina.</li>
 </ul>
 
 <h2 id="images">Immagini e file allegati (video e altro)</h2>
-<ul>
-<li>Strumento <b>Immagine</b>: trascina un riquadro e scegli un'immagine (PNG, JPEG, BMP, GIF, TIFF) o un disegno SVG.
+<h3 id="images-0">Strumento Immagine</h3>
+<p>Trascina un riquadro e scegli un'immagine (PNG, JPEG, BMP, GIF, TIFF) o un disegno SVG.
 Viene adattata al riquadro mantenendo le proporzioni; fai solo clic, invece, per posizionarla alle sue dimensioni
 naturali. Un SVG entra con le sue linee, forme e testo, nitido a qualsiasi zoom, come un solo gruppo in <b>Modifica
 oggetti</b> (Separa lo divide nelle sue forme); un'immagine che l'SVG si limita a collegare, in un altro file, viene
@@ -1396,16 +1669,22 @@ L'immagine viene incorporata nel PDF con la qualità e le dimensioni di file ori
 della pagina stessa, come Aggiungi immagine di Acrobat: i visualizzatori PDF non possono spostarla né eliminarla. Spostala, ridimensionala,
 ruotala o eliminala con <b>Modifica oggetti</b> (Shift+O), come in Acrobat e PDF-XChange. Per
 un'immagine che resti un'annotazione spostabile, usa <b>Aggiungi timbro immagine...</b> con lo strumento Timbro. Allo stesso modo,
-firme, sigle e date posizionate fanno parte della pagina.</li>
-<li>Strumento <b>Allega file</b>: fai clic dove deve andare l'icona della graffetta e scegli un file qualsiasi, ad
+firme, sigle e date posizionate fanno parte della pagina.</p>
+<h3 id="images-1">Strumento Allega file</h3>
+<p>Fai clic dove deve andare l'icona della graffetta e scegli un file qualsiasi, ad
 esempio un video, un foglio di calcolo o una foto. Il file viene incorporato nel PDF, quindi viaggia con esso.
 <b>Fai doppio clic sull'icona</b> per aprire il file con il programma che Windows usa per quel tipo (i video si riproducono
-nel tuo normale lettore video). Anche Adobe Acrobat, Bluebeam e PDF-XChange possono aprirli.</li>
+nel tuo normale lettore video). Anche Adobe Acrobat, Bluebeam e PDF-XChange possono aprirli.</p>
+<ul>
 <li>I video non si riproducono dentro la pagina: funziona solo in pochi lettori PDF, quindi allegare
 è il modo affidabile per inviare un video con un PDF. I file grandi fanno crescere il PDF di altrettanto
 (ricevi un avviso oltre i 50 MB).</li>
-<li><b>Allegati</b> (menu Documento): tutti i file allegati a questo PDF, compresi quelli aggiunti
-da altri programmi. Apri, Salva con nome, Vai a (la sua pagina) o Elimina.</li>
+</ul>
+<h3 id="images-3">Allegati</h3>
+<p class="where">menu Documento</p>
+<p>Tutti i file allegati a questo PDF, compresi quelli aggiunti
+da altri programmi. Apri, Salva con nome, Vai a (la sua pagina) o Elimina.</p>
+<ul>
 <li>Per la tua sicurezza, Apri chiede prima conferma e apre solo documenti, immagini, audio,
 video e disegni comuni (PDF, testo, Word/Excel/PowerPoint senza macro, immagini, MP3/MP4,
 DWG/DXF...). Tutto il resto, compresi programmi, script, pagine web e file di Office con
@@ -1422,7 +1701,9 @@ aree piene, linee di un disegno CAD) che fanno parte della pagina stessa, non su
 CAD prende anche le annotazioni disegnate sul disegno: vedi Modalità CAD). Punta un oggetto
 per vederne il contorno; fai clic per selezionarlo. Le linee vengono prese entro pochi pixel; una forma piena
 viene presa in qualsiasi punto al suo interno.</li>
-<li><b>Testo:</b> il testo della pagina (il testo che hai aggiunto e il testo del PDF) viene selezionato un
+</ul>
+<h3 id="editobjects-1">Testo</h3>
+<p>Il testo della pagina (il testo che hai aggiunto e il testo del PDF) viene selezionato un
 paragrafo alla volta: fai clic su una parola per selezionarne il paragrafo, e tutto ciò che hai aggiunto in una
 volta viene selezionato insieme. Un riquadro di selezione prende il testo solo quando non contiene immagini o forme
 (così un riquadro attorno a un dettaglio del disegno ne seleziona le linee, non le etichette); Ctrl+clic aggiunge testo
@@ -1436,8 +1717,9 @@ Duplica (Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+D) lo copiano con i suoi stili come testo 
 pagina o documento (vedi Copiare, tagliare e incollare). Qui il testo non viene ridimensionato,
 ruotato né spostato nell'ordine di sovrapposizione: cambiane le parole, il carattere e la dimensione con Modifica testo. Le immagini e le linee
 sotto di esso restano. Se un altro testo lo sovrappone così da vicino che anche alcune delle sue lettere verrebbero rimosse,
-KanzonasPDF chiede prima conferma. Il testo invisibile (il livello di testo riconosciuto di uno scanner) non viene selezionato.</li>
-<li><b>Gruppi:</b> un gruppo di disegno che la pagina posiziona come un unico pezzo (le annotazioni appiattite e i timbri
+KanzonasPDF chiede prima conferma. Il testo invisibile (il livello di testo riconosciuto di uno scanner) non viene selezionato.</p>
+<h3 id="editobjects-2">Gruppi</h3>
+<p>Un gruppo di disegno che la pagina posiziona come un unico pezzo (le annotazioni appiattite e i timbri
 diventano gruppi di questo tipo, e alcuni programmi esportano un intero disegno come un solo gruppo) viene selezionato, spostato, ridimensionato,
 ruotato, eliminato e riordinato come un unico oggetto, come in Acrobat e PDF-XChange. Un gruppo che
 riempie l'intera pagina non viene preso con un clic (afferrerebbe la tavola ogni volta che fai clic
@@ -1448,10 +1730,12 @@ seleziona il gruppo.
 Fai clic con il tasto destro su un gruppo &gt; <b>Separa</b> per scomporlo: appare uguale, ma le sue forme e
 immagini diventano oggetti separati che puoi selezionare uno per uno, e il suo testo si può cambiare con
 Modifica testo. Un gruppo che contiene solo un altro gruppo (come li scrivono molti programmi) viene scomposto
-in una volta sola; un gruppo con gruppi al suo interno li conserva ancora dopo un solo Separa.</li>
-<li><b>Più oggetti insieme:</b> Ctrl+clic aggiunge o toglie un oggetto, oppure trascina un riquadro partendo da uno spazio vuoto
+in una volta sola; un gruppo con gruppi al suo interno li conserva ancora dopo un solo Separa.</p>
+<h3 id="editobjects-3">Più oggetti insieme</h3>
+<p>Ctrl+clic aggiunge o toglie un oggetto, oppure trascina un riquadro partendo da uno spazio vuoto
 per selezionare tutto ciò che vi è interamente contenuto (Ctrl+trascinamento aggiunge alla selezione). Nei disegni CAD una
-"forma" è spesso composta da molte linee separate, quindi un riquadro è il modo più rapido per prenderla. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi. Un clic normale ricomincia da capo.</li>
+"forma" è spesso composta da molte linee separate, quindi un riquadro è il modo più rapido per prenderla. <b>Su più pagine:</b> ciò che è selezionato in una pagina resta selezionato (con un contorno blu tratteggiato) mentre aggiungi alla selezione in un'altra; Canc elimina tutto in un solo passaggio (un Annulla riporta tutto), e gli altri comandi (spostare, i tasti freccia, Copia, Proprietà...) lavorano su ciò che è selezionato nella pagina in cui ti trovi. Un clic normale ricomincia da capo.</p>
+<ul>
 <li>Trascina la selezione per spostarla. Le forme seguono il puntatore (non sono un riquadro vuoto),
 e il testo si sposta così com'è lasciando vuoto il suo punto di partenza, così non sembra copiato mentre lo trascini;
 la pagina cambia solo quando rilasci, così anche un gruppo grande resta veloce da trascinare. Rilasciala
@@ -1468,13 +1752,16 @@ gruppo mostra la sua <b>Rotazione</b> (digita un angolo e ruota fino a quello); 
 angolo proprio, quindi mostra <b>Ruota di</b> (mostra di quanto sono ruotati da quando li hai selezionati: digita un numero, o cambialo con le frecce,
 di 5&deg; alla volta, e ruotano della differenza; una nuova selezione parte da 0). Il testo si sposta, non si ruota, quindi una selezione con del
 testo non ha la maniglia rotonda (anche Ruota della modalità CAD lascia il testo dov'è).</li>
-<li><b>Spessore linea</b> nel pannello <b>Proprietà</b>: con linee o forme con un contorno
+</ul>
+<h3 id="editobjects-5">Spessore linea</h3>
+<p>Nel pannello <b>Proprietà</b>: con linee o forme con un contorno
 selezionate (Modifica oggetti, o la modalità CAD), mostra il loro spessore come è disegnato sulla pagina, in punti (vuoto
 se sono diversi). Digita uno spessore e premi Invio, o cambialo con le frecce, e vengono disegnate con quello spessore, ogni
 modifica un passaggio che Annulla annulla; il
 resto della pagina resta com'era. È lo spessore sulla pagina, qualunque sia la scala a cui una linea è disegnata
 nel disegno. Per vedere ogni linea sottile per un po' senza cambiare il file, usa Visualizza &gt; Mostra
-spessori di linea.</li>
+spessori di linea.</p>
+<ul>
 <li>Accanto, per la stessa selezione: <b>Colore linea</b> (linee e contorni) e <b>Colore riempimento</b>
 (forme piene), come li ha il disegno; <b>Stile linea</b> (continua, tratteggiata, punteggiata, tratto-punto); e, per le
 linee (rette, polilinee e curve, non forme chiuse), <b>Punta di freccia iniziale</b>, <b>Punta di freccia finale</b> e
@@ -1488,17 +1775,21 @@ Polilinea e Arco della scheda Disegno hanno Dimensione punta di freccia.</li>
 Separa (gruppi), Ruota in senso orario, Ruota
 in senso antiorario, Ruota di un angolo..., i comandi dell'ordine di sovrapposizione ed Elimina e, per una sola immagine, Copia immagine
 (Ctrl+V la incolla come annotazione immagine) e Salva immagine con nome.... Esc annulla la selezione.</li>
-<li><b>Duplica</b> (Ctrl+D) mette copie del testo, delle immagini e delle forme selezionati leggermente
+</ul>
+<h3 id="editobjects-8">Duplica</h3>
+<p>(Ctrl+D) mette copie del testo, delle immagini e delle forme selezionati leggermente
 più in basso e a destra nella stessa pagina, selezionate, così puoi trascinarle al loro posto. <b>Copia</b>
 (Ctrl+C), <b>Taglia</b> (Ctrl+X) e <b>Incolla</b> (Ctrl+V) li portano in un'altra pagina o in un altro documento
-(vedi Copiare, tagliare e incollare).</li>
-<li><b>Ordine di sovrapposizione:</b> quando gli oggetti della pagina si coprono a vicenda, selezionane uno e usa
+(vedi Copiare, tagliare e incollare).</p>
+<h3 id="editobjects-9">Ordine di sovrapposizione</h3>
+<p>Quando gli oggetti della pagina si coprono a vicenda, selezionane uno e usa
 <b>Porta in primo piano</b> (Ctrl+Shift+]), <b>Porta avanti</b> (Ctrl+]), <b>Porta indietro</b>
 (Ctrl+[) o <b>Porta in fondo</b> (Ctrl+Shift+[), dal menu contestuale o da Disponi. In cima e
 in fondo significano davanti o dietro a tutto ciò che c'è nella pagina, testo della pagina incluso; avanti e
 indietro lo spostano oltre l'oggetto successivo con cui si sovrappone. L'oggetto mantiene colori, stile della linea e
 trasparenza. Se nella posizione di partenza era ritagliato da un contorno di ritaglio, non lo è più dove
-arriva.</li>
+arriva.</p>
+<ul>
 <li>Cambiano solo gli oggetti selezionati: spostamento, ridimensionamento e rotazione mantengono il loro posto
 nell'ordine di disegno (il testo stampato sopra un'immagine resta sopra), i colori e gli stili delle linee, e
 le immagini non vengono ricompresse, quindi la qualità non cala. Ctrl+Z annulla ogni modifica.</li>
@@ -1508,9 +1799,10 @@ richiede un attimo mentre la pagina viene letta.</li>
 </ul>
 
 <h2 id="edittext">Modificare il testo del PDF</h2>
-<ul>
-<li><b>Testo nuovo</b> (lo strumento <b>Modifica testo</b>, Ctrl+E, scheda Home: un solo strumento cambia il testo
-della pagina e ne aggiunge di nuovo, quindi non c'è da passare da uno strumento all'altro): <b>fai clic su un punto
+<h3 id="edittext-0">Testo nuovo</h3>
+<p class="where">lo strumento <b>Modifica testo</b>, Ctrl+E, scheda Home: un solo strumento cambia il testo
+della pagina e ne aggiunge di nuovo, quindi non c'è da passare da uno strumento all'altro</p>
+<p><b>fai clic su un punto
 vuoto</b> e scrivi (Invio termina, Shift+Invio inizia una nuova riga; anche un clic altrove termina). Il testo viene
 scritto nella pagina stessa, come Aggiungi testo di Acrobat: i visualizzatori PDF non possono cambiarlo, e Modifica testo
 lo cambia in seguito. Quando c'è del testo selezionato, un clic su un punto vuoto annulla solo la selezione; fai di
@@ -1533,8 +1825,10 @@ usate.
 da leggere, nuovo o modificato, si scrive ingrandito in una casella appena sotto la sua
 posizione, e un'anteprima nella dimensione reale, con un sottile contorno tratteggiato, mostra esattamente dove va.
 Trascina la casella per spostare il testo; l'anteprima la segue. Il testo nuovo viene ricordato come un unico blocco: Modifica testo lo riapre tutto (vedi
-<b>Modifica il testo che hai aggiunto</b> più avanti).</li>
-<li><b>Seleziona, sposta e copia il testo con Modifica testo</b> (come le caselle di testo di PowerPoint): un
+<b>Modifica il testo che hai aggiunto</b> più avanti).</p>
+<h3 id="edittext-1">Seleziona, sposta e copia il testo con Modifica testo</h3>
+<p class="where">come le caselle di testo di PowerPoint</p>
+<p>Un
 <b>clic</b> sul testo lo seleziona come un unico pezzo, il suo paragrafo o tutto ciò che hai aggiunto in una
 volta, con un contorno intorno, e Proprietà mostra il suo carattere, la dimensione e lo stile (cambiati lì, cambiano il
 testo selezionato). <b>Premi sul testo e trascina</b> per spostarlo: il testo stesso segue il puntatore e il suo punto di
@@ -1543,8 +1837,9 @@ partenza resta vuoto. <b>Copia</b> (Ctrl+C), <b>Taglia</b> (Ctrl+X), <b>Incolla<
 anche dal menu del pulsante destro. Ctrl+clic aggiunge testo alla selezione, un riquadro trascinato da uno spazio vuoto
 seleziona il testo al suo interno, ed Esc o un clic su uno spazio vuoto la annulla (senza nulla di selezionato, un clic lì scrive
 nuovo testo, sopra). Un <b>doppio clic</b> apre il testo
-per scriverci (vedi sotto); pulsante destro &gt; <b>Modifica testo</b> fa lo stesso.</li>
-<li><b>Modifica il testo che hai aggiunto:</b> con lo strumento Modifica testo, fai doppio clic su una riga qualsiasi di testo che hai
+per scriverci (vedi sotto); pulsante destro &gt; <b>Modifica testo</b> fa lo stesso.</p>
+<h3 id="edittext-2">Modifica il testo che hai aggiunto</h3>
+<p>Con lo strumento Modifica testo, fai doppio clic su una riga qualsiasi di testo che hai
 aggiunto (o incollato con Modifica oggetti): si apre tutto, in una casella larga quanto la misura a cui vanno a capo
 le sue parole (larga quanto le sue righe se non andavano a capo), con le sue interruzioni di riga (Shift+Invio) e ogni
 parola con il proprio stile, e il cursore sulla parola su cui hai fatto clic. Premi Invio e viene riscritto come
@@ -1553,18 +1848,21 @@ e riaprire il file non lo spostano. Trascina una maniglia laterale per cambiare 
 contorno per spostarlo. Alt+doppio clic modifica ancora una sola riga. Il testo aggiunto con KanzonasPDF 1.9 o versioni precedenti,
 o con altri programmi, si modifica come prima (un paragrafo o una riga). Se lo sposti con Modifica oggetti,
 resta un unico blocco; un oscuramento applicato su alcune sue parole trasforma il resto in normale testo
-della pagina.</li>
-<li><b>Cambia il font o la dimensione di una riga:</b> con lo strumento Modifica testo, fai doppio clic sulla riga: Proprietà
+della pagina.</p>
+<h3 id="edittext-3">Cambia il font o la dimensione di una riga</h3>
+<p>Con lo strumento Modifica testo, fai doppio clic sulla riga: Proprietà
 mostra lo stile del testo nel punto del cursore (oppure fai un solo clic, e Proprietà lo cambia tutto). Cambia lì <b>Dimensione carattere</b>, <b>Grassetto</b> o
 <b>Corsivo</b> e la modifica si applica alle parole selezionate nella casella (che restano selezionate), oppure a
 tutto il testo quando non c'è nulla di selezionato; premi Invio, che tu abbia cambiato il testo o no. Un font
 scelto lì si applica a tutta la riga. La scelta vale solo per quella riga: la riga successiva che
 apri riprende il proprio font e la propria dimensione (Mantieni il carattere della riga / Mantieni la dimensione della riga). (Scelti prima
-di aprire una riga, un font o una dimensione sono quelli di Testo nuovo, per il testo che aggiungi.)</li>
-<li><b>Elimina testo:</b> con lo strumento Modifica testo, fai clic sul testo e premi Canc (o pulsante destro &gt; <b>Elimina</b>), oppure
+di aprire una riga, un font o una dimensione sono quelli di Testo nuovo, per il testo che aggiungi.)</p>
+<h3 id="edittext-4">Elimina testo</h3>
+<p>Con lo strumento Modifica testo, fai clic sul testo e premi Canc (o pulsante destro &gt; <b>Elimina</b>), oppure
 selezionalo con lo strumento Modifica oggetti e premi Canc (vedi sotto). Sparisce l'intero paragrafo, tutte
-le righe che hai aggiunto in una volta; immagini e linee sotto di esso restano. Ctrl+Z lo ripristina.</li>
-<li><b>Modifica un paragrafo:</b> con lo strumento Modifica testo (Ctrl+E), il contorno tratteggiato sotto il
+le righe che hai aggiunto in una volta; immagini e linee sotto di esso restano. Ctrl+Z lo ripristina.</p>
+<h3 id="edittext-5">Modifica un paragrafo</h3>
+<p>Con lo strumento Modifica testo (Ctrl+E), il contorno tratteggiato sotto il
 puntatore mostra cosa modifica un doppio clic: un intero paragrafo o una sola riga (tieni premuto Alt per una riga).
 Fai doppio clic in un punto qualsiasi di un paragrafo: l'intero paragrafo si apre in una casella della sua larghezza con il cursore sulla parola su cui hai fatto clic, e mentre
 scrivi le parole vanno di nuovo a capo, come in Word. Premi Invio e il paragrafo viene riscritto con il suo font, la dimensione,
@@ -1578,8 +1876,9 @@ dov'erano, perché le parole si sono spostate al suo interno). Un paragrafo che 
 verso il basso; non spinge in giù ciò che c'è sotto, quindi se ora si sovrappone ad altro testo o supera il
 fondo della pagina, la barra di stato lo segnala (Ctrl+Z lo annulla). Ogni parola mantiene il proprio stile
 durante la modifica e il ritorno a capo: font, dimensione, grassetto, corsivo, colore, sottolineatura e
-barrato. La casella li mostra come nella pagina.</li>
-<li><b>Grassetto, corsivo, sottolineato e colore per singole parole:</b> durante la modifica (un paragrafo, una
+barrato. La casella li mostra come nella pagina.</p>
+<h3 id="edittext-6">Grassetto, corsivo, sottolineato e colore per singole parole</h3>
+<p>Durante la modifica (un paragrafo, una
 riga o nuovo testo), seleziona le parole e usa i pulsanti sopra la casella:
 <b>Grassetto</b> (Ctrl+B), <b>Corsivo</b> (Ctrl+I), <b>Sottolinea</b> (Ctrl+U),
 <b>Barrato</b>, <b>Colore testo</b>, <b>Sfondo del testo</b> (ab: le parole evidenziate nella pagina stessa,
@@ -1603,8 +1902,9 @@ in grassetto.
 per ogni riga di testo, e si spostano e vanno a capo con le loro parole quando il paragrafo viene modificato di nuovo. Una
 linea sottile disegnata appena sotto (o attraverso) una serie di parole e lunga quanto esse, come l'esportazione PDF di Word
 scrive le sottolineature, viene letta come loro sottolineatura; una linea più lunga, il bordo di una tabella o la riga di
-un cartiglio restano dove sono.</li>
-<li><b>Cosa conta come paragrafo:</b> righe di una sola dimensione, una sotto l'altra con un'interlinea
+un cartiglio restano dove sono.</p>
+<h3 id="edittext-7">Cosa conta come paragrafo</h3>
+<p>Righe di una sola dimensione, una sotto l'altra con un'interlinea
 regolare, allineate su un lato (o centrate), che vanno a capo come testo continuo. Termina con la sua
 ultima riga corta, quindi i passaggi numerati e i paragrafi senza spazio tra loro sono ciascuno
 a sé; una riga che inizia con un numero o un punto elenco ("2.", "(b)", "1.Turn", un simbolo)
@@ -1613,8 +1913,9 @@ modifica una riga alla volta: righe singole; etichette dei disegni, cartigli e t
 e di abachi; una colonna accanto a un'altra colonna; un titolo (la sua dimensione è diversa da quella del testo
 sotto); le voci di elenco, ciascuna a sé (anche un elenco di voci di una riga i cui punti elenco sono
 disegnati, dove ogni riga è una frase a sé); testo scansionato e testo girato di lato, e pagine
-ruotate.</li>
-<li><b>Modifica una sola riga:</b> fai <b>Alt+doppio clic</b> su una riga per modificare solo quella riga, anche dentro un
+ruotate.</p>
+<h3 id="edittext-8">Modifica una sola riga</h3>
+<p>Fai <b>Alt+doppio clic</b> su una riga per modificare solo quella riga, anche dentro un
 paragrafo. <b>Premi sul testo e trascina</b> per spostarlo (il suo paragrafo, come lo seleziona un clic; testo e font restano come sono,
 così come lo stile e la sottolineatura di ogni parola).
 Durante la modifica di una riga: il cursore va dove hai
@@ -1625,7 +1926,8 @@ per terminare, Shift+Invio per iniziare una nuova riga, Esc per annullare. Anche
 Annulla o un cambio di pagina terminano una modifica in corso, così il testo scritto non va mai perso.
 Il testo di lato (girato sulla pagina, o su una pagina ruotata) si apre in una casella diritta sopra il
 centro della riga, così è facile scrivere, con il cursore nel punto della riga in cui hai fatto clic; quando
-hai finito il testo resta girato sulla pagina.</li>
+hai finito il testo resta girato sulla pagina.</p>
+<ul>
 <li>Evidenziazioni, sottolineature, barrature, commenti e note su quella riga si spostano con essa.</li>
 <li>Le parole che la pagina disegna invisibili (le parole di un livello OCR in una riga, una parola nascosta) restano
 invisibili quando la loro riga o il loro paragrafo viene modificato, trascinato, cambiato da Sostituisci testo o spostato con
@@ -1642,16 +1944,20 @@ Wingdings se è installato, altrimenti come lo stesso simbolo in un altro caratt
 come la lettera con cui Word li memorizza (una "q"). I caratteri che non si possono scrivere affatto, come le emoji, vengono indicati in un messaggio, e
 non viene cambiato nulla. Una riga di una
 pagina che ha ancora segni di oscuramento non applicati non si può modificare finché non li applichi o li rimuovi.</li>
-<li><b>Arabo, persiano, urdu ed ebraico</b> (testo scritto da destra a sinistra) si modificano,
+</ul>
+<h3 id="edittext-12">Arabo, persiano, urdu ed ebraico</h3>
+<p>(testo scritto da destra a sinistra) si modificano,
 spostano e aggiungono come qualsiasi altro testo: le lettere si uniscono come le unisce la lingua, e
 ogni paragrafo prende la direzione dalla sua prima lettera che ne ha una. Un paragrafo in persiano
 si legge da destra a sinistra ed è allineato a destra; uno in inglese con qualche parola araba si
 legge da sinistra a destra, con le parole arabe nel loro ordine. Per girare un paragrafo nell'altro
 verso, fai clic destro su di esso mentre lo modifichi e seleziona o deseleziona <b>Da destra a
 sinistra</b> (il menu lo mostra solo per testo con quelle lettere). Quel testo si copia e Trova lo
-trova come l'hai scritto.</li>
-<li><b>Pagine scansionate</b> (un'immagine del foglio con il testo riconosciuto sopra, dall'OCR dello
-scanner o da Riconosci testo): Modifica testo, Trova e sostituisci e lo spostamento di una riga cambiano anche
+trova come l'hai scritto.</p>
+<h3 id="edittext-13">Pagine scansionate</h3>
+<p class="where">un'immagine del foglio con il testo riconosciuto sopra, dall'OCR dello
+scanner o da Riconosci testo</p>
+<p>Modifica testo, Trova e sostituisci e lo spostamento di una riga cambiano anche
 l'immagine. Le vecchie parole vengono coperte con il colore della carta, e il nuovo testo viene scritto
 in modo da somigliare alla scansione: KanzonasPDF disegna le vecchie parole in ogni font standard e nei font
 installati più comuni (Arial, Calibri, Times New Roman, Courier New e altri), normale, grassetto e
@@ -1664,8 +1970,8 @@ resta nell'immagine finché il nuovo testo inizia ancora con essa. Il
 carattere tipografico scansionato non si può riconoscere da un'immagine, quindi il risultato è il font disponibile più simile;
 se il testo riconosciuto non corrisponde alle lettere (l'OCR le ha lette male), si usa Helvetica alla
 dimensione delle lettere, e la barra di stato lo segnala. La nuova riga è vero testo: ricerca, copia e Modifica
-testo funzionano su di essa, e modificarla di nuovo mantiene il suo font.</li>
-</ul>
+testo funzionano su di essa, e modificarla di nuovo mantiene il suo font.</p>
+
 
 <h2 id="measure">Misurazioni</h2>
 <ul>
@@ -1685,38 +1991,48 @@ cambiano non appena una scala viene impostata, calibrata o annullata. La prima m
 scala (una volta per pagina) mostra anche un banner sopra la pagina che lo segnala, con un pulsante <b>Imposta scala...</b>;
 scompare quando la pagina riceve una scala, o con il suo pulsante di chiusura. Conteggio e Angolo
 non dipendono dalla scala e non fanno comparire il banner.</li>
-<li><b>Mostra barra della scala</b> (menu Visualizza, menu Misure, la piccola icona accanto a "Imposta scala" nel
+</ul>
+<h3 id="measure-2">Mostra barra della scala</h3>
+<p class="where">menu Visualizza, menu Misure, la piccola icona accanto a "Imposta scala" nel
 gruppo Scala della pagina della scheda Misure, e
-Preferenze &gt; Pagine e visualizzazione): disegna una scala grafica in basso a sinistra di ogni pagina
+Preferenze &gt; Pagine e visualizzazione</p>
+<p>Disegna una scala grafica in basso a sinistra di ogni pagina
 che ha una scala: segmenti alternati bianchi e neri con numeri tondi nelle unità del
 disegno (0 5' 10' 15' 20' per piedi e pollici, 0 1 2 3 4 m per i metri; i millimetri passano ai
 metri per le lunghezze grandi). Sceglie una lunghezza adatta allo zoom, così resta di una dimensione utile mentre
 ingrandisci e riduci, e si trova su una piastra propria, così si legge su disegni chiari e scuri
 (scura in modalità notte). È solo a schermo: non viene mai stampata, esportata o salvata nel
-file. La tua scelta viene ricordata.</li>
-<li><b>Leggi le scale dai cartigli</b> (menu Misure, scheda Misure): per un intero set in una volta,
+file. La tua scelta viene ricordata.</p>
+<h3 id="measure-3">Leggi le scale dai cartigli</h3>
+<p class="where">menu Misure, scheda Misure</p>
+<p>Per un intero set in una volta,
 ogni pagina riceve la scala indicata dal proprio cartiglio; le pagine segnate come non in scala o senza
 nota restano come sono e vengono elencate. Fidati ma verifica: una tavola stampata in formato ridotto (una
 24x36 su carta 11x17) riporta ancora la scala originale, e niente sulla pagina lo rivela. Misura
-una dimensione nota dopo aver letto le scale, e usa Calibra metro a nastro se non torna.</li>
-<li><b>Lunghezza</b> (Shift+M), <b>Lunghezza polilinea</b>, <b>Area</b> con perimetro (Shift+A) e
+una dimensione nota dopo aver letto le scale, e usa Calibra metro a nastro se non torna.</p>
+<h3 id="measure-4">Lunghezza</h3>
+<p>(Shift+M), <b>Lunghezza polilinea</b>, <b>Area</b> con perimetro (Shift+A) e
 <b>Conteggio</b> (Shift+C, con gruppi con nome, più avanti). I valori si aggiornano quando modifichi
-l'annotazione o cambi la scala.</li>
-<li><b>Area della parete da una lunghezza:</b> Lunghezza e Lunghezza polilinea hanno un'<b>Altezza</b> in
+l'annotazione o cambi la scala.</p>
+<h3 id="measure-5">Area della parete da una lunghezza</h3>
+<p>Lunghezza e Lunghezza polilinea hanno un'<b>Altezza</b> in
 Proprietà, nell'unità della scala della pagina (piedi quando la scala è in piedi e pollici), "nessuna" all'inizio.
 Con un'altezza, la misura mostra anche l'area della parete (lunghezza &times; altezza: "Area parete 120.00 sq ft"),
 per cartongesso, pittura, isolamento o muratura, e il Riepilogo misure e il computo in Excel la elencano come
 <b>Area parete</b> a sé accanto alla lunghezza. Impostala prima di disegnare per le lunghezze successive, o
-seleziona una lunghezza e cambiala lì.</li>
-<li><b>Discese e risalite sui percorsi:</b> per tubi, cavi e tubazioni, una Lunghezza polilinea può contare i
+seleziona una lunghezza e cambiala lì.</p>
+<h3 id="measure-6">Discese e risalite sui percorsi</h3>
+<p>Per tubi, cavi e tubazioni, una Lunghezza polilinea può contare i
 tratti verticali che la pianta non mostra. Selezionala, fai clic destro vicino a uno dei suoi punti &gt;
 <b>Aggiungi discesa o risalita...</b> e digita la lunghezza verticale (12'-6", o un numero nell'unità della
 pagina). Ognuna è indicata al suo punto ("Discesa 10.00 ft"), la misura mostra il totale con esse ("27.00 ft,
 comprese 2 discese, 12.00 ft"), e il Riepilogo misure, il computo in Excel e le legende contano il totale. Fai
 clic destro di nuovo vicino al punto per <b>Cambia questa discesa...</b> o <b>Rimuovi questa discesa</b>.
 Restano ai loro punti quando il percorso viene spostato, copiato o ruotato, e Imposta come predefinito non le
-passa alle Lunghezze polilinea successive.</li>
-<li><b>Conteggio</b> (Shift+C): fai clic su ogni elemento; ogni clic mette un indicatore con il numero
+passa alle Lunghezze polilinea successive.</p>
+<h3 id="measure-7">Conteggio</h3>
+<p class="shortcut">Shift+C</p>
+<p>Fai clic su ogni elemento; ogni clic mette un indicatore con il numero
 successivo del suo gruppo. Preparalo in Proprietà prima di fare clic, con lo strumento Conteggio scelto:
 <b>Gruppo</b> (scegli uno dei gruppi del documento o scrivi un nome, come Rilevatori di fumo: gli indicatori
 di un gruppo sono numerati insieme e sommati insieme nel Riepilogo misure e nelle legende),
@@ -1741,8 +2057,9 @@ Conteggio copiato con Duplica (Ctrl+D) o con copia e incolla prende il numero su
 gruppo, e così gli indicatori delle pagine copiate con Duplica pagine, o con Copia pagine e Incolla
 pagine dopo quelle selezionate (le pagine tagliate con Taglia pagine e incollate di nuovo tengono i loro
 numeri, come le pagine di un altro documento i cui gruppi questo non ha). Un indicatore selezionato mostra un riquadro tratteggiato attorno a sé e al suo numero
-(trattini blu su bianco, così si vede anche su un indicatore blu).</li>
-<li><b>Trova simili</b> (scheda Misure, gruppo "Altro", e il menu Misure), come VisualSearch di Bluebeam:
+(trattini blu su bianco, così si vede anche su un indicatore blu).</p>
+<h3 id="measure-8">Trova simili</h3>
+<p>(scheda Misure, gruppo "Altro", e il menu Misure), come VisualSearch di Bluebeam:
 conta un simbolo al posto tuo. Scegli Trova simili e trascina un riquadro stretto attorno a un simbolo (un
 apparecchio illuminante, una presa, uno sprinkler). Scegli dove cercare (<b>Questa pagina</b> o <b>Tutte le
 pagine</b>), il gruppo di Conteggio in cui <b>Contare come</b> (ne viene proposto uno nuovo, o scegline uno del
@@ -1753,8 +2070,9 @@ messo nulla), e mette un indicatore di Conteggio su ogni corrispondenza, numerat
 in un solo passaggio. <b>Controllali prima di tenerli</b>: elimina quelli che non sono il simbolo, o premi Ctrl+Z
 per toglierli tutti. Un simbolo su cui il gruppo ha già un indicatore non viene contato due volte, quindi puoi
 cercare di nuovo con un'altra sensibilità. Funziona anche con disegni scansionati; un riquadro vuoto non trova
-nulla. Confronta immagini, quindi un simbolo disegnato a un'altra dimensione non viene trovato.</li>
-<li><b>Quota</b> (Shift+D; scheda Misure, gruppo "Altro", il menu Misure e il pulsante Misure della scheda CAD),
+nulla. Confronta immagini, quindi un simbolo disegnato a un'altra dimensione non viene trovato.</p>
+<h3 id="measure-9">Quota</h3>
+<p>(Shift+D; scheda Misure, gruppo "Altro", il menu Misure e il pulsante Misure della scheda CAD),
 come la quota di Bluebeam e la quota allineata di AutoCAD: fai clic sui due
 punti da misurare, poi sposta il puntatore e fai clic dove va la linea di quota (nella
 modalità mouse Standard puoi anche trascinare dal primo punto al secondo, poi fare clic). Disegna
@@ -1764,7 +2082,8 @@ si legge diritto anche sulle pagine ruotate. Esc annulla. Trascina i suoi punti 
 punti misurati (misurata di nuovo) o il punto di presa al centro della linea di quota (più vicina o
 più lontana dai punti). Colore della linea, spessore, <b>Punta freccia</b> (chiusa, aperta, barra, punto o
 nessuna) e dimensione del testo sono in Proprietà. È una linea di quota PDF standard, quindi anche gli altri visualizzatori
-PDF la mostrano.</li>
+PDF la mostrano.</p>
+<ul>
 <li>Altre misure (scheda Misure, gruppo "Altro", e il menu Misure):
 <b>Angolo</b>: fai clic su un'estremità, sul vertice, poi sull'altra estremità; mostra l'angolo in gradi.
 <b>Raggio</b>: trascina dal centro di un cerchio al suo bordo; disegna il cerchio e mostra il
@@ -1773,7 +2092,10 @@ raggio (R) e il diametro (&Oslash;).
 <b>Volume</b>: fai clic sui vertici dell'area, poi fai doppio clic o premi Invio; mostra area
 &times; profondità. Imposta la <b>Profondità</b> nel pannello Proprietà, nell'unità della scala della pagina (piedi
 quando la scala è in piedi e pollici); cambiarla aggiorna la misura selezionata.</li>
-<li><b>Ritaglio</b> (scheda Misure, gruppo "Altro", e il menu Misure): toglie un'apertura da un'Area o un
+</ul>
+<h3 id="measure-11">Ritaglio</h3>
+<p class="where">scheda Misure, gruppo "Altro", e il menu Misure</p>
+<p>Toglie un'apertura da un'Area o un
 Volume, come il vano di una scala da un solaio, finestre e porte da una parete o un pilastro da una soletta.
 Seleziona l'Area o il Volume (o fai clic destro su di esso &gt; <b>Aggiungi ritaglio</b>), scegli Ritaglio, fai
 clic sui vertici dell'apertura e fai doppio clic o premi Invio; disegnane quanti ne servono, e ognuno va in quella
@@ -1785,8 +2107,9 @@ trascinato sopra un altro lato) misura tutto ciò che riempie. Un ritaglio fa pa
 misura: si sposta, si copia, si capovolge, si annulla e si salva con essa, e il riempimento della misura lo lascia
 vuoto. Per rimetterlo, fai clic destro al suo interno &gt; <b>Rimuovi questo ritaglio</b>, o <b>Rimuovi tutti i
 ritagli</b>. Gli altri visualizzatori PDF mostrano la misura con le sue aperture e il valore netto nel suo commento
-(uno che ridisegna le annotazioni da zero la mostra senza).</li>
-<li><b>Riepilogo misure</b> (scheda Misure, menu Misure) somma tutto: ogni tipo di misura e ogni gruppo
+(uno che ridisegna le annotazioni da zero la mostra senza).</p>
+<h3 id="measure-12">Riepilogo misure</h3>
+<p>(scheda Misure, menu Misure) somma tutto: ogni tipo di misura e ogni gruppo
 di Conteggio, con le pagine in cui si trova, quanti sono e il totale (aree e volumi al netto dei loro ritagli).
 <b>Esporta CSV...</b> salva quella tabella. <b>Esporta Excel...</b> salva tutto il computo come una cartella di
 lavoro Excel (.xlsx), l'inizio di un computo metrico, con quattro fogli: <b>Riepilogo</b> (la stessa tabella);
@@ -1795,20 +2118,23 @@ gruppo di Conteggio, le quantità e le unità, e un subtotale per ogni unità); 
 Spazio, in tutte le tavole, e ciò che non è in nessuno spazio); ed <b>Elementi</b> (ogni misura su una riga: tavola,
 spazio, tipo, gruppo, oggetto, quantità e unità, con i filtri attivi, per una tabella pivot o il tuo computo). I
 subtotali sono formule, quindi una quantità cambiata in Excel li cambia. I nomi presi dal PDF (spazi, gruppi,
-oggetti) sono scritti come testo, mai come formule.</li>
-<li><b>Una quantità per conteggio, e sfrido:</b> con lo strumento Conteggio scelto (o un indicatore
+oggetti) sono scritti come testo, mai come formule.</p>
+<h3 id="measure-13">Una quantità per conteggio, e sfrido</h3>
+<p>Con lo strumento Conteggio scelto (o un indicatore
 selezionato), <b>Quantità e sfrido...</b> in Proprietà imposta cosa rappresenta ogni elemento contato del suo
 gruppo: un elenco di articoli, ognuno con la sua quantità per conteggio e la sua unità (ogni apparecchio = 2
 Scatola pz + 1 Cavo pz), e una percentuale di <b>Sfrido / extra</b> per il gruppo. Lunghezze, Lunghezze
 polilinea, Aree, Perimetri e Volumi hanno il proprio <b>Sfrido / extra</b> in Proprietà. Il Riepilogo misure e
 il computo in Excel mostrano allora i conteggi, una riga per ogni articolo con la quantità risultante (8 Scatola
 pz per 4 apparecchi) e una colonna <b>Con sfrido</b> con lo sfrido aggiunto. L'impostazione di un gruppo è
-salvata nel PDF, e Ctrl+Z annulla una sua modifica.</li>
-<li><b>Pendenza per le aree di copertura:</b> un'Area ha una <b>Pendenza</b> in Proprietà: digita la pendenza di
+salvata nel PDF, e Ctrl+Z annulla una sua modifica.</p>
+<h3 id="measure-14">Pendenza per le aree di copertura</h3>
+<p>Un'Area ha una <b>Pendenza</b> in Proprietà: digita la pendenza di
 una copertura come alzata su base (6:12, 6/12) o in gradi (30&deg;) e premi Invio. L'area che mostra, somma ed
 esporta è allora l'area inclinata, calcolata dalla sua area in pianta (al netto dei ritagli): l'etichetta le dice
-entrambe ("Inclinata 1,341.64 sq ft", "In pianta 1,200.00 sq ft a 6:12"). Lasciala vuota per un'area piana.</li>
-<li><b>Spazio</b> (scheda Misure, gruppo "Altro", il menu Misure e il pulsante Misura della scheda CAD),
+entrambe ("Inclinata 1,341.64 sq ft", "In pianta 1,200.00 sq ft a 6:12"). Lasciala vuota per un'area piana.</p>
+<h3 id="measure-15">Spazio</h3>
+<p>(scheda Misure, gruppo "Altro", il menu Misure e il pulsante Misura della scheda CAD),
 come gli Spaces di Bluebeam: un'area con un nome in una tavola (una stanza, una zona, un piano). Fai clic su
 ogni angolo, doppio clic o premi Invio, e digita il suo nome (viene proposto Spazio 1, Spazio 2...). È un
 poligono blu trasparente con il suo nome scritto dentro sullo schermo; colore, contorno e trasparenza sono in
@@ -1819,46 +2145,56 @@ spazio (al più piccolo, dove gli spazi si sovrappongono): l'Elenco annotazioni 
 <b>Spazio</b> e, quando il documento ha degli spazi, ha un elenco per mostrare le annotazioni di un solo spazio
 (con Tipo impostato su Conteggio, in alto compare il suo conteggio, come "12 di 40"). Sposta un'annotazione
 dentro o fuori e il suo spazio la segue. Gli altri programmi PDF mostrano uno spazio come un poligono con il
-suo nome come commento.</li>
-</ul>
+suo nome come commento.</p>
+
 
 <h2 id="pages">Pagine</h2>
-<ul>
-<li><b>Ruota pagina a sinistra / Ruota pagina a destra:</b> Ctrl+Shift+Meno / Ctrl+Shift+Più.</li>
-<li><b>Ritaglia pagine</b> (menu Pagine, scheda Pagine, menu Strumenti): trascina un riquadro attorno a ciò che vuoi tenere (si aggancia come le forme: con
+<h3 id="pages-0">Ruota pagina a sinistra / Ruota pagina a destra</h3>
+<p>Ctrl+Shift+Meno / Ctrl+Shift+Più.</p>
+<h3 id="pages-1">Ritaglia pagine</h3>
+<p class="where">menu Pagine, scheda Pagine, menu Strumenti</p>
+<p>Trascina un riquadro attorno a ciò che vuoi tenere (si aggancia come le forme: con
 <b>Aggancia alla pagina</b> attivo, agli angoli e ai bordi della pagina), poi
 scegli <b>Questa pagina</b> o <b>Tutte le pagine</b> (sulle altre pagine lo stesso riquadro è misurato dal loro
 angolo superiore sinistro). Cambia solo l'area visibile; non viene eliminato nulla, quindi <b>Rimuovi ritaglio...</b>
 (menu Pagine, scheda Pagine) mostra di nuovo la pagina intera, su questa pagina o su tutte. Ctrl+Z annulla
-entrambe le operazioni. Le annotazioni restano dove sono sulla pagina, anche quando le modifichi dopo.</li>
-<li><b>Aggiungi spazio attorno alla pagina...</b> (menu Pagine, scheda Pagine): ingrandisce la pagina sui lati che
+entrambe le operazioni. Le annotazioni restano dove sono sulla pagina, anche quando le modifichi dopo.</p>
+<h3 id="pages-2">Aggiungi spazio attorno alla pagina...</h3>
+<p class="where">menu Pagine, scheda Pagine</p>
+<p>Ingrandisce la pagina sui lati che
 scegli, così come viene mostrata: scrivi quanto aggiungere a <b>Sinistra</b>, in <b>Alto</b>, a <b>Destra</b> e in
 <b>Basso</b> (in pollici, millimetri o punti) e scegli le pagine (quella corrente, tutte o un elenco come 1-3, 5). Il
 disegno, le annotazioni, i collegamenti e i campi modulo restano esattamente dove sono sulla pagina; il nuovo spazio
 è pagina bianca. È pagina vera: ciò che ci metti (commenti, o altre tavole incollate con Cattura area per formare un
 unico disegno combinato) si vede in qualsiasi programma PDF e viene stampato. Ctrl+Z lo annulla; <b>Ritaglia
-pagine</b> toglie di nuovo lo spazio. Una pagina può misurare al massimo 200 pollici per lato (il limite del PDF).</li>
-<li><b>Dimensione dell'elenco pagine:</b> trascina il bordo del pannello Pagine per allargarlo o restringerlo: le
+pagine</b> toglie di nuovo lo spazio. Una pagina può misurare al massimo 200 pollici per lato (il limite del PDF).</p>
+<h3 id="pages-3">Dimensione dell'elenco pagine</h3>
+<p>Trascina il bordo del pannello Pagine per allargarlo o restringerlo: le
 miniature crescono e si riducono con esso, disegnate nitide nella nuova dimensione (fino a 600 pixel di larghezza; strette quanto vuoi, quando il pulsante del lucchetto mostra solo Bloccato / Sbloccato). Le schede che non ci stanno
-scorrono di lato.</li>
-<li><b>Blocco dell'ordine delle pagine:</b> il pulsante del lucchetto sopra le miniature (bloccato per impostazione predefinita) protegge
+scorrono di lato.</p>
+<h3 id="pages-4">Blocco dell'ordine delle pagine</h3>
+<p>Il pulsante del lucchetto sopra le miniature (bloccato per impostazione predefinita) protegge
 l'ordine delle pagine: finché è bloccato, nulla sposta, aggiunge o rimuove pagine, che sia il trascinamento,
 il menu Pagine, la barra multifunzione o una scorciatoia (Sposta pagina su / giù, Elimina pagine, Inserisci pagine, Inserisci
 pagina vuota, Taglia, Incolla e Duplica pagine). Se ne usi uno, ti viene chiesto se sbloccare prima.
-Copiare, ruotare ed estrarre pagine funziona anche con il blocco attivo.</li>
-<li><b>Riordina:</b> sblocca l'elenco delle pagine, poi trascina le miniature (più pagine selezionate si spostano
+Copiare, ruotare ed estrarre pagine funziona anche con il blocco attivo.</p>
+<h3 id="pages-5">Riordina</h3>
+<p>Sblocca l'elenco delle pagine, poi trascina le miniature (più pagine selezionate si spostano
 insieme, e Ctrl+Z annulla l'intero trascinamento). Per portare una pagina in un punto che non si vede, tienila
 vicino alla parte alta o bassa dell'elenco, oppure appena sopra o sotto di esso: l'elenco scorre, tanto più
 veloce quanto più ti allontani. Oppure usa Sposta pagina su / Sposta pagina giù
-(Ctrl+Shift+Up / Down; nella scheda Pagine, sotto la freccia del gruppo Organizza).</li>
-<li><b>Combina file</b> (File &gt; Combina file..., o scheda Pagine &gt; Combina): crea un
+(Ctrl+Shift+Up / Down; nella scheda Pagine, sotto la freccia del gruppo Organizza).</p>
+<h3 id="pages-6">Combina file</h3>
+<p class="where">File &gt; Combina file..., o scheda Pagine &gt; Combina</p>
+<p>Crea un
 nuovo PDF da più file. Aggiungi i PDF (Aggiungi file..., o trascinali nell'elenco da Esplora file); il
 documento aperto è già nell'elenco. Trascinali, o usa Sposta su / Sposta giù / Ordina per nome, per
 impostare l'ordine, dall'alto in basso. Con "Aggiungi un segnalibro per ogni file" selezionato, ogni file riceve un
 segnalibro con il suo nome e mantiene i propri segnalibri sotto di esso (ognuno porta ancora al suo punto
 della pagina, con il suo stile). Fai clic su Combina..., scegli un nome,
 e il PDF combinato si apre. Per i file protetti da password viene chiesta la password. I file originali
-non vengono modificati, e il nuovo PDF non può sostituirne uno.</li>
+non vengono modificati, e il nuovo PDF non può sostituirne uno.</p>
+<ul>
 <li>Combina file accetta anche immagini (JPG, PNG, TIFF, BMP, GIF, WebP): ognuna diventa una pagina.
 <b>Crea PDF da immagini...</b> (menu File, scheda Pagine &gt; gruppo Crea) parte dalle immagini: sceglile, mettile
 in ordine e fai clic su Crea.... Con "Metti ogni immagine su una pagina Letter" selezionato (impostazione
@@ -1870,12 +2206,15 @@ file) per le immagini di testo, come scansioni e foto di documenti fatte con il 
 il testo delle pagine create dalle immagini viene riconosciuto, come fa Riconosci testo (OCR), e il PDF viene
 salvato con esso, così le sue parole si possono cercare e selezionare (le pagine PDF aggiunte restano come
 sono). La scelta viene ricordata.</li>
-<li><b>Inserisci pagine da file</b> (menu Pagine, scheda Pagine) inserisce PDF e immagini (JPG, PNG,
+</ul>
+<h3 id="pages-8">Inserisci pagine da file</h3>
+<p>(menu Pagine, scheda Pagine) inserisce PDF e immagini (JPG, PNG,
 TIFF, BMP, GIF, WebP; puoi sceglierne più di uno insieme), nell'ordine scelto, dopo la pagina corrente, alla
 fine o all'inizio, come un unico passaggio di annullamento. Ogni immagine diventa una pagina delle dimensioni della pagina
 precedente, orientata secondo l'immagine. Senza nulla di aperto, crea da essi un nuovo PDF non
-salvato.</li>
-<li><b>Sostituisci pagine</b> (menu Pagine; scheda Pagine, nella freccia accanto a Estrai) mette una nuova
+salvato.</p>
+<h3 id="pages-9">Sostituisci pagine</h3>
+<p>(menu Pagine; scheda Pagine, nella freccia accanto a Estrai) mette una nuova
 revisione delle tavole al posto delle vecchie e mantiene tutto ciò che vi era stato aggiunto (Sostituisci pagine di Acrobat,
 lo slip sheeting di Bluebeam). Scegli il PDF della nuova revisione, poi indica le
 pagine per numero (qui le pagine 3-5 sostituite dalle pagine 1-3 del nuovo file, abbinate in ordine) oppure
@@ -1900,12 +2239,16 @@ Intestazioni, piè di pagina, filigrane, sfondi e modifiche al testo scritti nel
 esso. I livelli dei nuovi disegni si uniscono ai livelli del documento (scheda Livelli), attivi o disattivi come nel nuovo
 file. Le annotazioni delle pagine del nuovo file non vengono portate, e il nuovo file non viene modificato.
 Ctrl+Z annulla l'intera sostituzione in un solo passaggio. Un documento protetto contro le modifiche non la
-consente.</li>
+consente.</p>
+<ul>
 <li>Menu Pagine: Inserisci pagina vuota dopo la corrente (delle stesse dimensioni della pagina corrente), Estrai
 pagine in un nuovo file (in un nuovo file, non nel documento stesso), Elimina pagine (le pagine selezionate nell'elenco
 delle pagine, o la pagina corrente; chiede conferma, e Ctrl+Z le ripristina). Un segnalibro a una
 pagina eliminata porta poi alla pagina successiva (o all'ultima pagina).</li>
-<li>Pannello <b>Livelli</b> (Visualizza &gt; Pannello Livelli): mostra o nascondi i livelli CAD / di contenuto opzionale. <b>Annotazioni sui
+</ul>
+<h3 id="pages-11">Pannello Livelli</h3>
+<p class="where">Visualizza &gt; Pannello Livelli</p>
+<p>Mostra o nascondi i livelli CAD / di contenuto opzionale. <b>Annotazioni sui
 livelli</b> (come in Bluebeam): <b>Nuovo livello...</b> aggiunge un livello al documento, e <b>Le nuove
 annotazioni vanno su</b> sceglie il livello su cui vanno le annotazioni che disegni (Nessun livello: nessuno).
 Per mettere su un livello annotazioni già disegnate, selezionale e fai clic destro &gt; <b>Livello</b> &gt; un
@@ -1913,10 +2256,13 @@ livello, Nessun livello o Nuovo livello.... Un'annotazione su un livello nascost
 può cliccare; resta nel file. Le annotazioni con lo stile cambiato, spostate e copiate restano sul loro
 livello. I livelli sono quelli del PDF stesso, quindi anche Acrobat e gli altri programmi con i livelli
 mostrano e nascondono le annotazioni insieme a loro. L'Elenco annotazioni ha una colonna Livello e, quando il
-documento ha dei livelli, un elenco per mostrare le annotazioni di un solo livello.</li>
-<li>Scheda <b>Segnalibri</b>: aggiungi, rinomina, riordina e rientra i segnalibri, creali dai
-titoli e inserisci un sommario (vedi Segnalibri e sommario).</li>
-<li><b>Collega i richiami alle tavole</b> (menu Pagine; scheda Pagine, sotto la freccia del gruppo Documento): per una serie di disegni stampata senza
+documento ha dei livelli, un elenco per mostrare le annotazioni di un solo livello.</p>
+<h3 id="pages-12">Scheda Segnalibri</h3>
+<p>Aggiungi, rinomina, riordina e rientra i segnalibri, creali dai
+titoli e inserisci un sommario (vedi Segnalibri e sommario).</p>
+<h3 id="pages-13">Collega i richiami alle tavole</h3>
+<p class="where">menu Pagine; scheda Pagine, sotto la freccia del gruppo Documento</p>
+<p>Per una serie di disegni stampata senza
 collegamenti ipertestuali. KanzonasPDF legge il numero e il titolo di ogni tavola dal suo cartiglio (il
 valore dopo una didascalia SHEET, SHEET NO o DWG NO, o il numero più grande che somiglia a un numero di tavola nell'area
 del cartiglio) e li mostra per la correzione. Poi ogni bolla di richiamo, nota o riga di indice
@@ -1925,19 +2271,21 @@ collegamento a quella pagina; un numero che non è una pagina qui ma è nel nome
 cartella (A-501 Details.pdf) collega a quel file. Le parole che hanno già un collegamento restano invariate,
 quindi i collegamenti ipertestuali propri di AutoCAD restano ed eseguirlo due volte non aggiunge nulla. Opzioni: un sottile riquadro blu
 attorno ai collegamenti (disattivato per impostazione predefinita, per tenere puliti i disegni) e segnalibri con il numero
-e il titolo della tavola. Ctrl+Z annulla tutto.</li>
-</ul>
+e il titolo della tavola. Ctrl+Z annulla tutto.</p>
+
 
 <h2 id="sets">Raccolte: più PDF come uno solo</h2>
 <p>Come i Sets di Bluebeam: una serie di disegni tenuta come un PDF per tavola (o i disegni e il
 capitolato di un progetto) sfogliata come un solo documento, senza combinare i file. Ogni PDF resta
 com'è, e le annotazioni vengono salvate nel file su cui sono disegnate.</p>
-<ul>
-<li><b>Nuova raccolta...</b> (menu File; scheda Pagine, sotto la freccia del gruppo Crea; o il pulsante
-Raccolta del pannello <b>Raccolte</b>): scegli i PDF, poi dove salvare la raccolta. Una raccolta è un
+<h3 id="sets-0">Nuova raccolta...</h3>
+<p class="where">menu File; scheda Pagine, sotto la freccia del gruppo Crea; o il pulsante
+Raccolta del pannello <b>Raccolte</b></p>
+<p>Scegli i PDF, poi dove salvare la raccolta. Una raccolta è un
 piccolo file a sé (.kzset) che elenca i PDF; quelli nella sua cartella o sotto vengono tenuti in base alla
 loro posizione rispetto a esso, così la cartella si può spostare o condividere con la raccolta dentro.
-<b>Apri raccolta...</b> ne apre una (come trascinare un file .kzset sulla finestra).</li>
+<b>Apri raccolta...</b> ne apre una (come trascinare un file .kzset sulla finestra).</p>
+<ul>
 <li>Il pannello <b>Raccolte</b> (Visualizza &gt; Pannello Raccolte, e un'icona sulla barra dei pannelli)
 elenca ogni file con le sue pagine sotto. Nelle pagine di formato da disegno (11x17 e più grandi) il numero
 e il titolo della tavola vengono letti dal cartiglio (SHEET NO, SHEET TITLE), così compare A-101 FLOOR PLAN;
@@ -1959,21 +2307,26 @@ al suo punto. I pulsanti sopra l'elenco aggiungono un segnalibro alla pagina cor
 spostano su e giù, e aumentano il rientro (lo rendono figlio di quello sopra) o lo riducono. Il pulsante <b>⋯</b>,
 il clic con il pulsante destro nell'elenco e <b>Documento &gt; Strumenti segnalibri</b> offrono il resto. Ogni modifica è
 un passaggio di annullamento (Ctrl+Z), e modificare un segnalibro mantiene punti, zoom e stili degli altri.</p>
-<ul>
-<li><b>Aggiungi segnalibro alla vista corrente</b> (Ctrl+B, quando non stai modificando testo): un segnalibro al
+<h3 id="bookmarks-0">Aggiungi segnalibro alla vista corrente</h3>
+<p class="where">Ctrl+B, quando non stai modificando testo</p>
+<p>Un segnalibro al
 punto mostrato dalla finestra, dopo il segnalibro selezionato. Con del testo selezionato, il segnalibro porta
-a quel testo e prende il suo nome.</li>
-<li><b>Imposta la destinazione del segnalibro sulla vista corrente</b>: il segnalibro selezionato ora porta al
-punto mostrato dalla finestra (nome e stile restano).</li>
-<li><b>Ordina segnalibri per pagina</b> (in ordine di pagina, poi dall'alto in basso nella pagina) o
+a quel testo e prende il suo nome.</p>
+<h3 id="bookmarks-1">Imposta la destinazione del segnalibro sulla vista corrente</h3>
+<p>Il segnalibro selezionato ora porta al
+punto mostrato dalla finestra (nome e stile restano).</p>
+<h3 id="bookmarks-2">Ordina segnalibri per pagina</h3>
+<p>(in ordine di pagina, poi dall'alto in basso nella pagina) o
 <b>Ordina segnalibri per nome</b> (i numeri in ordine numerico: A-2 prima di A-10). I figli di ogni
-segnalibro si spostano con esso e vengono ordinati anch'essi.</li>
-<li><b>Espandi tutti i segnalibri</b> e <b>Comprimi tutti i segnalibri</b> aprono o chiudono l'intero elenco
-(solo nel pannello; il documento non cambia).</li>
-<li><b>Segnalibro in grassetto (sì/no)</b>, <b>Segnalibro in corsivo (sì/no)</b> e <b>Colore
+segnalibro si spostano con esso e vengono ordinati anch'essi.</p>
+<h3 id="bookmarks-3">Espandi tutti i segnalibri</h3>
+<p>E <b>Comprimi tutti i segnalibri</b> aprono o chiudono l'intero elenco
+(solo nel pannello; il documento non cambia).</p>
+<h3 id="bookmarks-4">Segnalibro in grassetto (sì/no)</h3>
+<p>, <b>Segnalibro in corsivo (sì/no)</b> e <b>Colore
 segnalibro...</b> applicano lo stile al segnalibro selezionato. Vengono salvati nel PDF, quindi li mostrano anche Acrobat e
-gli altri lettori.</li>
-</ul>
+gli altri lettori.</p>
+
 <p><b>Crea segnalibri dal documento.</b> Tre comandi trovano i segnalibri per te. Ognuno
 legge le pagine con una barra di avanzamento (Annulla lo interrompe), poi mostra ciò che ha trovato come un albero da
 controllare prima che cambi qualcosa: deseleziona ciò che non deve essere un segnalibro, fai doppio clic su un nome per
@@ -1982,24 +2335,26 @@ cambiarlo, seleziona i segnalibri e fai clic su <b>Livello su</b> o <b>Livello g
 <b>Nomi in maiuscolo con le iniziali maiuscole</b> per scrivere PIANTA PRIMO PIANO come Pianta Primo Piano. Quando il
 documento ha già dei segnalibri, scegli se i nuovi li sostituiscono o vengono dopo di essi.
 <b>Crea segnalibri</b> li crea tutti in un unico passaggio di annullamento.</p>
-<ul>
-<li><b>Crea segnalibri dai titoli...</b> trova i titoli dal loro aspetto: testo chiaramente
+<h3 id="bookmarks-5">Crea segnalibri dai titoli...</h3>
+<p>Trova i titoli dal loro aspetto: testo chiaramente
 più grande del corpo del testo, righe in grassetto isolate, e titoli numerati (1.2 Scope,
 SECTION 08 71 00, PART 2 - PRODUCTS, Chapter 3). I livelli sono gli stessi in tutto il
 documento: il testo più grande è un livello superiore, poi il grassetto, poi la numerazione (SECTION sopra PART sopra
 1.1 sopra 1.1.1); la finestra indica quale aspetto è diventato quale livello. Intestazioni, piè di pagina e numeri
 di pagina ripetuti pagina dopo pagina vengono esclusi, così come le righe di una pagina di sommario.
 Una singola riga più grande di tutto il resto all'inizio (il titolo del documento) viene elencata
-deselezionata. È veloce anche sui documenti lunghi (un secondo o due per 500 pagine).</li>
-<li><b>Segnalibri dalla struttura con tag...</b> è per i PDF con tag (la maggior parte dei PDF salvati da Word
+deselezionata. È veloce anche sui documenti lunghi (un secondo o due per 500 pagine).</p>
+<h3 id="bookmarks-6">Segnalibri dalla struttura con tag...</h3>
+<p>È per i PDF con tag (la maggior parte dei PDF salvati da Word
 e i PDF accessibili): i loro titoli sono marcati da H1 a H6, quindi i segnalibri sono esattamente i
-titoli e i livelli del documento. Su un PDF senza tag lo segnala.</li>
-<li><b>Segnalibri dai numeri di tavola...</b> è per le serie di disegni: un segnalibro per ogni tavola,
+titoli e i livelli del documento. Su un PDF senza tag lo segnala.</p>
+<h3 id="bookmarks-7">Segnalibri dai numeri di tavola...</h3>
+<p>È per le serie di disegni: un segnalibro per ogni tavola,
 con il numero e il titolo della tavola (A-101  PIANTA PRIMO PIANO), letti dai cartigli come
 li legge Collega i richiami alle tavole. Seleziona <b>Raggruppa le tavole per disciplina</b> per metterle sotto
 G - Generale, A - Architettonico, S - Strutturale, M - Meccanico e così via (le lettere del National CAD
-Standard statunitense).</li>
-</ul>
+Standard statunitense).</p>
+
 <p><b>Inserisci sommario...</b> (menu Documento, menu Pagine, o il ⋯ del pannello Segnalibri)
 aggiunge pagine che elencano i segnalibri: un titolo, ogni segnalibro con i puntini di riempimento e il suo numero di pagina,
 i livelli rientrati e in caratteri più piccoli, e ogni riga un collegamento alla sua pagina. Il testo è scritto con
@@ -2021,16 +2376,23 @@ di annullamento, e chiede di sbloccare l'ordine delle pagine quando l'elenco del
 <p><b>Scansiona...</b> (menu File, scheda Pagine &gt; gruppo Crea, o la tavolozza dei comandi) acquisisce pagine
 da uno scanner, o da una stampante che scansiona, in un PDF. Comunica con la maggior parte delle stampanti di rete senza
 installarne i driver, in uno di questi modi:</p>
-<ul>
-<li><b>eSCL (AirScan)</b>: la scansione senza driver delle stampanti Mopria e Apple AirPrint (la maggior parte
-delle stampanti prodotte negli ultimi dieci anni). Viene trovata in rete automaticamente.</li>
-<li><b>WSD</b> (Web Services on Devices): la scansione di rete di Microsoft, offerta da molte stampanti
+<h3 id="scan-0">eSCL (AirScan)</h3>
+<p>La scansione senza driver delle stampanti Mopria e Apple AirPrint (la maggior parte
+delle stampanti prodotte negli ultimi dieci anni). Viene trovata in rete automaticamente.</p>
+<h3 id="scan-1">WSD</h3>
+<p class="where">Web Services on Devices</p>
+<p>La scansione di rete di Microsoft, offerta da molte stampanti
 (Dell, Brother, Canon, Epson, HP, Kyocera, Xerox...). Viene trovata automaticamente; su molte stampanti va
-prima attivata nella pagina web della stampante (WSD impostato su Enable).</li>
-<li><b>WIA</b> (Windows): gli scanner che Windows stesso conosce, compresi gli scanner USB e quelli
-di cui è installato il driver del produttore.</li>
-<li><b>SANE</b> (Linux): gli scanner che il comando scanimage conosce (installa il pacchetto sane-utils;
-sane-airscan vi aggiunge gli scanner di rete senza driver).</li>
+prima attivata nella pagina web della stampante (WSD impostato su Enable).</p>
+<h3 id="scan-2">WIA</h3>
+<p class="where">Windows</p>
+<p>Gli scanner che Windows stesso conosce, compresi gli scanner USB e quelli
+di cui è installato il driver del produttore.</p>
+<h3 id="scan-3">SANE</h3>
+<p class="where">Linux</p>
+<p>Gli scanner che il comando scanimage conosce (installa il pacchetto sane-utils;
+sane-airscan vi aggiunge gli scanner di rete senza driver).</p>
+<ul>
 <li>Su macOS, per ora eSCL e WSD (gli scanner USB non sono ancora supportati lì). Alla prima
 scansione viene chiesto di permettere a KanzonasPDF di trovare dispositivi sulla rete locale: scegli <b>Consenti</b> (per cambiarlo
 in seguito: Impostazioni di Sistema &gt; Privacy e sicurezza &gt; Rete locale).</li>
@@ -2044,9 +2406,12 @@ il migliore: il modo usato dalla sua ultima scansione, altrimenti AirScan, poi W
 driver. Se un modo non funziona, scegline un altro lì (lo dice anche un errore). Una stampante
 trovata in un solo modo mostra quel modo. Scegline uno; l'ultimo scanner usato è elencato e già
 scelto per te. <b>Aggiorna</b> cerca di nuovo.</li>
-<li><b>Aggiungi per indirizzo...</b>: quando la stampante non viene trovata (le reti Wi-Fi ospiti, alcuni router e
+</ul>
+<h3 id="scan-6">Aggiungi per indirizzo...</h3>
+<p>Quando la stampante non viene trovata (le reti Wi-Fi ospiti, alcuni router e
 le sottoreti diverse bloccano il rilevamento), digita il suo indirizzo IP, mostrato sul suo pannello o nel rapporto
-di configurazione di rete (per esempio 192.168.1.20). KanzonasPDF prova prima eSCL, poi WSD.</li>
+di configurazione di rete (per esempio 192.168.1.20). KanzonasPDF prova prima eSCL, poi WSD.</p>
+<ul>
 <li>Scegli l'<b>Origine</b> (Piano di scansione (vetro), Alimentatore documenti o Alimentatore documenti, fronte-retro,
 quando lo scanner li ha), il <b>Colore</b> (Colore, Scala di grigi, Bianco e nero),
 la <b>Risoluzione</b> (quelle offerte dallo scanner; 300 dpi va bene per documenti e OCR) e le <b>Dimensioni
@@ -2058,42 +2423,52 @@ interrompe. Dall'alimentatore
 documenti viene scansionata ogni pagina presente. Poi <b>Scansiona altre pagine</b> ne aggiunge altre (metti la
 pagina successiva sul vetro, o la pila successiva nell'alimentatore), e <b>Fatto</b> le mette tutte in un
 PDF.</li>
-<li><b>Avvia la scansione dalla stampante</b> (stampanti WSD): mentre la finestra mostra una stampante WSD,
+</ul>
+<h3 id="scan-9">Avvia la scansione dalla stampante</h3>
+<p class="where">stampanti WSD</p>
+<p>Mentre la finestra mostra una stampante WSD,
 KanzonasPDF le chiede di elencare questo computer come destinazione di scansione ("KanzonasPDF - " e
 il nome del computer). Sul pannello della stampante scegli Scansione, poi Scansione su computer (WSD), scegli quel
 nome e premi Avvio: le pagine arrivano nella finestra, con le impostazioni della finestra (scegli prima lì
 l'origine). Windows chiede una volta se consentire KanzonasPDF sulle reti private: consentilo,
 altrimenti la stampante non può raggiungere la finestra. La stampante dimentica questo computer quando la finestra
-si chiude.</li>
-<li><b>Inserisci le pagine in</b>: <b>Un nuovo documento</b> (una scheda non salvata; Salva chiede dove salvarlo),
+si chiude.</p>
+<h3 id="scan-10">Inserisci le pagine in</h3>
+<p><b>Un nuovo documento</b> (una scheda non salvata; Salva chiede dove salvarlo),
 o <b>Questo documento, dopo la pagina corrente</b> (Ctrl+Z le toglie di nuovo tutte in un solo passaggio).
-Seleziona <b>Rendi le pagine ricercabili</b> per eseguire Riconosci testo (OCR) sulle nuove pagine.</li>
-<li><b>Monitora una cartella...</b> è per una stampante che sa scansionare solo in una cartella di rete (Scansione su
+Seleziona <b>Rendi le pagine ricercabili</b> per eseguire Riconosci testo (OCR) sulle nuove pagine.</p>
+<h3 id="scan-11">Monitora una cartella...</h3>
+<p>È per una stampante che sa scansionare solo in una cartella di rete (Scansione su
 cartella di rete, SMB) o via FTP: scegli la cartella in cui scansiona; ogni nuovo PDF o immagine (JPEG,
 PNG, TIFF) che vi arriva mentre la finestra è aperta viene aggiunto come pagine scansionate, quando ha
 smesso di crescere e sembra completo (un file che resta incompleto per un minuto viene segnalato come
 incompleto). I collegamenti a file che si trovano altrove vengono ignorati. Un PDF (dalla cartella o dallo scanner)
 porta solo il disegno e il testo delle sue pagine, senza collegamenti, campi modulo o commenti. Fai clic su Fatto
-quando sono arrivati tutti.</li>
-</ul>
+quando sono arrivati tutti.</p>
+
 <p>Quando non funziona, la finestra spiega il motivo con parole semplici, e cosa provare:</p>
-<ul>
-<li><b>Nessuno scanner trovato</b>: il computer e la stampante devono essere sulla stessa rete (non una
+<h3 id="scan-12">Nessuno scanner trovato</h3>
+<p>Il computer e la stampante devono essere sulla stessa rete (non una
 rete Wi-Fi ospiti); prova Aggiungi per indirizzo con l'indirizzo IP della stampante. Se Windows chiede se consentire a
-KanzonasPDF di usare le reti private, consentilo: è così che le risposte delle stampanti tornano indietro.</li>
-<li><b>La scansione WSD è disattivata</b>: apri la pagina web della stampante (digita http:// e il suo indirizzo
+KanzonasPDF di usare le reti private, consentilo: è così che le risposte delle stampanti tornano indietro.</p>
+<h3 id="scan-13">La scansione WSD è disattivata</h3>
+<p>Apri la pagina web della stampante (digita http:// e il suo indirizzo
 IP in un browser), trova WSD (spesso in Rete, Protocolli o Servizi), impostalo su
-Enable, salva, poi fai clic su Aggiorna.</li>
-<li><b>Lo scanner non accetta scansioni dal computer</b>: alcune stampanti scansionano solo quando la
+Enable, salva, poi fai clic su Aggiorna.</p>
+<h3 id="scan-14">Lo scanner non accetta scansioni dal computer</h3>
+<p>Alcune stampanti scansionano solo quando la
 scansione viene avviata dal loro pannello: tieni aperta la finestra Scansiona con la stampante scelta, poi sulla
-stampante scegli Scansione su computer (WSD) e il nome di questo computer.</li>
-<li><b>Una Dell E525w, o una stampante simile</b>: attiva WSD nella sua pagina web (vedi sopra), poi prova
+stampante scegli Scansione su computer (WSD) e il nome di questo computer.</p>
+<h3 id="scan-15">Una Dell E525w, o una stampante simile</h3>
+<p>Attiva WSD nella sua pagina web (vedi sopra), poi prova
 entrambi i modi: fai clic su Scansiona in KanzonasPDF (avvio dal computer); se la stampante non la
 accetta, avvia la scansione dal pannello della stampante con Scansione su computer (WSD) e il nome di questo computer
-(avvio dalla stampante). Se nessuno dei due funziona, usa Copia dettagli.</li>
-<li><b>Copia dettagli</b> copia ciò che è stato trovato e le risposte dello scanner stesso (niente di personale;
+(avvio dalla stampante). Se nessuno dei due funziona, usa Copia dettagli.</p>
+<h3 id="scan-16">Copia dettagli</h3>
+<p>Copia ciò che è stato trovato e le risposte dello scanner stesso (niente di personale;
 i numeri di serie vengono esclusi). Se lo scanner continua a non funzionare, incollali in una segnalazione sulla
-pagina GitHub di KanzonasPDF, così potrà essere supportato.</li>
+pagina GitHub di KanzonasPDF, così potrà essere supportato.</p>
+<ul>
 <li>Sicurezza: KanzonasPDF comunica solo con lo scanner che scegli (o con l'indirizzo che digiti), legge le sue
 risposte con limiti rigidi di dimensione e di tempo, e non invia nulla altrove. Gli scanner di rete
 usano propri certificati autofirmati per HTTPS; ognuno viene accettato solo per il suo scanner. Un
@@ -2104,55 +2479,63 @@ pagine Letter a colori a 600 dpi: scansiona meno pagine alla volta, o a una riso
 <h2 id="printprod">Produzione di stampa (scheda Stampa)</h2>
 <p>Ciò che serve a una tavola prima di andare a un plotter o in tipografia. La scheda <b>Stampa</b> ha questi
 comandi accanto a Stampa e Ritaglia; si trovano anche in <b>Pagine &gt; Produzione di stampa</b>.</p>
-<ul>
-<li><b>Imposta riquadri di pagina</b>: oltre al riquadro di ritaglio (ciò che viene mostrato), una pagina PDF può avere un
+<h3 id="printprod-0">Imposta riquadri di pagina</h3>
+<p>Oltre al riquadro di ritaglio (ciò che viene mostrato), una pagina PDF può avere un
 <b>riquadro di rifilo</b> (il formato finito, dove si taglia il foglio), un <b>riquadro di abbondanza</b> (quanto il
 disegno prosegue oltre il rifilo, così dopo il taglio non resta un bordo bianco) e un <b>riquadro grafico</b> (il
 contenuto significativo). Per ciascuno scegli Lascia invariato, Imposta o Rimuovi; un riquadro si imposta con i suoi margini
 verso l'interno rispetto alla pagina come viene mostrata (i margini positivi vanno verso l'interno), in punti, pollici o millimetri, su tutte
 le pagine, sulla pagina corrente o su un elenco di pagine. Un riquadro deve restare entro l'intero foglio della pagina
 (il suo riquadro supporto), e il riquadro di abbondanza deve contenere il riquadro di rifilo: altrimenti viene segnalato e
-non cambia nulla. Ctrl+Z annulla l'operazione.</li>
-<li><b>Mostra riquadri di pagina</b> (anche nel menu Visualizza) traccia il contorno dei riquadri che ha una pagina: il rifilo in
+non cambia nulla. Ctrl+Z annulla l'operazione.</p>
+<h3 id="printprod-1">Mostra riquadri di pagina</h3>
+<p>(anche nel menu Visualizza) traccia il contorno dei riquadri che ha una pagina: il rifilo in
 verde, l'abbondanza in rosso, l'area grafica in blu, ciascuno con il suo nome in un angolo (Rifilo, Abbondanza, Area grafica; solo
-sullo schermo).</li>
-<li><b>Correggi linee sottili</b>: le linee disegnate più sottili di uno spessore che scegli (0,25 pt per impostazione predefinita;
+sullo schermo).</p>
+<h3 id="printprod-2">Correggi linee sottili</h3>
+<p>Le linee disegnate più sottili di uno spessore che scegli (0,25 pt per impostazione predefinita;
 compreso lo spessore 0, che significa "il più sottile che il dispositivo può disegnare", spesso troppo tenue su
 un plotter) vengono disegnate con lo spessore scelto, su tutte le pagine, sulla pagina corrente o su un elenco di
 pagine. Agisce sul disegno della pagina stessa e sui gruppi di disegno che la pagina inserisce (anche un gruppo inserito da altre
 pagine ha lì le linee ingrossate); per il resto ogni linea rimane
-uguale. Le annotazioni mantengono il loro spessore. Ctrl+Z annulla l'operazione.</li>
-<li><b>Verifica per la stampa</b> elenca ciò che spesso va storto in tipografia, per tipo, ciascuna voce con
+uguale. Le annotazioni mantengono il loro spessore. Ctrl+Z annulla l'operazione.</p>
+<h3 id="printprod-3">Verifica per la stampa</h3>
+<p>Elenca ciò che spesso va storto in tipografia, per tipo, ciascuna voce con
 la sua pagina (fai doppio clic su una riga per andarci): font non incorporati (la stampante ne mette
 un altro), immagini con meno di 150 pixel per pollice alla dimensione di stampa, immagini in colori RGB
 (una macchina da stampa in quadricromia le converte), formati di foglio misti, pagine senza riquadro di rifilo o
 senza abbondanza oltre il rifilo, e linee più sottili di 0,25 pt (con un pulsante per Correggi linee sottili). È
-una verifica rapida dei problemi comuni, non un controllo preliminare secondo uno standard di stampa come PDF/X.</li>
-<li><b>Segni di taglio</b> (nella finestra Stampa): segni agli angoli del riquadro di rifilo di ogni pagina,
+una verifica rapida dei problemi comuni, non un controllo preliminare secondo uno standard di stampa come PDF/X.</p>
+<h3 id="printprod-4">Segni di taglio</h3>
+<p class="where">nella finestra Stampa</p>
+<p>Segni agli angoli del riquadro di rifilo di ogni pagina,
 all'esterno, con il disegno stampato fino al riquadro di abbondanza; una pagina senza riquadro di rifilo riceve i segni
 ai suoi bordi. Sono solo sulla carta: il file non cambia. Il riquadro di rifilo, con lo spazio per
-i segni, viene adattato alla carta (Adatta alla carta o Dimensioni reali, come impostato lì).</li>
-</ul>
+i segni, viene adattato alla carta (Adatta alla carta o Dimensioni reali, come impostato lì).</p>
+
 
 <h2 id="forms">Moduli</h2>
-<ul>
-<li><b>Compilare:</b> con Seleziona o Mano, fai clic su un campo. I pulsanti di opzione con lo stesso nome di
+<h3 id="forms-0">Compilare</h3>
+<p>Con Seleziona o Mano, fai clic su un campo. I pulsanti di opzione con lo stesso nome di
 gruppo si escludono a vicenda: sceglierne uno deseleziona gli altri del gruppo. La lunghezza massima di un campo
 viene rispettata; un elenco a discesa che lo consente accetta anche un valore digitato (Digita un valore...). KanzonasPDF
 non esegue mai il JavaScript di un modulo: riconosce i calcoli, i formati e i controlli standard
 che scrive Acrobat e li esegue da sé (vedi sotto); qualsiasi altro script resta nel file ma
 non viene eseguito, quindi ciò che calcolerebbe non si aggiorna (controllalo, oppure compila quel modulo in Acrobat
-Reader).</li>
-<li><b>Campo modulo successivo</b> (Tab) e <b>Campo modulo precedente</b> (Shift+Tab), nel menu Moduli:
+Reader).</p>
+<h3 id="forms-1">Campo modulo successivo</h3>
+<p>(Tab) e <b>Campo modulo precedente</b> (Shift+Tab), nel menu Moduli:
 scorrono i campi nell'ordine di tabulazione della pagina (se non è stato cambiato con Imposta ordine di tabulazione...:
 pagina dopo pagina, dall'alto in basso, da sinistra a destra come viene mostrata la pagina, anche su una pagina ruotata). Il
 campo corrente riceve un contorno arancione; un campo di testo si apre per la digitazione (Tab va avanti, Shift+Tab
 torna indietro); per una casella di controllo, un pulsante di opzione, un elenco a discesa, un campo firma o un campo sigla premi
 <b>Spazio</b> o <b>Invio</b> per compilarlo. Esc toglie il contorno. Tab scorre i campi con
-Seleziona o la Mano anche dopo un clic su un pulsante della barra degli strumenti o della barra multifunzione.</li>
-<li><b>Evidenzia campi modulo</b> (menu Visualizza o Moduli, attivo per impostazione predefinita) ombreggia di blu ogni campo compilabile
-con un contorno blu; i campi obbligatori ricevono un contorno rosso. L'ombreggiatura è solo sullo schermo.</li>
-<li><b>Creare:</b> menu Moduli: campo di testo, casella di controllo, pulsante di opzione, elenco a discesa, campo firma,
+Seleziona o la Mano anche dopo un clic su un pulsante della barra degli strumenti o della barra multifunzione.</p>
+<h3 id="forms-2">Evidenzia campi modulo</h3>
+<p>(menu Visualizza o Moduli, attivo per impostazione predefinita) ombreggia di blu ogni campo compilabile
+con un contorno blu; i campi obbligatori ricevono un contorno rosso. L'ombreggiatura è solo sullo schermo.</p>
+<h3 id="forms-3">Creare</h3>
+<p>Menu Moduli: campo di testo, casella di controllo, pulsante di opzione, elenco a discesa, campo firma,
 campo sigla. Fai <b>clic</b> su ciò che il modulo ha stampato per la risposta e il campo ne prende la
 misura: una casella di controllo o un pulsante di opzione su un quadratino stampato o un carattere casella (anche le
 caselle di Word), un campo di testo, elenco a discesa, firma o sigla su una riga vuota (disegnata o scritta con
@@ -2167,8 +2550,9 @@ oggetti o la modalità mouse CAD) seleziona anche quello, o lo toglie dalla sele
 (Ctrl+C) e <b>Incolla</b> (Ctrl+V) creano campi nuovi degli stessi tipi e impostazioni dove si trova il
 puntatore, ognuno con un nome suo (un pulsante di opzione incollato entra nel suo gruppo); <b>Taglia</b>
 (Ctrl+X) toglie i campi. Per <b>eliminare un campo</b>, fai clic su di esso con il tasto destro &gt; <b>Elimina campo</b> (con qualsiasi strumento, anche un campo firma), oppure selezionalo con uno strumento modulo e premi Canc. Nella scheda Moduli della barra multifunzione, il gruppo <b>Moduli intelligenti</b>
-contiene Rileva campi, Proprietà campo, Ordine di tabulazione e Verifica obbligatori (i comandi descritti sotto).</li>
-<li><b>Rileva campi modulo...</b> (menu Moduli, o clic con il tasto destro sulla pagina con uno strumento modulo) trova
+contiene Rileva campi, Proprietà campo, Ordine di tabulazione e Verifica obbligatori (i comandi descritti sotto).</p>
+<h3 id="forms-4">Rileva campi modulo...</h3>
+<p>(menu Moduli, o clic con il tasto destro sulla pagina con uno strumento modulo) trova
 dove vanno i campi in un modulo piatto: un PDF senza campi, o uno scansionato dopo Riconosci testo
 (OCR). Cerca righe vuote dopo un'etichetta ("Nome: ____", disegnate o scritte con trattini bassi) o
 con l'etichetta sotto, riquadri vuoti e celle di tabella accanto a un'etichetta o sotto un'intestazione di colonna
@@ -2181,8 +2565,9 @@ un elenco mostra ciò che è stato trovato (ogni elemento è indicato anche sull
 che non vuoi (Seleziona tutto / Deseleziona tutto), cambia un nome o un tipo, poi <b>Crea campi</b>
 li crea in un solo passaggio (Ctrl+Z annulla l'operazione). È prudente più che zelante: una riga o un riquadro senza
 etichetta vicina, il testo sottolineato (anche un titolo), i filetti tra i paragrafi e il bordo della pagina vengono lasciati
-stare, quindi aggiungi con gli strumenti descritti sopra i campi che non ha trovato.</li>
-<li><b>Proprietà campo...</b> (menu Moduli, o clic con il tasto destro su un campo; prima seleziona il campo
+stare, quindi aggiungi con gli strumenti descritti sopra i campi che non ha trovato.</p>
+<h3 id="forms-5">Proprietà campo...</h3>
+<p>(menu Moduli, o clic con il tasto destro su un campo; prima seleziona il campo
 con uno strumento modulo, o raggiungilo con Tab). <i>Generale:</i> nome, descrizione comando (mostrata quando il puntatore si ferma sul
 campo), Obbligatorio, Sola lettura, le opzioni di un elenco a discesa e la sua Posizione nell'ordine di tabulazione.
 <i>Formato</i> (campi di testo): Numero (cifre decimali, stile dei separatori come 1,234.56 o
@@ -2199,8 +2584,9 @@ campi che spunti, oppure una Formula come <b>Prezzo * Qta + Spedizione</b> (nomi
 + - * / e parentesi; un nome con spazi richiede una barra rovesciata prima di ogni spazio: Articolo\\ 1;
 fino a 50 parentesi o segni annidati l'uno nell'altro e 250 termini di seguito; una formula più lunga in un
 modulo creato altrove viene mostrata come Calcolo personalizzato (non eseguito)).
-Ogni modifica è un singolo passaggio di annullamento.</li>
-<li><b>Campi calcolati</b>: vengono calcolati appena viene compilato un campo che usano (Invio,
+Ogni modifica è un singolo passaggio di annullamento.</p>
+<h3 id="forms-6">Campi calcolati</h3>
+<p>Vengono calcolati appena viene compilato un campo che usano (Invio,
 Tab o un clic altrove), ciascuno dopo i campi che usa, così un subtotale alimenta un totale; un campo
 vuoto conta come 0 e una divisione per zero lascia vuoto il risultato. Quando un campo (o la
 pagina in cui si trova) viene eliminato, i campi che lo usavano vengono ricalcolati senza di esso. In un campo calcolato non
@@ -2208,27 +2594,31 @@ si digita. KanzonasPDF li calcola con un proprio piccolo lettore di formule e li
 Acrobat (con il suo AFSimple_Calculate standard e la notazione di campo semplificata, con l'ordine di
 calcolo del modulo), così anche Acrobat e gli altri lettori li calcolano; un modulo creato in Acrobat
 con questi calcoli viene calcolato qui allo stesso modo. Qualsiasi altro script di calcolo viene mostrato
-in Proprietà campo come Calcolo personalizzato (non eseguito).</li>
-<li><b>Controllo di ciò che digiti:</b> un campo numero, percentuale, telefono, ZIP o previdenza sociale accetta
+in Proprietà campo come Calcolo personalizzato (non eseguito).</p>
+<h3 id="forms-7">Controllo di ciò che digiti</h3>
+<p>Un campo numero, percentuale, telefono, ZIP o previdenza sociale accetta
 solo i caratteri adatti mentre digiti. Un valore che non rispetta il formato del campo (una
 data che non esiste, un numero di telefono con troppe poche cifre) o il suo intervallo viene rifiutato: un messaggio
 spiega perché, il campo mantiene il valore precedente e si riapre con ciò che hai digitato, per correggerlo.
 Formati e controlli vengono salvati come quelli standard di Acrobat (AFNumber_Format, AFDate_FormatEx,
-AFRange_Validate e simili), così anche gli altri lettori li applicano.</li>
-<li><b>Campi obbligatori:</b> con Salva e Stampa, i campi obbligatori ancora vuoti vengono
+AFRange_Validate e simili), così anche gli altri lettori li applicano.</p>
+<h3 id="forms-8">Campi obbligatori</h3>
+<p>Con Salva e Stampa, i campi obbligatori ancora vuoti vengono
 segnalati in rosso ed elencati in un avviso nella parte superiore del documento (Vai al primo ti porta
 lì); il file viene comunque salvato o stampato. <b>Verifica campi obbligatori</b> (menu Moduli)
-fa lo stesso in qualsiasi momento; compilare un campo segnalato ne toglie la segnalazione.</li>
-<li><b>Imposta ordine di tabulazione...</b> (menu Moduli, o clic con il tasto destro con uno strumento modulo): l'ordine in cui Tab scorre
+fa lo stesso in qualsiasi momento; compilare un campo segnalato ne toglie la segnalazione.</p>
+<h3 id="forms-9">Imposta ordine di tabulazione...</h3>
+<p class="where">menu Moduli, o clic con il tasto destro con uno strumento modulo</p>
+<p>L'ordine in cui Tab scorre
 i campi di una pagina: Per righe, Per colonne (per questa pagina o per tutte), oppure Manuale: trascina i
 campi nell'elenco, o usa Sposta su e Sposta giù. Viene salvato nella pagina, così anche gli altri lettori
-lo seguono; Posizione nell'ordine di tabulazione, in Proprietà campo, sposta un solo campo.</li>
-</ul>
+lo seguono; Posizione nell'ordine di tabulazione, in Proprietà campo, sposta un solo campo.</p>
+
 
 <h2 id="sign">Proteggi: firme, password, oscuramento</h2>
 <p>Tutto ciò che è descritto qui si trova nel menu <b>Proteggi</b>.</p>
-<ul>
-<li><b>Firma autografa / sigla:</b> Firma (G) o Sigla (I), poi fai clic per posizionare la tua firma
+<h3 id="sign-0">Firma autografa / sigla</h3>
+<p>Firma (G) o Sigla (I), poi fai clic per posizionare la tua firma
 o la tua sigla. La prima volta ti viene chiesto di configurarla (disegnala o carica una sua immagine, con un PIN
 facoltativo); per sostituirla in seguito, usa File &gt; Preferenze &gt; Utente &gt; Configura la mia firma... / Configura la mia
 sigla.... Per scegliere la dimensione, <b>trascina un riquadro</b> invece di fare clic: viene posizionata larga quanto
@@ -2236,27 +2626,34 @@ il trascinamento (l'altezza segue le sue proporzioni). La dimensione usata con u
 Preferenze &gt; Utente (all'inizio 2 pollici per una firma e 0,75 pollici per la sigla). Dopo, torna attivo
 lo strumento della modalità mouse (Mano, Seleziona, o Modifica oggetti in modalità CAD), così non ne
 posizioni una seconda per sbaglio. Come qualsiasi immagine della pagina, una firma posizionata si può spostare o eliminare con Modifica
-oggetti (oppure con Ctrl+Z subito dopo averla posizionata).</li>
-<li><b>Data</b> (Ctrl+;, scheda e menu Proteggi): fai clic per scrivere lì la data di oggi, per esempio
+oggetti (oppure con Ctrl+Z subito dopo averla posizionata).</p>
+<h3 id="sign-1">Data</h3>
+<p class="where">Ctrl+;, scheda e menu Proteggi</p>
+<p>Fai clic per scrivere lì la data di oggi, per esempio
 accanto a una firma o nel campo data del documento stesso. Inserire la data in un campo modulo (e firmare un
 campo firma o un campo sigla) funziona in un modulo protetto che consente la compilazione dei campi modulo e la
 firma. È separata dalla firma, così un modulo
 che stampa già una data non ne riceve due. Il formato (come 08/10/2026 o 08 ottobre 2026)
-si imposta in File &gt; Preferenze &gt; Utente.</li>
-<li><b>Firma o sigla in più punti:</b> metti la tua sigla (o la tua firma) su tutte le pagine,
+si imposta in File &gt; Preferenze &gt; Utente.</p>
+<h3 id="sign-2">Firma o sigla in più punti</h3>
+<p>Metti la tua sigla (o la tua firma) su tutte le pagine,
 su tutte tranne la prima o l'ultima, o sulle pagine che indichi, nello stesso punto dell'ultima che hai posizionato
-o in un angolo.</li>
-<li><b>Firma come</b> (menu e scheda Proteggi): quando su questo computer firma più di una persona
+o in un angolo.</p>
+<h3 id="sign-3">Firma come</h3>
+<p class="where">menu e scheda Proteggi</p>
+<p>Quando su questo computer firma più di una persona
 (per esempio tu e il tuo coniuge), ognuna ha la sua firma, la sua sigla e il suo PIN. Firma come
 elenca tutti: scegli chi firma ora, e Firma, Sigla, i campi firma, Firma o sigla in più punti e i
 segnaposto usano quelli di quella persona. <b>Aggiungi una persona...</b> chiede un nome e firma come
 lei; la sua firma e la sua sigla si impostano la prima volta che firma. <b>Persone e le loro firme...</b>
 apre File &gt; Preferenze &gt; Utente. Il pulsante nella scheda Proteggi mostra il nome di chi firma.
-Il PIN di ogni persona viene chiesto una volta a ogni avvio dell'applicazione.</li>
-<li><b>Aggiungi segnaposto firma:</b> trascina dei riquadri dove devono andare le firme o le sigle
+Il PIN di ogni persona viene chiesto una volta a ogni avvio dell'applicazione.</p>
+<h3 id="sign-4">Aggiungi segnaposto firma</h3>
+<p>Trascina dei riquadri dove devono andare le firme o le sigle
 (scegli quale in Proprietà). <b>Applica tutti i segnaposto firma</b> poi li compila tutti
-con la firma o la sigla salvata e la data.</li>
-<li><b>Firma digitalmente con certificato</b>, con un blocco facoltativo contro le modifiche (certificazione).
+con la firma o la sigla salvata e la data.</p>
+<h3 id="sign-5">Firma digitalmente con certificato</h3>
+<div>, con un blocco facoltativo contro le modifiche (certificazione).
 Scegli da dove proviene il certificato:
 <ul>
 <li><b>Certificato archiviato in Windows</b> (solo su Windows; non compare su Linux né su macOS): l'elenco mostra i certificati di firma del tuo
@@ -2272,10 +2669,12 @@ con la sua password.</li>
 </ul> I file firmati si aprono in sola lettura, così
 la firma resta valida (un file i cui campi firma sono tutti vuoti non è firmato e si apre
 normalmente). <b>Dettagli firma digitale</b> mostra chi ha firmato e se la firma è
-ancora valida. <b>Cancella tutte le firme digitali</b> le rimuove (i campi vuoti restano).</li>
-<li><b>Aggiungi marca temporale al documento:</b> ottiene una marca temporale attendibile da un server orario gratuito su Internet,
-che prova che il file esisteva, senza modifiche, in quel momento. Viene salvato come nuova copia.</li>
-<li><b>Oscuramento:</b> lo strumento Oscura (Shift+R) o Cerca e oscura segnano le aree. I segni di oscuramento
+ancora valida. <b>Cancella tutte le firme digitali</b> le rimuove (i campi vuoti restano).</div>
+<h3 id="sign-6">Aggiungi marca temporale al documento</h3>
+<p>Ottiene una marca temporale attendibile da un server orario gratuito su Internet,
+che prova che il file esisteva, senza modifiche, in quel momento. Viene salvato come nuova copia.</p>
+<h3 id="sign-7">Oscuramento</h3>
+<p>Lo strumento Oscura (Shift+R) o Cerca e oscura segnano le aree. I segni di oscuramento
 si possono selezionare, spostare e ridimensionare; <b>Applica gli oscuramenti selezionati</b> applica solo quelli
 selezionati, Applica oscuramenti li applica tutti. L'applicazione rimuove, non si limita a coprire: il testo, le immagini
 e i tratti vettoriali sotto un segno, e qualsiasi <b>campo modulo o annotazione</b> che un segno sovrappone (contengono una
@@ -2301,16 +2700,18 @@ campi, le note, i collegamenti, i segnalibri e le proprietà, e in quanti altri 
 nomi dei livelli, indirizzi web, dati dei moduli e testo alternativo) e propone di rimuoverlo
 subito. Una <b>legenda</b> viene ridisegnata dalle annotazioni rimaste, nello stesso passaggio: le sue righe non
 mostrano più ciò che è stato oscurato, e il testo del suo titolo viene sostituito da [redacted] (un riquadro disegnato sopra una
-legenda la rimuove). Controlla il risultato prima di condividerlo; Annulla funziona finché non chiudi il file.</li>
-<li><b>Sanifica documento:</b> rimuove i dati nascosti che scegli: informazioni del documento (con i
+legenda la rimuove). Controlla il risultato prima di condividerlo; Annulla funziona finché non chiudi il file.</p>
+<h3 id="sign-8">Sanifica documento</h3>
+<p>Rimuove i dati nascosti che scegli: informazioni del documento (con i
 dati privati che alcuni programmi, come Illustrator, conservano nel file), script,
 allegati, testo nascosto, collegamenti, commenti, <b>commenti e annotazioni fuori dalla pagina</b> (conservati nello
 spazio di lavoro: solo KanzonasPDF li mostra, quindi sono già selezionati per la rimozione), dati dei moduli (con un
 modulo XFA, che conserva di nuovo i
 dati; i suoi campi normali restano), miniature. Gli script comprendono anche quelli di
 altre azioni (multimediali), i collegamenti javascript: e gli script di un modulo XFA (i campi normali del modulo
-restano).</li>
-<li><b>Proprietà di sicurezza (password &amp; permessi):</b> crittografia AES-256. Se fai clic su OK
+restano).</p>
+<h3 id="sign-9">Proprietà di sicurezza (password &amp; permessi)</h3>
+<div>Crittografia AES-256. Se fai clic su OK
 senza alcuna casella spuntata su un documento protetto, ti viene chiesta conferma prima di rimuoverne la protezione.
   <ul>
   <li><i>Password di apertura:</i> nessuno può leggere il file senza di essa. È una protezione reale; se
@@ -2335,21 +2736,23 @@ senza alcuna casella spuntata su un documento protetto, ti viene chiesta conferm
   la protezione; Proprietà di sicurezza e Rimuovi sicurezza chiedono prima quella password quando il
   file ne ha una. Un file protetto contro le modifiche si apre senza messaggi (il titolo della finestra
   riporta [protetto] e la barra di stato spiega il motivo); se provi a modificarlo, ti viene spiegato e indicato Sblocca
-  con password.</li>
-<li><b>Il salvataggio mantiene la protezione:</b> un file protetto da password resta protetto quando salvi
+  con password.</div>
+<h3 id="sign-10">Il salvataggio mantiene la protezione</h3>
+<p>Un file protetto da password resta protetto quando salvi
 le modifiche, esattamente com'era: stessa crittografia, stessa password di apertura, stessa password dei permessi e
 stesse restrizioni, anche se non conosci la password dei permessi. (Solo nel raro caso in cui la
 protezione non possa essere mantenuta, KanzonasPDF chiede le password originali.) Usa Proprietà
 di sicurezza (la nuova protezione usa AES-256) o Rimuovi sicurezza per cambiare la protezione
-di proposito.</li>
-<li><b>Il salvataggio mantiene le firme:</b> un file con firma digitale che non hai modificato viene salvato come
+di proposito.</p>
+<h3 id="sign-11">Il salvataggio mantiene le firme</h3>
+<p>Un file con firma digitale che non hai modificato viene salvato come
 copia esatta (Salva o Salva con nome), così le sue firme restano valide. Solo dopo "Modifica comunque" il salvataggio
-lo modifica, e allora la firma non risulta più valida.</li>
-</ul>
+lo modifica, e allora la firma non risulta più valida.</p>
+
 
 <h2 id="document">Strumenti per i documenti</h2>
-<ul>
-<li><b>Riconosci testo (OCR):</b> rende le pagine scansionate ricercabili e selezionabili (legge
+<h3 id="document-0">Riconosci testo (OCR)</h3>
+<p>Rende le pagine scansionate ricercabili e selezionabili (legge
 inglese e cinese; il cinese entra nella pagina come cinese, quindi Trova lo trova). Scegli le
 <b>pagine</b> (Tutte, la pagina corrente o un elenco come 1-3, 7), se <b>saltare le pagine che
 contengono già testo</b> (attivo per impostazione predefinita, così il testo non viene duplicato) e la <b>precisione</b>:
@@ -2365,12 +2768,14 @@ memoria usata dall'OCR torna al sistema al termine, e quella del motore OCR stes
 due minuti dopo l'ultima pagina letta. Con qualsiasi precisione, una pagina scansionata capovolta viene riconosciuta e letta
 raddrizzata, e le righe capovolte o in verticale sulla pagina ricevono il loro testo
 dove si trovano le lettere, così Trova e Cerca e oscura coprono le parole giuste. Modifica testo poi
-cambia le parole della scansione con un font corrispondente (vedi Modificare il testo del PDF).</li>
-<li><b>Oscuramento:</b> lo strumento Oscura (segna testo o area) (Shift+R) o Cerca e oscura
+cambia le parole della scansione con un font corrispondente (vedi Modificare il testo del PDF).</p>
+<h3 id="document-1">Oscuramento</h3>
+<p>Lo strumento Oscura (segna testo o area) (Shift+R) o Cerca e oscura
 segnano le aree; Applica oscuramenti rimuove in modo permanente ciò che c'è sotto. Un tracciato vettoriale che
 tocca un segno viene rimosso anche oltre il riquadro. L'applicazione elimina metadati, allegati, testo nascosto
-e script, a meno che tu non lo disattivi. Controlla il risultato prima di condividerlo.</li>
-<li><b>Intestazione &amp; piè di pagina, numeri di pagina, Bates</b>, <b>Filigrana</b>,
+e script, a meno che tu non lo disattivi. Controlla il risultato prima di condividerlo.</p>
+<h3 id="document-2">Intestazione &amp; piè di pagina, numeri di pagina, Bates</h3>
+<p>, <b>Filigrana</b>,
 <b>Comprimi (salva una copia più piccola)</b>, <b>Confronta documenti</b>, <b>Appiattisci</b> (rende le annotazioni parte della pagina).
 Un'intestazione, un piè di pagina o una filigrana può essere in qualsiasi lingua: arabo, persiano o ebraico (scritti da destra
 a sinistra, con le lettere unite), cinese, greco, russo...; i loro caratteri sono incorporati nel PDF,
@@ -2386,8 +2791,10 @@ del riquadro, copiati esattamente, così la copia è più piccola e si disegna p
 usata anche da un'annotazione o da un motivo resta intera. Alla fine, il messaggio mostra le dimensioni
 prima e dopo e in cosa vanno i byte della copia: immagini (le più grandi, con la dimensione in pixel e
 la risoluzione), caratteri, il disegno e il testo delle pagine, allegati e tutto il resto, e
-chiede se aprire subito la copia più piccola.</li>
-<li><b>Salva come PDF/A</b> (File &gt; <b>Salva come PDF/A...</b>): salva una copia d'archivio conforme a
+chiede se aprire subito la copia più piccola.</p>
+<h3 id="document-3">Salva come PDF/A</h3>
+<p class="where">File &gt; <b>Salva come PDF/A...</b></p>
+<p>Salva una copia d'archivio conforme a
 PDF/A-2b (ISO 19005-2, livello B), lo standard per mantenere un documento leggibile e con lo stesso
 aspetto per decenni, spesso richiesto da tribunali, uffici pubblici e archivi. Nella copia:
 ogni font è incorporato (un font standard non incorporato, come Helvetica, Times, Courier, Symbol
@@ -2411,8 +2818,9 @@ non può essere salvato come PDF/A (un archivio deve aprirsi senza password): ri
 sicurezza (Proteggi &gt; Rimuovi sicurezza). Il nome proposto è quello del documento con l'aggiunta di _PDFA.
 Come dopo Salva con nome, la scheda mostra poi la copia (le modifiche non salvate sono lì; il file
 originale resta com'era), e una finestra indica cosa è stato cambiato ed elenca ciò che non è stato possibile correggere,
-ciascuno con la sua pagina.</li>
-<li><b>Verifica PDF/A</b> (File &gt; <b>Verifica PDF/A...</b>) elenca ciò che impedisce al documento, così com'è
+ciascuno con la sua pagina.</p>
+<h3 id="document-4">Verifica PDF/A</h3>
+<p>(File &gt; <b>Verifica PDF/A...</b>) elenca ciò che impedisce al documento, così com'è
 ora, di essere PDF/A, per tipo, ciascuna voce con la sua pagina (fai doppio clic su una riga per andarci) e
 se Salva come PDF/A la corregge; un pulsante lì lo salva come PDF/A. Ciò che non si può correggere: un font
 non incorporato che non è uno dei font standard (ricrea il PDF con i font
@@ -2421,8 +2829,10 @@ standard, una pagina più grande di 200 pollici o più piccola di 3 punti, PostS
 altri file, una compressione insolita, un testo più lungo di 32.767 byte (un commento molto lungo) o
 istruzioni di disegno annidate per più di 28 livelli. Verifica i requisiti comuni di PDF/A-2b (e di
 PDF/A-3b per un file che dichiara di esserlo), non tutti: per una convalida formale, usa
-<b>veraPDF</b>, gratuito, della PDF Association (verapdf.org).</li>
-<li><b>Confronta documenti...</b> (menu Documento, scheda Pagine): scegli la revisione precedente (se è
+<b>veraPDF</b>, gratuito, della PDF Association (verapdf.org).</p>
+<h3 id="document-5">Confronta documenti...</h3>
+<p class="where">menu Documento, scheda Pagine</p>
+<p>Scegli la revisione precedente (se è
 protetta da password, KanzonasPDF ne chiede la password), poi come confrontare. <b>Testo, parola per parola</b> è per tutto ciò che va a capo in modo variabile (lettere,
 capitolati, permessi, relazioni): le parole dei due documenti vengono confrontate nell'ordine di
 lettura, così il testo che si è solo spostato di una riga o di una pagina non è una modifica. Il risultato è una copia
@@ -2443,29 +2853,35 @@ alla dimensione della precedente, con una certa tolleranza per le linee più spe
 e la parte superiore della pagina lo indica. Due stampe dello stesso disegno non dovrebbero quindi mostrare
 modifiche; se un risultato ha modifiche ovunque, i due file non sono lo stesso disegno alla
 stessa scala. Il metodo adatto viene scelto per te (testo quando entrambi i documenti hanno un livello di testo
-nella maggior parte delle pagine); puoi scegliere l'uno o l'altro.</li>
-<li><b>Rimuovi filigrane...</b> (menu Documento): toglie le filigrane dalla pagina corrente, da tutte
+nella maggior parte delle pagine); puoi scegliere l'uno o l'altro.</p>
+<h3 id="document-6">Rimuovi filigrane...</h3>
+<p class="where">menu Documento</p>
+<p>Toglie le filigrane dalla pagina corrente, da tutte
 le pagine o da pagine come 1-3, 7. Trova le filigrane aggiunte con Documento &gt; Filigrana e quelle
 aggiunte da app che le contrassegnano come filigrane (Adobe Acrobat, PDF-XChange e altre), e le
 annotazioni filigrana. Ctrl+Z annulla l'operazione. Una "filigrana" che è solo testo normale o un'immagine
 nella pagina non si può distinguere dal resto della pagina; rimuovila con Cancella contenuto o
-Modifica oggetti.</li>
-<li><b>Sfondo...</b> (menu Documento; scheda Pagine, sulla freccia accanto a Intestazione e piè di pagina): mette una <b>tinta unita</b>, una <b>sfumatura</b>
+Modifica oggetti.</p>
+<h3 id="document-7">Sfondo...</h3>
+<p class="where">menu Documento; scheda Pagine, sulla freccia accanto a Intestazione e piè di pagina</p>
+<p>Mette una <b>tinta unita</b>, una <b>sfumatura</b>
 (due colori, dall'alto in basso, dal basso in alto, da sinistra a destra o in diagonale) o un'<b>immagine</b> (Adatta,
 Riempi, Estendi a tutta la pagina, o Centra alle dimensioni originali) dietro tutto ciò che si trova sulla pagina, con
 l'opacità che scegli. Applicalo alla pagina corrente, a tutte le pagine o a pagine come 1-3, 7. Viene salvato
 nel file, così tutti lo vedono, e non viene riconosciuto come testo. Aggiungere uno sfondo a una pagina
 che ne ha già uno lo sostituisce. <b>Rimuovi sfondo...</b> lo toglie dalla pagina corrente, da tutte le pagine o
 dalle pagine che indichi; Ctrl+Z annulla entrambe le operazioni. Uno sfondo non può trasparire da una pagina scansionata, perché
-la scansione è un'immagine che copre l'intera pagina; per queste usa una Filigrana.</li>
-<li><b>Esporta</b> (File &gt; Esporta in): Microsoft Word (.docx), Microsoft Excel (.xlsx),
+la scansione è un'immagine che copre l'intera pagina; per queste usa una Filigrana.</p>
+<h3 id="document-8">Esporta</h3>
+<p class="where">File &gt; Esporta in</p>
+<p>Microsoft Word (.docx), Microsoft Excel (.xlsx),
 Microsoft PowerPoint (.pptx), Disegno AutoCAD (.dxf), Immagini (PNG), Immagini (JPEG),
 Testo semplice (.txt). PowerPoint crea una diapositiva per pagina con un'immagine della pagina (per
 mostrarla com'è; il testo e i disegni di una diapositiva non si possono modificare come testo e
 forme di PowerPoint). Le immagini sono una per pagina, con il nome che scegli più il
 numero di pagina (plan_p1.png, plan_p2.png...); se qualcuna esiste già, ti viene chiesto una sola volta
-prima di sostituirle.</li>
-</ul>
+prima di sostituirle.</p>
+
 
 <h2 id="accessibility">Accessibilità (tag per i lettori di schermo)</h2>
 <p>Le persone cieche o ipovedenti leggono i PDF con i lettori di schermo, che seguono i
@@ -2476,8 +2892,8 @@ Section 508 per le agenzie federali; nell'UE, l'Atto europeo sull'accessibilità
 rimandano sono le WCAG 2.1 e, per i PDF, <b>PDF/UA</b> (ISO 14289-1). I comandi si trovano in
 <b>Documento &gt; Accessibilità</b>; ogni modifica è un unico passo che Ctrl+Z annulla, e le
 pagine restano identiche a prima.</p>
-<ul>
-<li><b>Verifica accessibilità...</b> elenca ciò che impedisce al documento, così com'è ora, di
+<h3 id="accessibility-0">Verifica accessibilità...</h3>
+<p>Elenca ciò che impedisce al documento, così com'è ora, di
 essere accessibile, per tipo (il documento, il contenuto delle pagine e i tag, i titoli, gli
 elenchi, le tabelle e le figure, i collegamenti e i commenti, i campi modulo, i font), ognuno con
 la sua pagina (fai doppio clic su una riga per andarci), la regola che viola (la clausola di
@@ -2497,8 +2913,9 @@ valutare: l'ordine di lettura ha senso, il testo alternativo dice cosa mostra og
 colori hanno un contrasto sufficiente (le WCAG chiedono 4,5:1, 3:1 per il testo grande), intestazioni
 e piè di pagina sono artefatti, il testo riconosciuto è corretto. Per una convalida formale, usa
 <b>PAC 2024</b> (gratuito, per Windows, pac.pdf-accessibility.org) o il profilo PDF/UA di
-<b>veraPDF</b> (verapdf.org).</li>
-<li><b>Tag automatici...</b> assegna i tag a un documento che non ne ha, ricavandoli da ciò che
+<b>veraPDF</b> (verapdf.org).</p>
+<h3 id="accessibility-1">Tag automatici...</h3>
+<p>Assegna i tag a un documento che non ne ha, ricavandoli da ciò che
 disegnano le pagine: <b>titoli</b> (righe brevi più grandi o in grassetto; i livelli sono
 ordinati per dimensione in tutto il documento, partono da H1 e non ne saltano mai uno),
 <b>paragrafi</b>, <b>elenchi</b> (righe che iniziano con un punto elenco o un numero come 1., a)
@@ -2522,40 +2939,49 @@ riceve i tag in base a quei contrassegni: ogni parte contrassegnata diventa un e
 indicato dal contrassegno (un paragrafo quando il tipo non è standard), il resto come qualsiasi
 contenuto aggiunto a una pagina con tag; la finestra indica quali pagine. Poi descrivi le figure
 (Testo alternativo) ed esegui
-Verifica accessibilità.</li>
-<li><b>Testo alternativo...</b> elenca le figure del documento, ognuna con la sua immagine: scrivi
+Verifica accessibilità.</p>
+<h3 id="accessibility-2">Testo alternativo...</h3>
+<p>Elenca le figure del documento, ognuna con la sua immagine: scrivi
 una descrizione (cosa mostra o a cosa serve, in una o due frasi), oppure seleziona <b>Decorativa</b>
 per un'immagine che ha solo funzione decorativa: diventa un artefatto ed esce dai tag. A un
 documento senza tag viene proposto prima Tag automatici (le descrizioni sono conservate nei
-tag).</li>
-<li><b>Ordine di lettura...</b> mostra i tag della pagina corrente, numerati nell'ordine in cui li
+tag).</p>
+<h3 id="accessibility-3">Ordine di lettura...</h3>
+<p>Mostra i tag della pagina corrente, numerati nell'ordine in cui li
 leggono i lettori di schermo, ognuno disegnato come un riquadro sopra un'immagine della pagina:
 trascina un tag nell'elenco (o usa Sposta su e Sposta giù) per cambiare l'ordine, poi fai clic su
-OK. I tag di sezioni diverse del documento restano nelle loro sezioni.</li>
-<li><b>Titolo e lingua...</b>: il titolo che i lettori di schermo annunciano, scritto nelle
+OK. I tag di sezioni diverse del documento restano nelle loro sezioni.</p>
+<h3 id="accessibility-4">Titolo e lingua...</h3>
+<p>Il titolo che i lettori di schermo annunciano, scritto nelle
 proprietà del documento e nei metadati XMP, e mostrato nella barra del titolo della finestra al
 posto del nome del file; e la lingua del documento (English (United States), Español (España)...
 o qualsiasi tag di lingua digitato), che determina la voce e la pronuncia. La lingua proposta è
-quella di KanzonasPDF.</li>
-<li><b>Descrizioni comando dei campi...</b>: il nome che i lettori di schermo pronunciano per ogni
+quella di KanzonasPDF.</p>
+<h3 id="accessibility-5">Descrizioni comando dei campi...</h3>
+<p>Il nome che i lettori di schermo pronunciano per ogni
 campo, proposto in base alle parole subito a sinistra o sopra il campo (altrimenti in base al nome
-del campo, reso leggibile): controllali e correggili nell'elenco, poi fai clic su OK.</li>
-<li><b>Descrizioni dei collegamenti...</b>: ciò che i lettori di schermo pronunciano per ogni
+del campo, reso leggibile): controllali e correggili nell'elenco, poi fai clic su OK.</p>
+<h3 id="accessibility-6">Descrizioni dei collegamenti...</h3>
+<p>Ciò che i lettori di schermo pronunciano per ogni
 collegamento, proposto in base alle parole che copre, altrimenti in base al suo indirizzo web o alla
-pagina a cui porta.</li>
-<li><b>Ordine di tabulazione secondo i tag</b>: su ogni pagina, Tab passa da un collegamento o
-campo all'altro nell'ordine dei tag.</li>
-<li><b>Segna come decorativo</b>: le immagini e le forme selezionate con Modifica oggetti diventano
+pagina a cui porta.</p>
+<h3 id="accessibility-7">Ordine di tabulazione secondo i tag</h3>
+<p>Su ogni pagina, Tab passa da un collegamento o
+campo all'altro nell'ordine dei tag.</p>
+<h3 id="accessibility-8">Segna come decorativo</h3>
+<p>Le immagini e le forme selezionate con Modifica oggetti diventano
 artefatti (un'immagine con un proprio tag di figura esce dai tag). Un'immagine che condivide il tag
-con del testo non si può separare da esso qui.</li>
-<li><b>Incorpora font</b>: incorpora i font standard non ancora incorporati (Helvetica, Times,
+con del testo non si può separare da esso qui.</p>
+<h3 id="accessibility-9">Incorpora font</h3>
+<p>Incorpora i font standard non ancora incorporati (Helvetica, Times,
 Courier, Symbol, ZapfDingbats, e Arial, Times New Roman e Courier New, che vengono mostrati con
 essi) usando le copie di KanzonasPDF, come fa Salva come PDF/A, così il testo ha lo stesso aspetto e
 le stesse misure. Gli altri font non si possono incorporare in un secondo momento: crea di nuovo il
-PDF con i font incorporati.</li>
-<li><b>Identifica come PDF/UA...</b> dichiara nei metadati XMP del file che è conforme a PDF/UA-1;
-fallo quando Verifica accessibilità non trova più nulla (altrimenti ti avvisa).</li>
-</ul>
+PDF con i font incorporati.</p>
+<h3 id="accessibility-10">Identifica come PDF/UA...</h3>
+<p>Dichiara nei metadati XMP del file che è conforme a PDF/UA-1;
+fallo quando Verifica accessibilità non trova più nulla (altrimenti ti avvisa).</p>
+
 <p><b>Modificare un documento con tag.</b> Ogni modifica mantiene i tag allineati alle pagine,
 nello stesso passo di Ctrl+Z: il testo aggiunto, incollato o riscritto con
 Modifica testo riceve un tag (un paragrafo, nell'ordine di lettura corrispondente al punto in cui
@@ -2584,8 +3010,8 @@ uno studio legale applica la numerazione Bates a un insieme di documenti da prod
 RISERVATO finisce su ogni file di una cartella, le annotazioni di 40 tavole vengono appiattite, una
 cartella viene ridotta abbastanza da poterla inviare per email. Non serve avere un documento aperto;
 la finestra resta aperta mentre continui a lavorare.</p>
-<ul>
-<li><b>File:</b> <b>Aggiungi file...</b>, <b>Aggiungi cartella...</b> (i suoi PDF; seleziona
+<h3 id="batch-0">File</h3>
+<p><b>Aggiungi file...</b>, <b>Aggiungi cartella...</b> (i suoi PDF; seleziona
 <b>Includi sottocartelle</b> per includere anche quelli delle sottocartelle), oppure trascina file e
 cartelle sull'elenco. L'elenco mostra il numero di pagine di ogni file ("protetto" per un file che
 richiede una password per aprirsi). I file vengono elaborati nell'ordine dell'elenco: <b>Sposta
@@ -2597,8 +3023,9 @@ password viene chiesta una sola volta; <b>Salta questo file</b> o <b>Salta tutti
 li escludono) oppure <b>Saltali</b>.
 Un file che si apre ma non consente modifiche richiede allo stesso modo la sua password delle
 autorizzazioni. Un file con firma digitale viene saltato quando un passaggio lo modificherebbe (la
-firma non sarebbe più valida).</li>
-<li>I <b>passaggi</b> vengono eseguiti nell'ordine dell'elenco, ognuno con le sue opzioni (fai clic
+firma non sarebbe più valida).</p>
+<h3 id="batch-1">Passaggi</h3>
+<p>I <b>passaggi</b> vengono eseguiti nell'ordine dell'elenco, ognuno con le sue opzioni (fai clic
 su un passaggio per vederle; <b>Aggiungi passaggio</b>, <b>Rimuovi</b>, <b>Sposta su</b>, <b>Sposta
 giù</b>). Ognuno fa esattamente ciò che fa il comando con lo stesso nome su un documento aperto:
 <b>Riconosci testo (OCR)</b> (salta le pagine che hanno già testo, a meno che tu non deselezioni
@@ -2650,14 +3077,16 @@ Applica oscuramenti, altrimenti la copia conterrebbe ancora le parole); <b>Combi
 seleziona Salva anche i singoli file per conservarli comunque; un file saltato o non riuscito non
 viene incluso e non usa numeri Bates; con Cerca e oscura che segna soltanto, il file si chiama
 Combinato-segnato). Il PDF di ogni file viene scritto quando i passaggi modificano i documenti; con
-soli passaggi Esporta, vengono scritti solo i file esportati.</li>
-<li>Le <b>sequenze</b> conservano un elenco di passaggi con le loro opzioni sotto un nome: scegline
+soli passaggi Esporta, vengono scritti solo i file esportati.</p>
+<h3 id="batch-2">Sequenze</h3>
+<p>Le <b>sequenze</b> conservano un elenco di passaggi con le loro opzioni sotto un nome: scegline
 una in <b>Sequenza</b>, usa <b>Salva sequenza...</b> per conservare i passaggi attuali, <b>Elimina
 sequenza</b> per rimuovere una delle tue. Sequenze già pronte: <b>Rendi ricercabile (OCR)</b>,
 <b>Archivia (OCR + PDF/A)</b>, <b>Riservato (filigrana + appiattimento)</b>, <b>Numerazione Bates per produzione documentale</b> e <b>Riduci
 per email</b>. Le password digitate nei passaggi non vengono mai salvate in una sequenza. Gli ultimi
-passaggi e le ultime scelte di destinazione vengono ricordati per la volta successiva.</li>
-<li><b>Risultato:</b> <b>Una cartella "Elaborati" accanto a ogni file</b> (l'impostazione
+passaggi e le ultime scelte di destinazione vengono ricordati per la volta successiva.</p>
+<h3 id="batch-3">Risultato</h3>
+<p><b>Una cartella "Elaborati" accanto a ogni file</b> (l'impostazione
 predefinita), oppure <b>Questa cartella</b>, dove <b>Mantieni la struttura delle cartelle</b> mette i
 file delle sottocartelle di una cartella nelle stesse sottocartelle. <b>Nome file</b>: {name} (il
 nome del file stesso), {n} (il suo numero nell'elenco: 001, 002...), {date} (la data di oggi) e
@@ -2675,12 +3104,14 @@ risultati di un'elaborazione precedente). Non viene mai scritto nulla fuori dall
 destinazione: un file già presente che è un collegamento viene sostituito, non scritto attraverso il
 collegamento, e una cartella presente che è un collegamento a un altro percorso viene saltata.
 Viene saltato anche un risultato il cui file è aperto in una scheda (chiudi la scheda per
-sostituirlo).</li>
-<li><b>Esegui</b> mostra l'avanzamento del file in elaborazione e di tutti i file. <b>Annulla</b>
+sostituirlo).</p>
+<h3 id="batch-4">Esegui</h3>
+<p>Mostra l'avanzamento del file in elaborazione e di tutti i file. <b>Annulla</b>
 completa il file in elaborazione, poi si ferma; fai di nuovo clic (<b>Interrompi subito</b>) per
 fermarti subito, escludendo quel file. I risultati di un file compaiono tutti insieme o per niente:
 non resta mai nulla di scritto a metà. È aperto un solo documento alla volta e la sua memoria viene
-liberata prima del successivo, così un'elaborazione lunga non usa sempre più memoria.</li>
+liberata prima del successivo, così un'elaborazione lunga non usa sempre più memoria.</p>
+<ul>
 <li>Il <b>rapporto</b> finale elenca ogni file come Fatto, Ignorato o Non riuscito, con il motivo
 (una password errata, un file che non è un PDF, un passaggio che non è stato possibile eseguire) e
 ciò che ha scritto (dopo l'oscuramento, una parola ancora presente nel file viene segnalata come
@@ -2690,14 +3121,15 @@ lo mostra di nuovo.</li>
 </ul>
 
 <h2 id="preferences">Preferenze</h2>
-<ul>
-<li><b>File &gt; Preferenze...</b> (Ctrl+K) riunisce in una sola finestra le opzioni che KanzonasPDF
+<h3 id="preferences-0">File &gt; Preferenze...</h3>
+<p>(Ctrl+K) riunisce in una sola finestra le opzioni che KanzonasPDF
 ricorda, con le sezioni elencate a sinistra. Un'opzione che ha anche un comando di menu fa esattamente
 la stessa cosa di quel comando, quindi puoi cambiarla in tutti e due i punti. <b>OK</b> applica le
 modifiche e chiude la finestra; <b>Applica</b> le applica subito e lascia la finestra aperta, così
 puoi vederne l'effetto e continuare a regolare; <b>Annulla</b> la chiude senza le modifiche fatte
-dopo l'ultimo Applica.</li>
-<li><b>Generale:</b> tema (Come Windows, o Come il sistema su Linux e macOS; Chiaro, Scuro), <b>Lingua</b> (Automatica (la lingua di Windows),
+dopo l'ultimo Applica.</p>
+<h3 id="preferences-1">Generale</h3>
+<p>Tema (Come Windows, o Come il sistema su Linux e macOS; Chiaro, Scuro), <b>Lingua</b> (Automatica (la lingua di Windows),
 o Automatica (la lingua del sistema); English; Español; Italiano: menu, messaggi e questo manuale; 简体中文, cinese semplificato:
 menu e messaggi, con questo manuale in inglese; Automatica lo sceglie su un sistema in cinese con caratteri semplificati; la modifica vale dal prossimo
 avvio di KanzonasPDF), Barra multifunzione (al posto delle barre degli strumenti), Mostra i nomi dei gruppi sulla barra multifunzione, Mostra barra dei menu,
@@ -2706,8 +3138,9 @@ menu delle applicazioni e usalo per aprire i PDF (vedi KanzonasPDF su Linux). In
 impostazioni (la cartella data in modalità portatile). Un'impostazione salvata che non si può usare (per
 esempio, modificata a mano) viene sostituita dal suo valore predefinito. Se una impedisse comunque l'avvio di KanzonasPDF,
 il programma si avvia con le impostazioni predefinite, lo segnala ed elenca quelle precedenti in
-settings-before-reset.txt nella cartella data.</li>
-<li><b>Utente:</b> il Nome autore delle annotazioni (registrato nelle nuove annotazioni e mostrato nei timbri), e
+settings-before-reset.txt nella cartella data.</p>
+<h3 id="preferences-2">Utente</h3>
+<p>Il Nome autore delle annotazioni (registrato nelle nuove annotazioni e mostrato nei timbri), e
 Firma come, la persona di cui le righe sotto mostrano firma e sigla (Aggiungi... un'altra persona,
 Rinomina... quella scelta, o Rimuovi... quella persona con la firma e la sigla salvate, dopo il suo PIN se
 ne ha uno; la prima persona si può rinominare ma non rimuovere; finché non ha un nome, mostra il Nome
@@ -2715,17 +3148,20 @@ autore), e
 Configura la mia firma... / Configura la mia sigla..., con l'indicazione se ciascuna è già salvata, e Cambia PIN...
 per impostare, cambiare o rimuovere il PIN che le protegge (lascia vuoto il nuovo PIN per rimuoverlo), e
 la Larghezza firma e la Larghezza sigla usate quando fai clic per inserirle, e il Formato data
-che scrive lo strumento Data.</li>
-<li><b>Stili annotazioni:</b> scegli uno strumento a sinistra per impostarne i colori predefiniti, lo spessore della linea, la dimensione
+che scrive lo strumento Data.</p>
+<h3 id="preferences-3">Stili annotazioni</h3>
+<p>Scegli uno strumento a sinistra per impostarne i colori predefiniti, lo spessore della linea, la dimensione
 del font, il riempimento, l'opacità e così via, le stesse impostazioni che mostra il pannello Proprietà quando quello strumento è
-attivo. Ripristina predefiniti riporta uno strumento alle impostazioni originali di KanzonasPDF.</li>
-<li><b>Avvio e apertura:</b> riaprire i documenti che erano aperti alla chiusura di
+attivo. Ripristina predefiniti riporta uno strumento alle impostazioni originali di KanzonasPDF.</p>
+<h3 id="preferences-4">Avvio e apertura</h3>
+<p>Riaprire i documenti che erano aperti alla chiusura di
 KanzonasPDF (disattivato per impostazione predefinita; funziona anche quando un programma di installazione chiude KanzonasPDF per
 aggiornarlo, o quando Windows lo chiude per spegnersi o disconnettersi), se chiedere conferma prima di chiudere con più documenti aperti (attivato
 per impostazione predefinita), lo zoom con cui si apre un
 documento (Adatta larghezza per impostazione predefinita; Adatta alla pagina, la pagina intera nella finestra; Dimensioni reali; o lo zoom che aveva
-alla chiusura) e se riaprirlo alla pagina in cui eri l'ultima volta.</li>
-<li><b>Salvataggio:</b> ogni quanto fare il backup delle modifiche non salvate (ogni 5 minuti per impostazione predefinita; Disattivato lo
+alla chiusura) e se riaprirlo alla pagina in cui eri l'ultima volta.</p>
+<h3 id="preferences-5">Salvataggio</h3>
+<p>Ogni quanto fare il backup delle modifiche non salvate (ogni 5 minuti per impostazione predefinita; Disattivato lo
 disattiva). Una copia di ogni documento con modifiche non salvate viene conservata nella cartella di backup ed eliminata quando
 lo salvi o lo chiudi. Se KanzonasPDF o il computer si arrestano in modo imprevisto, all'avvio successivo ti viene proposto di aprire
 le copie. Quando un programma di installazione o l'arresto di Windows (su Linux, la disconnessione o lo spegnimento) chiude KanzonasPDF, non è possibile chiedere nulla, quindi
@@ -2737,11 +3173,13 @@ backup) per 30 giorni. <b>Cartella di backup</b>: Cambia... sceglie un'altra car
 scriverci, lo segnala), Usa predefinita torna a quella standard (nella cartella data in modalità
 portatile). I backup dei documenti aperti passano nella nuova cartella; le copie recuperate in precedenza restano
 in quella vecchia. Dei documenti protetti da password non viene fatto il backup, perché la copia non
-avrebbe la password.</li>
-<li><b>Misurazione:</b> le unità proposte per una pagina che non ha ancora una scala, a quale frazione arrotondare piedi e pollici
+avrebbe la password.</p>
+<h3 id="preferences-6">Misurazione</h3>
+<p>Le unità proposte per una pagina che non ha ancora una scala, a quale frazione arrotondare piedi e pollici
 (da 1/2" a 1/64"; 1/16" per impostazione predefinita) e le cifre decimali per le altre unità. Le etichette di misura
-esistenti si aggiornano la prossima volta che le sposti o le modifichi.</li>
-<li><b>Mouse:</b> la modalità del mouse (<b>Standard</b>, <b>Mano</b> o <b>CAD</b>; lo strumento della modalità
+esistenti si aggiornano la prossima volta che le sposti o le modifichi.</p>
+<h3 id="preferences-7">Mouse</h3>
+<div>La modalità del mouse (<b>Standard</b>, <b>Mano</b> o <b>CAD</b>; lo strumento della modalità
 è quello con cui si avvia KanzonasPDF e a cui si torna con Esc), e le opzioni di ciascuna modalità:
 <ul>
 <li>Standard: Scorri di una pagina per ogni scatto della rotellina (attivato), Movimento libero della pagina (disattivato).</li>
@@ -2759,17 +3197,21 @@ la selezione, un grip o una forma.</li>
 documento).</li>
 </ul>
 La nota sotto Scorri di una pagina per ogni scatto della rotellina indica quando si applica: solo mentre l'intera pagina
-sta nella finestra, come dopo Adatta alla pagina.</li>
-<li><b>Pagine e visualizzazione:</b> Blocca l'ordine delle pagine, Mostra caselle dei commenti, Evidenzia campi modulo,
+sta nella finestra, come dopo Adatta alla pagina.</div>
+<h3 id="preferences-8">Pagine e visualizzazione</h3>
+<p>Blocca l'ordine delle pagine, Mostra caselle dei commenti, Evidenzia campi modulo,
 Modalità notturna (linee bianche su nero), Migliora linee sottili, Mostra spessori di linea, Mostra barra della scala, <b>Formato pagina del nuovo PDF</b> (il formato e
 l'orientamento usati da File &gt; Nuovo PDF, oppure Chiedi ogni volta),
 e <b>Griglia e aggancio</b>, tutto in un unico punto: spaziatura e unità della griglia, l'intervallo della linea
 più scura, Mostra griglia, Aggancia alla griglia e Aggancia agli oggetti (le stesse impostazioni di Visualizza &gt; Impostazioni
-griglia...).</li>
-<li><b>Lettura:</b> la voce con cui legge Leggi ad alta voce (le voci installate sul computer;
+griglia...).</p>
+<h3 id="preferences-9">Lettura</h3>
+<p>La voce con cui legge Leggi ad alta voce (le voci installate sul computer;
 l'elenco viene riempito quando lo apri) e la sua velocità, con <b>Prova</b> per ascoltarle, e la
-velocità dello Scorrimento automatico.</li>
-<li><b>OCR:</b> la precisione con cui si apre la finestra di dialogo Riconosci testo.</li>
+velocità dello Scorrimento automatico.</p>
+<h3 id="preferences-10">OCR</h3>
+<p>La precisione con cui si apre la finestra di dialogo Riconosci testo.</p>
+<ul>
 <li>Le modifiche si applicano quando fai clic su OK; Annulla lascia tutto com'era.</li>
 </ul>
 
