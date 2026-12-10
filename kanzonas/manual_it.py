@@ -33,7 +33,8 @@ modifiche non salvate).</p>
 <ol>
 <li>Scegli <b>File &gt; Nuovo PDF...</b>.</li>
 <li>Scegli il formato della pagina (Lettera, Legale, Tabloid, da ANSI C a E, da ARCH A a E, da
-A4 ad A0) e l'orientamento verticale o orizzontale.</li>
+A4 ad A0) e l'orientamento verticale o orizzontale, oppure digita <b>Larghezza</b> e
+<b>Altezza</b> (in pollici, millimetri o punti: il formato diventa <b>Personalizzato</b>).</li>
 </ol>
 <p>Si apre una scheda chiamata Senza titolo 1 con una pagina vuota. Aggiungi pagine con
 <b>Pagine &gt; Inserisci pagina vuota dopo la corrente</b> o <b>Pagine &gt; Inserisci pagine da
@@ -3254,6 +3255,24 @@ i campi modulo restano esattamente dove sono sulla pagina; il nuovo spazio è pa
 un unico disegno combinato) si vede in qualsiasi programma PDF e viene stampato.</p>
 <p>Ctrl+Z lo annulla; <b>Ritaglia pagine</b> toglie di nuovo lo spazio. Una pagina può misurare al
 massimo 200 pollici per lato (il limite del PDF).</p>
+<h3 id="page-size">Dimensioni pagina...</h3>
+<p class="where">Pagine &gt; Dimensioni pagina...; scheda Pagine &gt; Ritaglia &gt;
+Dimensioni</p>
+<ol>
+<li>Scegli <b>Pagine &gt; Dimensioni pagina...</b>.</li>
+<li>Scegli un formato di carta e l'orientamento, oppure digita <b>Larghezza</b> e <b>Altezza</b>
+(in pollici, millimetri o punti). Si parte dalle dimensioni della pagina corrente.</li>
+<li>In <b>Mantieni il disegno</b>, scegli dove resta il disegno: <b>Centro</b>, un angolo o un
+lato.</li>
+<li>Scegli le pagine: quella corrente, tutte o un elenco come 1-3, 5.</li>
+</ol>
+<p>Nulla viene ridimensionato: il disegno, il testo, le immagini e le annotazioni mantengono le
+loro dimensioni e restano insieme. Una pagina più grande riceve spazio vuoto intorno, come con
+Aggiungi spazio attorno alla pagina; una più piccola nasconde ciò che resta fuori, come Ritaglia
+pagine (<b>Pagine &gt; Rimuovi ritaglio...</b> lo mostra di nuovo).</p>
+<p class="tip">Per dare un'altra dimensione a una pagina nuova, inseriscila con <b>Inserisci pagina
+vuota dopo la corrente</b> (prende le dimensioni della pagina corrente), poi usa Dimensioni pagina
+su di essa. Ctrl+Z annulla un cambio di dimensioni.</p>
 <h3 id="pages-3">Dimensione dell'elenco pagine</h3>
 <p>Trascina il bordo del pannello Pagine per allargarlo o restringerlo. Le miniature crescono e si
 riducono con esso, disegnate nitide nella nuova dimensione: fino a 600 pixel di larghezza, e
@@ -5057,7 +5076,8 @@ che usava continuano a funzionare.</p>
 (linee bianche su nero)</b>, <b>Migliora linee sottili</b>, <b>Mostra spessori di linea</b> e
 <b>Mostra barra della scala</b>.</li>
 <li><b>Formato pagina del nuovo PDF</b>: il formato e l'orientamento (Verticale o Orizzontale)
-usati da File &gt; Nuovo PDF, oppure Chiedi ogni volta.</li>
+usati da File &gt; Nuovo PDF, oppure Chiedi ogni volta. Una dimensione personalizzata si digita
+in File &gt; Nuovo PDF stesso; l'ultima digitata viene offerta anche qui.</li>
 </ul>
 <p><b>Griglia e aggancio</b>, tutto in un unico punto (le stesse impostazioni di Visualizza &gt;
 Impostazioni griglia...; vedi <a href="#snap">Griglia e aggancio</a>):</p>

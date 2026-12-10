@@ -12615,3 +12615,52 @@ msgstr "Tutti i comandi"
 
 msgid "{n} found"
 msgstr "{n} trovati"
+
+msgid "Custom ({w} x {h} in)"
+msgstr "Personalizzato ({w} x {h} in)"
+
+msgid "Custom"
+msgstr "Personalizzato"
+
+msgid "Width"
+msgstr "Larghezza"
+
+msgid "Top left"
+msgstr "In alto a sinistra"
+
+msgid "Top right"
+msgstr "In alto a destra"
+
+msgid "Bottom left"
+msgstr "In basso a sinistra"
+
+msgid "Bottom right"
+msgstr "In basso a destra"
+
+msgid "A page must be at least 2 points on a side."
+msgstr "Una pagina deve misurare almeno 2 punti per lato."
+
+msgid "Page size"
+msgstr "Dimensioni pagina"
+
+msgid "Keep the drawing at"
+msgstr "Mantieni il disegno"
+
+msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again)."
+msgstr "Nulla viene ridimensionato: il disegno, il testo, le immagini e le annotazioni mantengono le loro dimensioni e restano insieme. Una pagina più grande riceve spazio vuoto intorno; una più piccola nasconde ciò che resta fuori (Pagine > Rimuovi ritaglio lo mostra di nuovo)."
+
+msgid "Page size changed (Ctrl+Z undoes it)"
+msgstr "Dimensioni pagina cambiate (Ctrl+Z annulla)"
+
+msgid "Page si&ze..."
+msgstr "Dimen&sioni pagina..."
+
+msgid "Give pages another size, a paper size or your own, with nothing on them scaled"
+msgstr "Dare alle pagine un'altra dimensione, di carta o personalizzata, senza ridimensionare nulla di ciò che contengono"
+
+msgid "File > New PDF uses this size, or asks every time (the size you choose then is the one it suggests next time; a custom size is typed in there)"
+msgstr "File > Nuovo PDF usa queste dimensioni o chiede ogni volta (le dimensioni scelte allora sono quelle suggerite la volta successiva; una dimensione personalizzata si digita lì)"
+
+msgctxt "ribbon"
+msgid "Page size"
+msgstr "Dimensioni"

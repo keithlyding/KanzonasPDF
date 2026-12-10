@@ -39,7 +39,8 @@ opened, the tab shows it as it is now (asking first if the tab has unsaved chang
 <ol>
 <li>Pick <b>File &gt; New PDF...</b>.</li>
 <li>Choose the page size (Letter, Legal, Tabloid, ANSI C to E, ARCH A to E, A4 to A0) and
-portrait or landscape.</li>
+portrait or landscape, or type your own <b>Width</b> and <b>Height</b> (in inches, millimeters or
+points: the size becomes <b>Custom</b>).</li>
 </ol>
 <p>A tab named Untitled 1 opens with one blank page. Add pages with <b>Pages &gt; Insert blank
 page after current</b> or <b>Pages &gt; Insert pages from file...</b> (PDFs and pictures), and
@@ -2967,6 +2968,22 @@ exactly where they are on the page; the new space is white page.</p>
 make one combined plan) shows in every PDF program and prints.</p>
 <p>Ctrl+Z undoes it; <b>Crop pages</b> takes the space off again. A page can be at most 200 inches
 on a side (PDF's limit).</p>
+<h3 id="page-size">Page size...</h3>
+<p class="where">Pages &gt; Page size...; Pages tab &gt; Crop &gt; Page size</p>
+<ol>
+<li>Pick <b>Pages &gt; Page size...</b>.</li>
+<li>Choose a paper size and orientation, or type the <b>Width</b> and <b>Height</b> (in inches,
+millimeters or points). It starts at the current page's size.</li>
+<li>In <b>Keep the drawing at</b>, choose where the drawing stays: <b>Center</b>, a corner or a
+side.</li>
+<li>Pick the pages: the current one, all, or a list such as 1-3, 5.</li>
+</ol>
+<p>Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together.
+A bigger page gets empty space around them, as Add space around page gives; a smaller one hides
+what falls outside it, as Crop pages does (<b>Pages &gt; Remove crop...</b> shows it again).</p>
+<p class="tip">To give a new page another size, insert it with <b>Insert blank page after
+current</b> (it takes the current page's size), then use Page size on it. Ctrl+Z undoes a
+change of size.</p>
 <h3 id="pages-3">Page list size</h3>
 <p>Drag the Pages panel's edge to make it wider or narrower. The thumbnails grow and shrink with
 it, drawn sharp at their new size: up to 600 pixels wide, and as narrow as you like, when the lock
@@ -4623,7 +4640,8 @@ drawing go to the command line off, so the one-letter tool shortcuts they used k
 <li><b>Show comment boxes</b>, <b>Highlight form fields</b>, <b>Night mode (white lines on
 black)</b>, <b>Enhance thin lines</b>, <b>Show line weights</b> and <b>Show scale bar</b>.</li>
 <li><b>New PDF page size</b>: the size and orientation (Portrait or Landscape) File &gt; New PDF
-uses, or Ask every time.</li>
+uses, or Ask every time. A custom size is typed in File &gt; New PDF itself; the last one
+typed is offered here too.</li>
 </ul>
 <p><b>Grid and snapping</b>, all in one place (the same settings as View &gt; Grid settings...;
 see <a href="#snap">Grid and snapping</a>):</p>

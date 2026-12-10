@@ -13270,6 +13270,22 @@ class DocumentView(QScrollArea):
         self.statusMessage.emit(tr("Space added (Ctrl+Z undoes it; Crop pages takes it off "
                                    "again)"))
 
+    def resize_pages(self, pages, size, anchor):
+        """Pages > Page size: pages given size (width, height, points, as shown), nothing on
+        them scaled, the drawing kept at anchor (page_space.resize); one undo step. Raises
+        ValueError (a sentence to show) before changing anything when a page can't take it."""
+        from . import page_space
+        for i in pages:
+            why = page_space.check_size(self.doc[i], size)
+            if why:
+                raise ValueError(why)
+
+        def do():
+            for i in pages:
+                page_space.resize(self.doc[i], size, anchor)
+        self.modify(do, structural=True, changed=list(pages))
+        self.statusMessage.emit(tr("Page size changed (Ctrl+Z undoes it)"))
+
     def remove_crop(self, index, all_pages=False):
         targets = range(self.doc.page_count) if all_pages else [index]
         if not any(self.doc[i].cropbox != self.doc[i].mediabox for i in targets):

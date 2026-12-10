@@ -36,7 +36,8 @@ antes si la pestaña tiene cambios sin guardar).</p>
 <ol>
 <li>Elija <b>Archivo &gt; Nuevo PDF...</b>.</li>
 <li>Elija el tamaño de página (Carta, Legal, Tabloide, ANSI C a E, ARCH A a E, A4 a A0) y la
-orientación vertical u horizontal.</li>
+orientación vertical u horizontal, o escriba su propio <b>Ancho</b> y <b>Alto</b> (en pulgadas,
+milímetros o puntos: el tamaño pasa a <b>Personalizado</b>).</li>
 </ol>
 <p>Se abre una pestaña llamada Sin título 1 con una página en blanco. Agregue páginas con
 <b>Páginas &gt; Insertar página en blanco después de la actual</b> o <b>Páginas &gt; Insertar
@@ -3225,6 +3226,24 @@ blanco.</p>
 formar un solo plano combinado) se ve en cualquier programa de PDF y se imprime.</p>
 <p>Ctrl+Z lo deshace; <b>Recortar páginas</b> vuelve a quitar el espacio. Una página puede medir
 como máximo 200 pulgadas por lado (el límite de PDF).</p>
+<h3 id="page-size">Tamaño de página...</h3>
+<p class="where">Páginas &gt; Tamaño de página...; pestaña Páginas &gt; Recortar &gt;
+Tamaño</p>
+<ol>
+<li>Elija <b>Páginas &gt; Tamaño de página...</b>.</li>
+<li>Elija un tamaño de papel y la orientación, o escriba el <b>Ancho</b> y el <b>Alto</b> (en
+pulgadas, milímetros o puntos). Empieza con el tamaño de la página actual.</li>
+<li>En <b>Mantener el dibujo</b>, elija dónde queda el dibujo: <b>Centro</b>, una esquina o un
+lado.</li>
+<li>Elija las páginas: la actual, todas o una lista como 1-3, 5.</li>
+</ol>
+<p>No se escala nada: el dibujo, el texto, las imágenes y las marcas conservan su tamaño y siguen
+juntos. Una página más grande recibe espacio vacío alrededor, como con Agregar espacio alrededor
+de la página; una más pequeña oculta lo que queda fuera, como Recortar páginas (<b>Páginas &gt;
+Quitar recorte...</b> lo vuelve a mostrar).</p>
+<p class="tip">Para dar otro tamaño a una página nueva, insértela con <b>Insertar página en blanco
+después de la actual</b> (toma el tamaño de la página actual) y luego use Tamaño de página en
+ella. Ctrl+Z deshace un cambio de tamaño.</p>
 <h3 id="pages-3">Tamaño de la lista de páginas</h3>
 <p>Arrastre el borde del panel Páginas para hacerlo más ancho o más estrecho. Las miniaturas
 crecen y se reducen con él, dibujadas nítidas en su nuevo tamaño: hasta 600 píxeles de ancho, y
@@ -5043,7 +5062,8 @@ una letra de las herramientas que usaba.</p>
 (líneas blancas sobre negro)</b>, <b>Mejorar líneas finas</b>, <b>Mostrar grosores de línea</b>
 y <b>Mostrar barra de escala</b>.</li>
 <li><b>Tamaño de página del nuevo PDF</b>: el tamaño y la orientación (Vertical u Horizontal) que
-usa Archivo &gt; Nuevo PDF, o Preguntar cada vez.</li>
+usa Archivo &gt; Nuevo PDF, o Preguntar cada vez. Un tamaño personalizado se escribe en el propio
+Archivo &gt; Nuevo PDF; el último escrito también se ofrece aquí.</li>
 </ul>
 <p><b>Cuadrícula y ajuste</b>, todo en un solo lugar (la misma configuración que Ver &gt;
 Configuración de cuadrícula...; vea <a href="#snap">Cuadrícula y ajuste</a>):</p>

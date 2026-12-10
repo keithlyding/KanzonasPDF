@@ -239,6 +239,17 @@ a decision changes or a piece of work lands. Details of each version are in
   tightly"); the manual and what the window shows are this app's own, and every change to
   the help is checked with the Kanzonas-Site session before it merges (AGENTS.md).
 
+- 1.19.10 (MrWorldAr, #179; the owner, 9 Dec 2026: "I do think we should allow for changing
+  the page size", "Resize should be able to change pages that already exist"): **Pages > Page
+  size...** gives the pages chosen a paper size or a custom width and height, the drawing kept
+  where chosen (Keep the drawing at: center, a corner or a side), with nothing scaled, as the
+  dialog says: a bigger page gets space as Add space around page gives (page_space.add_space),
+  a smaller one is cropped (Remove crop shows the rest again). **File > New PDF** takes a
+  custom width and height (in, mm or pt), remembered and offered in Preferences. Insert blank
+  page stays one click with the current page's size, then Page size changes it (a size
+  question on every Insert blank page would slow the usual case); no Slide 16:9 preset (the
+  owner dropped it on 10 Dec 2026, as slide-making). In the random battery (op_page_size).
+
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
@@ -248,11 +259,6 @@ The owner sets this list; nothing below is promised until it's here.
   - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
     it closes again on a click on the page or Escape.
   - **Zoom to content**: a zoom leaving out the empty margins.
-  - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
-    the page size"): a Custom size in New PDF and Insert blank page (no Slide 16:9 preset: the
-    owner dropped it on 10 Dec 2026, as slide-making), and **resizing pages that already exist** (the owner: "Resize should be able to change
-    pages that already exist"), with a warning that the objects, text and pictures already on
-    the page keep their size (nothing is scaled).
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
     PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
     of the page, not a picture of it).

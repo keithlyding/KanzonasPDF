@@ -73,6 +73,115 @@ def add_space(page, margins):
     return page
 
 
+# where the drawing stays when the page changes size: (fraction of the added or removed width
+# on its left, of the height above it), as the page is shown
+ANCHORS = [
+    ("top_left", (0.0, 0.0)), ("top", (0.5, 0.0)), ("top_right", (1.0, 0.0)),
+    ("left", (0.0, 0.5)), ("center", (0.5, 0.5)), ("right", (1.0, 0.5)),
+    ("bottom_left", (0.0, 1.0)), ("bottom", (0.5, 1.0)), ("bottom_right", (1.0, 1.0)),
+]
+
+
+def _anchor_names():
+    return {"top_left": tr("Top left"), "top": tr("Top", ctx="edge"),
+            "top_right": tr("Top right"), "left": tr("Left"), "center": tr("Center"),
+            "right": tr("Right"), "bottom_left": tr("Bottom left"),
+            "bottom": tr("Bottom", ctx="edge"), "bottom_right": tr("Bottom right")}
+
+
+def check_size(page, size):
+    """A sentence saying why page can't be given this size (points, as shown), or None."""
+    w, h = size
+    if not (w >= 2 and h >= 2):
+        return tr("A page must be at least 2 points on a side.")
+    grow = (max(w - page.rect.width, 0), max(h - page.rect.height, 0))
+    if any(grow):
+        media, _crop = grown(page, (grow[0], grow[1], 0, 0))
+        if media.width > LARGEST or media.height > LARGEST:
+            return tr("A PDF page can be at most 200 inches (5.08 m) on a side.")
+    return None
+
+
+def resize(page, size, anchor=(0.5, 0.5)):
+    """Pages > Page size: the page given size (width, height, points, as shown), nothing on it
+    scaled or moved on the paper: a bigger page gets space around the drawing (add_space), a
+    smaller one shows less of it (the crop box: Remove crop brings it back). anchor: where
+    the drawing stays (ANCHORS). Returns the page as loaded again."""
+    ax, ay = anchor
+    w, h = size
+    dw, dh = w - page.rect.width, h - page.rect.height
+    margins = (max(dw, 0) * ax, max(dh, 0) * ay, max(dw, 0) * (1 - ax), max(dh, 0) * (1 - ay))
+    if any(m > 1e-6 for m in margins):
+        page = add_space(page, margins)
+    if dw < -1e-6 or dh < -1e-6:
+        x0 = -dw * ax if dw < 0 else 0.0
+        y0 = -dh * ay if dh < 0 else 0.0
+        keep = pymupdf.Rect(x0, y0, x0 + min(w, page.rect.width), y0 + min(h, page.rect.height))
+        keep = (keep * page.derotation_matrix).normalize()      # (unrotated page coordinates)
+        cb = page.cropbox
+        box = (keep + (cb.x0, cb.y0, cb.x0, cb.y0)) & page.mediabox
+        doc, number = page.parent, page.number
+        before = annotations.page_origin(page)
+        page.set_cropbox(box)
+        page = doc[number]
+        annotations.sync_page(page)
+        annotations.rebase_page(page, annotations.page_origin(page) - before)
+    return page
+
+
+class PageSizeDialog(QDialog):
+    """Pages > Page size: a paper size or a custom one for the pages chosen, and where the
+    drawing stays on them; nothing is scaled."""
+
+    def __init__(self, parent, view):
+        from .print_production_ui import PagesChoice
+        from .new_pdf import SizeChooser
+        super().__init__(parent)
+        self.view = view
+        self.setWindowTitle(tr("Page size"))
+        r = view.page_rects[view.current_page()]
+        self.chooser = SizeChooser((r.width, r.height))
+        self.anchor = QComboBox()
+        names = _anchor_names()
+        for key, _a in ANCHORS:
+            self.anchor.addItem(names[key], key)
+        self.anchor.setCurrentIndex(self.anchor.findData("center"))
+        self.pages = PagesChoice(view)
+        self.pages.current.setChecked(True)
+        form = QFormLayout()
+        form.addRow(tr("Page size:"), self.chooser)
+        form.addRow(tr("Keep the drawing at"), self.anchor)
+        form.addRow(tr("Pages"), self.pages)
+        note = QLabel(tr("Nothing is scaled: the drawing, text, pictures and markups keep "
+                         "their size and stay together. A bigger page gets empty space around "
+                         "them; a smaller one hides what falls outside it (Pages > Remove crop "
+                         "shows it again)."))
+        note.setWordWrap(True)
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons.accepted.connect(self._ok)
+        buttons.rejected.connect(self.reject)
+        lay = QVBoxLayout(self)
+        lay.addLayout(form)
+        lay.addWidget(note)
+        lay.addWidget(buttons)
+
+    def anchor_point(self):
+        return dict(ANCHORS)[self.anchor.currentData()]
+
+    def _ok(self):
+        from .print_production_ui import _bad_pages
+        pages = self.pages.pages()
+        if not pages:
+            _bad_pages(self, self.view)
+            return
+        try:
+            self.view.resize_pages(pages, self.chooser.size(), self.anchor_point())
+        except ValueError as ex:
+            QMessageBox.warning(self, tr("Page size"), str(ex))
+            return
+        self.accept()
+
+
 # ---- the window ------------------------------------------------------------------------------
 class AddSpaceDialog(QDialog):
     """How much space on each side (as the page is shown), in which unit, on which pages."""
