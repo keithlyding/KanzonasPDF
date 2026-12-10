@@ -4522,6 +4522,11 @@ class MainWindow(QMainWindow):
         else:
             fn = {"word": export.to_word, "excel": export.to_excel,
                   "ppt": export.to_powerpoint, "txt": export.to_text}[eid]
+            if eid == "word":
+                # scanned pages are matched to the installed fonts: the list is made here, on
+                # this thread (a scan of it under way is advanced by a timer on this thread)
+                from . import text_edit
+                text_edit._system_fonts()
             job = lambda: fn(data, path, pages)
         dlg = QProgressDialog(tr("Exporting to {format}...").format(
             format=label.replace('&', '').rstrip('.')), None, 0, 0, self)
@@ -4553,6 +4558,20 @@ class MainWindow(QMainWindow):
         elif eid == "ppt":
             msg += "\n\n" + tr("Each page is a picture on its slide; its text is in the speaker "
                                "notes.")
+        elif eid == "word" and isinstance(result, dict):
+            def _page_list(numbers, most=12):
+                return ", ".join(map(str, numbers[:most])) + (", ..." if len(numbers) > most
+                                                              else "")
+            if result.get("rebuilt"):
+                msg += "\n\n" + tr("Scanned pages ({pages}) were written from their recognized "
+                                   "text, in the fonts matched to the scan. Check the text "
+                                   "against the scan: recognition can misread letters.").format(
+                    pages=_page_list(result["rebuilt"]))
+            if result.get("unread"):
+                msg += "\n\n" + tr("Scanned pages without recognized text ({pages}) are "
+                                   "pictures in the document. Run Tools > Recognize text (OCR)... "
+                                   "on them first to get their text.").format(
+                    pages=_page_list(result["unread"]))
         QMessageBox.information(self, tr("Export"), msg)
 
     # ---- measurement ---------------------------------------------------------------
