@@ -10,7 +10,8 @@ went through the list on 9 Dec 2026: Arabic and Persian in Edit text (with the c
 couldn't be edited), the laser trail and disappearing pen, a custom ribbon tab, auto-hide
 ribbon, zoom to content, reading modes, icons from symbol fonts and auto-numbered captions
 moved to docs/ROADMAP.md, and on a second pass the same day pages of any size, the PDF as a
-drawing, the floating toolbar in Full screen and the Select/Edit objects hint. Not to be done
+drawing, the floating toolbar in Full screen, the Select/Edit objects hint and area
+highlight. Not to be done
 (the owner, 9 Dec 2026): LaTeX math ("I don't want to do math. I think that's getting outside
 the bounds") and editing a letter's outline (it strays toward Inkscape or Illustrator). Still
 here, with where they stand:
@@ -19,12 +20,10 @@ here, with where they stand:
    new pages from a template, and "better links between pages and areas" (not clear what
    beyond the Links tool: ask him). The owner is open to it without straying from what the app
    does well. Xournal++-style layers (a page style layer and a content layer) are the template
-   part of this: a master slide. Links: the owner is asking him what he means (9 Dec 2026).
-2. **Area highlight:** a rectangle with no border and a see-through fill (its Fill opacity)
-   does most of it; Foxit's blends like a marker (multiply), so black text stays black. A
-   preset would be small.
-3. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
-    and the translations.
+   part of this: a master slide. Links: asked him what he means (9 Dec 2026, on #179).
+2. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
+    and the translations. MrWorldAr (#179, 9 Dec 2026): "its good but its not much usefull (at
+    least for me)": what he asked for was right-to-left text in Edit text (done in 1.19).
 
 Already in the app: Crop pages, Full screen, the laser pointer in presentation mode (L), SVG
 through the Image tool, Fill opacity. Fixed: the Pen staying picked (1.18.2); Arabic in headers,

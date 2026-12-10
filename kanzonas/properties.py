@@ -27,8 +27,8 @@ DASH_NAMES = {"solid": tr("solid"), "dash": tr("dashed"), "dot": tr("dotted"),
 MARKUP_NAMES = {"highlight": tr("Highlight"), "underline": tr("Underline"),
                 "strikeout": tr("Strikeout"), "squiggly": tr("Squiggly")}
 
-BORDERLESS = ("textbox", "callout", "rect", "ellipse", "circle", "mask", "polygon", "m_area",
-              "m_perimeter", "m_volume", "d_rect", "d_ellipse", "d_circle", "d_polygon",
+BORDERLESS = ("textbox", "callout", "rect", "ellipse", "circle", "mask", "areahighlight",
+              "polygon", "m_area", "m_perimeter", "m_volume", "d_rect", "d_ellipse", "d_circle", "d_polygon",
               "d_cloud")
 
 
@@ -516,6 +516,8 @@ class PropertiesPanel(QWidget):
             self._loading = False
             return
         name = A.LABELS.get(kind, kind)
+        if kind == "rect" and (props or {}).get("blend") == "multiply":
+            name = A.LABELS["areahighlight"]        # (a rectangle the Area highlight tool drew)
         self.show_tag("page" if kind in PAGE_TOOLS else "markup")
         self.title.setText(tr("Selected: {name}").format(name=name) if selected else
                            tr("{name}: default style").format(name=name))

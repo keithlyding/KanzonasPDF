@@ -22,9 +22,9 @@ from . import render_layers as RL
 from .i18n import tr
 
 TEXT_TOOLS = {"select", "highlight", "underline", "strikeout", "comment", "redact"}
-SHAPE_TOOLS = {"textbox", "rect", "ellipse", "circle", "mask", "line", "arrow", "eraser", "cloud",
-               "callout", "m_length", "m_calibrate", "m_radius", "image", "placeholder",
-               "erasecontent", "capture", "crop", "link", "legend", "findsimilar"}
+SHAPE_TOOLS = {"textbox", "rect", "ellipse", "circle", "mask", "areahighlight", "line", "arrow",
+               "eraser", "cloud", "callout", "m_length", "m_calibrate", "m_radius", "image",
+               "placeholder", "erasecontent", "capture", "crop", "link", "legend", "findsimilar"}
 POLY_TOOLS = {"polygon", "polyline", "m_poly", "m_area", "m_angle", "m_perimeter", "m_volume",
               "arc", "curve", "m_dim", "space", "m_cutout"}
 # three clicks: Arc = start, a point it passes through, end; Curve = start, end, the bend
@@ -36,11 +36,10 @@ THREE_CLICKS = {"m_angle", "arc", "curve", "m_dim"}
 # moving / resizing / restyling (like the Select tool) instead of starting a new one.
 # (not the Pen: handwriting crosses its own strokes, and a stroke started on an earlier one
 # moved that one instead of drawing; MrWorldAr, issue #179. Select picks a stroke up.)
-EDIT_IN_PLACE = {"rect", "ellipse", "circle", "mask", "cloud", "line", "arrow", "polygon",
-                 "polyline", "arc", "curve", "textbox", "callout", "note", "stamp",
-                 "m_length", "m_poly", "m_area", "m_count", "m_angle", "m_radius",
-                 "m_perimeter", "m_volume", "m_dim", "image", "attach", "placeholder",
-                 "legend", "space", "dot"}
+EDIT_IN_PLACE = {"rect", "ellipse", "circle", "mask", "areahighlight", "cloud", "line", "arrow",
+                 "polygon", "polyline", "arc", "curve", "textbox", "callout", "note", "stamp",
+                 "m_length", "m_poly", "m_area", "m_count", "m_angle", "m_radius", "m_perimeter",
+                 "m_volume", "m_dim", "image", "attach", "placeholder", "legend", "space", "dot"}
 MEASURE_TOOLS = {"m_length", "m_calibrate", "m_poly", "m_area", "m_angle", "m_radius",
                  "m_perimeter", "m_volume", "m_dim"}
 FORM_TOOLS = {"f_text", "f_check", "f_radio", "f_combo", "f_sign", "f_initials"}
@@ -67,7 +66,7 @@ ROT_GAP = 26        # rotation handle distance above the selection, px
 # box is drawn around a symbol as seen, not snapped)
 SNAP_TOOLS = (SHAPE_TOOLS - {"eraser", "erasecontent", "capture", "link", "findsimilar"}) | POLY_TOOLS | {"stamp", "note", "m_count", "attach", "dot"}
 STRAIGHT_TOOLS = {"line", "arrow", "m_length", "m_calibrate", "m_radius", "callout"}   # Shift = 45° steps
-SQUARE_TOOLS = {"rect", "ellipse", "cloud", "mask"}                       # Shift = square / circle
+SQUARE_TOOLS = {"rect", "ellipse", "cloud", "mask", "areahighlight"}     # Shift = square / circle
 
 
 def box_handles(r, h=HANDLE):
@@ -1231,7 +1230,7 @@ class PageWidget(QWidget):
             a, b = shape
             if tool == "eraser":
                 pen = QPen(QColor(220, 0, 0), 1.5, Qt.DashLine)
-            elif tool == "mask" and not self.view.tool_props(tool).get("stroke"):
+            elif tool in ("mask", "areahighlight") and not self.view.tool_props(tool).get("stroke"):
                 pen = QPen(QColor(0, 120, 215), 1, Qt.DashLine)
             else:
                 pen = QPen(self.view.tool_color(tool),
@@ -1261,6 +1260,13 @@ class PageWidget(QWidget):
                 p.setBrush(QColor(fill) if fill else Qt.NoBrush)
                 p.drawRect(QRectF(a, b).normalized())
                 p.setBrush(Qt.NoBrush)
+            elif tool == "areahighlight":
+                # (multiplied with the page as the markup will be: the text stays readable)
+                fill = self.view.tool_props(tool).get("fill") or "#ffdc00"
+                p.save()
+                p.setCompositionMode(QPainter.CompositionMode_Multiply)
+                p.fillRect(QRectF(a, b).normalized(), QColor(fill))
+                p.restore()
             else:
                 p.drawRect(QRectF(a, b).normalized())
 
