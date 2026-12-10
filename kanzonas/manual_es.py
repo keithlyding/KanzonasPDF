@@ -11,224 +11,264 @@ MANUAL = """
 <h1>Manual del usuario de KanzonasPDF</h1>
 <p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter (o F3) va al siguiente y Shift+Enter (Shift+F3) al anterior. Las flechas de arriba, o Alt+Izquierda y Alt+Derecha, vuelven atrás y adelante por los lugares que ha abierto. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+menos, Ctrl+más) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
 
-<h2 id="audit-fixes">Protección del documento y edición segura</h2>
-<p>Aplicar censuras quita cualquier trazado vectorial que toque una marca, incluso la parte de ese
-trazado que queda fuera del cuadro. Al aplicarlas también se eliminan los metadatos, los archivos
-adjuntos, el texto oculto y los scripts, a menos que desactive esa opción. Revise el resultado antes de compartirlo. Buscar y censurar
-reemplaza el texto por [redacted] en las notas y los comentarios (se vuelven a escribir, de modo que no queda ninguna copia del
-texto en su apariencia ni en sus datos privados) y quita por completo los sellos, las imágenes y
-los archivos adjuntos que lo contienen, incluidos los datos privados y las apariencias de los sellos.</p>
-<p>Al guardar cambios en un PDF que ya está protegido, se conserva su propia protección exactamente como estaba: la
-misma contraseña de apertura, la misma contraseña de permisos y los mismos permisos, sin que se necesite ninguna contraseña. Así, un formulario
-bloqueado con una contraseña de permisos que usted no conoce se puede rellenar y guardar igualmente, y sigue
-bloqueado. (Solo en el caso poco frecuente de que la protección no se pueda conservar, KanzonasPDF le pide
-las contraseñas originales; si la solicitud falla o se cancela, el archivo existente queda intacto).
-Buscar y censurar solo examina el texto de las marcas que las personas ven (comentarios, etiquetas de sellos,
-nombres y fechas), no sus colores ni sus formas, de modo que censurar una palabra como "fill" no
-elimina marcas que no tienen relación con ella. Los documentos protegidos recientemente se excluyen de las copias de seguridad automáticas,
-y una copia de recuperación existente se elimina cuando se agrega la protección. Cada copia de recuperación tiene
-su propia identidad única, incluso en el caso de archivos con el mismo nombre.</p>
-<p><b>Imprimir</b> (menú Archivo, barra de herramientas, Ctrl+P) abre la ventana de impresión de KanzonasPDF con una vista previa
-de cada hoja tal como se imprimirá: elija la impresora y las copias, qué páginas (Todas, Página actual
-o una lista como 1-3, 5), la orientación (Automática gira cada hoja para ajustarla a su página), el tamaño
-(Ajustar al papel, o Tamaño real, que solo reduce las páginas demasiado grandes), si se imprimen las marcas
-y los campos de formulario, <b>Líneas finas oscuras</b> (activado salvo que lo desactive: cada línea se imprime con al
-menos 0,15 pt de grosor y sólida, para que las líneas finas de los planos no salgan tenues ni cortadas; desactivado,
-las líneas se imprimen exactamente tan finas como son), las <b>Marcas de corte</b> (vea Producción de impresión) y
-<b>Marcas fuera de las páginas</b> (solo se ofrece cuando una página tiene marcas junto a ella, en el gris):
-<b>Dejarlas fuera</b> (solo se imprime la página, como en cualquier programa de PDF), <b>En la misma hoja</b> (la hoja
-abarca la página y lo que está junto a ella, así que la página se imprime más pequeña) o <b>En una hoja extra después de
-la página</b> (la página se imprime a su tamaño, así que un plano conserva su escala, y la hoja siguiente la muestra
-tenue con lo que está junto a ella en su lugar). <b>Papel</b> muestra los tamaños de papel de la impresora (sin impresora, los tamaños de oficina y los de planos ANSI y Arquitectura); <b>Configurar página…</b> define los márgenes. Cada documento recuerda con qué se imprimió la última vez (impresora, papel, copias, páginas y lo demás) y abre la ventana Imprimir con ello. Use las flechas
-debajo de la vista previa para ver cada hoja. Las páginas se imprimen con la resolución de la impresora, hasta 600 ppp,
-y se procesan por franjas, de modo que incluso los planos grandes se imprimen nítidos sin usar mucha memoria.
-Las marcas y los campos de formulario siguen su propia opción de impresión, como en Acrobat: una hecha para verse
-solo en pantalla no se imprime, y una hecha para imprimirse sin verse en pantalla sí. Mientras imprime, una
-pequeña ventana indica en qué página va; <b>Cancelar</b> allí detiene el trabajo.</p>
-<p>Copiar, extraer y exportar requieren el permiso de copia, y también Combinar archivos e
-Insertar páginas desde archivo para cada PDF del que toman páginas: un PDF que no permite copiar se
-rechaza, a menos que escriba su contraseña de permisos (de propietario) cuando se le pida. Imprimir requiere el permiso de
-impresión y usa como máximo 150 ppp cuando la impresión de alta calidad está prohibida. Rellenar formularios
-y agregar marcas respetan sus permisos por separado: firmar un campo de formulario o ponerle la fecha solo necesita
-<b>Rellenar campos de formulario y firmar</b>, mientras que colocar una firma o la fecha en cualquier otro lugar
-de la página modifica la página. Un formulario que solo tiene campos de firma vacíos no está firmado, así que se abre
-para rellenarlo aunque esté protegido. Acoplar las páginas seleccionadas conserva las
-etiquetas de página, los vínculos salientes (y lo que une un vínculo a su subrayado y a sus palabras) y la
-calibración del dibujo. Acoplar deja como marcas las marcas de censura que aún no se han aplicado. La exportación a Excel escribe el texto del PDF como texto
-literal en las celdas, incluido el texto que comienza con un signo igual. El OCR desactiva la telemetría de ONNX Runtime
-antes de crear las sesiones de reconocimiento.</p>
 <h2 id="start">Primeros pasos</h2>
+<p class="intro">Abra, cree y guarde archivos PDF, y oriéntese en la ventana: la cinta arriba,
+los paneles a los lados y la barra de abajo.</p>
 <h3 id="start-0">Abrir un PDF</h3>
-<p>Archivo &gt; Abrir (Ctrl+O), arrastre un archivo a la ventana o elija uno en
-Archivo &gt; Abrir recientes. Cada archivo se abre en su propia pestaña, en la página y con el zoom con que lo dejó (la
-pestaña de delante tiene una línea azul arriba; los nombres de las demás se ven un poco más tenues). La flecha del
-extremo derecho de las pestañas muestra la lista de todos los documentos abiertos: elija uno para verlo, por muchos que haya. Si
-KanzonasPDF ya está abierto, un PDF que se abre desde el Explorador, un correo electrónico o un navegador se abre en una nueva pestaña
-en él, y la ventana pasa al frente (se restaura si estaba minimizada). Abrir un archivo que
-ya está abierto cambia a su pestaña; si el archivo cambió en el disco desde que se abrió, la pestaña
-lo muestra tal como está ahora (y pregunta antes si la pestaña tiene cambios sin guardar).</p>
+<p class="shortcut">Ctrl+O</p>
+<p class="where">Archivo &gt; Abrir...; Archivo &gt; Abrir recientes</p>
+<ol>
+<li>Elija <b>Archivo &gt; Abrir...</b>, o arrastre un archivo a la ventana.</li>
+<li>Elija el PDF.</li>
+</ol>
+<p>Cada archivo se abre en su propia pestaña, en la página y con el zoom con que lo dejó. La
+pestaña de delante tiene una línea azul arriba; los nombres de las demás se ven un poco más
+tenues. La flecha del extremo derecho de las pestañas muestra la lista de todos los documentos
+abiertos: elija uno para verlo, por muchos que haya.</p>
+<p>Si KanzonasPDF ya está abierto, un PDF que se abre desde el Explorador, un correo electrónico o
+un navegador se abre en una nueva pestaña en él, y la ventana pasa al frente (se restaura si
+estaba minimizada). Abrir un archivo que ya está abierto cambia a su pestaña; si el archivo
+cambió en el disco desde que se abrió, la pestaña lo muestra tal como está ahora (y pregunta
+antes si la pestaña tiene cambios sin guardar).</p>
 <h3 id="start-1">Crear un PDF nuevo</h3>
-<p>Archivo &gt; <b>Nuevo PDF...</b> (Ctrl+N, o pestaña Páginas &gt; Nuevo PDF)
-pide el tamaño de página (Carta, Legal, Tabloide, ANSI C a E, ARCH A a E, A4 a A0) y
-la orientación vertical u horizontal, y luego abre una pestaña llamada Sin título 1 con una página en blanco. Agregue páginas con
-Insertar página en blanco después de la actual o Insertar páginas desde archivo (archivos PDF e imágenes), y dibuje, escriba o
-firme en él como en cualquier PDF. No se guarda en ningún lugar hasta que usted lo guarda: Guardar (Ctrl+S) pregunta dónde,
-como Guardar como, y al cerrarlo después de hacer cambios se le pregunta si desea guardarlo. Marque <b>No volver a
-preguntar</b> para usar siempre el tamaño que eligió; cámbielo, o vuelva a hacer que se le pregunte, en
-Preferencias &gt; Páginas y visualización &gt; Tamaño de página del nuevo PDF. Sin ningún documento abierto, Insertar página
-en blanco crea un PDF nuevo de la misma manera, e Insertar páginas desde archivo crea un PDF nuevo, sin guardar, a partir de
-los archivos que elija. Cuando los archivos incluyen imágenes, Insertar páginas desde archivo ofrece <b>Hacer las imágenes
-buscables (reconocer texto, OCR)</b>, como Crear PDF desde imágenes (la misma opción, recordada): las páginas hechas a partir
-de imágenes reconocen su texto una vez insertadas.</p>
+<p class="shortcut">Ctrl+N</p>
+<p class="where">Archivo &gt; Nuevo PDF...; pestaña Páginas</p>
+<ol>
+<li>Elija <b>Archivo &gt; Nuevo PDF...</b>.</li>
+<li>Elija el tamaño de página (Carta, Legal, Tabloide, ANSI C a E, ARCH A a E, A4 a A0) y la
+orientación vertical u horizontal.</li>
+</ol>
+<p>Se abre una pestaña llamada Sin título 1 con una página en blanco. Agregue páginas con
+<b>Páginas &gt; Insertar página en blanco después de la actual</b> o <b>Páginas &gt; Insertar
+páginas desde archivo...</b> (archivos PDF e imágenes), y dibuje, escriba o firme en él como en
+cualquier PDF. No se guarda en ningún lugar hasta que usted lo guarda: Guardar pregunta dónde,
+como Guardar como, y al cerrarlo después de hacer cambios se le pregunta si desea guardarlo.</p>
+<p class="tip">Marque <b>No volver a preguntar</b> para usar siempre el tamaño que eligió.
+Cámbielo, o vuelva a hacer que se le pregunte, en Preferencias &gt; Páginas y visualización &gt;
+Tamaño de página del nuevo PDF.</p>
+<p>Sin ningún documento abierto, Insertar página en blanco crea un PDF nuevo de la misma manera,
+e Insertar páginas desde archivo crea un PDF nuevo, sin guardar, a partir de los archivos que
+elija. Cuando los archivos incluyen imágenes, Insertar páginas desde archivo ofrece <b>Hacer las
+imágenes buscables (reconocer texto, OCR)</b>, como Crear PDF desde imágenes (la misma opción,
+recordada): las páginas hechas a partir de imágenes reconocen su texto una vez insertadas.</p>
 <h3 id="start-2">Guardar</h3>
-<p>Ctrl+S (atenuado mientras no hay nada que guardar: ningún cambio desde la última vez que se guardó). <b>Guardar como:</b> Ctrl+Shift+S. (Para una copia de archivo, vea
-Guardar como PDF/A en Herramientas de documento.) Un archivo abierto en una pestaña nunca se
-sobrescribe: Guardar como, Guardar como PDF/A, Extraer páginas, Combinar archivos, las copias que
-guardan Comprimir, Sello de tiempo y la firma digital, y un archivo adjunto guardado avisan de que
-el archivo está abierto y no escriben nada. Cierre antes su pestaña o guarde con otro nombre.
-(Guardar como con el nombre del propio documento simplemente lo guarda.) Deshacer es Ctrl+Z; rehacer es Ctrl+Y o Ctrl+Shift+Z. Lo que
-estaba seleccionado sigue seleccionado al deshacer o rehacer (salvo que el paso lo quite).
-Se conservan hasta 100 pasos. Cada paso guarda solo lo que cambió la edición, así que deshacer y rehacer son rápidos
-y los 100 pasos caben incluso en PDF muy grandes; el historial sigue sin superar un límite de memoria
-(256 MB por documento, 512 MB para todos los documentos abiertos juntos; los pasos más antiguos se descartan primero).
-Si Deshacer se pone gris antes de volver al punto de partida, los pasos anteriores quedan fuera de
-los 100 que se conservan (o del límite de memoria) y no se pueden deshacer; el archivo tal como se
-abrió sigue en el disco hasta que lo guarde encima.</p>
-<h3 id="start-3">Paneles</h3>
-<p>Páginas (F4), Marcadores (F9), Capas, Objetos y Conjuntos empiezan a la izquierda,
-Propiedades (F6) y la Caja de herramientas (F8) a la derecha, la Lista de marcas (F7) abajo; la
-Vista dividida es F10. Ver &gt; <b>Panel de capas</b>, <b>Panel de objetos</b> y <b>Panel de conjuntos</b>
-abren y cierran los otros tres (Ver &gt; Métodos abreviados de teclado puede darles teclas).
-Cada tecla, comando de menú e icono de la franja de paneles abre su panel, o lo cierra cuando está a la vista.
-<b>Varios paneles a la vez:</b> los paneles abiertos del mismo lado se apilan uno encima de otro;
-arrastre el asa entre dos de ellos para dar más altura a uno, y el asa entre los paneles y la
-página para ensanchar ese lado. Arrastre un panel por su título al otro lado o a otro lugar del
-suyo (encima o debajo de los paneles que hay allí), o sobre otro panel para que los dos sean
-pestañas de un mismo panel. O haga clic con el botón derecho en su título &gt; <b>Mover al lado
-izquierdo</b> / <b>Mover al lado derecho</b>; el resto de ese menú enumera los paneles y las barras
-de herramientas que se pueden mostrar u ocultar. Los paneles que tenía abiertos al cerrar
-KanzonasPDF (sus lados, sus tamaños y cuál está delante donde los paneles son pestañas) vuelven la
-próxima vez que se inicia; una ventana a la que se saca una pestaña empieza con los paneles de la
-ventana de la que viene. La Vista dividida siempre se inicia cerrada.</p>
-<h3 id="start-4">Un documento en su propia ventana</h3>
-<p class="where">para un segundo monitor</p>
-<p>Arrastre su pestaña hacia arriba o hacia abajo fuera
-de la barra de pestañas y suéltela, o haga clic con el botón derecho en la pestaña &gt; <b>Mover a una nueva ventana</b>, o Ver &gt;
-<b>Mover pestaña a una nueva ventana</b> (Ctrl+Shift+N). El documento no se vuelve a abrir: los cambios sin guardar
-y el historial de deshacer se trasladan con él. Suelte una pestaña sobre las pestañas de otra ventana de KanzonasPDF (o haga clic con el botón derecho
-en ella &gt; <b>Mover a la ventana</b>) para moverla allí. Cada ventana tiene sus propios paneles, herramientas y
-cuadro Buscar, con la misma configuración. Cerrar la última pestaña de una ventana separada cierra esa
-ventana; cerrar la ventana principal (la primera) las cierra todas, y volver a abrir los últimos
-archivos al iniciar trae de vuelta los documentos de todas las ventanas, en la ventana principal. Cerrar una
-ventana separada con varios documentos pregunta solo por los documentos de esa ventana. Las opciones de vista
-(cuadrícula, ajuste, cuadros de comentario, resaltar campos de formulario, mostrar marcas, revisar ortografía,
-tema, modo del mouse) son las mismas en todas las ventanas: al cambiar una, el menú de cada ventana la sigue.</p>
+<p class="shortcut">Ctrl+S</p>
+<p class="where">Archivo &gt; Guardar; Archivo &gt; Guardar como...</p>
+<p><b>Guardar como...</b> (Ctrl+Shift+S) guarda con otro nombre o en otra carpeta. Guardar está atenuado mientras no hay nada que guardar (ningún cambio desde la última vez que
+se guardó). Para una copia de archivo, vea <b>Guardar como PDF/A</b> en
+<a href="#document">Herramientas de documento</a>.</p>
+<p>Un archivo abierto en una pestaña nunca se sobrescribe: Guardar como, Guardar como PDF/A,
+Extraer páginas, Combinar archivos, las copias que guardan Comprimir, Sello de tiempo y la firma
+digital, y un archivo adjunto guardado avisan de que el archivo está abierto y no escriben nada.
+Cierre antes su pestaña o guarde con otro nombre. (Guardar como con el nombre del propio
+documento simplemente lo guarda.)</p>
+<h3 id="start-undo">Deshacer y rehacer</h3>
+<p class="shortcut">Ctrl+Z</p>
+<p class="where">Editar &gt; Deshacer; Editar &gt; Rehacer; las flechas a la izquierda de las
+pestañas de la cinta</p>
+<p><b>Rehacer</b> es Ctrl+Y o Ctrl+Shift+Z. Lo que estaba seleccionado sigue seleccionado al deshacer o rehacer (salvo que el paso lo
+quite). Se conservan hasta 100 pasos. Cada paso guarda solo lo que cambió la edición, así que
+deshacer y rehacer son rápidos y los 100 pasos caben incluso en PDF muy grandes. El historial
+sigue sin superar un límite de memoria (256 MB por documento, 512 MB para todos los documentos
+abiertos juntos; los pasos más antiguos se descartan primero).</p>
+<p class="tip">Si Deshacer se pone gris antes de volver al punto de partida, los pasos anteriores
+quedan fuera de los 100 que se conservan (o del límite de memoria) y no se pueden deshacer. El
+archivo tal como se abrió sigue en el disco hasta que lo guarde encima.</p>
 <h3 id="start-5">Cerrar KanzonasPDF</h3>
-<p>Con un documento abierto, se le pide que lo guarde si tiene
-cambios sin guardar. Con varios documentos abiertos se le hace una sola pregunta: enumera los que tienen
-cambios sin guardar y ofrece <b>Guardar todo</b>, <b>No guardar</b> o <b>Cancelar</b> (Cancelar mantiene
-todo abierto); cuando ninguno tiene cambios sin guardar, pregunta "¿Cerrarlos todos y salir?" (desactive esa pregunta
-en Preferencias &gt; Inicio y apertura &gt; <b>Preguntar antes de cerrar KanzonasPDF con varios documentos
-abiertos</b>). Cerrar una pestaña solo pregunta por ese documento.</p>
+<p class="shortcut">Alt+F4</p>
+<p class="where">Archivo &gt; Salir</p>
+<p>Con un documento abierto, se le pide que lo guarde si tiene cambios sin guardar. Con varios
+documentos abiertos se le hace una sola pregunta: enumera los que tienen cambios sin guardar y
+ofrece <b>Guardar todo</b>, <b>No guardar</b> o <b>Cancelar</b> (Cancelar mantiene todo
+abierto). Cuando ninguno tiene cambios sin guardar, pregunta "¿Cerrarlos todos y salir?";
+desactive esa pregunta en Preferencias &gt; Inicio y apertura &gt; <b>Preguntar antes de cerrar
+KanzonasPDF con varios documentos abiertos</b>. Cerrar una pestaña (<b>Archivo &gt; Cerrar
+pestaña</b>, Ctrl+W) solo pregunta por ese documento.</p>
 <h3 id="start-6">Cinta</h3>
-<p>Los comandos se agrupan en pestañas: Inicio, Marcas, Medir, Organizar, Revisar,
-Proteger, Formularios, Páginas, Imprimir y Ver. La pestaña <b>Marcas</b> solo tiene marcas: comentarios, notas, cuadros
-de texto, llamadas, sellos, leyendas, formas e iconos de archivos adjuntos. Las marcas siguen siendo editables en cualquier visor
-de PDF (Adobe Reader, navegadores) hasta que las acopla. Todo lo demás que agregue (imágenes,
-texto escrito con Editar texto, firmas, iniciales, fechas) se escribe en la propia página, de modo que en un visor
-se ve y se comporta como acoplado; Editar texto y Editar objetos (pestaña Inicio) siguen pudiendo cambiarlo aquí, como
-pueden hacerlo Acrobat y PDF-XChange. Abrir, guardar, imprimir, deshacer, rehacer, Atrás y Adelante están a la izquierda de las pestañas, y el
-cuadro Buscar (con su número de coincidencias y sus flechas arriba / abajo) está a su derecha. La barra inferior (barra de estado, abajo a la derecha) tiene la navegación de páginas (primera,
-anterior, número de página, siguiente, última página), Ajustar página, Ajustar al ancho, Tamaño real, un control deslizante de zoom y el
-cuadro de zoom con alejar / acercar, como PDF-XChange Editor, el tamaño de la página y dónde está el puntero en ella
-("8.50 &times; 11.00 in&nbsp;&nbsp;(1.25, 3.40)": desde la esquina superior izquierda de la página tal como se ve, en las
-unidades de las reglas), <b>Reutilizar</b>, y la escala del dibujo de la página actual (en rojo cuando no
-tiene ninguna; haga clic en ella para establecerla). <b>Reutilizar</b> activado (lo predeterminado): después de dibujar
-una marca, su herramienta queda elegida para la siguiente; desactivado: se vuelve a la herramienta del modo del mouse
-(Seleccionar, Mano o Editar objetos), como el botón Reuse de Bluebeam. En ambos casos lo que dibujó queda seleccionado,
-así que Propiedades lo cambia. Un mensaje de la barra inferior demasiado largo para el espacio a la
-izquierda de los controles de página termina en «...»; pase el mouse sobre él para leerlo entero. La cinta es compacta: dos filas de
-botones, y cada pestaña cabe en una pantalla de 1366 píxeles de ancho, en inglés, español e italiano. Los comandos que se usan
-menos comparten un botón con una flecha al lado: haga clic en el botón para el comando que muestra, o en la flecha para
-los demás (el botón muestra luego el último usado). En la pestaña Inicio, la flecha de Resaltado tiene Resaltado de
-área, Subrayado y Tachado, la de Comentario tiene Nota, la de Cuadro de texto tiene Llamada, y la de Firmar tiene
-Iniciales; en la pestaña Marcas, la de Resaltado tiene Resaltado de área, la de Comentario tiene Nota y la de Llamada
-tiene Cuadro de texto; en la pestaña Páginas, la de Encabezado y pie tiene Marca de agua y Fondo, y la
-de Extraer tiene Reemplazar. Otros están en la lista de la flecha estrecha al final de un grupo: Configuración de
-cuadrícula junto a los interruptores de ajuste, Subir y Bajar en el grupo Ordenar de la pestaña Páginas, Archivos
-adjuntos y Referencias a planos en su grupo Documento, Contraer y Nombres de grupo en el grupo Cinta de la
-pestaña Ver, Alinear en el grupo Modificar de la pestaña CAD. En la pestaña Inicio, Alejar y Acercar son iconos debajo
-de Tamaño real. Si la ventana es demasiado estrecha para una pestaña, desplácela lateralmente con la rueda del mouse o
-con la barra delgada que hay debajo. Ver &gt; <b>Mostrar nombres de grupo en la cinta</b> agrega un nombre debajo de cada grupo de
-botones (la cinta queda un poco más alta, como en Microsoft Office). Ver &gt; <b>Mostrar barra de menús</b> (Ctrl+Shift+M)
-oculta o muestra la barra de menús Archivo, Editar, Ver...; cuando está oculta, el botón &#9776; a la derecha
-de las pestañas de la cinta tiene todos los menús, y todos los métodos abreviados de teclado siguen funcionando. <b>Contraer cinta</b>
-(Ctrl+F1, o doble clic en una pestaña) muestra solo los nombres de las pestañas; haga clic en una pestaña para abrirla de nuevo. Desmarque
-Ver &gt; <b>Cinta (en lugar de barras de herramientas)</b> para usar las barras de herramientas compactas clásicas (el zoom, el número de página
-y Buscar vuelven entonces a la barra de herramientas superior). Los menús siempre tienen todos los comandos. El menú <b>Herramientas</b> tiene todas las herramientas: primero Seleccionar, Mano, Editar texto y Editar objetos, y las demás en submenús por tipo: Marcas, Formas, Medir, Firmar, Campos de formulario, Herramientas de página y Dibujo.</p>
+<p>Los comandos se agrupan en pestañas: Inicio, Marcas, Dibujo, Medir, Organizar, Revisar,
+Proteger, Formularios, Páginas, Imprimir, Ver, Lectura y CAD. Abrir, guardar, imprimir, deshacer,
+rehacer, Atrás y Adelante están a la izquierda de las pestañas, y el cuadro Buscar (con su número
+de coincidencias y sus flechas arriba y abajo) está a su derecha.</p>
+<p align="center"><img src="kz:ribbon/Home/Tools"><br><span class="cap">El grupo Herramientas de
+la pestaña Inicio</span></p>
+<p>La pestaña <b>Marcas</b> solo tiene marcas: comentarios, notas, cuadros de texto, llamadas,
+sellos, leyendas, formas e iconos de archivos adjuntos. Las marcas siguen siendo editables en
+cualquier visor de PDF (Adobe Reader, navegadores) hasta que las acopla. Todo lo demás que agregue
+(imágenes, texto escrito con Editar texto, firmas, iniciales, fechas) se escribe en la propia
+página, de modo que en un visor se ve y se comporta como acoplado; Editar texto y Editar objetos
+(pestaña Inicio) siguen pudiendo cambiarlo aquí, como pueden hacerlo Acrobat y PDF-XChange.</p>
+<p>La cinta es compacta: dos filas de botones, y cada pestaña cabe en una pantalla de 1366
+píxeles de ancho, en inglés, español e italiano. Los comandos que se usan menos comparten un
+botón con una flecha al lado: haga clic en el botón para el comando que muestra, o en la flecha
+para los demás (el botón muestra luego el último usado).</p>
+<ul>
+<li>Pestaña Inicio: la flecha de Resaltado tiene Resaltado de área, Subrayado y Tachado; la de
+Comentario tiene Nota; la de Cuadro de texto tiene Llamada; la de Firmar tiene Iniciales. Alejar
+y Acercar son iconos debajo de Tamaño real.</li>
+<li>Pestaña Marcas: la flecha de Resaltado tiene Resaltado de área; la de Comentario tiene Nota;
+la de Llamada tiene Cuadro de texto.</li>
+<li>Pestaña Páginas: la flecha de Encabezado y pie tiene Marca de agua y Fondo; la de Extraer
+tiene Reemplazar.</li>
+</ul>
+<p>Otros están en la lista de la flecha estrecha al final de un grupo: Configuración de
+cuadrícula junto a los interruptores de ajuste, Subir y Bajar en el grupo Ordenar de la pestaña
+Páginas, Archivos adjuntos y Referencias a planos en su grupo Documento, Contraer y Nombres de
+grupo en el grupo Cinta de la pestaña Ver, Alinear en el grupo Modificar de la pestaña CAD. Si la
+ventana es demasiado estrecha para una pestaña, desplácela lateralmente con la rueda del mouse o
+con la barra delgada que hay debajo.</p>
+<p><b>Cambiar la cinta</b> (menú Ver):</p>
+<ul>
+<li><b>Ver &gt; Mostrar nombres de grupo en la cinta</b> agrega un nombre debajo de cada grupo de
+botones (la cinta queda un poco más alta, como en Microsoft Office).</li>
+<li><b>Ver &gt; Mostrar barra de menús</b> (Ctrl+Shift+M) oculta o muestra la barra de menús
+Archivo, Editar, Ver... Cuando está oculta, el botón &#9776; a la derecha de las pestañas de la
+cinta tiene todos los menús, y todos los métodos abreviados de teclado siguen funcionando.</li>
+<li><b>Ver &gt; Contraer cinta</b> (Ctrl+F1, o doble clic en una pestaña) muestra solo los nombres
+de las pestañas; haga clic en una pestaña para abrirla de nuevo.</li>
+<li>Desmarque <b>Ver &gt; Cinta (en lugar de barras de herramientas)</b> para usar las barras de
+herramientas compactas clásicas (el zoom, el número de página y Buscar vuelven entonces a la barra
+de herramientas superior).</li>
+</ul>
+<p>Los menús siempre tienen todos los comandos. El menú <b>Herramientas</b> tiene todas las
+herramientas: primero Seleccionar, Mano, Editar texto y Editar objetos, y las demás en submenús
+por tipo: Marcas, Formas, Medir, Firmar, Campos de formulario, Herramientas de página y
+Dibujo.</p>
+<h3 id="start-statusbar">Barra inferior</h3>
+<p>Abajo a la derecha: la navegación de páginas (primera, anterior, número de página, siguiente,
+última página), Ajustar página, Ajustar al ancho, Tamaño real, un control deslizante de zoom y el
+cuadro de zoom con alejar y acercar, como PDF-XChange Editor. Luego el tamaño de la página y
+dónde está el puntero en ella ("8.50 &times; 11.00 in&nbsp;&nbsp;(1.25, 3.40)": desde la esquina
+superior izquierda de la página tal como se ve, en las unidades de las reglas), <b>Reutilizar</b>,
+y la escala del dibujo de la página actual (en rojo cuando no tiene ninguna; haga clic en ella
+para establecerla).</p>
+<p><b>Reutilizar</b> activado (lo predeterminado): después de dibujar una marca, su herramienta
+queda elegida para la siguiente. Desactivado: se vuelve a la herramienta del modo del mouse
+(Seleccionar, Mano o Editar objetos), como el botón Reuse de Bluebeam. En ambos casos lo que
+dibujó queda seleccionado, así que Propiedades lo cambia.</p>
+<p class="tip">Un mensaje de la barra inferior demasiado largo para el espacio a la izquierda de
+los controles de página termina en «...»: pase el mouse sobre él para leerlo entero.</p>
+<h3 id="start-3">Paneles</h3>
+<p class="where">Menú Ver; la franja de paneles del borde izquierdo</p>
+<p>Teclas: F4 Páginas, F9 Marcadores, F6 Propiedades, F8 Caja de herramientas, F7 Lista de marcas, F10 Vista dividida.</p>
+<p>Páginas, Marcadores, Capas, Objetos y Conjuntos empiezan a la izquierda, Propiedades y la Caja
+de herramientas a la derecha, la Lista de marcas abajo. <b>Ver &gt; Panel de capas</b>, <b>Panel
+de objetos</b> y <b>Panel de conjuntos</b> abren y cierran los otros tres (Ver &gt; Métodos
+abreviados de teclado... puede darles teclas). Cada tecla, comando de menú e icono de la franja de
+paneles abre su panel, o lo cierra cuando está a la vista.</p>
+<p><b>Varios paneles a la vez:</b> los paneles abiertos del mismo lado se apilan uno encima de
+otro. Arrastre el asa entre dos de ellos para dar más altura a uno, y el asa entre los paneles y
+la página para ensanchar ese lado.</p>
+<p><b>Mover un panel:</b> arrástrelo por su título al otro lado o a otro lugar del suyo (encima o
+debajo de los paneles que hay allí), o sobre otro panel para que los dos sean pestañas de un mismo
+panel. O haga clic con el botón derecho en su título &gt; <b>Mover al lado izquierdo</b> o
+<b>Mover al lado derecho</b>; el resto de ese menú enumera los paneles y las barras de
+herramientas que se pueden mostrar u ocultar.</p>
+<p>Los paneles que tenía abiertos al cerrar KanzonasPDF (sus lados, sus tamaños y cuál está
+delante donde los paneles son pestañas) vuelven la próxima vez que se inicia. Una ventana a la que
+se saca una pestaña empieza con los paneles de la ventana de la que viene. La Vista dividida
+siempre se inicia cerrada.</p>
 <h3 id="start-7">Franja de paneles</h3>
-<p>Los iconos del borde izquierdo abren los paneles Páginas, Marcadores, Capas,
-Objetos, Conjuntos, Propiedades, Caja de herramientas y Lista de marcas, tantos a la vez como quiera; un icono
-iluminado es un panel a la vista. Haga clic de nuevo en un icono iluminado para cerrar su panel y tener más
-espacio para la página (un panel que es una pestaña detrás de otro pasa primero al frente). El icono de
-Archivos adjuntos también está allí. Ver &gt; <b>Mostrar franja de paneles (borde izquierdo)</b> oculta la
-franja; el menú Ver y el botón de cerrar de cada panel siguen abriendo y cerrando los paneles.</p>
+<p class="where">Los iconos del borde izquierdo</p>
+<p>Abren los paneles Páginas, Marcadores, Capas, Objetos, Conjuntos, Propiedades, Caja de
+herramientas y Lista de marcas, tantos a la vez como quiera; un icono iluminado es un panel a la
+vista. Haga clic de nuevo en un icono iluminado para cerrar su panel y tener más espacio para la
+página (un panel que es una pestaña detrás de otro pasa primero al frente). El icono de Archivos
+adjuntos también está allí.</p>
+<p class="tip"><b>Ver &gt; Mostrar franja de paneles (borde izquierdo)</b> oculta la franja; el
+menú Ver y el botón de cerrar de cada panel siguen abriendo y cerrando los paneles.</p>
+<h3 id="start-4">Un documento en su propia ventana</h3>
+<p class="shortcut">Ctrl+Shift+N</p>
+<p class="where">Ver &gt; Mover pestaña a una nueva ventana; clic derecho en una pestaña &gt;
+Mover a una nueva ventana</p>
+<p>Para un segundo monitor: arrastre una pestaña hacia arriba o hacia abajo fuera de la barra de
+pestañas y suéltela, o use uno de los comandos de arriba. El documento no se vuelve a abrir: los
+cambios sin guardar y el historial de deshacer se trasladan con él. Suelte una pestaña sobre las
+pestañas de otra ventana de KanzonasPDF (o haga clic con el botón derecho en ella &gt; <b>Mover a
+la ventana</b>) para moverla allí.</p>
+<p>Cada ventana tiene sus propios paneles, herramientas y cuadro Buscar, con la misma
+configuración. Las opciones de vista (cuadrícula, ajuste, cuadros de comentario, resaltar campos
+de formulario, mostrar marcas, revisar ortografía, tema, modo del mouse) son las mismas en todas
+las ventanas: al cambiar una, el menú de cada ventana la sigue.</p>
+<p>Cerrar la última pestaña de una ventana separada cierra esa ventana. Cerrar la ventana
+principal (la primera) las cierra todas, y volver a abrir los últimos archivos al iniciar trae de
+vuelta los documentos de todas las ventanas, en la ventana principal. Cerrar una ventana separada
+con varios documentos pregunta solo por los documentos de esa ventana.</p>
 <h3 id="start-8">Paleta de comandos</h3>
-<p class="where">Ctrl+Shift+P; menú Ayuda, pestaña Ver</p>
-<p>Escriba algunas letras de lo que
-quiere hacer y elija el comando en la lista; Enter lo ejecuta. Todos los comandos de menú y todas las herramientas están
-allí con su menú y su método abreviado, así que no hay que buscar nada en la cinta. Las letras
-solo tienen que aparecer en orden ("gd com" encuentra Guardar como, "gir izq" encuentra Girar página a la izquierda), y los
+<p class="shortcut">Ctrl+Shift+P</p>
+<p class="where">Ayuda &gt; Paleta de comandos...; pestaña Ver</p>
+<ol>
+<li>Abra la paleta de comandos.</li>
+<li>Escriba algunas letras de lo que quiere hacer.</li>
+<li>Elija el comando en la lista; Enter ejecuta el primero.</li>
+</ol>
+<p>Todos los comandos de menú y todas las herramientas están allí con su menú y su método
+abreviado, así que no hay que buscar nada en la cinta. Las letras solo tienen que aparecer en
+orden ("gd com" encuentra Guardar como, "gir izq" encuentra Girar página a la izquierda), y los
 comandos que ejecutó desde la paleta últimamente aparecen primero.</p>
-<h3 id="start-9">Modo nocturno (líneas blancas sobre negro)</h3>
-<p class="where">F12; menú Ver, pestaña Ver, Preferencias &gt; Páginas
-y visualización</p>
-<p>Dibuja las páginas como una pantalla de CAD. La luminosidad se invierte y los colores se conservan, de modo que
-las líneas y el texto negros se vuelven blancos sobre una hoja negra, mientras que una línea roja sigue siendo roja y un resaltado
-amarillo sigue siendo amarillo. Las imágenes y los escaneos también se invierten, como un negativo. Solo cambia la pantalla:
-la impresión, la exportación, Capturar área y el archivo guardado son los mismos de siempre. Su elección
-se recuerda.</p>
-<h3 id="start-10">Mejorar líneas finas</h3>
-<p class="where">menú Ver, Preferencias &gt; Páginas y visualización; activado de forma predeterminada</p>
-<p>Cada línea se dibuja con al menos un píxel de pantalla de ancho, como la opción del mismo nombre de Acrobat. Los dibujos de
-CAD usan líneas muy finas (una décima de punto o menos); con su ancho real cubren solo
-parte de un píxel de pantalla al alejar y se ven de un gris pálido. Con esta opción activada siguen oscuras y
-legibles con cualquier zoom. Solo cambia la pantalla: la impresión, la exportación, el OCR, Comparar y el archivo
-guardado usan los anchos de línea reales. Su elección se recuerda.</p>
-<h3 id="start-11">Mostrar grosores de línea</h3>
-<p class="where">menú Ver, la flecha del grupo Visualización de la pestaña Ver, Preferencias &gt; Páginas y visualización;
-activado de forma predeterminada</p>
-<p>Las líneas se dibujan con el grosor que les da el dibujo. Desactívelo para dibujar
-cada línea del dibujo de la página fina, de un píxel de pantalla, como hacen los programas de CAD con los grosores de línea
-ocultos: un contorno grueso y una línea de cota fina se ven iguales, y las líneas cercanas siguen separadas al
-alejar. Las marcas conservan su propio ancho. Solo cambia la pantalla: la impresión, la exportación, el OCR,
-Comparar y el archivo guardado usan los anchos de línea reales. Su elección se recuerda.</p>
-<h3 id="start-12">Marcas fuera de la página</h3>
-<p>Ponga marcas, imágenes y planos capturados en cualquier lugar del gris
-alrededor de una página: junto a un plano, u otros planos pegados al lado para volver a juntar un plano repartido en
-varias hojas (Capturar área, Mayús+P, los mantiene nítidos). El gris funciona como siempre; una página con marcas junto a
-ella recibe solo el espacio que necesitan, en esos lados (el mismo a la izquierda y a la derecha, para que las páginas
-sigan alineadas; con dos páginas lado a lado, la página siguiente se aparta para que nada quede tapado). Un clic o un
-arrastre en el gris va a la página más cercana. Esas marcas se guardan en el archivo, pero <b>no se imprimen</b> salvo que
-lo elija en la ventana Imprimir (Marcas fuera de las páginas), y otros programas de PDF como Acrobat no las muestran (en
-Acrobat, como mucho se ven al alejar), así que úselas para sus propias notas. Para dar el espacio a todos, use
-<b>Páginas &gt; Agregar espacio alrededor de la página</b>: ese espacio es parte de la página. <b>Ajustar página y
-marcas</b> (menú Ver y la lista del cuadro de zoom) muestra una página con todo lo que tiene al lado; Ajustar página y
-Ajustar al ancho ajustan las páginas como siempre. Revisar &gt; <b>Mostrar marcas</b> oculta o muestra todas;
-<b>Mostrar marcas en la página</b> y <b>Mostrar marcas fuera de las páginas</b> ocultan un tipo u otro (con las de fuera
-ocultas, el espacio alrededor de las páginas se cierra). Sanear documento y Quitar la información oculta (al aplicar
-censuras) quitan las marcas que están por completo fuera de una página. La primera vez en un documento que algo que
-dibuja, pega o mueve sale de la página, KanzonasPDF pregunta cómo se imprimen esas marcas: <b>No imprimirlas</b>,
-<b>Misma hoja</b> u <b>Hoja extra</b>; su respuesta es como empieza la ventana Imprimir (allí puede cambiarlo). Marque
-<b>No volver a preguntar</b> para que no pregunte más.</p>
 <h3 id="start-13">Tema</h3>
-<p>Ver &gt; Tema (Igual que Windows, o Igual que el sistema en Linux y macOS; Claro, Oscuro). Los menús, también los del clic derecho, siguen el tema; el gris alrededor de las páginas sigue gris. Ver &gt; Mostrar etiquetas de texto en las
-barras de herramientas agrega nombres debajo de los iconos. Coloque el puntero sobre cualquier botón o cuadro de la barra de herramientas o de la cinta para ver una información sobre herramientas
-que indica qué hace y su método abreviado de teclado (el que haya establecido en Métodos abreviados de teclado);
-un botón que agrupa varias herramientas (Formas, Medir) nombra la herramienta que muestra y su tecla. En la
-pestaña CAD indica las letras que se escriben en la línea de comandos (Mover: escriba M y presione Enter).</p>
-
-
+<p class="where">Ver &gt; Tema</p>
+<p>Igual que Windows (Igual que el sistema en Linux y macOS), Claro u Oscuro. Los menús, también
+los del clic derecho, siguen el tema; el gris alrededor de las páginas sigue gris.</p>
+<p><b>Ver &gt; Mostrar etiquetas de texto en las barras de herramientas</b> agrega nombres debajo
+de los iconos. Coloque el puntero sobre cualquier botón o cuadro de la barra de herramientas o de
+la cinta para ver una información sobre herramientas que indica qué hace y su método abreviado de
+teclado (el que haya establecido en Métodos abreviados de teclado); un botón que agrupa varias
+herramientas (Formas, Medir) nombra la herramienta que muestra y su tecla. En la pestaña CAD
+indica las letras que se escriben en la línea de comandos (Mover: escriba M y presione
+Enter).</p>
+<h3 id="start-9">Modo nocturno (líneas blancas sobre negro)</h3>
+<p class="shortcut">F12</p>
+<p class="where">Menú Ver; pestaña Ver; Preferencias &gt; Páginas y visualización</p>
+<p>Dibuja las páginas como una pantalla de CAD. La luminosidad se invierte y los colores se
+conservan, de modo que las líneas y el texto negros se vuelven blancos sobre una hoja negra,
+mientras que una línea roja sigue siendo roja y un resaltado amarillo sigue siendo amarillo. Las
+imágenes y los escaneos también se invierten, como un negativo.</p>
+<p>Solo cambia la pantalla: la impresión, la exportación, Capturar área y el archivo guardado son
+los mismos de siempre. Su elección se recuerda.</p>
+<h3 id="start-10">Mejorar líneas finas</h3>
+<p class="where">Menú Ver; Preferencias &gt; Páginas y visualización; activado de forma
+predeterminada</p>
+<p>Cada línea se dibuja con al menos un píxel de pantalla de ancho, como la opción del mismo
+nombre de Acrobat. Los dibujos de CAD usan líneas muy finas (una décima de punto o menos); con su
+ancho real cubren solo parte de un píxel de pantalla al alejar y se ven de un gris pálido. Con
+esta opción activada siguen oscuras y legibles con cualquier zoom.</p>
+<p>Solo cambia la pantalla: la impresión, la exportación, el OCR, Comparar y el archivo guardado
+usan los anchos de línea reales. Su elección se recuerda.</p>
+<h3 id="start-11">Mostrar grosores de línea</h3>
+<p class="where">Menú Ver; la flecha del grupo Visualización de la pestaña Ver; Preferencias &gt;
+Páginas y visualización; activado de forma predeterminada</p>
+<p>Las líneas se dibujan con el grosor que les da el dibujo. Desactívelo para dibujar cada línea
+del dibujo de la página fina, de un píxel de pantalla, como hacen los programas de CAD con los
+grosores de línea ocultos: un contorno grueso y una línea de cota fina se ven iguales, y las
+líneas cercanas siguen separadas al alejar. Las marcas conservan su propio ancho.</p>
+<p>Solo cambia la pantalla: la impresión, la exportación, el OCR, Comparar y el archivo guardado
+usan los anchos de línea reales. Su elección se recuerda.</p>
+<h3 id="start-12">Marcas fuera de la página</h3>
+<p>Ponga marcas, imágenes y planos capturados en cualquier lugar del gris alrededor de una página:
+junto a un plano, u otros planos pegados al lado para volver a juntar un plano repartido en varias
+hojas (Capturar área, Mayús+P, los mantiene nítidos). Una página con marcas junto a ella recibe
+solo el espacio que necesitan, en esos lados (el mismo a la izquierda y a la derecha, para que las
+páginas sigan alineadas; con dos páginas lado a lado, la página siguiente se aparta para que nada
+quede tapado). Un clic o un arrastre en el gris va a la página más cercana.</p>
+<p>Esas marcas se guardan en el archivo, pero <b>no se imprimen</b> salvo que lo elija en la
+ventana Imprimir (Marcas fuera de las páginas), y otros programas de PDF como Acrobat no las
+muestran (en Acrobat, como mucho se ven al alejar), así que úselas para sus propias notas.</p>
+<p class="tip">Para dar el espacio a todos, use <b>Páginas &gt; Agregar espacio alrededor de la
+página...</b>: ese espacio es parte de la página.</p>
+<ul>
+<li><b>Ver &gt; Ajustar página y marcas</b> (también en la lista del cuadro de zoom) muestra una
+página con todo lo que tiene al lado; Ajustar página y Ajustar al ancho ajustan las páginas como
+siempre.</li>
+<li><b>Revisar &gt; Mostrar marcas</b> oculta o muestra todas; <b>Mostrar marcas en la
+página</b> y <b>Mostrar marcas fuera de las páginas</b> ocultan un tipo u otro (con las de fuera
+ocultas, el espacio alrededor de las páginas se cierra).</li>
+<li>Sanear documento y Quitar la información oculta (al aplicar censuras) quitan las marcas que
+están por completo fuera de una página.</li>
+</ul>
+<p>La primera vez en un documento que algo que dibuja, pega o mueve sale de la página,
+KanzonasPDF pregunta cómo se imprimen esas marcas: <b>No imprimirlas</b>, <b>Misma hoja</b> u
+<b>Hoja extra</b>. Su respuesta es como empieza la ventana Imprimir (allí puede cambiarlo).
+Marque <b>No volver a preguntar</b> para que no pregunte más.</p>
 <h2 id="free">Gratuito</h2>
 <p>Las versiones oficiales de KanzonasPDF siguen siendo gratuitas para uso personal y comercial: sin suscripciones, sin vencimiento de prueba, sin niveles de funciones de pago, sin cuenta obligatoria ni servicio en la nube de pago obligatorio. Las donaciones opcionales nunca desbloquean funciones. El código fuente está disponible bajo la licencia GNU AGPL-3.0.</p>
 
@@ -357,186 +397,259 @@ desde cualquier carpeta, pero guarda la configuración en el equipo, como la ver
 
 
 <h2 id="navigate">Desplazarse por el documento</h2>
+<p class="intro">Pasar páginas, saltar y volver, acercar y desplazar, seguir y crear vínculos,
+buscar y reemplazar texto, y ver dos lugares a la vez.</p>
 <h3 id="navigate-0">Página siguiente / anterior</h3>
-<p>Los botones &#9664; &#9654; junto al número de página (abajo a la derecha
-con la cinta, en la barra de herramientas con las barras de herramientas clásicas), las teclas de flecha derecha / izquierda
-o Av Pág / Re Pág, o escriba un número de página y presione Enter. <b>Inicio</b> y <b>Fin</b> van a la primera y a la
-última página. Lo mismo está en <b>Ver &gt; Ir a</b>: <b>Página siguiente</b>, <b>Página anterior</b>, <b>Primera
-página</b>, <b>Última página</b> e <b>Ir a la página...</b> (Ctrl+G: el cuadro de página, listo para un número), así que
-la paleta de comandos y la línea de comandos CAD también los encuentran ("página siguiente", "última página").</p>
+<p class="where">Ver &gt; Ir a; los botones &#9664; &#9654; junto al número de página en la
+barra inferior</p>
+<ul><li>Página siguiente o anterior: flecha derecha o izquierda, Av Pág o Re Pág.</li><li>Primera o última página: Inicio o Fin.</li><li>Ir a la página: Ctrl+G.</li></ul>
+<p>Escriba un número de página en el cuadro de página y presione Enter para ir a ella. <b>Ver
+&gt; Ir a &gt; Ir a la página...</b> (Ctrl+G) pone el cursor en el cuadro de página, listo para
+un número. Con las barras de herramientas clásicas, los botones y el cuadro de página están en la
+barra de herramientas.</p>
+<p>Ver &gt; Ir a también tiene <b>Página siguiente</b>, <b>Página anterior</b>, <b>Primera
+página</b> y <b>Última página</b>, así que la paleta de comandos y la línea de comandos CAD
+también los encuentran ("página siguiente", "última página").</p>
 <h3 id="navigate-1">Atrás / Adelante</h3>
-<p class="where">Alt+Left / Alt+Right; las flechas junto a Deshacer y Rehacer, a la izquierda de las
-pestañas; Ver &gt; Ir a; y los dos primeros elementos al hacer clic derecho en la página</p>
-<p>Vuelve a donde estaba antes
-de un salto, y adelante otra vez después de Atrás, en el mismo lugar y con el mismo zoom. Un salto es seguir un vínculo
-(también un vínculo a otro PDF: Atrás vuelve al documento en el que estaba, abriéndolo de nuevo si cerró su pestaña), un
-marcador, Ir a la página, Primera página o Última página, una página elegida en la lista de páginas, una marca elegida en
-la lista de marcas o con Comentario siguiente / anterior, una hoja elegida en un conjunto, o la primera coincidencia de una
-búsqueda (las siguientes no agregan pasos). Desplazarse y la página siguiente / anterior no son saltos. Se guardan hasta
-100 pasos en cada sentido; un salto nuevo después de Atrás empieza de nuevo desde ahí. Un vínculo a una página muestra esa
-página desde el lugar que indica el vínculo, también en hojas giradas un cuarto de vuelta, y nunca tan abajo que la página
-salga de la ventana.</p>
+<p class="shortcut">Alt+Left / Alt+Right</p>
+<p class="where">Ver &gt; Ir a &gt; Atrás y Adelante; las flechas junto a Deshacer y Rehacer, a
+la izquierda de las pestañas de la cinta; los dos primeros elementos al hacer clic derecho en la
+página</p>
+<p><b>Atrás</b> vuelve a donde estaba antes de un salto, en el mismo lugar y con el mismo zoom,
+y <b>Adelante</b> avanza otra vez después de Atrás. Un salto es:</p>
+<ul><li>seguir un vínculo, también un vínculo a otro PDF (Atrás vuelve al documento en el que
+estaba, abriéndolo de nuevo si cerró su pestaña);</li><li>un marcador, Ir a la página, Primera
+página o Última página, o una página elegida en el panel Páginas;</li><li>una marca elegida en la
+lista de marcas o con Comentario siguiente / anterior, o una hoja elegida en un conjunto;</li>
+<li>la primera coincidencia de una búsqueda (las siguientes no agregan pasos).</li></ul>
+<p>Desplazarse y la página siguiente o anterior no son saltos. Se guardan hasta 100 pasos en
+cada sentido; un salto nuevo después de Atrás empieza de nuevo desde ahí. Un vínculo a una
+página muestra esa página desde el lugar que indica el vínculo, también en hojas giradas un
+cuarto de vuelta, y nunca tan abajo que la página salga de la ventana.</p>
 <h3 id="navigate-2">El lugar de un vínculo aparte</h3>
-<p>Haga clic con el botón central en un vínculo a una página del mismo documento (con
-Ctrl presionado, como lo necesita el clic izquierdo, salvo con la herramienta Mano) para ver a dónde lleva sin dejar donde
-está: en una <b>pestaña nueva</b> del documento, a la derecha de su propia pestaña, o en la <b>vista dividida</b>. La
-pestaña nueva es de solo lectura, y su nombre lo dice: "(solo lectura)". La primera vez, KanzonasPDF pregunta cuál, con Recordar mi elección; Preferencias
-&gt; Mouse, <b>Clic central en un vínculo abre</b>, lo cambia después. Una pestaña de solo lectura sigue cada cambio hecho en
-la pestaña propia del documento, pero se edita, se marca, se guarda y se deshace allí (Guardar y Deshacer en la pestaña de
-solo lectura actúan sobre ella); cerrar la pestaña de solo lectura deja el documento abierto, y cerrar el documento cierra
-sus pestañas de solo lectura. La vista dividida también es de solo lectura. Mantener presionada la rueda y arrastrar sigue
-moviendo la página.</p>
+<p class="where">Clic central en un vínculo; Preferencias &gt; Mouse &gt; Clic central en un
+vínculo abre</p>
+<ol><li>Haga clic con el botón central en un vínculo a una página del mismo documento (con Ctrl
+presionado, como lo necesita el clic izquierdo, salvo con la herramienta Mano).</li><li>La
+primera vez, elija dónde se abre: en una <b>pestaña nueva</b> del documento, a la derecha de su
+propia pestaña, o en la <b>vista dividida</b>. Marque <b>Recordar mi elección</b> para que no
+vuelva a preguntar.</li></ol>
+<p>Ve a dónde lleva el vínculo sin dejar donde está. La pestaña nueva es de solo lectura, y su
+nombre lo dice: "(solo lectura)". Sigue cada cambio hecho en la pestaña propia del documento,
+pero se edita, se marca, se guarda y se deshace allí (Guardar y Deshacer en la pestaña de solo
+lectura actúan sobre ella). Cerrar la pestaña de solo lectura deja el documento abierto, y cerrar
+el documento cierra sus pestañas de solo lectura. La vista dividida también es de solo
+lectura.</p>
+<p class="tip">Mantener presionada la rueda y arrastrar sigue moviendo la página: solo un clic con
+el botón central abre el vínculo.</p>
 <h3 id="navigate-3">Acercar / Alejar</h3>
-<p>Ctrl+Plus / Ctrl+Minus, Ctrl+rueda del mouse, el control deslizante de zoom o el cuadro de zoom
-(escriba un porcentaje, del 10% al 6400%; 25.5 y 25,5 funcionan igual, y 1,000 es 1000%; un zoom que no es
-un porcentaje entero se muestra con un decimal). Con la rueda del mouse la página sigue al instante, algo borrosa,
-y se dibuja nítida en cuanto la rueda se detiene. Los planos pesados y los escaneos grandes se completan igual después de
-cualquier zoom o desplazamiento, primero el centro de la ventana, así la ventana nunca los espera. Un documento muy largo no puede llegar
-tan alto: todas sus páginas juntas deben caber en el tamaño máximo que Windows puede dibujar.
-Ajustar al ancho (Ctrl+2), ajustar página (Ctrl+0), tamaño real (Ctrl+1). Los documentos se abren con Ajustar al ancho, en
-la página donde estaba la última vez; cámbielo en Archivo &gt; Preferencias &gt; Inicio y apertura.
-Ajustar al ancho y Ajustar página siguen ajustando cuando la ventana o un panel lateral cambian de tamaño, hasta que
-usted elige un zoom.</p>
+<p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
+<p class="where">Menú Ver; pestaña Inicio &gt; Zoom; el control deslizante y el cuadro de zoom
+de la barra inferior</p>
+<p>Ctrl+rueda del mouse también acerca y aleja. <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0 y <b>Tamaño real</b> Ctrl+1.</p>
+<p>En el cuadro de zoom, escriba un porcentaje del 10% al 6400%: 25.5 y 25,5 funcionan igual, y
+1,000 es 1000%. Un zoom que no es un porcentaje entero se muestra con un decimal.</p>
+<p>Con la rueda del mouse la página sigue al instante, algo borrosa, y se dibuja nítida en cuanto
+la rueda se detiene. Los planos pesados y los escaneos grandes se completan igual después de
+cualquier zoom o desplazamiento, primero el centro de la ventana, así la ventana nunca los
+espera.</p>
+<p><b>Ajustar al ancho</b> y <b>Ajustar página</b> siguen ajustando cuando la ventana o un panel
+lateral cambian de tamaño, hasta que usted elige un zoom. Los documentos se abren con Ajustar al
+ancho, en la página donde estaba la última vez; cambie las dos cosas en Preferencias &gt; Inicio
+y apertura (<b>Zoom al abrir</b> y <b>Volver a abrir en la página donde estaba la última
+vez</b>).</p>
+<p class="tip">Un documento muy largo no puede acercarse tanto: todas sus páginas, una debajo de
+otra, deben caber en el tamaño máximo que una ventana puede dibujar.</p>
 <h3 id="navigate-4">Miniaturas de páginas</h3>
-<p>(F4) muestra u oculta el panel Páginas.</p>
+<p class="shortcut">F4</p>
+<p class="where">Ver &gt; Miniaturas de páginas; pestaña Ver &gt; Paneles; la franja de
+paneles</p>
+<p>Muestra u oculta el panel Páginas, una imagen pequeña de cada página. Haga clic en una para
+ir a esa página (Atrás vuelve). Vea <a href="#pages">Páginas</a> para mover, agregar y eliminar
+páginas allí.</p>
 <h3 id="navigate-5">Vínculos del PDF</h3>
-<p>Coloque el puntero sobre un vínculo para ver a dónde lleva. Con la herramienta <b>Mano</b>, haga clic
-en él (el puntero se convierte en una mano). Con cualquier otra herramienta, en todos los modos del mouse (Estándar, Mano,
-CAD), haga <b>Ctrl+clic</b> en él (al mantener Ctrl sobre un vínculo se ve una mano y adónde lleva): un clic normal
-selecciona, dibuja sobre o edita aquello sobre lo que está el vínculo, de modo que trabajar con texto, imágenes o marcas con
-vínculos nunca abre el vínculo por accidente. Un vínculo a una página del documento lleva a esa página. Una dirección web o
-de correo electrónico pregunta primero y luego se abre en su navegador o en su programa de correo (marque <b>No volver a
-preguntar</b> para omitir la pregunta a partir de entonces). Un vínculo a otro PDF lo abre en una nueva pestaña; un
-vínculo a otro tipo de archivo pregunta antes de abrirlo, y solo se abren documentos, imágenes,
-archivos multimedia y dibujos comunes (los vínculos que iniciarían un programa, un script o un archivo con
-macros se rechazan). Los vínculos que escriben AutoCAD y otros programas de CAD al trazar un conjunto de planos
-funcionan así, incluidos los vínculos a archivos cuyos nombres tienen espacios y los vínculos a un
-lugar con nombre del otro archivo (se abre en ese lugar). <b>Cuando el archivo vinculado no está
-donde dice el vínculo</b> (un índice creado en el equipo de otra persona apunta a su propia carpeta
-de usuario, C:\\Users\\<i>su nombre</i>\\..., o las carpetas se movieron o se sincronizan en otro
-lugar), KanzonasPDF lo busca desde la carpeta del documento que está leyendo: el nombre de archivo
-del vínculo en esa carpeta, o sus últimas carpetas y el nombre de archivo (Drawings\\14854940.pdf)
-en esa carpeta o en algunas carpetas por encima. Si encuentra el archivo, lo abre y la barra de
-estado indica qué archivo abrió; si no, el mensaje indica adónde apunta el vínculo y, en Windows,
-cuándo es la carpeta de usuario de otra persona. Un vínculo a un archivo de otro equipo (un
-recurso compartido de red) pregunta primero, porque
-abrirlo envía su inicio de sesión de Windows a ese equipo.</p>
+
+<p>Coloque el puntero sobre un vínculo para ver a dónde lleva. Con la herramienta <b>Mano</b>,
+haga clic en él (el puntero se convierte en una mano). Con cualquier otra herramienta, en todos
+los modos del mouse, haga <b>Ctrl+clic</b> en él (al mantener Ctrl sobre un vínculo se ve una
+mano y adónde lleva).</p>
+<ul><li>Un vínculo a una página del documento lleva a esa página.</li><li>Una dirección web o de
+correo electrónico pregunta primero y luego se abre en su navegador o en su programa de correo
+(marque <b>No volver a preguntar</b> para omitir la pregunta a partir de entonces).</li><li>Un
+vínculo a otro PDF lo abre en una pestaña nueva; uno a un lugar con nombre del otro archivo lo
+abre en ese lugar.</li><li>Un vínculo a otro tipo de archivo pregunta antes de abrirlo. Solo se
+abren documentos, imágenes, archivos multimedia y dibujos comunes: los vínculos que iniciarían un
+programa, un script o un archivo con macros se rechazan.</li><li>Un vínculo a un archivo de otro
+equipo (un recurso compartido de red) pregunta primero; en Windows, abrirlo envía su inicio de sesión de Windows a ese equipo.</li></ul>
+<p>Los vínculos que escriben AutoCAD y otros programas de CAD al trazar un conjunto de planos
+funcionan así, incluidos los vínculos a archivos cuyos nombres tienen espacios.</p>
+<p><b>Cuando el archivo vinculado no está donde dice el vínculo</b> (un índice creado en el
+equipo de otra persona apunta a su propia carpeta de usuario, C:\\Users\\<i>su nombre</i>\\...,
+o las carpetas se movieron o se sincronizan en otro lugar), KanzonasPDF lo busca desde la carpeta
+del documento que está leyendo: el nombre de archivo del vínculo en esa carpeta, o sus últimas
+carpetas y el nombre de archivo (Drawings\\14854940.pdf) en esa carpeta o en algunas carpetas por
+encima. Si encuentra el archivo, lo abre y la barra de estado indica qué archivo abrió; si no, el
+mensaje indica adónde apunta el vínculo y, en Windows, cuándo es la carpeta de usuario de otra
+persona.</p>
+<p class="tip">Por qué Ctrl: un clic normal selecciona, dibuja sobre o edita aquello sobre lo que
+está el vínculo, de modo que trabajar con texto, imágenes o marcas con vínculos nunca abre el
+vínculo por accidente.</p>
 <h3 id="navigate-6">Convertir cualquier cosa en un vínculo</h3>
-<p>Selecciónela, haga clic con el botón derecho y elija <b>Agregar vínculo…</b>; luego escriba una
-dirección web o de correo electrónico (www.example.com sirve; se agrega https://) o elija una página de este
-documento. Funciona con <b>palabras</b> seleccionadas con la herramienta Seleccionar (solo esas palabras se vuelven
-interactivas; una selección de varias líneas crea un solo vínculo), con <b>marcas</b> (sellos, cuadros de texto,
-formas, imágenes, firmas) y con las <b>imágenes, formas y texto</b> propios de la página seleccionados con Editar
-objetos. <b>Aspecto</b>: <b>Subrayado</b> (una línea azul delgada dibujada en la página; el valor predeterminado para
-las palabras), <b>Recuadro alrededor</b> o <b>Nada</b> (el valor predeterminado para imágenes, formas y marcas; el
-puntero lo sigue detectando). Las palabras, la imagen o la marca en sí no cambian.</p>
+<p class="where">Clic derecho en lo seleccionado &gt; Agregar vínculo…</p>
+<ol><li>Seleccione lo que debe ser interactivo: <b>palabras</b> con la herramienta Seleccionar,
+<b>marcas</b> (sellos, cuadros de texto, formas, imágenes, firmas) o las <b>imágenes, formas y
+texto</b> propios de la página con Editar objetos.</li><li>Haga clic con el botón derecho y elija
+<b>Agregar vínculo…</b>.</li><li>Escriba una dirección web o de correo electrónico
+(www.example.com sirve; se agrega https://) o elija una página de este documento.</li><li>Elija su
+<b>Aspecto</b>.</li></ol>
+<p>Solo las palabras seleccionadas se vuelven interactivas; una selección de varias líneas crea
+un solo vínculo. Los aspectos:</p>
+<ul><li><b>Subrayado</b>: una línea azul delgada dibujada en la página (el valor predeterminado
+para las palabras).</li><li><b>Recuadro alrededor</b>.</li><li><b>Nada</b> (el valor
+predeterminado para imágenes, formas y marcas; el puntero sigue detectando el vínculo).</li></ul>
+<p>Las palabras, la imagen o la marca en sí no cambian.</p>
 <h3 id="navigate-7">Los vínculos permanecen con aquello sobre lo que están</h3>
-<p>Mueva, cambie de tamaño o gire una marca, imagen, forma
-o párrafo con vínculo, o mueva una línea con vínculo con Editar texto, y el vínculo (y su subrayado) lo acompaña;
-elimínelo y su vínculo también desaparece. Un vínculo recuerda sobre qué se creó, así que solo eso
-lo lleva consigo: una nube o un rectángulo dibujado alrededor de palabras con vínculo no se lleva el vínculo de las palabras cuando
-se mueve o se elimina. Donde los vínculos se superponen, Quitar vínculo y Editar vínculo actúan sobre el más pequeño
-que está bajo el puntero (el vínculo de las palabras, no el de una nube que las rodea). Editar palabras con vínculo con Editar texto conserva su vínculo,
+<p>Mueva, cambie de tamaño o gire una marca, imagen, forma o párrafo con vínculo, o mueva una
+línea con vínculo con Editar texto, y el vínculo (y su subrayado) lo acompaña; elimínelo y su
+vínculo también desaparece. Editar palabras con vínculo con Editar texto conserva su vínculo,
 incluidos los vínculos que AutoCAD escribe en un conjunto de planos.</p>
+<p>Un vínculo recuerda sobre qué se creó, así que solo eso lo lleva consigo: una nube o un
+rectángulo dibujado alrededor de palabras con vínculo no se lleva el vínculo de las palabras
+cuando se mueve o se elimina. Donde los vínculos se superponen, Quitar vínculo y Editar vínculo
+actúan sobre el más pequeño que está bajo el puntero (el vínculo de las palabras, no el de una
+nube que las rodea).</p>
 <h3 id="navigate-8">Texto de vínculo nuevo</h3>
-<p>Con la herramienta <b>Vínculos</b> (pestaña Inicio &gt; Insertar, menú Herramientas), haga clic en
-una zona vacía del papel o arrastre un cuadro sobre ella: la opción <b>Escribir este texto en la página</b> de la ventana está marcada,
-y el texto muestra la dirección a medida que la escribe; si lo prefiere, escriba sus propias palabras en su lugar ("Nuestro
-sitio web"). El texto se escribe en la página, en azul y subrayado, con el tamaño de Editar texto para el texto nuevo (o
-ajustado al cuadro), y el vínculo lo cubre exactamente. Arrastre un cuadro sobre lo que ya está en la página
-(un dibujo, un escaneo) para que esa zona sea interactiva sin escribir nada.</p>
+<p class="where">Pestaña Inicio &gt; Insertar &gt; Vínculos; Herramientas &gt; Herramientas de
+página &gt; Vínculos</p>
+<ol><li>Elija la herramienta <b>Vínculos</b>.</li><li>Haga clic en una zona vacía del papel o
+arrastre un cuadro sobre ella.</li><li>Escriba la dirección o elija una página. <b>Escribir este
+texto en la página</b> está marcado, y el texto muestra la dirección a medida que la escribe; si
+lo prefiere, escriba sus propias palabras en su lugar ("Nuestro sitio web").</li></ol>
+<p>El texto se escribe en la página, en azul y subrayado, con el tamaño de Editar texto para el
+texto nuevo (o ajustado al cuadro), y el vínculo lo cubre exactamente.</p>
+<p class="tip">Arrastre un cuadro sobre lo que ya está en la página (un dibujo, un escaneo) para
+que esa zona sea interactiva sin escribir nada.</p>
 <h3 id="navigate-9">Cambiar o quitar un vínculo</h3>
-<p>Haga clic con el botón derecho en él &gt; <b>Editar vínculo…</b> (a dónde lleva, su aspecto
-y las palabras que escribió) o <b>Quitar vínculo</b> (el vínculo y su subrayado desaparecen; las palabras o la
-imagen sobre las que estaba se quedan; las palabras que escribió el propio vínculo desaparecen con él). Hacer clic en un vínculo con la herramienta
-Vínculos también lo abre para modificarlo, con <b>Eliminar vínculo</b>. La herramienta Vínculos muestra los vínculos de la página como
-cuadros azules discontinuos. Todas las partes de un vínculo (varias líneas) cambian y desaparecen juntas. Ctrl+Z
-deshace cualquiera de estas acciones. Para todo un juego de planos, <b>Vincular referencias a planos</b> (menú Páginas) crea los
-vínculos por usted a partir de los números de plano.</p>
+<p class="where">Clic derecho en un vínculo &gt; Editar vínculo… o Quitar vínculo; clic en él con
+la herramienta Vínculos</p>
+<p><b>Editar vínculo…</b> cambia a dónde lleva, su aspecto y las palabras que escribió.
+<b>Quitar vínculo</b> quita el vínculo y su subrayado; las palabras o la imagen sobre las que
+estaba se quedan, y las palabras que escribió el propio vínculo desaparecen con él. Hacer clic en
+un vínculo con la herramienta Vínculos también lo abre para modificarlo, con <b>Eliminar
+vínculo</b>.</p>
+<p>La herramienta Vínculos muestra los vínculos de la página como cuadros azules discontinuos.
+Todas las partes de un vínculo (varias líneas) cambian y desaparecen juntas. Ctrl+Z deshace
+cualquiera de estas acciones.</p>
+<p class="tip">Para todo un juego de planos, <b>Páginas &gt; Vincular referencias a planos...</b>
+crea los vínculos por usted a partir de los números de plano.</p>
 <h3 id="navigate-10">Desplazar</h3>
-<p>Herramienta Mano (H; KanzonasPDF se inicia con ella en el modo del mouse Mano), las barras de desplazamiento, <b>mantenga presionada la rueda del mouse y arrastre</b>
-o <b>mantenga presionada la barra espaciadora y arrastre</b> (ambos funcionan con cualquier herramienta: el puntero es una
-mano mientras mantiene la barra espaciadora, y al soltarla vuelve la herramienta; un espacio escrito en un cuadro de texto o
-en un campo sigue siendo un espacio). <b>Shift+rueda</b> siempre desplaza a la izquierda y a la derecha, en todos los
-modos del mouse y cuando un paso de la rueda pasaría de página. Shift+Left/Right también desplaza
-lateralmente. Sobre una lista desplegable o un cuadro numérico con flechas arriba y abajo, en una ventana, un panel o
-la cinta, la rueda desplaza lo que lo contiene y deja su valor como está: haga clic en él, o use las teclas de flecha o
-sus flechas, para cambiarlo.</p>
+<p class="shortcut">H</p>
+<p class="where">Herramientas &gt; Mano; las barras de desplazamiento</p>
+<p>Elija la herramienta Mano y arrastre la página, o use las barras de desplazamiento. Con cualquier herramienta, <b>mantenga presionada la barra espaciadora y arrastre</b> o <b>mantenga presionada la rueda del mouse y arrastre</b>: el
+puntero es una mano mientras mantiene la barra espaciadora, y al soltarla vuelve la herramienta
+(un espacio escrito en un cuadro de texto o en un campo sigue siendo un espacio).
+<b>Shift+rueda</b> (o Shift+Left y Shift+Right) siempre desplaza a la izquierda y a la derecha, en todos los modos del mouse,
+también donde un paso de la rueda pasaría de página. KanzonasPDF se inicia con la herramienta
+Mano en el modo del mouse Mano.</p>
+<p class="tip">Sobre una lista desplegable o un cuadro numérico con flechas arriba y abajo, en una
+ventana, un panel o la cinta, la rueda desplaza lo que lo contiene y deja su valor como está:
+haga clic en él, o use las teclas de flecha o sus flechas, para cambiarlo.</p>
 <h3 id="navigate-11">Modo del mouse</h3>
-<p class="where">los tres primeros botones de la pestaña Inicio, <b>Seleccionar</b>, <b>Mano</b> y <b>CAD</b>;
-el menú Ver; Preferencias &gt; Mouse</p>
-<div>Tres maneras de trabajar, cada una con sus propias opciones (vea Preferencias más abajo).
-<ul>
-<li><b>Mouse: Estándar (flecha, la rueda desplaza)</b>: KanzonasPDF se inicia con la herramienta Seleccionar (la
-flecha) y Escape vuelve a ella; la rueda desplaza y Ctrl+rueda acerca y aleja. En este modo nada arrastra la página:
-elegir la herramienta Mano (H) da Seleccionar, así que mantenga presionada la rueda (o la barra espaciadora) y arrastre
-para mover la página, o cambie al modo del mouse Mano.</li>
-<li><b>Mouse: Mano (arrastrar la página)</b>: se inicia con la herramienta Mano, que solo sirve para ver: arrastra la
-página, sigue vínculos y rellena campos de formulario, y nunca selecciona texto, marcas ni objetos (para eso, elija
-Seleccionar, V). En este modo el movimiento libre de la página está activado, así que la Mano arrastra
-la página a cualquier lugar, aunque quepa en la ventana. Así se inicia KanzonasPDF la primera vez.</li>
-<li><b>Mouse: CAD (la rueda acerca y aleja; mantenga presionada la rueda para desplazar)</b> (F11 lo activa, y otra vez
-vuelve al modo que tenía): como en AutoCAD, la rueda del mouse acerca y aleja alrededor del cursor y mantener presionada
-la rueda mueve la hoja, de modo que puede recorrer un dibujo con cualquier herramienta activa. Como en Bluebeam,
-mantenga presionada <b>Ctrl</b> y gire la rueda para desplazarse hacia arriba y hacia abajo. Las páginas están sobre un
-lienzo abierto, el puntero es una <b>cruz</b> (excepto con la Mano), la selección funciona como en CAD y aparece la
-pestaña <b>CAD</b>, al frente, con Mover, Copiar, Girar y los demás comandos CAD: vea <b>Modo CAD</b> más abajo.</li>
-</ul>
-Su elección se recuerda. (Antes de la versión 1.5 esto era el interruptor del mouse estilo CAD y una herramienta
-predeterminada; sus elecciones se conservan.)</div>
+<p class="shortcut">F11</p>
+<p class="where">Pestaña Inicio &gt; Mouse (Seleccionar, Mano y CAD); el menú Ver; Preferencias
+&gt; Mouse</p>
+<p>Tres maneras de trabajar, cada una con sus propias opciones (vea <a href="#preferences">Preferencias</a>). Su elección se recuerda.</p>
+<ul><li><b>Mouse: Estándar (flecha, la rueda desplaza)</b>: KanzonasPDF se inicia con la
+herramienta Seleccionar (la flecha) y Escape vuelve a ella; la rueda desplaza y Ctrl+rueda acerca
+y aleja. En este modo nada arrastra la página: elegir la herramienta Mano (H) da Seleccionar, así
+que mantenga presionada la rueda (o la barra espaciadora) y arrastre para mover la página, o
+cambie al modo del mouse Mano.</li>
+<li><b>Mouse: Mano (arrastrar la página)</b>: se inicia con la herramienta Mano, que solo sirve
+para ver: arrastra la página, sigue vínculos y rellena campos de formulario, y nunca selecciona
+texto, marcas ni objetos (para eso, elija Seleccionar, V). En este modo el movimiento libre de la
+página está activado, así que la Mano arrastra la página a cualquier lugar, aunque quepa en la
+ventana. Así se inicia KanzonasPDF la primera vez.</li>
+<li><b>Mouse: CAD (la rueda acerca y aleja; mantenga presionada la rueda para desplazar)</b>: como
+en AutoCAD, la rueda del mouse acerca y aleja alrededor del cursor y mantener presionada la rueda
+mueve la hoja, de modo que puede recorrer un dibujo con cualquier herramienta activa. Como en
+Bluebeam, mantenga presionada <b>Ctrl</b> y gire la rueda para desplazarse hacia arriba y hacia
+abajo. Las páginas están sobre un lienzo abierto, el puntero es una <b>cruz</b> (excepto con la
+Mano), la selección funciona como en CAD y aparece la pestaña <b>CAD</b>, al frente, con Mover,
+Copiar, Girar y los demás comandos CAD (vea <a href="#cad">Modo CAD</a>). F11 lo activa, y otra
+vez vuelve al modo que tenía.</li></ul>
 <h3 id="navigate-12">Movimiento libre de la página (arrastrar la página más allá de sus bordes)</h3>
-<p class="where">menú Ver, o bajo la flecha
-del grupo Visualización de la pestaña Ver</p>
-<p>Un lienzo abierto alrededor de las páginas, para que la herramienta Mano (o la rueda presionada) arrastre la
-página a cualquier lugar, arriba, abajo y a los lados, aunque la página entera quepa en la ventana, por ejemplo después
-de Ajustar página. El menú lo cambia para el modo del mouse en uso; cada modo recuerda su propio ajuste (activado en el
-modo Mano, desactivado en el modo Estándar, activado en el modo CAD).</p>
+<p class="where">Menú Ver; bajo la flecha de pestaña Ver &gt; Visualización</p>
+<p>Un lienzo abierto alrededor de las páginas, para que la herramienta Mano (o la rueda
+presionada) arrastre la página a cualquier lugar, arriba, abajo y a los lados, aunque la página
+entera quepa en la ventana, por ejemplo después de Ajustar página.</p>
+<p>El menú lo cambia para el modo del mouse en uso; cada modo recuerda su propio ajuste
+(activado en el modo Mano, desactivado en el modo Estándar, activado en el modo CAD).</p>
 <h3 id="navigate-13">Desplazar una página por paso de la rueda</h3>
-<p class="where">menú Ver</p>
-<p>Cuando la página entera cabe en la ventana,
-de arriba abajo y de lado a lado (por ejemplo, después de <b>Ajustar página</b>), cada paso de la rueda del mouse
-salta a la página siguiente o anterior, centrada, en lugar de desplazarse un poco. En cuanto acerca el zoom
-de modo que algún borde de la página queda fuera de la ventana, la rueda se desplaza normalmente. Mantenga presionada
-<b>Shift</b> para desplazarse a la izquierda y a la derecha en lugar de pasar de página. Activado de forma predeterminada; desactívelo para un desplazamiento continuo. Cada modo del mouse recuerda su propio ajuste. (En el modo CAD la rueda acerca y aleja
-en su lugar).</p>
+<p class="where">Menú Ver; activado de forma predeterminada</p>
+<p>Cuando la página entera cabe en la ventana, de arriba abajo y de lado a lado (por ejemplo,
+después de <b>Ajustar página</b>), cada paso de la rueda del mouse salta a la página siguiente o
+anterior, centrada, en lugar de desplazarse un poco. En cuanto acerca el zoom de modo que algún
+borde de la página queda fuera de la ventana, la rueda se desplaza normalmente. Desactívelo para
+un desplazamiento continuo. Cada modo del mouse recuerda su propio ajuste; en el modo CAD la rueda
+acerca y aleja en su lugar.</p>
+<p class="tip">Mantenga presionada <b>Shift</b> para desplazarse a la izquierda y a la derecha en
+lugar de pasar de página.</p>
 <h3 id="navigate-14">Buscar texto</h3>
-<p>Ctrl+F; luego Enter / F3 para la coincidencia siguiente (Buscar siguiente) y Shift+Enter /
-Shift+F3 para la anterior (Buscar anterior); las flechas arriba y abajo junto al cuadro Buscar hacen lo mismo. El contador junto
-al cuadro muestra en qué coincidencia está y cuántas hay ("3 de 120"; "Sin coincidencias" cuando
-no hay ninguna; una palabra dividida con un guion al final de una línea cuenta como una sola coincidencia). La búsqueda empieza en la página donde está y muestra la primera coincidencia en cuanto
-la encuentra; en los documentos largos sigue buscando en el resto en segundo plano (el contador indica
-"3 de 120+" y la barra de estado muestra cuántas páginas se han revisado) mientras usted sigue trabajando. La coincidencia
-en la que está se sombrea de naranja con un marco naranja grueso que sigue siendo lo bastante grande para verlo incluso cuando
-el zoom está alejado y el texto es diminuto. En la vista <b>Ajustar página</b>, cada coincidencia trae al frente su página
-entera, centrada. Cambiar el texto
-o editar el documento inicia una búsqueda nueva.</p>
+<p class="shortcut">Ctrl+F</p>
+<p class="where">Editar &gt; Buscar; el cuadro Buscar a la derecha de las pestañas de la
+cinta</p>
+<ol><li>Presione Ctrl+F.</li><li>Escriba lo que busca.</li><li>Presione Enter (o F3, <b>Buscar siguiente</b>) para la coincidencia siguiente y Shift+Enter (o Shift+F3, <b>Buscar anterior</b>) para la anterior, o use las flechas arriba y abajo junto al cuadro.</li></ol>
+<p>El contador junto al cuadro muestra en qué coincidencia está y cuántas hay ("3 de 120"; "Sin
+coincidencias" cuando no hay ninguna). Una palabra dividida con un guion al final de una línea
+cuenta como una sola coincidencia.</p>
+<p>La búsqueda empieza en la página donde está y muestra la primera coincidencia en cuanto la
+encuentra. En los documentos largos sigue buscando en el resto en segundo plano (el contador
+indica "3 de 120+" y la barra de estado muestra cuántas páginas se han revisado) mientras usted
+sigue trabajando. Cambiar el texto o editar el documento inicia una búsqueda nueva.</p>
+<p>La coincidencia en la que está se sombrea de naranja con un marco naranja grueso que sigue
+siendo lo bastante grande para verlo incluso cuando el zoom está alejado y el texto es diminuto.
+En la vista <b>Ajustar página</b>, cada coincidencia trae al frente su página entera,
+centrada.</p>
 <h3 id="navigate-15">Reemplazar texto...</h3>
-<p class="where">menú Editar, Ctrl+H</p>
-<p>Escriba lo que desea buscar y aquello por lo que desea reemplazarlo,
-marque <b>Coincidir mayúsculas y minúsculas</b> o <b>Solo palabras completas</b> si hace falta, elija <b>Todas las páginas</b> o esta
-página y haga clic en <b>Reemplazar todo</b>. Cambia el texto propio del PDF (no los comentarios). Cada línea
-que cambia se vuelve a escribir como lo hace Editar texto, con la fuente propia de la línea cuando esta tiene los
-caracteres, y cada palabra con su propio estilo (negrita, cursiva, color...). La línea se vuelve a escribir en su sitio y no se reajusta: cuando el texto nuevo se mete en otro
-texto o pasa del borde de la página, Reemplazar texto indica en qué páginas (Ctrl+Z lo deshace; Editar texto
-puede reajustar el párrafo). Las páginas con marcas de censura que aún no se han aplicado se omiten (se indica cuáles).
-Ctrl+Z deshace todo el reemplazo.</p>
+<p class="shortcut">Ctrl+H</p>
+<p class="where">Editar &gt; Reemplazar texto...</p>
+<ol><li>Escriba lo que desea buscar y aquello por lo que desea reemplazarlo.</li><li>Marque
+<b>Coincidir mayúsculas y minúsculas</b> o <b>Solo palabras completas</b> si hace falta.</li>
+<li>Elija <b>Todas las páginas</b> o esta página.</li><li>Haga clic en <b>Reemplazar
+todo</b>.</li></ol>
+<p>Cambia el texto propio del PDF (no los comentarios). Cada línea que cambia se vuelve a
+escribir como lo hace Editar texto, con la fuente propia de la línea cuando esta tiene los
+caracteres, y cada palabra con su propio estilo (negrita, cursiva, color...). Las páginas con
+marcas de censura que aún no se han aplicado se omiten (se indica cuáles). Ctrl+Z deshace todo
+el reemplazo.</p>
+<p class="tip">La línea se vuelve a escribir en su sitio y no se reajusta: cuando el texto nuevo
+se mete en otro texto o pasa del borde de la página, Reemplazar texto indica en qué páginas.
+Deshágalo, o reajuste el párrafo con Editar texto.</p>
 <h3 id="navigate-16">Vista dividida</h3>
-<p>(F10) muestra una segunda vista, que se desplaza de forma independiente, debajo de los
-documentos, o a su lado con <b>Lado a lado</b> en su barra (se recuerda); arrastre la barra entre ellas para repartir el
-espacio. Es solo para mirar: haga los cambios en la vista principal (se ven en las dos). Su lista muestra <b>El
-documento de delante</b> (sigue a las pestañas) o cualquier otro documento abierto, para comparar un plano con una hoja
-de detalles o una revisión con otra; si ese documento se cierra, muestra el de delante. Marque <b>Sincronizar</b> para
-desplazar y hacer zoom en las dos vistas a la vez, como Sync de Bluebeam: <b>Por número de página</b> mantiene la misma
-página en las dos (dos revisiones de un juego); <b>Por las páginas a la vista</b> mantiene emparejadas las dos páginas
-que se veían al marcarlo, con sus zooms (un plano y su detalle), y mover cualquiera de las vistas mueve la otra.</p>
+<p class="shortcut">F10</p>
+<p class="where">Ver &gt; Vista dividida; pestaña Ver &gt; Paneles</p>
+<p>Una segunda vista que se desplaza por su cuenta, debajo de los documentos, o a su lado con
+<b>Lado a lado</b> en su barra (se recuerda). Arrastre la barra entre ellas para repartir el
+espacio. Es solo para mirar: haga los cambios en la vista principal (se ven en las dos).</p>
+<p>Su lista muestra <b>El documento de delante</b> (sigue a las pestañas) o cualquier otro
+documento abierto, para comparar un plano con una hoja de detalles o una revisión con otra. Si
+ese documento se cierra, muestra el de delante.</p>
+<p>Marque <b>Sincronizar</b> para desplazar y hacer zoom en las dos vistas a la vez, como Sync de
+Bluebeam:</p>
+<ul><li><b>Por número de página</b> mantiene la misma página en las dos (dos revisiones de un
+juego).</li><li><b>Por las páginas a la vista</b> mantiene emparejadas las dos páginas que se
+veían al marcarlo, con sus zooms (un plano y su detalle); mover cualquiera de las vistas mueve la
+otra.</li></ul>
 <h3 id="navigate-17">Reglas</h3>
-<p>(menú Ver, o el grupo Visualización de la pestaña Ver; Ctrl+R) pone reglas arriba y a la izquierda del
-documento. Miden la página bajo el puntero (o la página a la vista) desde su esquina superior izquierda tal como se ve,
-en unidades de papel: el largo de la propia página es la franja más clara, y una línea marca dónde está el puntero.
-Haga clic con el botón derecho en una regla (o en el cuadrado donde se juntan) para elegir Pulgadas, Milímetros o
-Puntos; la posición del puntero en la barra de estado usa las mismas unidades. La primera vez son pulgadas donde la
-computadora mide en pulgadas y milímetros en los demás lugares. Quedan activadas para todos los documentos hasta que
-las desactive.</p>
+<p class="shortcut">Ctrl+R</p>
+<p class="where">Ver &gt; Reglas; pestaña Ver &gt; Visualización</p>
+<p>Reglas arriba y a la izquierda del documento. Miden la página bajo el puntero (o la página a
+la vista) desde su esquina superior izquierda tal como se ve, en unidades de papel: el largo de
+la propia página es la franja más clara, y una línea marca dónde está el puntero.</p>
+<p>Haga clic con el botón derecho en una regla (o en el cuadrado donde se juntan) para elegir
+Pulgadas, Milímetros o Puntos; la posición del puntero en la barra inferior usa las mismas
+unidades. La primera vez son pulgadas donde la computadora mide en pulgadas y milímetros en los
+demás lugares. Quedan activadas para todos los documentos hasta que las desactive.</p>
 
 
 <h2 id="reading">Leer con comodidad</h2>
@@ -2758,6 +2871,52 @@ copia exacta (Guardar o Guardar como), así que sus firmas siguen siendo válida
 lo modifica, y entonces la firma deja de validarse.</p>
 
 
+<h2 id="audit-fixes">Protección del documento y edición segura</h2>
+<p>Aplicar censuras quita cualquier trazado vectorial que toque una marca, incluso la parte de ese
+trazado que queda fuera del cuadro. Al aplicarlas también se eliminan los metadatos, los archivos
+adjuntos, el texto oculto y los scripts, a menos que desactive esa opción. Revise el resultado antes de compartirlo. Buscar y censurar
+reemplaza el texto por [redacted] en las notas y los comentarios (se vuelven a escribir, de modo que no queda ninguna copia del
+texto en su apariencia ni en sus datos privados) y quita por completo los sellos, las imágenes y
+los archivos adjuntos que lo contienen, incluidos los datos privados y las apariencias de los sellos.</p>
+<p>Al guardar cambios en un PDF que ya está protegido, se conserva su propia protección exactamente como estaba: la
+misma contraseña de apertura, la misma contraseña de permisos y los mismos permisos, sin que se necesite ninguna contraseña. Así, un formulario
+bloqueado con una contraseña de permisos que usted no conoce se puede rellenar y guardar igualmente, y sigue
+bloqueado. (Solo en el caso poco frecuente de que la protección no se pueda conservar, KanzonasPDF le pide
+las contraseñas originales; si la solicitud falla o se cancela, el archivo existente queda intacto).
+Buscar y censurar solo examina el texto de las marcas que las personas ven (comentarios, etiquetas de sellos,
+nombres y fechas), no sus colores ni sus formas, de modo que censurar una palabra como "fill" no
+elimina marcas que no tienen relación con ella. Los documentos protegidos recientemente se excluyen de las copias de seguridad automáticas,
+y una copia de recuperación existente se elimina cuando se agrega la protección. Cada copia de recuperación tiene
+su propia identidad única, incluso en el caso de archivos con el mismo nombre.</p>
+<p><b>Imprimir</b> (menú Archivo, barra de herramientas, Ctrl+P) abre la ventana de impresión de KanzonasPDF con una vista previa
+de cada hoja tal como se imprimirá: elija la impresora y las copias, qué páginas (Todas, Página actual
+o una lista como 1-3, 5), la orientación (Automática gira cada hoja para ajustarla a su página), el tamaño
+(Ajustar al papel, o Tamaño real, que solo reduce las páginas demasiado grandes), si se imprimen las marcas
+y los campos de formulario, <b>Líneas finas oscuras</b> (activado salvo que lo desactive: cada línea se imprime con al
+menos 0,15 pt de grosor y sólida, para que las líneas finas de los planos no salgan tenues ni cortadas; desactivado,
+las líneas se imprimen exactamente tan finas como son), las <b>Marcas de corte</b> (vea Producción de impresión) y
+<b>Marcas fuera de las páginas</b> (solo se ofrece cuando una página tiene marcas junto a ella, en el gris):
+<b>Dejarlas fuera</b> (solo se imprime la página, como en cualquier programa de PDF), <b>En la misma hoja</b> (la hoja
+abarca la página y lo que está junto a ella, así que la página se imprime más pequeña) o <b>En una hoja extra después de
+la página</b> (la página se imprime a su tamaño, así que un plano conserva su escala, y la hoja siguiente la muestra
+tenue con lo que está junto a ella en su lugar). <b>Papel</b> muestra los tamaños de papel de la impresora (sin impresora, los tamaños de oficina y los de planos ANSI y Arquitectura); <b>Configurar página…</b> define los márgenes. Cada documento recuerda con qué se imprimió la última vez (impresora, papel, copias, páginas y lo demás) y abre la ventana Imprimir con ello. Use las flechas
+debajo de la vista previa para ver cada hoja. Las páginas se imprimen con la resolución de la impresora, hasta 600 ppp,
+y se procesan por franjas, de modo que incluso los planos grandes se imprimen nítidos sin usar mucha memoria.
+Las marcas y los campos de formulario siguen su propia opción de impresión, como en Acrobat: una hecha para verse
+solo en pantalla no se imprime, y una hecha para imprimirse sin verse en pantalla sí. Mientras imprime, una
+pequeña ventana indica en qué página va; <b>Cancelar</b> allí detiene el trabajo.</p>
+<p>Copiar, extraer y exportar requieren el permiso de copia, y también Combinar archivos e
+Insertar páginas desde archivo para cada PDF del que toman páginas: un PDF que no permite copiar se
+rechaza, a menos que escriba su contraseña de permisos (de propietario) cuando se le pida. Imprimir requiere el permiso de
+impresión y usa como máximo 150 ppp cuando la impresión de alta calidad está prohibida. Rellenar formularios
+y agregar marcas respetan sus permisos por separado: firmar un campo de formulario o ponerle la fecha solo necesita
+<b>Rellenar campos de formulario y firmar</b>, mientras que colocar una firma o la fecha en cualquier otro lugar
+de la página modifica la página. Un formulario que solo tiene campos de firma vacíos no está firmado, así que se abre
+para rellenarlo aunque esté protegido. Acoplar las páginas seleccionadas conserva las
+etiquetas de página, los vínculos salientes (y lo que une un vínculo a su subrayado y a sus palabras) y la
+calibración del dibujo. Acoplar deja como marcas las marcas de censura que aún no se han aplicado. La exportación a Excel escribe el texto del PDF como texto
+literal en las celdas, incluido el texto que comienza con un signo igual. El OCR desactiva la telemetría de ONNX Runtime
+antes de crear las sesiones de reconocimiento.</p>
 <h2 id="document">Herramientas de documento</h2>
 <h3 id="document-0">Reconocer texto (OCR)</h3>
 <p>Hace que las páginas escaneadas se puedan buscar y seleccionar (lee
