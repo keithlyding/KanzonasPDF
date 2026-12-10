@@ -4205,8 +4205,13 @@ underscores (______) where they are, and its check boxes become box characters (
 <p>Check the text against the scan: recognition can misread letters. A scanned page without
 recognized text comes in as one picture. The message after exporting lists the scanned pages of
 each kind.</p>
-<p>PowerPoint makes one slide per page holding a picture of the page (to show it as it looks; the
-text and drawings on a slide can't be edited as PowerPoint text and shapes).</p>
+<p>PowerPoint makes one slide per page: the page's text in text boxes you can edit (one per
+line), in its font, size and color, where it is on the page, over a picture of the rest of the
+page (its drawings, pictures and markups, which can't be edited as PowerPoint shapes). Text that
+doesn't run across the page (turned, or written down a drawing) stays in the picture. Scanned
+pages with recognized text are read as for Word, so their text comes out as text too. The page's
+text is also in the slide's speaker notes. A font the computer doesn't have is shown by
+PowerPoint in a similar one.</p>
 <p>Images make one picture per page, named after the name you choose plus the page number
 (plan_p1.png, plan_p2.png...); if any of them exist already, you're asked once before they're
 replaced.</p>

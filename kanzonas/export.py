@@ -1386,8 +1386,8 @@ _STYLE_WORDS = re.compile(r"(bold|italic|oblique|regular|book|medium|semibold|de
 
 
 def to_powerpoint(pdf_bytes, out_path, pages=None, progress=None, dpi=200):
-    """One slide per page: the page's text as PowerPoint text boxes (each paragraph one, in
-    its font, size, color, bold and italic, where it is on the page), over a picture of the
+    """One slide per page: the page's text as PowerPoint text boxes (each line one, in its
+    font, size, color, bold and italic, where it is on the page), over a picture of the
     rest of the page (drawings, pictures, markups), and the page's text in the slide's
     speaker notes. Scanned pages with recognized text are rebuilt first, as for Word
     (_readable): their text comes out as text in the fonts matched to the scan. Text that
@@ -1418,14 +1418,14 @@ def to_powerpoint(pdf_bytes, out_path, pages=None, progress=None, dpi=200):
             scale = min(sw / (page.rect.width * _EMU), sh / (page.rect.height * _EMU))
             left = (sw - page.rect.width * _EMU * scale) / 2
             top = (sh - page.rect.height * _EMU * scale) / 2
-            boxes = _slide_text(page)
-            picture = _without_text(doc, i, [b["rect"] for b in boxes], dpi)
+            lines = _slide_text(page)
+            picture = _without_text(doc, i, [line["rect"] for line in lines], dpi)
             slide = prs.slides.add_slide(blank)
             slide.shapes.add_picture(io.BytesIO(picture), int(left), int(top),
                                      int(page.rect.width * _EMU * scale),
                                      int(page.rect.height * _EMU * scale))
-            for box in boxes:
-                _add_text_box(slide, box, left, top, scale)
+            for line in lines:
+                _add_text_box(slide, line, left, top, scale)
             text = page.get_text().strip()
             if text:
                 slide.notes_slide.notes_text_frame.text = text
@@ -1447,14 +1447,14 @@ def _ppt_font(name):
 
 
 def _slide_text(page):
-    """The text of page that becomes text boxes: [{"rect", "lines": [{"base", "x", "spans":
-    [(text, font, size, rgb, bold, italic)]}], "gap"}], one per paragraph (a block of lines
-    one under the other, starting at the same place, evenly spaced; else one per line).
-    Only text that shows and runs across."""
+    """The lines of page's text that become text boxes: [{"base", "size", "asc",
+    "rect", "spans": [(text, font, size, rgb, bold, italic)]}]. Only text that shows and runs
+    across. Each line is a box of its own: a box of several lines needs its line spacing set
+    exactly, and programs place the first line of such a box differently (LibreOffice a
+    line's spacing less a fifth of the size under its top); one line they place alike."""
     found = []
     for block in page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE |
                                 pymupdf.TEXT_PRESERVE_LIGATURES)["blocks"]:
-        lines = []
         for line in block.get("lines", []):
             if abs(line["dir"][0] - 1) > 1e-3 or abs(line["dir"][1]) > 1e-3:
                 continue
@@ -1489,32 +1489,11 @@ def _slide_text(page):
             runs[0] = (runs[0][0].lstrip(),) + runs[0][1:]
             runs[-1] = (runs[-1][0].rstrip(),) + runs[-1][1:]
             first = spans[0]
-            lines.append({"base": first["origin"][1], "x": first["bbox"][0],
+            found.append({"base": first["origin"][1],
                           "size": max(s["size"] for s in spans),
                           "asc": _PPT_ASCENT.get(runs[0][1], 0.9),
                           "rect": pymupdf.Rect(line["bbox"]),
                           "spans": runs})
-        lines.sort(key=lambda l: l["base"])
-        # a paragraph: lines starting at the same place, evenly spaced
-        group = []
-        for line in lines + [None]:
-            if group and line is not None:
-                gaps = [b["base"] - a["base"] for a, b in zip(group, group[1:])]
-                gap = line["base"] - group[-1]["base"]
-                same = abs(line["x"] - group[0]["x"]) <= 0.5 * line["size"] and \
-                    0.8 * line["size"] <= gap <= 2.0 * line["size"] and \
-                    all(abs(gap - g) <= 0.15 * g for g in gaps)
-                if same:
-                    group.append(line)
-                    continue
-            if group:
-                rect = pymupdf.Rect(group[0]["rect"])
-                for l in group[1:]:
-                    rect |= l["rect"]
-                found.append({"rect": rect, "lines": group,
-                              "gap": (group[-1]["base"] - group[0]["base"]) / (len(group) - 1)
-                              if len(group) > 1 else None})
-            group = [line] if line is not None else []
     return found
 
 
@@ -1538,20 +1517,18 @@ def _without_text(doc, i, rects, dpi):
         tmp.close()
 
 
-def _add_text_box(slide, box, left, top, scale):
-    """Text box box (one of _slide_text's) on slide, the page placed at left, top (EMU) at
-    scale: no wrapping and no margins, so each line stays as long and where it is; its first
+def _add_text_box(slide, line, left, top, scale):
+    """Line line (one of _slide_text's) as a text box on slide, the page placed at left, top
+    (EMU) at scale: no wrapping and no margins, so it stays as long and where it is; its
     baseline on the page's."""
     from pptx.util import Emu, Pt
     from pptx.dml.color import RGBColor
     from pptx.enum.text import MSO_AUTO_SIZE
-    lines = box["lines"]
-    rect = box["rect"]
-    first = lines[0]
+    rect = line["rect"]
     k = _EMU * scale
-    # (the box's top where PowerPoint puts the first line's top: its font's ascender over
-    # the baseline)
-    y = first["base"] - first["asc"] * first["size"]
+    # (the box's top where PowerPoint puts the line's top: its font's ascender over the
+    # baseline)
+    y = line["base"] - line["asc"] * line["size"]
     shape = slide.shapes.add_textbox(Emu(int(left + rect.x0 * k)), Emu(int(top + y * k)),
                                      Emu(int(rect.width * k * 1.04) + 1),
                                      Emu(int((rect.y1 - y) * k) + 1))
@@ -1559,18 +1536,15 @@ def _add_text_box(slide, box, left, top, scale):
     tf.word_wrap = False
     tf.auto_size = MSO_AUTO_SIZE.NONE
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-    for n, line in enumerate(lines):
-        para = tf.paragraphs[0] if n == 0 else tf.add_paragraph()
-        if box["gap"]:
-            para.line_spacing = Pt(box["gap"] * scale)
-        for text, font, size, rgb, bold, italic in line["spans"]:
-            run = para.add_run()
-            run.text = text
-            run.font.name = font
-            run.font.size = Pt(max(1.0, round(size * scale, 1)))
-            run.font.bold = bold
-            run.font.italic = italic
-            run.font.color.rgb = RGBColor(*rgb)
+    para = tf.paragraphs[0]
+    for text, font, size, rgb, bold, italic in line["spans"]:
+        run = para.add_run()
+        run.text = text
+        run.font.name = font
+        run.font.size = Pt(max(1.0, round(size * scale, 1)))
+        run.font.bold = bold
+        run.font.italic = italic
+        run.font.color.rgb = RGBColor(*rgb)
     shape.name = "Text"
 
 

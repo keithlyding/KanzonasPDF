@@ -1530,7 +1530,7 @@ class Batch:
                 f.staged.append((p, "_p%d.%s" % (i + 1, ext)))
             return
         out = os.path.join(folder, "x." + ext)
-        if fmt == "word":
+        if fmt in ("word", "ppt"):
             from . import text_edit
             text_edit._system_fonts()      # (on this thread: see MainWindow.export_as)
         fn = {"word": export.to_word, "excel": export.to_excel, "ppt": export.to_powerpoint,

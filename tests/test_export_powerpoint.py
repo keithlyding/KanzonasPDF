@@ -1,4 +1,4 @@
-"""Export to PowerPoint: each page's text as PowerPoint text boxes (each paragraph one, in its
+"""Export to PowerPoint: each page's text as PowerPoint text boxes (each line one, in its
 font, size, color, bold and italic, where it is on the page) over a picture of the rest of the
 page, the page's text in the speaker notes; scanned pages with recognized text rebuilt first,
 as for Word.
@@ -76,11 +76,16 @@ class PrintedPage(unittest.TestCase):
         for t in ("Quarterly Report", "An italic remark.", "Inside a box"):
             self.assertIn(t, self.text)
 
-    def test_a_paragraph_is_one_box(self):
-        para = [b for b in self.boxes if "first paragraph" in b.text_frame.text]
-        self.assertEqual(len(para), 1)
-        self.assertEqual(len(para[0].text_frame.paragraphs), 3)
-        self.assertTrue(para[0].text_frame.paragraphs[2].text.startswith("the way"))
+    def test_each_line_a_box_where_it_is(self):
+        lines = [b for b in self.boxes if b.text_frame.text.startswith(
+            ("The first paragraph", "each one starting", "the way a paragraph"))]
+        self.assertEqual(len(lines), 3)
+        lines.sort(key=lambda b: b.top)
+        for a, b in zip(lines, lines[1:]):
+            self.assertEqual(a.left, b.left)
+            self.assertAlmostEqual((b.top - a.top) / 12700, 14, delta=0.05)
+        for b in lines:
+            self.assertEqual(len(b.text_frame.paragraphs), 1)
 
     def test_font_size_color_bold_italic(self):
         head = runs(self.text["Quarterly Report"])[0]
