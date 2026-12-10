@@ -86,7 +86,7 @@ def to_word(pdf_bytes, out_path, pages=None, progress=None):
     finally:
         os.remove(tmp)
     try:
-        _tidy_word(out_path)
+        _tidy_word(out_path, scans=bool(rebuilt))
     except Exception:
         pass        # (laid out as pdf2docx left it: all there, if cramped)
     return {"rebuilt": rebuilt, "unread": unread}
@@ -126,13 +126,17 @@ def _readable(src, wanted, progress=None):
     return out, rebuilt, unread
 
 
-def _tidy_word(path):
-    """Put right what pdf2docx leaves wrong in the Word file at path (see _side_by_side and
-    _tidy_table); left as it is when it has nothing to put right."""
+def _tidy_word(path, scans=False):
+    """Put right what pdf2docx leaves wrong in the Word file at path (see _side_by_side,
+    _tidy_table and, when it holds scanned pages rebuilt, _heading_apart); left as it is
+    when it has nothing to put right."""
     from docx import Document
     from docx.oxml.ns import qn
     doc = Document(path)
     changed = _side_by_side(doc.element.body)
+    if scans:
+        for p in list(doc.element.body.iter(qn("w:p"))):
+            changed = _heading_apart(p) or changed
     # a paragraph whose lines pdf2docx breaks itself (line breaks, tabs) has a right indent
     # leaving no room: a line a hair wider in Word's fonts wraps, and the page grows a line
     # (its last spills onto a page of its own). Its lines are already broken: no indent.
@@ -147,6 +151,55 @@ def _tidy_word(path):
         changed = _tidy_table(tbl) or changed
     if changed:
         doc.save(path)
+
+
+_HEADING_STEP = 0.8          # points: a heading's line this much larger or smaller than the
+                             # line after it, in one paragraph, is a paragraph of its own
+
+
+def _heading_apart(p):
+    """Split paragraph p (w:p) after a heading pdf2docx ran into the text under it: its first
+    runs all bold or underlined, ending a line (a space), then a run neither bold nor
+    underlined at another size. A rebuilt scan writes each line at one size, so a size
+    changing there is a line ending, not words set apart within one (seen on Windows: "POST
+    THIS CITATION" and its paragraph in one). True when split."""
+    import copy
+    from docx.oxml.ns import qn
+    runs = [r for r in p if r.tag == qn("w:r")]
+
+    def size(r):
+        sz = r.find(qn("w:rPr") + "/" + qn("w:sz"))
+        return int(sz.get(qn("w:val"))) / 2 if sz is not None else None
+
+    def marked(r):
+        rpr = r.find(qn("w:rPr"))
+        if rpr is None:
+            return False
+        for tag in ("w:b", "w:u"):
+            el = rpr.find(qn(tag))
+            if el is not None and el.get(qn("w:val")) not in ("0", "false", "none"):
+                return True
+        return False
+
+    def text(r):
+        return "".join(t.text or "" for t in r.iter(qn("w:t")))
+    for k in range(1, len(runs)):
+        before = [r for r in runs[:k] if text(r).strip()]
+        if not before or not text(runs[k]).strip() or not text(runs[k - 1])[-1:].isspace():
+            continue
+        a, b = size(runs[k - 1]), size(runs[k])
+        if a is None or b is None or abs(a - b) < _HEADING_STEP:
+            continue
+        if all(marked(r) for r in before) and not marked(runs[k]):
+            rest = copy.deepcopy(p)
+            for el in list(rest):
+                if el.tag != qn("w:pPr"):
+                    rest.remove(el)
+            for r in runs[k:]:
+                rest.append(r)              # (moved: a run is in one place only)
+            p.addnext(rest)
+            return True
+    return False
 
 
 def _side_by_side(body):

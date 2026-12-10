@@ -4577,14 +4577,18 @@ Word;</li>
 <p>Compare el texto con el escaneo: el reconocimiento puede leer mal algunas letras. Una página
 escaneada sin texto reconocido entra como una sola imagen. El mensaje que aparece al terminar la
 exportación indica las páginas escaneadas de cada tipo.</p>
-<p>PowerPoint crea una diapositiva por página: el texto de la página en cuadros de texto que
-puede editar (uno por línea), en su fuente, tamaño y color, donde está en la página, sobre una
-imagen del resto de la página (sus dibujos, imágenes y marcas, que no se pueden editar como
-formas de PowerPoint). El texto que no va de lado a lado de la página (girado, o escrito a lo
-largo de un dibujo) se queda en la imagen. Las páginas escaneadas con texto reconocido se leen
-como para Word, así que su texto también sale como texto. El texto de la página está además en
-las notas del orador de la diapositiva. Una fuente que el equipo no tiene, PowerPoint la muestra
-con otra parecida.</p>
+<p>PowerPoint crea una diapositiva por página:</p>
+<ul>
+<li>el texto de la página en cuadros de texto que puede editar (uno por línea), en su fuente,
+tamaño y color, donde está en la página;</li>
+<li>sobre una imagen del resto de la página: sus dibujos, imágenes y marcas, que no se pueden
+editar como formas de PowerPoint;</li>
+<li>el texto de la página, de nuevo, en las notas del orador de la diapositiva.</li>
+</ul>
+<p>El texto que no está horizontal (girado, o escrito a lo largo de un dibujo) se queda en la
+imagen. Las páginas escaneadas con texto reconocido se leen como para Word, así que su texto
+también sale como texto. Una fuente que el equipo no tiene, PowerPoint la muestra con otra
+parecida.</p>
 <p>Imágenes crea una imagen por página, con el nombre que elija más el número de página
 (plano_p1.png, plano_p2.png...); si alguna ya existe, se le pregunta una vez antes de
 reemplazarlas.</p>
@@ -5253,7 +5257,8 @@ alcanzó el límite de GitHub para su red), un aviso en la parte inferior de la 
 con <b>Reintentar</b> y <b>Cerrar</b>. Puede seguir trabajando; no vuelve a intentarlo por sí
 sola.</p>
 <p>No se descarga ni se instala nada hasta que hace clic en un botón. Desmarque la búsqueda
-automática para no contactar nunca con GitHub.</p>
+automática y KanzonasPDF nunca se comunica con GitHub por sí solo; Ayuda &gt; Buscar
+actualizaciones sigue consultándolo cuando usted lo elige.</p>
 <h3 id="install-8">Ayuda &gt; Informar un problema o sugerir una idea...</h3>
 <p><b>Ayuda &gt; Informar un problema o sugerir una idea...</b> abre la página de KanzonasPDF en
 GitHub en su navegador, con formularios para informar un error o proponer una idea (se necesita
