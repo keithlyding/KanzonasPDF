@@ -65,7 +65,8 @@ the rules for writing a manual in `help/SPEC.md`. Never edit `kanzonas/help_wind
 change it there first, then here run `python tools/update_help.py <that site commit>` on a
 branch (it copies the file in unchanged and records the commit and SHA-256 in
 `kanzonas/HELP_SOURCE.txt`; tests/test_help_source.py fails if the copy doesn't match that
-record), as a user-facing change. What it shows is this app's own (`kanzonas/help.py`, the
+record; `.gitattributes` keeps git from giving it Windows line endings), as a user-facing
+change. What it shows is this app's own (`kanzonas/help.py`, the
 manual, the All commands chapter), written by help/SPEC.md.
 
 ## Plans and decisions
