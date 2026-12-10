@@ -5261,7 +5261,8 @@ risposto o è stato raggiunto il limite di GitHub per la tua rete), un avviso in
 finestra lo segnala, con <b>Riprova</b> e <b>Chiudi</b>. Puoi continuare a lavorare; non riprova
 da sola.</p>
 <p>Non viene scaricato né installato nulla finché non fai clic su un pulsante. Togli la spunta
-alla verifica automatica per non contattare mai GitHub.</p>
+alla verifica automatica e KanzonasPDF non contatta mai GitHub da solo; Guida &gt; Verifica
+aggiornamenti lo contatta comunque quando la scegli.</p>
 <h3 id="install-8">Guida &gt; Segnala un problema o suggerisci un'idea...</h3>
 <p><b>Guida &gt; Segnala un problema o suggerisci un'idea...</b> apre la pagina di KanzonasPDF su
 GitHub nel browser, con moduli per segnalare un bug o proporre un'idea (per inviarli serve un

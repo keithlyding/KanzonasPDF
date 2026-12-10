@@ -5248,7 +5248,8 @@ alcanzó el límite de GitHub para su red), un aviso en la parte inferior de la 
 con <b>Reintentar</b> y <b>Cerrar</b>. Puede seguir trabajando; no vuelve a intentarlo por sí
 sola.</p>
 <p>No se descarga ni se instala nada hasta que hace clic en un botón. Desmarque la búsqueda
-automática para no contactar nunca con GitHub.</p>
+automática y KanzonasPDF nunca se comunica con GitHub por sí solo; Ayuda &gt; Buscar
+actualizaciones sigue consultándolo cuando usted lo elige.</p>
 <h3 id="install-8">Ayuda &gt; Informar un problema o sugerir una idea...</h3>
 <p><b>Ayuda &gt; Informar un problema o sugerir una idea...</b> abre la página de KanzonasPDF en
 GitHub en su navegador, con formularios para informar un error o proponer una idea (se necesita

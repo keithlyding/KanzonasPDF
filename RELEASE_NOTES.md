@@ -12,7 +12,7 @@ see the English.
 ## 1.20
 
 **New**
-- Export to Word of scanned pages holds up on real forms and letters: bold and italic words stay bold and italic, word by word, and underlined headings stay underlined. A form's lines to write on become underscores where they are (a signature's line over its label, a date's line with its slashes), and its check boxes become box characters, so you can fill the form in in Word.
+- Export to Word of scanned pages holds up on real forms and letters: bold and italic words stay bold and italic, word by word, and underlined headings stay underlined. A form's lines to write on become underscores where they are (a signature's line over its label, a date's line with its slashes), and its check boxes become box characters, so you can fill in the form in Word.
 - Checking for updates: KanzonasPDF now checks the first time you open it each day, and at 8 AM if it's open then, never at other times. When it can't reach GitHub, a notice at the bottom of the window says why, with Try again.
 
 **Fixed**

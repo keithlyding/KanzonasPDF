@@ -381,6 +381,48 @@ class UnderlinedHeadings(unittest.TestCase):
             self.assertFalse(bold or underline, (text, self.paras))
 
 
+class HeadingRunIn(unittest.TestCase):
+    """A heading pdf2docx ran into the paragraph under it (on Windows: "POST THIS CITATION
+    The employer must post...", one paragraph) is split off again when the file holds
+    rebuilt scanned pages; words set apart within a line are left alone."""
+
+    def para(self, runs):
+        from docx import Document
+        from docx.shared import Pt
+        doc = Document()
+        p = doc.add_paragraph()
+        for text, size, bold, underline in runs:
+            r = p.add_run(text)
+            r.font.size, r.bold, r.underline = Pt(size), bold, underline
+        out = os.path.join(tempfile.mkdtemp(), "t.docx")
+        doc.save(out)
+        self.addCleanup(os.rmdir, os.path.dirname(out))
+        self.addCleanup(os.remove, out)
+        return out
+
+    def texts(self, path):
+        from docx import Document
+        return [p.text for p in Document(path).paragraphs if p.text.strip()]
+
+    def test_split_off(self):
+        path = self.para([("POST THIS CITATION ", 11, True, True),
+                          ("The employer must post it. ", 10, False, False),
+                          ("Near each place.", 10, False, False)])
+        export._tidy_word(path, scans=True)
+        self.assertEqual(self.texts(path), ["POST THIS CITATION ",
+                                            "The employer must post it. Near each place."])
+
+    def test_left_alone(self):
+        runs = [("Total: ", 11, True, False), ("$5,350.00", 11, False, False)]
+        path = self.para(runs)                        # (one size: words of one line)
+        export._tidy_word(path, scans=True)
+        self.assertEqual(self.texts(path), ["Total: $5,350.00"])
+        path = self.para([("POST THIS CITATION ", 11, True, True),
+                          ("The employer must post it.", 10, False, False)])
+        export._tidy_word(path)                       # (no scanned page in it)
+        self.assertEqual(len(self.texts(path)), 1)
+
+
 class HollowHeadings(unittest.TestCase):
     """Bold headings a poor copier printed hollow, their outline hatched inside (as on a
     scanned state citation, 10 Dec 2026), stay bold in Word: their strokes measured as the

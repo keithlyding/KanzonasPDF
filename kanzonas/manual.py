@@ -4199,7 +4199,7 @@ underlined;</li>
 <li>the lines of a table or form become a Word table;</li>
 <li>a form's lines to write on (beside a label, or over it as for a signature) become
 underscores (______) where they are, and its check boxes become box characters (&#9744;,
-&#9746; when ticked), so you can fill the form in in Word;</li>
+&#9746; when ticked), so you can fill in the form in Word;</li>
 <li>what else is printed (a logo, a signature, a stamp) comes in as pictures.</li>
 </ul>
 <p>Check the text against the scan: recognition can misread letters. A scanned page without
@@ -4809,8 +4809,9 @@ seconds ("Checked for updates: You have the latest version").</p>
 <p>When the check can't reach GitHub (no connection, GitHub didn't answer, or GitHub's limit
 for your network was reached), a notice at the bottom of the window says so, with <b>Try
 again</b> and <b>Close</b>. You can keep working; it doesn't try again by itself.</p>
-<p>Nothing is downloaded or installed until you click a button. Untick the automatic check to
-never contact GitHub.</p>
+<p>Nothing is downloaded or installed until you click a button. Untick the automatic check and
+KanzonasPDF never contacts GitHub by itself; Help &gt; Check for updates still asks when you
+choose it.</p>
 <h3 id="install-8">Help &gt; Report a problem or suggest an idea...</h3>
 <p><b>Help &gt; Report a problem or suggest an idea...</b> opens KanzonasPDF's page on GitHub in
 your browser, with forms for a bug report or an idea (a free GitHub account is needed to send
