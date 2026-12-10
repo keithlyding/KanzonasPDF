@@ -39,6 +39,8 @@ clutter for everyone for a feature few would use. Kept here in case more people 
   download; Stamps and the Image tool (SVG) place symbols today.
 - **Auto-numbered captions under pictures** (Figure 1, 2..., renumbered as in Word): a word
   processor's feature.
+- **A Slide 16:9 page size preset** in New PDF and Insert blank page (the owner, 10 Dec 2026:
+  dropped from "pages of any size"): slide-making; a Custom size covers it.
 - **Presentations, as an alternative to LaTeX Beamer** (a ribbon tab for templates and themes,
   new pages from a template, Xournal++-style style and content layers): making slides is a
   presentation program's job.
