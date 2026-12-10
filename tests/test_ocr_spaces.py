@@ -67,6 +67,11 @@ class LeftAsRead(unittest.TestCase):
             self.assertEqual(ocr._spaced(gray, box, text), text)
             self.assertEqual(ocr._spaced(gray, box, text.replace(" ", "")), text)
 
+    def test_a_number_alone(self):
+        for text in ("$1350.00", "Total $1350.00"):
+            gray, box = line_picture(text, font="hebo")
+            self.assertEqual(ocr._spaced(gray, box, text.replace(" ", "")), text)
+
     def test_one_word(self):
         gray, box = line_picture("SPECIFICATIONS", font="hebo", size=14)
         self.assertEqual(ocr._spaced(gray, box, "SPECIFICATIONS"), "SPECIFICATIONS")

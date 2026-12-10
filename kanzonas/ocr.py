@@ -249,6 +249,9 @@ _HELV = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 2
          556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584]
 
 
+_NUMBER = set("0123456789.,")
+
+
 def _width(c):
     o = ord(c)
     return _HELV[o - 32] if 32 <= o <= 126 else 556
@@ -334,6 +337,11 @@ def _spaced(gray, box, text):
     seen = [w for k, w in found.items() if k in read] or \
         (list(found.values()) if len(found) > 2 else [])
     least = 0.7 * float(np.median(seen)) if seen else 0
+    if not seen:
+        # nothing to tell a space's width by: a number isn't split ("$1350.00", the gap
+        # after a 1 is almost a space's)
+        found = {k: w for k, w in found.items()
+                 if not (letters[k - 1] in _NUMBER and letters[k] in _NUMBER)}
     cuts = read | {k for k, w in found.items() if w >= least}
     return " ".join(letters[a:b] for a, b in zip([0] + sorted(cuts), sorted(cuts) + [None]))
 
