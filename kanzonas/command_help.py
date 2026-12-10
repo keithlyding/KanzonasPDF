@@ -43,6 +43,7 @@ def _descriptions():
         "Split view": tr("Show the document twice, side by side, to see two places at once"),
         "Grid settings": tr("The grid's spacing, color and whether markups snap to it"),
         "Match system": tr("Light or dark, as the operating system is set"),
+        "Match Windows": tr("Light or dark, as Windows is set"),          # (its name on Windows)
         "Light": tr("Dark text on a light background"),
         "Dark": tr("Light text on a dark background"),
         "Show text labels on toolbars": tr("Show each toolbar button's name beside its icon"),

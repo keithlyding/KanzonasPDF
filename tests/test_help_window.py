@@ -240,6 +240,14 @@ class AllCommands(unittest.TestCase):
         self.addCleanup(d.deleteLater)
         self.assertEqual(d.chapters[-1].id, "commands")
 
+    def test_a_command_named_differently_on_each_system_has_a_description_everywhere(self):
+        """View > Theme's first command is Match Windows on Windows, Match system elsewhere:
+        the Windows build found Match Windows with no description."""
+        from kanzonas import command_help
+        known = command_help._descriptions()
+        for name in ("Match Windows", "Match system"):
+            self.assertTrue(known.get(name), name)
+
 
 if __name__ == "__main__":
     unittest.main()

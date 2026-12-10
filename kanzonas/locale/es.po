@@ -12321,6 +12321,9 @@ msgstr "El espaciado y el color de la cuadrícula, y si las marcas se ajustan a 
 msgid "Light or dark, as the operating system is set"
 msgstr "Claro u oscuro, según la configuración del sistema operativo"
 
+msgid "Light or dark, as Windows is set"
+msgstr "Claro u oscuro, según la configuración de Windows"
+
 msgid "Dark text on a light background"
 msgstr "Texto oscuro sobre fondo claro"
 

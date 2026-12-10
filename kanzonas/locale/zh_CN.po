@@ -13436,6 +13436,9 @@ msgstr "网格的间距、颜色以及标注是否对齐到网格"
 msgid "Light or dark, as the operating system is set"
 msgstr "浅色或深色，跟随操作系统设置"
 
+msgid "Light or dark, as Windows is set"
+msgstr "浅色或深色，跟随 Windows 设置"
+
 msgid "Dark text on a light background"
 msgstr "浅色背景上的深色文字"
 

@@ -12385,6 +12385,9 @@ msgstr "La spaziatura e il colore della griglia, e se le annotazioni vi si aggan
 msgid "Light or dark, as the operating system is set"
 msgstr "Chiaro o scuro, come è impostato il sistema operativo"
 
+msgid "Light or dark, as Windows is set"
+msgstr "Chiaro o scuro, come è impostato Windows"
+
 msgid "Dark text on a light background"
 msgstr "Testo scuro su sfondo chiaro"
 
