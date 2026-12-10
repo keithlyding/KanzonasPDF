@@ -9,6 +9,50 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.10
+
+**New**
+- Export to Word keeps the text, tables and pictures of scanned pages with recognized text (OCR): each line comes out as text in the font and size matched to the scan, ruled tables as Word tables, and a logo or signature as a picture. Before, each scanned page was one picture. Check the text against the scan, since recognition can misread letters.
+
+**Fixed**
+- Recognize text (OCR) puts back the spaces between words the engine ran together ("GENERALNOTES"), so Find, copying and Export to Word see separate words.
+- Export to Word: pages turned with Rotate pages lost all their text; they now come out as they're shown.
+- Edit text on a scanned page: narrow letters, such as a date stamp's, are written as narrow, at their own height, instead of much larger and longer.
+- Text drawn stretched or narrowed (such as CAD text with a width factor) keeps its width when you move, recolor or restyle it in Edit objects, or change it with Edit text.
+
+## 1.19.10 (es)
+
+**Novedades**
+- Exportar a Word conserva el texto, las tablas y las imágenes de las páginas escaneadas con texto reconocido (OCR): cada línea sale como texto con la fuente y el tamaño que coinciden con el escaneo, las tablas con líneas como tablas de Word, y un logotipo o una firma como imagen. Antes, cada página escaneada era una sola imagen. Compare el texto con el escaneo, ya que el reconocimiento puede leer mal algunas letras.
+
+**Correcciones**
+- Reconocer texto (OCR) recupera los espacios entre las palabras que el motor juntaba ("GENERALNOTES"), de modo que Buscar, copiar y Exportar a Word ven palabras separadas.
+- Exportar a Word: las páginas giradas con Girar páginas perdían todo su texto; ahora salen tal como se ven.
+- Editar texto en una página escaneada: las letras estrechas, como las de un sello de fecha, se escriben igual de estrechas y a su propia altura, en lugar de mucho más grandes y largas.
+- El texto dibujado estirado o estrechado (como el texto CAD con un factor de anchura) conserva su anchura al moverlo, cambiarle el color o el estilo en Editar objetos, o cambiarlo con Editar texto.
+
+## 1.19.10 (it)
+
+**Novità**
+- Esporta in Word mantiene il testo, le tabelle e le immagini delle pagine scansionate con testo riconosciuto (OCR): ogni riga esce come testo nel font e nella dimensione che corrispondono alla scansione, le tabelle a linee come tabelle di Word, e un logo o una firma come immagine. Prima ogni pagina scansionata era un'unica immagine. Confronta il testo con la scansione, perché il riconoscimento può leggere male qualche lettera.
+
+**Correzioni**
+- Riconosci testo (OCR) rimette gli spazi tra le parole che il motore attaccava ("GENERALNOTES"), così Trova, la copia ed Esporta in Word vedono parole separate.
+- Esporta in Word: le pagine girate con Ruota pagine perdevano tutto il testo; ora escono come le vedi.
+- Modifica testo su una pagina scansionata: le lettere strette, come quelle di un timbro con la data, vengono scritte altrettanto strette e alla loro altezza, invece che molto più grandi e lunghe.
+- Il testo disegnato allargato o ristretto (come il testo CAD con un fattore di larghezza) mantiene la sua larghezza quando lo sposti, ne cambi colore o stile in Modifica oggetti, o lo modifichi con Modifica testo.
+
+## 1.19.10 (zh_CN)
+
+**新功能**
+- “导出到 Word”现在会保留带有识别文本（OCR）的扫描页上的文本、表格和图片：每一行都作为文本导出，使用与扫描件匹配的字体和字号；带线框的表格导出为 Word 表格；徽标或签名导出为图片。以前每个扫描页都只是一张图片。识别可能会读错字母，请对照扫描件检查文本。
+
+**修复**
+- “识别文本 (OCR)”会补回识别引擎连在一起的单词之间的空格（如“GENERALNOTES”），因此查找、复制和导出到 Word 都能看到分开的单词。
+- 导出到 Word：用“旋转页面”转过的页面以前会丢失全部文本；现在会按显示的样子导出。
+- 在扫描页上“编辑文本”：窄字母（如日期印章上的字母）现在按原来的宽窄和高度写入，而不是变得大得多、长得多。
+- 拉宽或压窄绘制的文本（例如带宽度因子的 CAD 文本）在“编辑对象”中移动、改色或改样式，或用“编辑文本”修改时，会保持原有宽度。
+
 ## 1.19.9
 
 **Fixed**
