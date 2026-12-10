@@ -238,7 +238,7 @@ a decision changes or a piece of work lands. Details of each version are in
   with wider line spacing than the first draft (the owner: "the lines are spaced way too
   tightly"); the manual and what the window shows are this app's own, and every change to
   the help is checked with the Kanzonas-Site session before it merges (AGENTS.md).
-- **Scanned pages in Edit objects and CAD mode** (VERSION; the owner, 10 Dec 2026: on a scanned
+- **Scanned pages in Edit objects and CAD mode** (1.19.9; the owner, 10 Dec 2026: on a scanned
   and OCR'd document "it doesn't highlight like it used to. I can't click on things either. I
   can only double click. And my lasso select doesn't work at all"). The recognized text (OCR:
   invisible text lying on a picture) is the page's text there: hover, click, box and lasso take

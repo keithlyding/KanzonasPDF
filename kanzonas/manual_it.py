@@ -123,8 +123,8 @@ della barra multifunzione contiene tutti i menu, e tutte le scorciatoie da tasti
 funzionare.</li>
 <li><b>Visualizza &gt; Comprimi barra multifunzione</b> (Ctrl+F1, o doppio clic su una scheda)
 mostra solo i nomi delle schede. Fai clic su una scheda per aprirla per un momento: si richiude
-quando usi un comando, fai clic altrove nella finestra o premi Esc (quel clic la chiude e
-basta). Fai doppio clic su una scheda per lasciare aperta la barra.</li>
+quando usi un comando, fai clic altrove nella finestra o premi Esc (quel clic non fa
+altro). Fai doppio clic su una scheda per lasciare aperta la barra.</li>
 <li>Togli la spunta da <b>Visualizza &gt; Barra multifunzione (al posto delle barre degli
 strumenti)</b> per le classiche barre degli strumenti compatte (zoom, numero di pagina e Trova
 tornano allora nella barra degli strumenti superiore).</li>

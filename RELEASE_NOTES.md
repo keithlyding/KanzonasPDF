@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.9
+
+**Fixed**
+- Edit objects and CAD mode now find the words on scanned pages with recognized text (OCR): the pointer outlines them, and a click, box or lasso selects them. Moved or deleted, the words in the scan move or go too.
+
+## 1.19.9 (es)
+
+**Correcciones**
+- Editar objetos y el modo CAD ahora encuentran las palabras de las páginas escaneadas con texto reconocido (OCR): el puntero las contornea, y un clic, un recuadro o un lazo las selecciona. Al moverlas o eliminarlas, las palabras del escaneo también se mueven o desaparecen.
+
+## 1.19.9 (it)
+
+**Correzioni**
+- Modifica oggetti e la modalità CAD ora trovano le parole delle pagine scansionate con testo riconosciuto (OCR): il puntatore le contorna, e un clic, un riquadro o un lazo le seleziona. Spostate o eliminate, anche le parole nella scansione si spostano o spariscono.
+
+## 1.19.9 (zh_CN)
+
+**修复**
+- “编辑对象”和 CAD 模式现在可以找到带有识别文本（OCR）的扫描页上的文字：指针悬停时会勾勒出文字轮廓，单击、框选或套索即可选中。移动或删除这些文字时，扫描件中的文字也会随之移动或消失。
+
 ## 1.19.8
 
 **New**
