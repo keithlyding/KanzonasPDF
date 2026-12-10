@@ -250,6 +250,15 @@ a decision changes or a piece of work lands. Details of each version are in
   size of text"): the size comes out right also when the OCR lost the spaces between words,
   and grain on the paper no longer makes regular letters bold; a click on recognized words
   with Edit text selects them.
+- **Export to Word of scanned pages** (1.19.10; the owner, 10 Dec 2026: "export to word only
+  exports it as pictures of each page"). A scanned page with recognized text is rebuilt before
+  pdf2docx reads it: its lines written to show in the font matched to the scan, its ruled
+  tables as lines (a Word table), its logo and signature as pictures. Turned pages keep their
+  text in Word (they lost it, printed ones too). With it: OCR puts back the spaces between
+  words the engine drops; condensed scanned letters (a date stamp) are written narrowed at
+  their own height; stretched text keeps its stretch when written again. Still rough: pdf2docx
+  lays out a header's lines its own way, and short lines of digits can come out the wrong
+  weight.
 
 - 1.19.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **auto-hide ribbon** as in
   Office. With the ribbon collapsed, a click on a tab opens it, pushing the page down (not

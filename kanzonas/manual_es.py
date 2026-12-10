@@ -2871,6 +2871,10 @@ antiguas en cada fuente estándar y en las fuentes instaladas habituales (Arial,
 Roman, Courier New y otras), normal, negrita y cursiva, las compara con las letras escaneadas y usa
 la más parecida, con el tamaño y sobre la línea base que encajan, en el color de tinta del escaneo
 (gris, azul...).</li>
+<li>Las letras estrechas o anchas, como las mayúsculas condensadas de un sello de fecha, se
+escriben en la fuente a su propia altura, estrechadas o ensanchadas para que la línea nueva sea
+tan larga como la antigua. El editor también muestra el texto estrechado, y la barra de estado indica
+el ancho ("Se igualó el escaneo: Helvetica Negrita, 19 pt, al 66% de ancho...").</li>
 <li>El editor se abre con esa fuente y ese tamaño, y la barra de estado indica con qué se igualó
 ("Se igualó el escaneo: Helvetica Bold, 11 pt"). Una fuente o un tamaño elegidos en Propiedades
 siguen teniendo prioridad.</li>
@@ -4375,8 +4379,13 @@ carta. La memoria que usó el OCR vuelve al sistema cuando termina, y la del pro
 <p>Con cualquier precisión, una página escaneada al revés se detecta y se lee girada a la posición
 correcta, y las líneas que están al revés o en vertical en la página reciben su texto donde están
 sus letras, de modo que Buscar, así como Buscar y censurar, abarcan las palabras correctas.</p>
+<p>Las palabras que el motor junta (a menudo lee una línea en mayúsculas como GENERALNOTES)
+recuperan sus espacios a partir de los huecos que hay entre ellas en el escaneo, de modo que
+Buscar, copiar y Exportar a Word ven palabras separadas. Los espacios que el motor sí leyó se
+conservan siempre.</p>
 <p class="tip">Editar texto cambia luego las palabras del escaneo con una fuente que coincide (vea
-<a href="#edittext">Editar el texto propio del PDF</a>).</p>
+<a href="#edittext">Editar el texto propio del PDF</a>), y Exportar a Word crea párrafos y tablas
+con ellas (vea <a href="#document-8">Exportar</a>).</p>
 <h3 id="document-1">Censura</h3>
 <p class="shortcut">Shift+R</p>
 <p class="where">Documento &gt; Censura; Proteger &gt; Censura</p>
@@ -4550,6 +4559,19 @@ imagen que cubre toda la página; para esas páginas use una Marca de agua.</p>
 <li>Imágenes (PNG), Imágenes (JPEG);</li>
 <li>Texto sin formato (.txt).</li>
 </ul>
+<p>Word crea párrafos, tablas e imágenes a partir de la página, para editarla en Word. Una página
+girada con Girar páginas sale tal como se ve.</p>
+<p>Las <b>páginas escaneadas</b> necesitan antes su texto reconocido (Herramientas &gt; Reconocer
+texto (OCR)..., o el OCR de su escáner). Entonces:</p>
+<ul>
+<li>cada línea se escribe como texto, con la fuente, el tamaño y el color que coinciden con el
+escaneo;</li>
+<li>las líneas de una tabla o un formulario pasan a ser una tabla de Word;</li>
+<li>lo demás que está impreso (un logotipo, una firma, un sello) entra como imágenes.</li>
+</ul>
+<p>Compare el texto con el escaneo: el reconocimiento puede leer mal algunas letras. Una página
+escaneada sin texto reconocido entra como una sola imagen. El mensaje que aparece al terminar la
+exportación indica las páginas escaneadas de cada tipo.</p>
 <p>PowerPoint crea una diapositiva por página con una imagen de la página (para mostrarla tal como
 se ve; el texto y los dibujos de una diapositiva no se pueden editar como texto y formas de
 PowerPoint).</p>

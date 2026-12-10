@@ -237,6 +237,115 @@ def _starts(length):
     return starts
 
 
+# Helvetica's letter widths (thousandths of the type size, Adobe's AFM for the standard PDF
+# font), ASCII space to tilde: how wide each letter is next to the others, to tell where the
+# gaps seen between words fall in the text. (A table, not PyMuPDF: tiles are read on worker
+# threads.)
+_HELV = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
+         556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+         1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
+         667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+         333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
+         556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584]
+
+
+_NUMBER = set("0123456789.,")
+
+
+def _width(c):
+    o = ord(c)
+    return _HELV[o - 32] if 32 <= o <= 126 else 556
+
+
+def _spaced(gray, box, text):
+    """text with the spaces between words that the engine dropped put back ("GENERALNOTES"
+    for "GENERAL NOTES": it often reads a line of English that way), from the gaps seen
+    between the words in the picture. gray: the pixels the box is in (any thread: numpy
+    only). Spaces it read are kept; a line it spaced as the picture shows is left alone."""
+    import numpy as np
+    (ax, ay), (bx, by) = box[0], box[1]                  # top edge, in reading order
+    if bx - ax <= 0 or abs(by - ay) > 0.1 * (bx - ax):
+        return text                    # (only lines running level, left to right)
+    words = text.split()
+    if not words or not any(c.isalnum() for c in text):
+        return text
+    xs, ys = [p[0] for p in box], [p[1] for p in box]
+    left, right = max(0, int(min(xs))), min(gray.shape[1], int(np.ceil(max(xs))))
+    top, bottom = max(0, int(min(ys))), min(gray.shape[0], int(np.ceil(max(ys))))
+    tall = bottom - top
+    if tall < 6 or right - left < 2 * tall:
+        return text
+    g = gray[top:bottom, left:right]
+    paper, dark = float(np.percentile(g, 90)), float(np.percentile(g, 2))
+    if paper - dark < 40:
+        return text
+    ink = g < (paper + dark) / 2
+    rows = np.nonzero(ink.any(axis=1))[0]
+    cols = ink.any(axis=0)
+    inked = np.nonzero(cols)[0]
+    if len(inked) < 2:
+        return text
+    cols = cols[inked[0]:inked[-1] + 1]
+    tall = rows[-1] - rows[0] + 1             # the letters' own height, not the box's
+    runs, start = [], None                     # blank runs inside the line: [start, end)
+    for i, v in enumerate(cols):
+        if not v and start is None:
+            start = i
+        elif v and start is not None:
+            runs.append((start, i))
+            start = None
+    if not runs:
+        return text
+    # a word gap: well wider than the gaps between letters, and a fair part of the letters'
+    # height (a space is about a quarter of an em; capitals are 0.7 em tall, a line with
+    # ascenders and descenders 0.9)
+    letter_gap = float(np.median([b - a for a, b in runs]))
+    gaps = [(a, b) for a, b in runs if b - a >= max(0.2 * tall, 2.5 * letter_gap)]
+    if len(gaps) <= len(words) - 1:
+        return text
+    # the words in the picture: ink between those gaps; the letters shared out among them by
+    # their widths (the gaps themselves left out of both)
+    edges = [0] + [x for gap in gaps for x in gap] + [len(cols)]
+    pieces = [edges[i + 1] - edges[i] for i in range(0, len(edges), 2)]
+    letters = "".join(words)
+    n = len(letters)
+    if n < len(pieces):
+        return text
+    # each piece of ink gets a run of letters as wide as it is, all fitted at once (a
+    # running total would carry one word's error into the next: fonts aren't Helvetica)
+    at = np.concatenate([[0], np.cumsum([_width(c) for c in letters])]).astype(float)
+    at *= sum(pieces) / at[-1]
+    run = at[None, :] - at[:, None]           # run[a, b]: letters a..b-1 drawn this wide
+    ok = np.triu(np.ones((n + 1, n + 1), bool), 1)
+    cost = np.full(n + 1, np.inf)
+    cost[0] = 0.0
+    back = []
+    for piece in pieces:
+        step = np.where(ok, cost[:, None] + (run - piece) ** 2, np.inf)
+        back.append(np.argmin(step, axis=0))
+        cost = step[back[-1], np.arange(n + 1)]
+    found, b = {}, n                           # letters before each gap: the gap's width
+    for j in range(len(pieces) - 1, 0, -1):
+        b = int(back[j][b])
+        found[b] = gaps[j - 1][1] - gaps[j - 1][0]
+    read, n = set(), 0
+    for w in words[:-1]:                       # the spaces it read
+        n += len(w)
+        read.add(n)
+    # how wide a space is here: the gaps where it read one too, or else most of the gaps; a
+    # narrower gap is inside a word ("120" in Helvetica: the 1 stands well clear of the 2)
+    seen = [w for k, w in found.items() if k in read] or \
+        (list(found.values()) if len(found) > 2 else [])
+    least = 0.7 * float(np.median(seen)) if seen else 0
+    if not seen:
+        # nothing to tell a space's width by: a number isn't split ("$1350.00", the gap
+        # after a 1 is almost a space's)
+        found = {k: w for k, w in found.items()
+                 if not (letters[k - 1] in _NUMBER and letters[k] in _NUMBER)}
+    cuts = read | {k for k, w in found.items() if w >= least}
+    return " ".join(letters[a:b] for a, b in zip([0] + sorted(cuts), sorted(cuts) + [None]))
+
+
 def _read_tile(tile, tx, ty, x0, y0, xs, ys):
     """Read one tile (any thread: no PyMuPDF here); its lines in whole-image pixels, each
     line once: the tile that holds its centre outside the shared overlap keeps it."""
@@ -248,6 +357,10 @@ def _read_tile(tile, tx, ty, x0, y0, xs, ys):
     hi_y = y0 + TILE_PX - (OVERLAP_PX / 2 if ty < len(ys) - 1 else 0)
     out = []
     for box, text, conf in result:
+        try:
+            text = _spaced(tile, box, text)
+        except Exception:
+            pass        # (spaces are a nicety: the line as the engine read it)
         box = [[p[0] + x0, p[1] + y0] for p in box]
         cx = sum(p[0] for p in box) / 4
         cy = sum(p[1] for p in box) / 4

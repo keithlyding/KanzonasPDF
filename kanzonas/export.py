@@ -49,20 +49,204 @@ def _pages(doc, pages):
 
 
 def to_word(pdf_bytes, out_path, pages=None, progress=None):
+    """The pages as an editable Word document (pdf2docx: paragraphs, tables, pictures).
+
+    pdf2docx reads only text that shows, so a scanned page (a picture of the paper with its
+    recognized text, OCR, laid over it invisibly) came out as one picture. Such pages are
+    rebuilt first (_rebuilt_scan): their recognized text written to show, in the font, size
+    and color matched to the scan, the ruled lines of tables and forms as lines, and what
+    else is printed (a logo, a signature) as pictures; pdf2docx then makes paragraphs and
+    tables of them. pdf2docx also leaves out the text of a turned page (Rotate pages): those
+    are drawn upright first, as they're shown. Returns {"rebuilt": [page numbers, 1-based], "unread": [scanned pages
+    without recognized text, kept as pictures]}."""
     from pdf2docx import Converter
+    src = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    wanted = list(_pages(src, pages))
+    rebuilt, unread = [], []
+    try:
+        from . import scan_text
+        scans = {i for i in wanted if scan_text.scanned_page(src[i])}
+        unread = [i + 1 for i in wanted if i not in scans and _bare_scan(src[i])]
+        if scans or any(src[i].rotation for i in wanted):
+            out = pymupdf.open()
+            for i in wanted:
+                if progress:
+                    progress(i)
+                if i in scans:
+                    had = out.page_count
+                    try:
+                        _rebuilt_scan(src[i], out)
+                        rebuilt.append(i + 1)
+                        continue
+                    except Exception:
+                        # (a page that can't be rebuilt goes in as it is: a picture)
+                        while out.page_count > had:
+                            out.delete_page(-1)
+                if src[i].rotation:
+                    _upright(out, src, i)
+                else:
+                    out.insert_pdf(src, from_page=i, to_page=i)
+            data, convert_pages = out.tobytes(garbage=3, deflate=True), None
+            out.close()
+        else:
+            data, convert_pages = pdf_bytes, wanted if pages is not None else None
+    finally:
+        src.close()
     fd, tmp = tempfile.mkstemp(suffix=".pdf")
     os.close(fd)
     try:
         with open(tmp, "wb") as f:
-            f.write(pdf_bytes)
+            f.write(data)
         cv = Converter(tmp)
         try:
-            cv.convert(out_path, pages=list(pages) if pages is not None else None)
+            cv.convert(out_path, pages=convert_pages)
         finally:
             cv.close()
     finally:
         os.remove(tmp)
-    return out_path
+    return {"rebuilt": rebuilt, "unread": unread}
+
+
+def _bare_scan(page):
+    """True for a page that is a picture of the paper with no text at all (not yet through
+    Recognize text)."""
+    try:
+        area = page.rect.width * page.rect.height
+        return any(pymupdf.Rect(i["bbox"]).get_area() >= 0.5 * area
+                   for i in page.get_image_info()) and not page.get_text("text").strip()
+    except Exception:
+        return False
+
+
+def _upright(out, doc, i):
+    """Add to out page i of doc drawn as it's shown (its rotation in its content)."""
+    out.insert_pdf(doc, from_page=i, to_page=i)
+    out[-1].remove_rotation()
+
+
+_WORD_DPI = 200              # how finely a scanned page is looked at for its lines and pictures
+_RULE_PT = 18                # a printed line at least this long (points) is a ruled line
+_SPECK_PT = 4                # ink smaller than this (points) is dust, not a picture
+
+
+def _rebuilt_scan(page, out):
+    """Add to out a page made of what the scanned page shows: its recognized text written
+    to show (as scan_text matches it to the letters), ruled lines as lines, the rest of
+    its ink as pictures. The paper itself is left out (Word's page is the paper)."""
+    import cv2
+    import numpy as np
+    from . import scan_text, text_edit
+    rot = page.rotation
+    tmp = scan_text._picture_only(page)          # the scan alone, upright
+    try:
+        z = _WORD_DPI / 72
+        pix = tmp[0].get_pixmap(matrix=pymupdf.Matrix(z, z), colorspace=pymupdf.csRGB,
+                                alpha=False)
+    finally:
+        tmp.close()
+    rgb = np.frombuffer(pix.samples, np.uint8).reshape(
+        pix.height, pix.stride)[:, :pix.width * 3].reshape(pix.height, pix.width, 3)
+    gray = rgb.mean(axis=2)
+    paper = float(np.percentile(gray, 90))
+    ink = gray < paper - scan_text.MARK_STEP
+    hgt, wid = ink.shape
+    if rot:
+        page.set_rotation(0)                       # (the copy export works on, not the user's)
+    new = out.new_page(width=page.rect.width, height=page.rect.height)
+    words = np.zeros_like(ink)
+
+    def px(r):
+        return (max(0, int(r.x0 * z) - 2), max(0, int(r.y0 * z) - 2),
+                min(wid, int(np.ceil(r.x1 * z)) + 2), min(hgt, int(np.ceil(r.y1 * z)) + 2))
+    fonts = set()
+    for rect, line in text_edit.text_lines(page):
+        text = text_edit.line_text(line).strip()
+        if not text:
+            continue
+        x0, y0, x1, y1 = px(rect)
+        m = max(2, int(3 * z))
+        ring = np.concatenate([gray[max(0, y0 - m):y0, x0:x1].ravel(), gray[y1:y1 + m, x0:x1].ravel(),
+                               gray[y0:y1, max(0, x0 - m):x0].ravel(), gray[y0:y1, x1:x1 + m].ravel()])
+        if ring.size and float(np.median(ring)) < paper - scan_text.MARK_STEP:
+            continue        # (words on a colored area, as in a logo: they stay in its picture)
+        span = text_edit.main_span(line)
+        try:
+            sc = scan_text.analyze(page, line, text)
+        except Exception:
+            sc = None                  # (the match failed: the text layer's own size)
+        size, origin = float(span["size"]), pymupdf.Point(line["spans"][0]["origin"])
+        color, name = text_edit._rgb(span["color"]), "helv"
+        if sc:
+            # as tall as the scanned letters; a condensed or wide typeface (Word can't write
+            # one narrower) at the size that keeps the line as long, so the layout holds
+            size = sc["size"] * min(1.0, sc.get("stretch", 1.0))
+            origin, color = sc["origin"], sc["color"]
+            cand = sc["font"]
+            if cand and cand[5] is None:
+                name = cand[0]
+            elif cand:
+                if cand[0] not in fonts:
+                    new.insert_font(fontname=cand[0], **cand[5])
+                    fonts.add(cand[0])
+                name = cand[0]
+            elif sc["bold"]:
+                name = "hebo"
+        if not all(scan_text._plain(c) for c in text):
+            name = "china-s"            # (letters the Western fonts don't have)
+        new.insert_text(origin, text, fontsize=max(1.0, size), fontname=name, color=color,
+                        rotate=text_edit.line_rotation(line))
+        for r in (sc["cover"] if sc and sc.get("cover") else [rect]):
+            x0, y0, x1, y1 = px(pymupdf.Rect(r))
+            words[y0:y1, x0:x1] = True
+    rest = (ink & ~words).astype(np.uint8)
+    # ruled lines (tables, forms): long thin runs of ink, across or down. Those meeting a line
+    # the other way (a grid) are written as lines, which Word's tables are made of; a lone one
+    # (a signature line, an underline) stays in the pictures, since Word drops a lone line
+    n = max(3, int(_RULE_PT * z))
+    thin = 3 * z
+    found = {}
+    for kernel, across in ((np.ones((1, n), np.uint8), True), (np.ones((n, 1), np.uint8), False)):
+        opened = cv2.morphologyEx(rest, cv2.MORPH_OPEN, kernel)
+        contours, _ = cv2.findContours(opened, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        found[across] = [b for b in (cv2.boundingRect(c) for c in contours)
+                         if (b[3] if across else b[2]) <= thin]   # (not a filled area)
+
+    def meets(a, b, slack=int(3 * z)):
+        return a[0] - slack <= b[0] + b[2] and b[0] - slack <= a[0] + a[2] and \
+            a[1] - slack <= b[1] + b[3] and b[1] - slack <= a[1] + a[3]
+    rules = np.zeros_like(rest)
+    for across in (True, False):
+        for x, y, w, h in found[across]:
+            if not any(meets((x, y, w, h), o) for o in found[not across]):
+                continue
+            shade = rgb[y:y + h, x:x + w][rest[y:y + h, x:x + w] > 0]
+            col = tuple(float(v) / 255 for v in np.median(shade, axis=0)) if len(shade) else (0, 0, 0)
+            if across:
+                a, b = pymupdf.Point(x / z, (y + h / 2) / z), pymupdf.Point((x + w) / z, (y + h / 2) / z)
+            else:
+                a, b = pymupdf.Point((x + w / 2) / z, y / z), pymupdf.Point((x + w / 2) / z, (y + h) / z)
+            new.draw_line(a, b, color=col, width=max(0.4, (h if across else w) / z))
+            rules[y:y + h, x:x + w] |= rest[y:y + h, x:x + w]
+    # the rest of the ink: pictures (a logo, a signature, a stamp's border), each cut from
+    # the scan with the words and ruled lines in it painted over with the paper
+    rest &= ~cv2.dilate(rules, np.ones((3, 3), np.uint8))
+    near = max(3, int(6 * z))
+    grown = cv2.dilate(rest, np.ones((near, near), np.uint8))
+    count, _labels, stats, _c = cv2.connectedComponentsWithStats(grown)
+    speck = _SPECK_PT * z
+    paper_rgb = np.array([255, 255, 255], np.uint8)
+    for k in range(1, count):
+        x, y, w, h, _area = stats[k]
+        if max(w, h) < speck or rest[y:y + h, x:x + w].sum() < speck * speck / 2:
+            continue
+        crop = rgb[y:y + h, x:x + w].copy()
+        crop[(words | rules.astype(bool))[y:y + h, x:x + w]] = paper_rgb
+        crop[~ink[y:y + h, x:x + w]] = 255        # (the paper's gray: white, as Word's page)
+        part = pymupdf.Pixmap(pymupdf.csRGB, int(w), int(h), crop.tobytes(), False)
+        new.insert_image(pymupdf.Rect(x / z, y / z, (x + w) / z, (y + h) / z), pixmap=part)
+    if rot:
+        new.set_rotation(rot)
+        new.remove_rotation()             # (drawn as it's shown: see to_word)
 
 
 def to_excel(pdf_bytes, out_path, pages=None, progress=None):

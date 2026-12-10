@@ -921,6 +921,22 @@ def _pick_font(page, span, text):
     return found
 
 
+def _maybe_stretched(line):
+    """True when a span's letters may be stretched (written narrower or wider than the font
+    has them, as a condensed scan is rewritten): MuPDF then reports a size between their
+    width and height, so the span is taller or shorter than its size gives. A quick test
+    before reading the letters' styles (text_styles.read_line tells for sure)."""
+    across_x = abs(line["dir"][0]) < abs(line["dir"][1])
+    for sp in line["spans"]:
+        a, d, size = sp.get("ascender", 0.0), sp.get("descender", 0.0), sp["size"]
+        if size <= 0 or a - d <= 0 or not sp["text"].strip():
+            continue
+        x0, y0, x1, y1 = sp["bbox"]
+        if abs((x1 - x0 if across_x else y1 - y0) / ((a - d) * size) - 1) > 0.04:
+            return True
+    return False
+
+
 def _scan_font(page, scan, text):
     """The font matched to a scanned line, when it can write text: (found, None) for an
     installed font, (None, name) for a built-in one, (None, None) when it can't."""
@@ -1999,10 +2015,12 @@ def _plan_lines(page, lines, color=None):
     reads = text_styles.read_lines(page, lines)
     for line, st in zip(lines, reads):  # 1) the fonts first: nothing goes if one can't write
         text = line_text(line)
-        if st.decor or mixed_styles(line) or rtl_text.has_rtl(text):
+        if st.decor or mixed_styles(line) or rtl_text.has_rtl(text) or \
+                any(k.stretch != 1.0 for k in st.keys):
             # words in styles of their own (bold, colors, invisible words, underlined, on a
-            # background): each kept, as dragging the line with Edit text does (written in
-            # the line's main style, a hidden word showed)
+            # background, stretched): each kept, as dragging the line with Edit text does
+            # (written in the line's main style, a hidden word showed, and stretched letters
+            # came out as the font has them, at another size)
             if srgb is not None:
                 st = st._replace(keys=[k._replace(color=srgb) for k in st.keys])
             fonts, t, keys = text_styles.resolve_all(page, st.text, st.keys)
@@ -2161,16 +2179,20 @@ def replace_line(page, line, new_text, offset=(0, 0), wrap_width=None, font=None
             cover = scan["cover_letters"]
 
     # 1) pick the font first, so nothing is deleted if the new text can't be written
+    picked = bool(font and font[0])     # (a font picked in Properties)
     found = None
     builtin = None                      # a built-in PDF font matched to the scan
     keys = None
-    if runs is None and not scan and new_text.strip() and mixed_styles(line):
-        # (Replace text: the words kept keep their styles, a hidden word stays hidden)
+    if runs is None and not scan and new_text.strip() and (mixed_styles(line) or
+                                                           _maybe_stretched(line)):
+        # (Replace text: the words kept keep their styles, a hidden word stays hidden,
+        # stretched letters stay stretched)
         from . import text_styles
         styled = text_styles.read_line(page, line)
-        runs = text_styles.runs_of(new_text, text_styles.restyle(
-            styled.text, styled.keys, new_text, styled.main))
-        decor = styled.decor
+        if mixed_styles(line) or any(k.stretch != 1.0 for k in styled.keys):
+            runs = text_styles.runs_of(new_text, text_styles.restyle(
+                styled.text, styled.keys, new_text, styled.main))
+            decor = styled.decor
     if runs is not None and not scan and new_text.strip():
         keys = _styled_text(runs, new_text, main, font, size, strip=False)
     if keys is None and rtl and new_text.strip():
@@ -2221,9 +2243,15 @@ def replace_line(page, line, new_text, offset=(0, 0), wrap_width=None, font=None
     size = float(size or (scan["size"] if scan else main["size"]))
     lines = _wrap(new_text, font, size, wrap_width) if wrap_width else new_text.split("\n")
     origin = pymupdf.Point(scan["origin"] if scan else first["origin"]) + offset
+    morph = None
+    if scan and abs(scan.get("stretch", 1.0) - 1.0) >= 0.01 and not picked:
+        # a condensed or wide typeface in the scan: the matched font written narrower or
+        # wider along the line, so the line is as long as the scanned one
+        from . import text_styles
+        morph = (origin, text_styles._stretch_along(line["dir"], scan["stretch"]))
     page.insert_text(origin, "\n".join(lines), fontsize=size, fontname=fontname,
                      color=scan["color"] if scan else _rgb(main["color"]),
-                     rotate=line_rotation(line), lineheight=1.2)
+                     rotate=line_rotation(line), lineheight=1.2, morph=morph)
     if found:
         _fix_spaces(page, fontname, font)
     return fontname

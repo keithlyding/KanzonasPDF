@@ -349,6 +349,8 @@ class InlineEditor(QFrame):
         f.setPixelSize(max(6, int(round(style.size * self.zoom * self._scale * self._mag))))
         f.setBold(bool(style.bold))
         f.setItalic(bool(style.italic))
+        if abs(getattr(style, "stretch", 1.0) - 1.0) >= 0.01:
+            f.setStretch(max(1, int(round(style.stretch * 100))))   # (narrower or wider)
         f.setUnderline(bool(style.underline))
         f.setStrikeOut(bool(style.strike))
         fmt.setFont(f)

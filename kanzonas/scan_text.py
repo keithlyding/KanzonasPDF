@@ -29,6 +29,7 @@ MARK_STEP = 25           # ... as something printed, faint letter edges included
 FAINT_STEP = 12          # ... as a faint ruled line of a form
 GAMMA = 2.2              # scanners store gray gamma-encoded
 SURE = 0.65              # below this match score the old words (OCR text) don't fit the letters
+MIN_STRETCH, MAX_STRETCH = 0.5, 1.6   # how much narrower or wider a font may be written
 
 # Candidate fonts: (key, label, kind, bold, italic, how to get it). Built-in PDF fonts always
 # exist; the installed ones are used when present (normalized names as in text_edit._norm).
@@ -454,7 +455,7 @@ def analyze(page, line, old_text):
     first = spans[0]
     result = {"cover": cover, "paper": found["paper"], "color": found["color"], "font": None,
               "label": "Helvetica", "kind": "sans", "bold": False, "italic": False,
-              "unsure": False, "lead": "", "trail": "", "cover_letters": None,
+              "unsure": False, "stretch": 1.0, "lead": "", "trail": "", "cover_letters": None,
               "size": float(max(s["size"] for s in spans)),
               "origin": pymupdf.Point(first["origin"])}
     # the old words as the fonts can draw them (symbols such as a checkbox drawn by the
@@ -519,17 +520,29 @@ def analyze(page, line, old_text):
         tried.append((shape, cand, cbox, scale, ink, letters))
     if not tried:
         return result if all(_invisible(sp) for sp in spans) else None
-    family = max(tried, key=lambda t: t[0] * (1.01 if t[1][5] is None else 1.0))[1][1]
+    def narrowing(t):       # how much wider or narrower the scan's letters are than t's
+        return t[3] / (ink_h / t[2].height)
+
+    def fits(t):
+        """How well t draws the scanned letters: their shape, and how tall they come out at
+        the width that fits. A condensed or wide typeface (a date stamp's narrow capitals)
+        is matched by a candidate written narrower or wider, so its proportions count only
+        a little when they are within reach of that."""
+        k = narrowing(t)
+        if partial or not MIN_STRETCH <= k <= MAX_STRETCH:
+            return t[0]
+        return max(t[0], t[5] * min(k, 1 / k) ** 0.25)
+    family = max(tried, key=lambda t: fits(t) * (1.01 if t[1][5] is None else 1.0))[1][1]
     same = [t for t in tried if t[1][1] == family]
-    shape0 = max(t[0] for t in same)
-    # the weight: the one holding as much ink as the scan among those whose letters have its
-    # shape (not counting how tall they come out: a typeface that isn't among the candidates
-    # has other proportions, and the wider bold would fit that better than the right weight)
+    shape0 = max(fits(t) for t in same)
+    # the weight and slant: by how much ink the letters hold (blur thickens or thins strokes
+    # but keeps the amount of ink) and by their shape, each counting (a clear difference in
+    # shape wins, as between Times and Times Bold; a small one, as a typeface that isn't
+    # among the candidates gives, leaves it to the ink)
     letters0 = max(t[5] for t in same)
     best = min(same, key=lambda t: abs(np.log(max(1e-6, found["mass"]) / max(1e-6, t[4])))
-               - (0.5 if t[5] >= letters0 - 0.05 else 0.0))
-    best = (best[0], best[1], best[2], best[3], shape0)
-    sc, cand, cbox, scale, shape = best
+               + 2.0 * (letters0 - t[5]))
+    cand, cbox, scale, shape = best[1], best[2], best[3], shape0
     if shape < SURE:
         if not all(_invisible(sp) for sp in spans):
             # visible text whose words aren't the letters under it (text added over the
@@ -541,12 +554,16 @@ def analyze(page, line, old_text):
         return result
     # The size: the one that fits the width (measured along the whole line, the surest) when
     # the letters then come out as tall as the scanned ones, as they do in the scan's own
-    # font. A typeface that isn't among the candidates has other proportions: halfway (in
-    # ratio) between the size that fits the width and the one that fits the letters' height,
-    # so neither is far off.
+    # font. A typeface that isn't among the candidates has other proportions (a date stamp's
+    # condensed capitals): the size that fits the letters' height, written narrower or wider
+    # so the line is as long as the scanned one.
     tall = ink_h / cbox.height
-    size = REF_SIZE * (scale if partial or abs(np.log(tall / scale)) < 0.05
-                       else np.sqrt(scale * tall))
+    stretch = 1.0
+    if not partial and abs(np.log(scale / tall)) >= 0.05:
+        stretch = float(min(MAX_STRETCH, max(MIN_STRETCH, scale / tall)))
+        size = REF_SIZE * tall
+    else:
+        size = REF_SIZE * scale
     # the baseline start: where the candidate's origin sits relative to its letters, fitted
     # to the scanned letters' box (left edge and top/bottom)
     sy = (y1 - y0) / ZOOM / cbox.height
@@ -558,7 +575,8 @@ def analyze(page, line, old_text):
         o = view.to_px(result["origin"])
         origin = view.to_page(o.x, oy * ZOOM)
     result.update(font=cand, label=cand[1], kind=cand[2], bold=cand[3], italic=cand[4],
-                  size=round(size, 1), origin=origin, score=round(shape, 3))
+                  size=round(size, 1), origin=origin, score=round(shape, 3),
+                  stretch=round(stretch, 2))
     return result
 
 
