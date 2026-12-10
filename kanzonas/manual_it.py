@@ -4583,8 +4583,12 @@ con Ruota pagine esce come la vedi.</p>
 testo (OCR)..., o l'OCR del tuo scanner). Allora:</p>
 <ul>
 <li>ogni riga è scritta come testo, nel font, nella dimensione e nel colore che corrispondono
-alla scansione;</li>
+alla scansione; le parole in grassetto e in corsivo restano in grassetto e in corsivo, parola
+per parola, e un titolo sottolineato resta sottolineato;</li>
 <li>le linee di una tabella o di un modulo diventano una tabella di Word;</li>
+<li>le linee su cui scrivere di un modulo (accanto a un'etichetta, o sopra di essa come per una
+firma) diventano trattini bassi (______) dove si trovano, e le sue caselle diventano caratteri
+di casella (&#9744;, &#9746; se spuntate), così puoi compilare il modulo in Word;</li>
 <li>il resto di ciò che è stampato (un logo, una firma, un timbro) entra come immagini.</li>
 </ul>
 <p>Confronta il testo con la scansione: il riconoscimento può leggere male qualche lettera. Una
@@ -5240,15 +5244,25 @@ note ci sono; altrimenti in inglese).</p>
 dalla sua piattaforma).</li>
 </ul>
 <p><b>Guida &gt; Verifica aggiornamenti automaticamente</b>, spuntato (impostazione
-predefinita), verifica in silenzio una volta al giorno: pochi secondi dopo l'avvio dell'app, e di
-nuovo ogni giorno finché resta aperta. Quando c'è una versione più recente, un avviso in fondo
+predefinita), verifica in silenzio:</p>
+<ul>
+<li>la prima volta che apri KanzonasPDF ogni giorno, pochi secondi dopo l'avvio (riaprirlo lo
+stesso giorno non verifica);</li>
+<li>alle 8 del mattino, ora del tuo computer, se KanzonasPDF è aperto in quel momento (se il
+computer è in sospensione alle 8: quando si riattiva).</li>
+</ul>
+<p>Non verifica mai in altri momenti. Quando c'è una versione più recente, un avviso in fondo
 alla finestra propone <b>Novità</b> (le stesse note), <b>Aggiorna ora</b>, <b>Scarica</b>,
 <b>Salta questa versione</b> e <b>Più tardi</b>. Quando non c'è nulla di più recente, la barra di
 stato lo segnala per qualche secondo ("Verifica aggiornamenti: Hai già la versione più
 recente").</p>
+<p>Quando la verifica non riesce a raggiungere GitHub (nessuna connessione, GitHub non ha
+risposto o è stato raggiunto il limite di GitHub per la tua rete), un avviso in fondo alla
+finestra lo segnala, con <b>Riprova</b> e <b>Chiudi</b>. Puoi continuare a lavorare; non riprova
+da sola.</p>
 <p>Non viene scaricato né installato nulla finché non fai clic su un pulsante. Togli la spunta
-alla verifica automatica per non contattare mai GitHub. Se la tua rete blocca GitHub, la verifica
-automatica semplicemente non trova nulla.</p>
+alla verifica automatica e KanzonasPDF non contatta mai GitHub da solo; Guida &gt; Verifica
+aggiornamenti lo contatta comunque quando la scegli.</p>
 <h3 id="install-8">Guida &gt; Segnala un problema o suggerisci un'idea...</h3>
 <p><b>Guida &gt; Segnala un problema o suggerisci un'idea...</b> apre la pagina di KanzonasPDF su
 GitHub nel browser, con moduli per segnalare un bug o proporre un'idea (per inviarli serve un

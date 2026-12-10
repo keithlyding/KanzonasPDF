@@ -260,6 +260,16 @@ a decision changes or a piece of work lands. Details of each version are in
   lays out a header's lines its own way, and short lines of digits can come out the wrong
   weight.
 
+- 1.20 (the owner, 10 Dec 2026: "If we can make this bullet proof, we can headline this
+  feature"): **Export to Word of scanned pages** holds up on real forms and letters: bold and
+  italic word by word, underlined headings, a form's lines to write on as underscores (beside
+  a label, a signature's line over its label, a date's __/__/__) and its check boxes as box
+  characters. On a scanned state citation: pictures 57 to 6, recognized words kept 98.4% to
+  99.9%. With it, **updates follow the shared standard 2.0** from Kanzonas-Site (first start
+  of the day and 8 AM; a check that can't reach GitHub says so, with Try again). Next:
+  **Export to PowerPoint with editable text** (the owner: "can you also do export to
+  PowerPoint?"): each slide the page without its text as a picture, its text as text boxes
+  matched the same way.
 - 1.19.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **auto-hide ribbon** as in
   Office. With the ribbon collapsed, a click on a tab opens it, pushing the page down (not
   over it), until a command is used, the window is clicked elsewhere (that click goes no

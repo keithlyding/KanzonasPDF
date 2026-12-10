@@ -6379,10 +6379,6 @@ msgstr "检查更新(&C)..."
 msgid "Check for updates &automatically"
 msgstr "自动检查更新(&A)"
 
-#: main_window.py:1577
-msgid "Once a day at start-up; only tells you, never installs"
-msgstr "每天启动时检查一次；只通知，不会自动安装"
-
 #: main_window.py:1624
 msgid "Convert to drawing"
 msgstr "转换为绘图"
@@ -13264,10 +13260,6 @@ msgstr "无法写入 {name} 所在位置（{error}）。"
 msgid "The download isn't a KanzonasPDF AppImage."
 msgstr "下载的文件不是 KanzonasPDF AppImage。"
 
-#: updates.py:598
-msgid "GitHub sent an unexpected answer. Try again later."
-msgstr "GitHub 返回了意外的应答。请稍后重试。"
-
 #: updates.py:608
 msgid "You have the latest version ({version})."
 msgstr "已是最新版本（{version}）。"
@@ -13283,10 +13275,6 @@ msgstr "下载的文件已损坏（{name}）。请重试。"
 #: updates.py:486
 msgid "The download contains an unsafe file name: {name}"
 msgstr "下载的内容包含不安全的文件名：{name}"
-
-#: updates.py:589
-msgid "Couldn't reach GitHub to check for updates ({error})."
-msgstr "无法连接 GitHub 检查更新（{error}）。"
 
 #: updates.py:720
 msgid "The download failed ({error})."
@@ -13681,3 +13669,27 @@ msgstr "找到 {n} 处"
 
 msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
 msgstr "扫描件上识别出的文本在此保持原样：请用“编辑文本”修改其文字（双击这些文字）。"
+
+msgid "At the first start of the day and at 8 AM; only tells you, never installs"
+msgstr "每天首次启动时和早上 8 点检查；只通知，不会自动安装"
+
+msgid "Couldn't check for updates: {why}."
+msgstr "无法检查更新：{why}。"
+
+msgid "no connection to GitHub"
+msgstr "无法连接到 GitHub"
+
+msgid "GitHub didn't answer"
+msgstr "GitHub 没有响应"
+
+msgid "GitHub sent something unexpected"
+msgstr "GitHub 返回了意外的内容"
+
+msgid "GitHub's limit for checks from this network was reached (it resets within an hour)"
+msgstr "已达到 GitHub 对此网络的检查次数上限（一小时内重置）"
+
+msgid "Try again"
+msgstr "重试"
+
+msgid "Ask GitHub again now"
+msgstr "立即再次询问 GitHub"

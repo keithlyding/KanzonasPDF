@@ -53,11 +53,59 @@ class SpacesPutBack(unittest.TestCase):
                          text)
 
 
+class ManyLines(unittest.TestCase):
+    """Lines in Helvetica, Times, Courier and Helvetica Bold, two sizes, two resolutions: a
+    line the engine spaced right is never changed, and nearly every line it ran together
+    gets its spaces back (Courier's letters are all as wide: matched with its widths)."""
+
+    SENTENCES = ["The pump discharge pressure is 120 psi at rated flow.",
+                 "GENERAL NOTES AND SPECIFICATIONS", "Invoice 2026-117 dated December 1, 2026",
+                 "Total due: $5,350.00 within 30 days.",
+                 "Refer to the mechanical drawings for equipment details.",
+                 "NOTE: VERIFY DIMENSIONS IN FIELD.",
+                 "Connect to existing 8\" water main (see sheet C-4).",
+                 "All work shall comply with local codes.",
+                 "Pump P-1 failed; pumps P-2 and P-3 passed.",
+                 "General note 1: verify all dimensions in the field."]
+
+    def test_fonts_sizes_resolutions(self):
+        kept = back = total = 0
+        missed = []
+        for font in ("helv", "tiro", "cour", "hebo"):
+            for size in (9, 12):
+                for dpi in (200, 300):
+                    for text in self.SENTENCES:
+                        gray, box = line_picture(text, font=font, size=size, dpi=dpi)
+                        total += 1
+                        kept += ocr._spaced(gray, box, text) == text
+                        got = ocr._spaced(gray, box, text.replace(" ", ""))
+                        back += got == text
+                        if got != text:
+                            missed.append((font, size, dpi, got))
+        self.assertEqual(kept, total)
+        self.assertGreaterEqual(back, 0.9 * total, missed)
+
+
 class LeftAsRead(unittest.TestCase):
     def test_a_line_already_spaced(self):
         text = "Pipe supports spaced as shown on the schedule."
         gray, box = line_picture(text)
         self.assertEqual(ocr._spaced(gray, box, text), text)
+
+    def test_courier(self):
+        text = "GENERAL NOTES AND SPECIFICATIONS"
+        gray, box = line_picture(text, font="cour", size=11)
+        self.assertEqual(ocr._spaced(gray, box, text.replace(" ", "")), text)
+
+    def test_upside_down(self):
+        text = "INSTALL CHECK VALVE HERE"
+        gray, box = line_picture(text, font="hebo", size=14)
+        turned = gray[::-1, ::-1].copy()
+        h, w = gray.shape
+        (x0, y0), (x1, _y), (_x, y1) = box[0], box[1], box[2]
+        flipped = [[w - x1, h - y1], [w - x0, h - y1], [w - x0, h - y0], [w - x1, h - y0]]
+        corners = [flipped[2], flipped[3], flipped[0], flipped[1]]      # (reading order)
+        self.assertEqual(ocr._spaced(turned, corners, text.replace(" ", "")), text)
 
     def test_a_number_s_digits_stay_together(self):
         # Helvetica's 1 stands well clear of the 2 in "120": not a space
@@ -97,3 +145,23 @@ class LeftAsRead(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BesideALineToWriteOn(unittest.TestCase):
+    def test_no_space_before_the_colon(self):
+        """"Inspector name: ____": the engine's box takes in the start of the line drawn
+        after the colon; that sliver isn't a word of its own ("name :")."""
+        doc = pymupdf.open()
+        page = doc.new_page(width=612, height=120)
+        text = "Inspector name:"
+        page.insert_text((40, 60), text, fontname="helv", fontsize=11)
+        end = 40 + pymupdf.get_text_length(text + " ", "helv", 11)
+        page.draw_line((end, 62), (end + 200, 62), width=0.8)
+        for dpi in (200, 300):
+            pix = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY)
+            gray = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+            k = dpi / 72
+            x0, x1 = 40 * k - 4, end * k + 3             # (a few pixels into the line)
+            y0, y1 = (60 - 0.95 * 11) * k - 3, (60 + 0.25 * 11) * k + 3
+            box = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+            self.assertEqual(ocr._spaced(gray.copy(), box, text), text, dpi)
