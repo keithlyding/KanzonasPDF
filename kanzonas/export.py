@@ -170,11 +170,20 @@ def _heading_apart(p):
 
     def text(r):
         return "".join(t.text or "" for t in r.iter(qn("w:t")))
+
+    def breaks(r):
+        """True when run r ends a line: a line break, a tab or a space last in it."""
+        return (r.find(qn("w:br")) is not None or r.find(qn("w:tab")) is not None
+                or r.find(qn("w:cr")) is not None or text(r)[-1:].isspace())
     for k in range(1, len(runs)):
         before = [r for r in runs[:k] if text(r).strip()]
-        if not before or not text(runs[k]).strip() or not text(runs[k - 1])[-1:].isspace():
+        if not before or not text(runs[k]).strip():
             continue
-        a, b = size(runs[k - 1]), size(runs[k])
+        last = runs.index(before[-1])
+        # (a line's end can be in a run of its own between the two: a space, a line break)
+        if not any(breaks(r) for r in runs[last:k]):
+            continue
+        a, b = size(before[-1]), size(runs[k])
         if a is None or b is None or abs(a - b) < _HEADING_STEP:
             continue
         if all(marked(r) for r in before) and not marked(runs[k]):
