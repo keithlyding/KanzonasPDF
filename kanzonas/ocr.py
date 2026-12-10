@@ -365,6 +365,26 @@ def _despeckled(ink, most, letters):
     return ink & ~small[labels]
 
 
+def _cut_rule(ink):
+    """ink without the end of a line drawn under the text that the box's left or right edge
+    takes in ("Name: ____": a sliver of the line after the colon, which would be a piece of
+    a word of its own, and the gap before it a space: "Name :"): low and thin ink at the
+    box's side, below the letters' baseline (any thread)."""
+    try:
+        import cv2
+    except ImportError:
+        return ink
+    import numpy as np
+    h, w = ink.shape
+    count, labels, stats, _c = cv2.connectedComponentsWithStats(ink.astype(np.uint8), 8)
+    cut = np.zeros(count, bool)
+    for k in range(1, count):
+        x, y, cw, ch, _area = stats[k]
+        if (x == 0 or x + cw >= w) and y >= 0.75 * h and ch <= 0.15 * h:
+            cut[k] = True
+    return ink & ~cut[labels] if cut.any() else ink
+
+
 def _spaced(gray, box, text):
     """text with the spaces between words that the engine dropped put back ("GENERALNOTES"
     for "GENERAL NOTES": it often reads a line of English that way), from the gaps seen
@@ -389,8 +409,8 @@ def _spaced(gray, box, text):
     paper, dark = float(np.percentile(g, 90)), float(np.percentile(g, 2))
     if paper - dark < 40:
         return text
-    ink = _despeckled(g < (paper + dark) / 2, max(2, int(0.15 * tall)),
-                      sum(len(w) for w in words))
+    ink = _cut_rule(_despeckled(g < (paper + dark) / 2, max(2, int(0.15 * tall)),
+                                sum(len(w) for w in words)))
     rows = np.nonzero(ink.any(axis=1))[0]
     if not len(rows):
         return text

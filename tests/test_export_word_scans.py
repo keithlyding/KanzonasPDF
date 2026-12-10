@@ -4,6 +4,7 @@ pictures of each page"): pdf2docx reads only text that shows, so a scan's recogn
 are rebuilt first: the text written to show, the table's ruled lines as lines, a logo and a
 signature as pictures."""
 import os
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -205,6 +206,82 @@ class OtherPages(unittest.TestCase):
         finally:
             os.remove(out)
             os.rmdir(os.path.dirname(out))
+
+
+def scan_of(src, lines):
+    """src's first page as a scanner gives it (200 dpi, soft letters, grain), with an OCR
+    text layer: lines [(text, (x0, baseline), x1)], invisible Helvetica stretched from x0 to
+    x1."""
+    pix = src[0].get_pixmap(dpi=200)
+    a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, 3).astype(float)
+    a = (a + np.roll(a, 1, 0) + np.roll(a, 1, 1)) / 3
+    a = a * 0.92 + 12 + np.random.default_rng(7).normal(0, 5, a.shape)
+    pic = pymupdf.Pixmap(pymupdf.csRGB, pix.width, pix.height,
+                         np.clip(a, 0, 255).astype(np.uint8).tobytes(), False)
+    doc = pymupdf.open()
+    page = doc.new_page(width=src[0].rect.width, height=src[0].rect.height)
+    page.insert_image(page.rect, pixmap=pic)
+    for t, (x, y), x1 in lines:
+        o = pymupdf.Point(x, y)
+        k = (x1 - x) / pymupdf.get_text_length(t, "helv", 11)
+        page.insert_text(o, t, fontsize=11, fontname="helv", render_mode=3,
+                         morph=(o, pymupdf.Matrix(k, 1)))
+    return doc
+
+
+class Forms(unittest.TestCase):
+    """A scanned form: its lines to write on, beside a label, are underscores after the label
+    (on its line in Word, not a picture apart or a line Word drops), and its check boxes are
+    box characters before their words, which keep their places (the OCR reads "[ ] Good
+    [ ] Fair [x] Poor" as one line "Good Fair Poor", its boxes taken for letters)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from docx import Document
+        src = pymupdf.open()
+        p = src.new_page()
+        lines = []
+        for label, y in (("Inspector name:", 100), ("Signature:", 140)):
+            p.insert_text((72, y), label, fontname="helv", fontsize=11)
+            end = 72 + pymupdf.get_text_length(label, "helv", 11)
+            p.draw_line((end + 4, y + 2), (end + 220, y + 2), width=0.8)
+            lines.append((label, (72, y), end + 5))        # (the box takes in a bit of it)
+        for k, (x, word) in enumerate(((72, "Good"), (140, "Fair"), (200, "Poor"))):
+            p.draw_rect((x, 170, x + 8, 178), width=0.7)
+            if k == 2:
+                p.draw_line((x + 1.5, 171.5), (x + 6.5, 176.5), width=0.7)
+                p.draw_line((x + 6.5, 171.5), (x + 1.5, 176.5), width=0.7)
+            p.insert_text((x + 12, 178), word, fontname="helv", fontsize=11)
+        lines.append(("Good Fair Poor", (72, 178),
+                      212 + pymupdf.get_text_length("Poor", "helv", 11)))
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        try:
+            cls.got = export.to_word(scan_of(src, lines).tobytes(), out)
+            d = Document(out)
+            cls.paras = [p.text for p in d.paragraphs if p.text.strip()]
+            cls.pictures = len(d.inline_shapes) + d.element.body.xml.count("<wp:anchor")
+        finally:
+            os.remove(out)
+            os.rmdir(os.path.dirname(out))
+
+    def test_rebuilt_with_no_pictures(self):
+        self.assertEqual(self.got, {"rebuilt": [1], "unread": []})
+        self.assertEqual(self.pictures, 0, self.paras)
+
+    def test_lines_to_write_on_are_underscores_after_their_labels(self):
+        for label in ("Inspector name:", "Signature:"):
+            para = [t for t in self.paras if label in t]
+            self.assertEqual(len(para), 1, self.paras)
+            self.assertRegex(para[0], re.escape(label) + r"\s*_{25,}", self.paras)
+
+    def test_check_boxes_before_their_words(self):
+        para = [t for t in self.paras if "Good" in t]
+        self.assertEqual(len(para), 1, self.paras)
+        text = para[0]
+        self.assertRegex(text, r"Good\s+\S*\s*Fair\s+\S*\s*Poor")   # (words apart)
+        if export._box_face() is None:
+            self.skipTest("no font with box characters on this computer")
+        self.assertRegex(text, "\u2610\\s*Good\\s+\u2610\\s*Fair\\s+\u2612\\s*Poor")
 
 
 class TheMessage(unittest.TestCase):

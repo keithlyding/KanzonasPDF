@@ -176,6 +176,44 @@ class StyledRuns(unittest.TestCase):
                          [("a b", False, True)])
 
 
+class CheckBoxes(unittest.TestCase):
+    """A form's check boxes are told from letters: thin square outlines with straight sides
+    (a bold n, H, O, D or m has thick stems, rounded or open sides)."""
+
+    @staticmethod
+    def ink(draw, dpi=200):
+        import pymupdf
+        doc = pymupdf.open()
+        page = doc.new_page(width=300, height=60)
+        draw(page)
+        pix = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY)
+        gray = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+        return gray < 160, dpi / 72
+
+    def test_empty_and_marked_boxes(self):
+        def draw(page):
+            for k, x in enumerate((20, 80, 140)):
+                page.draw_rect((x, 20, x + 8, 28), width=0.7)
+                if k == 2:
+                    page.draw_line((x + 1.5, 21.5), (x + 6.5, 26.5), width=0.7)
+                    page.draw_line((x + 6.5, 21.5), (x + 1.5, 26.5), width=0.7)
+                page.insert_text((x + 12, 28), "Good", fontname="helv", fontsize=11)
+        ink, z = self.ink(draw)
+        boxes = export._check_boxes(ink, z)
+        self.assertEqual([(round((x + w / 2) / z), m) for x, _y, w, _h, m in boxes],
+                         [(24, False), (84, False), (144, True)])
+
+    def test_letters_are_not_boxes(self):
+        for font in ("hebo", "tibo", "helv", "tiro", "cobo"):
+            for size in (11, 14, 20):
+                def draw(page):
+                    page.insert_text((10, 45), "nHODm ugo 0 8 # \u25a0", fontname=font,
+                                     fontsize=size)
+                    page.draw_rect((250, 20, 258, 28), color=None, fill=(0, 0, 0))  # filled
+                ink, z = self.ink(draw)
+                self.assertEqual(export._check_boxes(ink, z), [], (font, size))
+
+
 class TidyWord(unittest.TestCase):
     def setUp(self):
         self.path = os.path.join(tempfile.mkdtemp(), "t.docx")

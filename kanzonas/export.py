@@ -415,6 +415,24 @@ def _rebuilt_scan(page, out):
         return pymupdf.Rect(min(q.x for q in pts), min(q.y for q in pts),
                             max(q.x for q in pts), max(q.y for q in pts))
     new = out.new_page(width=page.rect.width, height=page.rect.height)
+    # a form's check boxes: written as box characters (where this computer has a font with
+    # them; else they stay pictures), and painted out of the scan the lines of text are
+    # measured on (a box would count as one of their letters)
+    boxes = _check_boxes(ink, z)
+    box_face = _box_face() if boxes else None
+    plain = ink.copy() if boxes and not box_face else ink       # (the ink without the boxes)
+    back = cv2.invertAffineTransform(tm) if boxes and abs(turn) >= _SKEW_DEG else None
+    for x, y, w, h, _marked in boxes:
+        plain[y:y + h, x:x + w] = False
+        pts = [(x, y), (x + w, y), (x, y + h), (x + w, y + h)]
+        if back is not None:
+            pts = [(back[0, 0] * a + back[0, 1] * b + back[0, 2],
+                    back[1, 0] * a + back[1, 1] * b + back[1, 2]) for a, b in pts]
+        r = pymupdf.Rect(min(a for a, _b in pts), min(b for _a, b in pts),
+                         max(a for a, _b in pts), max(b for _a, b in pts)) / z
+        page.draw_rect(r + (-0.5, -0.5, 0.5, 0.5), color=None, fill=(1, 1, 1), width=0)
+    if box_face:
+        new.insert_font(fontname="kzbox", fontfile=box_face[0])
     words = np.zeros_like(ink)
 
     def px(r):
@@ -450,6 +468,7 @@ def _rebuilt_scan(page, out):
         read.append((rect, line, text, sc))
     family = _page_family(read)
     writes = []                 # (the text goes on last: over the pictures, as on the scan)
+    read_sizes = []             # (each line's box, type size and baseline: for the check boxes)
     for rect, line, text, sc in read:
         span = text_edit.main_span(line)
         size, origin = float(span["size"]), pymupdf.Point(line["spans"][0]["origin"])
@@ -507,11 +526,24 @@ def _rebuilt_scan(page, out):
                      for run, b, i in _styled_runs(text, weights, leans, heavy, slant)]
         if not all(scan_text._plain(c) for c in text):
             parts = [(text, "china-s")]          # (letters the Western fonts don't have)
-        writes.append((straight(origin), parts, max(1.0, size), color,
-                       text_edit.line_rotation(line)))
+        turn_to = text_edit.line_rotation(line)
+        at = straight(origin)
+        inner = [b for b in boxes if rect.y0 * z <= b[1] + b[3] / 2 <= rect.y1 * z and
+                 rect.x0 * z < b[0] + b[2] / 2 < rect.x1 * z] if turn_to % 360 == 0 else []
+        pieces = (_pieces_at_boxes(parts, inner, rect, at, max(1.0, size), plain, z,
+                                   lambda n: fonts.get(n) or fonts.setdefault(n, pymupdf.Font(n)))
+                  if inner else None) or [(at, parts)]
+        for at, ps in pieces:
+            writes.append((at, ps, max(1.0, size), color, turn_to))
+        read_sizes.append((rect, max(1.0, size), pieces[0][0].y, pieces, color))
         for r in ([straight_rect(c) for c in sc["cover"]] if sc and sc.get("cover") else [rect]):
             x0, y0, x1, y1 = px(r)
             words[y0:y1, x0:x1] = True
+    for x, y, w, h, marked in boxes:
+        if not box_face:
+            words[y:y + h, x:x + w] = False      # (no font with boxes: they stay pictures)
+            continue
+        writes.append(_box_write(box_face, (x, y, w, h, marked), z, read_sizes))
     rest = (ink & ~words).astype(np.uint8)
     # ruled lines (tables, forms): long thin runs of ink, across or down (_ruled_lines). Those
     # meeting a line the other way (a grid) are written as lines, which Word's tables are
@@ -529,10 +561,38 @@ def _rebuilt_scan(page, out):
                 return True
         return False
     rules = np.zeros_like(rest)
-    # (lines down are looked for in all the ink: a line of text close to a table's side
-    # takes a bite out of it in rest, but letters are never that tall)
+    # (lines are looked for in all the ink: a line of text close to a table's line takes a
+    # bite out of it in rest, but no letter is that long or tall)
     tallest = max([r[0].height for r in read] or [0.0]) * z
-    for seg in _ruled_lines(rest, z, under_text, ink.astype(np.uint8), tallest):
+    lone = []
+    found = _ruled_lines(rest, z, under_text, ink.astype(np.uint8), tallest, lone)
+    sizes = sorted(size for _r, size, *_rest in read_sizes)
+    usual = sizes[len(sizes) // 2] if sizes else 10.0
+    for seg in lone:
+        # a line to write on beside a line of text ("Name: ____"): underscores, in that
+        # line's typeface and size, on its baseline (Word keeps them on the line). Another
+        # (a signature's line over its label, a rule over a page's footer): underscores of
+        # the page's usual size where it is. Word drops a line on its own, and lays a
+        # picture of one out with room to spare around it: the page would grow
+        fill = _fill_in(seg, z, read_sizes, lambda n: fonts.get(n) or
+                        fonts.setdefault(n, pymupdf.Font(n)))
+        if fill is None:
+            shade = np.concatenate([rgb[y:y + h, x:x + w][rest[y:y + h, x:x + w] > 0]
+                                    for x, y, w, h in seg["boxes"]])
+            col = tuple(float(v) / 255 for v in np.median(shade, axis=0)) if len(shade) \
+                else (0, 0, 0)
+            # (the text's boxes as written: a heading may be written taller than its OCR
+            # box; generous, as fonts' ascenders and descenders vary)
+            fill = _underscores(seg["a"] / z, seg["b"] / z, seg["pos"] / z, usual, col,
+                                [pymupdf.Rect(r.x0, min(r.y0, base - 1.1 * size), r.x1,
+                                              max(r.y1, base + 0.3 * size))
+                                 for r, size, base, *_rest in read_sizes])
+            if fill is None:
+                continue                        # (no room for them: it stays a picture)
+        writes.append(fill)
+        for x, y, w, h in seg["boxes"]:
+            rules[y:y + h, x:x + w] |= rest[y:y + h, x:x + w]
+    for seg in found:
         boxes = seg["boxes"]
         shade = np.concatenate([rgb[y:y + h, x:x + w][rest[y:y + h, x:x + w] > 0]
                                 for x, y, w, h in boxes])
@@ -586,21 +646,23 @@ def _rebuilt_scan(page, out):
         new.remove_rotation()             # (drawn as it's shown: see to_word)
 
 
-def _ruled_lines(rest, z, under_text, down=None, tallest=0.0):
+def _ruled_lines(rest, z, under_text, down=None, tallest=0.0, lone=None):
     """The ruled lines of a scanned page's ink (rest: a 0/1 array at z pixels a point, the
     words left out), as Word's tables want them: straight across or down, one line for a
     double border, whole where a copier broke it, each end meeting the line it stops at.
     Only those in a grid (meeting a line the other way) and those under_text(line) says
-    to keep. down: the ink to find lines down in (rest if None), with no letters taller
-    than tallest (pixels). [{"across", "pos" (across it, pixels), "a", "b" (its ends,
-    along it), "thick" (pixels), "boxes" [(x, y, w, h) of its ink]}]"""
+    to keep. down: the ink to find the lines in (rest if None: all of it, words too, so a
+    line running close under a line of text isn't cut where the text's box takes a bite out
+    of it), with no letters taller than tallest (pixels). [{"across", "pos" (across it, pixels), "a", "b" (its ends,
+    along it), "thick" (pixels), "boxes" [(x, y, w, h) of its ink]}]. The lines across left
+    out are added to the list lone, if given."""
     import cv2
     import numpy as np
     n = max(3, int(_RULE_PT * z))
     gap = max(2, int(_BREAK_PT * z))
     segs = []
     for across in (True, False):
-        src = rest if across or down is None else down
+        src = rest if down is None else down
         long = n if across or down is None else max(n, int(1.3 * tallest))
         kernel = np.ones((1, long) if across else (long, 1), np.uint8)
         bridge = np.ones((1, gap) if across else (gap, 1), np.uint8)
@@ -611,10 +673,20 @@ def _ruled_lines(rest, z, under_text, down=None, tallest=0.0):
         for k in range(1, count):
             x, y, w, h, area = stats[k]
             length = w if across else h
+            own = labels[y:y + h, x:x + w] == k
+            if across and down is not None:
+                # measured by its ink outside the words: letters standing on it (or the flat
+                # feet of a row of them, "2026", blurred into one run) aren't the line
+                own &= rest[y:y + h, x:x + w] > 0
+                if own.sum() < 0.08 * area:
+                    continue        # (a table's line close over its headings or under a
+                                    # line of text is mostly in their boxes, but some of it
+                                    # shows between them; a row of letters' feet doesn't)
+                area, length = int(own.sum()), max(1, int(own.any(axis=0).sum()))
             thick = area / max(1, length)       # (by its ink: a slightly tilted scan's line
             if thick > _THIN_PT * z:            # has a wider box than it is thick)
                 continue                        # (not a line: a filled area)
-            ys, xs = np.nonzero(labels[y:y + h, x:x + w] == k)
+            ys, xs = np.nonzero(own)
             pos = float((ys + y).mean()) if across else float((xs + x).mean())
             segs.append({"across": across, "pos": pos, "a": float(x if across else y),
                          "b": float(x + w if across else y + h), "thick": float(thick),
@@ -661,6 +733,8 @@ def _ruled_lines(rest, z, under_text, down=None, tallest=0.0):
             p["a"] - slack <= q["pos"] <= p["b"] + slack
     kept = [g for g in segs if any(meets(g, o) for o in segs if o["across"] != g["across"])
             or (g["across"] and under_text(g))]
+    if lone is not None:
+        lone.extend(g for g in segs if g["across"] and not any(g is k for k in kept))
     # each end that stops short of (or runs a little past) a line the other way meets it
     for g in kept:
         for o in kept:
@@ -671,6 +745,247 @@ def _ruled_lines(rest, z, under_text, down=None, tallest=0.0):
             if abs(g["b"] - o["pos"]) <= slack:
                 g["b"] = o["pos"]
     return kept
+
+
+_BOX_PT = (5.0, 16.0)        # a check box of a form is this tall and wide (points)
+_BOX_FONTS = ("segoeuisymbol", "dejavusans", "freesans", "notosanssymbols2", "applesymbols",
+              "arialunicodems", "msgothic", "freeserif", "unifont")
+_BOX_CHARS = ("\u2610", "\u2612")          # an empty box, a box with a cross in it
+_BOX_FACE = []                  # [(font file, glyph metrics)] once looked for (None: none)
+
+
+def _check_boxes(ink, z):
+    """The check boxes of a scanned form (ink: a True/False array at z pixels a point): small
+    squares drawn as a thin outline, with ink in all four corners (a letter O or D has none
+    in some), marked when there's ink inside (a cross, a tick). [(x, y, w, h, marked)] in
+    pixels."""
+    import cv2
+    import numpy as np
+    lo, hi = _BOX_PT[0] * z, _BOX_PT[1] * z
+    count, labels, stats, _c = cv2.connectedComponentsWithStats(ink.astype(np.uint8), 8)
+    out = []
+    for k in range(1, count):
+        x, y, w, h, area = stats[k]
+        if not (lo <= w <= hi and lo <= h <= hi and 0.8 <= w / h <= 1.25):
+            continue
+        own = labels[y:y + h, x:x + w] == k
+        t = max(2, int(round(0.18 * min(w, h))))
+
+        def straight(band):
+            """How much of its length the straightest line in band (rows) runs: two
+            rows together, for a line a scan blurred across a pixel's edge."""
+            return max(float((band[i] | band[i + 1]).mean()) for i in range(len(band) - 1))
+        # each side a straight line along nearly all its length, at the box's edge (the
+        # serifs of an H or an n reach its corners, but leave its sides open)
+        if min(straight(own[:t]), straight(own[-t:][::-1]), straight(own[:, :t].T),
+               straight(own[:, -t:].T[::-1])) < 0.85:
+            continue
+
+        def thick(rows):
+            """How thick a side is (rows: across it, from the box's edge inward): its
+            first run of ink, in the side's middle, where no mark inside reaches."""
+            mid = rows[len(rows) * 3 // 10:len(rows) * 7 // 10, :len(rows[0]) // 2]
+            runs = []
+            for r in mid:
+                on = np.nonzero(r)[0]
+                if not len(on):
+                    return 99
+                off = np.nonzero(~r[on[0]:])[0]
+                runs.append(off[0] if len(off) else len(r) - on[0])
+            return float(np.median(runs)) if runs else 99
+        # (thin, as a box is drawn: a bold n's stems are thick)
+        if max(thick(own), thick(own[::-1]), thick(own.T), thick(own.T[::-1])) > \
+                max(2.5, 0.16 * min(w, h)):
+            continue
+        c = max(1, int(round(0.15 * min(w, h))))
+        if not all(own[a, b].any() for a, b in ((slice(0, c), slice(0, c)),
+                                                (slice(0, c), slice(w - c, w)),
+                                                (slice(h - c, h), slice(0, c)),
+                                                (slice(h - c, h), slice(w - c, w)))):
+            continue
+        m = max(t + 1, int(round(0.25 * min(w, h))))
+        inside = ink[y + m:y + h - m, x + m:x + w - m]
+        if inside.size == 0:
+            continue
+        # (an outline: not a filled square; what's inside, the mark, may be its own ink)
+        if area - own[m:h - m, m:w - m].sum() < 0.5 * (2 * (w + h) * t - 4 * t * t):
+            continue
+        out.append((int(x), int(y), int(w), int(h), float(inside.mean()) > 0.04))
+    return out
+
+
+_UNDERSCORE = (0.155, 0.02)    # Helvetica's "_": its ink's middle under the baseline, its
+                               # left edge before the origin (by the type size)
+_LEAST_UNDERSCORE = 5.0        # underscores no smaller (points): a line on its own between
+                               # lines of text closer than that stays a picture
+
+
+def _underscores(a, b, pos, size, color, others=()):
+    """The underscores (Helvetica, size at most) that draw a line across from a to b at pos
+    (points): an entry of _rebuilt_scan's writes, or None. No longer than the line (Word
+    mustn't wrap them), and small enough that their box (taller than their ink: Helvetica's
+    ascender and descender) stays clear of the lines of text others (rects) above and below
+    (pdf2docx drops one of two lines of text over each other): None when even the smallest
+    wouldn't."""
+    rise, drop = 1.075 + _UNDERSCORE[0], 0.299 - _UNDERSCORE[0]
+    for r in others:
+        if r.x1 <= a or r.x0 >= b:
+            continue
+        if r.y0 >= pos:                                   # (a line of text below it)
+            size = min(size, (r.y0 - pos) / drop) if r.y0 - pos > 0 else 0.0
+        elif r.y1 <= pos:                                 # (above it)
+            size = min(size, (pos - r.y1) / rise)
+        else:
+            size = 0.0                                    # (through it)
+    if size < _LEAST_UNDERSCORE:
+        return None
+    one = pymupdf.get_text_length("_", "helv", size)
+    count = max(1, int((b - a) / one))
+    return (pymupdf.Point(a + _UNDERSCORE[1] * size, pos - _UNDERSCORE[0] * size),
+            [("_" * count, "helv")], size, color, 0)
+
+
+def _fill_in(seg, z, lines, font_of):
+    """The underscores that write line seg (one of _ruled_lines', across) on the line of
+    text it's on, before or after its words: an entry of _rebuilt_scan's writes, or None
+    when it's on no line of text. lines: [(box, type size, baseline, pieces, color)];
+    font_of(name): a pymupdf.Font."""
+    pos, a, b = seg["pos"] / z, seg["a"] / z, seg["b"] / z
+    best = None
+    for rect, size, base, pieces, color in lines:
+        if not rect.y0 <= pos <= rect.y1 + 0.3 * rect.height:
+            continue
+        after, before = a - rect.x1, rect.x0 - b
+        near = after if after >= -0.5 * size else before if before >= -0.5 * size else None
+        if near is None or near > 4 * size:
+            continue
+        if best is None or near < best[0]:
+            name = pieces[-1][1][-1][1] if after >= -0.5 * size else pieces[0][1][0][1]
+            best = (near, size, base, name, color)
+    if best is None:
+        return None
+    _near, size, base, name, color = best
+    try:
+        one = font_of(name).text_length("_", fontsize=size)
+    except Exception:
+        one = 0.0       # (a font that can't be measured)
+    if one <= 0:
+        return None
+    count = max(1, int(round((b - a) / one)))
+    return (pymupdf.Point(a, base), [("_" * count, name)], size, color, 0)
+
+
+def _box_write(face, box, z, lines):
+    """What writes check box box (x, y, w, h, marked: pixels) in font face (_box_face): an
+    entry of _rebuilt_scan's writes. On a line of text (lines: [(box, type size, baseline,
+    ...)])
+    at its size and on its baseline, where that keeps the box about as big (so Word puts
+    them on one line); else at the size that makes it as tall as the scanned one."""
+    path, (left, top, bottom) = face
+    x, y, w, h, marked = box
+    size = h / z / max(0.1, top - bottom)
+    base = (y + h) / z - bottom * size
+    cy = (y + h / 2) / z
+    for rect, line_size, line_base, _pieces, _color in lines:
+        if rect.y0 <= cy <= rect.y1 and 0.75 <= size / line_size <= 1.33 and \
+                rect.x0 - 3 * line_size <= x / z <= rect.x1 + 3 * line_size:
+            size, base = line_size, line_base
+            break
+    return (pymupdf.Point(x / z - left * size, base), [(_BOX_CHARS[1 if marked else 0], "kzbox")],
+            size, (0, 0, 0), 0)
+
+
+def _pieces_at_boxes(parts, boxes, rect, origin, size, ink, z, font_of):
+    """A line of text with check boxes in it ("[ ] Good   [ ] Fair   [x] Poor", read as one
+    line "Good Fair Poor") cut into the pieces between the boxes, each written where its
+    ink starts (as one line its words would run together, the boxes over them): [(origin,
+    parts)], or None when its words don't share out among the pieces. parts: the line's
+    runs [(text, font name)]; boxes: those in it (pixels); rect, origin: the line's (points);
+    ink: the page's, without the boxes; font_of(name): a pymupdf.Font."""
+    import numpy as np
+    y0, y1 = max(0, int(rect.y0 * z)), int(np.ceil(rect.y1 * z))
+    edges = [rect.x0 * z] + [v for b in sorted(boxes) for v in (b[0], b[0] + b[2])] + \
+        [rect.x1 * z]
+    segs = []                               # (where its ink starts, how wide it is: points)
+    for a, b in zip(edges[::2], edges[1::2]):
+        a = max(0, int(a))
+        cols = np.nonzero(ink[y0:y1, a:int(np.ceil(b))].any(axis=0))[0]
+        if len(cols) and cols[-1] - cols[0] + 1 >= 0.3 * size * z:
+            segs.append(((a + cols[0]) / z, (cols[-1] - cols[0] + 1) / z))
+    words = [(w, name) for text, name in parts for w in text.split()]
+    n, m = len(words), len(segs)
+    if m < 2 or n < m:
+        return None
+    wide = [font_of(name).text_length(w, fontsize=size) for w, name in words]
+    space = font_of(words[0][1]).text_length(" ", fontsize=size)
+    # the words shared out in order, each piece's as long as its ink (least squares)
+    cost = np.full((m + 1, n + 1), np.inf)
+    cost[0, 0] = 0.0
+    back = np.zeros((m + 1, n + 1), int)
+    for i in range(1, m + 1):
+        for j in range(i, n - (m - i) + 1):
+            for k in range(i - 1, j):
+                run = sum(wide[k:j]) + space * (j - k - 1)
+                c = cost[i - 1, k] + (run - segs[i - 1][1]) ** 2
+                if c < cost[i, j]:
+                    cost[i, j], back[i, j] = c, k
+    cuts, j = [n], n
+    for i in range(m, 0, -1):
+        j = int(back[i, j])
+        cuts.append(j)
+    cuts = cuts[::-1]
+    out = []
+    for i, (x, _w) in enumerate(segs):
+        runs = []
+        for w, name in words[cuts[i]:cuts[i + 1]]:
+            if runs and runs[-1][1] == name:
+                runs[-1][0].append(w)
+            else:
+                runs.append(([w], name))
+        ps = [(" ".join(ws) + (" " if k < len(runs) - 1 else ""), name)
+              for k, (ws, name) in enumerate(runs)]
+        # (the first piece where the line starts, if no box is before it: its origin)
+        start = origin.x if i == 0 and x - rect.x0 < 0.5 * size else x
+        out.append((pymupdf.Point(start, origin.y), ps))
+    return out
+
+
+def _box_face():
+    """A font on this computer with the empty and crossed boxes (Segoe UI Symbol on
+    Windows, DejaVu Sans on most Linux), and where its box sits by its type size:
+    (font file, (left, top, bottom: the box's ink from the origin, by the size)), or None."""
+    if _BOX_FACE:
+        return _BOX_FACE[0]
+    from . import text_edit
+    import numpy as np
+    found = None
+    fonts = text_edit._system_fonts()
+    for key in _BOX_FONTS:
+        path = fonts.get(key)
+        if not path:
+            continue
+        try:
+            font = pymupdf.Font(fontfile=path)
+            if not all(font.has_glyph(ord(c)) for c in _BOX_CHARS):
+                continue
+            doc = pymupdf.open()
+            pg = doc.new_page(width=200, height=200)
+            pg.insert_font(fontname="kzbox", fontfile=path)
+            pg.insert_text((50, 150), _BOX_CHARS[0], fontsize=100, fontname="kzbox")
+            pix = pg.get_pixmap(colorspace=pymupdf.csGRAY, alpha=False)
+            doc.close()
+            dark = np.frombuffer(pix.samples, np.uint8).reshape(
+                pix.height, pix.stride)[:, :pix.width] < 128
+            ys, xs = np.nonzero(dark)
+            if not len(xs):
+                continue
+            found = (path, (float(xs.min() - 50) / 100, float(150 - ys.min()) / 100,
+                            float(ys.max() + 1 - 150) / 100))
+            break
+        except Exception:
+            continue            # (a font file PyMuPDF can't read or draw: the next one)
+    _BOX_FACE.append(found)
+    return found
 
 
 def _shaded_area(ink, gray, taken, z):
@@ -748,13 +1063,16 @@ def _styled_font(cand, bold, italic):
 def _styled_runs(text, weights, leans, bold, italic):
     """The line's text in runs of words of one weight and slant: [(text, bold, italic)], each
     but the last ending in its space. weights, leans: each word's (scan_text's per-word ones,
-    or None for all; a word's None: the line's own, bold and italic)."""
+    or None for all; a word's None: the line's own, bold and italic). A word of signs only
+    (":", "-") is in the style of the word before it: too small to measure on its own."""
     words = text.split()
     weights = weights or [None] * len(words)
     leans = leans or [None] * len(words)
     runs = []
     for word, heavy, lean in zip(words, weights, leans):
         style = (bold if heavy is None else heavy, italic if lean is None else lean)
+        if runs and not any(c.isalnum() for c in word):
+            style = runs[-1][1]
         if runs and runs[-1][1] == style:
             runs[-1][0].append(word)
         else:

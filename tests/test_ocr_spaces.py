@@ -145,3 +145,23 @@ class LeftAsRead(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BesideALineToWriteOn(unittest.TestCase):
+    def test_no_space_before_the_colon(self):
+        """"Inspector name: ____": the engine's box takes in the start of the line drawn
+        after the colon; that sliver isn't a word of its own ("name :")."""
+        doc = pymupdf.open()
+        page = doc.new_page(width=612, height=120)
+        text = "Inspector name:"
+        page.insert_text((40, 60), text, fontname="helv", fontsize=11)
+        end = 40 + pymupdf.get_text_length(text + " ", "helv", 11)
+        page.draw_line((end, 62), (end + 200, 62), width=0.8)
+        for dpi in (200, 300):
+            pix = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY)
+            gray = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+            k = dpi / 72
+            x0, x1 = 40 * k - 4, end * k + 3             # (a few pixels into the line)
+            y0, y1 = (60 - 0.95 * 11) * k - 3, (60 + 0.25 * 11) * k + 3
+            box = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+            self.assertEqual(ocr._spaced(gray.copy(), box, text), text, dpi)

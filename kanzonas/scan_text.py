@@ -149,6 +149,24 @@ def _longest_run(row):
     return best
 
 
+def _short_runs(rows, longest):
+    """rows (a True/False array) without its runs across longer than longest, nor the ink
+    a row or two above and below them (a printed line's blurred edges, broken into bits)."""
+    long = np.zeros_like(rows)
+    for r, out in zip(rows, long):
+        edges = np.flatnonzero(np.diff(np.r_[0, r.view(np.int8), 0]))
+        for a, b in zip(edges[::2], edges[1::2]):
+            if b - a > longest:
+                out[a:b] = True
+    if not long.any():
+        return rows
+    near = long.copy()
+    for k in (1, 2):
+        near[k:] |= long[:-k]
+        near[:-k] |= long[k:]
+    return rows & ~near
+
+
 def _find_ink(view, box_px, base_y, short=False):
     """The old line's letters in the picture: (x0, y0, x1, y1) pixel box of them, the cover
     boxes (the same, minus rows a ruled line runs through), paper and ink colors (0-1 RGB),
@@ -221,7 +239,9 @@ def _find_ink(view, box_px, base_y, short=False):
     # sideways over letter and word gaps (a gap wider than half the line height ends it)
     gap = max(2, int(0.5 * h_px))
     keep = [y for y in range(y0, y1) if not is_rule(y, x0, x1)]
-    cols = mark[keep].any(axis=0) if keep else mark[y0:y1].any(axis=0)
+    # (not along a line drawn on from the text: "Name: ____" ends at the colon. Its piece in
+    # the box is short, but no letter's bar is longer than the line is tall)
+    cols = _short_runs(mark[keep] if keep else mark[y0:y1], letter).any(axis=0)
     while True:
         ahead = np.nonzero(cols[x1:x1 + gap])[0]
         if not len(ahead):
