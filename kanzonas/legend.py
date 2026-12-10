@@ -71,11 +71,13 @@ def _stamp_word(label):
 
 def sample_kind(model):
     """The kind of sample drawn for a markup: its kind, or what its tool made of it (a
-    cloud, a mask, a curve)."""
+    cloud, a mask, an area highlight, a curve)."""
     from . import annotations as A
     kind, p = model["kind"], model["props"]
     if kind in ("rect", "ellipse", "polygon") and p.get("cloud"):
         return "cloud"
+    if kind == "rect" and p.get("blend") == "multiply":
+        return "areahighlight"
     if kind == "rect" and not p.get("stroke") and (p.get("fill") or "").lower() == "#ffffff":
         return "mask"
     if kind in ("line", "arrow") and model.get("bend") is not None:
@@ -97,7 +99,7 @@ def label_of(model, subject=""):
     if kind == "stamp":
         return _stamp_word(p.get("label") or "") or A.LABELS["stamp"]
     s = sample_kind(model)
-    if s in ("cloud", "mask", "curve"):
+    if s in ("cloud", "mask", "areahighlight", "curve"):
         return A.LABELS[s]
     if kind == "polygon" and p.get("space"):
         return A.LABELS["space"]            # (spaces.py)
@@ -458,7 +460,7 @@ def _sample(ops, kind, style, x, y, w, h, fs):
             ops.path([(bx + m, cy), tip])
             ops.add(_color(stroke, "RG"), "%s w" % _f(width), "S")
             _head(ops, style.get("head") or "open", tip, (bx + m, cy), h * 0.45, stroke, width)
-    elif kind in ("rect", "mask", "image", "attach", "stamp"):
+    elif kind in ("rect", "mask", "areahighlight", "image", "attach", "stamp"):
         box = [(x + m, y + m), (x1 - m, y + m), (x1 - m, y1 - m), (x + m, y1 - m)]
         if kind == "mask":
             ops.path(box, True)

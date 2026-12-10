@@ -144,8 +144,10 @@ así que Propiedades lo cambia. Un mensaje de la barra inferior demasiado largo 
 izquierda de los controles de página termina en «...»; pase el mouse sobre él para leerlo entero. La cinta es compacta: dos filas de
 botones, y cada pestaña cabe en una pantalla de 1366 píxeles de ancho, en inglés, español e italiano. Los comandos que se usan
 menos comparten un botón con una flecha al lado: haga clic en el botón para el comando que muestra, o en la flecha para
-los demás (el botón muestra luego el último usado). En la pestaña Inicio, la flecha de Resaltado tiene Subrayado y
-Tachado, y la de Firmar tiene Iniciales; en la pestaña Páginas, la de Encabezado y pie tiene Marca de agua y Fondo, y la
+los demás (el botón muestra luego el último usado). En la pestaña Inicio, la flecha de Resaltado tiene Resaltado de
+área, Subrayado y Tachado, la de Comentario tiene Nota, la de Cuadro de texto tiene Llamada, y la de Firmar tiene
+Iniciales; en la pestaña Marcas, la de Resaltado tiene Resaltado de área, la de Comentario tiene Nota y la de Llamada
+tiene Cuadro de texto; en la pestaña Páginas, la de Encabezado y pie tiene Marca de agua y Fondo, y la
 de Extraer tiene Reemplazar. Otros están en la lista de la flecha estrecha al final de un grupo: Configuración de
 cuadrícula junto a los interruptores de ajuste, Subir y Bajar en el grupo Ordenar de la pestaña Páginas, Archivos
 adjuntos y Referencias a planos en su grupo Documento, Contraer y Nombres de grupo en el grupo Cinta de la
@@ -871,6 +873,11 @@ o al pegar en el mismo documento (en otro documento se omite).</li>
 <ul>
 <li><b>Resaltado</b> (Ctrl+Shift+H), <b>Subrayado</b> (Ctrl+Shift+U), <b>Tachado</b>
 (Ctrl+Shift+X): arrastre sobre el texto. La selección funciona letra por letra.</li>
+<li><b>Resaltado de área</b> (en la flecha de Resaltado, en las pestañas Inicio y Marcas; Herramientas &gt; Marcas):
+arrastre un recuadro para resaltar todo lo que contiene, como con un marcador: una página
+escaneada, un plano, una tabla, una imagen. Su color se mezcla con lo que hay debajo como la tinta
+de un marcador, así que el texto negro sigue negro. Es un rectángulo sin borde: muévalo,
+cambie su tamaño, su color o su opacidad en Propiedades.</li>
 <li><b>Comentario</b> (C): seleccione texto y escriba su comentario. El texto se marca (resaltado,
 subrayado, tachado o subrayado ondulado: elíjalo en Propiedades) y el comentario se muestra en un cuadro a su lado.
 Oculte los cuadros con Ver &gt; Mostrar cuadros de comentario.</li>

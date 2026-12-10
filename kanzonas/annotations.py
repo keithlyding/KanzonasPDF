@@ -93,6 +93,10 @@ DEFAULTS = {
                "fill_opacity": 1.0},
     # a rectangle that hides what's under it (AutoCAD's Wipeout): paper white, no outline
     "mask": {"stroke": None, "fill": "#ffffff", "width": 1.0, "cloud": False, "opacity": 1.0},
+    # a box highlighted as with a marker (Foxit's and Bluebeam's area highlight): no outline,
+    # its color multiplied with what's under it, so black text in it stays black
+    "areahighlight": {"stroke": None, "fill": "#ffdc00", "width": 1.0, "cloud": False,
+                      "opacity": 1.0, "blend": "multiply"},
     "polygon": {"stroke": "#d00000", "fill": None, "width": 2.0, "cloud": False, "opacity": 1.0,
                 "fill_opacity": 1.0,
                 "space": False},
@@ -170,7 +174,7 @@ LABELS = {"addtext": tr("New text"), "edittext": tr("Edit text"), "highlight": t
           "arc": tr("Arc"), "curve": tr("Curve"),
           "callout": tr("Callout"),
           "stamp": tr("Stamp"), "field": tr("Form field"), "cloud": tr("Cloud"),
-          "circle": tr("Circle"), "mask": tr("Mask"),
+          "circle": tr("Circle"), "mask": tr("Mask"), "areahighlight": tr("Area highlight"),
           "opencloud": tr("Cloud"),
           "m_length": tr("Length"), "m_dim": tr("Dimension"), "m_poly": tr("Polylength"),
           "m_area": tr("Area"),
@@ -182,6 +186,9 @@ LABELS = {"addtext": tr("New text"), "edittext": tr("Edit text"), "highlight": t
 # fonts a text box comment can use: the standard ones every PDF viewer has, so it looks the
 # same everywhere (FreeText annotations can't carry other fonts reliably)
 COMMENT_FONTS = {"Helvetica": "helv", "Times": "TiRo", "Courier": "Cour"}
+
+# a shape's props "blend": how its fill is drawn over the page (the PDF blend mode)
+BLENDS = {"multiply": "Multiply"}
 
 # tools that write text into the page itself (not annotations): their settings live here too
 PAGE_TEXT_TOOLS = {
@@ -496,7 +503,9 @@ def read(annot):
             props["head"] = names.get(ends[1], props.get("head", "none"))
         if annot.border and annot.border.get("dashes"):
             props["dash"] = "dash"
-    props.update({k: v for k, v in stored.get("props", {}).items() if k in props})
+    # (a rectangle's blend: an area highlight's, the Area highlight tool's own setting)
+    props.update({k: v for k, v in stored.get("props", {}).items()
+                  if k in props or (k == "blend" and kind == "rect")})
     if "fit" in props and "fit" not in stored.get("props", {}):
         props["fit"] = False            # (made before 1.12.2 or elsewhere: keeps its box)
 
@@ -1202,7 +1211,7 @@ def write(page, model):
             anchor |= q.rect
         a.set_popup(_popup_rect(page, anchor))
         a.set_open(False)
-    a.update()
+    a.update(blend_mode=BLENDS.get(p.get("blend")))
     if kind in ("textbox", "callout") and right_to_left.has_rtl(text):
         _right_to_left_look(page, a, text, boxed, p)
     if kind in LINE_KINDS and (kind in ("polyline", "arc") or model.get("bend") is not None):

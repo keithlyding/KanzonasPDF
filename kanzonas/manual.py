@@ -152,7 +152,9 @@ the room left of the page controls ends in "..."; hover over it to read all of i
 buttons, and every tab fits a screen 1366 pixels wide, in English, Spanish and Italian. Commands used
 less often share a button with an arrow beside it: click the button for the command it shows,
 or the arrow for the others (the button then shows the one used last). On the Home tab,
-Highlight's arrow has Underline and Strike, and Sign's has Initials; on the Pages tab, Header
+Highlight's arrow has Area highlight, Underline and Strike, Comment's has Note, Text box's has
+Callout, and Sign's has Initials; on the Markup tab, Highlight's has Area highlight, Comment's
+has Note and Callout's has Text box; on the Pages tab, Header
 and footer's has Watermark and Background, and Extract's has Replace. Others are listed under
 the narrow arrow at the right end of a group: Grid settings beside the snap switches, Move up
 and Move down in the Pages tab's Organize group, Attachments and Sheet callouts in its
@@ -893,6 +895,10 @@ or a paste into the same document (in another document it's left out).</li>
 <ul>
 <li><b>Highlight</b> (Ctrl+Shift+H), <b>Underline</b> (Ctrl+Shift+U), <b>Strike</b>
 (Ctrl+Shift+X): drag across the text. Selection works letter by letter.</li>
+<li><b>Area highlight</b> (under Highlight's arrow on the Home and Markup tabs; Tools &gt; Markup): drag a box to
+highlight everything in it, as with a marker: a scanned page, a drawing, a table, a picture.
+Its color is mixed with what's under it the way a marker's ink is, so black text in it stays black.
+It's a rectangle with no border: move or resize it, change its color or opacity in Properties.</li>
 <li><b>Comment</b> (C): select text, type your comment. The text is marked (highlight,
 underline, strike or squiggly: choose in Properties) and the comment shows in a box beside it.
 Hide the boxes with View &gt; Show comment boxes.</li>

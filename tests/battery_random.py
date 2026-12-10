@@ -798,7 +798,8 @@ class Battery:
     def op_shape(self):
         i = self.page()
         a, b = self.box(i)
-        tool = self.rnd.choice(["rect", "ellipse", "cloud", "mask", "circle", "placeholder"])
+        tool = self.rnd.choice(["rect", "ellipse", "cloud", "mask", "areahighlight", "circle",
+                                "placeholder"])
         self.v.apply_drag_tool(i, tool, a, b, False)
 
     def op_line(self):
