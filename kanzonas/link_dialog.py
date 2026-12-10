@@ -12,7 +12,7 @@ from .i18n import tr
 
 
 def normalize_url(text):
-    """What was typed -> a link address: 'www.x.com' -> 'https://www.x.com', an e-mail
+    """What was typed -> a link address: 'www.x.com' -> 'https://www.x.com', an email
     address -> 'mailto:...'. Returns '' for nothing usable."""
     t = text.strip()
     if not t:
@@ -50,7 +50,7 @@ class LinkDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("Edit link") if current else tr("Add link"))
         self.result_value = None
-        self.web = QRadioButton(tr("Web address or e-mail"))
+        self.web = QRadioButton(tr("Web address or email"))
         self.url = QLineEdit()
         self.url.setPlaceholderText("www.example.com")
         self.to_page = QRadioButton(tr("Page in this document"))

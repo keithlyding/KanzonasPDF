@@ -29,7 +29,7 @@ the top, the panels at the sides and the bar at the bottom.</p>
 <p>Each file opens in its own tab, at the page and zoom you left it. The tab in front has a blue
 line along its top; the others' names are a little dimmer. The arrow at the right end of the
 tabs lists every open document: pick one to show it, however many are open.</p>
-<p>When KanzonasPDF is already open, a PDF opened from Explorer, an e-mail or a browser opens as
+<p>When KanzonasPDF is already open, a PDF opened from Explorer, an email or a browser opens as
 a new tab in it, and the window comes to the front (restored if it was minimized). Opening a
 file that's already open switches to its tab; if the file has changed on disk since it was
 opened, the tab shows it as it is now (asking first if the tab has unsaved changes).</p>
@@ -332,8 +332,8 @@ there.</p>
 <p>Point at a link to see where it goes. With the <b>Hand</b> tool, click it (the pointer becomes
 a hand). With any other tool, in every mouse mode, <b>Ctrl+click</b> it (holding Ctrl over a link
 shows a hand and where it goes).</p>
-<ul><li>A link to a page in the document goes there.</li><li>A web or e-mail address asks first,
-then opens in your browser or e-mail program (tick <b>Don't ask again</b> to skip the question
+<ul><li>A link to a page in the document goes there.</li><li>A web or email address asks first,
+then opens in your browser or email program (tick <b>Don't ask again</b> to skip the question
 from then on).</li><li>A link to another PDF opens it in a new tab; one to a named spot in it
 opens it at that spot.</li><li>A link to another kind of file asks before opening it. Only common
 documents, pictures, media and drawings are opened: links that would start a program, a script
@@ -354,7 +354,7 @@ on linked text, pictures or markups never opens the link by accident.</p>
 <ol><li>Select what should be clickable: <b>words</b> with the Select tool, <b>markups</b>
 (stamps, text boxes, shapes, pictures, signatures), or the page's own <b>pictures, shapes and
 text</b> with Edit objects.</li><li>Right-click it and choose <b>Add link...</b>.</li><li>Type a
-web or e-mail address (www.example.com is fine; https:// is added), or choose a page in this
+web or email address (www.example.com is fine; https:// is added), or choose a page in this
 document.</li><li>Choose its <b>Look</b>.</li></ol>
 <p>Only the words selected become clickable; a selection over several lines makes one link. The
 looks:</p>
