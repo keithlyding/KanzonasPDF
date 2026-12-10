@@ -199,6 +199,14 @@ class Window(unittest.TestCase):
             self.assertTrue(img is not None and not img.isNull(), name)
         self.assertIsNone(self.d.picture("page/nothing"))
 
+    def test_opening_a_chapter_marks_that_chapter_in_the_contents(self):
+        """Right after a chapter was opened, its text wasn't all laid out yet, and the
+        contents marked a topic far down it (12.7 instead of 12)."""
+        for i in range(len(self.d.chapters)):
+            self.d.go(i)
+            self.assertIs(self.d.contents.currentItem(), self.d.contents.topLevelItem(i + 1),
+                          self.d.chapters[i].id)
+
     def test_a_sample_pages_edge_shows_on_a_screen_at_100_percent(self):
         """Drawn on the page's edge, each side was 1 pixel wide, and shown at half size (a
         screen at 100%) the right and bottom sides were lost."""

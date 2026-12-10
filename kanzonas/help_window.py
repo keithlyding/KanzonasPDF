@@ -51,7 +51,7 @@ def tr(text):
     return _translate(text) if _translate is not None else text
 
 
-TEMPLATE_VERSION = "3.0"     # raised with every change here (help/README.md in Kanzonas-Site)
+TEMPLATE_VERSION = "3.0.1"     # raised with every change here (help/README.md in Kanzonas-Site)
 
 SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
 DEFAULT_SIZE = 11
@@ -448,6 +448,8 @@ class ManualDialog(QDialog):
         item = top
         ch = self.chapters[self.current] if self.current >= 0 else None
         if ch is not None and ch.topics:
+            self.text.document().size()     # (lays the whole chapter out first: until then,
+                                            # the place at the top of the view can be far down)
             pos = self.text.cursorForPosition(self.text.viewport().rect().topLeft()).position()
             heads = self._topic_positions(self.text.document())
             k = sum(1 for p in heads if p <= pos + 1) - 1
