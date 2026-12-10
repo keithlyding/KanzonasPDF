@@ -663,8 +663,10 @@ barra espaciadora solo escribe un espacio, como en "ajustar página"):</p>
 <b>MI</b> Simetría, <b>E</b> Eliminar (también ERASE, DEL), <b>AL</b> Alinear, <b>AR</b> Matriz, <b>TR</b> Recortar; o el
 comienzo del nombre de un comando, en inglés o en español: MOV, COP, GIR, REC...</li>
 <li>Cualquier otro comando por su nombre, como lo encuentra la paleta de comandos (Ctrl+Shift+P): "rectángulo", "nube",
-"ajustar página", "guardar como"... Mientras escribe, aparece sobre la línea una lista de comandos que coinciden; Arriba
-y Abajo eligen en ella. Solo se ejecuta una coincidencia segura: el nombre completo del comando, o al menos tres
+"ajustar página", "guardar como"... Desde la segunda letra, aparece sobre la línea una lista de los comandos cuyo
+nombre, o una de sus palabras, empieza por lo que escribió ("gi" muestra Girar y Girar página a la izquierda y a la
+derecha), con los nombres cortos de los comandos CAD y el menú y el atajo de cada comando; se acorta con cada letra que
+escribe. Elija uno con el mouse, o con Arriba y Abajo y Enter. Solo se ejecuta una coincidencia segura: el nombre completo del comando, o al menos tres
 letras con las que empieza el nombre (o una de sus palabras) de ese único comando y de ningún otro. Los acentos y las
 mayúsculas no importan. Los comandos que cierran la ventana o quitan cosas del documento (Salir, Cerrar pestaña,
 Eliminar páginas, Quitar marcas de agua...) solo se ejecutan escritos completos, para que un EX suelto nunca cierre el

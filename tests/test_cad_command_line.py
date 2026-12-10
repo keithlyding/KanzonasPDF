@@ -77,6 +77,67 @@ class CommandLine(unittest.TestCase):
     def select_line(self):
         self.v.select_objects(0, list(self.v.content_objects(0).items))
 
+    def shown(self, text):
+        """What the list of matching commands shows after text is typed letter by letter over
+        the drawing (None: no list)."""
+        self.line.edit.clear()
+        for ch in text:
+            self.line.take_key(key(0, ch))
+        APP.processEvents()
+        lst = self.line.list
+        if lst is None or not lst.isVisible():
+            return None
+        return [lst.item(i).text() for i in range(lst.count())]
+
+    def test_the_list_shows_from_the_second_letter(self):
+        # the owner (10 Dec 2026): "after 2 letters, it needs to show a dropdown"
+        self.assertIsNone(self.shown("r"))
+        rows = self.shown("ro")
+        self.assertTrue(rows[0].startswith("Rotate"), rows)
+        self.assertIn("RO", rows[0])
+        self.assertTrue(any(r.startswith("Rotate page left") for r in rows), rows)
+
+    def test_the_list_narrows_as_more_is_typed(self):
+        # "the drop down pares down as the typed text gets longer"
+        before = None
+        for n in range(2, len("fit page") + 1):
+            rows = self.shown("fit page"[:n])
+            self.assertTrue(rows, "fit page"[:n])
+            if before is not None:
+                self.assertTrue(set(rows) <= set(before), "fit page"[:n])
+            before = rows
+        self.assertEqual([r.split("   ")[0] for r in before], ["Fit page", "Fit page and markups"])
+
+    def test_no_letters_scattered_through_a_name(self):
+        # (before, "rotat" listed Sanitize document and No status: r-o-t-a-t in order)
+        for text in ("rotat", "fit", "trim"):
+            for row in self.shown(text):
+                name = row.split("   ")[0].lower()
+                self.assertTrue(any(w.startswith(text.split()[0]) for w in
+                                    name.replace("(", " ").replace(":", " ").split()), (text, row))
+
+    def test_picked_with_the_arrows_or_the_mouse(self):
+        self.shown("fit p")
+        self.line.eventFilter(self.line.edit, key(Qt.Key_Down))
+        self.assertEqual(self.line.list.currentItem().data(Qt.UserRole),
+                         ("action", "Fit page and markups"))
+        self.line.eventFilter(self.line.edit, key(Qt.Key_Up))
+        with unittest.mock.patch.object(self.line, "_start") as start:
+            self.line.eventFilter(self.line.edit, key(Qt.Key_Return))
+        start.assert_called_once_with(("action", "Fit page"))
+        self.shown("tr")
+        with unittest.mock.patch.object(self.line, "_start") as start:
+            self.line.list.itemClicked.emit(self.line.list.item(0))
+        start.assert_called_once_with(("cad", "trim"))
+        self.assertFalse(self.line.list.isVisible())
+
+    def test_one_letter_short_names_still_run(self):
+        self.select_line()
+        self.assertIsNone(self.shown("m"))
+        self.line.run()
+        self.assertIsInstance(self.v._cad_cmd, cad_commands.Move)
+        self.v._cad_cmd.cancel()
+
     def test_the_line_is_there_in_cad_mode_only(self):
         self.assertTrue(self.w.cad_bar.isVisible())
         self.w.set_mouse_mode("hand")

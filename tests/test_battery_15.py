@@ -105,13 +105,13 @@ class Keys(Window):
         self.open()
         self.w.set_mouse_mode("cad")
         line = self.w.cad_command_line()
-        line.edit.setText("m")
-        line._suggest("m")
+        line.edit.setText("mo")             # (the list shows from the second letter)
+        line._suggest("mo")
         self.assertGreater(line.list.count(), 1)
         line.eventFilter(line.edit, key(Qt.Key_Down))
         picked = line.list.currentItem().data(Qt.UserRole)
         self.assertNotEqual(picked, ("cad", "move"))
-        self.assertEqual(line._pick("m"), picked)
+        self.assertEqual(line._pick("mo"), picked)
 
     def test_the_page_gets_the_keyboard_back(self):
         v = self.open()

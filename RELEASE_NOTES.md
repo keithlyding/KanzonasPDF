@@ -9,6 +9,38 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.2
+
+**New**
+- CAD command line: from the second letter you type, a list shows the commands whose name (or a word in it) starts with what you typed, with their short names, menus and shortcuts. It gets shorter with each letter; pick one with the mouse, or with Up and Down and Enter.
+
+**Fixed**
+- The list showed commands whose letters only appeared scattered through their names ("rotat" listed Sanitize document), so it didn't get shorter as you typed.
+
+## 1.19.2 (es)
+
+**Novedades**
+- Línea de comandos CAD: desde la segunda letra que escribe, una lista muestra los comandos cuyo nombre (o una de sus palabras) empieza por lo escrito, con sus nombres cortos, menús y atajos. Se acorta con cada letra; elija uno con el mouse, o con Arriba y Abajo y Enter.
+
+**Correcciones**
+- La lista mostraba comandos cuyas letras solo aparecían sueltas en el nombre ("girar" mostraba otros comandos), así que no se acortaba al escribir.
+
+## 1.19.2 (it)
+
+**Novità**
+- Riga di comando CAD: dalla seconda lettera digitata, un elenco mostra i comandi il cui nome (o una delle sue parole) inizia con ciò che hai digitato, con i nomi brevi, i menu e le scorciatoie. Si accorcia a ogni lettera; scegline uno con il mouse, oppure con Freccia su e Freccia giù e Invio.
+
+**Correzioni**
+- L'elenco mostrava comandi le cui lettere comparivano solo sparse nel nome ("ruota" elencava altri comandi), quindi non si accorciava mentre digitavi.
+
+## 1.19.2 (zh_CN)
+
+**新功能**
+- CAD 命令行：从输入第二个字母起，会显示一个列表，列出名称（或其中某个词）以所输入内容开头的命令，并附上简称、所在菜单和快捷键。每多输入一个字母，列表就会缩短；可以用鼠标，或用上下方向键和 Enter 选择。
+
+**修复**
+- 列表之前会显示字母只是零散出现在名称中的命令（输入“rotat”会列出“清理文档”），因此输入越多列表并不会变短。
+
 ## 1.19.1
 
 **New**

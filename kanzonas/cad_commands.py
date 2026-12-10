@@ -26,7 +26,7 @@ import math
 
 import pymupdf
 from PySide6.QtCore import Qt, QPointF
-from PySide6.QtGui import QColor, QPen, QTransform
+from PySide6.QtGui import QColor, QKeySequence, QPen, QTransform
 from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QSpinBox, QWidget)
 
@@ -184,6 +184,9 @@ WHOLE_NAME_ONLY = {"Exit", "Close tab", "Delete pages", "Remove crop", "Remove s
                    "Remove watermarks", "Delete selected annotation"}
 MIN_TYPED = 3                           # letters needed before a part of a name runs a command
 DRAWING_PREFIX = "Drawing "             # the Drawing tab's tools' names (main_window, kz_id)
+SUGGEST_FROM = 2        # letters typed before the list of matching commands shows (the owner,
+                        # 10 Dec 2026: "after 2 letters, it needs to show a dropdown")
+LIST_ROWS = 10          # rows the list shows at once (more: it scrolls)
 
 
 def _markups_first(found):
@@ -487,9 +490,51 @@ class CommandLine(QWidget):
         if self.list is not None:
             self.list.hide()
 
+    def _matches(self, text):
+        """[(what, label)] for the list: the CAD commands, then every command whose name, or
+        a word of it, starts with what was typed ("rot" finds Rotate and Rotate page left,
+        never letters scattered through a name), so each letter typed narrows the list. A
+        command's name in English finds it too."""
+        rows = []
+        t = _plain(text.strip())
+        for key, name in names().items():
+            short = sorted((a for a, k in ALIASES.items() if k == key), key=len)
+            if _word_start(text, name) or _word_start(text, key) or \
+                    any(a.startswith(t) for a in short):
+                rows.append((("cad", key), "%s   %s   %s" % (name, short[0].upper() if short
+                                                              else "", tr("(CAD)"))))
+        f = self._finder()
+        if f is None:
+            return rows
+        cad_actions = {getattr(self.win, "a_cad_" + what[1], None) for what, _label in rows}
+        recent = f._recent()
+        found = []
+        for name, a in f.actions.items():
+            if a in cad_actions or not a.isEnabled():
+                continue
+            shown = f.names.get(name, name)
+            if not (_word_start(text, shown) or _word_start(text, name)):
+                continue
+            plain = _plain(shown.replace("&", ""))
+            found.append(((0 if plain.startswith(t) else 1,
+                           recent.index(name) if name in recent else len(recent), plain),
+                          name, a, shown))
+        found.sort(key=lambda r: r[0])
+        for _rank, name, a, shown in found:
+            label = shown.replace("&", "")
+            path = f.paths.get(a, "")
+            if path:
+                label += "   (" + path + ")"
+            keys = a.shortcut().toString(QKeySequence.NativeText)
+            if keys:
+                label += "   " + keys
+            rows.append((("action", name), label))
+        return rows
+
     def _suggest(self, text):
         self._arrowed = False
-        if self.command is not None or self.win is None or not text.strip():
+        if self.command is not None or self.win is None or \
+                sum(c.isalnum() for c in text) < SUGGEST_FROM:
             self._hide_list()
             return
         from PySide6.QtWidgets import QListWidget, QListWidgetItem
@@ -499,17 +544,7 @@ class CommandLine(QWidget):
             self.list.itemClicked.connect(lambda it: (self.edit.clear(), self._hide_list(),
                                                       self._start(it.data(Qt.UserRole))))
         self.list.clear()
-        rows = []
-        key = resolve(text)
-        if key is not None:
-            rows.append((("cad", key), names()[key] + "   " + tr("(CAD)")))
-        f = self._finder()
-        for name, a in (f.rows(text)[:7] if f is not None else []):
-            if key is not None and a is getattr(self.win, "a_cad_" + key, None):
-                continue
-            path = f.paths.get(a, "")
-            rows.append((("action", name), f.names.get(name, name) +
-                         ("   (" + path + ")" if path else "")))
+        rows = self._matches(text)
         if not rows:
             self._hide_list()
             return
@@ -518,7 +553,7 @@ class CommandLine(QWidget):
             it.setData(Qt.UserRole, data)
             self.list.addItem(it)
         self.list.setCurrentRow(0)
-        h = min(len(rows), 8) * (self.list.sizeHintForRow(0) + 2) + 6
+        h = min(len(rows), LIST_ROWS) * (self.list.sizeHintForRow(0) + 2) + 6
         w = min(max(self.edit.width(), 360), 560)
         top_left = self.edit.mapTo(self.win, self.edit.rect().topLeft())
         self.list.setGeometry(top_left.x(), top_left.y() - h - 2, w, h)
