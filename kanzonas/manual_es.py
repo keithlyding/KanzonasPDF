@@ -124,7 +124,9 @@ botones (la cinta queda un poco más alta, como en Microsoft Office).</li>
 Archivo, Editar, Ver... Cuando está oculta, el botón &#9776; a la derecha de las pestañas de la
 cinta tiene todos los menús, y todos los métodos abreviados de teclado siguen funcionando.</li>
 <li><b>Ver &gt; Contraer cinta</b> (Ctrl+F1, o doble clic en una pestaña) muestra solo los nombres
-de las pestañas; haga clic en una pestaña para abrirla de nuevo.</li>
+de las pestañas. Haga clic en una pestaña para abrirla un momento: se cierra de nuevo al usar
+un comando, hacer clic en otro lugar de la ventana o pulsar Escape (ese clic solo la cierra).
+Haga doble clic en una pestaña para dejar la cinta abierta.</li>
 <li>Desmarque <b>Ver &gt; Cinta (en lugar de barras de herramientas)</b> para usar las barras de
 herramientas compactas clásicas (el zoom, el número de página y Buscar vuelven entonces a la barra
 de herramientas superior).</li>
