@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.4
+
+**Fixed**
+- After an undo, Redo could stop working when a page with a form field was shown again.
+
+## 1.19.4 (es)
+
+**Correcciones**
+- Después de deshacer, Rehacer podía dejar de funcionar al volver a mostrar una página con un campo de formulario.
+
+## 1.19.4 (it)
+
+**Correzioni**
+- Dopo un annullamento, Ripeti poteva smettere di funzionare quando si mostrava di nuovo una pagina con un campo modulo.
+
+## 1.19.4 (zh_CN)
+
+**修复**
+- 撤销之后，再次显示带有表单字段的页面时，重做可能失效。
+
 ## 1.19.3
 
 **New**

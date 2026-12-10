@@ -320,14 +320,11 @@ The owner sets this list; nothing below is promised until it's here.
   Edit objects / CAD mode > right-click > Line color..., Fill color..., Text color... (Edit
   text already colored single words through Properties). With it, a version never published
   has its notes carried into the next release (owner, 12 Nov; tools/release_notes.py).
-0. **The next fix release: Redo lost after undoing Auto bookmarks** (owner, 11 Nov: ship 1.11,
-   fix this next; 1.11.1 went to the owner's Pages panel and OCR requests).
-   Found by the random battery (seed 31, 1500 steps, PyMuPDF 2.0 and 2.1, also in 1.10.1): after
-   an Auto bookmarks step is undone, opening a page with a calculated form field again (MuPDF's
-   fz_load_page) makes MuPDF write that field's appearance anew (a new Helvetica font object
-   in its /Resources), and that change drops every step to redo. Not reproduced yet outside
-   the full run (the state MuPDF keeps in memory matters, not the file); NeedAppearances is
-   false and resynth_required and recalculate are 0 at that point. Nothing is lost but Redo.
+0. (Done in 1.19.4: **Redo lost after undoing Auto bookmarks**, found by the random battery,
+   seed 31, in 1.10, and again as issue #185, seed 2026120902. The state MuPDF kept in memory
+   was its "dirty" flag on a form field whose value it had set: an undo brought the field back
+   with the flag, and loading its page drew the field's appearance again, which dropped every
+   step to redo. `undo_journal.settle_fields` clears the flag after every undo and redo.)
 0. **From the first outside tester (issue #82, @hamishpoole-hill-ctrl, 11 Nov; owner: "good ideas"):**
    - (Done in 1.12: grouping markups and markups on layers.)
    - (Done in 1.11: markups anywhere in the gray, for his use: "plans that are spread across
