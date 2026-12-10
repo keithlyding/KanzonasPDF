@@ -239,6 +239,13 @@ a decision changes or a piece of work lands. Details of each version are in
   tightly"); the manual and what the window shows are this app's own, and every change to
   the help is checked with the Kanzonas-Site session before it merges (AGENTS.md).
 
+- 1.19.9 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **Fit content** (View menu, the
+  zoom box's list, Ctrl+3 as Acrobat's Fit Visible): the zoom fits what is drawn on the page in
+  view, leaving out its empty margins, and keeps fitting as Fit page does. What is drawn is
+  found in the page's own render (a white background and blank paper are left out; shown
+  markups count): 0.06 s on a 60,000-line sheet already drawn, 1 s when it must render it.
+  No ribbon button (the scope test).
+
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
@@ -247,7 +254,6 @@ The owner sets this list; nothing below is promised until it's here.
   pen, a custom ribbon tab, reading modes, icons from symbol fonts and auto-numbered captions.
   - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
     it closes again on a click on the page or Escape.
-  - **Zoom to content**: a zoom leaving out the empty margins.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
     the page size"): a Custom size in New PDF and Insert blank page (no Slide 16:9 preset: the
     owner dropped it on 10 Dec 2026, as slide-making), and **resizing pages that already exist** (the owner: "Resize should be able to change

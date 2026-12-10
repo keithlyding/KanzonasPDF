@@ -13666,3 +13666,9 @@ msgstr "所有命令"
 
 msgid "{n} found"
 msgstr "找到 {n} 处"
+
+msgid "Fit content"
+msgstr "适合内容"
+
+msgid "Zoom to what is drawn on the page, leaving out its empty margins"
+msgstr "缩放到页面上绘制的内容，不含空白边距"

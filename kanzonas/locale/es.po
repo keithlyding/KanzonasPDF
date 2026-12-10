@@ -12551,3 +12551,9 @@ msgstr "Todos los comandos"
 
 msgid "{n} found"
 msgstr "{n} encontrados"
+
+msgid "Fit content"
+msgstr "Ajustar al contenido"
+
+msgid "Zoom to what is drawn on the page, leaving out its empty margins"
+msgstr "Ajustar el zoom a lo que está dibujado en la página, sin sus márgenes vacíos"

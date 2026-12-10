@@ -1034,6 +1034,10 @@ class MainWindow(QMainWindow):
         self.a_fit_width = self._act(tr("Fit &width"), lambda: v() and v().fit_width(), "Ctrl+2")
         self.a_fit_page = self._act(tr("Fit &page"), lambda: v() and v().fit_page(), "Ctrl+0")
         self.a_actual = self._act(tr("&Actual size"), lambda: v() and v().set_zoom(1.0), "Ctrl+1")
+        self.a_fit_content = self._act(tr("Fit content"), lambda: v() and v().fit_content(),
+                                       "Ctrl+3",
+                                       tip=tr("Zoom to what is drawn on the page, leaving out "
+                                              "its empty margins"))
         # going to pages: the keys (Right, Left, Home, End) are the document's own, so these
         # carry no shortcut that would take arrows from a selection or Home / End from a box
         # being typed in; as commands they're in the palette and on the CAD command line
@@ -1664,7 +1668,7 @@ class MainWindow(QMainWindow):
         m.addActions([self.a_find, self.a_find_next, self.a_find_prev, self.a_replace])
         m = self.view_menu = mb.addMenu(tr("&View"))
         m.addActions([self.a_zoom_in, self.a_zoom_out, self.a_actual, self.a_fit_width,
-                      self.a_fit_page, self.a_fit_markups])
+                      self.a_fit_page, self.a_fit_content, self.a_fit_markups])
         gm = m.addMenu(tr("Go to"))         # (every free letter is taken in this menu)
         gm.addActions([self.a_next_page, self.a_prev_page, self.a_first_page, self.a_last_page])
         gm.addSeparator()
@@ -1872,6 +1876,7 @@ class MainWindow(QMainWindow):
         self.zoom_box = QComboBox()
         self.zoom_box.setEditable(True)
         self.zoom_box.addItems(ZOOM_PRESETS)
+        self.zoom_box.addItem(tr("Fit content"))
         self.zoom_box.addItem(tr("Fit page and markups"))
         self.zoom_box.setMinimumWidth(80)
         self.zoom_box.lineEdit().returnPressed.connect(self._zoom_from_box)
@@ -3419,6 +3424,10 @@ class MainWindow(QMainWindow):
     def _zoom_from_box(self):
         v = self.view()
         if not v:
+            return
+        if self.zoom_box.currentText() == tr("Fit content"):
+            v.fit_content()
+            self._update_ui()
             return
         if self.zoom_box.currentText() == tr("Fit page and markups"):
             v.fit_markups()                 # (issue #82: the page with what's beside it)
