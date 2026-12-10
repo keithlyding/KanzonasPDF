@@ -77,7 +77,7 @@ still on disk until you save over it.</p>
 <p>With one document open, you're asked to save it if it has unsaved changes. With several
 documents open you get one question: it lists the ones with unsaved changes and offers <b>Save
 all</b>, <b>Don't save</b> or <b>Cancel</b> (Cancel keeps everything open). When none has
-unsaved changes it asks "Close them all and exit?"; turn that off in Preferences &gt; Start-up
+unsaved changes it asks "Close them all and exit?"; turn that off in Preferences &gt; Start-up and opening
 &gt; <b>Ask before closing KanzonasPDF with several documents open</b>. Closing a tab
 (<b>File &gt; Close tab</b>, Ctrl+W) asks only about that document.</p>
 <h3 id="start-6">Ribbon</h3>
@@ -376,191 +376,233 @@ from any folder but stores settings on the computer like the installed version.<
 
 
 <h2 id="navigate">Moving around</h2>
+<p class="intro">Turn pages, jump and come back, zoom and pan, follow and make links, find and
+replace text, and see two places at once.</p>
 <h3 id="navigate-0">Next / previous page</h3>
-<p>The &#9664; &#9654; buttons beside the page number (bottom right
-with the ribbon, in the toolbar with classic toolbars), the Right / Left arrow keys or Page Down /
-Page Up, or type a page number and press Enter. <b>Home</b> and <b>End</b> go to the first and
-last page. The same are in <b>View &gt; Go to</b>: <b>Next page</b>, <b>Previous page</b>,
-<b>First page</b>, <b>Last page</b> and <b>Go to page...</b> (Ctrl+G: the page box, ready for a
-number), so the command palette and the CAD command line find them too ("next page", "last
+<p class="shortcut">Right / Left arrow or Page Down / Page Up; first and last page: Home / End;
+Go to page: Ctrl+G</p>
+<p class="where">View &gt; Go to; the &#9664; &#9654; buttons beside the page number on the bottom
+bar</p>
+<p>Type a page number in the page box and press Enter to go there. <b>View &gt; Go to &gt; Go to
+page...</b> (Ctrl+G) puts the cursor in the page box, ready for a number. With the classic
+toolbars, the buttons and the page box are in the toolbar.</p>
+<p>View &gt; Go to also has <b>Next page</b>, <b>Previous page</b>, <b>First page</b> and <b>Last
+page</b>, so the command palette and the CAD command line find them too ("next page", "last
 page").</p>
 <h3 id="navigate-1">Back / Forward</h3>
-<p class="where">Alt+Left / Alt+Right; the arrows beside Undo and Redo, left of the
-tabs; View &gt; Go to; and the first two items when you right-click the page</p>
-<p>Back to where
-you were before a jump, and forward again after Back, at the same place and zoom. A jump is
-following a link (also a link to another PDF: Back comes back to the document you were in,
-opening it again if you closed its tab), a bookmark, Go to page, First page or Last page, a
-page clicked in the page list, a markup picked in the Markups list or with Next / Previous
-comment, a sheet picked in a set, or the first match of a search (the next matches don't add
-steps). Scrolling and the next / previous page aren't jumps. Up to 100 steps are kept each
-way; a new jump after Back starts again from there. A link to a page shows that page from the
-place the link names, also on sheets turned a quarter, and never so far down that the page
-leaves the window.</p>
+<p class="shortcut">Alt+Left / Alt+Right</p>
+<p class="where">View &gt; Go to &gt; Back and Forward; the arrows beside Undo and Redo, left of
+the ribbon tabs; the first two items when you right-click the page</p>
+<p><b>Back</b> goes back to where you were before a jump, at the same place and zoom, and
+<b>Forward</b> goes forward again after Back. A jump is:</p>
+<ul><li>following a link, also a link to another PDF (Back comes back to the document you were
+in, opening it again if you closed its tab);</li><li>a bookmark, Go to page, First page or Last
+page, or a page clicked in the Pages panel;</li><li>a markup picked in the Markups list or with
+Next / Previous comment, or a sheet picked in a set;</li><li>the first match of a search (the
+next matches don't add steps).</li></ul>
+<p>Scrolling and the next or previous page aren't jumps. Up to 100 steps are kept each way; a
+new jump after Back starts again from there. A link to a page shows that page from the place the
+link names, also on sheets turned a quarter, and never so far down that the page leaves the
+window.</p>
 <h3 id="navigate-2">A link's place aside</h3>
-<p>Middle-click a link to a page of the same document (with Ctrl
-held, as a left click needs, except with the Hand tool) to see where it goes without leaving
-where you are: in a <b>new tab</b> of the document, right of its own tab, or in the <b>split
-view</b>. The new tab is view-only, and its name says so: "(view only)". The first time, KanzonasPDF asks which, with
-Remember my choice; Preferences &gt; Mouse, <b>Middle-click on a link opens</b>, changes it
-later. A view-only tab follows every edit made in the document's own tab, but you edit, mark
-up, save and undo there (Save and Undo in the view-only tab act on it); closing the view-only
-tab leaves the document open, and closing the document closes its view-only tabs. The split
-view is view-only too. Holding the wheel down and dragging still moves the page.</p>
+<p class="where">Middle-click a link; Preferences &gt; Mouse &gt; Middle-click on a link
+opens</p>
+<ol><li>Middle-click a link to a page of the same document (with Ctrl held, as a left click
+needs, except with the Hand tool).</li><li>The first time, choose where it opens: a <b>new
+tab</b> of the document, right of its own tab, or the <b>split view</b>. Tick <b>Remember my
+choice</b> to stop the question.</li></ol>
+<p>You see where the link goes without leaving where you are. The new tab is view-only, and its
+name says so: "(view only)". It follows every edit made in the document's own tab, but you edit,
+mark up, save and undo there (Save and Undo in the view-only tab act on it). Closing the view-only
+tab leaves the document open, and closing the document closes its view-only tabs. The split view
+is view-only too.</p>
+<p class="tip">Holding the wheel down and dragging still moves the page: only a click with the
+middle button opens the link.</p>
 <h3 id="navigate-3">Zoom in / Zoom out</h3>
-<p>Ctrl+Plus / Ctrl+Minus, Ctrl+mouse wheel, the zoom slider, or the zoom box
-(type a percent, from 10% to 6400%; 25.5 and 25,5 both work, and so does 1,000 for 1000%; a
-zoom that isn't a whole percent shows one decimal). With the mouse wheel the page follows at
-once, a little blurred, and is drawn sharp as soon as the wheel stops. Heavy drawings and big
-scans fill in the same way after any zoom or scroll, the middle of the window first, so the
-window never waits for them. A very long document can't go
-quite as high: all its pages together must stay within the largest size Windows can draw.
-Fit width (Ctrl+2), fit page (Ctrl+0), actual size (Ctrl+1). Documents open at Fit width, at
-the page you were on last time; change this in File &gt; Preferences &gt; Opening documents.
-Fit width and Fit page keep fitting when the window or a side panel changes size, until you
-choose a zoom yourself.</p>
+<p class="shortcut">Ctrl+Plus / Ctrl+Minus or Ctrl+mouse wheel; Fit width: Ctrl+2; Fit page:
+Ctrl+0; Actual size: Ctrl+1</p>
+<p class="where">View menu; Home tab &gt; Zoom; the zoom slider and zoom box on the bottom
+bar</p>
+<p>In the zoom box, type a percent from 10% to 6400%: 25.5 and 25,5 both work, and so does 1,000
+for 1000%. A zoom that isn't a whole percent shows one decimal.</p>
+<p>With the mouse wheel the page follows at once, a little blurred, and is drawn sharp as soon
+as the wheel stops. Heavy drawings and big scans fill in the same way after any zoom or scroll,
+the middle of the window first, so the window never waits for them.</p>
+<p><b>Fit width</b> and <b>Fit page</b> keep fitting when the window or a side panel changes
+size, until you choose a zoom yourself. Documents open at Fit width, at the page you were on
+last time; change both in Preferences &gt; Start-up and opening (<b>Zoom when opening</b> and
+<b>Reopen at the page I was on last time</b>).</p>
+<p class="tip">A very long document can't zoom quite as high: all its pages, one under the other,
+must stay within the largest size a window can draw.</p>
 <h3 id="navigate-4">Page thumbnails</h3>
-<p>(F4) shows or hides the Pages panel.</p>
+<p class="shortcut">F4</p>
+<p class="where">View &gt; Page thumbnails; View tab &gt; Panels; the panel strip</p>
+<p>Shows or hides the Pages panel, a small picture of every page. Click one to go to that page
+(Back comes back). See <a href="#pages">Pages</a> for moving, adding and deleting pages
+there.</p>
 <h3 id="navigate-5">Links in the PDF</h3>
-<p>Point at a link to see where it goes. With the <b>Hand</b> tool, click
-it (the pointer becomes a hand). With any other tool, in every mouse mode (Standard, Hand, CAD),
-<b>Ctrl+click</b> it (holding Ctrl over a link shows a hand and where it goes): a plain click
-selects, draws on or edits what the link is on, so working on linked text, pictures or markups
-never opens the link by accident. A link to a page in the document goes there. A web or
-email address asks first, then opens in your browser or email program (tick <b>Don't ask
-again</b> to skip the question from then on). A link to another PDF opens it in a new tab; a
-link to another kind of file asks before opening it, and only common documents, pictures,
-media and drawings are opened (links that would start a program, a script or a file with
-macros are refused). Links written by AutoCAD and other CAD programs when plotting a sheet set
-work this way, including links to files whose names have spaces and links to a named spot in
-the other file (it opens at that spot). <b>When the linked file isn't where the link says</b>
-(an index made on another person's computer points into their own user folder, C:\\Users\\<i>their
-name</i>\\..., or the folders were moved or synced somewhere else), KanzonasPDF looks for it from
-the folder of the document you're reading: the link's file name in that folder, or its last
-folders and file name (Drawings\\14854940.pdf) in that folder or a few folders above it. If it
-finds the file, it opens it and the status bar says which file it opened; if not, the message
-says where the link points and, on Windows, when that's another person's user folder. A link
-to a file on another computer (a network share) asks first, because
-opening it sends your Windows sign-in to that computer.</p>
+<p class="shortcut">Ctrl+click a link; with the Hand tool, a plain click</p>
+<p>Point at a link to see where it goes. With the <b>Hand</b> tool, click it (the pointer becomes
+a hand). With any other tool, in every mouse mode, <b>Ctrl+click</b> it (holding Ctrl over a link
+shows a hand and where it goes).</p>
+<ul><li>A link to a page in the document goes there.</li><li>A web or e-mail address asks first,
+then opens in your browser or e-mail program (tick <b>Don't ask again</b> to skip the question
+from then on).</li><li>A link to another PDF opens it in a new tab; one to a named spot in it
+opens it at that spot.</li><li>A link to another kind of file asks before opening it. Only common
+documents, pictures, media and drawings are opened: links that would start a program, a script
+or a file with macros are refused.</li><li>A link to a file on another computer (a network
+share) asks first, because opening it sends your Windows sign-in to that computer.</li></ul>
+<p>Links written by AutoCAD and other CAD programs when plotting a sheet set work this way,
+including links to files whose names have spaces.</p>
+<p><b>When the linked file isn't where the link says</b> (an index made on another person's
+computer points into their own user folder, C:\\Users\\<i>their name</i>\\..., or the folders
+were moved or synced somewhere else), KanzonasPDF looks for it from the folder of the document
+you're reading: the link's file name in that folder, or its last folders and file name
+(Drawings\\14854940.pdf) in that folder or a few folders above it. If it finds the file, it opens
+it and the status bar says which file it opened; if not, the message says where the link points
+and, on Windows, when that's another person's user folder.</p>
+<p class="tip">Why Ctrl: a plain click selects, draws on or edits what the link is on, so working
+on linked text, pictures or markups never opens the link by accident.</p>
 <h3 id="navigate-6">Make anything a link</h3>
-<p>Select it, right-click and choose <b>Add link...</b>, then type a
-web or e-mail address (www.example.com is fine; https:// is added) or choose a page in this
-document. It works on <b>words</b> selected with the Select tool (only those words become
-clickable; a selection over several lines makes one link), <b>markups</b> (stamps, text boxes,
-shapes, pictures, signatures) and the page's own <b>pictures, shapes and text</b> selected with Edit
-objects. <b>Look</b>: <b>Underline</b> (a thin blue line drawn into the page; the default for
-words), <b>Box around it</b>, or <b>Nothing</b> (the default for pictures, shapes and markups; the
-pointer still finds it). The words, picture or markup themselves don't change.</p>
+<p class="where">Right-click what's selected &gt; Add link...</p>
+<ol><li>Select what should be clickable: <b>words</b> with the Select tool, <b>markups</b>
+(stamps, text boxes, shapes, pictures, signatures), or the page's own <b>pictures, shapes and
+text</b> with Edit objects.</li><li>Right-click it and choose <b>Add link...</b>.</li><li>Type a
+web or e-mail address (www.example.com is fine; https:// is added), or choose a page in this
+document.</li><li>Choose its <b>Look</b>.</li></ol>
+<p>Only the words selected become clickable; a selection over several lines makes one link. The
+looks:</p>
+<ul><li><b>Underline</b>: a thin blue line drawn into the page (the default for words).</li>
+<li><b>Box around it</b>.</li><li><b>Nothing</b> (the default for pictures, shapes and markups;
+the pointer still finds the link).</li></ul>
+<p>The words, picture or markup themselves don't change.</p>
 <h3 id="navigate-7">Links stay with what they're on</h3>
-<p>Move, resize or rotate a linked markup, picture, shape
-or paragraph, or move a linked line with Edit text, and the link (and its underline) goes
-along; delete it and its link goes too. A link remembers what it was made on, so only that
-goes with it: a cloud or a box drawn around linked words doesn't take the words' link when
-it's moved or deleted. Where links overlap, Remove link and Edit link act on the smallest one
-under the pointer (the words' link, not the link of a cloud around them). Editing linked words with Edit text keeps their link,
-including the links AutoCAD writes on a sheet set.</p>
+<p>Move, resize or rotate a linked markup, picture, shape or paragraph, or move a linked line
+with Edit text, and the link (and its underline) goes along; delete it and its link goes too.
+Editing linked words with Edit text keeps their link, including the links AutoCAD writes on a
+sheet set.</p>
+<p>A link remembers what it was made on, so only that takes it along: a cloud or a box drawn
+around linked words doesn't take the words' link when it's moved or deleted. Where links overlap,
+Remove link and Edit link act on the smallest one under the pointer (the words' link, not the
+link of a cloud around them).</p>
 <h3 id="navigate-8">New link text</h3>
-<p>With the <b>Links</b> tool (Home tab &gt; Insert, Tools menu), click
-empty paper, or drag a box over it: the window's <b>Write this text on the page</b> is ticked,
-and the text shows the address as you type it; type your own words instead if you like ("Our
-website"). The text is written into the page, in blue and underlined, at Edit text's size for new text (or
-to fit the box), and the link covers exactly it. Drag a box over what's already on the page
-(a drawing, a scan) to make that area clickable without writing anything.</p>
+<p class="where">Home tab &gt; Insert &gt; Links; Tools &gt; Page tools &gt; Links</p>
+<ol><li>Pick the <b>Links</b> tool.</li><li>Click empty paper, or drag a box over it.</li><li>Type
+the address, or choose a page. <b>Write this text on the page</b> is ticked, and the text shows
+the address as you type it; type your own words instead if you like ("Our website").</li></ol>
+<p>The text is written into the page, in blue and underlined, at Edit text's size for new text
+(or to fit the box), and the link covers exactly it.</p>
+<p class="tip">Drag a box over what's already on the page (a drawing, a scan) to make that area
+clickable without writing anything.</p>
 <h3 id="navigate-9">Change or remove a link</h3>
-<p>Right-click it &gt; <b>Edit link...</b> (where it goes, its look,
-and the words it wrote) or <b>Remove link</b> (the link and its underline go; the words or
-picture it was on stay; words the link wrote itself go with it). Clicking a link with the Links
-tool also opens it for changing, with <b>Delete link</b>. The Links tool shows the page's links as
-blue dashed boxes. All the parts of one link (several lines) change and go together. Ctrl+Z
-undoes any of it. For a whole drawing set, <b>Link sheet callouts</b> (Pages menu) makes the
-links for you from the sheet numbers.</p>
+<p class="where">Right-click a link &gt; Edit link... or Remove link; click it with the Links
+tool</p>
+<p><b>Edit link...</b> changes where it goes, its look and the words it wrote. <b>Remove
+link</b> takes away the link and its underline; the words or picture it was on stay, and words
+the link wrote itself go with it. Clicking a link with the Links tool also opens it for
+changing, with <b>Delete link</b>.</p>
+<p>The Links tool shows the page's links as blue dashed boxes. All the parts of one link
+(several lines) change and go together. Ctrl+Z undoes any of it.</p>
+<p class="tip">For a whole drawing set, <b>Pages &gt; Link sheet callouts...</b> makes the links
+for you from the sheet numbers.</p>
 <h3 id="navigate-10">Pan</h3>
-<p>Hand tool (H; KanzonasPDF starts with it in the Hand mouse mode), the scroll bars, <b>hold the mouse wheel down and drag</b>
-or <b>hold Space and drag</b> (both work with any tool: the pointer is a hand while Space is
-held, and letting go of Space gives the tool back; a space typed in a text box or a field stays
-a space). <b>Shift+wheel</b> always scrolls left and right, in every mouse mode and
-when one wheel step would otherwise turn the page. Shift+Left/Right scrolls
-sideways too. Over a dropdown or a number box with up and down arrows, in a window, a panel or
-the ribbon, the wheel scrolls what it's in and leaves its value alone: click it, or use the
-arrow keys or its arrows, to change it.</p>
+<p class="shortcut">Hand tool: H; hold Space and drag; hold the mouse wheel down and drag;
+sideways: Shift+wheel or Shift+Left / Shift+Right</p>
+<p class="where">Tools &gt; Hand; the scroll bars</p>
+<p>Holding the wheel down or holding Space works with any tool: the pointer is a hand while
+Space is held, and letting go of Space gives the tool back (a space typed in a text box or a
+field stays a space). <b>Shift+wheel</b> always scrolls left and right, in every mouse mode, and
+also where one wheel step would otherwise turn the page. KanzonasPDF starts with the Hand tool in
+the Hand mouse mode.</p>
+<p class="tip">Over a dropdown or a number box with up and down arrows, in a window, a panel or
+the ribbon, the wheel scrolls what it's in and leaves its value alone: click it, or use the arrow
+keys or its arrows, to change it.</p>
 <h3 id="navigate-11">Mouse mode</h3>
-<p class="where">the first three buttons of the Home tab, <b>Select</b>, <b>Hand</b> and
-<b>CAD</b>; the View menu; Preferences &gt; Mouse</p>
-<div>Three ways to work, each with its own
-options (see Preferences below).
-<ul>
-<li><b>Mouse: Standard (arrow, the wheel scrolls)</b>: KanzonasPDF starts with the Select tool
+<p class="shortcut">CAD mode on and off: F11</p>
+<p class="where">Home tab &gt; Mouse (Select, Hand and CAD); the View menu; Preferences &gt;
+Mouse</p>
+<p>Three ways to work, each with its own options (see <a href="#preferences">Preferences</a>).
+Your choice is remembered.</p>
+<ul><li><b>Mouse: Standard (arrow, the wheel scrolls)</b>: KanzonasPDF starts with the Select tool
 (the arrow) and Escape goes back to it; the wheel scrolls and Ctrl+wheel zooms. Nothing drags the
 page in this mode: picking the Hand tool (H) gives Select, so hold the wheel down (or Space) and
 drag to move the page, or switch to the Hand mouse mode.</li>
 <li><b>Mouse: Hand (drag the page)</b>: starts with the Hand tool, which only views: it drags the
 page, follows links and fills in form fields, and never selects text, markups or objects (pick
-Select, V, for that). Free page movement is on in this mode, so the Hand drags the
-page anywhere, also when it fits in the window. This is how KanzonasPDF starts at first.</li>
-<li><b>Mouse: CAD (wheel zooms, hold wheel to pan)</b> (F11 switches it on, and off again to the
-mode you had): like AutoCAD, the scroll wheel zooms in and out around the cursor and holding the
-wheel down moves the sheet, so you can navigate a drawing while any tool is active. Like
-Bluebeam, hold <b>Ctrl</b> and turn the wheel to scroll up and down. The pages sit on an open
-canvas, the pointer is a <b>plus</b> (except with the Hand), selecting works like CAD and the
-<b>CAD</b> tab appears, in front, with Move, Copy, Rotate and the other CAD commands: see
-<b>CAD mode</b> below.</li>
-</ul>
-Your choice is remembered. (Before version 1.5 this was the CAD-style mouse switch and a
-default tool; your choices carry over.)</div>
+Select, V, for that). Free page movement is on in this mode, so the Hand drags the page anywhere,
+also when it fits in the window. This is how KanzonasPDF starts at first.</li>
+<li><b>Mouse: CAD (wheel zooms, hold wheel to pan)</b>: like AutoCAD, the scroll wheel zooms in
+and out around the cursor and holding the wheel down moves the sheet, so you can move around a
+drawing while any tool is active. Like Bluebeam, hold <b>Ctrl</b> and turn the wheel to scroll up
+and down. The pages sit on an open canvas, the pointer is a <b>plus</b> (except with the Hand),
+selecting works like CAD and the <b>CAD</b> tab appears, in front, with Move, Copy, Rotate and
+the other CAD commands (see <a href="#cad">CAD mode</a>). F11 switches it on, and off again to the
+mode you had.</li></ul>
 <h3 id="navigate-12">Free page movement (drag the page past its edges)</h3>
-<p class="where">View menu, or under the arrow
-of the View tab's Display group</p>
-<p>An open canvas around the pages, so the Hand tool (or the held wheel) drags the page
-anywhere, up, down and sideways, even when the whole page fits in the window, for example after
-Fit page. The menu switches it for the mouse mode in use; each mode remembers its own setting
-(on in Hand mode, off in Standard mode, on in CAD mode).</p>
+<p class="where">View menu; under the arrow of View tab &gt; Display</p>
+<p>An open canvas around the pages, so the Hand tool (or the held wheel) drags the page anywhere,
+up, down and sideways, even when the whole page fits in the window, for example after Fit
+page.</p>
+<p>The menu switches it for the mouse mode in use; each mode remembers its own setting (on in
+Hand mode, off in Standard mode, on in CAD mode).</p>
 <h3 id="navigate-13">Scroll one page per wheel step</h3>
-<p class="where">View menu</p>
-<p>When the whole page fits in the window,
-top to bottom and side to side (for example after <b>Fit page</b>), each step of the scroll wheel
-jumps to the next or previous page, centered, instead of scrolling a little. As soon as you zoom
-in so that any edge of the page is outside the window, the wheel scrolls normally. Hold
-<b>Shift</b> to scroll left and right instead of turning the page. On by default; turn it off for smooth scrolling. Each mouse mode remembers its own setting. (In CAD mode the
-wheel zooms instead.)</p>
+<p class="where">View menu; on by default</p>
+<p>When the whole page fits in the window, top to bottom and side to side (for example after
+<b>Fit page</b>), each step of the scroll wheel jumps to the next or previous page, centered,
+instead of scrolling a little. As soon as you zoom in so that any edge of the page is outside the
+window, the wheel scrolls normally. Turn it off for smooth scrolling. Each mouse mode remembers
+its own setting; in CAD mode the wheel zooms instead.</p>
+<p class="tip">Hold <b>Shift</b> to scroll left and right instead of turning the page.</p>
 <h3 id="navigate-14">Find text</h3>
-<p>Ctrl+F, then Enter / F3 for the next match (Find next) and Shift+Enter /
-Shift+F3 for the previous (Find previous); the up and down arrows beside the Find box do the same. The count beside
-the box shows which match you're on and how many there are ("3 of 120"; "No matches" when
-there are none; a word split by a hyphen at a line's end counts as one match). The search starts at the page you're on and shows the first match as soon as
-it finds it; on long documents it keeps searching the rest in the background (the count reads
-"3 of 120+" and the status bar shows how many pages are done) while you keep working. The match
-you're on is shaded orange with a bold orange frame that stays big enough to spot even when
-you're zoomed out and the text is tiny. In <b>Fit page</b> view, each match brings its whole
-page in front, centered. Changing the text
-or editing the document starts a fresh search.</p>
+<p class="shortcut">Ctrl+F; Find next: Enter or F3; Find previous: Shift+Enter or Shift+F3</p>
+<p class="where">Edit &gt; Find; the Find box right of the ribbon tabs</p>
+<ol><li>Press Ctrl+F.</li><li>Type what to find.</li><li>Press Enter for each next match, or use
+the up and down arrows beside the box.</li></ol>
+<p>The count beside the box shows which match you're on and how many there are ("3 of 120"; "No
+matches" when there are none). A word split by a hyphen at a line's end counts as one match.</p>
+<p>The search starts at the page you're on and shows the first match as soon as it finds it. On
+long documents it keeps searching the rest in the background (the count reads "3 of 120+" and the
+status bar shows how many pages are done) while you keep working. Changing the text or editing
+the document starts a fresh search.</p>
+<p>The match you're on is shaded orange with a bold orange frame that stays big enough to spot
+even when you're zoomed out and the text is tiny. In <b>Fit page</b> view, each match brings its
+whole page in front, centered.</p>
 <h3 id="navigate-15">Replace text...</h3>
-<p class="where">Edit menu, Ctrl+H</p>
-<p>Type what to find and what to replace it with,
-tick <b>Match case</b> or <b>Whole words only</b> if needed, choose <b>All pages</b> or this
-page, and click <b>Replace all</b>. It changes the PDF's own text (not comments). Each line
-that changes is rewritten like Edit text does it, in the line's own font when that has the
-characters, each word kept in its own style (bold, italic, color...). A line is rewritten in place and doesn't rewrap: when the new text runs into other
-text or past the edge of the page, Replace text says on which pages (Ctrl+Z undoes it; Edit text
-can rewrap the paragraph). Pages with redaction marks that aren't applied yet are skipped (it says which).
-Ctrl+Z undoes the whole replacement.</p>
+<p class="shortcut">Ctrl+H</p>
+<p class="where">Edit &gt; Replace text...</p>
+<ol><li>Type what to find and what to replace it with.</li><li>Tick <b>Match case</b> or <b>Whole
+words only</b> if needed.</li><li>Choose <b>All pages</b> or this page.</li><li>Click <b>Replace
+all</b>.</li></ol>
+<p>It changes the PDF's own text (not comments). Each line that changes is rewritten as Edit
+text does it, in the line's own font when that has the characters, each word kept in its own
+style (bold, italic, color...). Pages with redaction marks that aren't applied yet are skipped
+(it says which). Ctrl+Z undoes the whole replacement.</p>
+<p class="tip">A line is rewritten in place and doesn't rewrap: when the new text runs into other
+text or past the edge of the page, Replace text says on which pages. Undo it, or rewrap the
+paragraph with Edit text.</p>
 <h3 id="navigate-16">Split view</h3>
-<p>(F10) shows a second, independently scrolling view under the documents,
-or beside them with <b>Side by side</b> on its bar (remembered); drag the bar between them to
-share the room. It's for looking only: make changes in the main view (they show in both). Its
-list shows <b>The document in front</b> (it follows the tabs) or any other open document, to
-compare a plan with a detail sheet or one revision with another; if that document is closed,
-it shows the one in front. Tick <b>Sync</b> to pan and zoom both views together, as Bluebeam's
-Sync does: <b>By page number</b> keeps the same page in both (two revisions of a set);
-<b>By the pages in view</b> keeps the two pages shown when you ticked it paired, at their
-zooms (a plan and its detail), and moving either view moves the other.</p>
+<p class="shortcut">F10</p>
+<p class="where">View &gt; Split view; View tab &gt; Panels</p>
+<p>A second view that scrolls on its own, under the documents, or beside them with <b>Side by
+side</b> on its bar (remembered). Drag the bar between them to share the room. It's for looking
+only: make changes in the main view (they show in both).</p>
+<p>Its list shows <b>The document in front</b> (it follows the tabs) or any other open document,
+to compare a plan with a detail sheet or one revision with another. If that document is closed,
+it shows the one in front.</p>
+<p>Tick <b>Sync</b> to pan and zoom both views together, as Bluebeam's Sync does:</p>
+<ul><li><b>By page number</b> keeps the same page in both (two revisions of a set).</li><li><b>By
+the pages in view</b> keeps the two pages shown when you ticked it paired, at their zooms (a plan
+and its detail); moving either view moves the other.</li></ul>
 <h3 id="navigate-17">Rulers</h3>
-<p>(View menu, or the View tab's Display group; Ctrl+R) puts rulers along the top
-and left of the document. They measure the page under the pointer (or the page in view) from
-its top-left corner as it's shown, in paper units: the page's own length is the lighter band,
-and a line marks where the pointer is. Right-click a ruler (or the square where they meet) to
-choose Inches, Millimeters or Points; the status bar's pointer position uses the same units.
-The first time, they're inches where the computer measures in inches, millimeters elsewhere.
-They stay on for every document until you turn them off.</p>
+<p class="shortcut">Ctrl+R</p>
+<p class="where">View &gt; Rulers; View tab &gt; Display</p>
+<p>Rulers along the top and left of the document. They measure the page under the pointer (or
+the page in view) from its top-left corner as it's shown, in paper units: the page's own length
+is the lighter band, and a line marks where the pointer is.</p>
+<p>Right-click a ruler (or the square where they meet) to choose Inches, Millimeters or Points;
+the bottom bar's pointer position uses the same units. The first time, they're inches where the
+computer measures in inches, millimeters elsewhere. They stay on for every document until you
+turn them off.</p>
 
 
 <h2 id="reading">Reading comfortably</h2>

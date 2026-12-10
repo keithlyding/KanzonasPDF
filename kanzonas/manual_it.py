@@ -397,195 +397,272 @@ da qualsiasi cartella ma salva le impostazioni sul computer come la versione ins
 
 
 <h2 id="navigate">Spostarsi nel documento</h2>
+<p class="intro">Girare le pagine, saltare e tornare indietro, ingrandire e spostare la vista,
+seguire e creare collegamenti, trovare e sostituire testo, e vedere due punti insieme.</p>
 <h3 id="navigate-0">Pagina successiva / precedente</h3>
-<p>I pulsanti &#9664; &#9654; accanto al numero di pagina (in basso a destra
-con la barra multifunzione, nella barra degli strumenti con le barre degli strumenti classiche), i tasti freccia destra /
-sinistra o Page Down / Page Up, oppure digita un numero di pagina e premi Invio. <b>Home</b> ed <b>End</b> vanno alla
-prima e all'ultima pagina. Gli stessi comandi sono in <b>Visualizza &gt; Vai a</b>: <b>Pagina successiva</b>,
-<b>Pagina precedente</b>, <b>Prima pagina</b>, <b>Ultima pagina</b> e <b>Vai a pagina...</b> (Ctrl+G: la casella della
-pagina, pronta per un numero), così li trovano anche la tavolozza dei comandi e la riga di comando CAD ("pagina
-successiva", "ultima pagina").</p>
+<p class="shortcut">Freccia destra / sinistra o Page Down / Page Up; prima e ultima pagina:
+Home / End; Vai a pagina: Ctrl+G</p>
+<p class="where">Visualizza &gt; Vai a; i pulsanti &#9664; &#9654; accanto al numero di pagina
+nella barra inferiore</p>
+<p>Digita un numero di pagina nella casella della pagina e premi Invio per andarci.
+<b>Visualizza &gt; Vai a &gt; Vai a pagina...</b> (Ctrl+G) mette il cursore nella casella della
+pagina, pronta per un numero. Con le barre degli strumenti classiche, i pulsanti e la casella
+della pagina sono nella barra degli strumenti.</p>
+<p>Visualizza &gt; Vai a ha anche <b>Pagina successiva</b>, <b>Pagina precedente</b>, <b>Prima
+pagina</b> e <b>Ultima pagina</b>, così li trovano anche la tavolozza dei comandi e la riga di
+comando CAD ("pagina successiva", "ultima pagina").</p>
 <h3 id="navigate-1">Indietro / Avanti</h3>
-<p class="where">Alt+Left / Alt+Right; le frecce accanto ad Annulla e Ripeti, a sinistra delle schede;
-Visualizza &gt; Vai a; e le prime due voci quando fai clic destro sulla pagina</p>
-<p>Torna dov'eri prima di un salto, e di
-nuovo avanti dopo Indietro, nello stesso punto e con lo stesso zoom. Un salto è seguire un collegamento (anche un
-collegamento a un altro PDF: Indietro torna al documento in cui eri, riaprendolo se ne hai chiuso la scheda), un
-segnalibro, Vai a pagina, Prima pagina o Ultima pagina, una pagina scelta nell'elenco delle pagine, un'annotazione scelta
-nell'elenco delle annotazioni o con Commento successivo / precedente, un foglio scelto in un insieme, o la prima
-corrispondenza di una ricerca (le successive non aggiungono passi). Scorrere e la pagina successiva / precedente non sono
-salti. Si tengono fino a 100 passi in ciascun senso; un nuovo salto dopo Indietro riparte da lì. Un collegamento a una
-pagina mostra quella pagina dal punto indicato dal collegamento, anche sui fogli ruotati di un quarto di giro, e mai così
-in basso che la pagina esca dalla finestra.</p>
+<p class="shortcut">Alt+Left / Alt+Right</p>
+<p class="where">Visualizza &gt; Vai a &gt; Indietro e Avanti; le frecce accanto ad Annulla e
+Ripeti, a sinistra delle schede della barra multifunzione; le prime due voci quando fai clic
+destro sulla pagina</p>
+<p><b>Indietro</b> torna dov'eri prima di un salto, nello stesso punto e con lo stesso zoom, e
+<b>Avanti</b> va di nuovo avanti dopo Indietro. Un salto è:</p>
+<ul><li>seguire un collegamento, anche un collegamento a un altro PDF (Indietro torna al
+documento in cui eri, riaprendolo se ne hai chiuso la scheda);</li><li>un segnalibro, Vai a
+pagina, Prima pagina o Ultima pagina, o una pagina scelta nel pannello Pagine;</li><li>un'annotazione
+scelta nell'elenco delle annotazioni o con Commento successivo / precedente, o un foglio scelto in
+un insieme;</li><li>la prima corrispondenza di una ricerca (le successive non aggiungono
+passi).</li></ul>
+<p>Scorrere e la pagina successiva o precedente non sono salti. Si tengono fino a 100 passi in
+ciascun senso; un nuovo salto dopo Indietro riparte da lì. Un collegamento a una pagina mostra
+quella pagina dal punto indicato dal collegamento, anche sui fogli ruotati di un quarto di giro, e
+mai così in basso che la pagina esca dalla finestra.</p>
 <h3 id="navigate-2">Il punto di un collegamento a parte</h3>
-<p>Fai clic con il tasto centrale su un collegamento a una pagina dello stesso
-documento (con Ctrl premuto, come serve per il clic sinistro, tranne con lo strumento Mano) per vedere dove porta senza
-lasciare il punto in cui sei: in una <b>nuova scheda</b> del documento, a destra della sua scheda, o nella <b>vista
-divisa</b>. La nuova scheda è di sola lettura, e il suo nome lo dice: "(sola lettura)". La prima volta KanzonasPDF chiede quale, con Ricorda la mia scelta;
-Preferenze &gt; Mouse, <b>Il clic centrale su un collegamento apre</b>, la cambia in seguito. Una scheda di sola lettura
-segue ogni modifica fatta nella scheda propria del documento, ma modifichi, annoti, salvi e annulli lì (Salva e Annulla
-nella scheda di sola lettura agiscono su di essa); chiudere la scheda di sola lettura lascia aperto il documento, e
-chiudere il documento ne chiude le schede di sola lettura. Anche la vista divisa è di sola lettura. Tenere premuta la
-rotellina e trascinare continua a spostare la pagina.</p>
+<p class="where">Clic centrale su un collegamento; Preferenze &gt; Mouse &gt; Il clic centrale su
+un collegamento apre</p>
+<ol><li>Fai clic con il tasto centrale su un collegamento a una pagina dello stesso documento
+(con Ctrl premuto, come serve per il clic sinistro, tranne con lo strumento Mano).</li><li>La
+prima volta, scegli dove si apre: in una <b>nuova scheda</b> del documento, a destra della sua
+scheda, o nella <b>vista divisa</b>. Seleziona <b>Ricorda la mia scelta</b> per non sentirti più
+chiedere.</li></ol>
+<p>Vedi dove porta il collegamento senza lasciare il punto in cui sei. La nuova scheda è di sola
+lettura, e il suo nome lo dice: "(sola lettura)". Segue ogni modifica fatta nella scheda propria
+del documento, ma modifichi, annoti, salvi e annulli lì (Salva e Annulla nella scheda di sola
+lettura agiscono su di essa). Chiudere la scheda di sola lettura lascia aperto il documento, e
+chiudere il documento ne chiude le schede di sola lettura. Anche la vista divisa è di sola
+lettura.</p>
+<p class="tip">Tenere premuta la rotellina e trascinare continua a spostare la pagina: solo un
+clic con il tasto centrale apre il collegamento.</p>
 <h3 id="navigate-3">Ingrandisci / Riduci</h3>
-<p>Ctrl+Più / Ctrl+Meno, Ctrl+rotellina del mouse, il cursore dello zoom o la casella dello zoom
-(digita una percentuale, dal 10% al 6400%; 25.5 e 25,5 funzionano entrambi, e anche 1,000 vale 1000%; uno
-zoom non intero viene mostrato con un decimale). Con la rotellina del mouse la pagina segue subito, un po' sfocata, e
-torna nitida appena la rotellina si ferma. I disegni pesanti e le scansioni grandi si completano allo stesso modo dopo
-ogni zoom o scorrimento, partendo dal centro della finestra, così la finestra non resta mai ad aspettarli. Un documento
-molto lungo non può arrivare a uno zoom così alto: tutte le sue pagine insieme devono restare entro la dimensione
-massima che Windows riesce a disegnare.
-Adatta alla larghezza (Ctrl+2), Adatta alla pagina (Ctrl+0), Dimensioni reali (Ctrl+1). I documenti si aprono con
-Adatta alla larghezza, alla pagina in cui eri l'ultima volta; puoi cambiarlo in File &gt; Preferenze &gt; Avvio e apertura.
-Adatta alla larghezza e Adatta alla pagina continuano ad adattare la vista quando la finestra o un pannello laterale
-cambiano dimensione, finché non scegli tu uno zoom.</p>
+<p class="shortcut">Ctrl+Più / Ctrl+Meno o Ctrl+rotellina del mouse; Adatta alla larghezza:
+Ctrl+2; Adatta alla pagina: Ctrl+0; Dimensioni reali: Ctrl+1</p>
+<p class="where">Menu Visualizza; scheda Home &gt; Zoom; il cursore e la casella dello zoom
+nella barra inferiore</p>
+<p>Nella casella dello zoom, digita una percentuale dal 10% al 6400%: 25.5 e 25,5 funzionano
+entrambi, e anche 1,000 vale 1000%. Uno zoom non intero viene mostrato con un decimale.</p>
+<p>Con la rotellina del mouse la pagina segue subito, un po' sfocata, e torna nitida appena la
+rotellina si ferma. I disegni pesanti e le scansioni grandi si completano allo stesso modo dopo
+ogni zoom o scorrimento, partendo dal centro della finestra, così la finestra non resta mai ad
+aspettarli.</p>
+<p><b>Adatta alla larghezza</b> e <b>Adatta alla pagina</b> continuano ad adattare la vista quando
+la finestra o un pannello laterale cambiano dimensione, finché non scegli tu uno zoom. I documenti
+si aprono con Adatta alla larghezza, alla pagina in cui eri l'ultima volta; puoi cambiare
+entrambe le cose in Preferenze &gt; Avvio e apertura (<b>Zoom all'apertura</b> e <b>Riapri
+all'ultima pagina visualizzata</b>).</p>
+<p class="tip">Un documento molto lungo non può arrivare a uno zoom così alto: tutte le sue
+pagine, una sotto l'altra, devono restare entro la dimensione massima che una finestra riesce a
+disegnare.</p>
 <h3 id="navigate-4">Miniature delle pagine</h3>
-<p>(F4) mostra o nasconde il pannello Pagine.</p>
+<p class="shortcut">F4</p>
+<p class="where">Visualizza &gt; Miniature delle pagine; scheda Visualizza &gt; Pannelli; la
+barra dei pannelli</p>
+<p>Mostra o nasconde il pannello Pagine, una piccola immagine di ogni pagina. Fai clic su una per
+andare a quella pagina (Indietro ti riporta indietro). Vedi <a href="#pages">Pagine</a> per
+spostare, aggiungere ed eliminare pagine da lì.</p>
 <h3 id="navigate-5">Collegamenti nel PDF</h3>
-<p>Punta un collegamento per vedere dove porta. Con lo strumento <b>Mano</b>, fai clic
-su di esso (il puntatore diventa una mano). Con qualsiasi altro strumento, in ogni modalità del mouse (Standard, Mano,
-CAD), fai <b>Ctrl+clic</b> su di esso (tenendo premuto Ctrl sopra un collegamento compaiono una mano e la destinazione):
-un clic semplice seleziona, disegna o modifica ciò su cui si trova il collegamento, così lavorando su testo, immagini
-o annotazioni con un collegamento non lo apri mai per sbaglio. Un collegamento a una pagina del documento porta lì. Un
-indirizzo web o e-mail chiede prima conferma, poi si apre nel browser o nel programma di posta (seleziona <b>Non
-chiedere più</b> per saltare la domanda da quel momento in poi). Un collegamento a un altro PDF lo apre in una nuova
-scheda; un collegamento a un altro tipo di file chiede conferma prima di aprirlo, e si aprono solo documenti, immagini,
-file multimediali e disegni comuni (i collegamenti che avvierebbero un programma, uno script o un file con macro
-vengono rifiutati). I collegamenti scritti da AutoCAD e da altri programmi CAD quando stampano un gruppo di tavole
-funzionano così, compresi i collegamenti a file con spazi nel nome e quelli a un punto con nome nell'altro file (che si
-apre in quel punto). <b>Quando il file collegato non è dove dice il collegamento</b>
-(un indice creato sul computer di un'altra persona punta alla sua cartella utente, C:\\Users\\<i>nome
-utente</i>\\..., oppure le cartelle sono state spostate o sincronizzate altrove), KanzonasPDF lo cerca a partire dalla
-cartella del documento che stai leggendo: il nome del file del collegamento in quella cartella, oppure le sue ultime
-cartelle e il nome del file (Drawings\\14854940.pdf) in quella cartella o qualche cartella più in alto. Se trova il
-file, lo apre e la barra di stato indica quale file ha aperto; altrimenti il messaggio dice dove punta il collegamento
-e, su Windows, quando si tratta della cartella utente di un'altra persona. Un collegamento a un file su un altro
-computer (una condivisione di rete) chiede prima conferma, perché aprirlo invia a quel computer le tue credenziali di
-accesso a Windows.</p>
+<p class="shortcut">Ctrl+clic su un collegamento; con lo strumento Mano, un clic semplice</p>
+<p>Punta un collegamento per vedere dove porta. Con lo strumento <b>Mano</b>, fai clic su di esso
+(il puntatore diventa una mano). Con qualsiasi altro strumento, in ogni modalità del mouse, fai
+<b>Ctrl+clic</b> su di esso (tenendo premuto Ctrl sopra un collegamento compaiono una mano e la
+destinazione).</p>
+<ul><li>Un collegamento a una pagina del documento porta lì.</li><li>Un indirizzo web o e-mail
+chiede prima conferma, poi si apre nel browser o nel programma di posta (seleziona <b>Non
+chiedere più</b> per saltare la domanda da quel momento in poi).</li><li>Un collegamento a un
+altro PDF lo apre in una nuova scheda; uno a un punto con nome nell'altro file lo apre in quel
+punto.</li><li>Un collegamento a un altro tipo di file chiede conferma prima di aprirlo. Si aprono
+solo documenti, immagini, file multimediali e disegni comuni: i collegamenti che avvierebbero un
+programma, uno script o un file con macro vengono rifiutati.</li><li>Un collegamento a un file su
+un altro computer (una condivisione di rete) chiede prima conferma, perché aprirlo invia a quel
+computer le tue credenziali di accesso a Windows.</li></ul>
+<p>I collegamenti scritti da AutoCAD e da altri programmi CAD quando stampano un gruppo di tavole
+funzionano così, compresi i collegamenti a file con spazi nel nome.</p>
+<p><b>Quando il file collegato non è dove dice il collegamento</b> (un indice creato sul computer
+di un'altra persona punta alla sua cartella utente, C:\\Users\\<i>nome utente</i>\\..., oppure le
+cartelle sono state spostate o sincronizzate altrove), KanzonasPDF lo cerca a partire dalla
+cartella del documento che stai leggendo: il nome del file del collegamento in quella cartella,
+oppure le sue ultime cartelle e il nome del file (Drawings\\14854940.pdf) in quella cartella o
+qualche cartella più in alto. Se trova il file, lo apre e la barra di stato indica quale file ha
+aperto; altrimenti il messaggio dice dove punta il collegamento e, su Windows, quando si tratta
+della cartella utente di un'altra persona.</p>
+<p class="tip">Perché Ctrl: un clic semplice seleziona, disegna o modifica ciò su cui si trova il
+collegamento, così lavorando su testo, immagini o annotazioni con un collegamento non lo apri mai
+per sbaglio.</p>
 <h3 id="navigate-6">Trasforma qualsiasi cosa in un collegamento</h3>
-<p>Selezionala, fai clic con il tasto destro e scegli <b>Aggiungi
-collegamento...</b>, poi digita un indirizzo web o e-mail (www.example.com va bene; https:// viene aggiunto) oppure
-scegli una pagina di questo documento. Funziona con le <b>parole</b> selezionate con lo strumento Seleziona (diventano
-cliccabili solo quelle parole; una selezione su più righe crea un unico collegamento), con le <b>annotazioni</b>
-(timbri, caselle di testo, forme, immagini, firme) e con <b>immagini, forme e testo</b> della pagina stessa selezionati
-con Modifica oggetti. <b>Aspetto</b>: <b>Sottolineatura</b> (una sottile linea blu disegnata nella pagina; la scelta
-predefinita per le parole), <b>Riquadro intorno</b> o <b>Niente</b> (la scelta predefinita per immagini, forme e
-annotazioni; il puntatore lo trova comunque). Le parole, l'immagine o l'annotazione in sé non cambiano.</p>
+<p class="where">Clic destro su ciò che è selezionato &gt; Aggiungi collegamento...</p>
+<ol><li>Seleziona ciò che deve diventare cliccabile: <b>parole</b> con lo strumento Seleziona,
+<b>annotazioni</b> (timbri, caselle di testo, forme, immagini, firme), oppure <b>immagini, forme e
+testo</b> della pagina stessa con Modifica oggetti.</li><li>Fai clic con il tasto destro e scegli
+<b>Aggiungi collegamento...</b>.</li><li>Digita un indirizzo web o e-mail (www.example.com va
+bene; https:// viene aggiunto) oppure scegli una pagina di questo documento.</li><li>Scegli il
+suo <b>Aspetto</b>.</li></ol>
+<p>Diventano cliccabili solo le parole selezionate; una selezione su più righe crea un unico
+collegamento. Gli aspetti:</p>
+<ul><li><b>Sottolineatura</b>: una sottile linea blu disegnata nella pagina (la scelta
+predefinita per le parole).</li><li><b>Riquadro intorno</b>.</li><li><b>Niente</b> (la scelta
+predefinita per immagini, forme e annotazioni; il puntatore trova comunque il
+collegamento).</li></ul>
+<p>Le parole, l'immagine o l'annotazione in sé non cambiano.</p>
 <h3 id="navigate-7">I collegamenti restano con ciò su cui si trovano</h3>
-<p>Sposta, ridimensiona o ruota un'annotazione, un'immagine,
-una forma o un paragrafo con un collegamento, oppure sposta con Modifica testo una riga con un collegamento, e il
-collegamento (con la sua sottolineatura) si sposta insieme; eliminali e sparisce anche il loro collegamento. Un
-collegamento ricorda su cosa è stato creato, quindi si sposta solo con quello: una nuvola o un riquadro disegnato
-attorno a parole con un collegamento non si porta dietro il collegamento delle parole quando viene spostato o eliminato.
-Dove i collegamenti si sovrappongono, Rimuovi collegamento e Modifica collegamento agiscono sul più piccolo sotto il
-puntatore (il collegamento delle parole, non quello di una nuvola che le circonda). Se modifichi con Modifica testo parole con un collegamento, il collegamento resta,
-compresi i collegamenti che AutoCAD scrive su un gruppo di tavole.</p>
+<p>Sposta, ridimensiona o ruota un'annotazione, un'immagine, una forma o un paragrafo con un
+collegamento, oppure sposta con Modifica testo una riga con un collegamento, e il collegamento
+(con la sua sottolineatura) si sposta insieme; eliminali e sparisce anche il loro collegamento.
+Se modifichi con Modifica testo parole con un collegamento, il collegamento resta, compresi i
+collegamenti che AutoCAD scrive su un gruppo di tavole.</p>
+<p>Un collegamento ricorda su cosa è stato creato, quindi si sposta solo con quello: una nuvola o
+un riquadro disegnato attorno a parole con un collegamento non si porta dietro il collegamento
+delle parole quando viene spostato o eliminato. Dove i collegamenti si sovrappongono, Rimuovi
+collegamento e Modifica collegamento agiscono sul più piccolo sotto il puntatore (il collegamento
+delle parole, non quello di una nuvola che le circonda).</p>
 <h3 id="navigate-8">Nuovo testo con collegamento</h3>
-<p>Con lo strumento <b>Collegamenti</b> (scheda Home &gt; Inserisci, menu
-Strumenti), fai clic su un punto vuoto del foglio o trascinaci sopra un riquadro: nella finestra l'opzione <b>Scrivi
-questo testo sulla pagina</b> è selezionata, e il testo mostra l'indirizzo mentre lo digiti; se preferisci, digita
-invece parole tue ("Il nostro sito"). Il testo viene scritto nella pagina, in blu e sottolineato, con la dimensione di
-Modifica testo per il testo nuovo (o adattato al riquadro), e il collegamento copre esattamente quel testo. Trascina un riquadro su ciò
-che è già nella pagina (un disegno, una scansione) per rendere cliccabile quell'area senza scrivere nulla.</p>
+<p class="where">Scheda Home &gt; Inserisci &gt; Collegamenti; Strumenti &gt; Strumenti pagina
+&gt; Collegamenti</p>
+<ol><li>Scegli lo strumento <b>Collegamenti</b>.</li><li>Fai clic su un punto vuoto del foglio o
+trascinaci sopra un riquadro.</li><li>Digita l'indirizzo o scegli una pagina. <b>Scrivi questo
+testo sulla pagina</b> è selezionato, e il testo mostra l'indirizzo mentre lo digiti; se
+preferisci, digita invece parole tue ("Il nostro sito").</li></ol>
+<p>Il testo viene scritto nella pagina, in blu e sottolineato, con la dimensione di Modifica
+testo per il testo nuovo (o adattato al riquadro), e il collegamento copre esattamente quel
+testo.</p>
+<p class="tip">Trascina un riquadro su ciò che è già nella pagina (un disegno, una scansione) per
+rendere cliccabile quell'area senza scrivere nulla.</p>
 <h3 id="navigate-9">Modificare o rimuovere un collegamento</h3>
-<p>Fai clic destro su di esso &gt; <b>Modifica collegamento...</b>
-(dove porta, il suo aspetto e le parole che ha scritto) oppure <b>Rimuovi collegamento</b> (il collegamento e la sua
-sottolineatura spariscono; le parole o l'immagine su cui si trovava restano; le parole scritte dal collegamento stesso
-spariscono con lui). Anche un clic su un collegamento con lo strumento Collegamenti lo apre per la modifica, con
-<b>Elimina collegamento</b>. Lo strumento Collegamenti mostra i collegamenti della pagina come riquadri blu
-tratteggiati. Tutte le parti di uno stesso collegamento (su più righe) cambiano e spariscono insieme. Ctrl+Z annulla
-ognuna di queste operazioni. Per un'intera serie di disegni, <b>Collega i richiami alle tavole</b> (menu Pagine) crea i
-collegamenti per te a partire dai numeri delle tavole.</p>
+<p class="where">Clic destro su un collegamento &gt; Modifica collegamento... o Rimuovi
+collegamento; clic su di esso con lo strumento Collegamenti</p>
+<p><b>Modifica collegamento...</b> cambia dove porta, il suo aspetto e le parole che ha scritto.
+<b>Rimuovi collegamento</b> toglie il collegamento e la sua sottolineatura; le parole o
+l'immagine su cui si trovava restano, e le parole scritte dal collegamento stesso spariscono con
+lui. Anche un clic su un collegamento con lo strumento Collegamenti lo apre per la modifica, con
+<b>Elimina collegamento</b>.</p>
+<p>Lo strumento Collegamenti mostra i collegamenti della pagina come riquadri blu tratteggiati.
+Tutte le parti di uno stesso collegamento (su più righe) cambiano e spariscono insieme. Ctrl+Z
+annulla ognuna di queste operazioni.</p>
+<p class="tip">Per un'intera serie di disegni, <b>Pagine &gt; Collega i richiami alle
+tavole...</b> crea i collegamenti per te a partire dai numeri delle tavole.</p>
 <h3 id="navigate-10">Panoramica</h3>
-<p>Strumento Mano (H; KanzonasPDF parte con questo strumento nella modalità del mouse Mano), le barre di scorrimento, <b>tieni premuta la rotellina del mouse e trascina</b>
-oppure <b>tieni premuta la barra spaziatrice e trascina</b> (entrambi funzionano con qualsiasi strumento: il puntatore è una
-mano mentre tieni premuta la barra spaziatrice, e rilasciandola torna lo strumento; uno spazio scritto in una casella di
-testo o in un campo resta uno spazio). <b>Shift+rotellina</b> scorre sempre a sinistra e a destra, in ogni modalità del
-mouse e anche quando uno scatto della rotellina altrimenti girerebbe pagina. Anche Shift+Left/Right scorre in
-orizzontale. Sopra un elenco a discesa o una casella numerica con le frecce su e giù, in una finestra, un pannello o
-la barra multifunzione, la rotellina scorre ciò che li contiene e ne lascia stare il valore: fai clic, oppure usa i
-tasti freccia o le sue frecce, per cambiarlo.</p>
+<p class="shortcut">Strumento Mano: H; tieni premuta la barra spaziatrice e trascina; tieni premuta
+la rotellina del mouse e trascina; in orizzontale: Shift+rotellina o Shift+Left /
+Shift+Right</p>
+<p class="where">Strumenti &gt; Mano; le barre di scorrimento</p>
+<p>Tenere premuta la rotellina o la barra spaziatrice funziona con qualsiasi strumento: il
+puntatore è una mano mentre tieni premuta la barra spaziatrice, e rilasciandola torna lo
+strumento (uno spazio scritto in una casella di testo o in un campo resta uno spazio).
+<b>Shift+rotellina</b> scorre sempre a sinistra e a destra, in ogni modalità del mouse, anche
+dove uno scatto della rotellina altrimenti girerebbe pagina. KanzonasPDF parte con lo strumento
+Mano nella modalità del mouse Mano.</p>
+<p class="tip">Sopra un elenco a discesa o una casella numerica con le frecce su e giù, in una
+finestra, un pannello o la barra multifunzione, la rotellina scorre ciò che li contiene e ne
+lascia stare il valore: fai clic, oppure usa i tasti freccia o le sue frecce, per cambiarlo.</p>
 <h3 id="navigate-11">Modalità del mouse</h3>
-<p class="where">i primi tre pulsanti della scheda Home, <b>Seleziona</b>, <b>Mano</b> e
-<b>CAD</b>; il menu Visualizza; Preferenze &gt; Mouse</p>
-<div>Tre modi di lavorare, ognuno con le sue opzioni (vedi
-Preferenze più avanti).
-<ul>
-<li><b>Mouse: Standard (freccia, la rotellina scorre)</b>: KanzonasPDF parte con lo strumento Seleziona (la freccia)
-ed Esc torna a quello; la rotellina scorre e Ctrl+rotellina esegue lo zoom. In questa modalità niente trascina la
-pagina: scegliere lo strumento Mano (H) dà Seleziona, quindi tieni premuta la rotellina (o la barra spaziatrice) e
-trascina per spostare la pagina, oppure passa alla modalità del mouse Mano.</li>
-<li><b>Mouse: Mano (trascina la pagina)</b>: parte con lo strumento Mano, che serve solo a guardare: trascina la pagina,
-segue i collegamenti e compila i campi dei moduli, e non seleziona mai testo, annotazioni o oggetti (per questo scegli
-Seleziona, V). In questa modalità il movimento libero della pagina è attivo, quindi
-la Mano trascina la pagina ovunque, anche quando entra tutta nella finestra. È la modalità con cui KanzonasPDF parte la
-prima volta.</li>
-<li><b>Mouse: CAD (la rotellina esegue lo zoom, tienila premuta per la panoramica)</b> (F11 la attiva, e la
-disattiva tornando alla modalità che avevi): come in AutoCAD, la rotellina ingrandisce e riduce attorno al cursore e,
-tenendola premuta, sposti la tavola, così puoi muoverti in un disegno con qualsiasi strumento attivo. Come in
-Bluebeam, tieni premuto <b>Ctrl</b> e gira la rotellina per scorrere in alto e in basso. Le pagine stanno su un'area
-di lavoro aperta, il puntatore è una <b>croce</b> (tranne con la Mano), la selezione funziona come nei programmi CAD e
-compare la scheda <b>CAD</b>, in primo piano, con Sposta, Copia, Ruota e gli altri comandi CAD: vedi
-<b>Modalità CAD</b> più avanti.</li>
-</ul>
-La scelta viene ricordata. (Prima della versione 1.5 c'erano l'opzione del mouse in stile CAD e uno strumento
-predefinito; le tue scelte vengono mantenute.)</div>
+<p class="shortcut">Attivare e disattivare la modalità CAD: F11</p>
+<p class="where">Scheda Home &gt; Mouse (Seleziona, Mano e CAD); il menu Visualizza; Preferenze
+&gt; Mouse</p>
+<p>Tre modi di lavorare, ognuno con le sue opzioni (vedi <a href="#preferences">Preferenze</a>). La scelta viene ricordata.</p>
+<ul><li><b>Mouse: Standard (freccia, la rotellina scorre)</b>: KanzonasPDF parte con lo strumento
+Seleziona (la freccia) ed Esc torna a quello; la rotellina scorre e Ctrl+rotellina esegue lo
+zoom. In questa modalità niente trascina la pagina: scegliere lo strumento Mano (H) dà Seleziona,
+quindi tieni premuta la rotellina (o la barra spaziatrice) e trascina per spostare la pagina,
+oppure passa alla modalità del mouse Mano.</li>
+<li><b>Mouse: Mano (trascina la pagina)</b>: parte con lo strumento Mano, che serve solo a
+guardare: trascina la pagina, segue i collegamenti e compila i campi dei moduli, e non seleziona
+mai testo, annotazioni o oggetti (per questo scegli Seleziona, V). In questa modalità il
+movimento libero della pagina è attivo, quindi la Mano trascina la pagina ovunque, anche quando
+entra tutta nella finestra. È la modalità con cui KanzonasPDF parte la prima volta.</li>
+<li><b>Mouse: CAD (la rotellina esegue lo zoom, tienila premuta per la panoramica)</b>: come in
+AutoCAD, la rotellina ingrandisce e riduce attorno al cursore e, tenendola premuta, sposti la
+tavola, così puoi muoverti in un disegno con qualsiasi strumento attivo. Come in Bluebeam, tieni
+premuto <b>Ctrl</b> e gira la rotellina per scorrere in alto e in basso. Le pagine stanno su
+un'area di lavoro aperta, il puntatore è una <b>croce</b> (tranne con la Mano), la selezione
+funziona come nei programmi CAD e compare la scheda <b>CAD</b>, in primo piano, con Sposta, Copia,
+Ruota e gli altri comandi CAD (vedi <a href="#cad">Modalità CAD</a>). F11 la attiva, e la
+disattiva tornando alla modalità che avevi.</li></ul>
 <h3 id="navigate-12">Movimento libero della pagina (trascina la pagina oltre i bordi)</h3>
-<p class="where">menu Visualizza, o sotto la freccia del
-gruppo Visualizzazione della scheda Visualizza</p>
+<p class="where">Menu Visualizza; sotto la freccia di scheda Visualizza &gt;
+Visualizzazione</p>
 <p>Un'area di lavoro aperta intorno alle pagine, così lo strumento Mano (o la rotellina tenuta
-premuta) trascina la pagina ovunque, in alto, in basso e di lato, anche quando l'intera pagina entra nella finestra,
-per esempio dopo Adatta alla pagina. Il menu lo attiva o disattiva per la modalità del mouse in uso; ogni modalità
-ricorda la propria impostazione (attivo in modalità Mano, disattivato in modalità Standard, attivo in modalità CAD).</p>
+premuta) trascina la pagina ovunque, in alto, in basso e di lato, anche quando l'intera pagina
+entra nella finestra, per esempio dopo Adatta alla pagina.</p>
+<p>Il menu lo attiva o disattiva per la modalità del mouse in uso; ogni modalità ricorda la
+propria impostazione (attivo in modalità Mano, disattivato in modalità Standard, attivo in
+modalità CAD).</p>
 <h3 id="navigate-13">Scorri una pagina per scatto della rotellina</h3>
-<p class="where">menu Visualizza</p>
-<p>Quando l'intera pagina entra nella finestra,
-in altezza e in larghezza (per esempio dopo <b>Adatta alla pagina</b>), ogni scatto della rotellina passa alla pagina
-successiva o precedente, centrata, invece di scorrere di poco. Appena ingrandisci tanto che un bordo della pagina esce
-dalla finestra, la rotellina scorre normalmente. Tieni premuto
-<b>Shift</b> per scorrere a sinistra e a destra invece di girare pagina. Attivo per impostazione predefinita; disattivalo per uno scorrimento fluido. Ogni modalità del mouse ricorda la propria impostazione. (In modalità CAD la
-rotellina esegue invece lo zoom.)</p>
+<p class="where">Menu Visualizza; attivo per impostazione predefinita</p>
+<p>Quando l'intera pagina entra nella finestra, in altezza e in larghezza (per esempio dopo
+<b>Adatta alla pagina</b>), ogni scatto della rotellina passa alla pagina successiva o
+precedente, centrata, invece di scorrere di poco. Appena ingrandisci tanto che un bordo della
+pagina esce dalla finestra, la rotellina scorre normalmente. Disattivalo per uno scorrimento
+fluido. Ogni modalità del mouse ricorda la propria impostazione; in modalità CAD la rotellina
+esegue invece lo zoom.</p>
+<p class="tip">Tieni premuto <b>Shift</b> per scorrere a sinistra e a destra invece di girare
+pagina.</p>
 <h3 id="navigate-14">Trova testo</h3>
-<p>Ctrl+F, poi Invio / F3 per la corrispondenza successiva (Trova successivo) e Shift+Invio /
-Shift+F3 per la precedente (Trova precedente); le frecce su e giù accanto alla casella Trova fanno lo stesso. Il contatore accanto
-alla casella mostra a quale corrispondenza sei e quante ce ne sono ("3 di 120"; "Nessuna corrispondenza" quando non ce
-ne sono; una parola divisa da un trattino a fine riga conta come una sola corrispondenza). La ricerca parte dalla pagina in cui sei e mostra la prima corrispondenza appena
-la trova; nei documenti lunghi continua a cercare nel resto in background (il contatore indica "3 di 120+" e la barra
-di stato mostra quante pagine sono state esaminate) mentre continui a lavorare. La corrispondenza corrente è ombreggiata
-in arancione con una spessa cornice arancione, che resta abbastanza grande da notarla anche quando la vista è ridotta e
-il testo è minuscolo. Nella vista <b>Adatta alla pagina</b>, ogni corrispondenza porta in primo piano la sua pagina
-intera, centrata. Se cambi il testo
-o modifichi il documento, la ricerca riparte da capo.</p>
+<p class="shortcut">Ctrl+F; Trova successivo: Invio o F3; Trova precedente: Shift+Invio o
+Shift+F3</p>
+<p class="where">Modifica &gt; Trova; la casella Trova a destra delle schede della barra
+multifunzione</p>
+<ol><li>Premi Ctrl+F.</li><li>Digita cosa cercare.</li><li>Premi Invio per ogni corrispondenza
+successiva, oppure usa le frecce su e giù accanto alla casella.</li></ol>
+<p>Il contatore accanto alla casella mostra a quale corrispondenza sei e quante ce ne sono ("3 di
+120"; "Nessuna corrispondenza" quando non ce ne sono). Una parola divisa da un trattino a fine
+riga conta come una sola corrispondenza.</p>
+<p>La ricerca parte dalla pagina in cui sei e mostra la prima corrispondenza appena la trova. Nei
+documenti lunghi continua a cercare nel resto in background (il contatore indica "3 di 120+" e la
+barra di stato mostra quante pagine sono state esaminate) mentre continui a lavorare. Se cambi il
+testo o modifichi il documento, la ricerca riparte da capo.</p>
+<p>La corrispondenza corrente è ombreggiata in arancione con una spessa cornice arancione, che
+resta abbastanza grande da notarla anche quando la vista è ridotta e il testo è minuscolo. Nella
+vista <b>Adatta alla pagina</b>, ogni corrispondenza porta in primo piano la sua pagina intera,
+centrata.</p>
 <h3 id="navigate-15">Sostituisci testo...</h3>
-<p class="where">menu Modifica, Ctrl+H</p>
-<p>Digita cosa trovare e con cosa sostituirlo,
-seleziona <b>Maiuscole/minuscole</b> o <b>Solo parole intere</b> se serve, scegli <b>Tutte le pagine</b> o questa
-pagina e fai clic su <b>Sostituisci tutto</b>. Cambia il testo del PDF stesso (non i commenti). Ogni riga che cambia
-viene riscritta come fa Modifica testo, nel carattere della riga quando questo contiene i caratteri necessari, con ogni
-parola nel suo stile (grassetto, corsivo, colore...). Una riga viene riscritta sul posto e non va a capo di nuovo: quando il nuovo testo finisce sopra altro
-testo o oltre il bordo della pagina, Sostituisci testo indica in quali pagine (Ctrl+Z lo annulla; Modifica testo
-può reimpaginare il paragrafo). Le pagine con segni di oscuramento non ancora applicati vengono saltate (indica quali).
-Ctrl+Z annulla l'intera sostituzione.</p>
+<p class="shortcut">Ctrl+H</p>
+<p class="where">Modifica &gt; Sostituisci testo...</p>
+<ol><li>Digita cosa trovare e con cosa sostituirlo.</li><li>Seleziona
+<b>Maiuscole/minuscole</b> o <b>Solo parole intere</b> se serve.</li><li>Scegli <b>Tutte le
+pagine</b> o questa pagina.</li><li>Fai clic su <b>Sostituisci tutto</b>.</li></ol>
+<p>Cambia il testo del PDF stesso (non i commenti). Ogni riga che cambia viene riscritta come fa
+Modifica testo, nel carattere della riga quando questo contiene i caratteri necessari, con ogni
+parola nel suo stile (grassetto, corsivo, colore...). Le pagine con segni di oscuramento non
+ancora applicati vengono saltate (indica quali). Ctrl+Z annulla l'intera sostituzione.</p>
+<p class="tip">Una riga viene riscritta sul posto e non va a capo di nuovo: quando il nuovo testo
+finisce sopra altro testo o oltre il bordo della pagina, Sostituisci testo indica in quali pagine.
+Annullala, oppure reimpagina il paragrafo con Modifica testo.</p>
 <h3 id="navigate-16">Vista divisa</h3>
-<p>(F10) mostra una seconda vista, che scorre in modo indipendente, sotto i documenti,
-o accanto a loro con <b>Affiancate</b> sulla sua barra (ricordato); trascina la barra tra le due per
-dividere lo spazio. Serve solo per guardare: apporta le modifiche nella vista principale (si vedono in
-entrambe). Il suo elenco mostra <b>Il documento in primo piano</b> (segue le schede) o un altro documento
-aperto, per confrontare una pianta con una tavola di dettaglio o una revisione con un'altra; se quel
-documento viene chiuso, mostra quello in primo piano. Spunta <b>Sincronizza</b> per scorrere e ingrandire
-le due viste insieme, come Sync di Bluebeam: <b>Per numero di pagina</b> tiene la stessa pagina in
-entrambe (due revisioni di una serie di tavole); <b>Per le pagine visibili</b> tiene abbinate le due
-pagine mostrate quando l'hai spuntato, ai loro zoom (una pianta e il suo dettaglio), e muovere una vista
-muove l'altra.</p>
+<p class="shortcut">F10</p>
+<p class="where">Visualizza &gt; Vista divisa; scheda Visualizza &gt; Pannelli</p>
+<p>Una seconda vista che scorre per conto suo, sotto i documenti, o accanto a loro con
+<b>Affiancate</b> sulla sua barra (ricordato). Trascina la barra tra le due per dividere lo
+spazio. Serve solo per guardare: apporta le modifiche nella vista principale (si vedono in
+entrambe).</p>
+<p>Il suo elenco mostra <b>Il documento in primo piano</b> (segue le schede) o un altro documento
+aperto, per confrontare una pianta con una tavola di dettaglio o una revisione con un'altra. Se
+quel documento viene chiuso, mostra quello in primo piano.</p>
+<p>Spunta <b>Sincronizza</b> per scorrere e ingrandire le due viste insieme, come Sync di
+Bluebeam:</p>
+<ul><li><b>Per numero di pagina</b> tiene la stessa pagina in entrambe (due revisioni di una serie
+di tavole).</li><li><b>Per le pagine visibili</b> tiene abbinate le due pagine mostrate quando
+l'hai spuntato, ai loro zoom (una pianta e il suo dettaglio); muovere una vista muove
+l'altra.</li></ul>
 <h3 id="navigate-17">Righelli</h3>
-<p>(menu Visualizza, o il gruppo Visualizzazione della scheda Visualizza; Ctrl+R) mette
-dei righelli lungo il bordo superiore e sinistro del documento. Misurano la pagina sotto il puntatore (o
-la pagina visibile) dal suo angolo in alto a sinistra come viene mostrata, in unità della carta: la
-lunghezza della pagina è la fascia più chiara, e una linea segna dove si trova il puntatore. Fai clic
-destro su un righello (o sul quadrato dove si incontrano) per scegliere Pollici, Millimetri o Punti; la
-posizione del puntatore nella barra di stato usa le stesse unità. La prima volta sono pollici dove il
-computer misura in pollici, millimetri altrove. Restano attivi per ogni documento finché non li
-disattivi.</p>
+<p class="shortcut">Ctrl+R</p>
+<p class="where">Visualizza &gt; Righelli; scheda Visualizza &gt; Visualizzazione</p>
+<p>Righelli lungo il bordo superiore e sinistro del documento. Misurano la pagina sotto il
+puntatore (o la pagina visibile) dal suo angolo in alto a sinistra come viene mostrata, in unità
+della carta: la lunghezza della pagina è la fascia più chiara, e una linea segna dove si trova il
+puntatore.</p>
+<p>Fai clic destro su un righello (o sul quadrato dove si incontrano) per scegliere Pollici,
+Millimetri o Punti; la posizione del puntatore nella barra inferiore usa le stesse unità. La prima
+volta sono pollici dove il computer misura in pollici, millimetri altrove. Restano attivi per ogni
+documento finché non li disattivi.</p>
 
 
 <h2 id="reading">Leggere comodamente</h2>
