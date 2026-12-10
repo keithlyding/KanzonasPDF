@@ -4396,8 +4396,13 @@ stesso (circa 45 MB) due minuti dopo l'ultima pagina letta.</p>
 <p>Con qualsiasi precisione, una pagina scansionata capovolta viene riconosciuta e letta
 raddrizzata, e le righe capovolte o in verticale sulla pagina ricevono il loro testo dove si
 trovano le lettere, così Trova e Cerca e oscura coprono le parole giuste.</p>
+<p>Le parole che il motore attacca tra loro (spesso legge una riga in maiuscolo come
+GENERALNOTES) riprendono i loro spazi dai vuoti che le separano nella scansione, così Trova, la
+copia ed Esporta in Word vedono parole separate. Uno spazio letto dal motore non viene mai
+tolto.</p>
 <p class="tip">Modifica testo poi cambia le parole della scansione con un font corrispondente (vedi
-<a href="#edittext">Modificare il testo del PDF</a>).</p>
+<a href="#edittext">Modificare il testo del PDF</a>), ed Esporta in Word ne fa paragrafi e
+tabelle (vedi <a href="#document-8">Esporta</a>).</p>
 <h3 id="document-1">Oscuramento</h3>
 <p class="shortcut">Shift+R</p>
 <p class="where">Documento &gt; Oscuramento; Proteggi &gt; Oscuramento</p>
@@ -4572,6 +4577,19 @@ un'immagine che copre l'intera pagina; per queste usa una Filigrana.</p>
 <li>Immagini (PNG), Immagini (JPEG);</li>
 <li>Testo semplice (.txt).</li>
 </ul>
+<p>Word crea paragrafi, tabelle e immagini dalla pagina, da modificare in Word. Una pagina girata
+con Ruota pagine esce come la vedi.</p>
+<p>Le <b>pagine scansionate</b> devono prima avere il testo riconosciuto (Strumenti &gt; Riconosci
+testo (OCR)..., o l'OCR del tuo scanner). Allora:</p>
+<ul>
+<li>ogni riga è scritta come testo, nel font, nella dimensione e nel colore che corrispondono
+alla scansione;</li>
+<li>le linee di una tabella o di un modulo diventano una tabella di Word;</li>
+<li>il resto di ciò che è stampato (un logo, una firma, un timbro) entra come immagini.</li>
+</ul>
+<p>Confronta il testo con la scansione: il riconoscimento può leggere male qualche lettera. Una
+pagina scansionata senza testo riconosciuto entra come un'unica immagine. Il messaggio alla fine
+dell'esportazione elenca le pagine scansionate di ciascun tipo.</p>
 <p>PowerPoint crea una diapositiva per pagina con un'immagine della pagina (per mostrarla com'è; il
 testo e i disegni di una diapositiva non si possono modificare come testo e forme di
 PowerPoint).</p>

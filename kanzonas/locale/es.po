@@ -4027,6 +4027,14 @@ msgstr "{lines} líneas, {curves} curvas y {text} elementos de texto. Las imáge
 msgid "Each page is a picture on its slide; its text is in the speaker notes."
 msgstr "Cada página es una imagen en su diapositiva; su texto está en las notas del orador."
 
+#: main_window.py
+msgid "Scanned pages ({pages}) were written from their recognized text, in the fonts matched to the scan. Check the text against the scan: recognition can misread letters."
+msgstr "Las páginas escaneadas ({pages}) se escribieron a partir de su texto reconocido, con las fuentes que coinciden con el escaneo. Compare el texto con el escaneo: el reconocimiento puede leer mal algunas letras."
+
+#: main_window.py
+msgid "Scanned pages without recognized text ({pages}) are pictures in the document. Run Tools > Recognize text (OCR)... on them first to get their text."
+msgstr "Las páginas escaneadas sin texto reconocido ({pages}) son imágenes en el documento. Ejecute antes Herramientas > Reconocer texto (OCR)... en ellas para obtener su texto."
+
 #: main_window.py:2939
 msgid "Adding links"
 msgstr "Agregar vínculos"

@@ -4023,8 +4023,12 @@ read.</p>
 <p>At every accuracy, a page scanned upside down is noticed and read turned upright, and lines
 that are upside down or standing up on the page get their text where their letters are, so Find
 and Search &amp; redact cover the right words.</p>
+<p>Words the engine runs together (it often reads a line of capitals as GENERALNOTES) get their
+spaces back from the gaps between them on the scan, so Find, copying and Export to Word see
+separate words. A space it read is never taken out.</p>
 <p class="tip">Edit text then changes the scan's words in a matching font (see
-<a href="#edittext">Editing the PDF's own text</a>).</p>
+<a href="#edittext">Editing the PDF's own text</a>), and Export to Word makes paragraphs and
+tables of them (see <a href="#document-8">Export</a>).</p>
 <h3 id="document-1">Redaction</h3>
 <p class="shortcut">Shift+R</p>
 <p class="where">Document &gt; Redaction; Protect &gt; Redaction</p>
@@ -4184,6 +4188,18 @@ covering the whole page; use a Watermark for those.</p>
 <li>Images (PNG), Images (JPEG);</li>
 <li>Plain text (.txt).</li>
 </ul>
+<p>Word makes paragraphs, tables and pictures of the page, for editing in Word. A page turned
+with Rotate pages comes out as it's shown.</p>
+<p><b>Scanned pages</b> need their text recognized first (Tools &gt; Recognize text (OCR)..., or
+your scanner's OCR). Then:</p>
+<ul>
+<li>each line is written as text, in the font, size and color matched to the scan;</li>
+<li>the lines of a table or form become a Word table;</li>
+<li>what else is printed (a logo, a signature, a stamp) comes in as pictures.</li>
+</ul>
+<p>Check the text against the scan: recognition can misread letters. A scanned page without
+recognized text comes in as one picture. The message after exporting lists the scanned pages of
+each kind.</p>
 <p>PowerPoint makes one slide per page holding a picture of the page (to show it as it looks; the
 text and drawings on a slide can't be edited as PowerPoint text and shapes).</p>
 <p>Images make one picture per page, named after the name you choose plus the page number
