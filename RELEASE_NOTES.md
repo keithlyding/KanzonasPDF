@@ -13,21 +13,29 @@ see the English.
 
 **Fixed**
 - Edit objects and CAD mode now find the words on scanned pages with recognized text (OCR): the pointer outlines them, and a click, box or lasso selects them. Moved or deleted, the words in the scan move or go too.
+- Edit text on a scanned page: new text now comes out at the size of the scanned letters, also when the recognized text lost the spaces between words (all-capital headings came out about half as large again) and on grainy paper, where regular letters could be written bold.
+- Edit text on a scanned page: a click on recognized words selects them, as on any page, instead of starting new text there.
 
 ## 1.19.9 (es)
 
 **Correcciones**
 - Editar objetos y el modo CAD ahora encuentran las palabras de las páginas escaneadas con texto reconocido (OCR): el puntero las contornea, y un clic, un recuadro o un lazo las selecciona. Al moverlas o eliminarlas, las palabras del escaneo también se mueven o desaparecen.
+- Editar texto en una página escaneada: el texto nuevo sale ahora del tamaño de las letras escaneadas, también cuando el texto reconocido perdió los espacios entre palabras (los títulos en mayúsculas salían casi la mitad más grandes) y en papel con grano, donde las letras normales podían escribirse en negrita.
+- Editar texto en una página escaneada: un clic en las palabras reconocidas las selecciona, como en cualquier página, en lugar de empezar un texto nuevo ahí.
 
 ## 1.19.9 (it)
 
 **Correzioni**
 - Modifica oggetti e la modalità CAD ora trovano le parole delle pagine scansionate con testo riconosciuto (OCR): il puntatore le contorna, e un clic, un riquadro o un lazo le seleziona. Spostate o eliminate, anche le parole nella scansione si spostano o spariscono.
+- Modifica testo su una pagina scansionata: il nuovo testo ora esce della dimensione delle lettere scansionate, anche quando il testo riconosciuto ha perso gli spazi tra le parole (i titoli in maiuscolo uscivano quasi la metà più grandi) e su carta granulosa, dove le lettere normali potevano essere scritte in grassetto.
+- Modifica testo su una pagina scansionata: un clic sulle parole riconosciute le seleziona, come su qualsiasi pagina, invece di iniziare lì un nuovo testo.
 
 ## 1.19.9 (zh_CN)
 
 **修复**
 - “编辑对象”和 CAD 模式现在可以找到带有识别文本（OCR）的扫描页上的文字：指针悬停时会勾勒出文字轮廓，单击、框选或套索即可选中。移动或删除这些文字时，扫描件中的文字也会随之移动或消失。
+- 在扫描页上“编辑文本”：新文字现在与扫描字母的大小一致，即使识别出的文本丢失了单词之间的空格（全大写标题以前会大出约一半），在有颗粒的纸张上也是如此（以前常规字母可能被写成粗体）。
+- 在扫描页上“编辑文本”：单击识别出的文字会将其选中（与其他页面相同），而不是在那里开始输入新文字。
 
 ## 1.19.8
 

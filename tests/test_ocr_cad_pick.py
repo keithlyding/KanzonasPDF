@@ -82,7 +82,7 @@ def spans(page):
             for s in ln["spans"] if s["text"].strip()]
 
 
-class OcrText(unittest.TestCase):
+class _Mouse:
     def setUp(self):
         for key in ("cad_select", "plus_cursor", "click_click", "lasso"):
             self.addCleanup(setattr, DocumentView, key, getattr(DocumentView, key))
@@ -118,6 +118,9 @@ class OcrText(unittest.TestCase):
 
     def kinds(self, v):
         return sorted(it["kind"] for it in v.selected_objects())
+
+
+class OcrText(_Mouse, unittest.TestCase):
 
     def test_hover_click_and_box_find_the_recognized_words(self):
         v = self.view(scanned())
@@ -190,6 +193,46 @@ class OcrText(unittest.TestCase):
         v.style_text_objects({"bold": True})
         self.assertEqual(v.revision, rev)
         self.assertTrue(said and "Edit text" in said[-1], said)
+
+
+class EditTextClicks(_Mouse, unittest.TestCase):
+    """The Edit text tool with the ordinary mouse on a scanned page (the owner, 10 Dec 2026: a
+    click on the recognized words added new text there; it must select them, a double-click
+    types in them, and only a click on blank paper adds text)."""
+    def setUp(self):
+        super().setUp()
+        DocumentView.cad_select = DocumentView.plus_cursor = False
+
+    def view(self, path):
+        v = super().view(path)
+        v.set_tool("edittext")
+        self.calls = []
+        for name in ("add_text_at", "edit_text_at"):
+            setattr(v, name, lambda *a, _n=name, **k: self.calls.append(_n))
+        return v
+
+    def double(self, v, pt):
+        w = v.pages[0]
+        pos = QPointF(w.to_screen_pt(pymupdf.Point(pt)))
+        ev = QMouseEvent(QEvent.MouseButtonDblClick, pos, w.mapToGlobal(pos), Qt.LeftButton,
+                         Qt.LeftButton, Qt.NoModifier)
+        w.mouseDoubleClickEvent(ev)
+        APP.processEvents()
+
+    def test_a_click_selects_a_double_click_types_and_blank_paper_adds(self):
+        v = self.view(scanned())
+        self.mouse(v, "press", (150, 95))
+        self.mouse(v, "release", (150, 95))
+        self.assertEqual(self.kinds(v), ["text"])
+        self.assertEqual(self.calls, [])
+        self.double(v, (150, 95))
+        self.assertEqual(self.calls, ["edit_text_at"])
+        v.clear_object_selection()
+        self.calls.clear()
+        self.mouse(v, "press", (400, 700))
+        self.mouse(v, "release", (400, 700))
+        self.assertEqual(self.kinds(v), [])
+        self.assertEqual(self.calls, ["add_text_at"])
 
 
 if __name__ == "__main__":

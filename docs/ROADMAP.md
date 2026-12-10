@@ -246,6 +246,10 @@ a decision changes or a piece of work lands. Details of each version are in
   (the words in the picture covered, written again to match); with the picture it goes along
   as it is; its look isn't restyled there. Other invisible text (a CAD line font's searchable
   copy) is still left out.
+  Edit text on scanned lines (same release, the owner: "it doesn't do a great job of matching
+  size of text"): the size comes out right also when the OCR lost the spaces between words,
+  and grain on the paper no longer makes regular letters bold; a click on recognized words
+  with Edit text selects them.
 
 - 1.19.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **auto-hide ribbon** as in
   Office. With the ribbon collapsed, a click on a tab opens it, pushing the page down (not
