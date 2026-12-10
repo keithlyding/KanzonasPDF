@@ -58,17 +58,15 @@ tests/test_logo_source.py fails if the logo here doesn't match that record), as 
 change. (The app icon is still drawn by `tools_make_assets.py` here.)
 
 ## Help template
-How the user manual looks (its colors, text sizes, spacing and style sheet) comes from the
-Kanzonas-Site repository's `help/` folder, the single source of truth for every Kanzonas app's
-help (the owner's decision, 10 Dec 2026): `help/template.json`, with the rules for writing a
-manual in `help/SPEC.md`. Never edit `kanzonas/help_template.json` here: change the template
-there (approvals go through the Kanzonas-Site session), then here run
-`python tools/update_help_template.py <that site commit>` on a branch (it copies the file in
-unchanged and records the commit and SHA-256 in `assets/HELP_SOURCE.txt`;
-tests/test_help_template.py fails if the copy doesn't match that record or the window stops
-following it), as a user-facing change. The window's code (`kanzonas/help_window.py`, with
-KanzonasPDF's side in `kanzonas/help.py`) and the manual's contents are this app's own: write
-them by help/SPEC.md.
+The help window (`kanzonas/help_window.py`: how the user manual is shown, its colors, sizes and
+spacing) comes from the Kanzonas-Site repository's `help/` folder, the single source of truth
+for every Kanzonas app's help (the owner's decision, 10 Dec 2026): `help/help_window.py`, with
+the rules for writing a manual in `help/SPEC.md`. Never edit `kanzonas/help_window.py` here:
+change it there first, then here run `python tools/update_help.py <that site commit>` on a
+branch (it copies the file in unchanged and records the commit and SHA-256 in
+`kanzonas/HELP_SOURCE.txt`; tests/test_help_source.py fails if the copy doesn't match that
+record), as a user-facing change. What it shows is this app's own (`kanzonas/help.py`, the
+manual, the All commands chapter), written by help/SPEC.md.
 
 ## Plans and decisions
 The order of work and the owner's decisions are in docs/ROADMAP.md: read it before starting a
@@ -97,6 +95,11 @@ for a niche feature. Taking out a feature people already use is the owner's deci
    (including the keyboard shortcut table). Name menu commands exactly as the menu shows them.
    The self-test check "user manual covers every command" fails the Windows build if a menu
    command is missing from the manual, but it cannot catch wording that has become wrong.
+   **Every change to the help is checked with the Kanzonas-Site session before it merges**
+   (the owner, 10 Dec 2026): the manual's text, the help window, the All commands chapter and
+   the CAD command line's list of commands. Send it what changes (with a picture when it
+   shows); it checks it against help/SPEC.md and answers, and takes to the owner anything
+   that would change the help window itself (AGENTS.md, Help template).
 2. **The version**: bump `__version__` in `kanzonas/__init__.py` (see "Take the version
    number at merge time" above).
 3. **CHANGELOG.md**: add a row for the new version (and fill in the previous row's commit).

@@ -50,7 +50,10 @@ def page(name, dark=False):
     doc = pymupdf.open()
     pg = doc.new_page(width=w, height=h)
     draw(pg)
-    pg.draw_rect(pg.rect, color=(0.7, 0.7, 0.7), width=1)     # (the page's edge)
+    # the page's edge, all of it inside the page: on the edge, half of it fell outside and each
+    # side was 1 pixel wide, and a screen at 100% (the picture shown at half size) lost the
+    # right and bottom sides
+    pg.draw_rect(pg.rect + (0.5, 0.5, -0.5, -0.5), color=(0.7, 0.7, 0.7), width=1)
     pix = pg.get_pixmap(dpi=144, annots=True)
     img = QImage(pix.samples, pix.width, pix.height, pix.stride,
                  QImage.Format_RGB888).copy()

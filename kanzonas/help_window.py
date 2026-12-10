@@ -1,13 +1,11 @@
-"""KanzonasPDF's help window: its manual shown one chapter at a time (template A, with D's
-colored "Tip:" label; the owner's choice, 10 Dec 2026).
+"""The Kanzonas help window: a manual shown one chapter at a time (template A, with D's
+colored "Tip:" label; the owner's choice, 10 Dec 2026; spacing widened at the owner's
+request: 150% line height, 12 px after a paragraph).
 
-How it looks (colors, text sizes, the style sheet) comes from help_template.json, copied in
-unchanged from the Kanzonas-Site repository (help/template.json, with the rules for writing a
-manual in help/SPEC.md there) by tools/update_help_template.py; never edit it here. This
-window's code and the manual's contents are KanzonasPDF's own. The window takes the manual's
-HTML, its title, extra chapters (the generated list of commands), pictures, icons, dark mode,
-settings and translator (set_translator) from its caller (help.py), so it imports nothing else
-from the app.
+This file is the Kanzonas help template. Its source of truth is the Kanzonas-Site repository
+(help/); each app copies it in unchanged and passes in what is its own: the manual's HTML, the
+window's title, extra chapters (an app's generated list of commands), its pictures, icons, dark
+mode, settings and translator (set_translator).
 
 Contents on the left: the chapters, numbered, each with its topics (its <h3> headings, numbered
 7.1, 7.2...). The search box finds a word or several, in any chapter, as you type: the left
@@ -28,10 +26,7 @@ The manual is HTML: <h1> the title, then a paragraph of introduction, then the c
 """
 
 import html
-import json
-import os
 import re
-import string
 import unicodedata
 
 from PySide6.QtCore import Qt, QTimer
@@ -56,29 +51,43 @@ def tr(text):
     return _translate(text) if _translate is not None else text
 
 
-# ---- how it looks: Kanzonas-Site's help template ------------------------------------------
-TEMPLATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help_template.json")
-with open(TEMPLATE_FILE, encoding="utf-8") as _f:
-    TEMPLATE = json.load(_f)
+TEMPLATE_VERSION = "3.0"     # raised with every change here (help/README.md in Kanzonas-Site)
 
-SIZES = tuple(TEMPLATE["sizes"]["steps_pt"])    # text sizes A- and A+ step through (points)
-DEFAULT_SIZE = TEMPLATE["sizes"]["default_pt"]
-COLUMN = TEMPLATE["sizes"]["column_px"]  # widest the text gets at the default size (px)
+SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
+DEFAULT_SIZE = 11
+COLUMN = 760            # widest the text gets at the default size (px); wider windows center it
 HOME = -1               # the contents page (before chapter 1)
 
 
+# ---- colors (template A, the owner's choice, 10 Dec 2026: blue numbered headings, tips in
+# a pale box with a colored "Tip:") ----------------------------------------------------------
 def colors(dark):
-    return dict(TEMPLATE["colors"]["dark" if dark else "light"])
+    if dark:
+        return {"accent": "#7fb2ff", "tipbg": "#3a3520", "tip": "#e0b84a", "key": "#3a3f47",
+                "gray": "#9a9a9a", "found": "#6b5a00", "here": "#a86400"}
+    return {"accent": "#1f5fa8", "tipbg": "#fff6d6", "tip": "#9a6b00", "key": "#e6e9ee",
+            "gray": "#707070", "found": "#fff17a", "here": "#ffb347"}
 
 
 def style_sheet(dark, size):
-    """The template's style sheet for text of this size, its placeholders filled as
-    Kanzonas-Site's help/check_template.py fills them."""
-    s = TEMPLATE["sizes"]
-    values = colors(dark)
-    values.update(size=size, h1=round(size * s["h1"]), h2=round(size * s["h2"]),
-                  h3=round(size * s["h3"]), h3_gap=size * 2, small=size - 1, large=size + 1)
-    return string.Template("\n".join(TEMPLATE["style_sheet"])).substitute(values)
+    c = colors(dark)
+    return f"""
+body {{ font-size: {size}pt; }}
+h1 {{ color: {c["accent"]}; font-size: {size * 2}pt; margin-bottom: 8px; }}
+h2 {{ color: {c["accent"]}; font-size: {round(size * 1.8)}pt; margin-top: 18px;
+      margin-bottom: 8px; }}
+h3 {{ color: {c["accent"]}; font-size: {round(size * 1.3)}pt; margin-top: {size * 2}px;
+      margin-bottom: 4px; }}
+p, li {{ line-height: 150%; }}
+p {{ margin-top: 4px; margin-bottom: 12px; }}
+li {{ margin-bottom: 6px; }}
+.where {{ color: {c["gray"]}; margin-top: 0px; }}
+.key {{ background-color: {c["key"]}; font-family: monospace; }}
+.crumb {{ color: {c["gray"]}; font-size: {size - 1}pt; }}
+.cap {{ color: {c["gray"]}; font-size: {size - 1}pt; }}
+.intro {{ font-size: {size + 1}pt; }}
+td {{ padding: 3px; }}
+"""
 
 
 # ---- searching ---------------------------------------------------------------------------
@@ -150,7 +159,7 @@ def render(ch, number, dark, previous=None, following=None):
                   flags=re.S)
     body = re.sub(r'<p class="tip">(.*?)</p>',
                   lambda m: ('<table width="100%%" cellpadding="8" cellspacing="0" '
-                             'style="background-color:%s; margin-top:4px; margin-bottom:8px">'
+                             'style="background-color:%s; margin-top:4px; margin-bottom:12px">'
                              '<tr><td><b style="color:%s">%s</b> %s</td></tr></table>'
                              % (c["tipbg"], c["tip"], tr("Tip:"), m.group(1))), body,
                   flags=re.S)

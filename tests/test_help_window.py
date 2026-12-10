@@ -199,6 +199,18 @@ class Window(unittest.TestCase):
             self.assertTrue(img is not None and not img.isNull(), name)
         self.assertIsNone(self.d.picture("page/nothing"))
 
+    def test_a_sample_pages_edge_shows_on_a_screen_at_100_percent(self):
+        """Drawn on the page's edge, each side was 1 pixel wide, and shown at half size (a
+        screen at 100%) the right and bottom sides were lost."""
+        from PySide6.QtCore import Qt as _Qt
+        from kanzonas import help_pictures
+        img = help_pictures.page("markup")
+        half = img.scaled(img.width() // 2, img.height() // 2, _Qt.IgnoreAspectRatio,
+                          _Qt.FastTransformation)
+        w, h = half.width(), half.height()
+        for x, y in ((0, h // 2), (w - 1, h // 2), (w // 2, 0), (w // 2, h - 1)):
+            self.assertLess(half.pixelColor(x, y).lightness(), 230, (x, y))
+
     def test_a_ribbon_group_on_a_tab_not_shown_is_drawn(self):
         """A tab never shown has no layout: its group came out as a blank gray box."""
         from kanzonas.main_window import MainWindow
@@ -250,10 +262,10 @@ class AllCommands(unittest.TestCase):
             self.assertTrue(known.get(name), name)
 
 
-class WindowOnItsOwn(unittest.TestCase):
-    """help_window.py takes the manual, pictures, icons, dark mode, settings and translator
-    from its caller (help.py), and how it looks from help_template.json: nothing else from the
-    app."""
+
+class SharedTemplate(unittest.TestCase):
+    """help_window.py is the Kanzonas help template, shared by the apps from Kanzonas-Site:
+    nothing of KanzonasPDF's in it."""
 
     def test_it_takes_nothing_from_the_app(self):
         import ast
@@ -268,6 +280,7 @@ class WindowOnItsOwn(unittest.TestCase):
             elif isinstance(node, ast.Import):
                 for a in node.names:
                     self.assertIn(a.name.split(".")[0], sys.stdlib_module_names, a.name)
+        self.assertNotIn("KanzonasPDF", text)
 
     def test_it_works_on_its_own(self):
         manual = ('<h1>Manual</h1><p>Intro.</p><h2 id="one">One</h2><h3 id="one-a">First</h3>'
@@ -287,7 +300,6 @@ class WindowOnItsOwn(unittest.TestCase):
         d.find.setText("second")
         d._search()
         self.assertEqual(len(d.matches), 1)
-
 
 if __name__ == "__main__":
     unittest.main()
