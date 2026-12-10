@@ -195,6 +195,17 @@ class Matching(unittest.TestCase):
         r = S.analyze(page, line, T.line_text(line))
         self.assertAlmostEqual(r["size"], 16, delta=16 * 0.06)
 
+    def test_a_single_digit_gets_its_own_height(self):
+        """A table cell's lone digit: the bars of a "6" or the foot of a "2" run across most
+        of the line, and were taken for a ruled line, leaving a part of the digit to measure
+        (a "6" written at 3.3 points instead of 11)."""
+        page = scan([("6", "helv", 11, BLACK, (100, 120)), ("2", "helv", 11, BLACK, (100, 160)),
+                     ("7", "helv", 11, BLACK, (100, 200))])[0]
+        for y in (120, 160, 200):
+            line = line_near(page, 102, y - 4)
+            r = S.analyze(page, line, T.line_text(line))
+            self.assertAlmostEqual(r["size"], 11, delta=11 * 0.08, msg=T.line_text(line))
+
     def test_font_weight_size_color_and_baseline_match_the_scan(self):
         page = scan(SPEC)[0]
         self.assertTrue(S.scanned_page(page))

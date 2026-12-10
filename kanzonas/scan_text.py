@@ -135,11 +135,13 @@ def _longest_run(row):
     return best
 
 
-def _find_ink(view, box_px, base_y):
+def _find_ink(view, box_px, base_y, short=False):
     """The old line's letters in the picture: (x0, y0, x1, y1) pixel box of them, the cover
     boxes (the same, minus rows a ruled line runs through), paper and ink colors (0-1 RGB),
     and the binary letter mask inside the box. None when nothing is printed there.
-    base_y: the text layer's baseline (pixels), to tell the line from its neighbors."""
+    base_y: the text layer's baseline (pixels), to tell the line from its neighbors.
+    short: a line of a letter or two, whose body is all its inked rows (in one letter the
+    rows dense with ink can be a small part of it: the top bar of a "7")."""
     gray = view.gray
     hgt, wid = gray.shape
     paper = float(np.percentile(gray, 90))
@@ -152,8 +154,12 @@ def _find_ink(view, box_px, base_y):
     if x1 - x0 < 2 or y1 - y0 < 2 or not mark[y0:y1, x0:x1].any():
         return None
 
+    # a letter's bar is never longer than the line is tall: in a line of a letter or two, a
+    # run across most of it is the letter's own (the middle bar of a "6"), not a rule
+    letter = 1.2 * (y1 - y0)
+
     def is_rule(y, a, b):                   # one unbroken faint run across most of the line
-        return _longest_run(faint[y, a:b]) > 0.6 * (b - a)
+        return _longest_run(faint[y, a:b]) > max(0.6 * (b - a), letter)
 
     # The line's body (its lowercase letters, or capitals): the band of rows dense with ink
     # whose bottom is nearest the text layer's baseline. OCR boxes often reach into the
@@ -182,7 +188,7 @@ def _find_ink(view, box_px, base_y):
     # 2) its body: from the first to the last row dense with ink (the top and bottom of the
     # lowercase letters: their curves, serifs and bars)
     sub = counts[c0:c1]
-    dense = np.nonzero(sub >= 0.4 * sub.max())[0]
+    dense = np.nonzero(sub > 0 if short else sub >= 0.4 * sub.max())[0]
     by0, by1 = y0 + c0 + int(dense[0]), y0 + c0 + int(dense[-1]) + 1
     body = max(1, by1 - by0)
     h_px = max(4.0, body / 0.52)            # about the font size: x-height is about half of it
@@ -442,7 +448,8 @@ def analyze(page, line, old_text):
         view = _View(tmp[0], search, turn)
         a, b = view.to_px(box.tl), view.to_px(box.br)
         box_px = pymupdf.Rect(min(a.x, b.x), min(a.y, b.y), max(a.x, b.x), max(a.y, b.y))
-        found = _find_ink(view, box_px, view.to_px(spans[0]["origin"]).y)
+        short = len([c for c in old_text if c.strip()]) < MIN_CHARS
+        found = _find_ink(view, box_px, view.to_px(spans[0]["origin"]).y, short)
     finally:
         tmp.close()
     if found is None:
@@ -532,6 +539,19 @@ def analyze(page, line, old_text):
         if partial or not MIN_STRETCH <= k <= MAX_STRETCH:
             return t[0]
         return max(t[0], t[5] * min(k, 1 / k) ** 0.25)
+    # how well each typeface fits (its best candidate), and whether the letters hold as
+    # much ink as bold ones: for a line matched to no typeface surely, which the page's
+    # other lines may settle (Export to Word: export._rebuilt_scan)
+    by_family = {}
+    for t in tried:
+        by_family[t[1][1]] = max(by_family.get(t[1][1], 0.0), fits(t))
+    result["fits"] = by_family
+    plain = [t[4] for t in tried if not t[1][3] and not t[1][4] and t[4] > 0]
+    heavy = [t[4] for t in tried if t[1][3] and t[4] > 0]
+    if plain and heavy and found["mass"] > 0:
+        mass = np.log(found["mass"])
+        result["heavy"] = bool(abs(mass - np.log(np.median(heavy))) <
+                               abs(mass - np.log(np.median(plain))))
     family = max(tried, key=lambda t: fits(t) * (1.01 if t[1][5] is None else 1.0))[1][1]
     same = [t for t in tried if t[1][1] == family]
     shape0 = max(fits(t) for t in same)

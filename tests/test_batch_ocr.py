@@ -31,7 +31,7 @@ from kanzonas.document_view import DocumentView  # noqa: E402
 MAIN = threading.get_ident()
 
 
-def pixel_engine(image):
+def pixel_engine(image, upright=None):
     """A line around the tile's ink, its 'text' made from the ink's size and amount: what it
     reads depends only on the pixels."""
     gray = image[:, :, 0]
@@ -88,7 +88,7 @@ class SameAsRecognizeText(unittest.TestCase):
             self.assertLessEqual(max(w, h), ocr.TILE_PX)      # (never the whole page)
             return tile(r, x0, y0, w, h)
 
-        def watched_engine(image):
+        def watched_engine(image, upright=None):
             read.add(threading.get_ident())
             return pixel_engine(image)
         with mock.patch.object(ocr.Rendering, "tile", watched_tile), \

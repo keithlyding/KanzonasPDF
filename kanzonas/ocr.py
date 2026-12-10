@@ -136,7 +136,10 @@ def _watch_turns(engine):
         engine.kz_flips = flips
         read = getattr(engine, "text_recognizer", None)
         turned = [i for i, f in enumerate(flips) if f]
-        if turned and read is not None and len(turned) * 2 < len(flips):
+        upright = getattr(engine, "kz_upright", None)
+        if upright is None:
+            upright = len(turned) * 2 < len(flips)
+        if turned and read is not None and upright:
             # on a picture read mostly the right way up, a line it turned is read both ways
             # and stays upright unless turned reads clearly better: the classifier alone
             # takes a short word that still looks like letters upside down ("pump" for
@@ -172,11 +175,18 @@ def _reading_order(box, flipped):
     return box[k:] + box[:k]
 
 
-def _read(image):
-    """Run the engine on one image: [(box in reading order, text, confidence), ...]."""
+def _read(image, upright=None):
+    """Run the engine on one image: [(box in reading order, text, confidence), ...]. upright:
+    True when the image is known to read the right way up as a whole (a strip of one line
+    cut from a page read already): a line the classifier turns stays upright unless it reads
+    clearly better turned (see _watch_turns); None: judged from the image's own lines."""
     engine = _get_engine()
     engine.kz_boxes = engine.kz_flips = None
-    result, _ = engine(image)
+    engine.kz_upright = upright
+    try:
+        result, _ = engine(image)
+    finally:
+        engine.kz_upright = None
     boxes, flips = getattr(engine, "kz_boxes", None), getattr(engine, "kz_flips", None)
     turned = {}
     if boxes and flips and len(boxes) == len(flips):
@@ -335,6 +345,26 @@ def _metrics(c, widths, left, right):
     return widths[16], 40, 40                  # (another letter: as wide as a digit)
 
 
+def _despeckled(ink, most, letters):
+    """ink without the specks no more than most pixels across when it sits on a shaded
+    (halftone) background, whose dots fill the gaps between words: many more specks than
+    the line has letters (any thread). On paper it's left as it is: the bits of letters a
+    poor copy breaks up are specks too, and the gaps between them aren't spaces."""
+    try:
+        import cv2
+    except ImportError:
+        return ink                           # (without OpenCV: the gaps as they are)
+    import numpy as np
+    count, labels, stats, _c = cv2.connectedComponentsWithStats(ink.astype(np.uint8), 8)
+    if count <= 1:
+        return ink
+    small = (stats[:, cv2.CC_STAT_WIDTH] <= most) & (stats[:, cv2.CC_STAT_HEIGHT] <= most)
+    small[0] = False
+    if small.sum() < 2 * letters:
+        return ink
+    return ink & ~small[labels]
+
+
 def _spaced(gray, box, text):
     """text with the spaces between words that the engine dropped put back ("GENERALNOTES"
     for "GENERAL NOTES": it often reads a line of English that way), from the gaps seen
@@ -359,8 +389,11 @@ def _spaced(gray, box, text):
     paper, dark = float(np.percentile(g, 90)), float(np.percentile(g, 2))
     if paper - dark < 40:
         return text
-    ink = g < (paper + dark) / 2
+    ink = _despeckled(g < (paper + dark) / 2, max(2, int(0.15 * tall)),
+                      sum(len(w) for w in words))
     rows = np.nonzero(ink.any(axis=1))[0]
+    if not len(rows):
+        return text
     cols = ink.any(axis=0)
     inked = np.nonzero(cols)[0]
     if len(inked) < 2:
@@ -448,17 +481,30 @@ def _spaced(gray, box, text):
     return " ".join(letters[a:b] for a, b in zip([0] + out, out + [None]))
 
 
+EDGE_PX = 6             # a line this close to a tile's inner edge (or a third of its height, if
+                        # more: the engine's box stops short of the ink) was cut by it
+
+
 def _read_tile(tile, tx, ty, x0, y0, xs, ys):
-    """Read one tile (any thread: no PyMuPDF here); its lines in whole-image pixels, each
-    line once: the tile that holds its centre outside the shared overlap keeps it."""
+    """Read one tile (any thread: no PyMuPDF here): (its lines, the pieces of lines its inner
+    edges cut), in whole-image pixels. Each whole line once: the tile that holds its centre
+    outside the shared overlap keeps it. A line longer than the overlap is cut by a tile's
+    edge, and each tile reads its piece ("December 1, 202" and "ber 1, 2026"): those are read
+    again whole (_rejoin)."""
     import numpy as np
     result = _read(np.ascontiguousarray(np.stack([tile] * 3, axis=-1)))
+    h, w = tile.shape[:2]
     lo_x = x0 + (OVERLAP_PX / 2 if tx > 0 else 0)
     hi_x = x0 + TILE_PX - (OVERLAP_PX / 2 if tx < len(xs) - 1 else 0)
     lo_y = y0 + (OVERLAP_PX / 2 if ty > 0 else 0)
     hi_y = y0 + TILE_PX - (OVERLAP_PX / 2 if ty < len(ys) - 1 else 0)
-    out = []
+    out, cut = [], []
     for box, text, conf in result:
+        bx = [p[0] for p in box]
+        by = [p[1] for p in box]
+        near = max(EDGE_PX, (min(max(bx) - min(bx), max(by) - min(by))) / 3)
+        across = (tx > 0 and min(bx) <= near) or (tx < len(xs) - 1 and max(bx) >= w - near)
+        down = (ty > 0 and min(by) <= near) or (ty < len(ys) - 1 and max(by) >= h - near)
         try:
             text = _spaced(tile, box, text)
         except Exception:
@@ -466,9 +512,94 @@ def _read_tile(tile, tx, ty, x0, y0, xs, ys):
         box = [[p[0] + x0, p[1] + y0] for p in box]
         cx = sum(p[0] for p in box) / 4
         cy = sum(p[1] for p in box) / 4
-        if lo_x <= cx < hi_x and lo_y <= cy < hi_y:
+        mine = lo_x <= cx < hi_x and lo_y <= cy < hi_y
+        if across or down:
+            # (kept with its piece of the line: what's written if it can't be read whole)
+            cut.append((min(bx) + x0, min(by) + y0, max(bx) + x0, max(by) + y0, across,
+                        (box, text, conf) if mine else None))
+        elif mine:
             out.append((box, text, conf))
-    return out
+    return out, cut
+
+
+def _rejoin(cut, lines):
+    """The places to read again whole: the pieces tiles' edges cut, those of one line joined
+    (side by side on a row, or its top and bottom halves), less those a tile read whole
+    already (a line cut by one tile's edge lies whole in its neighbour's overlap). Rectangles
+    (x0, y0, x1, y1, the pieces' own readings to keep if it can't be read whole) in
+    whole-image pixels."""
+    # [x0, y0, x1, y1, cut by a side edge, readings]
+    groups = [list(r[:5]) + [[r[5]] if r[5] else []] for r in cut]
+    joined = True
+    while joined:
+        joined = False
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                a, b = groups[i], groups[j]
+                tall = max(a[3] - a[1], b[3] - b[1])
+                over_y = min(a[3], b[3]) - max(a[1], b[1])
+                over_x = min(a[2], b[2]) - max(a[0], b[0])
+                # pieces side by side on one row, or (cut by a top or bottom edge) a line's
+                # top and bottom halves
+                row = over_y >= 0.5 * min(a[3] - a[1], b[3] - b[1]) and over_x >= -tall
+                halves = not (a[4] and b[4]) and \
+                    over_x >= 0.5 * min(a[2] - a[0], b[2] - b[0]) and over_y >= -0.5 * tall
+                if row or halves:
+                    groups[i] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]),
+                                 max(a[3], b[3]), a[4] and b[4], a[5] + b[5]]
+                    del groups[j]
+                    joined = True
+                    break
+            if joined:
+                break
+
+    return [tuple(g[:4]) + (g[5],) for g in groups if not _covered(g, lines)]
+
+
+def _covered(g, lines):
+    """True when a line in lines covers most of the rectangle g (x0, y0, x1, y1...)."""
+    area = max(1.0, (g[2] - g[0]) * (g[3] - g[1]))
+    for box, _text, _conf in lines:
+        xs, ys = [p[0] for p in box], [p[1] for p in box]
+        ox = min(g[2], max(xs)) - max(g[0], min(xs))
+        oy = min(g[3], max(ys)) - max(g[1], min(ys))
+        if ox > 0 and oy > 0 and ox * oy >= 0.6 * area:
+            return True
+    return False
+
+
+def _read_strip(strip, x0, y0, where):
+    """The line in where (x0, y0, x1, y1: whole-image pixels) read again from strip, its pixels
+    (no more above and below than the line's box: a neighbour's letters in it spoil the
+    reading), as one line (any thread: no PyMuPDF here): [(box, text, confidence)], or []."""
+    import numpy as np
+    h, w = strip.shape[:2]
+    if h < 4 or w < 4:
+        return []
+    # paper added on the right until it's much wider than tall: the engine then reads it as
+    # one line (otherwise it looks for lines in it, and on a short one finds its words)
+    paper = int(np.percentile(strip, 90))
+    wide = max(w, int(9 * h))
+    padded = np.full((h, wide), paper, np.uint8)
+    padded[:, :w] = strip
+    try:
+        result = _read(np.ascontiguousarray(np.stack([padded] * 3, axis=-1)), upright=True)
+    except Exception:
+        return []        # (the line stays as the tiles read it, in pieces: not lost)
+    if len(result) != 1:
+        return []
+    box, text, conf = result[0]
+    text = text.strip()
+    gx0, gy0, gx1, gy1 = where[0] - x0, where[1] - y0, where[2] - x0, where[3] - y0
+    corners = ((gx0, gy0), (gx1, gy0), (gx1, gy1), (gx0, gy1))
+    if box[0][0] > box[1][0]:                  # (read turned upside down)
+        corners = corners[2:] + corners[:2]
+    box = [list(c) for c in corners]
+    try:
+        text = _spaced(strip, box, text)
+    except Exception:
+        pass        # (as in _read_tile)
+    return [([[p[0] + x0, p[1] + y0] for p in box], text, conf)]
 
 
 def recognize(rendering, cancelled=lambda: False, executor=None, wait=None):
@@ -506,7 +637,7 @@ def recognize_steps(rendering, cancelled=lambda: False, executor=None):
     done its future is yielded (come back in a moment). Returns the lines, as recognize(): what
     was read so far when cancelled() says so."""
     xs, ys = _starts(rendering.width), _starts(rendering.height)
-    out = []
+    out, cut = [], []
     pending = None
 
     def result(fut):
@@ -524,18 +655,45 @@ def recognize_steps(rendering, cancelled=lambda: False, executor=None):
                 continue
             args = (tile, tx, ty, x0, y0, xs, ys)
             if executor is None:
-                out += _read_tile(*args)
+                got, pieces = _read_tile(*args)
+                out += got
+                cut += pieces
                 continue
             fut = executor.submit(_read_tile, *args)
             if pending is not None:                   # (read while this one was rendered)
                 got = yield from result(pending)
                 if got is None:
                     return out
-                out += got
+                out += got[0]
+                cut += got[1]
             pending = fut
     if pending is not None:
         got = yield from result(pending)
-        out += got or []
+        if got is None:
+            return out
+        out += got[0]
+        cut += got[1]
+    # lines the tiles' edges cut: each read again whole, from a strip around it
+    for g in _rejoin(cut, out):
+        if cancelled():
+            return out
+        tall = g[3] - g[1]
+        sx0, sy0 = max(0, int(g[0] - 0.3 * tall)), max(0, int(g[1]))
+        sx1 = min(rendering.width, int(g[2] + 0.3 * tall) + 1)
+        sy1 = min(rendering.height, int(g[3]) + 1)
+        strip = rendering.tile(sx0, sy0, sx1 - sx0, sy1 - sy0)
+        if executor is None:
+            got = _read_strip(strip, sx0, sy0, g[:4])
+        else:
+            got = yield from result(executor.submit(_read_strip, strip, sx0, sy0, g[:4]))
+            if got is None:
+                return out
+        if not got:
+            got = sorted(g[4], key=lambda r: (r[0][0][1], r[0][0][0]))   # (its pieces, then)
+        for box, text, conf in got:          # (a line a tile read whole isn't read twice)
+            xs, ys = [p[0] for p in box], [p[1] for p in box]
+            if not _covered((min(xs), min(ys), max(xs), max(ys)), out):
+                out.append((box, text, conf))
     return out
 
 

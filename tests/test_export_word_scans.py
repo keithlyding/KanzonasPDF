@@ -46,12 +46,20 @@ def printed():
     return doc, lines
 
 
-def scanned(with_text=True):
+def scanned(with_text=True, tilt=0.0):
     """The invoice as a scanner gives it (200 dpi, grain, soft letters), with an OCR text
-    layer (invisible Helvetica stretched over each line) unless with_text is False."""
+    layer (invisible Helvetica stretched over each line) unless with_text is False; tilt:
+    degrees the paper lay turned (counterclockwise) on the scanner."""
+    import cv2
     src, lines = printed()
     pix = src[0].get_pixmap(dpi=200)
     a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, 3).astype(float)
+    if tilt:
+        turn = cv2.getRotationMatrix2D((pix.width / 2, pix.height / 2), tilt, 1.0)
+        a = cv2.warpAffine(a, turn, (pix.width, pix.height), borderValue=(255, 255, 255))
+        k = pix.width / src[0].rect.width
+        lines = [(t, f, s, tuple(float(v) / k for v in turn @ np.array([x * k, y * k, 1.0])))
+                 for t, f, s, (x, y) in lines]
     a = (a + np.roll(a, 1, 0) + np.roll(a, 1, 1)) / 3
     a = a * 0.92 + 12 + np.random.default_rng(5).normal(0, 5, a.shape)
     pic = pymupdf.Pixmap(pymupdf.csRGB, pix.width, pix.height,
@@ -138,6 +146,24 @@ class OtherPages(unittest.TestCase):
         text = "\n".join(paras + cells)
         self.assertEqual(text.count("INVOICE 2026-117"), 2, text)
         self.assertEqual(cells.count("Pump inspection"), 2, cells)
+
+    def test_a_scan_a_little_turned_keeps_its_table(self):
+        """A page that lay a little turned on the scanner is straightened: its table's lines,
+        written straight across and down, would otherwise cut through its rows (at this
+        turn, without straightening, the table loses every row)."""
+        from docx import Document
+        out = os.path.join(tempfile.mkdtemp(), "out.docx")
+        self.addCleanup(lambda: (os.remove(out), os.rmdir(os.path.dirname(out))))
+        self.assertEqual(export.to_word(scanned(tilt=2.75).tobytes(), out),
+                         {"rebuilt": [1], "unread": []})
+        d = Document(out)
+        rows = [[c.text.strip() for c in r.cells] for t in d.tables for r in t.rows]
+        for want in ROWS:
+            # each row of the invoice is a row of the table, its cells in order
+            self.assertTrue(any([c for c in row if c] == [c for c in want if c] for row in rows),
+                            (want, rows))
+        # and its lines are lines (the table's borders), not pictures of them
+        self.assertGreaterEqual(d.element.body.xml.count("<w:top "), 3)
 
     def test_only_the_pages_asked_for(self):
         doc = scanned()
