@@ -368,6 +368,7 @@ _SKEW_DEG = 0.1              # a scan turned at least this much is straightened
 _BREAK_PT = 1.5              # a ruled line broken (by a copier) by no more than this is whole
 _THIN_PT = 4                 # a ruled line is no thicker (a double border); a thicker run of
                              # ink is a filled area
+_FILL_PT = 2                 # ink solid this far beside a run of ink: it's part of a filled area
 _DOUBLE_PT = 5               # two lines side by side this close are one (a double border)
 _GAP_PT = 8                  # a line broken (a copier's dropout) by no more than this is whole
 _MEET_PT = 6                 # a line's end this near a line the other way meets it
@@ -726,6 +727,9 @@ def _ruled_lines(rest, z, under_text, down=None, tallest=0.0, lone=None, outside
             thick = area / max(1, length)       # (by its ink: a slightly tilted scan's line
             if thick > _THIN_PT * z:            # has a wider box than it is thick)
                 continue                        # (not a line: a filled area)
+            if _in_fill(src, across, x, y, w, h, z):
+                continue                        # (a strip of a filled shape, a logo's disc
+                                                # between its letters: not a line)
             ys, xs = np.nonzero(own)
             pos = float((ys + y).mean()) if across else float((xs + x).mean())
             segs.append({"across": across, "pos": pos, "a": float(x if across else y),
@@ -852,6 +856,28 @@ def _check_boxes(ink, z):
             continue
         out.append((int(x), int(y), int(w), int(h), float(inside.mean()) > 0.04))
     return out
+
+
+def _in_fill(ink, across, x, y, w, h, z):
+    """True when the run of ink in box x, y, w, h (pixels; across or down) lies along a solid
+    filled area: on one side or the other, the ink goes on solid for _FILL_PT past it along
+    most of its length (a table's line has paper beside it, or the dots a shaded row is
+    printed with, or another line of a double border, which ends sooner)."""
+    band = max(3, int(_FILL_PT * z))
+    hgt, wid = ink.shape
+    if across:
+        sides = (ink[max(0, y - band - 1):max(0, y - 1), x:x + w],
+                 ink[min(hgt, y + h + 1):min(hgt, y + h + 1 + band), x:x + w])
+        axis = 0
+    else:
+        sides = (ink[y:y + h, max(0, x - band - 1):max(0, x - 1)],
+                 ink[y:y + h, min(wid, x + w + 1):min(wid, x + w + 1 + band)])
+        axis = 1
+    for side in sides:
+        if side.size and side.shape[axis] >= band and \
+                ((side > 0).mean(axis=axis) >= 0.9).mean() >= 0.6:
+            return True
+    return False
 
 
 def _underline_ends(seg, z, lines, segs, font_of):

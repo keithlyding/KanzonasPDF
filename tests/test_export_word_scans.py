@@ -119,6 +119,18 @@ class ScannedPages(unittest.TestCase):
         # (the logo's white letters stay in its picture, not written over it as text)
         self.assertNotIn("AC", [p.strip() for p in self.paras])
 
+    def test_the_logo_is_whole(self):
+        # (the strip of its disc between its letters isn't a table's line: cut out of the
+        # picture and drawn again thinner, it left white slits through the logo)
+        out = pymupdf.open()
+        export._rebuilt_scan(scanned()[0], out)
+        logo = pymupdf.Rect(66, 46, 114, 94)
+        self.assertEqual([d["rect"] for d in out[0].get_drawings() if d["rect"].intersects(logo)],
+                         [])
+        pix = out[0].get_pixmap(dpi=144, clip=pymupdf.Rect(84, 52, 100, 62))
+        light = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, 3).min(axis=2)
+        self.assertLess((light > 200).mean(), 0.02)        # (all of it the disc's blue)
+
 
 class OtherPages(unittest.TestCase):
     def test_a_scan_not_yet_recognized_is_a_picture_and_said_so(self):
