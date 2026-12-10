@@ -27,7 +27,7 @@ from PySide6.QtGui import QColor, QKeySequence, QShortcut, QTextCharFormat, QTex
 from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QPushButton, QSplitter, QStackedWidget,
                                QTextBrowser, QTextEdit, QToolButton, QTreeWidget,
-                               QTreeWidgetItem, QVBoxLayout)
+                               QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .i18n import tr
 
@@ -191,15 +191,19 @@ def _ribbon_group(win, tab, group):
         if ribbon.tabText(i).replace("&", "") != want_tab:
             continue
         page = ribbon.widget(i)
-        if page.layout() is not None:
-            page.layout().activate()
         for lab in page.findChildren(QLabel):
             if lab.text().replace("&", "") == want_group:
                 box = lab.parentWidget()
-                if box.layout() is not None:
-                    box.layout().activate()
-                box.resize(box.sizeHint().expandedTo(box.size()))
-                return box.grab().toImage()
+                if not page.isVisible():
+                    # A tab never shown has no layout yet and paints blank: lay it out
+                    # the way it would be shown, without switching the ribbon's tab.
+                    for w in [page] + page.findChildren(QWidget):
+                        w.ensurePolished()
+                    page.resize(ribbon.currentWidget().size())
+                    for w in [page] + page.findChildren(QWidget):
+                        if w.layout() is not None:
+                            w.layout().activate()
+                return box.grab(box.rect()).toImage()
     return None
 
 

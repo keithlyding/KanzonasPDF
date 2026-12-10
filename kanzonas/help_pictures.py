@@ -38,7 +38,7 @@ def _markup(page):
     c.update()
 
 
-SAMPLES = {"markup": ((420, 175), _markup)}
+SAMPLES = {"markup": ((420, 168), _markup)}
 
 
 def page(name, dark=False):
@@ -50,6 +50,7 @@ def page(name, dark=False):
     doc = pymupdf.open()
     pg = doc.new_page(width=w, height=h)
     draw(pg)
+    pg.draw_rect(pg.rect, color=(0.7, 0.7, 0.7), width=1)     # (the page's edge)
     pix = pg.get_pixmap(dpi=144, annots=True)
     img = QImage(pix.samples, pix.width, pix.height, pix.stride,
                  QImage.Format_RGB888).copy()

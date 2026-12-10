@@ -93,11 +93,16 @@ class Window(unittest.TestCase):
         text = self.d.text.toPlainText()
         self.assertIn("%d. Text markup and comments" % (i + 1), text)
         self.assertIn("%d.2" % (i + 1), text)
+        self.assertIn("Tip:", text)
+        self.assertIn("Shortcut:", text)
         other = self.d.chapters[self.index("measure")]
         self.assertNotIn(other.topics[0][1], text)
         top = self.d.contents.topLevelItem(i + 1)
         self.assertEqual(top.text(0), "%d. Text markup and comments" % (i + 1))
-        self.assertEqual(top.child(1).text(0), "%d.2 Comment" % (i + 1))
+        subs = [top.child(k).text(0) for k in range(top.childCount())]
+        self.assertEqual(subs[0], "%d.1 Highlight, Underline and Strike" % (i + 1))
+        self.assertIn("%d.%d Comment" % (i + 1, subs.index(next(t for t in subs if t.endswith(
+            " Comment"))) + 1), subs)
 
     def test_next_and_previous_chapter(self):
         self.d.go(3)
@@ -138,7 +143,7 @@ class Window(unittest.TestCase):
         self.assertIs(self.d.side.currentWidget(), self.d.results)
         self.assertEqual(self.d.results.count(), len(self.d.matches))
         first = self.d.results.item(0).text()
-        self.assertRegex(first.split("\n")[0], r"^\d+(\.\d+)? ")
+        self.assertRegex(first.split("\n")[0], r"^\d+(\.\d+|\.) ")      # 12.3 Name, 12. Chapter
         self.assertNotIn("\ufffc", first)
         self.d.results.itemClicked.emit(self.d.results.item(2))
         self.assertEqual(self.d.at, 2)
@@ -193,6 +198,26 @@ class Window(unittest.TestCase):
             img = self.d.picture(name)
             self.assertTrue(img is not None and not img.isNull(), name)
         self.assertIsNone(self.d.picture("page/nothing"))
+
+    def test_a_ribbon_group_on_a_tab_not_shown_is_drawn(self):
+        """A tab never shown has no layout: its group came out as a blank gray box."""
+        from kanzonas.main_window import MainWindow
+        w = MainWindow()
+        self.addCleanup(lambda: (setattr(w, "_close_confirmed", True), w.close()))
+        rib = w.ribbon
+        home = next(i for i in range(rib.count()) if rib.tabText(i).replace("&", "") == "Home")
+        rib.setCurrentIndex((home + 1) % rib.count())
+        w.show()
+        APP.processEvents()
+        d = ManualDialog(w)
+        self.addCleanup(d.deleteLater)
+        self.assertFalse(rib.widget(home).isVisible())
+        img = d.picture("ribbon/Home/Mark up text")
+        self.assertGreater(img.width(), 60)
+        colors = {img.pixel(x, y) for x in range(0, img.width(), 2)
+                  for y in range(0, img.height(), 2)}
+        self.assertGreater(len(colors), 5, "the group was drawn blank")
+        self.assertNotEqual(rib.currentIndex(), home, "the ribbon's tab was switched")
 
 
 class AllCommands(unittest.TestCase):

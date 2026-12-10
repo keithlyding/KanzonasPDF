@@ -6,8 +6,7 @@ tables, lists and links, and the menu commands named as the Italian interface na
 
 MANUAL = """
 <h1>Manuale utente di KanzonasPDF</h1>
-<p>Un lettore ed editor di PDF gratuito. Usa l'indice a sinistra oppure scrivi nella casella
-<b>Trova nel manuale</b> qui sopra.</p>
+<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio va al successivo e Shift+Invio al precedente. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+meno, Ctrl+più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
 
 <h2 id="audit-fixes">Protezione del documento e modifica sicura</h2>
 <p>Applica oscuramenti rimuove qualsiasi tracciato vettoriale che tocca un segno, anche la parte del
@@ -984,86 +983,150 @@ o in un incollaggio nello stesso documento (in un altro documento viene omesso).
 
 
 <h2 id="markup">Annotazioni di testo e commenti</h2>
-<h3 id="markup-0">Evidenzia</h3>
-<p>(Ctrl+Shift+H), <b>Sottolinea</b> (Ctrl+Shift+U), <b>Barrato</b>
-(Ctrl+Shift+X): trascina sul testo. La selezione procede lettera per lettera.</p>
-<h3 id="markup-1">Commento</h3>
+<p class="intro">Segna il testo di una pagina e lascia commenti. Sono annotazioni: chiunque può
+vederle, spostarle o rispondere in qualsiasi visualizzatore PDF, finché non vengono appiattite
+nella pagina.</p>
+<p align="center"><img src="kz:page/markup"><br><span class="cap">Evidenziazione,
+sottolineatura, barratura, una nota adesiva e un richiamo</span></p>
+<h3 id="markup-highlight">Evidenzia, Sottolinea e Barrato</h3>
+<p class="shortcut">Ctrl+Shift+H, Ctrl+Shift+U, Ctrl+Shift+X</p>
+<p class="where">Scheda Home, gruppo Annota testo; scheda Annotazioni; Strumenti &gt; Annotazioni</p>
+<ol>
+<li>Scegli <b>Evidenzia</b>, <b>Sottolinea</b> o <b>Barrato</b>.</li>
+<li>Trascina sul testo. La selezione procede lettera per lettera.</li>
+</ol>
+<p align="center"><img src="kz:ribbon/Home/Mark up text"></p>
+<p class="tip">Nella scheda Home, Evidenzia, Evidenzia area, Sottolinea e Barrato condividono un
+pulsante: mostra l'ultimo che hai usato, gli altri sono nella sua freccia.</p>
+<h3 id="markup-area">Evidenzia area</h3>
+<p class="where">Nella freccia di Evidenzia, nelle schede Home e Annotazioni; Strumenti &gt;
+Annotazioni</p>
+<ol>
+<li>Scegli <b>Evidenzia area</b>.</li>
+<li>Trascina un riquadro su ciò che vuoi evidenziare: una pagina scansionata, un disegno, una
+tabella, un'immagine.</li>
+</ol>
+<p>Il suo colore si mescola con ciò che c'è sotto come l'inchiostro di un evidenziatore, quindi
+il testo nero resta nero. È un rettangolo senza bordo: spostalo, ridimensionalo, e cambiane colore
+o opacità in Proprietà.</p>
+<h3 id="markup-comment">Commento</h3>
 <p class="shortcut">C</p>
-<p>Seleziona il testo e scrivi il commento. Il testo viene segnato (evidenziazione,
-sottolineatura, barratura o linea ondulata: scegli in Proprietà) e il commento compare in una casella accanto.
-Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</p>
-<h3 id="markup-2">Nota adesiva</h3>
+<ol>
+<li>Scegli <b>Commento</b>.</li>
+<li>Seleziona il testo.</li>
+<li>Scrivi il commento.</li>
+</ol>
+<p>Il testo viene segnato (evidenziazione, sottolineatura, barratura o linea ondulata: scegli in
+Proprietà) e il commento compare in una casella accanto.</p>
+<p class="tip">Nascondi le caselle con Visualizza &gt; Mostra caselle dei commenti.</p>
+<h3 id="markup-note">Nota adesiva</h3>
 <p class="shortcut">N</p>
-<p>Fai clic dove va messa e scrivi.</p>
-<h3 id="markup-3">Casella di testo</h3>
+<ol>
+<li>Scegli <b>Nota</b>.</li>
+<li>Fai clic dove va messa e scrivi.</li>
+</ol>
+<p class="tip">Commento e Nota condividono un pulsante nelle schede Home e Annotazioni: mostra
+l'ultimo che hai usato, l'altro è nella sua freccia.</p>
+<h3 id="markup-textbox">Casella di testo</h3>
 <p class="shortcut">T</p>
-<p>Trascina un riquadro (o fai clic) e scrivi. Ctrl+Invio termina la scrittura. Una casella di testo
-è un commento (un'annotazione): chiunque può spostarla, modificarla o eliminarla in qualsiasi visualizzatore PDF finché non viene
-appiattita. Il suo carattere può essere Helvetica, Times o Courier (Proprietà > Carattere): sono i caratteri che
-ogni visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le lettere che quei caratteri non
-hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri inclusi nell'app, tutte. Ogni
-paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge da destra
-a sinistra ed è allineato a destra. Per scrivere testo che fa parte
-della pagina, fai clic su un punto vuoto con <b>Modifica testo</b> (più avanti).</p>
-<h3 id="markup-4">Richiamo</h3>
+<ol>
+<li>Scegli <b>Casella di testo</b>.</li>
+<li>Trascina un riquadro, o fai clic.</li>
+<li>Scrivi. Ctrl+Invio termina la scrittura.</li>
+</ol>
+<p>Una casella di testo è un commento (un'annotazione): chiunque può spostarla, modificarla o
+eliminarla in qualsiasi visualizzatore PDF finché non viene appiattita. Il suo carattere può
+essere Helvetica, Times o Courier (Proprietà &gt; Carattere): sono i caratteri che ogni
+visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le lettere che quei
+caratteri non hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri
+inclusi nell'app, tutte.</p>
+<p>Ogni paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge
+da destra a sinistra ed è allineato a destra.</p>
+<p class="tip">Per scrivere testo che fa parte della pagina, fai clic su un punto vuoto con
+<b>Modifica testo</b> (vedi <a href="#edittext">Modificare il testo del PDF</a>).</p>
+<h3 id="markup-callout">Richiamo</h3>
 <p class="shortcut">K</p>
-<p>Premi sul punto che vuoi indicare e trascina fino a dove va il testo.</p>
-<h3 id="markup-5">Più linee guida su un richiamo</h3>
-<p class="where">come Add Leader di Bluebeam</p>
-<p>Seleziona il richiamo, fai clic destro dove
-deve puntare un'altra linea guida e scegli <b>Aggiungi linea guida</b> (con clic destro sul suo riquadro, la nuova linea
-guida punta lontano dal riquadro, dal lato opposto alla prima). Ogni linea guida arriva al centro del lato più vicino del
-riquadro e ha la punta di freccia e la Dimensione punta di freccia della prima; trascina il punto di presa della sua
-estremità per farla puntare altrove. <b>Rimuovi linea guida</b> toglie la linea guida aggiunta più vicina a dove hai fatto
-clic destro (la prima resta). Sono disegnate nel richiamo stesso, quindi anche gli altri visualizzatori PDF le mostrano;
-uno che ridisegna il richiamo dalle sue impostazioni mostra solo la prima.</p>
-<h3 id="markup-6">Le caselle di testo e i richiami si adattano al testo</h3>
-<p>Il riquadro mantiene la larghezza ed è alto
-quanto il suo testo, che va a capo al suo interno, quando lo crei, quando cambi il testo o la dimensione del
-carattere e quando trascini un suo lato per allargarlo o restringerlo. Trascina il bordo superiore o inferiore
-(o un angolo) per dargli un'altezza tua: da quel momento mantiene quel riquadro. <b>Adatta riquadro al testo</b>
-(clic destro) allarga o restringe il riquadro attorno al testo: alto quanto il testo e stretto quanto la sua riga
-più lunga (le righe vanno a capo dove andavano), e fa sì che uno creato prima di questa versione, o con un altro
-programma, segua il suo testo da allora in poi. <b>Adatta testo al riquadro</b> (clic destro) fa il contrario: il
-riquadro resta com'è e il testo diventa grande quanto ci sta (la dimensione del carattere, al decimo di punto). È
-la casella <b>Adatta il riquadro al testo</b> in Proprietà, parte dello stile dello strumento (Imposta come
-predefinito la conserva), attiva all'inizio.</p>
-<h3 id="markup-7">Modificare il testo di una casella di testo o di un richiamo</h3>
-<p>Doppio clic con Seleziona, oppure un clic
-con lo strumento Casella di testo o Richiamo (che resta scelto dopo averne disegnato uno; trascinarlo lo
-sposta): il testo si apre per cambiarlo, e un riquadro adattato al testo lo segue.</p>
-<h3 id="markup-8">Punto numerato</h3>
+<ol>
+<li>Scegli <b>Richiamo</b>.</li>
+<li>Premi sul punto che vuoi indicare.</li>
+<li>Trascina fino a dove va il testo.</li>
+</ol>
+<p class="tip">Casella di testo e Richiamo condividono un pulsante nelle schede Home e Annotazioni:
+mostra l'ultimo che hai usato, l'altro è nella sua freccia.</p>
+<h3 id="markup-leaders">Più linee guida su un richiamo</h3>
+<p class="where">Come Add Leader di Bluebeam</p>
+<ol>
+<li>Seleziona il richiamo.</li>
+<li>Fai clic destro dove deve puntare un'altra linea guida e scegli <b>Aggiungi linea
+guida</b>.</li>
+</ol>
+<p>Con clic destro sul suo riquadro, la nuova linea guida punta lontano dal riquadro, dal lato
+opposto alla prima. Ogni linea guida arriva al centro del lato più vicino del riquadro e ha la
+punta di freccia e la Dimensione punta di freccia della prima; trascina il punto di presa della sua
+estremità per farla puntare altrove. <b>Rimuovi linea guida</b> toglie la linea guida aggiunta più
+vicina a dove hai fatto clic destro (la prima resta).</p>
+<p>Sono disegnate nel richiamo stesso, quindi anche gli altri visualizzatori PDF le mostrano; uno
+che ridisegna il richiamo dalle sue impostazioni mostra solo la prima.</p>
+<h3 id="markup-fit">Le caselle di testo e i richiami si adattano al testo</h3>
+<p>Il riquadro mantiene la larghezza ed è alto quanto il suo testo, che va a capo al suo interno,
+quando lo crei, quando cambi il testo o la dimensione del carattere e quando trascini un suo lato
+per allargarlo o restringerlo. Trascina il bordo superiore o inferiore (o un angolo) per dargli
+un'altezza tua: da quel momento mantiene quel riquadro.</p>
+<ul>
+<li><b>Adatta riquadro al testo</b> (clic destro) allarga o restringe il riquadro attorno al testo:
+alto quanto il testo e stretto quanto la sua riga più lunga (le righe vanno a capo dove andavano),
+e fa sì che uno creato prima di questa versione, o con un altro programma, segua il suo testo da
+allora in poi.</li>
+<li><b>Adatta testo al riquadro</b> (clic destro) fa il contrario: il riquadro resta com'è e il
+testo diventa grande quanto ci sta (la dimensione del carattere, al decimo di punto).</li>
+</ul>
+<p>È la casella <b>Adatta il riquadro al testo</b> in Proprietà, parte dello stile dello strumento
+(Imposta come predefinito la conserva), attiva all'inizio.</p>
+<h3 id="markup-edit">Modificare il testo di una casella di testo o di un richiamo</h3>
+<p>Doppio clic con Seleziona, oppure un clic con lo strumento Casella di testo o Richiamo (che resta
+scelto dopo averne disegnato uno; trascinarlo lo sposta): il testo si apre per cambiarlo, e un
+riquadro adattato al testo lo segue.</p>
+<h3 id="markup-dot">Punto numerato</h3>
 <p class="shortcut">B</p>
-<p>Ogni clic mette un punto con il numero successivo (1, 2, 3...), per
-segnare punti in ordine, ad esempio quote su una pianta (per contare elementi per gruppo, con i
-totali, usa Conteggio, più avanti). Mentre li metti, Proprietà mostra le impostazioni dello
-strumento, così una modifica lì vale per i punti successivi; per cambiare un punto, selezionalo. In
-Proprietà scegli <b>Pieno</b> o <b>Solo bordo</b>, il colore, la dimensione e lo spessore del
-bordo, e cosa <b>Mostra</b>: niente, il numero, un testo, oppure il numero e un testo.
-<b>Posizione</b> li mette a destra, sotto, a sinistra o sopra il punto; con entrambi, il testo va
-lì e il numero dall'altra parte. Oppure spunta <b>Numero dentro il punto</b> (il punto si allarga
-per contenerlo; su un punto pieno il colore del testo diventa bianco se era nero, e si può
-scegliere qualsiasi colore). Ogni nuovo punto prende il numero
-successivo al più alto del documento, e così le copie (Duplica, copia e incolla) e i punti delle
-pagine copiate con Duplica pagine, o con Copia pagine e Incolla pagine dopo quelle selezionate (le
-pagine tagliate con Taglia pagine e incollate di nuovo tengono i loro numeri); per cambiare il
-numero di un punto, selezionalo e imposta <b>Numero</b>. Se il punto mostra un testo, lo scrivi
-dopo il clic (Annulla non mette niente); fai doppio clic su un punto per cambiarlo. Un punto già messo che passa a mostrare un testo
-in Proprietà chiede il suo testo se non ne ha. Sulle pagine
-ruotate il numero e il testo restano dritti.</p>
-<h3 id="markup-9">Nome dell'autore</h3>
-<p>Modifica &gt; Nome dell'autore delle annotazioni. Viene registrato sulle tue annotazioni e
-stampato sui timbri.</p>
-<h3 id="markup-10">Controllo ortografico</h3>
-<p class="where">menu Modifica, attivo all'inizio</p>
-<p>Mentre scrivi un commento, una casella di testo, un
-campo modulo su più righe, o con Modifica testo, le parole errate ricevono una sottolineatura rossa
-ondulata (inglese americano). Fai clic con il tasto destro su una di esse per le correzioni, o scegli <b>Aggiungi al
-dizionario</b> per non segnalarla più (le tue parole vengono ricordate). Se il clic cade appena
-accanto alla parola, le correzioni riguardano la parola in cui si trova il cursore di testo. Le abbreviazioni in maiuscolo
-(HVAC) e i nomi con maiuscole all'interno (KanzonasPDF) non vengono segnalati. Fai di nuovo clic su Controllo ortografico
-per disattivarlo.</p>
-
+<ol>
+<li>Scegli <b>Punto numerato</b>.</li>
+<li>Fai clic su ogni punto in ordine: ogni clic mette un punto con il numero successivo (1, 2,
+3...).</li>
+</ol>
+<p>Serve a segnare punti in ordine, ad esempio quote su una pianta. Mentre li metti, Proprietà
+mostra le impostazioni dello strumento, così una modifica lì vale per i punti successivi; per
+cambiare un punto, selezionalo.</p>
+<ul>
+<li>In Proprietà scegli <b>Pieno</b> o <b>Solo bordo</b>, il colore, la dimensione e lo spessore
+del bordo, e cosa <b>Mostra</b>: niente, il numero, un testo, oppure il numero e un testo.</li>
+<li><b>Posizione</b> li mette a destra, sotto, a sinistra o sopra il punto; con entrambi, il testo
+va lì e il numero dall'altra parte. Oppure spunta <b>Numero dentro il punto</b> (il punto si
+allarga per contenerlo; su un punto pieno il colore del testo diventa bianco se era nero, e si può
+scegliere qualsiasi colore).</li>
+<li>Ogni nuovo punto prende il numero successivo al più alto del documento, e così le copie
+(Duplica, copia e incolla) e i punti delle pagine copiate con Duplica pagine, o con Copia pagine e
+Incolla pagine dopo quelle selezionate (le pagine tagliate con Taglia pagine e incollate di nuovo
+tengono i loro numeri); per cambiare il numero di un punto, selezionalo e imposta
+<b>Numero</b>.</li>
+<li>Se il punto mostra un testo, lo scrivi dopo il clic (Annulla non mette niente); fai doppio clic
+su un punto per cambiarlo. Un punto già messo che passa a mostrare un testo in Proprietà chiede il
+suo testo se non ne ha.</li>
+<li>Sulle pagine ruotate il numero e il testo restano dritti.</li>
+</ul>
+<p class="tip">Per contare elementi per gruppo, con i totali, usa Conteggio (vedi
+<a href="#measure">Misurazioni</a>).</p>
+<h3 id="markup-author">Nome dell'autore</h3>
+<p class="where">Modifica &gt; Nome dell'autore delle annotazioni</p>
+<p>Viene registrato sulle tue annotazioni e stampato sui timbri.</p>
+<h3 id="markup-spelling">Controllo ortografico</h3>
+<p class="where">Menu Modifica, attivo all'inizio</p>
+<p>Mentre scrivi un commento, una casella di testo, un campo modulo su più righe, o con Modifica
+testo, le parole errate ricevono una sottolineatura rossa ondulata (inglese americano). Fai clic con
+il tasto destro su una di esse per le correzioni, o scegli <b>Aggiungi al dizionario</b> per non
+segnalarla più (le tue parole vengono ricordate). Se il clic cade appena accanto alla parola, le
+correzioni riguardano la parola in cui si trova il cursore di testo.</p>
+<p>Le abbreviazioni in maiuscolo (HVAC) e i nomi con maiuscole all'interno (KanzonasPDF) non
+vengono segnalati. Fai di nuovo clic su Controllo ortografico per disattivarlo.</p>
 
 <h2 id="review">Revisione dei commenti (menu Revisione)</h2>
 <h3 id="review-0">Aggiungere</h3>

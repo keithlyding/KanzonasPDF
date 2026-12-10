@@ -1,21 +1,23 @@
 """Built-in user manual (Help > User manual, F1).
 
 The manual is kept here as HTML so it is always packaged with the app (no data files).
-Each <h2 id="..."> is a chapter and each <h3 id="..."> a topic in it; help_window.py shows
-them (one chapter at a time, numbered) and says what else a chapter may hold. The Spanish and
-Italian translations are manual_es.MANUAL and manual_it.MANUAL (the same chapters, topics and
-ids); manual_html() gives the one for the interface's language.
+Each <h2 id="..."> becomes an entry in the contents list. The Spanish translation is
+manual_es.MANUAL (same chapters and ids); manual_html() gives the one for the interface's
+language.
 """
 
 import re
 import sys
 
+from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtWidgets import (QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QTextBrowser,
+                               QLineEdit, QPushButton, QSplitter, QLabel)
+
 from .i18n import language, tr
 
 MANUAL = """
 <h1>KanzonasPDF user manual</h1>
-<p>A free PDF reader and editor. Use the contents list on the left, or type in the
-<b>Find in manual</b> box above.</p>
+<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter goes to the next one and Shift+Enter to the one before. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+minus, Ctrl+plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
 
 <h2 id="audit-fixes">Document protection and safe editing</h2>
 <p>Apply redactions removes any vector path touching a mark, even the part of that path
@@ -997,84 +999,139 @@ or a paste into the same document (in another document it's left out).</p>
 
 
 <h2 id="markup">Text markup and comments</h2>
-<h3 id="markup-0">Highlight</h3>
-<p>(Ctrl+Shift+H), <b>Underline</b> (Ctrl+Shift+U), <b>Strike</b>
-(Ctrl+Shift+X): drag across the text. Selection works letter by letter.</p>
-<h3 id="markup-1">Comment</h3>
+<p class="intro">Mark the text of a page and leave comments. They're markups: anyone can see,
+move or answer them in any PDF viewer, until they're flattened into the page.</p>
+<p align="center"><img src="kz:page/markup"><br><span class="cap">Highlight, underline, strike,
+a sticky note and a callout</span></p>
+<h3 id="markup-highlight">Highlight, Underline and Strike</h3>
+<p class="shortcut">Ctrl+Shift+H, Ctrl+Shift+U, Ctrl+Shift+X</p>
+<p class="where">Home tab, Mark up text group; Markup tab; Tools &gt; Markup</p>
+<ol>
+<li>Pick <b>Highlight</b>, <b>Underline</b> or <b>Strike</b>.</li>
+<li>Drag across the text. Selection works letter by letter.</li>
+</ol>
+<p align="center"><img src="kz:ribbon/Home/Mark up text"></p>
+<p class="tip">On the Home tab, Highlight, Area highlight, Underline and Strike share one button:
+the one you used last shows on it, the others are under its arrow.</p>
+<h3 id="markup-area">Area highlight</h3>
+<p class="where">Under Highlight's arrow on the Home and Markup tabs; Tools &gt; Markup</p>
+<ol>
+<li>Pick <b>Area highlight</b>.</li>
+<li>Drag a box over what to highlight: a scanned page, a drawing, a table, a picture.</li>
+</ol>
+<p>Its color is mixed with what's under it the way a marker's ink is, so black text in it stays
+black. It's a rectangle with no border: move or resize it, and change its color or opacity in
+Properties.</p>
+<h3 id="markup-comment">Comment</h3>
 <p class="shortcut">C</p>
-<p>Select text, type your comment. The text is marked (highlight,
-underline, strike or squiggly: choose in Properties) and the comment shows in a box beside it.
-Hide the boxes with View &gt; Show comment boxes.</p>
-<h3 id="markup-2">Sticky note</h3>
+<ol>
+<li>Pick <b>Comment</b>.</li>
+<li>Select the text.</li>
+<li>Type your comment.</li>
+</ol>
+<p>The text is marked (highlight, underline, strike or squiggly: choose in Properties) and the
+comment shows in a box beside it.</p>
+<p class="tip">Hide the boxes with View &gt; Show comment boxes.</p>
+<h3 id="markup-note">Sticky note</h3>
 <p class="shortcut">N</p>
-<p>Click where it goes and type.</p>
-<h3 id="markup-3">Text box</h3>
+<ol>
+<li>Pick <b>Note</b>.</li>
+<li>Click where it goes and type.</li>
+</ol>
+<p class="tip">Comment and Note share one button on the Home and Markup tabs: the one you used
+last shows on it, the other is under its arrow.</p>
+<h3 id="markup-textbox">Text box</h3>
 <p class="shortcut">T</p>
-<p>Drag a box (or click) and type. Ctrl+Enter finishes typing. A text box
-is a comment (a markup): people can move, edit or delete it in any PDF viewer until it's
-flattened. Its font can be Helvetica, Times or Courier (Properties > Font): those are the fonts
-every PDF viewer has, so the comment looks the same everywhere. Letters those fonts don't have
-(Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app, every
-character of them. Each paragraph takes its direction from its own text: one in Arabic, Persian
-or Hebrew reads right to left and lines up on the right. To write text that's part of
-the page, click an empty spot with <b>Edit text</b> (below).</p>
-<h3 id="markup-4">Callout</h3>
+<ol>
+<li>Pick <b>Text box</b>.</li>
+<li>Drag a box, or click.</li>
+<li>Type. Ctrl+Enter finishes typing.</li>
+</ol>
+<p>A text box is a comment (a markup): people can move, edit or delete it in any PDF viewer until
+it's flattened. Its font can be Helvetica, Times or Courier (Properties &gt; Font): those are the
+fonts every PDF viewer has, so the comment looks the same everywhere. Letters those fonts don't
+have (Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app,
+every character of them.</p>
+<p>Each paragraph takes its direction from its own text: one in Arabic, Persian or Hebrew reads
+right to left and lines up on the right.</p>
+<p class="tip">To write text that's part of the page, click an empty spot with <b>Edit text</b>
+(see <a href="#edittext">Editing the PDF's own text</a>).</p>
+<h3 id="markup-callout">Callout</h3>
 <p class="shortcut">K</p>
-<p>Press on the point you're pointing at, drag to where the text goes.</p>
-<h3 id="markup-5">More leaders on a callout</h3>
-<p class="where">as Bluebeam's Add Leader</p>
-<p>Select the callout, right-click
-where another leader should point and choose <b>Add leader</b> (right-clicked on its box, the new
-leader points away from the box, across from the first one). Each leader runs to the middle of
-the box's nearest side and has the first one's arrowhead and Arrowhead size; drag its end's grip to
-point it elsewhere. <b>Remove leader</b> takes off the added leader nearest where you right-clicked
-(the first one stays). They're drawn in the callout itself, so other PDF viewers show them; one that
-draws the callout anew from its settings shows the first leader only.</p>
-<h3 id="markup-6">Text boxes and callouts fit their text</h3>
-<p>The box keeps its width and is as tall as its
-text, wrapped in it, when it's made, when its text or font size changes and when you drag its
-side to make it wider or narrower. Drag its top or bottom (or a corner) to give it a height of
-your own: it then keeps that box. <b>Fit box to text</b> (right-click) shrinks or grows the box
-around its text: as tall as its text and as narrow as its longest line (the lines break where
-they did), and makes one made before this version, or by another program, follow its text from
-then on. <b>Fit text to box</b> (right-click) does the opposite: the box stays as it is and the
-text becomes as large as fits in it (its font size, to a tenth of a point). It's the <b>Fit the
-box to its text</b> box in Properties, part of the tool's style (Set as Default keeps it), on at
-first.</p>
-<h3 id="markup-7">Editing a text box's or callout's text</h3>
-<p>Double-click it with Select, or click it with
-the Text box or Callout tool (still picked after you draw one; a drag moves it): its text opens
-to change, and a box that fits its text follows it.</p>
-<h3 id="markup-8">Numbered dot</h3>
+<ol>
+<li>Pick <b>Callout</b>.</li>
+<li>Press on the point you're pointing at.</li>
+<li>Drag to where the text goes.</li>
+</ol>
+<p class="tip">Text box and Callout share one button on the Home and Markup tabs: the one you
+used last shows on it, the other is under its arrow.</p>
+<h3 id="markup-leaders">More leaders on a callout</h3>
+<p class="where">As Bluebeam's Add Leader</p>
+<ol>
+<li>Select the callout.</li>
+<li>Right-click where another leader should point and choose <b>Add leader</b>.</li>
+</ol>
+<p>Right-clicked on its box, the new leader points away from the box, across from the first one.
+Each leader runs to the middle of the box's nearest side and has the first one's arrowhead and
+Arrowhead size; drag its end's grip to point it elsewhere. <b>Remove leader</b> takes off the
+added leader nearest where you right-clicked (the first one stays).</p>
+<p>They're drawn in the callout itself, so other PDF viewers show them; one that draws the
+callout anew from its settings shows the first leader only.</p>
+<h3 id="markup-fit">Text boxes and callouts fit their text</h3>
+<p>The box keeps its width and is as tall as its text, wrapped in it, when it's made, when its
+text or font size changes and when you drag its side to make it wider or narrower. Drag its top
+or bottom (or a corner) to give it a height of your own: it then keeps that box.</p>
+<ul>
+<li><b>Fit box to text</b> (right-click) shrinks or grows the box around its text: as tall as its
+text and as narrow as its longest line (the lines break where they did), and makes one made
+before this version, or by another program, follow its text from then on.</li>
+<li><b>Fit text to box</b> (right-click) does the opposite: the box stays as it is and the text
+becomes as large as fits in it (its font size, to a tenth of a point).</li>
+</ul>
+<p>It's the <b>Fit the box to its text</b> box in Properties, part of the tool's style (Set as
+Default keeps it), on at first.</p>
+<h3 id="markup-edit">Editing a text box's or callout's text</h3>
+<p>Double-click it with Select, or click it with the Text box or Callout tool (still picked after
+you draw one; a drag moves it): its text opens to change, and a box that fits its text follows
+it.</p>
+<h3 id="markup-dot">Numbered dot</h3>
 <p class="shortcut">B</p>
-<p>Each click places a dot with the next number (1, 2, 3...), to mark
-points in order, such as elevation points on a floor plan (to count items by group, with totals,
-use Count, below). While you place them, Properties shows the tool's settings, so a change there
-applies to the next dots; to change one dot, select it. In
-Properties choose <b>Filled</b> or <b>Outline only</b>, its color, size and border width, and
-what it <b>Shows</b>: nothing, its number, a text, or the number and a text. <b>Position</b> puts
-them right of, below, left of or above the dot; with both, the text goes there and the number on
-the other side. Or tick <b>Number inside the dot</b> (the dot grows to hold it; on a filled dot
-the text color turns white when it was black, and any text color can be chosen). Each new dot takes the next number after the highest one in the document,
-and so do copies (Duplicate, copy and paste) and the dots on pages copied with Duplicate pages,
-or Copy pages and Paste pages after selected (pages cut with Cut pages and pasted back keep
-their numbers); to change a dot's number, select it and set
-<b>Number</b>. When the dot shows a text, you type it after the click (Cancel places nothing);
-double-click a dot to change it. A placed dot switched to show a text in Properties asks for
-its text when it has none. On rotated pages the number and the text stay upright.</p>
-<h3 id="markup-9">Author name</h3>
-<p>Edit &gt; Author name for markups. It's recorded on your markups and
-printed on stamps.</p>
-<h3 id="markup-10">Check spelling</h3>
+<ol>
+<li>Pick <b>Numbered dot</b>.</li>
+<li>Click each point in order: each click places a dot with the next number (1, 2, 3...).</li>
+</ol>
+<p>Use it to mark points in order, such as elevation points on a floor plan. While you place them,
+Properties shows the tool's settings, so a change there applies to the next dots; to change one
+dot, select it.</p>
+<ul>
+<li>In Properties choose <b>Filled</b> or <b>Outline only</b>, its color, size and border width,
+and what it <b>Shows</b>: nothing, its number, a text, or the number and a text.</li>
+<li><b>Position</b> puts them right of, below, left of or above the dot; with both, the text goes
+there and the number on the other side. Or tick <b>Number inside the dot</b> (the dot grows to
+hold it; on a filled dot the text color turns white when it was black, and any text color can be
+chosen).</li>
+<li>Each new dot takes the next number after the highest one in the document, and so do copies
+(Duplicate, copy and paste) and the dots on pages copied with Duplicate pages, or Copy pages and
+Paste pages after selected (pages cut with Cut pages and pasted back keep their numbers); to
+change a dot's number, select it and set <b>Number</b>.</li>
+<li>When the dot shows a text, you type it after the click (Cancel places nothing); double-click
+a dot to change it. A placed dot switched to show a text in Properties asks for its text when it
+has none.</li>
+<li>On rotated pages the number and the text stay upright.</li>
+</ul>
+<p class="tip">To count items by group, with totals, use Count (see
+<a href="#measure">Measuring</a>).</p>
+<h3 id="markup-author">Author name</h3>
+<p class="where">Edit &gt; Author name for markups</p>
+<p>It's recorded on your markups and printed on stamps.</p>
+<h3 id="markup-spelling">Check spelling</h3>
 <p class="where">Edit menu, on at first</p>
-<p>While you type a comment, a text box, a
-form field with several lines, or with Edit text, misspelled words get a red
-wavy underline (American English). Right-click one for corrections, or <b>Add to
-dictionary</b> to stop flagging it (your words are remembered). If the click lands just
-beside the word, the word where the text cursor is gets the corrections. Abbreviations in capitals
-(HVAC) and names with capitals inside (KanzonasPDF) aren't flagged. Click Check spelling again
-to turn it off.</p>
-
+<p>While you type a comment, a text box, a form field with several lines, or with Edit text,
+misspelled words get a red wavy underline (American English). Right-click one for corrections, or
+<b>Add to dictionary</b> to stop flagging it (your words are remembered). If the click lands just
+beside the word, the word where the text cursor is gets the corrections.</p>
+<p>Abbreviations in capitals (HVAC) and names with capitals inside (KanzonasPDF) aren't flagged.
+Click Check spelling again to turn it off.</p>
 
 <h2 id="review">Reviewing comments (Review menu)</h2>
 <h3 id="review-0">Add</h3>
@@ -3261,6 +3318,77 @@ def for_mac(html, lang="en"):
 def sections():
     """[(anchor id, title)] of the manual's chapters, in order."""
     return re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', manual_html())
+
+
+class ManualDialog(QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle(tr("KanzonasPDF user manual"))
+        self.resize(980, 720)
+        lay = QVBoxLayout(self)
+
+        bar = QHBoxLayout()
+        bar.addWidget(QLabel(tr("Find in manual:")))
+        self.find = QLineEdit()
+        self.find.setClearButtonEnabled(True)
+        self.find.setPlaceholderText(tr("Type a word, then Enter for the next match"))
+        self.find.returnPressed.connect(self.find_next)
+        bar.addWidget(self.find, 1)
+        nxt = QPushButton(tr("Next"))
+        nxt.clicked.connect(self.find_next)
+        bar.addWidget(nxt)
+        self.not_found = QLabel("")
+        self.find.textChanged.connect(lambda: self.not_found.setText(""))
+        bar.addWidget(self.not_found)
+        lay.addLayout(bar)
+
+        split = QSplitter()
+        self.contents = QListWidget()
+        self.contents.setMaximumWidth(260)
+        self.contents.setAccessibleName(tr("Contents"))
+        self._anchors = []
+        for anchor, title in sections():
+            self.contents.addItem(title.replace("&amp;", "&"))
+            self._anchors.append(anchor)
+        self.contents.currentRowChanged.connect(self._jump)
+        split.addWidget(self.contents)
+        self.text = QTextBrowser()
+        self.text.setOpenLinks(False)
+        self.text.setHtml(manual_html())
+        split.addWidget(self.text)
+        split.setStretchFactor(1, 1)
+        lay.addWidget(split, 1)
+
+        close = QPushButton(tr("Close"))
+        close.clicked.connect(self.close)
+        row = QHBoxLayout()
+        row.addStretch(1)
+        row.addWidget(close)
+        lay.addLayout(row)
+        QShortcut(QKeySequence.Find, self, activated=self.find.setFocus)
+
+    def _jump(self, row):
+        if 0 <= row < len(self._anchors):
+            self.text.scrollToAnchor(self._anchors[row])
+
+    def find_next(self):
+        word = self.find.text().strip()
+        if not word:
+            return False
+        self.not_found.setText("")
+        if self.text.find(word):
+            return True
+        # wrap around to the top
+        was, top = self.text.textCursor(), self.text.verticalScrollBar().value()
+        cur = self.text.textCursor()
+        cur.movePosition(cur.MoveOperation.Start)
+        self.text.setTextCursor(cur)
+        if self.text.find(word):
+            return True
+        self.text.setTextCursor(was)        # stay where you were reading
+        self.text.verticalScrollBar().setValue(top)
+        self.not_found.setText(tr("Not found"))
+        return False
 
 
 # ---- keeping the manual complete -------------------------------------------------

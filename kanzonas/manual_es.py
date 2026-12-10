@@ -9,8 +9,7 @@ every menu command is in the manual also works in Spanish. Keep it in step with 
 
 MANUAL = """
 <h1>Manual del usuario de KanzonasPDF</h1>
-<p>Un lector y editor de PDF gratuito. Use la lista de contenido de la izquierda o escriba en el
-cuadro <b>Buscar en el manual</b> de arriba.</p>
+<p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter va al siguiente y Shift+Enter al anterior. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+menos, Ctrl+más) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
 
 <h2 id="audit-fixes">Protección del documento y edición segura</h2>
 <p>Aplicar censuras quita cualquier trazado vectorial que toque una marca, incluso la parte de ese
@@ -976,87 +975,147 @@ o al pegar en el mismo documento (en otro documento se omite).</p>
 
 
 <h2 id="markup">Marcas de texto y comentarios</h2>
-<h3 id="markup-0">Resaltado</h3>
-<p>(Ctrl+Shift+H), <b>Subrayado</b> (Ctrl+Shift+U), <b>Tachado</b>
-(Ctrl+Shift+X): arrastre sobre el texto. La selección funciona letra por letra.</p>
-<h3 id="markup-1">Comentario</h3>
+<p class="intro">Marque el texto de una página y deje comentarios. Son marcas: cualquiera puede
+verlas, moverlas o responderlas en cualquier visor de PDF, hasta que se acoplan a la página.</p>
+<p align="center"><img src="kz:page/markup"><br><span class="cap">Resaltado, subrayado, tachado,
+una nota adhesiva y una llamada</span></p>
+<h3 id="markup-highlight">Resaltado, Subrayado y Tachado</h3>
+<p class="shortcut">Ctrl+Shift+H, Ctrl+Shift+U, Ctrl+Shift+X</p>
+<p class="where">Pestaña Inicio, grupo Marcar texto; pestaña Marcas; Herramientas &gt; Marcas</p>
+<ol>
+<li>Elija <b>Resaltado</b>, <b>Subrayado</b> o <b>Tachado</b>.</li>
+<li>Arrastre sobre el texto. La selección funciona letra por letra.</li>
+</ol>
+<p align="center"><img src="kz:ribbon/Home/Mark up text"></p>
+<p class="tip">En la pestaña Inicio, Resaltado, Resaltado de área, Subrayado y Tachado comparten un
+botón: muestra el último que usó, y los demás están en su flecha.</p>
+<h3 id="markup-area">Resaltado de área</h3>
+<p class="where">En la flecha de Resaltado, en las pestañas Inicio y Marcas; Herramientas &gt; Marcas</p>
+<ol>
+<li>Elija <b>Resaltado de área</b>.</li>
+<li>Arrastre un recuadro sobre lo que quiere resaltar: una página escaneada, un plano, una tabla,
+una imagen.</li>
+</ol>
+<p>Su color se mezcla con lo que hay debajo como la tinta de un marcador, así que el texto negro
+sigue negro. Es un rectángulo sin borde: muévalo, cambie su tamaño, y cambie su color o su
+opacidad en Propiedades.</p>
+<h3 id="markup-comment">Comentario</h3>
 <p class="shortcut">C</p>
-<p>Seleccione texto y escriba su comentario. El texto se marca (resaltado,
-subrayado, tachado o subrayado ondulado: elíjalo en Propiedades) y el comentario se muestra en un cuadro a su lado.
-Oculte los cuadros con Ver &gt; Mostrar cuadros de comentario.</p>
-<h3 id="markup-2">Nota adhesiva</h3>
+<ol>
+<li>Elija <b>Comentario</b>.</li>
+<li>Seleccione el texto.</li>
+<li>Escriba su comentario.</li>
+</ol>
+<p>El texto se marca (resaltado, subrayado, tachado o subrayado ondulado: elíjalo en Propiedades)
+y el comentario se muestra en un cuadro a su lado.</p>
+<p class="tip">Oculte los cuadros con Ver &gt; Mostrar cuadros de comentario.</p>
+<h3 id="markup-note">Nota adhesiva</h3>
 <p class="shortcut">N</p>
-<p>Haga clic donde debe ir y escriba.</p>
-<h3 id="markup-3">Cuadro de texto</h3>
+<ol>
+<li>Elija <b>Nota</b>.</li>
+<li>Haga clic donde debe ir y escriba.</li>
+</ol>
+<p class="tip">Comentario y Nota comparten un botón en las pestañas Inicio y Marcas: muestra el
+último que usó, y el otro está en su flecha.</p>
+<h3 id="markup-textbox">Cuadro de texto</h3>
 <p class="shortcut">T</p>
-<p>Arrastre un cuadro (o haga clic) y escriba. Ctrl+Enter termina la escritura. Un cuadro de texto
-es un comentario (una marca): cualquiera puede moverlo, editarlo o eliminarlo en cualquier visor de PDF hasta que se
-acopla. Su fuente puede ser Helvetica, Times o Courier (Propiedades > Fuente): son las fuentes que
-tiene todo visor de PDF, así que el comentario se ve igual en todas partes. Las letras que esas fuentes no tienen
-(chino, japonés, coreano, árabe, griego, ruso...) se toman de fuentes incluidas en la aplicación, todos sus
-caracteres. Cada párrafo toma su dirección de su propio texto: uno en árabe, persa o hebreo se lee
-de derecha a izquierda y se alinea a la derecha. Para escribir texto que forme parte de
-la página, haga clic en un lugar vacío con <b>Editar texto</b> (más abajo).</p>
-<h3 id="markup-4">Llamada</h3>
+<ol>
+<li>Elija <b>Cuadro de texto</b>.</li>
+<li>Arrastre un cuadro, o haga clic.</li>
+<li>Escriba. Ctrl+Enter termina la escritura.</li>
+</ol>
+<p>Un cuadro de texto es un comentario (una marca): cualquiera puede moverlo, editarlo o eliminarlo
+en cualquier visor de PDF hasta que se acopla. Su fuente puede ser Helvetica, Times o Courier
+(Propiedades &gt; Fuente): son las fuentes que tiene todo visor de PDF, así que el comentario se ve
+igual en todas partes. Las letras que esas fuentes no tienen (chino, japonés, coreano, árabe,
+griego, ruso...) se toman de fuentes incluidas en la aplicación, todos sus caracteres.</p>
+<p>Cada párrafo toma su dirección de su propio texto: uno en árabe, persa o hebreo se lee de
+derecha a izquierda y se alinea a la derecha.</p>
+<p class="tip">Para escribir texto que forme parte de la página, haga clic en un lugar vacío con
+<b>Editar texto</b> (vea <a href="#edittext">Editar el texto propio del PDF</a>).</p>
+<h3 id="markup-callout">Llamada</h3>
 <p class="shortcut">K</p>
-<p>Presione en el punto que señala y arrastre hasta donde va el texto.</p>
-<h3 id="markup-5">Más líneas guía en una llamada</h3>
-<p class="where">como Add Leader de Bluebeam</p>
-<p>Seleccione la llamada, haga clic con el
-botón derecho donde deba apuntar otra línea guía y elija <b>Agregar línea guía</b> (con clic derecho en su cuadro, la
-nueva línea guía apunta lejos del cuadro, al lado opuesto de la primera). Cada línea guía va al centro del lado más
-cercano del cuadro y lleva la punta de flecha y el Tamaño de punta de flecha de la primera; arrastre el pinzamiento de su
-extremo para que apunte a otro lugar. <b>Quitar línea guía</b> quita la línea guía agregada más cercana a donde hizo clic
-con el botón derecho (la primera se queda). Se dibujan en la propia llamada, así que otros visores de PDF las muestran;
-uno que vuelva a dibujar la llamada a partir de sus ajustes muestra solo la primera.</p>
-<h3 id="markup-6">Los cuadros de texto y las llamadas se ajustan a su texto</h3>
-<p>El cuadro mantiene su ancho y es tan alto como
-su texto, que se ajusta dentro, al crearlo, al cambiar su texto o el tamaño de fuente y al arrastrar su lado para
-hacerlo más ancho o más angosto. Arrastre su borde superior o inferior (o una esquina) para darle una altura propia:
-entonces conserva ese cuadro. <b>Ajustar cuadro al texto</b> (botón derecho) agranda o achica el cuadro alrededor de su
-texto: tan alto como su texto y tan angosto como su línea más larga (las líneas se cortan donde se cortaban), y hace
-que uno creado antes de esta versión, o con otro programa, siga a su texto desde entonces. <b>Ajustar texto al
-cuadro</b> (botón derecho) hace lo contrario: el cuadro queda como está y el texto se hace tan grande como quepa en él
-(su tamaño de fuente, a la décima de punto). Es la casilla
-<b>Ajustar el cuadro a su texto</b> de Propiedades, parte del estilo de la herramienta (Establecer como
-predeterminado la guarda), activada al principio.</p>
-<h3 id="markup-7">Editar el texto de un cuadro de texto o una llamada</h3>
-<p>Haga doble clic en él con Seleccionar, o clic con la
-herramienta Cuadro de texto o Llamada (que sigue elegida después de dibujar uno; arrastrarlo lo mueve): su texto se
-abre para cambiarlo, y un cuadro ajustado a su texto lo sigue.</p>
-<h3 id="markup-8">Punto numerado</h3>
+<ol>
+<li>Elija <b>Llamada</b>.</li>
+<li>Presione en el punto que señala.</li>
+<li>Arrastre hasta donde va el texto.</li>
+</ol>
+<p class="tip">Cuadro de texto y Llamada comparten un botón en las pestañas Inicio y Marcas:
+muestra el último que usó, y el otro está en su flecha.</p>
+<h3 id="markup-leaders">Más líneas guía en una llamada</h3>
+<p class="where">Como Add Leader de Bluebeam</p>
+<ol>
+<li>Seleccione la llamada.</li>
+<li>Haga clic con el botón derecho donde deba apuntar otra línea guía y elija <b>Agregar línea
+guía</b>.</li>
+</ol>
+<p>Con clic derecho en su cuadro, la nueva línea guía apunta lejos del cuadro, al lado opuesto de
+la primera. Cada línea guía va al centro del lado más cercano del cuadro y lleva la punta de
+flecha y el Tamaño de punta de flecha de la primera; arrastre el pinzamiento de su extremo para que
+apunte a otro lugar. <b>Quitar línea guía</b> quita la línea guía agregada más cercana a donde hizo
+clic con el botón derecho (la primera se queda).</p>
+<p>Se dibujan en la propia llamada, así que otros visores de PDF las muestran; uno que vuelva a
+dibujar la llamada a partir de sus ajustes muestra solo la primera.</p>
+<h3 id="markup-fit">Los cuadros de texto y las llamadas se ajustan a su texto</h3>
+<p>El cuadro mantiene su ancho y es tan alto como su texto, que se ajusta dentro, al crearlo, al
+cambiar su texto o el tamaño de fuente y al arrastrar su lado para hacerlo más ancho o más angosto.
+Arrastre su borde superior o inferior (o una esquina) para darle una altura propia: entonces
+conserva ese cuadro.</p>
+<ul>
+<li><b>Ajustar cuadro al texto</b> (botón derecho) agranda o achica el cuadro alrededor de su
+texto: tan alto como su texto y tan angosto como su línea más larga (las líneas se cortan donde se
+cortaban), y hace que uno creado antes de esta versión, o con otro programa, siga a su texto desde
+entonces.</li>
+<li><b>Ajustar texto al cuadro</b> (botón derecho) hace lo contrario: el cuadro queda como está y
+el texto se hace tan grande como quepa en él (su tamaño de fuente, a la décima de punto).</li>
+</ul>
+<p>Es la casilla <b>Ajustar el cuadro a su texto</b> de Propiedades, parte del estilo de la
+herramienta (Establecer como predeterminado la guarda), activada al principio.</p>
+<h3 id="markup-edit">Editar el texto de un cuadro de texto o una llamada</h3>
+<p>Haga doble clic en él con Seleccionar, o clic con la herramienta Cuadro de texto o Llamada (que
+sigue elegida después de dibujar uno; arrastrarlo lo mueve): su texto se abre para cambiarlo, y un
+cuadro ajustado a su texto lo sigue.</p>
+<h3 id="markup-dot">Punto numerado</h3>
 <p class="shortcut">B</p>
-<p>Cada clic coloca un punto con el número siguiente (1, 2, 3...), para
-marcar puntos en orden, por ejemplo cotas en un plano (para contar elementos por grupo, con
-totales, use Conteo, más abajo). Mientras los coloca, Propiedades muestra los ajustes de la
-herramienta, así que un cambio allí se aplica a los puntos siguientes; para cambiar un punto,
-selecciónelo. En
-Propiedades elija <b>Relleno</b> o <b>Solo contorno</b>, el color, el tamaño y el grosor del
-borde, y lo que <b>Muestra</b>: nada, su número, un texto, o el número y un texto.
-<b>Posición</b> los coloca a la derecha, debajo, a la izquierda o encima del punto; con ambos, el
-texto va ahí y el número al otro lado. O marque <b>Número dentro del punto</b> (el punto crece
+<ol>
+<li>Elija <b>Punto n.º</b>.</li>
+<li>Haga clic en cada punto en orden: cada clic coloca un punto con el número siguiente (1, 2,
+3...).</li>
+</ol>
+<p>Sirve para marcar puntos en orden, por ejemplo cotas en un plano. Mientras los coloca,
+Propiedades muestra los ajustes de la herramienta, así que un cambio allí se aplica a los puntos
+siguientes; para cambiar un punto, selecciónelo.</p>
+<ul>
+<li>En Propiedades elija <b>Relleno</b> o <b>Solo contorno</b>, el color, el tamaño y el grosor del
+borde, y lo que <b>Muestra</b>: nada, su número, un texto, o el número y un texto.</li>
+<li><b>Posición</b> los coloca a la derecha, debajo, a la izquierda o encima del punto; con ambos,
+el texto va ahí y el número al otro lado. O marque <b>Número dentro del punto</b> (el punto crece
 para contenerlo; en un punto relleno el color del texto pasa a blanco si era negro, y se puede
-elegir cualquier color). Cada punto nuevo toma el número
-siguiente al más alto del documento, y también las copias (Duplicar, copiar y pegar) y los puntos de
-las páginas copiadas con Duplicar páginas, o con Copiar páginas y Pegar páginas después de las
-seleccionadas (las páginas cortadas con Cortar páginas y pegadas de nuevo conservan sus números); para
-cambiar el número de un punto, selecciónelo y fije <b>Número</b>. Si el punto muestra un texto, lo
-escribe después del clic (Cancelar no coloca nada); haga doble clic en un punto para cambiarlo. Un punto ya colocado que pase a mostrar un texto
-en Propiedades pide su texto si no tiene ninguno. En
-las páginas giradas el número y el texto quedan derechos.</p>
-<h3 id="markup-9">Nombre del autor</h3>
-<p>Editar &gt; Nombre del autor de las marcas. Se registra en sus marcas y
-se imprime en los sellos.</p>
-<h3 id="markup-10">Revisar ortografía</h3>
-<p class="where">menú Editar, activado al principio</p>
-<p>Mientras escribe un comentario, un cuadro de texto, un
-campo de formulario de varias líneas, o con Editar texto, las palabras mal escritas se subrayan con una línea
-ondulada roja (inglés estadounidense). Haga clic con el botón derecho en una para ver correcciones, o en <b>Agregar al
-diccionario</b> para que deje de marcarse (sus palabras se recuerdan). Si el clic cae justo
-al lado de la palabra, las correcciones son para la palabra donde está el cursor de texto. Las abreviaturas en mayúsculas
-(HVAC) y los nombres con mayúsculas en medio (KanzonasPDF) no se marcan. Haga clic de nuevo en Revisar ortografía
-para desactivarla.</p>
-
+elegir cualquier color).</li>
+<li>Cada punto nuevo toma el número siguiente al más alto del documento, y también las copias
+(Duplicar, copiar y pegar) y los puntos de las páginas copiadas con Duplicar páginas, o con Copiar
+páginas y Pegar páginas después de las seleccionadas (las páginas cortadas con Cortar páginas y
+pegadas de nuevo conservan sus números); para cambiar el número de un punto, selecciónelo y fije
+<b>Número</b>.</li>
+<li>Si el punto muestra un texto, lo escribe después del clic (Cancelar no coloca nada); haga doble
+clic en un punto para cambiarlo. Un punto ya colocado que pase a mostrar un texto en Propiedades
+pide su texto si no tiene ninguno.</li>
+<li>En las páginas giradas el número y el texto quedan derechos.</li>
+</ul>
+<p class="tip">Para contar elementos por grupo, con totales, use Conteo (vea
+<a href="#measure">Medir</a>).</p>
+<h3 id="markup-author">Nombre del autor</h3>
+<p class="where">Editar &gt; Nombre del autor de las marcas</p>
+<p>Se registra en sus marcas y se imprime en los sellos.</p>
+<h3 id="markup-spelling">Revisar ortografía</h3>
+<p class="where">Menú Editar, activado al principio</p>
+<p>Mientras escribe un comentario, un cuadro de texto, un campo de formulario de varias líneas, o
+con Editar texto, las palabras mal escritas se subrayan con una línea ondulada roja (inglés
+estadounidense). Haga clic con el botón derecho en una para ver correcciones, o en <b>Agregar al
+diccionario</b> para que deje de marcarse (sus palabras se recuerdan). Si el clic cae justo al lado
+de la palabra, las correcciones son para la palabra donde está el cursor de texto.</p>
+<p>Las abreviaturas en mayúsculas (HVAC) y los nombres con mayúsculas en medio (KanzonasPDF) no se
+marcan. Haga clic de nuevo en Revisar ortografía para desactivarla.</p>
 
 <h2 id="review">Revisar comentarios (menú Revisar)</h2>
 <h3 id="review-0">Agregar</h3>
