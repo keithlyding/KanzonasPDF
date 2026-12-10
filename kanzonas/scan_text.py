@@ -542,7 +542,7 @@ def analyze(page, line, old_text):
     letters0 = max(t[5] for t in same)
     best = min(same, key=lambda t: abs(np.log(max(1e-6, found["mass"]) / max(1e-6, t[4])))
                + 2.0 * (letters0 - t[5]))
-    sc, cand, cbox, scale, shape = best[0], best[1], best[2], best[3], shape0
+    cand, cbox, scale, shape = best[1], best[2], best[3], shape0
     if shape < SURE:
         if not all(_invisible(sp) for sp in spans):
             # visible text whose words aren't the letters under it (text added over the
