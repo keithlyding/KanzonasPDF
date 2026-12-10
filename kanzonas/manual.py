@@ -310,7 +310,7 @@ bar</p>
 <p>Ctrl+mouse wheel zooms too. <b>Fit width</b> is Ctrl+2, <b>Fit page</b> Ctrl+0, <b>Fit content</b> Ctrl+3 and <b>Actual size</b> Ctrl+1.</p>
 <p><b>View &gt; Fit content</b> (also in the zoom box's list) zooms to what is drawn on the page,
 leaving out its empty margins, and centers it: a small drawing on a big sheet fills the window.
-Shown markups count as drawn; a blank page gets Fit page.</p>
+Markups that are shown count as part of the drawing; a blank page uses Fit page.</p>
 <p>In the zoom box, type a percent from 10% to 6400%: 25.5 and 25,5 both work, and so does 1,000
 for 1000%. A zoom that isn't a whole percent shows one decimal.</p>
 <p>With the mouse wheel the page follows at once, a little blurred, and is drawn sharp as soon

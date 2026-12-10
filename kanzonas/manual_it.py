@@ -336,8 +336,8 @@ nella barra inferiore</p>
 <p>Anche Ctrl+rotellina del mouse esegue lo zoom. <b>Adatta alla larghezza</b> è Ctrl+2, <b>Adatta alla pagina</b> Ctrl+0, <b>Adatta al contenuto</b> Ctrl+3 e <b>Dimensioni reali</b> Ctrl+1.</p>
 <p><b>Visualizza &gt; Adatta al contenuto</b> (anche nell'elenco della casella dello zoom) adatta lo
 zoom a ciò che è disegnato nella pagina, senza i margini vuoti, e lo centra: un piccolo disegno
-su una tavola grande riempie la finestra. Le annotazioni visibili contano come disegno; una
-pagina vuota riceve Adatta alla pagina.</p>
+su una tavola grande riempie la finestra. Le annotazioni visibili contano come parte del disegno;
+una pagina vuota usa Adatta alla pagina.</p>
 <p>Nella casella dello zoom, digita una percentuale dal 10% al 6400%: 25.5 e 25,5 funzionano
 entrambi, e anche 1,000 vale 1000%. Uno zoom non intero viene mostrato con un decimale.</p>
 <p>Con la rotellina del mouse la pagina segue subito, un po' sfocata, e torna nitida appena la

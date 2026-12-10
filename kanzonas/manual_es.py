@@ -335,8 +335,8 @@ de la barra inferior</p>
 <p>Ctrl+rueda del mouse también acerca y aleja. <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0, <b>Ajustar al contenido</b> Ctrl+3 y <b>Tamaño real</b> Ctrl+1.</p>
 <p><b>Ver &gt; Ajustar al contenido</b> (también en la lista del cuadro de zoom) ajusta el zoom a lo
 que está dibujado en la página, sin sus márgenes vacíos, y lo centra: un dibujo pequeño en un
-plano grande llena la ventana. Las marcas visibles cuentan como dibujo; una página en blanco
-queda con Ajustar página.</p>
+plano grande llena la ventana. Las marcas visibles cuentan como parte del dibujo; una página en
+blanco usa Ajustar página.</p>
 <p>En el cuadro de zoom, escriba un porcentaje del 10% al 6400%: 25.5 y 25,5 funcionan igual, y
 1,000 es 1000%. Un zoom que no es un porcentaje entero se muestra con un decimal.</p>
 <p>Con la rueda del mouse la página sigue al instante, algo borrosa, y se dibuja nítida en cuanto
