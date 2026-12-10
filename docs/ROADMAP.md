@@ -235,19 +235,12 @@ a decision changes or a piece of work lands. Details of each version are in
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
-  docs/REQUESTS.md; not scheduled):
-  - **Laser pointer with a trail** in presentation mode, as PowerPoint's; and a pen whose
-    strokes disappear after a few seconds (configurable), for teaching (asked with it).
-  - **A custom ribbon tab** ("My tools") the user fills with commands from a list (the owner:
-    "Maybe a custom one").
+  docs/REQUESTS.md; not scheduled). On 10 Dec 2026 the owner moved five back to
+  docs/REQUESTS.md, as failing the scope test in AGENTS.md: the laser trail and disappearing
+  pen, a custom ribbon tab, reading modes, icons from symbol fonts and auto-numbered captions.
   - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
     it closes again on a click on the page or Escape.
   - **Zoom to content**: a zoom leaving out the empty margins.
-  - **Reading modes**: Sepia, a green "eye comfort" mode and a dark gray one, beside Night mode.
-  - **Insert icons from symbol fonts** (Material Symbols, SF Symbols).
-  - **Auto-numbered captions under pictures** (the owner: "Auto numbered captions under pics
-    would be better than just numbered captions"): Figure 1, 2... renumbered when pictures are
-    added, deleted or moved, as in Word.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
     the page size"): a Custom size and a Slide 16:9 preset in New PDF and Insert blank page,
     and **resizing pages that already exist** (the owner: "Resize should be able to change

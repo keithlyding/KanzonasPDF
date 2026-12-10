@@ -61,6 +61,23 @@ change. (The app icon is still drawn by `tools_make_assets.py` here.)
 The order of work and the owner's decisions are in docs/ROADMAP.md: read it before starting a
 feature, and update it when a decision changes or a piece of work lands.
 
+## Scope: what the app is for (the owner, 10 Dec 2026)
+KanzonasPDF is a fast, light PDF reader and editor: reading, marking up, editing and producing
+PDFs, with tools for engineering drawings (CAD mode, measuring, takeoff). It is not a
+presentation program, a word processor or a drawing program, and it must not grow clunky or
+heavy to download. Every new feature request goes through three questions before it is
+planned, the owner's own requests included:
+1. Is it about reading, marking up, editing or producing PDFs, or working with engineering
+   drawings?
+2. Would a typical user notice it's missing?
+3. Can it fit without a new ribbon button or tab and without a new library?
+
+Two "no" answers: it goes to docs/REQUESTS.md (kept, in case more people ask for it), not to
+docs/ROADMAP.md. Say so plainly and push back, also when the owner asks for it: the owner can
+override, and wants the pushback when doing so. The download
+size comes from the libraries bundled, not from the app's own code: never add a heavy library
+for a niche feature. Taking out a feature people already use is the owner's decision only.
+
 ## Every user-facing change must update, in the same commit:
 1. **The user manual** `kanzonas/manual.py` (Help > User manual, F1). Describe new or changed
    tools, menu commands, shortcuts and behavior, and correct anything the change made untrue
