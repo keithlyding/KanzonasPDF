@@ -149,7 +149,7 @@ class ZoomBox(unittest.TestCase):
 
 class ManualFind(unittest.TestCase):
     def test_a_word_not_in_the_manual(self):
-        from kanzonas.manual import ManualDialog
+        from kanzonas.help_window import ManualDialog
         dlg = ManualDialog()
         self.addCleanup(dlg.deleteLater)
         dlg.show()

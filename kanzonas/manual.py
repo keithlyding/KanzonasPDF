@@ -1,17 +1,14 @@
 """Built-in user manual (Help > User manual, F1).
 
 The manual is kept here as HTML so it is always packaged with the app (no data files).
-Each <h2 id="..."> becomes an entry in the contents list. The Spanish translation is
-manual_es.MANUAL (same chapters and ids); manual_html() gives the one for the interface's
-language.
+Each <h2 id="..."> is a chapter and each <h3 id="..."> a topic in it; help_window.py shows
+them (one chapter at a time, numbered) and says what else a chapter may hold. The Spanish and
+Italian translations are manual_es.MANUAL and manual_it.MANUAL (the same chapters, topics and
+ids); manual_html() gives the one for the interface's language.
 """
 
 import re
 import sys
-
-from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QTextBrowser,
-                               QLineEdit, QPushButton, QSplitter, QLabel)
 
 from .i18n import language, tr
 
@@ -67,16 +64,17 @@ calibration. Flatten leaves redaction marks that aren't applied yet as marks. Ex
 cell text, including text starting with an equals sign. OCR disables ONNX Runtime
 telemetry before creating recognition sessions.</p>
 <h2 id="start">Getting started</h2>
-<ul>
-<li><b>Open a PDF:</b> File &gt; Open (Ctrl+O), drag a file onto the window, or pick one from
+<h3 id="start-0">Open a PDF</h3>
+<p>File &gt; Open (Ctrl+O), drag a file onto the window, or pick one from
 File &gt; Open recent. Each file opens in its own tab, at the page and zoom you left it (the tab
 in front has a blue line along its top; the others' names are a little dimmer). The arrow at the
 right end of the tabs lists every open document: pick one to show it, however many are open. When
 KanzonasPDF is already open, a PDF opened from Explorer, an e-mail or a browser opens as a new tab
 in it, and the window comes to the front (restored if it was minimized). Opening a file that's
 already open switches to its tab; if the file has changed on disk since it was opened, the tab
-shows it as it is now (asking first if the tab has unsaved changes).</li>
-<li><b>Start a new PDF:</b> File &gt; <b>New PDF...</b> (Ctrl+N, or Pages tab &gt; New PDF)
+shows it as it is now (asking first if the tab has unsaved changes).</p>
+<h3 id="start-1">Start a new PDF</h3>
+<p>File &gt; <b>New PDF...</b> (Ctrl+N, or Pages tab &gt; New PDF)
 asks for the page size (Letter, Legal, Tabloid, ANSI C to E, ARCH A to E, A4 to A0) and
 portrait or landscape, then opens a tab named Untitled 1 with one blank page. Add pages with
 Insert blank page after current or Insert pages from file (PDFs and pictures), draw, type or
@@ -87,8 +85,9 @@ Preferences &gt; Pages and display &gt; New PDF page size. With no document open
 page starts a new PDF the same way, and Insert pages from file makes a new, unsaved PDF from
 the files you choose. When the files include pictures, Insert pages from file offers <b>Make the
 pictures searchable (recognize text, OCR)</b>, as Create PDF from images does (the same choice,
-remembered): the pages made from pictures get their text recognized once they're in.</li>
-<li><b>Save:</b> Ctrl+S (grayed out while there's nothing to save: no changes since the last save). <b>Save as:</b> Ctrl+Shift+S. (For an archival copy, see Save as PDF/A
+remembered): the pages made from pictures get their text recognized once they're in.</p>
+<h3 id="start-2">Save</h3>
+<p>Ctrl+S (grayed out while there's nothing to save: no changes since the last save). <b>Save as:</b> Ctrl+Shift+S. (For an archival copy, see Save as PDF/A
 in Document tools.) A file that's open in a tab is never written over: Save As, Save as PDF/A,
 Extract pages, Combine files, the copies saved by Compress, Timestamp and digital signing, and
 a saved attachment say the file is open and write nothing. Close its tab first, or save under
@@ -99,8 +98,9 @@ and all 100 steps fit even on very large PDFs; the history still stays within a 
 (256 MB per document, 512 MB for all open documents together; the oldest steps go first).
 When Undo turns gray before you're back to where you started, the steps before it are past the
 100 kept (or the memory budget) and can't be undone; the file as it was opened is still on disk
-until you save over it.</li>
-<li><b>Panels:</b> Pages (F4), Bookmarks (F9), Layers, Objects and Sets start on the left,
+until you save over it.</p>
+<h3 id="start-3">Panels</h3>
+<p>Pages (F4), Bookmarks (F9), Layers, Objects and Sets start on the left,
 Properties (F6) and the Tool chest (F8) on the right, the Markups list (F7) at the bottom; the
 Split view is F10. View &gt; <b>Layers panel</b>, <b>Objects panel</b> and <b>Sets panel</b>
 open and close the other three (View &gt; Keyboard shortcuts can give them keys).
@@ -114,8 +114,10 @@ right-click its title &gt; <b>Move to the left side</b> / <b>Move to the right s
 of that menu lists the panels and toolbars to show or hide. The panels you had open when you
 closed KanzonasPDF (their sides, sizes, and which is in front where panels are tabs) come back the
 next time it starts; a window a tab is pulled out into starts with the panels of the window it
-came from. The Split view always starts closed.</li>
-<li><b>A document in its own window</b> (for a second monitor): drag its tab up or down out
+came from. The Split view always starts closed.</p>
+<h3 id="start-4">A document in its own window</h3>
+<p class="where">for a second monitor</p>
+<p>Drag its tab up or down out
 of the tab bar and let go, or right-click the tab &gt; <b>Move to new window</b>, or View &gt;
 <b>Move tab to new window</b> (Ctrl+Shift+N). The document isn't reopened: unsaved changes
 and undo history come along. Drop a tab on another KanzonasPDF window's tabs (or right-click
@@ -125,14 +127,16 @@ window; closing the main window (the first one) closes all of them, and reopenin
 files at start-up brings back the documents from every window, in the main window. Closing a
 pulled-out window with several documents asks only about that window's documents. View options
 (grid, snapping, comment boxes, highlight form fields, show markups, check spelling, theme, mouse
-mode) are the same in every window: change one and every window's menu follows.</li>
-<li><b>Closing KanzonasPDF:</b> with one document open, you're asked to save it if it has
+mode) are the same in every window: change one and every window's menu follows.</p>
+<h3 id="start-5">Closing KanzonasPDF</h3>
+<p>With one document open, you're asked to save it if it has
 unsaved changes. With several documents open you get one question: it lists the ones with
 unsaved changes and offers <b>Save all</b>, <b>Don't save</b> or <b>Cancel</b> (Cancel keeps
 everything open); when none has unsaved changes it asks "Close them all and exit?" (turn that
 off in Preferences &gt; Start-up &gt; <b>Ask before closing KanzonasPDF with several documents
-open</b>). Closing a tab asks only about that document.</li>
-<li><b>Ribbon:</b> commands are grouped on tabs: Home, Markup, Measure, Arrange, Review,
+open</b>). Closing a tab asks only about that document.</p>
+<h3 id="start-6">Ribbon</h3>
+<p>Commands are grouped on tabs: Home, Markup, Measure, Arrange, Review,
 Protect, Forms, Pages, Print and View. The <b>Markup</b> tab has only markups: comments, notes, text
 boxes, callouts, stamps, legends, shapes and attached-file icons. Markups stay editable in any PDF
 viewer (Adobe Reader, browsers) until you flatten them. Everything else you add (pictures,
@@ -164,37 +168,46 @@ hides or shows the File, Edit, View... menu bar; when it's hidden, the &#9776; b
 of the ribbon tabs has every menu, and all keyboard shortcuts still work. <b>Collapse ribbon</b>
 (Ctrl+F1, or double-click a tab) shows only the tab names; click a tab to open it again. Untick
 View &gt; <b>Ribbon (instead of toolbars)</b> for the classic compact toolbars (zoom, page number
-and Find then go back to the top toolbar). The menus always have every command. The <b>Tools</b> menu lists every tool: Select, Hand, Edit text and Edit objects first, the others in submenus by kind: Markup, Shapes, Measure, Sign, Form fields, Page tools and Drawing.</li>
-<li><b>Panel strip:</b> the icons on the left edge open the Pages, Bookmarks, Layers, Objects,
+and Find then go back to the top toolbar). The menus always have every command. The <b>Tools</b> menu lists every tool: Select, Hand, Edit text and Edit objects first, the others in submenus by kind: Markup, Shapes, Measure, Sign, Form fields, Page tools and Drawing.</p>
+<h3 id="start-7">Panel strip</h3>
+<p>The icons on the left edge open the Pages, Bookmarks, Layers, Objects,
 Sets, Properties, Tool chest and Markups list panels, as many at once as you like; a lit icon is
 a panel showing. Click a lit icon again to close its panel and get more room for the page (a
 panel that is a tab behind another comes to the front first). The Attachments icon is there
 too. View &gt; <b>Show panel strip (left edge)</b> hides the strip; the View menu and each
-panel's close button still open and close the panels.</li>
-<li><b>Command palette</b> (Ctrl+Shift+P; Help menu, View tab): type a few letters of what you
+panel's close button still open and close the panels.</p>
+<h3 id="start-8">Command palette</h3>
+<p class="where">Ctrl+Shift+P; Help menu, View tab</p>
+<p>Type a few letters of what you
 want to do and pick the command from the list; Enter runs it. Every menu command and tool is
 there with its menu and shortcut, so nothing has to be hunted for on the ribbon. The letters
 only have to appear in order ("sv as" finds Save As, "rot l" finds Rotate page left), and the
-commands you ran from the palette lately come first.</li>
-<li><b>Night mode (white lines on black)</b> (F12; View menu, View tab, Preferences &gt; Pages
-and display): draws the pages like a CAD screen. Lightness is inverted and colors are kept, so
+commands you ran from the palette lately come first.</p>
+<h3 id="start-9">Night mode (white lines on black)</h3>
+<p class="where">F12; View menu, View tab, Preferences &gt; Pages
+and display</p>
+<p>Draws the pages like a CAD screen. Lightness is inverted and colors are kept, so
 black lines and text turn white on a black sheet while a red line stays red and a yellow
 highlight stays yellow. Pictures and scans are inverted too, like a negative. Only the screen
 changes: printing, export, Capture area and the saved file are the same as always. Your choice
-is remembered.</li>
-<li><b>Enhance thin lines</b> (View menu, Preferences &gt; Pages and display; on by default):
-every line is drawn at least one screen pixel wide, like Acrobat's option of the same name. CAD
+is remembered.</p>
+<h3 id="start-10">Enhance thin lines</h3>
+<p class="where">View menu, Preferences &gt; Pages and display; on by default</p>
+<p>Every line is drawn at least one screen pixel wide, like Acrobat's option of the same name. CAD
 drawings use very thin lines (a tenth of a point or less); at their true width they cover only
 part of a screen pixel when zoomed out and come out pale gray. With this on they stay dark and
 legible at any zoom. Only the screen changes: printing, export, OCR, Compare and the saved
-file use the true line widths. Your choice is remembered.</li>
-<li><b>Show line weights</b> (View menu, the arrow of the View tab's Display group, Preferences &gt; Pages and display;
-on by default): lines are drawn at the widths the drawing gives them. Turn it off to draw every
+file use the true line widths. Your choice is remembered.</p>
+<h3 id="start-11">Show line weights</h3>
+<p class="where">View menu, the arrow of the View tab's Display group, Preferences &gt; Pages and display;
+on by default</p>
+<p>Lines are drawn at the widths the drawing gives them. Turn it off to draw every
 line of the page's drawing thin, one screen pixel wide, as CAD programs do with line weights
 hidden: a heavy outline and a thin dimension line look alike, and close lines stay apart when
 zoomed out. Markups keep their own widths. Only the screen changes: printing, export, OCR,
-Compare and the saved file use the true line widths. Your choice is remembered.</li>
-<li><b>Markups outside the page:</b> put markups, pictures and captured sheets anywhere in the
+Compare and the saved file use the true line widths. Your choice is remembered.</p>
+<h3 id="start-12">Markups outside the page</h3>
+<p>Put markups, pictures and captured sheets anywhere in the
 gray around a page: beside a drawing, or other sheets pasted next to it to put a plan spread
 over several sheets back together (Capture area, Shift+P, keeps them sharp). The gray works as
 it always has; a page with markups beside it gets just the room they need, on those sides
@@ -212,13 +225,14 @@ pages closes up). Sanitize document and Remove hidden information (when applying
 remove the markups wholly outside a page. The first time in a document that something you
 draw, paste or move reaches outside the page, KanzonasPDF asks how such markups print: <b>Don't
 print them</b>, <b>Same sheet</b> or <b>Extra sheet</b>; your answer is where the Print window
-starts (you can still change it there). Tick <b>Don't ask again</b> to stop the question.</li>
-<li><b>Theme:</b> View &gt; Theme (Match Windows, or Match system on Linux and macOS; Light, Dark). Menus, right-click menus included, follow the theme; the gray around the pages stays gray. View &gt; Show text labels on
+starts (you can still change it there). Tick <b>Don't ask again</b> to stop the question.</p>
+<h3 id="start-13">Theme</h3>
+<p>View &gt; Theme (Match Windows, or Match system on Linux and macOS; Light, Dark). Menus, right-click menus included, follow the theme; the gray around the pages stays gray. View &gt; Show text labels on
 toolbars adds names under the icons. Hover over any toolbar or ribbon button or box for a
 tooltip saying what it does and its keyboard shortcut (the one you set in Keyboard shortcuts);
 a button that holds several tools (Shapes, Measure) names the tool it shows and its key. On the
-CAD tab the tip gives the letters to type on the command line (Move: type M and press Enter).</li>
-</ul>
+CAD tab the tip gives the letters to type on the command line (Move: type M and press Enter).</p>
+
 
 <h2 id="free">Free of charge</h2>
 <p>Official KanzonasPDF releases stay free of charge for personal and commercial use: no subscriptions, trial expiration, paid feature tiers, required account or required paid cloud service. Optional donations never unlock features. The source code is available under the GNU AGPL-3.0.</p>
@@ -229,9 +243,12 @@ CAD tab the tip gives the letters to type on the command line (Move: type M and 
 installs for your Windows account (choose "all users" on the first page if you're an admin and
 want that). It adds a Start-menu shortcut, optionally a desktop shortcut, and offers
 KanzonasPDF as an app for opening PDFs.</li>
-<li><b>Make it your default PDF app:</b> Windows doesn't let installers do this silently. Right-click
-any PDF &gt; Open with &gt; Choose another app &gt; KanzonasPDF, and tick "Always use this app".</li>
-<li><b>Thumbnails in File Explorer:</b> once KanzonasPDF is your default PDF app, Explorer's
+</ul>
+<h3 id="install-1">Make it your default PDF app</h3>
+<p>Windows doesn't let installers do this silently. Right-click
+any PDF &gt; Open with &gt; Choose another app &gt; KanzonasPDF, and tick "Always use this app".</p>
+<h3 id="install-2">Thumbnails in File Explorer</h3>
+<p>Once KanzonasPDF is your default PDF app, Explorer's
 folders show each PDF's first page instead of the KanzonasPDF icon (in the Medium icons view or
 larger). They're drawn with the same PDF engine as KanzonasPDF, by Windows outside Explorer
 itself. A PDF with a password shows the icon. Previews (Explorer's Preview pane, Alt+P, and
@@ -240,9 +257,12 @@ installed for the whole computer, so KanzonasPDF doesn't put in one of its own (
 Outlook said "no previewer installed" for PDFs). If a folder still shows icons, Windows is showing the
 pictures it kept from before: they're redrawn as files change, or at once after clearing
 "Thumbnails" in Disk Cleanup. The portable versions don't add them (they change nothing in
-Windows).</li>
+Windows).</p>
+<ul>
 <li>Opening another PDF while KanzonasPDF is running opens it as a new tab in the same window.</li>
-<li><b>Update:</b> use <b>Update now</b> in the update notice or in Help &gt; Check for
+</ul>
+<h3 id="install-4">Update</h3>
+<p>Use <b>Update now</b> in the update notice or in Help &gt; Check for
 updates. KanzonasPDF downloads the new setup only from GitHub and only runs it when the file's
 sha256 matches the digest published with that release; it asks to save open documents, closes,
 installs the new version over this one (for you, or for all users with Windows' administrator
@@ -253,8 +273,10 @@ your settings, signatures, stamps and tool chest. Windows keeps the thumbnail pa
 (Windows starts it again when it's next needed); run by hand, the setup lists it under
 "Preparing to Install", with <b>Automatically close the applications</b> chosen. If an update
 doesn't finish, KanzonasPDF says so the next time it starts, with the setup's log, and offers to
-run that setup with its windows, which show what's in the way. <b>Uninstall:</b> Windows Settings &gt; Apps, or the uninstaller in the install folder.</li>
-<li><b>Portable version</b> (<b>KanzonasPDF-portable.zip</b>): no installation. Unzip the KanzonasPDF folder
+run that setup with its windows, which show what's in the way. <b>Uninstall:</b> Windows Settings &gt; Apps, or the uninstaller in the install folder.</p>
+<h3 id="install-5">Portable version</h3>
+<p class="where"><b>KanzonasPDF-portable.zip</b></p>
+<p>No installation. Unzip the KanzonasPDF folder
 anywhere (a USB stick, a network drive, your Documents) and run KanzonasPDF.exe. Because of the
 portable.txt file inside, your settings, signatures, stamp images and certificate are kept in a
 <b>data</b> folder next to the program instead of the computer's registry and user folders, so
@@ -268,14 +290,16 @@ documents, closes, replaces its program files in the same folder and starts agai
 KanzonasPDF and unzip the new download over the same folder, replacing the files. Your data folder is kept, and if you made KanzonasPDF.exe your default PDF
 app (Windows Settings &gt; Apps &gt; Default apps), it stays the default. Tip: if Windows'
 Extract All suggests a new folder name, change it to the folder you already use.
-(Opening an attached file still uses Windows' temporary folder.)</li>
-<li><b>PortableApps.com version</b> (KanzonasPDF Portable, for the PortableApps.com Platform):
-your settings and files are kept in the package's <b>Data</b> folder, and the PortableApps.com
+(Opening an attached file still uses Windows' temporary folder.)</p>
+<h3 id="install-6">PortableApps.com version</h3>
+<p class="where">KanzonasPDF Portable, for the PortableApps.com Platform</p>
+<p>Your settings and files are kept in the package's <b>Data</b> folder, and the PortableApps.com
 Platform updates it, so KanzonasPDF doesn't check for updates or offer Update now unless you
 turn Help &gt; Check for updates automatically back on. Both portable versions follow your USB
 stick to a new drive letter: if Open recent lists E:\\Docs\\plan.pdf and the stick is now F:, it
-opens F:\\Docs\\plan.pdf.</li>
-<li><b>Help &gt; Check for updates:</b> asks GitHub whether a newer KanzonasPDF has been released.
+opens F:\\Docs\\plan.pdf.</p>
+<h3 id="install-7">Help &gt; Check for updates</h3>
+<p>Asks GitHub whether a newer KanzonasPDF has been released.
 A box tells you the answer. If there's a newer version, it lists <b>what's new since your
 version</b>: the short notes of every version newer than yours, newest first (in Spanish or
 Italian when KanzonasPDF is in that language and the notes have it, else in English); <b>Download</b> opens the release page in your browser and
@@ -287,50 +311,68 @@ With Help &gt; <b>Check for updates automatically</b> ticked (the default) the a
 quietly once a day: a few seconds after it starts, and again every day while it stays open.
 When there's nothing newer, the status bar says so for a few seconds ("Checked for updates:
 You have the latest version"). Untick it to never contact GitHub. If your network blocks
-GitHub, the automatic check simply finds nothing.</li>
-<li><b>Help &gt; Report a problem or suggest an idea...</b> opens KanzonasPDF's page on GitHub in
+GitHub, the automatic check simply finds nothing.</p>
+<h3 id="install-8">Help &gt; Report a problem or suggest an idea...</h3>
+<p>Opens KanzonasPDF's page on GitHub in
 your browser, with forms for a bug report or an idea (a free GitHub account is needed to send
 one). Describe what you did and what happened; please don't attach confidential PDFs. Security
-problems (redaction, passwords, signatures) have their own private form there.</li>
+problems (redaction, passwords, signatures) have their own private form there.</p>
+<ul>
 <li>The <b>KanzonasPDF-windows.zip</b> download is the same program without the portable.txt file: it runs
 from any folder but stores settings on the computer like the installed version.</li>
 </ul>
 
 <h2 id="linux">KanzonasPDF on Linux</h2>
-<ul>
-<li><b>Install:</b> download <b>KanzonasPDF-x86_64.AppImage</b> from the Releases page, make it executable (right-click &gt; Properties &gt; Permissions &gt; Allow executing file as program, or <code>chmod +x KanzonasPDF-x86_64.AppImage</code>) and double-click it. No installation or administrator rights are needed. If it doesn't start and mentions FUSE or libfuse.so.2, install FUSE 2 (Ubuntu 22.04 and Debian 12: <code>sudo apt install libfuse2</code>; Ubuntu 24.04 and later: <code>sudo apt install libfuse2t64</code>; Fedora: <code>sudo dnf install fuse-libs</code>) or start it with <code>--appimage-extract-and-run</code>.</li>
-<li><b>Applications menu and default PDF app:</b> File &gt; Preferences &gt; General &gt; <b>Add KanzonasPDF to the applications menu and open PDFs with it</b> adds a menu entry and icon for your user only (in ~/.local/share) and makes KanzonasPDF the app that opens PDF files. Untick it to take them away again; the app that opened PDFs before is the default again. If you had made a menu entry named kanzonaspdf.desktop yourself, it is put aside while KanzonasPDF's own is there and comes back when you untick the option. Some desktops show the new entry only after you sign out and in. If you move the AppImage, start it once from its new place and the menu entry follows it.</li>
-<li><b>Update:</b> <b>Update now</b> (in the update notice or Help &gt; Check for updates) downloads the new AppImage only from GitHub, checks that its sha256 matches the digest published with the release, puts it in place of the old file (same name and place, so the menu entry and default app keep working), asks to save open documents, closes and starts the new version. If you keep a document open, the new version starts the next time you open KanzonasPDF. If the AppImage is in a folder you can't change, the release page opens instead: download the new file and replace the old one yourself. If you start the AppImage with --appimage-extract-and-run, the new version is started the same way. Run from the source code, KanzonasPDF only tells you about new versions.</li>
-<li><b>Your files:</b> settings are kept in ~/.config/KanzonasPDF/KanzonasPDF.conf; signatures, stamp pictures, your certificate and backups in ~/.local/share/KanzonasPDF/KanzonasPDF (Preferences &gt; General shows both). Signing out or shutting down (or Ctrl+C or closing the terminal KanzonasPDF was started from) with unsaved changes keeps backup copies, which are offered at the next start, as on Windows.</li>
-<li><b>Fonts:</b> Edit text uses the fonts installed for fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): TrueType and OpenType fonts are embedded (also TrueType collections, .ttc, such as most Chinese, Japanese and Korean fonts: the first font in the file); a Type 1 font isn't, and Helvetica is used instead. Sans Serif, Serif and Monospace use the font your system shows for them.</li>
-<li><b>Differences from Windows:</b> View &gt; Theme's first choice is <b>Match system</b> (the desktop's light or dark setting); digital signing uses your personal certificate or a .pfx/.p12 file (there's no Windows certificate store); printing needs a printer set up in the system (CUPS); the Open and Save windows are the desktop's own or Qt's.</li>
-<li><b>Remove:</b> untick the Preferences option above, then delete the AppImage. To remove your settings and files too, delete ~/.config/KanzonasPDF and ~/.local/share/KanzonasPDF.</li>
-</ul>
+<h3 id="linux-0">Install</h3>
+<p>Download <b>KanzonasPDF-x86_64.AppImage</b> from the Releases page, make it executable (right-click &gt; Properties &gt; Permissions &gt; Allow executing file as program, or <code>chmod +x KanzonasPDF-x86_64.AppImage</code>) and double-click it. No installation or administrator rights are needed. If it doesn't start and mentions FUSE or libfuse.so.2, install FUSE 2 (Ubuntu 22.04 and Debian 12: <code>sudo apt install libfuse2</code>; Ubuntu 24.04 and later: <code>sudo apt install libfuse2t64</code>; Fedora: <code>sudo dnf install fuse-libs</code>) or start it with <code>--appimage-extract-and-run</code>.</p>
+<h3 id="linux-1">Applications menu and default PDF app</h3>
+<p>File &gt; Preferences &gt; General &gt; <b>Add KanzonasPDF to the applications menu and open PDFs with it</b> adds a menu entry and icon for your user only (in ~/.local/share) and makes KanzonasPDF the app that opens PDF files. Untick it to take them away again; the app that opened PDFs before is the default again. If you had made a menu entry named kanzonaspdf.desktop yourself, it is put aside while KanzonasPDF's own is there and comes back when you untick the option. Some desktops show the new entry only after you sign out and in. If you move the AppImage, start it once from its new place and the menu entry follows it.</p>
+<h3 id="linux-2">Update</h3>
+<p><b>Update now</b> (in the update notice or Help &gt; Check for updates) downloads the new AppImage only from GitHub, checks that its sha256 matches the digest published with the release, puts it in place of the old file (same name and place, so the menu entry and default app keep working), asks to save open documents, closes and starts the new version. If you keep a document open, the new version starts the next time you open KanzonasPDF. If the AppImage is in a folder you can't change, the release page opens instead: download the new file and replace the old one yourself. If you start the AppImage with --appimage-extract-and-run, the new version is started the same way. Run from the source code, KanzonasPDF only tells you about new versions.</p>
+<h3 id="linux-3">Your files</h3>
+<p>Settings are kept in ~/.config/KanzonasPDF/KanzonasPDF.conf; signatures, stamp pictures, your certificate and backups in ~/.local/share/KanzonasPDF/KanzonasPDF (Preferences &gt; General shows both). Signing out or shutting down (or Ctrl+C or closing the terminal KanzonasPDF was started from) with unsaved changes keeps backup copies, which are offered at the next start, as on Windows.</p>
+<h3 id="linux-4">Fonts</h3>
+<p>Edit text uses the fonts installed for fontconfig (/usr/share/fonts, ~/.local/share/fonts, ~/.fonts...): TrueType and OpenType fonts are embedded (also TrueType collections, .ttc, such as most Chinese, Japanese and Korean fonts: the first font in the file); a Type 1 font isn't, and Helvetica is used instead. Sans Serif, Serif and Monospace use the font your system shows for them.</p>
+<h3 id="linux-5">Differences from Windows</h3>
+<p>View &gt; Theme's first choice is <b>Match system</b> (the desktop's light or dark setting); digital signing uses your personal certificate or a .pfx/.p12 file (there's no Windows certificate store); printing needs a printer set up in the system (CUPS); the Open and Save windows are the desktop's own or Qt's.</p>
+<h3 id="linux-6">Remove</h3>
+<p>Untick the Preferences option above, then delete the AppImage. To remove your settings and files too, delete ~/.config/KanzonasPDF and ~/.local/share/KanzonasPDF.</p>
+
 
 <h2 id="macos">KanzonasPDF on macOS</h2>
-<ul>
-<li><b>Install:</b> from the Releases page, download <b>KanzonasPDF-macos-arm64.dmg</b>. It is for Macs with Apple silicon (M1 or newer: Apple menu &gt; About This Mac says Chip Apple M...) and macOS 14.4 (Sonoma) or later. There's no version for Macs with an Intel processor yet; one may come later if people ask for it. Open the disk image, drag KanzonasPDF onto the Applications folder beside it, then eject the disk image (start KanzonasPDF from Applications, not from the disk image).</li>
-<li><b>The first time you open it (Open Anyway):</b> KanzonasPDF isn't signed and notarized by Apple yet, so macOS stops it the first time and says Apple could not verify it is free of malware. Click <b>Done</b> (not Move to Trash). Then open System Settings &gt; <b>Privacy &amp; Security</b>, scroll down to Security, where it says KanzonasPDF was blocked, click <b>Open Anyway</b>, confirm with your password or Touch ID, and click <b>Open Anyway</b> once more. After that it opens like any other app. macOS asks again after you install a new version. Only do this with a disk image from this project's Releases page; you can check it first in Terminal with <code>shasum -a 256 KanzonasPDF-macos-arm64.dmg</code>: the result must match the file's line in SHA256SUMS.txt on the release.</li>
-<li><b>Opening PDFs:</b> double-click a PDF, use Open With in Finder, drag PDFs onto KanzonasPDF in the Dock, or use File &gt; Open. A PDF opened while KanzonasPDF runs opens as a new tab in the same window. To open every PDF with it: select a PDF in Finder, choose File &gt; Get Info, pick KanzonasPDF under Open with and click <b>Change All...</b>.</li>
-<li><b>Keys:</b> where this manual says Ctrl, press Command (&#8984;), and where it says Alt, press Option (&#8997;): Ctrl+S is Command-S, Ctrl+click is Command-click, Alt+click is Option-click, Ctrl+wheel is Command with the mouse wheel. The menus, the tool tips and the Keyboard shortcuts table of this manual show the Mac's keys. About, Preferences (Command-K) and <b>Quit</b> (Command-Q, which closes every window, asking about unsaved changes) are in the KanzonasPDF menu, left of File. Replace text is Command-Option-F (Command-H hides the app on a Mac). For the function keys (F1 this manual, F11 CAD mode, F12 night mode...) hold fn on most Mac keyboards; if macOS uses a key for itself, change it in View &gt; Keyboard shortcuts or in System Settings &gt; Keyboard. The Delete key (&#9003;) deletes what's selected.</li>
-<li><b>Update:</b> KanzonasPDF tells you when there's a new version (Help &gt; Check for updates); on a Mac it doesn't replace itself. <b>Download</b> opens the release page: download the new disk image, drag KanzonasPDF onto Applications and choose Replace. Your settings are kept. If macOS stops the new version, allow it again with Open Anyway (above). Now and then a release has no Mac download (GitHub had no Mac free to build it on); KanzonasPDF on a Mac tells you only about releases that have one, so it waits for the next.</li>
-<li><b>Your files:</b> settings are kept in ~/Library/Preferences/com.kanzonaspdf.KanzonasPDF.plist; signatures, stamp pictures, your certificate and backups in ~/Library/Application Support/KanzonasPDF/KanzonasPDF (Preferences &gt; General shows both).</li>
-<li><b>Fonts:</b> Edit text uses the fonts in /System/Library/Fonts, /Library/Fonts and your own ~/Library/Fonts: TrueType and OpenType fonts and TrueType collections (.ttc: the first font in the file) are embedded; other kinds (.dfont, Type 1) aren't, and Helvetica is used instead.</li>
-<li><b>Differences from Windows:</b> View &gt; Theme's first choice is <b>Match system</b> (the Mac's Light or Dark appearance); digital signing uses your personal certificate or a .pfx/.p12 file (there's no Windows certificate store, and the macOS keychain isn't used); the menu bar is always at the top of the screen, so View &gt; Show menu bar isn't offered; there's no portable version.</li>
-<li><b>Remove:</b> drag KanzonasPDF from Applications to the Trash. To remove your settings and files too, delete the two places above.</li>
-</ul>
+<h3 id="macos-0">Install</h3>
+<p>From the Releases page, download <b>KanzonasPDF-macos-arm64.dmg</b>. It is for Macs with Apple silicon (M1 or newer: Apple menu &gt; About This Mac says Chip Apple M...) and macOS 14.4 (Sonoma) or later. There's no version for Macs with an Intel processor yet; one may come later if people ask for it. Open the disk image, drag KanzonasPDF onto the Applications folder beside it, then eject the disk image (start KanzonasPDF from Applications, not from the disk image).</p>
+<h3 id="macos-1">The first time you open it (Open Anyway)</h3>
+<p>KanzonasPDF isn't signed and notarized by Apple yet, so macOS stops it the first time and says Apple could not verify it is free of malware. Click <b>Done</b> (not Move to Trash). Then open System Settings &gt; <b>Privacy &amp; Security</b>, scroll down to Security, where it says KanzonasPDF was blocked, click <b>Open Anyway</b>, confirm with your password or Touch ID, and click <b>Open Anyway</b> once more. After that it opens like any other app. macOS asks again after you install a new version. Only do this with a disk image from this project's Releases page; you can check it first in Terminal with <code>shasum -a 256 KanzonasPDF-macos-arm64.dmg</code>: the result must match the file's line in SHA256SUMS.txt on the release.</p>
+<h3 id="macos-2">Opening PDFs</h3>
+<p>Double-click a PDF, use Open With in Finder, drag PDFs onto KanzonasPDF in the Dock, or use File &gt; Open. A PDF opened while KanzonasPDF runs opens as a new tab in the same window. To open every PDF with it: select a PDF in Finder, choose File &gt; Get Info, pick KanzonasPDF under Open with and click <b>Change All...</b>.</p>
+<h3 id="macos-3">Keys</h3>
+<p>Where this manual says Ctrl, press Command (&#8984;), and where it says Alt, press Option (&#8997;): Ctrl+S is Command-S, Ctrl+click is Command-click, Alt+click is Option-click, Ctrl+wheel is Command with the mouse wheel. The menus, the tool tips and the Keyboard shortcuts table of this manual show the Mac's keys. About, Preferences (Command-K) and <b>Quit</b> (Command-Q, which closes every window, asking about unsaved changes) are in the KanzonasPDF menu, left of File. Replace text is Command-Option-F (Command-H hides the app on a Mac). For the function keys (F1 this manual, F11 CAD mode, F12 night mode...) hold fn on most Mac keyboards; if macOS uses a key for itself, change it in View &gt; Keyboard shortcuts or in System Settings &gt; Keyboard. The Delete key (&#9003;) deletes what's selected.</p>
+<h3 id="macos-4">Update</h3>
+<p>KanzonasPDF tells you when there's a new version (Help &gt; Check for updates); on a Mac it doesn't replace itself. <b>Download</b> opens the release page: download the new disk image, drag KanzonasPDF onto Applications and choose Replace. Your settings are kept. If macOS stops the new version, allow it again with Open Anyway (above). Now and then a release has no Mac download (GitHub had no Mac free to build it on); KanzonasPDF on a Mac tells you only about releases that have one, so it waits for the next.</p>
+<h3 id="macos-5">Your files</h3>
+<p>Settings are kept in ~/Library/Preferences/com.kanzonaspdf.KanzonasPDF.plist; signatures, stamp pictures, your certificate and backups in ~/Library/Application Support/KanzonasPDF/KanzonasPDF (Preferences &gt; General shows both).</p>
+<h3 id="macos-6">Fonts</h3>
+<p>Edit text uses the fonts in /System/Library/Fonts, /Library/Fonts and your own ~/Library/Fonts: TrueType and OpenType fonts and TrueType collections (.ttc: the first font in the file) are embedded; other kinds (.dfont, Type 1) aren't, and Helvetica is used instead.</p>
+<h3 id="macos-7">Differences from Windows</h3>
+<p>View &gt; Theme's first choice is <b>Match system</b> (the Mac's Light or Dark appearance); digital signing uses your personal certificate or a .pfx/.p12 file (there's no Windows certificate store, and the macOS keychain isn't used); the menu bar is always at the top of the screen, so View &gt; Show menu bar isn't offered; there's no portable version.</p>
+<h3 id="macos-8">Remove</h3>
+<p>Drag KanzonasPDF from Applications to the Trash. To remove your settings and files too, delete the two places above.</p>
+
 
 <h2 id="navigate">Moving around</h2>
-<ul>
-<li><b>Next / previous page:</b> the &#9664; &#9654; buttons beside the page number (bottom right
+<h3 id="navigate-0">Next / previous page</h3>
+<p>The &#9664; &#9654; buttons beside the page number (bottom right
 with the ribbon, in the toolbar with classic toolbars), the Right / Left arrow keys or Page Down /
 Page Up, or type a page number and press Enter. <b>Home</b> and <b>End</b> go to the first and
 last page. The same are in <b>View &gt; Go to</b>: <b>Next page</b>, <b>Previous page</b>,
 <b>First page</b>, <b>Last page</b> and <b>Go to page...</b> (Ctrl+G: the page box, ready for a
 number), so the command palette and the CAD command line find them too ("next page", "last
-page").</li>
-<li><b>Back / Forward</b> (Alt+Left / Alt+Right; the arrows beside Undo and Redo, left of the
-tabs; View &gt; Go to; and the first two items when you right-click the page): back to where
+page").</p>
+<h3 id="navigate-1">Back / Forward</h3>
+<p class="where">Alt+Left / Alt+Right; the arrows beside Undo and Redo, left of the
+tabs; View &gt; Go to; and the first two items when you right-click the page</p>
+<p>Back to where
 you were before a jump, and forward again after Back, at the same place and zoom. A jump is
 following a link (also a link to another PDF: Back comes back to the document you were in,
 opening it again if you closed its tab), a bookmark, Go to page, First page or Last page, a
@@ -339,8 +381,9 @@ comment, a sheet picked in a set, or the first match of a search (the next match
 steps). Scrolling and the next / previous page aren't jumps. Up to 100 steps are kept each
 way; a new jump after Back starts again from there. A link to a page shows that page from the
 place the link names, also on sheets turned a quarter, and never so far down that the page
-leaves the window.</li>
-<li><b>A link's place aside:</b> middle-click a link to a page of the same document (with Ctrl
+leaves the window.</p>
+<h3 id="navigate-2">A link's place aside</h3>
+<p>Middle-click a link to a page of the same document (with Ctrl
 held, as a left click needs, except with the Hand tool) to see where it goes without leaving
 where you are: in a <b>new tab</b> of the document, right of its own tab, or in the <b>split
 view</b>. The new tab is view-only, and its name says so: "(view only)". The first time, KanzonasPDF asks which, with
@@ -348,8 +391,9 @@ Remember my choice; Preferences &gt; Mouse, <b>Middle-click on a link opens</b>,
 later. A view-only tab follows every edit made in the document's own tab, but you edit, mark
 up, save and undo there (Save and Undo in the view-only tab act on it); closing the view-only
 tab leaves the document open, and closing the document closes its view-only tabs. The split
-view is view-only too. Holding the wheel down and dragging still moves the page.</li>
-<li><b>Zoom in / Zoom out:</b> Ctrl+Plus / Ctrl+Minus, Ctrl+mouse wheel, the zoom slider, or the zoom box
+view is view-only too. Holding the wheel down and dragging still moves the page.</p>
+<h3 id="navigate-3">Zoom in / Zoom out</h3>
+<p>Ctrl+Plus / Ctrl+Minus, Ctrl+mouse wheel, the zoom slider, or the zoom box
 (type a percent, from 10% to 6400%; 25.5 and 25,5 both work, and so does 1,000 for 1000%; a
 zoom that isn't a whole percent shows one decimal). With the mouse wheel the page follows at
 once, a little blurred, and is drawn sharp as soon as the wheel stops. Heavy drawings and big
@@ -359,9 +403,11 @@ quite as high: all its pages together must stay within the largest size Windows 
 Fit width (Ctrl+2), fit page (Ctrl+0), actual size (Ctrl+1). Documents open at Fit width, at
 the page you were on last time; change this in File &gt; Preferences &gt; Opening documents.
 Fit width and Fit page keep fitting when the window or a side panel changes size, until you
-choose a zoom yourself.</li>
-<li><b>Page thumbnails</b> (F4) shows or hides the Pages panel.</li>
-<li><b>Links in the PDF:</b> point at a link to see where it goes. With the <b>Hand</b> tool, click
+choose a zoom yourself.</p>
+<h3 id="navigate-4">Page thumbnails</h3>
+<p>(F4) shows or hides the Pages panel.</p>
+<h3 id="navigate-5">Links in the PDF</h3>
+<p>Point at a link to see where it goes. With the <b>Hand</b> tool, click
 it (the pointer becomes a hand). With any other tool, in every mouse mode (Standard, Hand, CAD),
 <b>Ctrl+click</b> it (holding Ctrl over a link shows a hand and where it goes): a plain click
 selects, draws on or edits what the link is on, so working on linked text, pictures or markups
@@ -380,45 +426,52 @@ folders and file name (Drawings\\14854940.pdf) in that folder or a few folders a
 finds the file, it opens it and the status bar says which file it opened; if not, the message
 says where the link points and, on Windows, when that's another person's user folder. A link
 to a file on another computer (a network share) asks first, because
-opening it sends your Windows sign-in to that computer.</li>
-<li><b>Make anything a link:</b> select it, right-click and choose <b>Add link...</b>, then type a
+opening it sends your Windows sign-in to that computer.</p>
+<h3 id="navigate-6">Make anything a link</h3>
+<p>Select it, right-click and choose <b>Add link...</b>, then type a
 web or e-mail address (www.example.com is fine; https:// is added) or choose a page in this
 document. It works on <b>words</b> selected with the Select tool (only those words become
 clickable; a selection over several lines makes one link), <b>markups</b> (stamps, text boxes,
 shapes, pictures, signatures) and the page's own <b>pictures, shapes and text</b> selected with Edit
 objects. <b>Look</b>: <b>Underline</b> (a thin blue line drawn into the page; the default for
 words), <b>Box around it</b>, or <b>Nothing</b> (the default for pictures, shapes and markups; the
-pointer still finds it). The words, picture or markup themselves don't change.</li>
-<li><b>Links stay with what they're on:</b> move, resize or rotate a linked markup, picture, shape
+pointer still finds it). The words, picture or markup themselves don't change.</p>
+<h3 id="navigate-7">Links stay with what they're on</h3>
+<p>Move, resize or rotate a linked markup, picture, shape
 or paragraph, or move a linked line with Edit text, and the link (and its underline) goes
 along; delete it and its link goes too. A link remembers what it was made on, so only that
 goes with it: a cloud or a box drawn around linked words doesn't take the words' link when
 it's moved or deleted. Where links overlap, Remove link and Edit link act on the smallest one
 under the pointer (the words' link, not the link of a cloud around them). Editing linked words with Edit text keeps their link,
-including the links AutoCAD writes on a sheet set.</li>
-<li><b>New link text:</b> with the <b>Links</b> tool (Home tab &gt; Insert, Tools menu), click
+including the links AutoCAD writes on a sheet set.</p>
+<h3 id="navigate-8">New link text</h3>
+<p>With the <b>Links</b> tool (Home tab &gt; Insert, Tools menu), click
 empty paper, or drag a box over it: the window's <b>Write this text on the page</b> is ticked,
 and the text shows the address as you type it; type your own words instead if you like ("Our
 website"). The text is written into the page, in blue and underlined, at Edit text's size for new text (or
 to fit the box), and the link covers exactly it. Drag a box over what's already on the page
-(a drawing, a scan) to make that area clickable without writing anything.</li>
-<li><b>Change or remove a link:</b> right-click it &gt; <b>Edit link...</b> (where it goes, its look,
+(a drawing, a scan) to make that area clickable without writing anything.</p>
+<h3 id="navigate-9">Change or remove a link</h3>
+<p>Right-click it &gt; <b>Edit link...</b> (where it goes, its look,
 and the words it wrote) or <b>Remove link</b> (the link and its underline go; the words or
 picture it was on stay; words the link wrote itself go with it). Clicking a link with the Links
 tool also opens it for changing, with <b>Delete link</b>. The Links tool shows the page's links as
 blue dashed boxes. All the parts of one link (several lines) change and go together. Ctrl+Z
 undoes any of it. For a whole drawing set, <b>Link sheet callouts</b> (Pages menu) makes the
-links for you from the sheet numbers.</li>
-<li><b>Pan:</b> Hand tool (H; KanzonasPDF starts with it in the Hand mouse mode), the scroll bars, <b>hold the mouse wheel down and drag</b>
+links for you from the sheet numbers.</p>
+<h3 id="navigate-10">Pan</h3>
+<p>Hand tool (H; KanzonasPDF starts with it in the Hand mouse mode), the scroll bars, <b>hold the mouse wheel down and drag</b>
 or <b>hold Space and drag</b> (both work with any tool: the pointer is a hand while Space is
 held, and letting go of Space gives the tool back; a space typed in a text box or a field stays
 a space). <b>Shift+wheel</b> always scrolls left and right, in every mouse mode and
 when one wheel step would otherwise turn the page. Shift+Left/Right scrolls
 sideways too. Over a dropdown or a number box with up and down arrows, in a window, a panel or
 the ribbon, the wheel scrolls what it's in and leaves its value alone: click it, or use the
-arrow keys or its arrows, to change it.</li>
-<li><b>Mouse mode</b> (the first three buttons of the Home tab, <b>Select</b>, <b>Hand</b> and
-<b>CAD</b>; the View menu; Preferences &gt; Mouse): three ways to work, each with its own
+arrow keys or its arrows, to change it.</p>
+<h3 id="navigate-11">Mouse mode</h3>
+<p class="where">the first three buttons of the Home tab, <b>Select</b>, <b>Hand</b> and
+<b>CAD</b>; the View menu; Preferences &gt; Mouse</p>
+<div>Three ways to work, each with its own
 options (see Preferences below).
 <ul>
 <li><b>Mouse: Standard (arrow, the wheel scrolls)</b>: KanzonasPDF starts with the Select tool
@@ -438,19 +491,24 @@ canvas, the pointer is a <b>plus</b> (except with the Hand), selecting works lik
 <b>CAD mode</b> below.</li>
 </ul>
 Your choice is remembered. (Before version 1.5 this was the CAD-style mouse switch and a
-default tool; your choices carry over.)</li>
-<li><b>Free page movement (drag the page past its edges)</b> (View menu, or under the arrow
-of the View tab's Display group): an open canvas around the pages, so the Hand tool (or the held wheel) drags the page
+default tool; your choices carry over.)</div>
+<h3 id="navigate-12">Free page movement (drag the page past its edges)</h3>
+<p class="where">View menu, or under the arrow
+of the View tab's Display group</p>
+<p>An open canvas around the pages, so the Hand tool (or the held wheel) drags the page
 anywhere, up, down and sideways, even when the whole page fits in the window, for example after
 Fit page. The menu switches it for the mouse mode in use; each mode remembers its own setting
-(on in Hand mode, off in Standard mode, on in CAD mode).</li>
-<li><b>Scroll one page per wheel step</b> (View menu): when the whole page fits in the window,
+(on in Hand mode, off in Standard mode, on in CAD mode).</p>
+<h3 id="navigate-13">Scroll one page per wheel step</h3>
+<p class="where">View menu</p>
+<p>When the whole page fits in the window,
 top to bottom and side to side (for example after <b>Fit page</b>), each step of the scroll wheel
 jumps to the next or previous page, centered, instead of scrolling a little. As soon as you zoom
 in so that any edge of the page is outside the window, the wheel scrolls normally. Hold
 <b>Shift</b> to scroll left and right instead of turning the page. On by default; turn it off for smooth scrolling. Each mouse mode remembers its own setting. (In CAD mode the
-wheel zooms instead.)</li>
-<li><b>Find text:</b> Ctrl+F, then Enter / F3 for the next match (Find next) and Shift+Enter /
+wheel zooms instead.)</p>
+<h3 id="navigate-14">Find text</h3>
+<p>Ctrl+F, then Enter / F3 for the next match (Find next) and Shift+Enter /
 Shift+F3 for the previous (Find previous); the up and down arrows beside the Find box do the same. The count beside
 the box shows which match you're on and how many there are ("3 of 120"; "No matches" when
 there are none; a word split by a hyphen at a line's end counts as one match). The search starts at the page you're on and shows the first match as soon as
@@ -459,16 +517,19 @@ it finds it; on long documents it keeps searching the rest in the background (th
 you're on is shaded orange with a bold orange frame that stays big enough to spot even when
 you're zoomed out and the text is tiny. In <b>Fit page</b> view, each match brings its whole
 page in front, centered. Changing the text
-or editing the document starts a fresh search.</li>
-<li><b>Replace text...</b> (Edit menu, Ctrl+H): type what to find and what to replace it with,
+or editing the document starts a fresh search.</p>
+<h3 id="navigate-15">Replace text...</h3>
+<p class="where">Edit menu, Ctrl+H</p>
+<p>Type what to find and what to replace it with,
 tick <b>Match case</b> or <b>Whole words only</b> if needed, choose <b>All pages</b> or this
 page, and click <b>Replace all</b>. It changes the PDF's own text (not comments). Each line
 that changes is rewritten like Edit text does it, in the line's own font when that has the
 characters, each word kept in its own style (bold, italic, color...). A line is rewritten in place and doesn't rewrap: when the new text runs into other
 text or past the edge of the page, Replace text says on which pages (Ctrl+Z undoes it; Edit text
 can rewrap the paragraph). Pages with redaction marks that aren't applied yet are skipped (it says which).
-Ctrl+Z undoes the whole replacement.</li>
-<li><b>Split view</b> (F10) shows a second, independently scrolling view under the documents,
+Ctrl+Z undoes the whole replacement.</p>
+<h3 id="navigate-16">Split view</h3>
+<p>(F10) shows a second, independently scrolling view under the documents,
 or beside them with <b>Side by side</b> on its bar (remembered); drag the bar between them to
 share the room. It's for looking only: make changes in the main view (they show in both). Its
 list shows <b>The document in front</b> (it follows the tabs) or any other open document, to
@@ -476,22 +537,24 @@ compare a plan with a detail sheet or one revision with another; if that documen
 it shows the one in front. Tick <b>Sync</b> to pan and zoom both views together, as Bluebeam's
 Sync does: <b>By page number</b> keeps the same page in both (two revisions of a set);
 <b>By the pages in view</b> keeps the two pages shown when you ticked it paired, at their
-zooms (a plan and its detail), and moving either view moves the other.</li>
-<li><b>Rulers</b> (View menu, or the View tab's Display group; Ctrl+R) puts rulers along the top
+zooms (a plan and its detail), and moving either view moves the other.</p>
+<h3 id="navigate-17">Rulers</h3>
+<p>(View menu, or the View tab's Display group; Ctrl+R) puts rulers along the top
 and left of the document. They measure the page under the pointer (or the page in view) from
 its top-left corner as it's shown, in paper units: the page's own length is the lighter band,
 and a line marks where the pointer is. Right-click a ruler (or the square where they meet) to
 choose Inches, Millimeters or Points; the status bar's pointer position uses the same units.
 The first time, they're inches where the computer measures in inches, millimeters elsewhere.
-They stay on for every document until you turn them off.</li>
-</ul>
+They stay on for every document until you turn them off.</p>
+
 
 <h2 id="reading">Reading comfortably</h2>
 <p>The View menu, and the ribbon's <b>Reading</b> tab, have ways to read a document more
 comfortably: on the whole screen, one page or two side by side, as large plain text, or read
 aloud.</p>
-<ul>
-<li><b>Full screen</b> (View menu, Ctrl+Shift+L): only the pages, on the whole screen: the
+<h3 id="reading-0">Full screen</h3>
+<p class="where">View menu, Ctrl+Shift+L</p>
+<p>Only the pages, on the whole screen: the
 toolbars or ribbon, menu bar, panels, tabs and status bar are hidden. Move the pointer to the
 very top edge of the screen and a slim bar comes down with the previous and next page, zoom,
 the page layouts, Reading view, Read this page and <b>Exit full screen</b>; it goes away when
@@ -500,8 +563,10 @@ first Escape puts it down, as usual, and the next one leaves; in the Reading vie
 does Ctrl+Shift+L again.
 Everything comes back as it was. (F11, which many programs use for this, switches the CAD mouse
 mode in KanzonasPDF, and Ctrl+L locks markups; Ctrl+Shift+L is free and close to Acrobat's
-Ctrl+L.)</li>
-<li><b>Presentation</b> (View menu, F5): the pages one at a time, each fitted to the whole
+Ctrl+L.)</p>
+<h3 id="reading-1">Presentation</h3>
+<p class="where">View menu, F5</p>
+<p>The pages one at a time, each fitted to the whole
 screen on black, for showing to an audience. Next page: click, Space, the Right or Down arrow,
 Page Down, Enter or N (or turn the wheel). Previous page: right-click, Backspace, the Left or Up
 arrow, Page Up or P. <b>Home</b> and <b>End</b> go to the first and last page; type a page
@@ -512,8 +577,9 @@ pointer hides itself after two seconds without moving. <b>Escape</b> ends the pr
 the window shows the page you ended on. Markups are shown as they are on the page (unless Show
 markups is off). The presentation only shows the document: nothing in it changes the file. A
 change made in the window meanwhile (with the presentation on a second screen) shows at
-once, Apply redactions and Undo too. F5 again brings the presentation forward.</li>
-<li><b>Page layout</b> (View menu), remembered for each document like its page and zoom:
+once, Apply redactions and Undo too. F5 again brings the presentation forward.</p>
+<h3 id="reading-2">Page layout</h3>
+<div>(View menu), remembered for each document like its page and zoom:
 <ul>
 <li><b>Single page</b> (Ctrl+5): one page at a time. Scroll to its end (wheel, Page Down or the
 Down arrow at the bottom of the page) and the next page takes its place; at the top, Page Up or
@@ -534,15 +600,18 @@ Every tool works in every layout, and in full screen too (each change is a step 
 back). With two pages side by side, Edit objects' <b>Paste</b> (Ctrl+V) puts what was copied on
 the page under the pointer, a selection dragged from one page onto the one beside it moves
 there, and CAD mode's <b>Move</b> and <b>Copy</b> take it to the other page when the second
-point is clicked there.</li>
-<li><b>Reading view</b> (View menu, Ctrl+4): the page's text in a panel at the side, reflowed as
+point is clicked there.</div>
+<h3 id="reading-3">Reading view</h3>
+<p class="where">View menu, Ctrl+4</p>
+<p>The page's text in a panel at the side, reflowed as
 plain paragraphs in large type that wraps to the panel's width, for a small screen or tired
 eyes. Headings are larger, as they are on the page; pictures are left out. Columns are read in
 order (the left column, then the right one), as well as the page's text allows. Make the type
 larger or smaller with <b>A+</b> and <b>A&minus;</b> or Ctrl+wheel in the panel (remembered).
 The panel follows the page you're on, and the PDF isn't changed. A scanned page has no text to
-show until it has been through Recognize text (OCR).</li>
-<li><b>Read aloud</b> (View menu), with the computer's own voices (Windows voices on Windows,
+show until it has been through Recognize text (OCR).</p>
+<h3 id="reading-4">Read aloud</h3>
+<div>(View menu), with the computer's own voices (Windows voices on Windows,
 the system voices on macOS, Speech Dispatcher on Linux):
 <ul>
 <li><b>Read this page</b> (Ctrl+Shift+V) reads the page you're on.</li>
@@ -556,11 +625,13 @@ one after the other). The sentence being read is shaded light blue on the page a
 being spoken darker blue (with voices that tell which word they're on), and the page scrolls to
 follow. Choose the voice and the speed in File &gt; Preferences &gt; Reading. On Linux, install
 Speech Dispatcher (the speech-dispatcher package, with a voice such as espeak-ng) if reading
-says no speech is available.</li>
-<li><b>Auto scroll</b> (View menu, Ctrl+Shift+A): the document scrolls slowly by itself. The Up
+says no speech is available.</div>
+<h3 id="reading-5">Auto scroll</h3>
+<p class="where">View menu, Ctrl+Shift+A</p>
+<p>The document scrolls slowly by itself. The Up
 and Down arrow keys make it slower or faster (the speed is remembered), and Escape or Auto
-scroll again stops it. In Single page and Two pages it turns the pages too.</li>
-</ul>
+scroll again stops it. In Single page and Two pages it turns the pages too.</p>
+
 
 <h2 id="cad">CAD mode: selecting and the CAD tab</h2>
 <p>In the <b>CAD</b> mouse mode (View &gt; Mouse: CAD, F11) KanzonasPDF selects and edits like a
@@ -579,11 +650,12 @@ was. Pressing, dragging and letting go counts as a click and a move: nothing is 
 let go, the next click finishes it. Each click, move, click is one Ctrl+Z. Holding the
 <b>wheel</b> down and dragging still pans, also halfway through. (Preferences &gt; Mouse, CAD:
 turn off <b>Click, move, click</b> to drag instead.)</p>
-<ul>
-<li><b>Click</b> something to add it to the selection. <b>Shift+click</b> takes it out.
+<h3 id="cad-0">Click</h3>
+<p>Something to add it to the selection. <b>Shift+click</b> takes it out.
 <b>Escape</b> clears the whole selection, also right after a letter typed for the command line or
 a click that started a selection box. Clicking empty paper keeps the selection. A markup lies
-on top of the drawing, so a click on it takes the markup. A locked markup isn't taken. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on.</li>
+on top of the drawing, so a click on it takes the markup. A locked markup isn't taken. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on.</p>
+<ul>
 <li>The <b>arrow keys</b> nudge the whole selection, the drawing's objects and the markups
 together. Right-click a markup for its own menu, the drawing's objects for theirs.
 <b>Resizing:</b> one selected markup shows its own handles (a rectangle's corners and sides, a
@@ -602,7 +674,9 @@ markup, or with Edit objects the drawing's own line, text or picture) the cross 
 the pointer is over it, so you can see what Move, Copy, Mirror, Scale and the other commands will
 get. Something already selected doesn't fade (it's drawn dashed), a locked markup gets neither,
 and neither shows while a command asks for points.</li>
-<li><b>Click, move, click</b>: click empty paper, move the pointer (the box follows it) and click
+</ul>
+<h3 id="cad-3">Click, move, click</h3>
+<p>Click empty paper, move the pointer (the box follows it) and click
 again. Left to right it's a solid <b>blue window</b>: it takes what lies entirely inside it.
 Right to left it's a dashed <b>green crossing box</b>: it takes everything it touches, a line
 running through it included. The first corner is marked as soon as you click, and the status
@@ -613,18 +687,22 @@ box you started. Hold Shift on the second click to take things out instead. A bo
 start and end on the <b>gray area around the page</b>, handy when the sheet is covered. A filled
 shape or a picture covering the whole sheet (a background, a scan) counts as empty paper here: a
 click on it starts a box, and only a window around the whole sheet takes it (a filled shape also
-a click right on its edge).</li>
-<li><b>Lasso</b>, the one thing in CAD mode that holds the button, so it's off unless you turn
+a click right on its edge).</p>
+<h3 id="cad-4">Lasso</h3>
+<p>, the one thing in CAD mode that holds the button, so it's off unless you turn
 on <b>Hold the button and drag to draw a lasso</b> in Preferences &gt; Mouse: then holding the
 button and dragging from empty paper draws a lasso that follows the pointer. Drawn rightward at
 first it's a blue window lasso (what's entirely inside it); leftward, a green crossing lasso
-(what it touches). Shift+lasso takes things out.</li>
+(what it touches). Shift+lasso takes things out.</p>
+<ul>
 <li>With Select, a box or lasso that takes no markups selects text: the characters inside a
 window, or the ones a crossing box touches (Ctrl+C copies them).</li>
 <li>While you draw a box or a lasso, what it would take <b>glows</b> (blue for a window,
 green for a crossing box), so you see what you'll get before the second click (or, with a lasso,
 before you let go); once taken, it's drawn dashed with grips. On a very big drawing it fills in over a moment while you move.</li>
-<li><b>Moving:</b> click what's selected to pick it up: over a selected item the pointer is
+</ul>
+<h3 id="cad-7">Moving</h3>
+<p>Click what's selected to pick it up: over a selected item the pointer is
 the four-way arrow, and after the click the whole selection (markups and the page's own lines,
 text and pictures together) follows the pointer, its outline dashed, with no button held.
 Click where it goes to put it down (snapping as for drawing; also out on the gray beside the
@@ -632,12 +710,14 @@ page), or type a distance on the command line and press Enter: it moves
 that far toward the pointer, in the page's measuring unit (12'-6" works too), as AutoCAD's
 direct distance entry. One undo step; Escape or a right-click puts it back. A click
 anywhere else selects, or starts a box, and moves nothing. Double-clicking a selected markup
-still edits its text. The CAD tab's <b>Move</b> moves by a base point.</li>
-<li><b>Grips</b> work the same way: click one to make it hot, move, click where it goes. That's
+still edits its text. The CAD tab's <b>Move</b> moves by a base point.</p>
+<h3 id="cad-8">Grips</h3>
+<p>Work the same way: click one to make it hot, move, click where it goes. That's
 the square handles that resize one markup, the drawing's objects or the box around several
 items, a line's two ends and the diamond in its middle that bends it, the corners of a polygon,
 polyline or measurement, and the round handle above a shape that <b>turns</b> it (the angle
-shows while you move; Shift: 15&deg; steps). The status bar says what the next click does.</li>
+shows while you move; Shift: 15&deg; steps). The status bar says what the next click does.</p>
+<ul>
 <li>Preferences &gt; Mouse turns each of these on or off (see Preferences).</li>
 </ul>
 <p>The <b>CAD</b> tab (and the CAD menu) shows only in CAD mode. As in AutoCAD, either select
@@ -696,28 +776,35 @@ is typed, Ctrl and Alt shortcuts (Ctrl+S, Ctrl+Z...) work as always, and the too
 away ("hand", "select"). Enter still finishes a polygon or area being drawn, and Space and Enter
 still fill the form field Tab moved to.</li>
 </ul>
-<ul>
-<li><b>Move</b>: click the base point, then where it goes, on this page or another one: on
+<h3 id="cad-17">Move</h3>
+<p>Click the base point, then where it goes, on this page or another one: on
 another page the selection (the drawing's lines, pictures and text, and the markups with them)
 goes there, as far from the point clicked there as it was from the base point, as the pages are
 shown (also onto a page turned another way). The outlines follow the pointer onto the other
-page, and clicks there snap to that page's lines. One Ctrl+Z puts it back on its page.</li>
-<li><b>Copy</b>: click the base point, then where each copy goes, as many as you like, on this
-page or others (as Move); Enter, Escape or Done ends it.</li>
-<li><b>Rotate</b>: click the base point, then type the angle in degrees (counterclockwise; -90
+page, and clicks there snap to that page's lines. One Ctrl+Z puts it back on its page.</p>
+<h3 id="cad-18">Copy</h3>
+<p>Click the base point, then where each copy goes, as many as you like, on this
+page or others (as Move); Enter, Escape or Done ends it.</p>
+<h3 id="cad-19">Rotate</h3>
+<p>Click the base point, then type the angle in degrees (counterclockwise; -90
 turns clockwise) and press Enter, or click a point: the selection turns so that "east" points
-there.</li>
-<li><b>Scale</b>: click the base point, then type the factor (2 = twice as big, 0.5 = half; from
+there.</p>
+<h3 id="cad-20">Scale</h3>
+<p>Click the base point, then type the factor (2 = twice as big, 0.5 = half; from
 0.001 to 1000) and press Enter, or click a point at a length you know, then the point at the
-length it becomes.</li>
-<li><b>Mirror</b>: click two points on the mirror line, then <b>Keep them</b> (a mirrored copy;
+length it becomes.</p>
+<h3 id="cad-21">Mirror</h3>
+<p>Click two points on the mirror line, then <b>Keep them</b> (a mirrored copy;
 type N or No, or press Enter) or <b>Delete them</b> (the originals are replaced; type Y or
-Yes).</li>
-<li><b>Delete</b>: deletes the selection.</li>
-<li><b>Align</b>: click a point on the selection and where it goes, then a second point and where
+Yes).</p>
+<h3 id="cad-22">Delete</h3>
+<p>Deletes the selection.</p>
+<h3 id="cad-23">Align</h3>
+<p>Click a point on the selection and where it goes, then a second point and where
 it goes; then <b>Scale</b> (so the second points meet too; Y or Yes) or <b>Don't scale</b> (N, No
-or Enter).</li>
-<li><b>Array</b>: choose the rows and columns (up to 50 each), then click the base point, where
+or Enter).</p>
+<h3 id="cad-24">Array</h3>
+<p>Choose the rows and columns (up to 50 each), then click the base point, where
 the next column's copy goes and where the next row's copy goes (the direction counts too). An
 array that would make more than 20,000 objects asks first (a group counts every object it
 draws). A big array (more than 20 copies of
@@ -729,8 +816,9 @@ looks exactly like copying each object; anything else (groups, objects in differ
 copied object by object, which takes longer. Copies of such a selection (Copy, Mirror's copy
 and arrays of any size) are drawn together on top of the originals, as CAD programs draw new
 objects; a selection spread over different layers or clipping keeps each copy right above its
-own original.</li>
-<li><b>Trim</b>: as in AutoCAD, first the <b>cutting edges</b>: the lines selected before TR,
+own original.</p>
+<h3 id="cad-25">Trim</h3>
+<p>As in AutoCAD, first the <b>cutting edges</b>: the lines selected before TR,
 or the ones you select when it asks, then Enter (Enter with nothing selected: every line cuts).
 Then click the part of a line to cut away: it goes up to the nearest cutting edges crossing it
 on either side (or to its end, when none crosses on that side). With no cutting edges chosen, a
@@ -753,8 +841,8 @@ color, width and opacity; its corners go on cutting), and a cloud stays a cloud,
 sides looking just as they did (it moves, turns, mirrors, restyles and trims like any markup;
 other PDF readers show it as drawn). A cloud ellipse is cut only where lines cross it. A click
 right on a corner says so instead (click on the side, a little away from the corner). Filled
-shapes (a Mask too, but not the thin bars above) and pictures aren't trimmed.</li>
-</ul>
+shapes (a Mask too, but not the thin bars above) and pictures aren't trimmed.</p>
+
 <p>On a big drawing, CAD mode reads the page's line work in the background while you aren't
 doing anything, a little at a time so the window never stops answering, so the first box,
 lasso or command starts at once; the pointer shows a busy cursor while a command works. A
@@ -767,8 +855,8 @@ other text markups stay on their words, so they only move and copy. A mirrored p
 keeps reading the right way round, and text boxes turn in quarter turns.</p>
 
 <h2 id="select">Selecting and editing markups</h2>
-<ul>
-<li><b>Select tool (V):</b> drag across text to select it, including across the gap between
+<h3 id="select-0">Select tool (V)</h3>
+<p>Drag across text to select it, including across the gap between
 pages (it stays highlighted; see Copy, cut and paste below). Its pointer is the arrow, and the
 text cursor over text a drag selects (not in the CAD mouse mode, where the pointer stays the
 plus or the arrow: there the text cursor shows only with the tools that work on text, Edit text,
@@ -776,7 +864,8 @@ Highlight and the other text markups, Redact, and in the box where you type). Cl
 it to move it, drag a square handle to resize it, or change its look in the Properties panel.
 In the <b>CAD</b> mouse mode, Select works as in AutoCAD instead: blue window and green
 crossing boxes, a lasso, clicks that add to the selection, Shift to take out, Escape to clear,
-and dragging moves nothing (see CAD mode).</li>
+and dragging moves nothing (see CAD mode).</p>
+<ul>
 <li>With a drawing tool active (rectangle, line, callout, ...), clicking an existing markup selects
 it too, so you don't have to switch back to the arrow (not in CAD mode, where a drawing tool always
 draws, and not with the Pen, which always draws: handwriting crosses its own strokes; pick a stroke up
@@ -789,16 +878,20 @@ selected) and Select. A click on a link follows it, also on a markup lying on th
 Standard mouse mode there's no Hand (it gives Select). A markup made a link opens its link when
 Ctrl+clicked with any other tool (a plain click with Select selects it); a markup on a link the
 PDF came with is selected by Select: click the link beside the markup to open it.</li>
-<li><b>Outlines and fills:</b> a rectangle, ellipse, cloud, polygon or area measurement
+</ul>
+<h3 id="select-2">Outlines and fills</h3>
+<p>A rectangle, ellipse, cloud, polygon or area measurement
 without a fill is picked by its outline (within a few pixels at any zoom, or an area's
 label), like in Bluebeam; a filled one anywhere inside. So with a drawing or measuring tool,
 pressing inside a room outlined with an Area or a cloud draws there (a Length across the
-room, a Count, another cloud) instead of moving the outline.</li>
-<li><b>Several markups:</b> Ctrl+click each one, or drag a box from empty space with the Select
+room, a Count, another cloud) instead of moving the outline.</p>
+<h3 id="select-3">Several markups</h3>
+<p>Ctrl+click each one, or drag a box from empty space with the Select
 tool (Ctrl+drag always draws a selection box). Ctrl+click on a markup made a link opens the
 link; drag a box around that one instead. Drag any selected markup to move them all;
-Delete removes them all; Properties changes apply to all of them. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on. A plain click starts over.</li>
-<li><b>Delete:</b> Delete or Backspace, or right-click the markup &gt; <b>Delete</b>.
+Delete removes them all; Properties changes apply to all of them. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on. A plain click starts over.</p>
+<h3 id="select-4">Delete</h3>
+<p>Delete or Backspace, or right-click the markup &gt; <b>Delete</b>.
 <b>Edit a comment's text:</b> double-click it, or right-click it &gt; <b>Edit text...</b>.
 Measurements, stamps, legends and signature placeholders show text made from what they are, so they
 don't offer Edit text (double-click a fill-in stamp to change its values); add a note or a
@@ -807,21 +900,23 @@ If you right-click highlighted text that's selected, the menu offers <b>Delete h
 In the Markups list (F7), double-click a row to edit its text; right-click a row for
 <b>Edit text...</b> (when its text can be edited) and <b>Delete</b>, or press Delete.
 Deleting a markup that has replies asks first, and takes its replies and statuses with it
-(one Ctrl+Z brings them all back).</li>
-<li><b>Move with the arrow keys:</b> with markups selected (or pictures and shapes selected with
+(one Ctrl+Z brings them all back).</p>
+<h3 id="select-5">Move with the arrow keys</h3>
+<p>With markups selected (or pictures and shapes selected with
 Edit objects), each press of an arrow key moves them 1 pt; <b>Shift+arrow</b> moves 10 pt and
 <b>Ctrl+arrow</b> 0.1 pt, for fine adjustments. A series of presses is one Ctrl+Z. Markups tied to
 text (highlights, underlines, strikeouts) stay with their text. With nothing selected, Left and
-Right turn the page as usual.</li>
-<li><b>Escape</b> clears the selection. With nothing selected, Escape puts down whatever tool
+Right turn the page as usual.</p>
+<h3 id="select-6">Escape</h3>
+<p>Clears the selection. With nothing selected, Escape puts down whatever tool
 is picked (a stamp, shape, measurement, Crop...) and goes back to your default tool: the Hand
 in the Hand mouse mode, Select in the Standard mode, Edit objects in the CAD mode. It works even right after a
-dialog or a toolbar click took the keyboard focus.</li>
-</ul>
+dialog or a toolbar click took the keyboard focus.</p>
+
 
 <h2 id="clipboard">Copy, cut and paste</h2>
-<ul>
-<li><b>Text:</b> with the Select tool, drag across text; the selection stays highlighted.
+<h3 id="clipboard-0">Text</h3>
+<p>With the Select tool, drag across text; the selection stays highlighted.
 <b>Double-click</b> a word to select it, and click a <b>third time</b> to select its whole line.
 The drag can cross the gap between pages, and the pages in between are included.
 <b>Copy</b> (Ctrl+C) puts it on the clipboard, with a blank line between pages;
@@ -829,20 +924,26 @@ The drag can cross the gap between pages, and the pages in between are included.
 from the page (Undo brings them back); the lines above and below keep theirs, even in tightly set
 text. On a page with redaction marks that aren't applied yet, Cut leaves the text where it is
 (cutting would apply the marks): apply or remove them first. <b>Select all text</b> (Ctrl+A) selects the whole page's
-text. Escape or a click elsewhere clears the selection.</li>
-<li><b>Right-click menu:</b> right-click the page for Cut, Copy, Paste, Delete (for selected
+text. Escape or a click elsewhere clears the selection.</p>
+<h3 id="clipboard-1">Right-click menu</h3>
+<p>Right-click the page for Cut, Copy, Paste, Delete (for selected
 markups) and Select all text. With text selected, it also offers Highlight, Underline, Strike out,
 Comment on text... and Mark for redaction for that text. Right-clicking a markup selects it
-first.</li>
-<li><b>Markups:</b> select one or more markups, then Copy or Cut. <b>Paste</b> (Ctrl+V) puts them
+first.</p>
+<h3 id="clipboard-2">Markups</h3>
+<p>Select one or more markups, then Copy or Cut. <b>Paste</b> (Ctrl+V) puts them
 where the mouse is, on any page or in another open document. Pasted on a page that's turned
 another way (a rotated page), they're turned to look as they did where you copied them; a text
 box still reads upright. A markup that is cut and pasted keeps its replies and review statuses
-(with their authors and dates); a copy is pasted without them.</li>
-<li><b>Duplicate</b> (Ctrl+D): copies of the selected markups appear slightly offset, selected
+(with their authors and dates); a copy is pasted without them.</p>
+<h3 id="clipboard-3">Duplicate</h3>
+<p class="shortcut">Ctrl+D</p>
+<p>Copies of the selected markups appear slightly offset, selected
 so you can drag them into place. In the page list, Ctrl+D duplicates the selected pages; with
-the Edit objects tool, the selected text, pictures and shapes of the page.</li>
-<li><b>The page's own text</b> (Edit objects or Edit text tool): select text (a click) and <b>Copy</b> (Ctrl+C),
+the Edit objects tool, the selected text, pictures and shapes of the page.</p>
+<h3 id="clipboard-4">The page's own text</h3>
+<p class="where">Edit objects or Edit text tool</p>
+<p>Select text (a click) and <b>Copy</b> (Ctrl+C),
 <b>Cut</b> (Ctrl+X) or <b>Duplicate</b> (Ctrl+D), from the keys, the Edit menu or the right-click
 menu. <b>Paste</b> (Ctrl+V) writes it into the page where the mouse is, on any page or in another
 open document, as new text typed with Edit text is: with its font (embedded with it, so it shows the same where the
@@ -850,9 +951,11 @@ other document doesn't have it), size, color, bold, italic, underline and strike
 width it wraps to and its line breaks. Each piece pasted is then one block for Edit text (see
 <b>Edit text you added</b>). Other programs get the plain words. Text of the PDF that wasn't
 added here is copied too: running text keeps wrapping to its width, other lines keep their line
-breaks, left-aligned. Ctrl+Z undoes a paste, a cut or a duplicate in one step.</li>
-<li><b>The page's own pictures and shapes</b> (Edit objects tool, or the CAD mouse mode's
-selection): select them, with text too if you like, and <b>Copy</b> (Ctrl+C) or <b>Cut</b>
+breaks, left-aligned. Ctrl+Z undoes a paste, a cut or a duplicate in one step.</p>
+<h3 id="clipboard-5">The page's own pictures and shapes</h3>
+<p class="where">Edit objects tool, or the CAD mouse mode's
+selection</p>
+<p>Select them, with text too if you like, and <b>Copy</b> (Ctrl+C) or <b>Cut</b>
 (Ctrl+X); <b>Paste</b> (Ctrl+V) puts them into the page where the mouse is (their top left
 corner there), on any page, a page turned another way, or in another open document, looking
 exactly as they did: colors, line widths and dashes, transparency, pictures with their
@@ -864,21 +967,25 @@ pasted content stays in its layer. In another document, each picture is copied i
 again uses it again), and the content is on no layer there (the other document doesn't have
 that layer: put it on one with the Layers panel if you need to). In CAD mode, the markups
 selected with them come along too. Other programs get a picture of what was copied (not for a
-big drawing, which would take too long). Ctrl+Z undoes a paste or a cut in one step.</li>
-<li><b>Pictures and text from other programs:</b> Paste a copied picture (e.g. a screenshot)
+big drawing, which would take too long). Ctrl+Z undoes a paste or a cut in one step.</p>
+<h3 id="clipboard-6">Pictures and text from other programs</h3>
+<p>Paste a copied picture (e.g. a screenshot)
 as an image markup, or copied text as a text box, where the mouse is. With the Edit objects
 tool, copied text goes into the page itself instead, in Edit text's font, size and color for new
-text.</li>
-<li><b>Colors of the page's own drawing and text</b> (Edit objects tool, or the CAD mouse
-mode's selection): select shapes or text, right-click and choose <b>Line color...</b> (the
+text.</p>
+<h3 id="clipboard-7">Colors of the page's own drawing and text</h3>
+<p class="where">Edit objects tool, or the CAD mouse
+mode's selection</p>
+<p>Select shapes or text, right-click and choose <b>Line color...</b> (the
 outline of the selected shapes), <b>Fill color...</b> (the inside of filled shapes) or
 <b>Text color...</b> (the selected text, each word keeping its font, size, bold and italic).
 Each is one step for everything selected (Ctrl+Z undoes it), and the selection stays. A
 command is grayed when nothing selected has it (Fill color for lines without a fill, Text
 color without text); the color picked last for each is offered first. Pictures and groups
 keep their colors (Ungroup first to color a group's shapes). To color only some words of a
-line, use Edit text and Properties' Text color.</li>
-<li><b>Pages:</b> unlock the page list (lock button above the thumbnails), select thumbnails
+line, use Edit text and Properties' Text color.</p>
+<h3 id="clipboard-8">Pages</h3>
+<p>Unlock the page list (lock button above the thumbnails), select thumbnails
 (Ctrl+click adds or removes one page, Shift+click selects a run of pages), then right-click any
 of the selected pages (the whole selection stays selected) or use the Pages menu:
 <b>Copy pages</b>, <b>Cut pages</b>, <b>Paste pages after selected</b>, <b>Duplicate pages</b>
@@ -886,34 +993,45 @@ and <b>Delete pages</b>. With the page list clicked, Ctrl+C, Ctrl+X, Ctrl+V and 
 pages, and Delete (or Backspace) deletes the selected pages, after asking. Pages
 can be pasted into another open document too. Links on copied pages come along: a link to
 another copied page goes to its copy, and a link to a page not copied still works on a duplicate
-or a paste into the same document (in another document it's left out).</li>
-</ul>
+or a paste into the same document (in another document it's left out).</p>
+
 
 <h2 id="markup">Text markup and comments</h2>
-<ul>
-<li><b>Highlight</b> (Ctrl+Shift+H), <b>Underline</b> (Ctrl+Shift+U), <b>Strike</b>
-(Ctrl+Shift+X): drag across the text. Selection works letter by letter.</li>
-<li><b>Comment</b> (C): select text, type your comment. The text is marked (highlight,
+<h3 id="markup-0">Highlight</h3>
+<p>(Ctrl+Shift+H), <b>Underline</b> (Ctrl+Shift+U), <b>Strike</b>
+(Ctrl+Shift+X): drag across the text. Selection works letter by letter.</p>
+<h3 id="markup-1">Comment</h3>
+<p class="shortcut">C</p>
+<p>Select text, type your comment. The text is marked (highlight,
 underline, strike or squiggly: choose in Properties) and the comment shows in a box beside it.
-Hide the boxes with View &gt; Show comment boxes.</li>
-<li><b>Sticky note</b> (N): click where it goes and type.</li>
-<li><b>Text box</b> (T): drag a box (or click) and type. Ctrl+Enter finishes typing. A text box
+Hide the boxes with View &gt; Show comment boxes.</p>
+<h3 id="markup-2">Sticky note</h3>
+<p class="shortcut">N</p>
+<p>Click where it goes and type.</p>
+<h3 id="markup-3">Text box</h3>
+<p class="shortcut">T</p>
+<p>Drag a box (or click) and type. Ctrl+Enter finishes typing. A text box
 is a comment (a markup): people can move, edit or delete it in any PDF viewer until it's
 flattened. Its font can be Helvetica, Times or Courier (Properties > Font): those are the fonts
 every PDF viewer has, so the comment looks the same everywhere. Letters those fonts don't have
 (Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app, every
 character of them. Each paragraph takes its direction from its own text: one in Arabic, Persian
 or Hebrew reads right to left and lines up on the right. To write text that's part of
-the page, click an empty spot with <b>Edit text</b> (below).</li>
-<li><b>Callout</b> (K): press on the point you're pointing at, drag to where the text goes.</li>
-<li><b>More leaders on a callout</b> (as Bluebeam's Add Leader): select the callout, right-click
+the page, click an empty spot with <b>Edit text</b> (below).</p>
+<h3 id="markup-4">Callout</h3>
+<p class="shortcut">K</p>
+<p>Press on the point you're pointing at, drag to where the text goes.</p>
+<h3 id="markup-5">More leaders on a callout</h3>
+<p class="where">as Bluebeam's Add Leader</p>
+<p>Select the callout, right-click
 where another leader should point and choose <b>Add leader</b> (right-clicked on its box, the new
 leader points away from the box, across from the first one). Each leader runs to the middle of
 the box's nearest side and has the first one's arrowhead and Arrowhead size; drag its end's grip to
 point it elsewhere. <b>Remove leader</b> takes off the added leader nearest where you right-clicked
 (the first one stays). They're drawn in the callout itself, so other PDF viewers show them; one that
-draws the callout anew from its settings shows the first leader only.</li>
-<li><b>Text boxes and callouts fit their text:</b> the box keeps its width and is as tall as its
+draws the callout anew from its settings shows the first leader only.</p>
+<h3 id="markup-6">Text boxes and callouts fit their text</h3>
+<p>The box keeps its width and is as tall as its
 text, wrapped in it, when it's made, when its text or font size changes and when you drag its
 side to make it wider or narrower. Drag its top or bottom (or a corner) to give it a height of
 your own: it then keeps that box. <b>Fit box to text</b> (right-click) shrinks or grows the box
@@ -922,11 +1040,14 @@ they did), and makes one made before this version, or by another program, follow
 then on. <b>Fit text to box</b> (right-click) does the opposite: the box stays as it is and the
 text becomes as large as fits in it (its font size, to a tenth of a point). It's the <b>Fit the
 box to its text</b> box in Properties, part of the tool's style (Set as Default keeps it), on at
-first.</li>
-<li><b>Editing a text box's or callout's text:</b> double-click it with Select, or click it with
+first.</p>
+<h3 id="markup-7">Editing a text box's or callout's text</h3>
+<p>Double-click it with Select, or click it with
 the Text box or Callout tool (still picked after you draw one; a drag moves it): its text opens
-to change, and a box that fits its text follows it.</li>
-<li><b>Numbered dot</b> (B): each click places a dot with the next number (1, 2, 3...), to mark
+to change, and a box that fits its text follows it.</p>
+<h3 id="markup-8">Numbered dot</h3>
+<p class="shortcut">B</p>
+<p>Each click places a dot with the next number (1, 2, 3...), to mark
 points in order, such as elevation points on a floor plan (to count items by group, with totals,
 use Count, below). While you place them, Properties shows the tool's settings, so a change there
 applies to the next dots; to change one dot, select it. In
@@ -940,50 +1061,61 @@ or Copy pages and Paste pages after selected (pages cut with Cut pages and paste
 their numbers); to change a dot's number, select it and set
 <b>Number</b>. When the dot shows a text, you type it after the click (Cancel places nothing);
 double-click a dot to change it. A placed dot switched to show a text in Properties asks for
-its text when it has none. On rotated pages the number and the text stay upright.</li>
-<li><b>Author name:</b> Edit &gt; Author name for markups. It's recorded on your markups and
-printed on stamps.</li>
-<li><b>Check spelling</b> (Edit menu, on at first): while you type a comment, a text box, a
+its text when it has none. On rotated pages the number and the text stay upright.</p>
+<h3 id="markup-9">Author name</h3>
+<p>Edit &gt; Author name for markups. It's recorded on your markups and
+printed on stamps.</p>
+<h3 id="markup-10">Check spelling</h3>
+<p class="where">Edit menu, on at first</p>
+<p>While you type a comment, a text box, a
 form field with several lines, or with Edit text, misspelled words get a red
 wavy underline (American English). Right-click one for corrections, or <b>Add to
 dictionary</b> to stop flagging it (your words are remembered). If the click lands just
 beside the word, the word where the text cursor is gets the corrections. Abbreviations in capitals
 (HVAC) and names with capitals inside (KanzonasPDF) aren't flagged. Click Check spelling again
-to turn it off.</li>
-</ul>
+to turn it off.</p>
+
 
 <h2 id="review">Reviewing comments (Review menu)</h2>
-<ul>
-<li><b>Add:</b> the Comment tool (C) marks text and adds a comment beside it; the Note tool (N)
-adds a sticky note anywhere.</li>
-<li><b>Next comment</b> (Alt+Down) and <b>Previous comment</b> (Alt+Up) walk through every
+<h3 id="review-0">Add</h3>
+<p>The Comment tool (C) marks text and adds a comment beside it; the Note tool (N)
+adds a sticky note anywhere.</p>
+<h3 id="review-1">Next comment</h3>
+<p>(Alt+Down) and <b>Previous comment</b> (Alt+Up) walk through every
 comment and markup in reading order, page by page, selecting each one. The status bar shows
-"Markup 3 of 12". It wraps around at the end.</li>
-<li><b>Markups list</b> (F7): all markups in a table, page 1 first (click a column heading
+"Markup 3 of 12". It wraps around at the end.</p>
+<h3 id="review-2">Markups list</h3>
+<p class="shortcut">F7</p>
+<p>All markups in a table, page 1 first (click a column heading
 to sort by it); filter, click to jump, export to CSV (in the order shown; if the file can't be
 written, open in Excel say, a message tells you). Clicking a locked markup jumps to it without
-selecting it, and the list's Delete leaves it: unlock it first.</li>
-<li><b>Show markups:</b> untick to hide every comment and markup and see the page as if
+selecting it, and the list's Delete leaves it: unlock it first.</p>
+<h3 id="review-3">Show markups</h3>
+<p>Untick to hide every comment and markup and see the page as if
 unmarked. Nothing is deleted; tick it again to bring them back. <b>Show comment boxes</b>
-hides just the yellow boxes beside commented text.</li>
-<li><b>Reply...</b> (Review menu, a markup's right-click menu, or a row of the Markups list):
-answers the selected markup, or a reply, with your name (Edit &gt; Author name for markups...) and the date. Replies are kept the standard PDF way (a note "in reply to" the markup),
+hides just the yellow boxes beside commented text.</p>
+<h3 id="review-4">Reply...</h3>
+<p class="where">Review menu, a markup's right-click menu, or a row of the Markups list</p>
+<p>Answers the selected markup, or a reply, with your name (Edit &gt; Author name for markups...) and the date. Replies are kept the standard PDF way (a note "in reply to" the markup),
 so Acrobat, PDF-XChange and Bluebeam show them as the same conversation, and theirs show here.
 A reply is never an icon on the page: it shows in the Markups list, indented under its markup,
 and above the text when you open the markup (double-click it, or Edit text...). Moving the
 markup moves its replies; to change or remove a reply, right-click it in the Markups list
-&gt; <b>Edit reply...</b> or <b>Delete reply</b> (the replies to it go too).</li>
-<li><b>Set status:</b> Accepted, Rejected, Cancelled, Completed or No status, and a separate
+&gt; <b>Edit reply...</b> or <b>Delete reply</b> (the replies to it go too).</p>
+<h3 id="review-5">Set status</h3>
+<p>Accepted, Rejected, Cancelled, Completed or No status, and a separate
 <b>Marked</b> tick (a check mark for your own follow-up), for the selected markups, from the
 Review menu or the right-click menus. Each change is kept, with who made it and when (shown
 when you open the markup), and the latest is the markup's status. Statuses are stored as Acrobat
-stores them, so they travel with the file.</li>
-<li><b>Markups list</b> threads and statuses: the Replies column shows how many replies a
+stores them, so they travel with the file.</p>
+<h3 id="review-6">Markups list</h3>
+<p>Threads and statuses: the Replies column shows how many replies a
 markup has; click it to fold or unfold them. The Status column shows its status (a check mark
 when marked), and the second filter shows only the markups with one status (or no status, or
 marked, or unmarked). The text filter also finds a markup by the words of its replies. Sorting by
-any column keeps each thread under its markup.</li>
-<li><b>Export comments...</b> saves the comments (markups with their replies and statuses) as an
+any column keeps each thread under its markup.</p>
+<h3 id="review-7">Export comments...</h3>
+<p>Saves the comments (markups with their replies and statuses) as an
 XFDF file (the XML format Acrobat and other programs read; or FDF, its PDF form), to send them
 without the whole PDF. The Markups list's <b>Export comments...</b> button exports only the
 markups it shows (filter first). Pictures and attached files aren't exported: they stay in the
@@ -997,14 +1129,17 @@ can't run anything: links, scripts and other actions in it are left out, and a f
 declares XML entities or is larger than 64 MB isn't read. A comment whose position or size isn't
 a usable number (NaN, infinity, or beyond 10 million points) is skipped and listed in the
 message; the rest are imported. An image stamp in a comment file is drawn only from your own
-stamp library, by its name, never from another place on your computer or the network.</li>
-<li><b>Summarize comments...</b> makes a new PDF listing every comment: its page, type, author,
+stamp library, by its name, never from another place on your computer or the network.</p>
+<h3 id="review-8">Summarize comments...</h3>
+<p>Makes a new PDF listing every comment: its page, type, author,
 date, status and text, with its replies indented below it. Sort it by page (with each page's
 thumbnail beside its comments, as Acrobat's summary does; untick Page thumbnails for a list
-alone), author, date or type. It opens in a new tab: print it (Ctrl+P) or save it (Ctrl+S).</li>
-<li><b>Delete comments:</b> everyone's, only yours, or only one person's, on all pages or the
-current page. Undo brings them back.</li>
-<li><b>Flatten comments:</b> makes comments and markups a permanent part of the page while form
+alone), author, date or type. It opens in a new tab: print it (Ctrl+P) or save it (Ctrl+S).</p>
+<h3 id="review-9">Delete comments</h3>
+<p>Everyone's, only yours, or only one person's, on all pages or the
+current page. Undo brings them back.</p>
+<h3 id="review-10">Flatten comments</h3>
+<p>Makes comments and markups a permanent part of the page while form
 fields stay fillable. (Document &gt; Flatten flattens form fields too.) Text in a flattened text
 box or callout, in any language, still copies and searches as typed. Redaction marks that
 aren't applied yet are never flattened: burned in, they would look like a redaction with the
@@ -1018,30 +1153,38 @@ flattened markup as a group; Edit text changes its text); flattening isn't a loc
 in Acrobat and Bluebeam). It's for sending a file whose markups everyone sees and prints exactly
 as you made them. To make any later change detectable, digitally sign the PDF with the lock
 against changes (certify): PDF readers that check signatures (Acrobat, PDF-XChange, KanzonasPDF)
-then flag any later change.</li>
-</ul>
+then flag any later change.</p>
+
 
 <h2 id="shapes">Shapes, lines and the pen</h2>
 <ul>
 <li>Rectangle (R), Ellipse (E), Circle (O), Cloud (D), Mask, Polygon (Y), Line (L), Arrow (A),
 Polyline (Shift+L), Arc, Curve, Pen (P). The shapes share one toolbar button: click its arrow to pick another.
 These are markups; to draw into the page itself, use the Drawing tab (see Drawing tab).</li>
-<li><b>Arc</b> (as AutoCAD's three-point ARC; on the CAD tab under Circle's arrow): click the start, a point the arc
-passes through, then the end; the arc follows the pointer before the last click. Drag its three points to reshape it.</li>
-<li><b>Bend a line or arrow:</b> select it and drag the diamond in its middle (in CAD mode: click
+</ul>
+<h3 id="shapes-1">Arc</h3>
+<p class="where">as AutoCAD's three-point ARC; on the CAD tab under Circle's arrow</p>
+<p>Click the start, a point the arc
+passes through, then the end; the arc follows the pointer before the last click. Drag its three points to reshape it.</p>
+<h3 id="shapes-2">Bend a line or arrow</h3>
+<p>Select it and drag the diamond in its middle (in CAD mode: click
 it, move, click): it becomes a smooth curve through that
 point; the ends stay where they are and an arrowhead follows the curve. Drag the diamond back onto the straight line to
-straighten it. The <b>Curve</b> tool draws one directly: click the start, the end, then where it bends to.</li>
-<li><b>Circle</b> (O): drag from the center to a point on the circle. In CAD mode, click the
+straighten it. The <b>Curve</b> tool draws one directly: click the start, the end, then where it bends to.</p>
+<h3 id="shapes-3">Circle</h3>
+<p class="shortcut">O</p>
+<p>Drag from the center to a point on the circle. In CAD mode, click the
 center, then a point on the circle, or type the radius on the command line and press Enter (in
 the page's measuring unit, as Measure &gt; Set scale shows it, 12'-6" also works, as does a decimal comma, 2,5; inches on paper
 when no scale is set). It makes an ellipse markup, so Properties, the cloud border, moving and
-resizing work as for an ellipse.</li>
-<li><b>Mask</b>: drag a box over what to hide; it's covered by a white box with no outline (like
+resizing work as for an ellipse.</p>
+<h3 id="shapes-4">Mask</h3>
+<p>Drag a box over what to hide; it's covered by a white box with no outline (like
 AutoCAD's Wipeout). Properties can change its fill color or give it an outline (No border takes the outline away again). It hides what's
 under it on screen and in print, but that content stays in the file: use Redact to remove it
-for good.</li>
-<li><b>In CAD mode</b> the tools that draw from one point to another (Line, Arrow, Rectangle,
+for good.</p>
+<h3 id="shapes-5">In CAD mode</h3>
+<p>The tools that draw from one point to another (Line, Arrow, Rectangle,
 Ellipse, Circle, Cloud, Mask, Text box, Callout, Length, Radius, Calibrate Tape Measure, the
 Eraser's box, Erase content, Capture area, Crop pages, Links, signature placeholders, legends) work as in
 AutoCAD: click where it starts, move (the shape follows the pointer with no button held), and
@@ -1056,9 +1199,11 @@ from one click to the next: click to start, move to draw (no button held), click
 drops the stroke. <b>Highlight</b> and the other text tools (Underline, Strikeout, Redact...)
 mark from a click on the first letter to a click on the last. A <b>Dimension</b>'s points are
 clicks too (in the other modes a drag gives
-its first two).</li>
-<li><b>Polygon / polyline:</b> click each point; double-click or Enter to finish, Backspace to take back the last point,
-Escape to cancel.</li>
+its first two).</p>
+<h3 id="shapes-6">Polygon / polyline</h3>
+<p>Click each point; double-click or Enter to finish, Backspace to take back the last point,
+Escape to cancel.</p>
+<ul>
 <li>With a drawing tool (other than the Pen, which always draws), clicking an existing markup selects it, and dragging moves it or its
 points, without changing tools. <b>Shift+click on a markup</b> starts a new one right there
 instead (to start a line at the end of another, say): nothing is selected or moved, and the
@@ -1066,24 +1211,33 @@ point snaps to the markup's end or corner when snapping is on. The pointer shows
 cross while Shift is held. <b>In CAD mode</b> a drawing tool always draws, as in AutoCAD, with no
 Shift needed: a click on a markup starts the new one there (snapped to its end or corner); select
 markups with Edit objects or Select.</li>
-<li><b>Hold Shift</b> while drawing:
+</ul>
+<h3 id="shapes-8">Hold Shift</h3>
+<div>While drawing:
   <ul>
   <li>lines, arrows, measurements and polyline segments snap to 45&deg; steps (horizontal,
   vertical or diagonal);</li>
   <li>rectangles, ellipses and clouds become perfect squares and circles.</li>
-  </ul></li>
-<li><b>Hold Shift while resizing</b> from a corner: squares and circles stay perfect, other
-markups keep their proportions. Shift while dragging a line's end keeps it at 45&deg; steps. Shift while dragging a corner of a polygon, a polyline or a measurement keeps its sides straight (0, 45 or 90&deg;): near a spot where both its sides come out straight, it lands there (a square corner); elsewhere it slides along the nearest straight side, which gets longer or shorter.</li>
-<li><b>Eraser</b> (X): click a markup to delete it, or drag a box to delete everything inside.</li>
-<li><b>Erase content</b> (Shift+E; Home tab, Tools menu): like Bluebeam's,
+  </ul></div>
+<h3 id="shapes-9">Hold Shift while resizing</h3>
+<p>From a corner: squares and circles stay perfect, other
+markups keep their proportions. Shift while dragging a line's end keeps it at 45&deg; steps. Shift while dragging a corner of a polygon, a polyline or a measurement keeps its sides straight (0, 45 or 90&deg;): near a spot where both its sides come out straight, it lands there (a square corner); elsewhere it slides along the nearest straight side, which gets longer or shorter.</p>
+<h3 id="shapes-10">Eraser</h3>
+<p class="shortcut">X</p>
+<p>Click a markup to delete it, or drag a box to delete everything inside.</p>
+<h3 id="shapes-11">Erase content</h3>
+<p class="where">Shift+E; Home tab, Tools menu</p>
+<p>Like Bluebeam's,
 drag a box to permanently delete the page's own content inside it: text, images and lines.
 Lines and curves that cross the edge of the box are cut there, so a wall running through the box
 keeps its outside parts. A filled shape that crosses the edge (a solid color, a hatch pattern or a
 gradient) keeps its outside part and loses what was inside the box; one entirely inside is
 removed. Markups aren't touched (use the Eraser for those, which deletes a markup whole). Ctrl+Z
 undoes it. Unlike redaction it leaves no black box; for confidential information use Redact, which
-also cleans hidden copies (Erase content keeps the outline of a cut fill in the file, hidden).</li>
-<li><b>Capture area</b> (Shift+P; Home tab, Tools menu): like Bluebeam's Snapshot, drag a box to
+also cleans hidden copies (Erase content keeps the outline of a cut fill in the file, hidden).</p>
+<h3 id="shapes-12">Capture area</h3>
+<p class="where">Shift+P; Home tab, Tools menu</p>
+<p>Like Bluebeam's Snapshot, drag a box to
 copy that area, markups included. Ctrl+V in KanzonasPDF pastes it at the same size, on any page
 or in another document, <b>into the page itself</b> (page content, not a markup): <b>Edit
 objects</b> (Shift+O) moves, resizes or deletes it, and <b>Erase content</b> erases in it, as in
@@ -1099,34 +1253,43 @@ after a capture of a large scan waits a moment for it). Captures pasted earlier 
 again stay as they are inside the new one (lines stay lines); after many captures of captures of
 one spot, the ones holding the most are kept as one picture each, at their own resolution, so
 the page stays quick to draw. The capture also pastes as a picture into Word, Excel, email and
-other programs.</li>
-</ul>
+other programs.</p>
+
 
 <h2 id="snap">Grid and snapping</h2>
-<ul>
-<li><b>Show grid</b> (View menu or toolbar) draws a grid over the page. It's only on screen:
-it isn't saved in or printed with the PDF.</li>
-<li><b>Grid settings</b> (View menu; on the ribbon under the arrow at the right of the snap
-switches): the spacing in inches, millimeters or points, measured on
+<h3 id="snap-0">Show grid</h3>
+<p>(View menu or toolbar) draws a grid over the page. It's only on screen:
+it isn't saved in or printed with the PDF.</p>
+<h3 id="snap-1">Grid settings</h3>
+<p class="where">View menu; on the ribbon under the arrow at the right of the snap
+switches</p>
+<p>The spacing in inches, millimeters or points, measured on
 the paper, and how often a darker line is drawn. When zoomed far out, only the darker lines
-are shown.</li>
-<li><b>Snap to grid:</b> points you draw or drag jump to the nearest grid intersection.</li>
-<li><b>Snap to objects:</b> points jump to nearby markup corners, edge midpoints, centers and
+are shown.</p>
+<h3 id="snap-2">Snap to grid</h3>
+<p>Points you draw or drag jump to the nearest grid intersection.</p>
+<h3 id="snap-3">Snap to objects</h3>
+<p>Points jump to nearby markup corners, edge midpoints, centers and
 line ends, to the drawing's own line ends, midpoints and corners (useful on CAD sheets), and to
 the corners, edge midpoints and center of the page's pictures (also turned ones), so a CAD
-command's base point can be a picture's corner.</li>
+command's base point can be a picture's corner.</p>
+<ul>
 <li>The snap options are in the View menu and toolbar, in the <b>Grid &amp; snap</b> group of
 the ribbon's View tab, the <b>Scale &amp; snap</b> group of the Measure tab and the <b>Snap</b>
 group of the Arrange tab, in Grid settings, and in Preferences &gt; Pages and display.</li>
-<li><b>Snap to page</b>:
-points jump to the page's corners, the middles of its edges and its center, and onto its edges,
-so a markup can be lined up exactly with the edge or the middle of the page.</li>
+</ul>
+<h3 id="snap-5">Snap to page</h3>
+<p>Points jump to the page's corners, the middles of its edges and its center, and onto its edges,
+so a markup can be lined up exactly with the edge or the middle of the page.</p>
+<ul>
 <li>A pink square shows an object snap, a green circle a page snap, a blue cross a grid snap.
 When several are on, a nearby object wins, then the page, then the grid.</li>
 <li>Snapping works for shapes, lines, measurements, polygons, callouts, text boxes, stamps,
 notes and counts, and when moving or resizing markups. The pen and text markup tools don't
 snap.</li>
-<li><b>Dragging a markup or a picture</b> (also a picture or other item of the page itself, moved
+</ul>
+<h3 id="snap-8">Dragging a markup or a picture</h3>
+<p>(also a picture or other item of the page itself, moved
 with Edit objects) snaps its whole box: with Snap to page, its left edge, center or right edge
 lines up with the page's left edge, center or right edge, and its top, middle or bottom with the
 page's, each way on its own, and a green dashed guide shows what it lined up with (drop a picture
@@ -1134,33 +1297,38 @@ near the middle of the sheet and it settles exactly in the middle); with Snap to
 its corners, edge middles or center goes onto a nearby markup's point or a point of the drawing
 itself (line ends and midpoints, corners; for the page's own items moved with Edit objects, not
 their own points where they were; with both on, whichever is nearer); with Snap to grid, its
-top-left corner goes to the grid.</li>
-<li><b>Hold Alt</b> while drawing or dragging to place a point freely, without snapping.</li>
-</ul>
+top-left corner goes to the grid.</p>
+<h3 id="snap-9">Hold Alt</h3>
+<p>While drawing or dragging to place a point freely, without snapping.</p>
+
 
 <h2 id="kinds">Markup or page content</h2>
 <p>What you add to a PDF is one of two kinds, and KanzonasPDF says which at every step.</p>
-<ul>
-<li><b>Markups</b> (annotations: highlights, comments, notes, shapes and lines drawn with the
+<h3 id="kinds-0">Markups</h3>
+<p>(annotations: highlights, comments, notes, shapes and lines drawn with the
 Markup tab's tools, stamps, measurements) sit <b>on top of the page</b>. They can be moved,
 hidden, deleted, put on layers or flattened, and the page under them stays as it was; other
-PDF readers list them as comments.</li>
-<li><b>Page content</b> is the page itself: its own text, lines and pictures. <b>Edit text</b>
+PDF readers list them as comments.</p>
+<h3 id="kinds-1">Page content</h3>
+<p>Is the page itself: its own text, lines and pictures. <b>Edit text</b>
 (also new text), <b>Edit objects</b>, the <b>Image</b> tool, <b>Erase content</b> and the
 <b>Drawing</b> tab's tools change it. What they write is part of the page: every reader shows and prints it, and it can't be
-hidden or taken off as a markup can.</li>
-<li><b>How to tell:</b> the Properties panel shows a tag above its title, <b>Markup: on top of
+hidden or taken off as a markup can.</p>
+<h3 id="kinds-2">How to tell</h3>
+<p>The Properties panel shows a tag above its title, <b>Markup: on top of
 the page</b> (violet) or <b>Page content: changes the page itself</b> (teal), for what's
 selected and for the tool you're about to use. Each tool's tooltip starts with
-<b>Markup:</b> or <b>Page content:</b> too.</li>
-<li><b>Highlighting text two ways:</b> the <b>Highlight</b> tool (Markup tab) adds a highlight
+<b>Markup:</b> or <b>Page content:</b> too.</p>
+<h3 id="kinds-3">Highlighting text two ways</h3>
+<p>The <b>Highlight</b> tool (Markup tab) adds a highlight
 markup over the words: it can be removed, and a reviewer sees it as a comment. <b>Text
 background</b> (Properties, or the <b>ab</b> button above the box while editing text) colors
 the words' background in the page itself, as a highlighter pen on paper: it's part of each
 word's style, so it moves and rewraps with its words, prints always and isn't a comment. The
 same goes for <b>Underline</b> and <b>Strikethrough</b>: the Markup tab's are markups; the ones
-in Properties while editing text change the text itself.</li>
-<li><b>The page's text in Properties:</b> select text with Edit objects (or in CAD mode) and
+in Properties while editing text change the text itself.</p>
+<h3 id="kinds-4">The page's text in Properties</h3>
+<p>Select text with Edit objects (or in CAD mode) and
 Properties shows its <b>Font</b>, <b>Font size</b>, <b>Bold</b>, <b>Italic</b>,
 <b>Underline</b>, <b>Strikethrough</b>, <b>Text color</b> and <b>Text background</b> (blank, or
 "several", when the selected text differs). A change goes to all of it: the text is written
@@ -1170,48 +1338,54 @@ own width, as Edit text does; a single line (a label), sideways text and blocks 
 written where they are, their lines spread apart (or drawn together) as much as the size grows
 (or shrinks). Text at an angle other than a quarter turn (a diagonal watermark) gets no
 underline, strikethrough or background. To change single words, edit the text (Edit text) and
-select them in the box.</li>
-</ul>
+select them in the box.</p>
+
 
 <h2 id="drawing">Drawing tab: lines and shapes drawn into the page</h2>
 <p>The <b>Drawing</b> tab draws lines and shapes into the page itself, as its own vector
 drawing, the way a CAD program's lines are part of a plotted sheet. The Markup tab's shapes stay
 markups, on top of the page (see Markup or page content).</p>
-<ul>
-<li><b>Tools:</b> Line, Arrow, Polyline, Polygon, Rectangle, Ellipse, Circle, Arc, Cloud and
+<h3 id="drawing-0">Tools</h3>
+<p>Line, Arrow, Polyline, Polygon, Rectangle, Ellipse, Circle, Arc, Cloud and
 Pen (also in Tools &gt; Drawing). They're drawn exactly as the Markup tab's shapes of the same
 name: a drag (in CAD mode, click, move, click); Polyline and Polygon a click at each point,
 double-click or Enter to finish; Arc the start, a point it passes through, then the end. The
 previews, snapping, Shift (45&deg; steps, squares and circles) and the CAD command line work
 the same. A Drawing tool always draws: a click on a markup doesn't pick it. On the CAD command
-line, "rect" is still the Markup tab's Rectangle: type "drawing rect" for this one.</li>
-<li><b>Style:</b> with a Drawing tool picked, the Properties panel shows that tool's style for
+line, "rect" is still the Markup tab's Rectangle: type "drawing rect" for this one.</p>
+<h3 id="drawing-1">Style</h3>
+<p>With a Drawing tool picked, the Properties panel shows that tool's style for
 the next shapes: Line color, Fill (and No border, No fill), Line width, Line style, the Start
 and End arrowhead and Middle arrow of lines (none, open or closed), Opacity and Fill opacity.
 Black, 1 pt, by default, as a drawing's lines usually are; saved for next time, apart from the
-markup tools' styles. A shape with neither a line color nor a fill draws nothing.</li>
-<li><b>Its own layer:</b> everything the Drawing tab draws goes on one layer of the PDF,
+markup tools' styles. A shape with neither a line color nor a fill draws nothing.</p>
+<h3 id="drawing-2">Its own layer</h3>
+<p>Everything the Drawing tab draws goes on one layer of the PDF,
 <b>KanzonasPDF drawing</b>, made the first time you draw. The Layers panel lists it: untick it
 to hide the drawing, on screen and in print, as other PDF programs that show layers do.
-Drawing on it again while it's hidden shows it.</li>
-<li><b>Telling it apart from markups:</b> its own tab, its own layer, the Properties tag
+Drawing on it again while it's hidden shows it.</p>
+<h3 id="drawing-3">Telling it apart from markups</h3>
+<p>Its own tab, its own layer, the Properties tag
 <b>Page content: changes the page itself</b> for its tools and for what they drew, and an
 <b>orange</b> selection when Edit objects or CAD mode selects it (the page's other lines and
-shapes show blue); Properties also says it's on the layer KanzonasPDF drawing.</li>
-<li><b>Changing it afterwards:</b> it's the page's own drawing, so <b>Edit objects</b> (on the
+shapes show blue); Properties also says it's on the layer KanzonasPDF drawing.</p>
+<h3 id="drawing-4">Changing it afterwards</h3>
+<p>It's the page's own drawing, so <b>Edit objects</b> (on the
 Drawing tab too) works on it as on any of the page's lines: select, move, resize, rotate,
 delete and copy it; change its Line color, Fill color, Line width, Line style and arrowheads in
 Properties; put it To front, Forward, Backward or To back; Group it with the drawing's own lines
 (each keeps its layer inside the group) and Ungroup. It isn't in the Markups list and can't be
-flattened: it's already part of the page.</li>
-<li><b>Convert to drawing</b> (Drawing tab, Tools &gt; Drawing, a markup's right-click menu):
-the selected shape and line markups (rectangles, ellipses, circles, clouds, polygons, lines,
+flattened: it's already part of the page.</p>
+<h3 id="drawing-5">Convert to drawing</h3>
+<p class="where">Drawing tab, Tools &gt; Drawing, a markup's right-click menu</p>
+<p>The selected shape and line markups (rectangles, ellipses, circles, clouds, polygons, lines,
 arrows, polylines, arcs and pen strokes) become page drawing on the KanzonasPDF drawing layer,
 looking exactly as they did, and are no longer markups. Measurements, notes, stamps, text
-boxes, callouts and highlights stay markups.</li>
-<li><b>Undo:</b> each shape drawn is one step, and so is each Convert to drawing. Save keeps
-them, and the file opened again has them on their layer.</li>
-</ul>
+boxes, callouts and highlights stay markups.</p>
+<h3 id="drawing-6">Undo</h3>
+<p>Each shape drawn is one step, and so is each Convert to drawing. Save keeps
+them, and the file opened again has them on their layer.</p>
+
 
 <h2 id="properties">Colors, borders and styles (Properties panel)</h2>
 <ul>
@@ -1219,27 +1393,40 @@ them, and the file opened again has them on their layer.</li>
 for next time. With a markup selected, it changes <b>that markup</b>. The panel's title says
 which: <b>Selected: Rectangle</b> on a blue band (the markup on the page), or <b>Rectangle:
 default style</b> on an amber band (the next ones you make with the tool).</li>
-<li><b>What you just drew is selected</b>, with its tool still picked: change its color,
+</ul>
+<h3 id="properties-1">What you just drew is selected</h3>
+<p>, with its tool still picked: change its color,
 width or opacity in Properties right away, and drag again to draw the next one (that one is
 then the one selected). Click an empty spot or press Esc to deselect it; Properties then sets
-the tool's style again. (In CAD mode, as in AutoCAD, what you draw isn't selected.)</li>
-<li><b>Set as Default</b> (right-click a markup): its style becomes its tool's default style,
-for the next ones you make with that tool (as Bluebeam's Set as Default).</li>
+the tool's style again. (In CAD mode, as in AutoCAD, what you draw isn't selected.)</p>
+<h3 id="properties-2">Set as Default</h3>
+<p class="where">right-click a markup</p>
+<p>Its style becomes its tool's default style,
+for the next ones you make with that tool (as Bluebeam's Set as Default).</p>
+<ul>
 <li>The <b>Opacity</b> slider applies when you let go of it, click its track, or press the
 arrow keys on it. Picture markups, including captures pasted into the gray beside a page, take
 an opacity too.</li>
-<li><b>Fill opacity</b> (text boxes, callouts, rectangles, ellipses, polygons, clouds, Area,
-Perimeter and Volume): how solid the fill is, from 100 (solid) to 0 (none), while the outline
+</ul>
+<h3 id="properties-4">Fill opacity</h3>
+<p class="where">text boxes, callouts, rectangles, ellipses, polygons, clouds, Area,
+Perimeter and Volume</p>
+<p>How solid the fill is, from 100 (solid) to 0 (none), while the outline
 and the text keep the <b>Opacity</b>; the fill is drawn at both together (a fill opacity of
 50 on a markup at an opacity of 50 is a quarter solid). It's drawn in the markup itself, so
-other PDF viewers show it too.</li>
+other PDF viewers show it too.</p>
+<ul>
 <li>Line color, fill (or <b>No fill</b>), <b>No border</b> for boxes and shapes, text color,
 line width, font size, arrowheads, cloud border, opacity.</li>
-<li><b>Arrowhead size</b> (lines, arrows, polylines, arcs, curves, callouts and dimensions): its
+</ul>
+<h3 id="properties-6">Arrowhead size</h3>
+<p class="where">lines, arrows, polylines, arcs, curves, callouts and dimensions</p>
+<p>Its
 arrowheads and other line ends, and its middle arrow, from 25% to 500% of the size its line width
 gives (100%), so a thin line can have big heads. Other PDF programs know its ends; one that draws
-the markup anew from its settings draws them at the usual size.</li>
-<li><b>Picking a color</b>: every color button and color command (Properties, Edit objects'
+the markup anew from its settings draws them at the usual size.</p>
+<h3 id="properties-7">Picking a color</h3>
+<p>Every color button and color command (Properties, Edit objects'
 <b>Line color...</b>, <b>Fill color...</b> and <b>Text color...</b>, the text editing box,
 <b>Bookmark color...</b>, Watermark, Background, Batch processing) opens the same color window. Above the usual color
 chooser it has two rows of swatches: <b>Recent</b>, the last 12 colors you picked anywhere in
@@ -1247,7 +1434,8 @@ KanzonasPDF, newest first (still there after a restart), and <b>In this document
 colors the open document's markups use (their line, fill and text colors), the most used first.
 Click a swatch to pick its color; point at it to see its value (#rrggbb). Any color you pick,
 from a swatch or from the chooser, moves to the front of Recent. A row shows only when it has
-colors (no document open: no In this document row).</li>
+colors (no document open: no In this document row).</p>
+<ul>
 <li>Lines (Line, Arrow, Polyline, Arc, Curve): <b>Start arrowhead</b> and <b>End arrowhead</b>,
 each its own kind (open, closed, reversed, circle, square, diamond, bar, or none), so a line can
 point both ways; <b>Middle arrow</b> (open or closed), halfway along it, pointing the way it was
@@ -1256,8 +1444,12 @@ is wide. When one end is closed (filled), a circle, square or diamond at the oth
 too: a PDF line has one fill color for its ends. The middle arrow is drawn into the markup
 itself, as PDF has no middle arrowhead: KanzonasPDF keeps it, but another program that draws
 the markup again from its settings shows the line without it.</li>
-<li><b>Reset defaults</b> puts a tool back to its original style.</li>
-<li><b>Tool chest</b> (F8, or the View tab): your favorite markup styles, one click away. F8
+</ul>
+<h3 id="properties-9">Reset defaults</h3>
+<p>Puts a tool back to its original style.</p>
+<h3 id="properties-10">Tool chest</h3>
+<p class="where">F8, or the View tab</p>
+<p>Your favorite markup styles, one click away. F8
 or the button opens it and, when it's showing, closes it again (if it's behind the Properties
 tab, it's brought to the front). Click an entry, then
 draw: you get that tool with that color and size, and the tool's normal settings stay as they
@@ -1265,8 +1457,8 @@ were. It starts with a few ready-made entries (red revision cloud, yellow and gr
 red arrow, blue box, red note text box, yellow callout, APPROVED and REJECTED stamps); rename
 or delete them (right-click). To save your own: draw and style a markup, select it and click
 <b>Add</b>. <b>More</b> &gt; Add the starter tools brings the ready-made ones back; Export /
-Import tool chest shares a chest with others.</li>
-</ul>
+Import tool chest shares a chest with others.</p>
+
 
 <h2 id="rotate">Rotating markups</h2>
 <ul>
@@ -1283,17 +1475,22 @@ Align centers (horizontally), Align right, Align top, Align middles (vertically)
 The items can be of any kind and mixed: markups, and the page's own lines, shapes, pictures and
 text selected with Edit objects or a CAD mode selection box. Text of the page only moves (its
 box keeps its size). The whole change is one Ctrl+Z.</li>
-<li><b>Align relative to:</b> Align to first selected (the default), Align to last selected,
+</ul>
+<h3 id="arrange-1">Align relative to</h3>
+<p>Align to first selected (the default), Align to last selected,
 Align to whole selection, or Align to page. Choose it in the toolbar dropdown or Arrange &gt;
 Align relative to. First and last go by the order you selected things in, markups and the
-page's own objects alike. The first-selected markup has a bolder outline.</li>
-<li><b>Distribute horizontally</b> / <b>Distribute vertically</b> (three or more): equal gaps,
-the outer two stay put.</li>
-<li><b>Bring to front</b> (Ctrl+Shift+]), <b>Bring forward</b> (Ctrl+]),
+page's own objects alike. The first-selected markup has a bolder outline.</p>
+<h3 id="arrange-2">Distribute horizontally</h3>
+<p>/ <b>Distribute vertically</b> (three or more): equal gaps,
+the outer two stay put.</p>
+<h3 id="arrange-3">Bring to front</h3>
+<p>(Ctrl+Shift+]), <b>Bring forward</b> (Ctrl+]),
 <b>Send backward</b> (Ctrl+[), <b>Send to back</b> (Ctrl+Shift+[). With pictures or shapes of
 the page itself selected (Edit objects tool), these change their order on the page instead
-(see Editing the PDF's own pictures, shapes and text).</li>
-<li><b>Group</b> (Ctrl+Shift+G; Arrange menu, the Arrange tab's Group group, or the right-click
+(see Editing the PDF's own pictures, shapes and text).</p>
+<h3 id="arrange-4">Group</h3>
+<p>(Ctrl+Shift+G; Arrange menu, the Arrange tab's Group group, or the right-click
 menu) makes the selected markups one group: a click on any of them selects them all, so they
 move, copy, change style (Properties) and delete together, and copies are a group too.
 <b>Ungroup</b> (Ctrl+Alt+G) makes them separate again. Grouping groups already grouped among
@@ -1315,27 +1512,31 @@ that belong to different tags. Markups and the page's own objects can't be one g
 the two apart): with both selected Group stays grayed out, and its tooltip says why. A selected
 group shows as one box, and Properties names it with what it holds, for example
 <b>Selected: Group (31 objects)</b> (the objects in groups inside it counted too). On a big
-drawing grouping and moving a group are quick: they work from the objects as already read.</li>
-<li><b>Flip horizontally</b> / <b>Flip vertically</b> (Arrange menu, the Group group, or the
+drawing grouping and moving a group are quick: they work from the objects as already read.</p>
+<h3 id="arrange-5">Flip horizontally</h3>
+<p>/ <b>Flip vertically</b> (Arrange menu, the Group group, or the
 right-click menu) mirror the selection left for right or top for bottom across its middle, as
 the page is shown; a group flips as one (each part to its mirrored place), and the page's own
 objects selected with Edit objects flip too. CAD mode's Mirror does the same across any line
-you click. Text keeps reading the right way round.</li>
-</ul>
+you click. Text keeps reading the right way round.</p>
+
 
 <h2 id="objects">Objects panel and locking</h2>
-<ul>
-<li><b>Objects</b> panel (View &gt; Objects panel, or its icon on the panel strip): every markup on the
+<h3 id="objects-0">Objects</h3>
+<p>Panel (View &gt; Objects panel, or its icon on the panel strip): every markup on the
 current page, from front (top of the list) to back. Click a row to select that markup even
 when it's completely covered by others; Ctrl/Shift+click selects several. Front, Up, Down
-and Back change the stacking order.</li>
-<li><b>Lock</b> column, or Arrange &gt; <b>Lock selected</b> (Ctrl+L): a locked markup behaves
+and Back change the stacking order.</p>
+<h3 id="objects-1">Lock</h3>
+<p>Column, or Arrange &gt; <b>Lock selected</b> (Ctrl+L): a locked markup behaves
 as if it were part of the page. It can't be clicked, moved, selected or erased, and dragging
 on it starts a selection box or a new markup instead. Untick Lock (or Arrange &gt;
 <b>Unlock all markups</b>) to edit it again. The lock is the PDF's standard "locked" flag, so
-Acrobat and PDF-XChange respect it too.</li>
-<li><b>Show</b> column: hide a single markup (it stays in the file; untick Show markups in the
-Review menu hides them all).</li>
+Acrobat and PDF-XChange respect it too.</p>
+<h3 id="objects-2">Show</h3>
+<p>Column: hide a single markup (it stays in the file; untick Show markups in the
+Review menu hides them all).</p>
+<ul>
 <li>The last row, <b>Page content</b>, is the original PDF itself. Its text and drawing aren't
 separate objects you can pick (a CAD sheet can contain over 100,000 line pieces); use Edit
 text for its text and the Layers tab for CAD layers.</li>
@@ -1345,45 +1546,53 @@ text for its text and the Layers tab for CAD layers.</li>
 <ul>
 <li>Stamp tool (M): pick a stamp in Properties (Approved, Draft, ... or type your own text),
 then click to place it.</li>
-<li><b>Add my name</b> and <b>Add the date</b> are separate checkboxes. Changing them on a
-placed stamp redraws it (a re-added date shows today's date).</li>
-<li><b>Add image stamp...</b> adds your own picture (PNG/JPG) to the stamp list. A stamp shows
-at most 200 characters of its text, and a fill-in stamp at most 20 rows.</li>
-<li><b>Fill-in stamps:</b> <b>Fill-in: PO # / Date ordered</b> and <b>Fill-in: Req # / Date
+</ul>
+<h3 id="stamps-1">Add my name</h3>
+<p>And <b>Add the date</b> are separate checkboxes. Changing them on a
+placed stamp redraws it (a re-added date shows today's date).</p>
+<h3 id="stamps-2">Add image stamp...</h3>
+<p>Adds your own picture (PNG/JPG) to the stamp list. A stamp shows
+at most 200 characters of its text, and a fill-in stamp at most 20 rows.</p>
+<h3 id="stamps-3">Fill-in stamps</h3>
+<p><b>Fill-in: PO # / Date ordered</b> and <b>Fill-in: Req # / Date
 submitted</b> in the stamp list. When you click to place one, a box asks for the number and the
 date (the date starts as today, in your Preferences &gt; You date format). Double-click a placed
 one to change what it says; it resizes to fit. Its comment text (in the Markups list, its CSV
-and other PDF programs) reads like "PO # PO-4471, Date ordered 10/26/2026".</li>
-</ul>
+and other PDF programs) reads like "PO # PO-4471, Date ordered 10/26/2026".</p>
+
 
 <h2 id="legends">Legends</h2>
-<ul>
-<li><b>Legend</b> (Markup tab, Tools &gt; Markup &gt; Legend; on the CAD tab under Stamp's arrow), as in
+<h3 id="legends-0">Legend</h3>
+<p>(Markup tab, Tools &gt; Markup &gt; Legend; on the CAD tab under Stamp's arrow), as in
 Bluebeam: click where its top-left corner goes, or drag a box to set its width (its text is
 sized to fit). It places a box listing the kinds of markups used: each row has a small sample
 drawn in that markup's own style (color, line width, fill, cloud, arrowhead...), its label (the
 tool's name, or the markup's subject when it has one, as markups from Bluebeam often do; a
 count's group name; a stamp's word) and how many there are. Markups of one kind in different
 styles (red clouds and blue clouds) get a row each. Measurements also show their total length,
-area or volume, in the page's units (Measure &gt; Set scale).</li>
-<li><b>It updates by itself</b> when markups are added, changed or deleted, as part of the same
+area or volume, in the page's units (Measure &gt; Set scale).</p>
+<h3 id="legends-1">It updates by itself</h3>
+<p>When markups are added, changed or deleted, as part of the same
 change: Ctrl+Z takes the markup and the legend's update back together, and Redo puts both back.
 It never counts itself or another legend, nor hidden markups, redaction marks, signature
 placeholders, or the replies and review statuses of a comment thread (they're part of the markup
-they answer). Applying redactions draws it again from the markups left (see Redaction).</li>
-<li><b>Options</b> (Properties panel: set them before placing, with the Legend tool picked, or on
-a selected legend): <b>Title</b> (Legend to start with; empty for none), <b>Markups from</b>
+they answer). Applying redactions draws it again from the markups left (see Redaction).</p>
+<h3 id="legends-2">Options</h3>
+<p class="where">Properties panel: set them before placing, with the Legend tool picked, or on
+a selected legend</p>
+<p><b>Title</b> (Legend to start with; empty for none), <b>Markups from</b>
 <b>This page</b> or the <b>Whole document</b> (every page, the totals in this page's units),
 <b>Show the count</b>, <b>Show measurement totals</b>, <b>Text size</b>, <b>Border</b> and its
-color, the fill and the text color.</li>
+color, the fill and the text color.</p>
+<ul>
 <li>It moves, resizes (its text grows or shrinks with the box), copies, locks and undoes like
 any markup. It's a standard stamp markup with its own appearance, so other PDF programs show and
 print it as it looks here, and Flatten comments makes it part of the page.</li>
 </ul>
 
 <h2 id="images">Pictures and attached files (videos and more)</h2>
-<ul>
-<li><b>Image</b> tool: drag a box and pick a picture (PNG, JPEG, BMP, GIF, TIFF) or an SVG
+<h3 id="images-0">Image</h3>
+<p>Tool: drag a box and pick a picture (PNG, JPEG, BMP, GIF, TIFF) or an SVG
 drawing. It's fitted inside the box keeping its proportions; just click instead to place it at
 its natural size. An SVG goes in as its own lines, shapes and text, sharp at any zoom, as one
 group in <b>Edit objects</b> (Ungroup takes it apart into its shapes); a picture an SVG only
@@ -1392,16 +1601,22 @@ The picture is embedded in the PDF at its original quality and file size and bec
 the page itself, like Acrobat's Add Image: PDF viewers can't move or delete it. Move, resize,
 rotate or delete it with <b>Edit objects</b> (Shift+O), as in Acrobat and PDF-XChange. For a
 picture that stays a movable markup, use <b>Add image stamp...</b> with the Stamp tool. Placed
-signatures, initials and dates are part of the page the same way.</li>
-<li><b>Attach file</b> tool: click where the paperclip icon should go and pick any file, such
+signatures, initials and dates are part of the page the same way.</p>
+<h3 id="images-1">Attach file</h3>
+<p>Tool: click where the paperclip icon should go and pick any file, such
 as a video, spreadsheet or photo. The file is embedded inside the PDF, so it travels with it.
 <b>Double-click the icon</b> to open the file in the program Windows uses for it (videos play
-in your normal video player). Adobe Acrobat, Bluebeam and PDF-XChange can open these too.</li>
+in your normal video player). Adobe Acrobat, Bluebeam and PDF-XChange can open these too.</p>
+<ul>
 <li>Videos don't play inside the page: that only works in a few PDF readers, so attaching
 is the reliable way to send a video with a PDF. Large files make the PDF just as much larger
 (you're warned above 50 MB).</li>
-<li><b>Attachments</b> (Document menu): every file attached to this PDF, including ones added
-by other programs. Open, Save as, Go to its page, or Delete.</li>
+</ul>
+<h3 id="images-3">Attachments</h3>
+<p class="where">Document menu</p>
+<p>Every file attached to this PDF, including ones added
+by other programs. Open, Save as, Go to its page, or Delete.</p>
+<ul>
 <li>For your safety, Open asks first and only opens common documents, pictures, sound,
 video and drawings (PDF, text, Word/Excel/PowerPoint without macros, images, MP3/MP4,
 DWG/DXF...). Anything else, including programs, scripts, web pages and Office files with
@@ -1418,7 +1633,9 @@ filled areas, CAD line work) that are part of the page itself, not on markups (i
 mouse mode it takes the markups drawn on the drawing too: see CAD mode). Point at an object
 to see it outlined; click to select it. Lines are picked up within a few pixels; a filled shape
 is picked up anywhere inside it.</li>
-<li><b>Text:</b> the page's own text (text you added, and the text of the PDF) is selected a
+</ul>
+<h3 id="editobjects-1">Text</h3>
+<p>The page's own text (text you added, and the text of the PDF) is selected a
 paragraph at a time: click a word to select its paragraph, and everything you added in one go
 comes together. A selection box takes text only when there are no pictures or shapes in it
 (so a box around a drawing detail selects its line work, not its labels); Ctrl+click adds text
@@ -1432,8 +1649,9 @@ Duplicate (Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+D) copy it with its styles as page text,
 page or document (see Copy, cut and paste). Text isn't resized,
 rotated or re-stacked here: change its words, font and size with Edit text. Pictures and lines
 under it stay. If other text overlaps it so closely that some of its letters would go too,
-KanzonasPDF asks first. Invisible text (a scanner's recognized-text layer) isn't selected.</li>
-<li><b>Groups:</b> a drawing group the page places as one piece (flattened markups and stamps
+KanzonasPDF asks first. Invisible text (a scanner's recognized-text layer) isn't selected.</p>
+<h3 id="editobjects-2">Groups</h3>
+<p>A drawing group the page places as one piece (flattened markups and stamps
 become these, and some programs export a whole drawing as one) is selected, moved, resized,
 rotated, deleted and re-stacked as one object, as in Acrobat and PDF-XChange. A group that
 fills the whole page isn't picked by a click (that would grab the sheet whenever you click
@@ -1444,10 +1662,12 @@ selects the group.
 Right-click a group &gt; <b>Ungroup</b> to take it apart: it looks the same, but its shapes and
 pictures become separate objects you can select one by one, and its text can be changed with
 Edit text. A group holding just one other group (as many programs write them) is taken apart
-in one go; a group with groups inside still has those after one Ungroup.</li>
-<li><b>Several at once:</b> Ctrl+click adds or removes an object, or drag a box from empty space
+in one go; a group with groups inside still has those after one Ungroup.</p>
+<h3 id="editobjects-3">Several at once</h3>
+<p>Ctrl+click adds or removes an object, or drag a box from empty space
 to select everything entirely inside it (Ctrl+drag adds to the selection). In CAD drawings one
-"shape" is often many separate lines, so a box is the quickest way to grab it. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on. A plain click starts over.</li>
+"shape" is often many separate lines, so a box is the quickest way to grab it. <b>Across pages:</b> what's selected on one page stays selected (outlined in dashed blue) while you add to the selection on another; Delete deletes all of it as one step (one Undo brings it all back), and the other commands (moving, the arrow keys, Copy, Properties...) work on what's selected on the page you're on. A plain click starts over.</p>
+<ul>
 <li>Drag the selection to move it. The shapes follow the pointer (they are not an empty box),
 and text moves as itself, leaving its old spot empty, so it doesn't look copied while you drag;
 the page itself changes only when you let go, so a large group stays quick to drag. Let go
@@ -1466,13 +1686,16 @@ it); lines and shapes, or several objects, keep no angle of their own, so it sho
 arrows, 5&deg; at a time, and they turn by the difference; a new selection starts at 0). Text is moved, not
 turned, so a selection with text in it has no round handle (CAD mode's Rotate leaves text where
 it is the same way).</li>
-<li><b>Line width</b> in the <b>Properties</b> panel: with lines or shapes that have an outline
+</ul>
+<h3 id="editobjects-5">Line width</h3>
+<p>In the <b>Properties</b> panel: with lines or shapes that have an outline
 selected (Edit objects, or CAD mode), it shows their width as drawn on the page, in points (blank
 when they differ). Type a width and press Enter, or step it with the arrows, and they're drawn
 that wide, each change one step Undo takes back; the
 rest of the page stays as it was. It's the width on the page, whatever scale a line is drawn at
 in the drawing. To see every line thin for a while without changing the file, use View &gt; Show
-line weights.</li>
+line weights.</p>
+<ul>
 <li>Next to it, for the same selection: <b>Line color</b> (lines and outlines) and <b>Fill
 color</b> (filled shapes), as the drawing has them; <b>Line style</b> (solid, dashed, dotted,
 dash-dot); and, for lines (straight, polylines and curves, not closed shapes), <b>Start
@@ -1487,17 +1710,21 @@ have Arrowhead size too.</li>
 Ungroup (groups), Rotate clockwise, Rotate
 counterclockwise, Rotate by an angle..., the stacking order commands and Delete, and, for one picture, Copy picture
 (Ctrl+V pastes it as an image markup) and Save picture as.... Escape deselects.</li>
-<li><b>Duplicate</b> (Ctrl+D) puts copies of the selected text, pictures and shapes slightly
+</ul>
+<h3 id="editobjects-8">Duplicate</h3>
+<p>(Ctrl+D) puts copies of the selected text, pictures and shapes slightly
 down and to the right on the same page, selected, so you can drag them into place. <b>Copy</b>
 (Ctrl+C), <b>Cut</b> (Ctrl+X) and <b>Paste</b> (Ctrl+V) take them to another page or document
-(see Copy, cut and paste).</li>
-<li><b>Stacking order:</b> when the page's own objects cover each other, select one and use
+(see Copy, cut and paste).</p>
+<h3 id="editobjects-9">Stacking order</h3>
+<p>When the page's own objects cover each other, select one and use
 <b>Bring to front</b> (Ctrl+Shift+]), <b>Bring forward</b> (Ctrl+]), <b>Send backward</b>
 (Ctrl+[) or <b>Send to back</b> (Ctrl+Shift+[), from the right-click menu or Arrange. Front and
 back mean in front of or behind everything on the page, the page's text included; forward and
 backward move it past the next object it overlaps. The object keeps its colors, line style and
 transparency. If it was cut to a clipping outline where it was, it isn't any more where it
-lands.</li>
+lands.</p>
+<ul>
 <li>Only the selected objects change: moving, resizing and rotating keep their place in the
 drawing order (text printed over a picture stays on top), their colors and line styles, and
 pictures aren't recompressed, so quality doesn't drop. Ctrl+Z undoes each change.</li>
@@ -1507,9 +1734,10 @@ takes a moment while the page is read.</li>
 </ul>
 
 <h2 id="edittext">Editing the PDF's own text</h2>
-<ul>
-<li><b>New text</b> (the <b>Edit text</b> tool, Ctrl+E, Home tab: one tool both changes the
-page's text and adds to it, so there's no switching between two): <b>click an empty spot</b>
+<h3 id="edittext-0">New text</h3>
+<p class="where">the <b>Edit text</b> tool, Ctrl+E, Home tab: one tool both changes the
+page's text and adds to it, so there's no switching between two</p>
+<p><b>click an empty spot</b>
 and type (Enter finishes, Shift+Enter starts a new line; a click elsewhere finishes too). The
 text is written into the page itself, like Acrobat's Add Text: PDF viewers can't change it, and
 Edit text changes it later. When text is selected, a click on an empty spot only clears the
@@ -1532,8 +1760,10 @@ file.
 to read at the zoom, new or edited, is typed enlarged in a box just below its
 spot, and a preview at its true size, in a thin dashed outline, shows exactly where it goes.
 Drag the box to move the text; the preview follows. New text is remembered as one block: Edit text opens all of it again (see
-<b>Edit text you added</b> below).</li>
-<li><b>Select, move and copy text with Edit text</b> (as text boxes in PowerPoint): a
+<b>Edit text you added</b> below).</p>
+<h3 id="edittext-1">Select, move and copy text with Edit text</h3>
+<p class="where">as text boxes in PowerPoint</p>
+<p>A
 <b>click</b> on text selects it as one piece, its paragraph or everything you added in
 one go, with an outline around it, and Properties shows its font, size and style (changed there,
 it changes the selected text). <b>Press on it and drag</b> to move it: the text itself follows
@@ -1543,8 +1773,9 @@ it as with Edit objects (see Copy, cut and paste), also from the right-click men
 adds text to the selection, a box dragged from empty space selects the text inside it, and
 Escape or a click on empty space clears it (with nothing selected, a click there types new
 text, above). A <b>double-click</b> opens the text to type in it
-(see below); right-click &gt; <b>Edit text</b> does the same.</li>
-<li><b>Edit text you added:</b> with the Edit text tool, double-click any line of text you added (or
+(see below); right-click &gt; <b>Edit text</b> does the same.</p>
+<h3 id="edittext-2">Edit text you added</h3>
+<p>With the Edit text tool, double-click any line of text you added (or
 pasted with Edit objects): all of it opens, in a box of the width its words wrap
 to (as wide as its lines when they didn't wrap), with its line breaks (Shift+Enter) and each
 word in its own style, the cursor on the word you clicked. Press Enter and it's written back as
@@ -1553,18 +1784,21 @@ and opening the file again don't move it. Drag a side handle to change the width
 outline to move it. Alt+double-click still edits one line. Text added with KanzonasPDF 1.9 or before,
 or by other programs, is edited as before (a paragraph, or a line). Moved with Edit objects, it
 stays one block; a redaction applied over some of its words makes the rest ordinary text of
-the page.</li>
-<li><b>Change a line's font or size:</b> with the Edit text tool, double-click the line: Properties
+the page.</p>
+<h3 id="edittext-3">Change a line's font or size</h3>
+<p>With the Edit text tool, double-click the line: Properties
 shows the style of the text at the cursor (or click it once, and Properties changes all of it). Change the <b>Font size</b>, <b>Bold</b> or
 <b>Italic</b> there and it applies to the words selected in the box (they stay selected), or to
 all its text when nothing is selected; press Enter, with or without changing the text. A font
 picked there applies to the whole line. The choice applies to that line only: the next line you
 open keeps its own font and size again (Keep the line's font / Keep the line's size). (Picked
-before a line is open, a font or size is New text's, for the text you add.)</li>
-<li><b>Delete text:</b> with the Edit text tool, click the text and press Delete (or right-click it
+before a line is open, a font or size is New text's, for the text you add.)</p>
+<h3 id="edittext-4">Delete text</h3>
+<p>With the Edit text tool, click the text and press Delete (or right-click it
 &gt; <b>Delete</b>), or select it with the Edit objects tool and press Delete (see below). The whole paragraph goes, all
-the lines you added in one go; pictures and lines under it stay. Ctrl+Z brings it back.</li>
-<li><b>Edit a paragraph:</b> with the Edit text tool (Ctrl+E), the dashed outline under the
+the lines you added in one go; pictures and lines under it stay. Ctrl+Z brings it back.</p>
+<h3 id="edittext-5">Edit a paragraph</h3>
+<p>With the Edit text tool (Ctrl+E), the dashed outline under the
 pointer shows what a double-click edits: a whole paragraph, or one line (hold Alt for one line).
 Double-click anywhere in a paragraph: the whole paragraph opens in a box of its width with the cursor on the word you clicked, and as you
 type the words rewrap, as in Word. Press Enter and the paragraph is rewritten in its font, size,
@@ -1578,8 +1812,9 @@ where they were, since the words have moved within it). A paragraph that gets lo
 downward; it doesn't push what's below it down, so if it now runs into other text or past the
 bottom of the page, the status bar says so (Ctrl+Z undoes it). Each word keeps its own style
 through the edit and the rewrapping: its font, size, bold, italic, color, underline and
-strikethrough. The box shows them as on the page.</li>
-<li><b>Bold, italic, underline and color for single words:</b> while editing (a paragraph, a
+strikethrough. The box shows them as on the page.</p>
+<h3 id="edittext-6">Bold, italic, underline and color for single words</h3>
+<p>While editing (a paragraph, a
 line, or new text), select words and use the buttons above the box:
 <b>Bold</b> (Ctrl+B), <b>Italic</b> (Ctrl+I), <b>Underline</b> (Ctrl+U),
 <b>Strikethrough</b>, <b>Text color</b>, <b>Text background</b> (ab: the words highlighted
@@ -1603,8 +1838,9 @@ bold.
 per line of text, and move and rewrap with their words when the paragraph is edited again. A
 thin line drawn just under (or through) a run of words and as long as they are, as Word's PDF
 export writes underlines, is read as their underline; a longer line, a table border or a
-title block's rule is left where it is.</li>
-<li><b>What counts as a paragraph:</b> lines of one size, one under the other at an even line
+title block's rule is left where it is.</p>
+<h3 id="edittext-7">What counts as a paragraph</h3>
+<p>Lines of one size, one under the other at an even line
 spacing, lined up on one side (or centered), that wrap like running text. It ends at its
 short last line, so numbered steps and paragraphs with no space between them are each their
 own; a line that starts with a number or bullet ("2.", "(b)", "1.Turn", a symbol bullet)
@@ -1613,8 +1849,9 @@ edited a line at a time: single lines; drawing labels, title blocks and dimensio
 and schedule cells; a column next to another column; a heading (its size differs from the text
 under it); list items, each on its own (also a list of one-line items whose bullets are
 drawn, where every line is a sentence of its own); scanned and sideways text, and rotated
-pages.</li>
-<li><b>Edit one line:</b> <b>Alt+double-click</b> a line to edit just that line, even inside a
+pages.</p>
+<h3 id="edittext-8">Edit one line</h3>
+<p><b>Alt+double-click</b> a line to edit just that line, even inside a
 paragraph. <b>Press on text and drag</b> to move it (its paragraph, as a click selects it; its
 text and font stay as they are, each word's style and underline too).
 Editing a line: the cursor goes where you
@@ -1625,7 +1862,8 @@ to finish, Shift+Enter to start a new line, Escape to cancel. Saving, closing th
 Undo or a page change also finish an edit in progress, so typed text is never lost.
 Sideways text (turned on the page, or on a rotated page) opens in an upright box over the
 middle of the line so it's easy to type, with the cursor where you clicked along the line; the
-text stays turned on the page when you finish.</li>
+text stays turned on the page when you finish.</p>
+<ul>
 <li>Highlights, underlines, strikeouts, comments and sticky notes on that line move with it.</li>
 <li>Words the page draws invisibly (an OCR layer's words in a line, a hidden word) stay
 invisible when their line or paragraph is edited, dragged, changed by Replace text or moved with
@@ -1642,15 +1880,19 @@ Wingdings when it's installed, else as the same symbol in another font (&#10065;
 never as the letter Word stores them under (a "q"). Characters that can't be written at all, such as emoji, are named in a message, and
 nothing is changed. A line on a
 page that still has unapplied redaction marks can't be edited until you apply or remove them.</li>
-<li><b>Arabic, Persian, Urdu and Hebrew</b> (text written right to left) are edited, moved and
+</ul>
+<h3 id="edittext-12">Arabic, Persian, Urdu and Hebrew</h3>
+<p>(text written right to left) are edited, moved and
 added like any other text: the letters are joined as the language joins them, and each paragraph
 takes its direction from its first letter that has one. A Persian paragraph reads right to left
 and lines up on the right; an English one with a few Arabic words in it reads left to right, the
 Arabic words in their own order. To turn one paragraph the other way, right-click in it while
 editing and check or clear <b>Right to left</b> (the menu has it only for text with such letters).
-Such text copies and is found by Find as you typed it.</li>
-<li><b>Scanned pages</b> (a picture of the paper with recognized text over it, from your
-scanner's OCR or Recognize text): Edit text, Find and replace and moving a line change the
+Such text copies and is found by Find as you typed it.</p>
+<h3 id="edittext-13">Scanned pages</h3>
+<p class="where">a picture of the paper with recognized text over it, from your
+scanner's OCR or Recognize text</p>
+<p>Edit text, Find and replace and moving a line change the
 picture too. The old words are covered with the paper's color, and the new text is written
 to match the scan: KanzonasPDF draws the old words in each standard font and in common
 installed ones (Arial, Calibri, Times New Roman, Courier New and others), regular, bold and
@@ -1663,8 +1905,8 @@ starts with stays in the picture as long as the new text still starts with it. T
 scanned typeface can't be named from a picture, so the result is the closest available font;
 if the recognized text doesn't match the letters (the OCR misread them), Helvetica is used at
 the letters' size, and the status bar says so. The new line is real text: search, copy and Edit
-text work on it, and editing it again keeps its font.</li>
-</ul>
+text work on it, and editing it again keeps its font.</p>
+
 
 <h2 id="measure">Measuring</h2>
 <ul>
@@ -1684,38 +1926,48 @@ change as soon as a scale is set, calibrated or undone. The first measurement on
 scale (once per page) also shows a banner above the page saying so, with a <b>Set scale...</b>
 button; it goes away when the page gets a scale, or with its close button. Count and Angle
 don't depend on the scale and don't bring up the banner.</li>
-<li><b>Show scale bar</b> (View menu, Measure menu, the small icon beside "Set scale" in the
+</ul>
+<h3 id="measure-2">Show scale bar</h3>
+<p class="where">View menu, Measure menu, the small icon beside "Set scale" in the
 Measure tab's Page scale group, and
-Preferences &gt; Pages and display): draws a graphic scale at the bottom left of every page
+Preferences &gt; Pages and display</p>
+<p>Draws a graphic scale at the bottom left of every page
 that has a scale: alternating black and white segments with round numbers in the drawing's
 units (0 5' 10' 15' 20' for feet and inches, 0 1 2 3 4 m for meters; millimeters switch to
 meters for long runs). It picks a length that suits the zoom, so it stays a useful size as you
 zoom in and out, and it sits on a plate of its own so it reads on light and dark drawings
 (dark in night mode). It's on the screen only: it is never printed, exported or saved in the
-file. Your choice is remembered.</li>
-<li><b>Read scales from title blocks</b> (Measure menu, Measure tab): for a whole set at once,
+file. Your choice is remembered.</p>
+<h3 id="measure-3">Read scales from title blocks</h3>
+<p class="where">Measure menu, Measure tab</p>
+<p>For a whole set at once,
 every page gets the scale its own title block says; pages marked not to scale or without a
 note are left as they are and listed. Trust but check: a sheet printed at reduced size (a
 24x36 on 11x17 paper) still says its original scale, and nothing on the page tells. Measure
-one known dimension after reading the scales, and use Calibrate Tape Measure if it is off.</li>
-<li><b>Length</b> (Shift+M), <b>Polylength</b>, <b>Area</b> with perimeter (Shift+A), and
+one known dimension after reading the scales, and use Calibrate Tape Measure if it is off.</p>
+<h3 id="measure-4">Length</h3>
+<p>(Shift+M), <b>Polylength</b>, <b>Area</b> with perimeter (Shift+A), and
 <b>Count</b> (Shift+C, with named groups, below). Values update when you edit the markup or
-change the scale.</li>
-<li><b>Wall area from a length:</b> Length and Polylength have a <b>Height</b> in Properties, in
+change the scale.</p>
+<h3 id="measure-5">Wall area from a length</h3>
+<p>Length and Polylength have a <b>Height</b> in Properties, in
 the page's scale unit (feet when the scale is in feet and inches), "none" at first. With a height,
 the measurement shows the wall area as well (length &times; height: "Wall area 120.00 sq ft"),
 for drywall, paint, insulation or masonry, and the Measurement summary and the Excel takeoff list
 it as a <b>Wall area</b> of its own next to the length. Set it before drawing for the next
-lengths, or select a length and change it there.</li>
-<li><b>Drops and rises on runs:</b> for conduit, wire and pipe, a Polylength can count the
+lengths, or select a length and change it there.</p>
+<h3 id="measure-6">Drops and rises on runs</h3>
+<p>For conduit, wire and pipe, a Polylength can count the
 vertical runs the plan doesn't show. Select it, right-click near one of its points &gt;
 <b>Add drop or rise...</b> and type the vertical length (12'-6", or a number in the page's unit).
 Each one is named at its point ("Drop 10.00 ft"), the measurement shows its total with them
 ("27.00 ft, including 2 drops, 12.00 ft"), and the Measurement summary, the Excel takeoff and
 legends count the total. Right-click near the point again to <b>Change this drop...</b> or
 <b>Remove this drop</b>. They stay at their points when the run is moved, copied or turned, and
-Set as Default doesn't pass them on to the next Polylengths.</li>
-<li><b>Count</b> (Shift+C): click each item; each click places a marker with the next number of
+Set as Default doesn't pass them on to the next Polylengths.</p>
+<h3 id="measure-7">Count</h3>
+<p class="shortcut">Shift+C</p>
+<p>Click each item; each click places a marker with the next number of
 its group. Set it up in Properties before you click, with the Count tool picked:
 <b>Group</b> (pick one of the document's groups or type a name, such as Smoke detectors:
 the markers of a group are numbered together and totaled together in the Measurement summary
@@ -1740,8 +1992,9 @@ no gaps. A Count marker copied with Duplicate (Ctrl+D) or copy and paste takes t
 number of its group, and so do the markers on pages copied with Duplicate pages, or with Copy
 pages and Paste pages after selected (pages cut with Cut pages and pasted back keep their
 numbers, and so do pages from another document whose groups this one doesn't have). A selected marker shows a dashed box around it and its number (blue
-dashes over white, so it shows on a blue marker too).</li>
-<li><b>Find similar</b> (Measure tab, "More" group, and the Measure menu), like Bluebeam's
+dashes over white, so it shows on a blue marker too).</p>
+<h3 id="measure-8">Find similar</h3>
+<p>(Measure tab, "More" group, and the Measure menu), like Bluebeam's
 VisualSearch: counts a symbol for you. Pick Find similar and drag a box tightly around one
 symbol (a light fixture, an outlet, a sprinkler head). Choose where to look (<b>This page</b> or
 <b>All pages</b>), the Count group to <b>Count as</b> (a new one is offered, or pick one the document
@@ -1753,8 +2006,9 @@ group's highest number, as one step. <b>Check them before keeping them</b>: dele
 aren't the symbol, or press Ctrl+Z to take them all back. A symbol the group has a marker on
 already isn't counted twice, so you can search again with another sensitivity. It works on
 scanned drawings too; a box with nothing in it finds nothing. It compares pictures, so a symbol
-drawn at another size isn't found.</li>
-<li><b>Dimension</b> (Shift+D; Measure tab, "More" group, the Measure menu and the CAD tab's
+drawn at another size isn't found.</p>
+<h3 id="measure-9">Dimension</h3>
+<p>(Shift+D; Measure tab, "More" group, the Measure menu and the CAD tab's
 Measure button), like Bluebeam's Dimension and AutoCAD's aligned dimension: click the two
 points to measure, then move the pointer and click where the dimension line goes (in the
 Standard mouse mode you can also drag from the first point to the second, then click). It
@@ -1764,7 +2018,8 @@ reads upright on turned pages too. Escape cancels. Drag its grips to change it: 
 measured points (measured again) or the grip in the middle of the dimension line (nearer or
 farther from the points). Line color, width, <b>Arrowhead</b> (closed, open, slash, dot or
 none) and text size are in Properties. It is a standard PDF dimension line, so other PDF
-viewers show it as well.</li>
+viewers show it as well.</p>
+<ul>
 <li>More measurements (Measure tab, "More" group, and the Measure menu):
 <b>Angle</b>: click one end, the corner, then the other end; it shows the angle in degrees.
 <b>Radius</b>: drag from the center of a circle to its edge; it draws the circle and shows the
@@ -1773,7 +2028,10 @@ radius (R) and diameter (&Oslash;).
 <b>Volume</b>: click the corners of the area, double-click or press Enter; it shows area
 &times; depth. Set the <b>Depth</b> in the Properties panel, in the page's scale unit (feet
 when the scale is in feet and inches); changing it updates the selected measurement.</li>
-<li><b>Cut-out</b> (Measure tab, "More" group, and the Measure menu): takes an opening out of an
+</ul>
+<h3 id="measure-11">Cut-out</h3>
+<p class="where">Measure tab, "More" group, and the Measure menu</p>
+<p>Takes an opening out of an
 Area or Volume, such as a stair shaft from a floor, windows and doors from a wall, or a column
 from a slab. Select the Area or Volume (or right-click it &gt; <b>Add cut-out</b>), pick
 Cut-out, then click the opening's corners and double-click or press Enter; draw as many as you
@@ -1786,8 +2044,9 @@ crosses itself (a corner dragged over another side) measures everything it fills
 its measurement: it moves, copies, flips, undoes and saves with it, and the measurement's fill
 leaves it empty. To put one back, right-click inside it &gt; <b>Remove this cut-out</b>, or
 <b>Remove all cut-outs</b>. Other PDF viewers show the measurement with its openings and its
-net value in its comment (one that draws markups anew from scratch shows it without them).</li>
-<li><b>Measurement summary</b> (Measure tab, Measure menu) totals everything: each kind of
+net value in its comment (one that draws markups anew from scratch shows it without them).</p>
+<h3 id="measure-12">Measurement summary</h3>
+<p>(Measure tab, Measure menu) totals everything: each kind of
 measurement and each Count group, with the pages it's on, how many and the total (areas and
 volumes net of their cut-outs). <b>Export CSV...</b> saves that table. <b>Export Excel...</b>
 saves the whole takeoff as an Excel workbook (.xlsx), the start of a bill of quantities, with
@@ -1797,20 +2056,23 @@ and a subtotal of each unit); <b>By space</b> (the same for each Space, across t
 what's in no space); and <b>Items</b> (every measurement on its own row: sheet, space, kind,
 group, subject, quantity and unit, with filters on, for a pivot table or your own bill of
 quantities). Subtotals are formulas, so a quantity you change in Excel changes them. Names from
-the PDF (spaces, groups, subjects) are written as plain text, never as formulas.</li>
-<li><b>A quantity per count, and waste:</b> with the Count tool picked (or a marker selected),
+the PDF (spaces, groups, subjects) are written as plain text, never as formulas.</p>
+<h3 id="measure-13">A quantity per count, and waste</h3>
+<p>With the Count tool picked (or a marker selected),
 <b>Quantities and waste...</b> in Properties sets what each counted item of its group stands
 for: a list of items, each with its quantity per count and its unit (each fixture = 2 Box ea +
 1 Whip ea), and a <b>Waste / extra</b> percent for the group. Lengths, Polylengths, Areas,
 Perimeters and Volumes have their own <b>Waste / extra</b> in Properties. The Measurement summary
 and the Excel takeoff then show the counts, a row for each item with its resulting quantity (8
 Box ea for 4 fixtures), and a <b>With waste</b> column with the waste added. A group's setup is
-kept in the PDF, and Ctrl+Z undoes a change to it.</li>
-<li><b>Slope for roof areas:</b> an Area has a <b>Slope</b> in Properties: type a roof's pitch as
+kept in the PDF, and Ctrl+Z undoes a change to it.</p>
+<h3 id="measure-14">Slope for roof areas</h3>
+<p>An Area has a <b>Slope</b> in Properties: type a roof's pitch as
 rise to run (6:12, 6/12) or in degrees (30&deg;) and press Enter. The area it shows, sums and
 exports is then the sloped area, worked out from its plan area (net of its cut-outs): the label
-says both ("Sloped 1,341.64 sq ft", "Plan 1,200.00 sq ft at 6:12"). Empty it for a flat area.</li>
-<li><b>Space</b> (Measure tab, "More" group, the Measure menu and the CAD tab's Measure
+says both ("Sloped 1,341.64 sq ft", "Plan 1,200.00 sq ft at 6:12"). Empty it for a flat area.</p>
+<h3 id="measure-15">Space</h3>
+<p>(Measure tab, "More" group, the Measure menu and the CAD tab's Measure
 button), like Bluebeam's Spaces: a named area of a sheet (a room, a zone, a level). Click each
 corner, double-click or press Enter, and type its name (Space 1, Space 2... is offered). It is
 a see-through blue polygon with its name written in it on screen; color, outline and
@@ -1821,48 +2083,58 @@ in that space (in the smallest one where spaces overlap): the Markups list shows
 <b>Space</b> column and, when the document has spaces, has a list to show one space's markups
 (with Type set to Count, its count shows at the top, as "12 of 40"). Move a markup in or out
 and its space follows. Other PDF programs show a space as a polygon with its name as its
-comment.</li>
-</ul>
+comment.</p>
+
 
 <h2 id="pages">Pages</h2>
-<ul>
-<li><b>Rotate page left / Rotate page right:</b> Ctrl+Shift+Minus / Ctrl+Shift+Plus.</li>
-<li><b>Crop pages</b> (Pages menu, Pages tab, Tools menu): drag a box around what to keep (it snaps as shapes do: with
+<h3 id="pages-0">Rotate page left / Rotate page right</h3>
+<p>Ctrl+Shift+Minus / Ctrl+Shift+Plus.</p>
+<h3 id="pages-1">Crop pages</h3>
+<p class="where">Pages menu, Pages tab, Tools menu</p>
+<p>Drag a box around what to keep (it snaps as shapes do: with
 <b>Snap to page</b> on, to the page's corners and edges), then
 choose <b>This page</b> or <b>All pages</b> (on other pages the same box is measured from their
 top left corner). Only the visible area changes; nothing is deleted, so <b>Remove crop...</b>
 (Pages menu, Pages tab) shows the whole page again, on this page or all pages. Ctrl+Z undoes
-either. Markups stay where they are on the page, also when edited afterwards.</li>
-<li><b>Add space around page...</b> (Pages menu, Pages tab): makes the page bigger on the sides
+either. Markups stay where they are on the page, also when edited afterwards.</p>
+<h3 id="pages-2">Add space around page...</h3>
+<p class="where">Pages menu, Pages tab</p>
+<p>Makes the page bigger on the sides
 you choose, as the page is shown: type how much to add on the <b>Left</b>, <b>Top</b>,
 <b>Right</b> and <b>Bottom</b> (in inches, millimeters or points), and pick the pages (the
 current one, all, or a list such as 1-3, 5). The drawing, markups, links and form fields stay
 exactly where they are on the page; the new space is white page. It's real page: what you put
 there (comments, or other sheets pasted in with Capture area to make one combined plan) shows
 in every PDF program and prints. Ctrl+Z undoes it; <b>Crop pages</b> takes the space off again.
-A page can be at most 200 inches on a side (PDF's limit).</li>
-<li><b>Page list size:</b> drag the Pages panel's edge to make it wider or narrower: the
+A page can be at most 200 inches on a side (PDF's limit).</p>
+<h3 id="pages-3">Page list size</h3>
+<p>Drag the Pages panel's edge to make it wider or narrower: the
 thumbnails grow and shrink with it, drawn sharp at their new size (up to 600 pixels wide; as
 narrow as you like, when the lock button just reads Locked / Unlocked). Tabs that don't fit
-scroll sideways.</li>
-<li><b>Page order lock:</b> the lock button above the thumbnails (locked by default) protects
+scroll sideways.</p>
+<h3 id="pages-4">Page order lock</h3>
+<p>The lock button above the thumbnails (locked by default) protects
 the page order: while it's locked, nothing moves, adds or removes pages, whether by dragging,
 the Pages menu, the ribbon or a shortcut (Move page up / down, Delete pages, Insert pages, Insert
 blank page, Cut, Paste and Duplicate pages). Using one of those asks whether to unlock first.
-Copying pages, rotating and extracting work while locked.</li>
-<li><b>Reorder:</b> unlock the page list, then drag thumbnails (several selected pages move
+Copying pages, rotating and extracting work while locked.</p>
+<h3 id="pages-5">Reorder</h3>
+<p>Unlock the page list, then drag thumbnails (several selected pages move
 together, and Ctrl+Z undoes the whole drag). To take a page to a place you can't see, hold it
 near the top or bottom of the list, or just above or below it: the list scrolls, faster the
 farther you go. Or use Move page up / Move page down
-(Ctrl+Shift+Up / Down; on the Pages tab, under the Organize group's arrow).</li>
-<li><b>Combine files</b> (File &gt; Combine files..., or Pages tab &gt; Combine): makes one
+(Ctrl+Shift+Up / Down; on the Pages tab, under the Organize group's arrow).</p>
+<h3 id="pages-6">Combine files</h3>
+<p class="where">File &gt; Combine files..., or Pages tab &gt; Combine</p>
+<p>Makes one
 new PDF from several. Add the PDFs (Add files..., or drop them onto the list from Explorer); the
 open document is already in the list. Drag them, or use Move up / Move down / Sort by name, to
 set the order, top to bottom. With "Add a bookmark for each file" ticked, each file gets a
 bookmark named after it and keeps its own bookmarks underneath (each still going to its spot
 on the page, in its own style). Click Combine..., choose a name,
 and the combined PDF opens. Password-protected files ask for their password. The original files
-aren't changed, and the new PDF can't replace one of them.</li>
+aren't changed, and the new PDF can't replace one of them.</p>
+<ul>
 <li>Combine files also takes pictures (JPG, PNG, TIFF, BMP, GIF, WebP): each becomes a page.
 <b>Create PDF from images...</b> (File menu, Pages tab &gt; Create group) starts with pictures: choose them, put
 them in order and click Create.... With "Put each picture on a Letter page" ticked (the
@@ -1874,12 +2146,15 @@ files) for pictures of text, such as scans and phone photos of documents: when t
 the text on the pages made from pictures is recognized, as Recognize text (OCR) does, and the
 PDF is saved with it, so its words can be found and selected (PDF pages put in are left as
 they are). The choice is remembered.</li>
-<li><b>Insert pages from file</b> (Pages menu, Pages tab) inserts PDFs and pictures (JPG, PNG,
+</ul>
+<h3 id="pages-8">Insert pages from file</h3>
+<p>(Pages menu, Pages tab) inserts PDFs and pictures (JPG, PNG,
 TIFF, BMP, GIF, WebP; pick several at once), in the order chosen, after the current page, at the
 end or at the beginning, as one undo step. Each picture becomes a page the size of the page
 before it, turned to suit the picture. With nothing open, it makes a new, unsaved PDF from
-them.</li>
-<li><b>Replace pages</b> (Pages menu; Pages tab, on the arrow beside Extract) puts a new
+them.</p>
+<h3 id="pages-9">Replace pages</h3>
+<p>(Pages menu; Pages tab, on the arrow beside Extract) puts a new
 revision of sheets in place of the old ones and keeps everything added to them (Acrobat's
 Replace Pages, Bluebeam's slip sheeting). Pick the PDF of the new revision, then either give the
 pages by number (pages 3-5 here replaced by pages 1-3 of the new file, paired in order) or
@@ -1904,22 +2179,28 @@ Headers, footers, watermarks, backgrounds and text edits written into the old dr
 it. The new drawings' layers join the document's layers (Layers tab), on or off as in the new
 file. The markups of the new file's pages aren't brought along, and the new file isn't changed.
 Ctrl+Z undoes the whole replacement in one step. A document protected against changes refuses
-it.</li>
+it.</p>
+<ul>
 <li>Pages menu: Insert blank page after current (the same size as the current page), Extract
 pages to new file (to a new file, not the document itself), Delete pages (the pages selected in
 the page list, or the current page; it asks first, and Ctrl+Z brings them back). A bookmark to a
 deleted page then goes to the page after it (or the last page).</li>
-<li><b>Layers</b> panel (View &gt; Layers panel): show or hide CAD / optional-content layers. <b>Markups on layers</b>
+</ul>
+<h3 id="pages-11">Layers</h3>
+<p>Panel (View &gt; Layers panel): show or hide CAD / optional-content layers. <b>Markups on layers</b>
 (as in Bluebeam): <b>New layer...</b> adds a layer to the document, and <b>New markups go on</b>
 picks the layer the markups you draw go on (No layer: none). To put markups already drawn on a
 layer, select them and right-click &gt; <b>Layer</b> &gt; a layer, No layer, or New layer....
 A markup on a hidden layer isn't drawn and can't be clicked; it stays in the file. Restyled,
 moved and copied markups stay on their layer. The layers are the PDF's own, so Acrobat and other
 programs with layers show and hide the markups with them too. The Markups list has a Layer column
-and, when the document has layers, a list to show one layer's markups.</li>
-<li><b>Bookmarks</b> tab: add, rename, reorder and indent bookmarks, make them from the
-headings, and insert a table of contents (see Bookmarks and table of contents).</li>
-<li><b>Link sheet callouts</b> (Pages menu; Pages tab, under the Document group's arrow): for a drawing set plotted without
+and, when the document has layers, a list to show one layer's markups.</p>
+<h3 id="pages-12">Bookmarks</h3>
+<p>Tab: add, rename, reorder and indent bookmarks, make them from the
+headings, and insert a table of contents (see Bookmarks and table of contents).</p>
+<h3 id="pages-13">Link sheet callouts</h3>
+<p class="where">Pages menu; Pages tab, under the Document group's arrow</p>
+<p>For a drawing set plotted without
 hyperlinks. KanzonasPDF reads each page's sheet number and title from its title block (the
 value after a SHEET, SHEET NO or DWG NO caption, or the largest sheet-like number in the
 title block area) and shows them for correction. Then every callout bubble, note or index line
@@ -1928,19 +2209,21 @@ link to that page; a number that isn't a page here but is in the name of a PDF i
 folder (A-501 Details.pdf) links to that file. Words that already have a link are left alone,
 so AutoCAD's own hyperlinks stay and running it twice adds nothing. Options: a thin blue box
 around the links (off by default, to keep drawings clean), and bookmarks named by sheet number
-and title. Ctrl+Z undoes it all.</li>
-</ul>
+and title. Ctrl+Z undoes it all.</p>
+
 
 <h2 id="sets">Sets: several PDFs as one</h2>
 <p>Like Bluebeam's Sets: a drawing set kept as one PDF per sheet (or a project's drawings and
 specifications) browsed as one document, without combining the files. Each PDF stays as it is,
 and markups are saved in the file they're drawn on.</p>
-<ul>
-<li><b>New set...</b> (File menu; Pages tab, under the Create group's arrow; or the Set button
-of the <b>Sets</b> panel): pick the PDFs, then where to save the set. A set is a small file of
+<h3 id="sets-0">New set...</h3>
+<p class="where">File menu; Pages tab, under the Create group's arrow; or the Set button
+of the <b>Sets</b> panel</p>
+<p>Pick the PDFs, then where to save the set. A set is a small file of
 its own (.kzset) listing the PDFs; the ones in its folder or below are kept by their place
 next to it, so the folder can be moved or shared with the set in it. <b>Open set...</b>
-opens one (so does dragging a .kzset file onto the window).</li>
+opens one (so does dragging a .kzset file onto the window).</p>
+<ul>
 <li>The <b>Sets</b> panel (View &gt; Sets panel, and an icon on the panel strip) lists each
 file with its pages under it. On drawing-size pages (11x17 and larger) the sheet number and
 title are read from the title block (SHEET NO, SHEET TITLE), so A-101 FLOOR PLAN is listed;
@@ -1962,21 +2245,26 @@ to its place. The buttons above the list add a bookmark to the current page (+),
 move up and down, and indent (make it a child of the one above) or outdent. The <b>⋯</b> button,
 a right-click in the list, and <b>Document &gt; Bookmark tools</b> have the rest. Every change is
 one undo step (Ctrl+Z), and editing one bookmark keeps the others' places, zoom and styles.</p>
-<ul>
-<li><b>Add bookmark at current view</b> (Ctrl+B, when you're not editing text): a bookmark to
+<h3 id="bookmarks-0">Add bookmark at current view</h3>
+<p class="where">Ctrl+B, when you're not editing text</p>
+<p>A bookmark to
 the place the window shows, after the selected bookmark. With text selected, the bookmark goes
-to that text and is named after it.</li>
-<li><b>Set bookmark destination to current view</b>: the selected bookmark now goes to the
-place the window shows (its name and style stay).</li>
-<li><b>Sort bookmarks by page</b> (in page order, then from the top of the page down) or
+to that text and is named after it.</p>
+<h3 id="bookmarks-1">Set bookmark destination to current view</h3>
+<p>The selected bookmark now goes to the
+place the window shows (its name and style stay).</p>
+<h3 id="bookmarks-2">Sort bookmarks by page</h3>
+<p>(in page order, then from the top of the page down) or
 <b>Sort bookmarks by name</b> (numbers in number order: A-2 before A-10). Each bookmark's
-children move with it and are sorted too.</li>
-<li><b>Expand all bookmarks</b> and <b>Collapse all bookmarks</b> open or fold the whole list
-(only in the panel; the document doesn't change).</li>
-<li><b>Bold bookmark (on/off)</b>, <b>Italic bookmark (on/off)</b> and <b>Bookmark
+children move with it and are sorted too.</p>
+<h3 id="bookmarks-3">Expand all bookmarks</h3>
+<p>And <b>Collapse all bookmarks</b> open or fold the whole list
+(only in the panel; the document doesn't change).</p>
+<h3 id="bookmarks-4">Bold bookmark (on/off)</h3>
+<p>, <b>Italic bookmark (on/off)</b> and <b>Bookmark
 color...</b> style the selected bookmark. They're saved in the PDF, so Acrobat and other
-readers show them too.</li>
-</ul>
+readers show them too.</p>
+
 <p><b>Making bookmarks from the document.</b> Three commands find the bookmarks for you. Each
 reads the pages with a progress bar (Cancel stops it), then shows what it found as a tree to
 check before anything changes: untick what shouldn't be a bookmark, double-click a name to
@@ -1985,24 +2273,26 @@ change it, select bookmarks and click <b>Level up</b> or <b>Level down</b>, and 
 <b>Names in capitals in Title Case</b> to write FIRST FLOOR PLAN as First Floor Plan. When the
 document already has bookmarks, choose whether the new ones replace them or come after them.
 <b>Make bookmarks</b> makes them all as one undo step.</p>
-<ul>
-<li><b>Make bookmarks from headings...</b> finds the headings by their look: text clearly
+<h3 id="bookmarks-5">Make bookmarks from headings...</h3>
+<p>Finds the headings by their look: text clearly
 bigger than the body text, bold lines alone on their row, and numbered headings (1.2 Scope,
 SECTION 08 71 00, PART 2 - PRODUCTS, Chapter 3). The levels are the same throughout the
 document: bigger text is a higher level, then bold, then the numbering (SECTION over PART over
 1.1 over 1.1.1); the window says which look became which level. Headers, footers and page
 numbers repeated on page after page are left out, and so are the lines of a table of contents
 page. A single line bigger than everything else at the start (the document's title) is listed
-unticked. It's quick even on long documents (a second or two for 500 pages).</li>
-<li><b>Bookmarks from tagged structure...</b> is for tagged PDFs (most PDFs saved from Word,
+unticked. It's quick even on long documents (a second or two for 500 pages).</p>
+<h3 id="bookmarks-6">Bookmarks from tagged structure...</h3>
+<p>Is for tagged PDFs (most PDFs saved from Word,
 and accessible PDFs): their headings are marked H1 to H6, so the bookmarks are exactly the
-document's headings and levels. On a PDF without tags it says so.</li>
-<li><b>Bookmarks from sheet numbers...</b> is for drawing sets: a bookmark for each sheet,
+document's headings and levels. On a PDF without tags it says so.</p>
+<h3 id="bookmarks-7">Bookmarks from sheet numbers...</h3>
+<p>Is for drawing sets: a bookmark for each sheet,
 named by its sheet number and title (A-101  FIRST FLOOR PLAN), read from the title blocks as
 Link sheet callouts reads them. Tick <b>Group the sheets by discipline</b> to put them under
 G - General, A - Architectural, S - Structural, M - Mechanical and so on (the U.S. National CAD
-Standard's letters).</li>
-</ul>
+Standard's letters).</p>
+
 <p><b>Insert table of contents...</b> (Document menu, Pages menu, or the Bookmarks panel's ⋯)
 adds pages listing the bookmarks: a title, each bookmark with dotted leaders and its page number,
 levels indented and in smaller type, and each line a link to its page. The text is written in
@@ -2024,16 +2314,23 @@ step, and it asks to unlock the page order when the page list is locked.</p>
 <p><b>Scan...</b> (File menu, Pages tab &gt; Create group, or the command palette) scans pages
 from a scanner, or a printer that scans, into a PDF. It talks to most network printers without
 installing their drivers, in any of these ways:</p>
-<ul>
-<li><b>eSCL (AirScan)</b>: the driverless scanning of Mopria and Apple AirPrint printers (most
-printers made in the last ten years). Found on the network by itself.</li>
-<li><b>WSD</b> (Web Services on Devices): Microsoft's network scanning, which many printers
+<h3 id="scan-0">eSCL (AirScan)</h3>
+<p>The driverless scanning of Mopria and Apple AirPrint printers (most
+printers made in the last ten years). Found on the network by itself.</p>
+<h3 id="scan-1">WSD</h3>
+<p class="where">Web Services on Devices</p>
+<p>Microsoft's network scanning, which many printers
 offer (Dell, Brother, Canon, Epson, HP, Kyocera, Xerox...). Found by itself; on many printers it
-must first be turned on in the printer's web page (WSD set to Enable).</li>
-<li><b>WIA</b> (Windows): the scanners Windows itself knows, including USB scanners and those
-whose maker's driver is installed.</li>
-<li><b>SANE</b> (Linux): the scanners the scanimage command knows (install the sane-utils
-package; sane-airscan adds driverless network scanners to it).</li>
+must first be turned on in the printer's web page (WSD set to Enable).</p>
+<h3 id="scan-2">WIA</h3>
+<p class="where">Windows</p>
+<p>The scanners Windows itself knows, including USB scanners and those
+whose maker's driver is installed.</p>
+<h3 id="scan-3">SANE</h3>
+<p class="where">Linux</p>
+<p>The scanners the scanimage command knows (install the sane-utils
+package; sane-airscan adds driverless network scanners to it).</p>
+<ul>
 <li>On macOS, eSCL and WSD for now (USB scanners aren't supported there yet). The first
 scan asks to let KanzonasPDF find devices on your local network: choose <b>Allow</b> (to change it
 later: System Settings &gt; Privacy &amp; Security &gt; Local Network).</li>
@@ -2047,9 +2344,12 @@ one: the way its last scan went through, else AirScan, then WSD, then the driver
 doesn't work, pick another there (an error says so too). A printer found one way shows that
 way instead. Pick one; the last scanner used is listed and picked for you. <b>Refresh</b> looks
 again.</li>
-<li><b>Add by address...</b>: when your printer isn't found (guest Wi-Fi, some routers and
+</ul>
+<h3 id="scan-6">Add by address...</h3>
+<p>When your printer isn't found (guest Wi-Fi, some routers and
 different subnets block discovery), type its IP address, shown on its panel or in its network
-configuration report (for example 192.168.1.20). KanzonasPDF tries eSCL first, then WSD.</li>
+configuration report (for example 192.168.1.20). KanzonasPDF tries eSCL first, then WSD.</p>
+<ul>
 <li>Choose the <b>Source</b> (Flatbed (glass), Document feeder, or Document feeder, both sides,
 when the scanner has them), <b>Color</b> (Color, Grayscale, Black and white),
 <b>Resolution</b> (what the scanner offers; 300 dpi suits documents and OCR) and <b>Page
@@ -2061,42 +2361,52 @@ stops it. From the
 document feeder, every page in it is scanned. Then <b>Scan more pages</b> adds more (put the
 next page on the glass, or the next stack in the feeder), and <b>Done</b> puts them all in a
 PDF.</li>
-<li><b>Starting the scan on the printer</b> (WSD printers): while the window shows a WSD
+</ul>
+<h3 id="scan-9">Starting the scan on the printer</h3>
+<p class="where">WSD printers</p>
+<p>While the window shows a WSD
 printer, KanzonasPDF asks it to list this computer as a scan destination ("KanzonasPDF - " and
 the computer's name). On the printer's panel choose Scan, then Scan to Computer (WSD), pick that
 name and press Start: the pages come into the window, with the window's settings (choose the
 source there first). Windows asks once whether to allow KanzonasPDF on private networks: allow
 it, or the printer can't reach the window. The printer forgets this computer when the window
-closes.</li>
-<li><b>Put the pages in</b>: <b>A new document</b> (an unsaved tab; Save asks where to save it),
+closes.</p>
+<h3 id="scan-10">Put the pages in</h3>
+<p><b>A new document</b> (an unsaved tab; Save asks where to save it),
 or <b>This document, after the current page</b> (Ctrl+Z takes them all out again in one step).
-Tick <b>Make the pages searchable</b> to run Recognize text (OCR) on the new pages.</li>
-<li><b>Watch a folder...</b> is for a printer that can only scan to a network folder (Scan to
+Tick <b>Make the pages searchable</b> to run Recognize text (OCR) on the new pages.</p>
+<h3 id="scan-11">Watch a folder...</h3>
+<p>Is for a printer that can only scan to a network folder (Scan to
 Network Folder, SMB) or FTP: choose the folder it scans into; each new PDF or picture (JPEG,
 PNG, TIFF) that arrives there while the window is open is added as scanned pages, once it has
 stopped growing and looks finished (a file that stays unfinished for a minute is reported as
 incomplete). Links to files elsewhere are left alone. A PDF (from the folder or the scanner)
 brings its pages' drawing and text only, without links, form fields or comments. Click Done
-when they're all in.</li>
-</ul>
+when they're all in.</p>
+
 <p>When it doesn't work, the window says why in plain words, and what to try:</p>
-<ul>
-<li><b>No scanners found</b>: the computer and the printer must be on the same network (not a
+<h3 id="scan-12">No scanners found</h3>
+<p>The computer and the printer must be on the same network (not a
 guest Wi-Fi); try Add by address with the printer's IP address. If Windows asks whether to let
-KanzonasPDF use private networks, allow it: that's how the printers' answers get back.</li>
-<li><b>WSD scanning is turned off</b>: open the printer's web page (type http:// and its IP
+KanzonasPDF use private networks, allow it: that's how the printers' answers get back.</p>
+<h3 id="scan-13">WSD scanning is turned off</h3>
+<p>Open the printer's web page (type http:// and its IP
 address in a web browser), find WSD (often under Network, Protocols or Services), set it to
-Enable, save, then click Refresh.</li>
-<li><b>The scanner isn't taking a scan from the computer</b>: some printers only scan when the
+Enable, save, then click Refresh.</p>
+<h3 id="scan-14">The scanner isn't taking a scan from the computer</h3>
+<p>Some printers only scan when the
 scan is started on their own panel: keep the Scan window open with the printer picked, then on
-the printer choose Scan to Computer (WSD) and this computer's name.</li>
-<li><b>A Dell E525w, or a printer like it</b>: turn WSD on in its web page (above), then try
+the printer choose Scan to Computer (WSD) and this computer's name.</p>
+<h3 id="scan-15">A Dell E525w, or a printer like it</h3>
+<p>Turn WSD on in its web page (above), then try
 both ways: click Scan in KanzonasPDF (started from the computer); if the printer doesn't take
 it, start the scan on the printer's panel with Scan to Computer (WSD) and this computer's name
-(started from the printer). If neither works, use Copy details.</li>
-<li><b>Copy details</b> copies what was found and the scanner's own answers (nothing personal;
+(started from the printer). If neither works, use Copy details.</p>
+<h3 id="scan-16">Copy details</h3>
+<p>Copies what was found and the scanner's own answers (nothing personal;
 serial numbers are left out). If your scanner still doesn't work, paste them into an issue on
-KanzonasPDF's GitHub page so it can be supported.</li>
+KanzonasPDF's GitHub page so it can be supported.</p>
+<ul>
 <li>Safety: KanzonasPDF only talks to the scanner you pick (or the address you type), reads its
 answers with strict limits on size and time, and sends nothing anywhere else. Network scanners
 use their own, self-signed certificates for HTTPS; one is accepted only for its scanner. A
@@ -2107,55 +2417,63 @@ Letter pages in color at 600 dpi: scan fewer pages at a time, or at a lower reso
 <h2 id="printprod">Print production (Print tab)</h2>
 <p>What a sheet needs before it goes to a plotter or a print shop. The <b>Print</b> tab has these
 next to Print and Crop; they're also in <b>Pages &gt; Print production</b>.</p>
-<ul>
-<li><b>Set page boxes</b>: besides the crop box (what's shown), a PDF page can have a
+<h3 id="printprod-0">Set page boxes</h3>
+<p>Besides the crop box (what's shown), a PDF page can have a
 <b>trim box</b> (the finished size, where the sheet is cut), a <b>bleed box</b> (how far the
 drawing runs past the trim, so no white edge shows after cutting) and an <b>art box</b> (the
 meaningful content). For each, choose Leave as is, Set or Remove; set a box by its margins in
 from the page as shown (positive margins go inward), in points, inches or millimeters, on all
 pages, the current page or a list of pages. A box has to stay within the page's whole sheet
 (its media box), and the bleed box has to hold the trim box: it says so otherwise and changes
-nothing. Ctrl+Z undoes it.</li>
-<li><b>Show page boxes</b> (also in the View menu) outlines the boxes a page has: trim in
+nothing. Ctrl+Z undoes it.</p>
+<h3 id="printprod-1">Show page boxes</h3>
+<p>(also in the View menu) outlines the boxes a page has: trim in
 green, bleed in red, art in blue, each named in a corner (Trim box, Bleed box, Art box; on
-screen only).</li>
-<li><b>Fix hairlines</b>: lines drawn thinner than a width you choose (0.25 pt by default;
+screen only).</p>
+<h3 id="printprod-2">Fix hairlines</h3>
+<p>Lines drawn thinner than a width you choose (0.25 pt by default;
 a width of 0 included, which means "the thinnest the device can draw", often too faint on
 a plotter) are drawn at the width you choose, on all pages, the current page or a list of
 pages. It works on the page's own drawing and on the drawing groups it places (a group other
 pages place too gets its lines widened there as well); everything else about each line stays
-the same. Markups keep their own widths. Ctrl+Z undoes it.</li>
-<li><b>Check for printing</b> lists what often goes wrong at the printer, by kind, each with
+the same. Markups keep their own widths. Ctrl+Z undoes it.</p>
+<h3 id="printprod-3">Check for printing</h3>
+<p>Lists what often goes wrong at the printer, by kind, each with
 its page (double-click a line to go there): fonts that aren't embedded (the printer puts in
 another), pictures of less than 150 pixels per inch at their printed size, pictures in RGB
 colors (a four-color press converts them), mixed sheet sizes, pages without a trim box or
 without bleed past it, and lines thinner than 0.25 pt (with a button for Fix hairlines). It is
-a quick check of common problems, not a preflight against a printing standard such as PDF/X.</li>
-<li><b>Crop marks</b> (in the Print window): marks at the corners of each page's trim box,
+a quick check of common problems, not a preflight against a printing standard such as PDF/X.</p>
+<h3 id="printprod-4">Crop marks</h3>
+<p class="where">in the Print window</p>
+<p>Marks at the corners of each page's trim box,
 outside it, and the drawing printed out to the bleed box; a page without a trim box is marked
 at its edges. They are on the paper only: the file isn't changed. The trim box with room for
-the marks is fitted to the paper (Fit to paper or Actual size, as set there).</li>
-</ul>
+the marks is fitted to the paper (Fit to paper or Actual size, as set there).</p>
+
 
 <h2 id="forms">Forms</h2>
-<ul>
-<li><b>Fill in:</b> with Select or Hand, click a field. Option buttons with the same group
+<h3 id="forms-0">Fill in</h3>
+<p>With Select or Hand, click a field. Option buttons with the same group
 name are exclusive: choosing one clears the others in its group. A field's maximum length is
 kept to; a dropdown that allows it also takes a typed value (Type a value...). KanzonasPDF
 never runs a form's JavaScript: it recognizes the standard calculations, formats and checks
 that Acrobat writes and does them itself (see below); any other script stays in the file but
 isn't run, so what it would work out doesn't update (check it, or fill such a form in Acrobat
-Reader).</li>
-<li><b>Next form field</b> (Tab) and <b>Previous form field</b> (Shift+Tab), in the Forms menu:
+Reader).</p>
+<h3 id="forms-1">Next form field</h3>
+<p>(Tab) and <b>Previous form field</b> (Shift+Tab), in the Forms menu:
 go through the fields in the page's tab order (unless it was set otherwise with Set tab order...:
 page by page, top to bottom, left to right as the page is shown, also on a rotated page). The
 current field gets an orange outline; a text field opens for typing (Tab moves on, Shift+Tab
 goes back); for a checkbox, option button, dropdown, signature or initials field press
 <b>Space</b> or <b>Enter</b> to fill it in. Escape clears the outline. Tab goes through the
-fields with Select or the Hand even after a click on a toolbar or ribbon button.</li>
-<li><b>Highlight form fields</b> (View or Forms menu, on by default) shades every fillable field
-blue with a blue outline; required fields get a red outline. The shading is on screen only.</li>
-<li><b>Create:</b> Forms menu: text field, checkbox, option button, dropdown, signature field,
+fields with Select or the Hand even after a click on a toolbar or ribbon button.</p>
+<h3 id="forms-2">Highlight form fields</h3>
+<p>(View or Forms menu, on by default) shades every fillable field
+blue with a blue outline; required fields get a red outline. The shading is on screen only.</p>
+<h3 id="forms-3">Create</h3>
+<p>Forms menu: text field, checkbox, option button, dropdown, signature field,
 initials field. <b>Click</b> on what the form has printed for the answer and the field takes
 its size: a checkbox or option button on a printed square or box character (also Word's
 checkboxes), a text, dropdown, signature or initials field on a blank line (drawn or typed as
@@ -2172,8 +2490,9 @@ mouse is, each with a name of its own (a pasted option button joins its group); 
 (Ctrl+X) takes the fields away. To <b>delete a field</b>, right-click it &gt;
 <b>Delete field</b> (with any tool, a signature field too), or select it with a form tool and
 press Delete. On the ribbon's Forms tab, the <b>Smart forms</b>
-group has Detect fields, Field properties, Tab order and Check required (the commands below).</li>
-<li><b>Detect form fields...</b> (Forms menu, or right-click the page with a form tool) finds
+group has Detect fields, Field properties, Tab order and Check required (the commands below).</p>
+<h3 id="forms-4">Detect form fields...</h3>
+<p>(Forms menu, or right-click the page with a form tool) finds
 where fields belong on a flat form: a PDF without fields, or a scanned one after Recognize text
 (OCR). It looks for blank lines after a label ("Name: ____", drawn or typed as underscores) or
 with their label under them, empty boxes and table cells next to a label or under a column
@@ -2187,8 +2506,9 @@ a list shows what was found (each also shown on the page as an orange dashed box
 you don't want (Select all / Select none), change a name or kind, then <b>Create fields</b>
 makes them in one step (Ctrl+Z undoes it). It's careful rather than eager: a line or box with
 no label near it, underlined text (a heading too), the rules between paragraphs and the page's border are left
-alone, so add any field it missed with the tools above.</li>
-<li><b>Field properties...</b> (Forms menu, or right-click a field; select the field first
+alone, so add any field it missed with the tools above.</p>
+<h3 id="forms-5">Field properties...</h3>
+<p>(Forms menu, or right-click a field; select the field first
 with a form tool, or Tab to it). <i>General:</i> name, tooltip (shown when the pointer rests on
 the field), Required, Read-only, a dropdown's choices and its Place in the tab order.
 <i>Format</i> (text fields): Number (decimal places, separator style such as 1,234.56 or
@@ -2205,8 +2525,9 @@ fields you tick, or a Formula such as <b>Price * Qty + Shipping</b> (field names
 + - * / and parentheses; a name with spaces takes a backslash before each space: Item\\ 1;
 up to 50 parentheses or signs inside each other and 250 terms in a row; a longer formula in a
 form from elsewhere is shown as Custom calculation (not run)).
-Each change is one undo step.</li>
-<li><b>Calculated fields</b> are worked out as soon as a field they use is filled in (Enter,
+Each change is one undo step.</p>
+<h3 id="forms-6">Calculated fields</h3>
+<p>Are worked out as soon as a field they use is filled in (Enter,
 Tab or a click elsewhere), each after the fields it uses, so a subtotal feeds a total; an empty
 field counts as 0 and a division by zero leaves the result empty. When a field (or the
 page it's on) is deleted, the fields that used it are worked out again without it. A calculated field isn't
@@ -2214,27 +2535,31 @@ typed in. KanzonasPDF works them out with its own small formula reader, and save
 Acrobat does (its standard AFSimple_Calculate and simplified field notation, with the form's
 calculation order), so Acrobat and other readers calculate them too; a form made in Acrobat
 with those calculations is calculated here the same way. Any other calculation script is shown
-in Field properties as Custom calculation (not run).</li>
-<li><b>Checking what's typed:</b> a number, percent, phone, ZIP or Social Security field takes
+in Field properties as Custom calculation (not run).</p>
+<h3 id="forms-7">Checking what's typed</h3>
+<p>A number, percent, phone, ZIP or Social Security field takes
 only the characters that fit while you type. A value that doesn't fit the field's format (a
 date that doesn't exist, a phone number with too few digits) or its range is refused: a message
 says why, the field keeps its old value and opens again with what you typed, to correct it.
 Formats and checks are saved as Acrobat's standard ones (AFNumber_Format, AFDate_FormatEx,
-AFRange_Validate and the like), so other readers apply them too.</li>
-<li><b>Required fields:</b> on Save and Print, required fields that are still empty are
+AFRange_Validate and the like), so other readers apply them too.</p>
+<h3 id="forms-8">Required fields</h3>
+<p>On Save and Print, required fields that are still empty are
 flagged in red and named in a notice at the top of the document (Go to the first takes you
 there); the file is saved or printed all the same. <b>Check required fields</b> (Forms menu)
-does the same at any time; filling in a flagged field takes its flag away.</li>
-<li><b>Set tab order...</b> (Forms menu, or right-click with a form tool): the order Tab goes
+does the same at any time; filling in a flagged field takes its flag away.</p>
+<h3 id="forms-9">Set tab order...</h3>
+<p class="where">Forms menu, or right-click with a form tool</p>
+<p>The order Tab goes
 through a page's fields: By rows, By columns (for this page or all pages), or Manual: drag the
 fields in the list, or use Move up and Move down. It's saved in the page, so other readers
-follow it too; Place in the tab order in Field properties moves one field.</li>
-</ul>
+follow it too; Place in the tab order in Field properties moves one field.</p>
+
 
 <h2 id="sign">Protect: signatures, passwords, redaction</h2>
 <p>Everything here is in the <b>Protect</b> menu.</p>
-<ul>
-<li><b>Wet signature / initials:</b> Sign (G) or Initials (I), then click to place your signature
+<h3 id="sign-0">Wet signature / initials</h3>
+<p>Sign (G) or Initials (I), then click to place your signature
 or initials. The first time, you're asked to set it up (draw it or load a picture of it, optional
 PIN); to replace it later, use File &gt; Preferences &gt; You &gt; Set up my signature... / Set up my
 initials.... To choose the size, <b>drag a box</b> instead of clicking: it's placed as wide as you
@@ -2242,27 +2567,34 @@ drag (the height follows its proportions). The size used for a click is set in F
 Preferences &gt; You (2 in for a signature and 0.75 in for initials to start with). Afterwards the
 mouse mode's own tool (Hand, Select, or Edit objects in CAD mode) is active again, so you don't
 place a second one by accident. Like any picture on the page, a placed signature can be moved or deleted with Edit
-objects (or Ctrl+Z right after placing it).</li>
-<li><b>Date</b> (Ctrl+;, Protect tab and menu): click to write today's date there, for example
+objects (or Ctrl+Z right after placing it).</p>
+<h3 id="sign-1">Date</h3>
+<p class="where">Ctrl+;, Protect tab and menu</p>
+<p>Click to write today's date there, for example
 next to a signature or in a document's own date field. Dating a form field (and signing a
 signature or initials field) works on a protected form that allows filling in form fields and
 signing. It's separate from signing, so a form
 that already prints a date doesn't get two. The format (such as 10/08/2026 or October 08, 2026)
-is set in File &gt; Preferences &gt; You.</li>
-<li><b>Multi-place signature or initials:</b> put your initials (or signature) on all pages,
+is set in File &gt; Preferences &gt; You.</p>
+<h3 id="sign-2">Multi-place signature or initials</h3>
+<p>Put your initials (or signature) on all pages,
 all but the first or last, or pages you list, in the same spot as the last one you placed
-or in a corner.</li>
-<li><b>Signing as</b> (Protect menu and tab): when more than one person signs on this computer
+or in a corner.</p>
+<h3 id="sign-3">Signing as</h3>
+<p class="where">Protect menu and tab</p>
+<p>When more than one person signs on this computer
 (say, you and your spouse), each keeps their own signature, initials and PIN. Signing as lists
 everyone: pick who signs now, and Sign, Initials, signature fields, Multi-place and placeholders
 use that person's. <b>Add a person...</b> asks for a name and signs as them; their signature
 and initials are set up the first time they sign. <b>People and their signatures...</b> opens
 File &gt; Preferences &gt; You. The button on the Protect tab shows the name of the person
-signing. Each person's PIN is asked for once each time the app starts.</li>
-<li><b>Add signature placeholder:</b> drag boxes where signatures or initials should go
+signing. Each person's PIN is asked for once each time the app starts.</p>
+<h3 id="sign-4">Add signature placeholder</h3>
+<p>Drag boxes where signatures or initials should go
 (choose which in Properties). <b>Apply all signature placeholders</b> then fills every one
-with your saved signature or initials and the date.</li>
-<li><b>Digitally sign with certificate</b>, with an optional lock against changes (certify).
+with your saved signature or initials and the date.</p>
+<h3 id="sign-5">Digitally sign with certificate</h3>
+<div>, with an optional lock against changes (certify).
 Choose where the certificate comes from:
 <ul>
 <li><b>Certificate stored in Windows</b> (Windows only; not shown on Linux or macOS): the list shows the signing certificates in your
@@ -2278,10 +2610,12 @@ with its password.</li>
 </ul> Signed files open read-only so
 the signature stays valid (a file whose signature fields are all empty isn't signed and opens
 normally). <b>Digital signature details</b> shows who signed and whether it's
-still valid. <b>Clear all digital signatures</b> removes them (the empty fields stay).</li>
-<li><b>Timestamp document:</b> gets a trusted timestamp from a free internet time server,
-proving the file existed, unchanged, at that moment. Saved as a new copy.</li>
-<li><b>Redaction:</b> Redact tool (Shift+R) or Search &amp; redact marks areas. Redaction marks
+still valid. <b>Clear all digital signatures</b> removes them (the empty fields stay).</div>
+<h3 id="sign-6">Timestamp document</h3>
+<p>Gets a trusted timestamp from a free internet time server,
+proving the file existed, unchanged, at that moment. Saved as a new copy.</p>
+<h3 id="sign-7">Redaction</h3>
+<p>Redact tool (Shift+R) or Search &amp; redact marks areas. Redaction marks
 can be selected, moved and resized; <b>Apply selected redactions</b> applies only the selected
 ones, Apply redactions applies them all. Applying removes, not just covers: the text, images
 and line art under a mark, and any <b>form field or markup</b> a mark overlaps (they keep their
@@ -2307,15 +2641,17 @@ fields, notes, links, bookmarks and properties, and how many other places in the
 layer names, web addresses, form data and alternate text) and offers to remove it right
 away. A <b>legend</b> is drawn again from the markups left, in the same step: its rows no longer
 show what was redacted, and the text in its title is replaced by [redacted] (a box drawn over a
-legend removes it). Check the result before sharing; Undo works until you close the file.</li>
-<li><b>Sanitize document:</b> remove hidden data you choose: document information (with the
+legend removes it). Check the result before sharing; Undo works until you close the file.</p>
+<h3 id="sign-8">Sanitize document</h3>
+<p>Remove hidden data you choose: document information (with the
 private data some programs, like Illustrator, keep in the file), scripts,
 attached files, hidden text, links, comments, <b>comments and markups outside the page</b> (kept
 in the working space: only KanzonasPDF shows them, so they're ticked to go), form data (with an
 XFA form, which keeps the data again; its ordinary fields stay), thumbnails. Scripts includes those in
 other actions (multimedia), javascript: links and an XFA form's scripts (the ordinary form fields
-stay).</li>
-<li><b>Security properties (passwords &amp; permissions):</b> AES-256 encryption. Clicking OK
+stay).</p>
+<h3 id="sign-9">Security properties (passwords &amp; permissions)</h3>
+<div>AES-256 encryption. Clicking OK
 with neither box ticked on a protected document asks before taking its protection off.
   <ul>
   <li><i>Open password:</i> nobody can read the file without it. Real protection; if you
@@ -2340,21 +2676,23 @@ with neither box ticked on a protected document asks before taking its protectio
   be changed; Security properties and Remove security ask for that password first when the
   file has one. A file protected against changes opens without a message (the window title
   says [protected] and the status bar says why); trying to change it explains and points to Unlock
-  with password.</li>
-<li><b>Saving keeps protection:</b> a password-protected file stays protected when you save
+  with password.</div>
+<h3 id="sign-10">Saving keeps protection</h3>
+<p>A password-protected file stays protected when you save
 your changes, exactly as it was: the same encryption, open password, permissions password and
 restrictions, even if you don't know the permissions password. (Only in the rare case that the
 protection can't be carried over does KanzonasPDF ask for the original passwords.) Use Security
 properties (new protection uses AES-256) or Remove security to change protection on
-purpose.</li>
-<li><b>Saving keeps signatures:</b> a digitally signed file you haven't changed is saved as an
+purpose.</p>
+<h3 id="sign-11">Saving keeps signatures</h3>
+<p>A digitally signed file you haven't changed is saved as an
 exact copy (Save or Save As), so its signatures stay valid. Only after "Edit anyway" does saving
-change it, and then the signature no longer validates.</li>
-</ul>
+change it, and then the signature no longer validates.</p>
+
 
 <h2 id="document">Document tools</h2>
-<ul>
-<li><b>Recognize text (OCR):</b> makes scanned pages searchable and selectable (it reads
+<h3 id="document-0">Recognize text (OCR)</h3>
+<p>Makes scanned pages searchable and selectable (it reads
 English and Chinese; Chinese goes into the page as Chinese, so Find finds it). Choose the
 <b>pages</b> (All, the current page, or a list such as 1-3, 7), whether to <b>skip pages that
 already contain text</b> (on by default, so text isn't duplicated), and the <b>accuracy</b>:
@@ -2370,12 +2708,14 @@ memory OCR used goes back to the system when it's done, and the OCR engine's own
 two minutes after the last page it read. At every accuracy, a page scanned upside down is noticed and read
 turned upright, and lines that are upside down or standing up on the page get their text
 where their letters are, so Find and Search &amp; redact cover the right words. Edit text then
-changes the scan's words in a matching font (see Editing the PDF's own text).</li>
-<li><b>Redaction:</b> the Redact (mark text or area) tool (Shift+R) or Search &amp; redact
+changes the scan's words in a matching font (see Editing the PDF's own text).</p>
+<h3 id="document-1">Redaction</h3>
+<p>The Redact (mark text or area) tool (Shift+R) or Search &amp; redact
 marks areas; Apply redactions permanently removes what's underneath. A vector path that
 touches a mark is removed past the box. Applying scrubs metadata, attachments, hidden text,
-and scripts unless you turn that off. Check the result before sharing.</li>
-<li><b>Header &amp; footer, page numbers, Bates</b>, <b>Watermark</b>,
+and scripts unless you turn that off. Check the result before sharing.</p>
+<h3 id="document-2">Header &amp; footer, page numbers, Bates</h3>
+<p>, <b>Watermark</b>,
 <b>Compress (save a smaller copy)</b>, <b>Compare documents</b>, <b>Flatten</b> (make markups part of the page).
 A header, footer or watermark can be in any language: Arabic, Persian or Hebrew (written right to
 left, letters joined), Chinese, Greek, Russian...; its fonts are embedded in the PDF, and its
@@ -2391,8 +2731,10 @@ pixels in the box, copied exactly, so the copy is smaller and draws faster. A pi
 by a markup or a pattern is left whole. When it's done, the message shows the sizes before and
 after and what the copy's bytes are spent on: pictures (the largest, with their size in pixels
 and their resolution), fonts, the page drawing and text, attachments, and everything else, and
-asks whether to open the smaller copy now.</li>
-<li><b>Save as PDF/A</b> (File &gt; <b>Save as PDF/A...</b>): saves an archival copy that follows
+asks whether to open the smaller copy now.</p>
+<h3 id="document-3">Save as PDF/A</h3>
+<p class="where">File &gt; <b>Save as PDF/A...</b></p>
+<p>Saves an archival copy that follows
 PDF/A-2b (ISO 19005-2, level B), the standard for keeping a document readable and looking the
 same for decades, which courts, government offices and archives often ask for. In the copy:
 every font is embedded (a standard font that isn't, such as Helvetica, Times, Courier, Symbol
@@ -2416,8 +2758,9 @@ document can't be saved as PDF/A (an archive must open without a password): remo
 security first (Protect &gt; Remove security). The name offered is the document's with _PDFA
 added. As after Save As, the tab then shows the copy (unsaved changes are in it; the original
 file stays as it was), and a window says what was changed and lists what couldn't be fixed,
-each with its page.</li>
-<li><b>Check PDF/A</b> (File &gt; <b>Check PDF/A...</b>) lists what keeps the document, as it is
+each with its page.</p>
+<h3 id="document-4">Check PDF/A</h3>
+<p>(File &gt; <b>Check PDF/A...</b>) lists what keeps the document, as it is
 now, from being PDF/A, by kind, each with its page (double-click a line to go there) and
 whether Save as PDF/A fixes it; a button there saves it as PDF/A. What can't be fixed: a font
 that isn't embedded and isn't one of the standard fonts (make the PDF again with its fonts
@@ -2426,8 +2769,10 @@ font's, a page larger than 200 inches or smaller than 3 points, PostScript, part
 other files, an unusual compression, a text longer than 32,767 bytes (a very long comment) or
 drawing instructions nested more than 28 levels deep. It checks the common requirements of PDF/A-2b (and of
 PDF/A-3b for a file that says it is one), not every one: for a formal validation, use
-<b>veraPDF</b>, free, from the PDF Association (verapdf.org).</li>
-<li><b>Compare documents...</b> (Document menu, Pages tab): pick the earlier revision (if it's
+<b>veraPDF</b>, free, from the PDF Association (verapdf.org).</p>
+<h3 id="document-5">Compare documents...</h3>
+<p class="where">Document menu, Pages tab</p>
+<p>Pick the earlier revision (if it's
 password-protected, KanzonasPDF asks for its password), then how to compare. <b>Text, word by word</b> is for anything that reflows (letters,
 specifications, permits, reports): the words of both documents are compared in reading
 order, so text that only moved down a line or a page is not a change. The result is a copy
@@ -2448,29 +2793,35 @@ to the earlier one's size first, with some tolerance for the thicker lines a red
 has, and the top of the page says so. Two prints of the same drawing should then show no
 changes; if a result has changes everywhere, the two files are not the same drawing at the
 same scale. The way that fits is picked for you (text when both documents have a text layer
-on most pages); either can be chosen.</li>
-<li><b>Remove watermarks...</b> (Document menu): takes watermarks off the current page, all
+on most pages); either can be chosen.</p>
+<h3 id="document-6">Remove watermarks...</h3>
+<p class="where">Document menu</p>
+<p>Takes watermarks off the current page, all
 pages or pages such as 1-3, 7. It finds watermarks added with Document &gt; Watermark and those
 added by apps that mark them as watermarks (Adobe Acrobat, PDF-XChange and others), and
 watermark annotations. Ctrl+Z undoes it. A "watermark" that is just ordinary text or a picture
 in the page can't be told apart from the rest of the page; remove it with Erase content or
-Edit objects.</li>
-<li><b>Background...</b> (Document menu; Pages tab, on the arrow beside Header and footer): puts a <b>solid color</b>, a <b>gradient</b>
+Edit objects.</p>
+<h3 id="document-7">Background...</h3>
+<p class="where">Document menu; Pages tab, on the arrow beside Header and footer</p>
+<p>Puts a <b>solid color</b>, a <b>gradient</b>
 (two colors, top to bottom, bottom to top, left to right or diagonal) or a <b>picture</b> (Fit,
 Fill, Stretch to the page, or Center at its own size) behind everything on the page, at the
 opacity you choose. Apply it to the current page, all pages, or pages such as 1-3, 7. It's saved
 in the file, so everyone sees it, and it isn't picked up as text. Adding a background to a page
 that has one replaces it. <b>Remove background...</b> takes it off the current page, all pages or
 the pages you list; Ctrl+Z undoes either. A background can't show through a scanned page, because
-the scan is a picture covering the whole page; use a Watermark for those.</li>
-<li><b>Export</b> (File &gt; Export to): Microsoft Word (.docx), Microsoft Excel (.xlsx),
+the scan is a picture covering the whole page; use a Watermark for those.</p>
+<h3 id="document-8">Export</h3>
+<p class="where">File &gt; Export to</p>
+<p>Microsoft Word (.docx), Microsoft Excel (.xlsx),
 Microsoft PowerPoint (.pptx), AutoCAD drawing (.dxf), Images (PNG), Images (JPEG),
 Plain text (.txt). PowerPoint makes one slide per page holding a picture of the page (to
 show it as it looks; the text and drawings on a slide can't be edited as PowerPoint text and
 shapes). Images make one picture per page, named after the name you choose plus the
 page number (plan_p1.png, plan_p2.png...); if any of them exist already, you're asked once
-before they're replaced.</li>
-</ul>
+before they're replaced.</p>
+
 
 <h2 id="accessibility">Accessibility (tags for screen readers)</h2>
 <p>People who are blind or have low vision read PDFs with screen readers, which follow the
@@ -2481,8 +2832,8 @@ agencies; the European Accessibility Act in the EU); the standards they point to
 and, for PDF, <b>PDF/UA</b> (ISO 14289-1). The commands are in <b>Document &gt;
 Accessibility</b>; each change is one step Ctrl+Z undoes, and the pages look exactly as
 before.</p>
-<ul>
-<li><b>Check accessibility...</b> lists what keeps the document, as it is now, from being
+<h3 id="accessibility-0">Check accessibility...</h3>
+<p>Lists what keeps the document, as it is now, from being
 accessible, by kind (the document, page content and tags, headings, lists, tables and
 figures, links and comments, form fields, fonts), each with its page (double-click a line to
 go there), the rule it breaks (the clause of PDF/UA and the failure condition of the
@@ -2500,8 +2851,9 @@ person can judge: the reading order makes sense, the alternate text says what ea
 shows, the colors contrast enough (WCAG asks 4.5:1, 3:1 for large text), headers and footers
 are artifacts, recognized text is accurate. For a formal validation, use <b>PAC 2024</b>
 (free, for Windows, pac.pdf-accessibility.org) or <b>veraPDF</b>'s PDF/UA profile
-(verapdf.org).</li>
-<li><b>Auto-tag...</b> gives an untagged document its tags, made from what the pages draw:
+(verapdf.org).</p>
+<h3 id="accessibility-1">Auto-tag...</h3>
+<p>Gives an untagged document its tags, made from what the pages draw:
 <b>headings</b> (larger or bold short lines; their levels ranked by size across the document,
 starting at H1 and never skipping one), <b>paragraphs</b>, <b>lists</b> (lines that start
 with a bullet or a number such as 1., a) or (iv): the bullet or number as the item's label),
@@ -2523,36 +2875,45 @@ program tagged it, and its tags were taken out since, as some tools do) is tagge
 marking: each marked piece an element of the type its marking names (a paragraph when that
 isn't a standard one), the rest as any content added to a tagged page; the window says which
 pages. Then describe the figures (Alt text) and run
-Check accessibility.</li>
-<li><b>Alt text...</b> lists the document's figures, each with its picture: type a description
+Check accessibility.</p>
+<h3 id="accessibility-2">Alt text...</h3>
+<p>Lists the document's figures, each with its picture: type a description
 (what it shows, or what it's for, in a sentence or two), or tick <b>Decorative</b> for a
 picture that only decorates: it becomes an artifact and leaves the tags. A document without
-tags is offered Auto-tag first (the descriptions are kept in the tags).</li>
-<li><b>Reading order...</b> shows the current page's tags numbered in the order screen
+tags is offered Auto-tag first (the descriptions are kept in the tags).</p>
+<h3 id="accessibility-3">Reading order...</h3>
+<p>Shows the current page's tags numbered in the order screen
 readers read them, each drawn as a box over a picture of the page: drag a tag in the list (or
 use Move up and Move down) to change the order, then OK. Tags in different sections of the
-document stay in their sections.</li>
-<li><b>Title and language...</b>: the title screen readers announce, written in the document
+document stay in their sections.</p>
+<h3 id="accessibility-4">Title and language...</h3>
+<p>The title screen readers announce, written in the document
 properties and the XMP metadata, and shown in the window's title bar instead of the file name;
 and the document's language (English (United States), Español (España)... or any language tag
-typed in), which sets the voice and pronunciation. The language offered is KanzonasPDF's own.</li>
-<li><b>Form field tooltips...</b>: the name screen readers say for each field, offered from the
+typed in), which sets the voice and pronunciation. The language offered is KanzonasPDF's own.</p>
+<h3 id="accessibility-5">Form field tooltips...</h3>
+<p>The name screen readers say for each field, offered from the
 words just left of or above it (else its field name made readable): check and correct them in
-the list, then OK.</li>
-<li><b>Link descriptions...</b>: what screen readers say for each link, offered from the words
-it covers, else its web address or the page it goes to.</li>
-<li><b>Tab order follows the tags</b>: on every page, Tab moves through links and fields in
-the order of the tags.</li>
-<li><b>Mark as decorative</b>: the pictures and shapes selected with Edit objects become
+the list, then OK.</p>
+<h3 id="accessibility-6">Link descriptions...</h3>
+<p>What screen readers say for each link, offered from the words
+it covers, else its web address or the page it goes to.</p>
+<h3 id="accessibility-7">Tab order follows the tags</h3>
+<p>On every page, Tab moves through links and fields in
+the order of the tags.</p>
+<h3 id="accessibility-8">Mark as decorative</h3>
+<p>The pictures and shapes selected with Edit objects become
 artifacts (a picture tagged alone as a figure leaves the tags). A picture tagged together with
-text can't be separated from it here.</li>
-<li><b>Embed fonts</b>: embeds the standard fonts that aren't (Helvetica, Times, Courier,
+text can't be separated from it here.</p>
+<h3 id="accessibility-9">Embed fonts</h3>
+<p>Embeds the standard fonts that aren't (Helvetica, Times, Courier,
 Symbol, ZapfDingbats, and Arial, Times New Roman and Courier New, which are shown with them)
 from KanzonasPDF's own copies, as Save as PDF/A does, so the text looks and measures the same.
-Other fonts can't be embedded afterwards: make the PDF again with its fonts embedded.</li>
-<li><b>Identify as PDF/UA...</b> says in the file's XMP metadata that it meets PDF/UA-1; do it
-once Check accessibility finds nothing (it warns otherwise).</li>
-</ul>
+Other fonts can't be embedded afterwards: make the PDF again with its fonts embedded.</p>
+<h3 id="accessibility-10">Identify as PDF/UA...</h3>
+<p>Says in the file's XMP metadata that it meets PDF/UA-1; do it
+once Check accessibility finds nothing (it warns otherwise).</p>
+
 <p><b>Editing a tagged document.</b> Every edit keeps the tags in step with the pages, in the
 same Ctrl+Z step: text added, pasted or rewritten by Edit text is tagged (a
 paragraph, in the reading order where the page shows it; a heading, list item or table cell
@@ -2576,8 +2937,8 @@ PDFs at once: an office makes 200 scanned invoices searchable and archives them 
 law office Bates-numbers a set of discovery documents, CONFIDENTIAL goes on every file in a
 folder, the markups on 40 sheets are flattened, a folder is made small enough to email. You
 don't need a document open; the window stays open while you keep working.</p>
-<ul>
-<li><b>Files:</b> <b>Add files...</b>, <b>Add folder...</b> (its PDFs; tick <b>Include
+<h3 id="batch-0">Files</h3>
+<p><b>Add files...</b>, <b>Add folder...</b> (its PDFs; tick <b>Include
 subfolders</b> for theirs too), or drop files and folders on the list. The list shows each
 file's page count ("protected" for one that needs a password to open). Files are processed
 in the order of the list: <b>Move up</b>, <b>Move down</b> and <b>Sort by name</b> set it, and
@@ -2587,8 +2948,9 @@ tried first on the next protected files, so a set that shares one password is as
 <b>Skip this file</b> or <b>Skip all protected files</b> leave them out) or <b>Skip them</b>.
 A file that opens but doesn't allow changes needs its permissions password the same way. A
 digitally signed file is skipped when a step would change it (the signature would no longer
-be valid).</li>
-<li><b>Steps</b> run in the order listed, each with its options (click a step to see them;
+be valid).</p>
+<h3 id="batch-1">Steps</h3>
+<p>Run in the order listed, each with its options (click a step to see them;
 <b>Add step</b>, <b>Remove</b>, <b>Move up</b>, <b>Move down</b>). Each does exactly what the
 command of the same name does on an open document: <b>Recognize text (OCR)</b> (skips pages
 that already have text unless you untick it; Accuracy as in the OCR window; the pages are
@@ -2634,14 +2996,16 @@ and Apply redactions, or the copy would still hold the words); <b>Combine all in
 (the last step: the processed files in list order, a bookmark for each; tick Also save each
 file to keep them as well; a file skipped or failed isn't in it and uses no Bates numbers;
 with Search &amp; redact only marking, it's named Combined-marked). The PDF of each file is written when the steps change documents; with
-only Export steps, only the exported files are.</li>
-<li><b>Recipes</b> keep a list of steps with their options under a name: choose one in
+only Export steps, only the exported files are.</p>
+<h3 id="batch-2">Recipes</h3>
+<p>Keep a list of steps with their options under a name: choose one in
 <b>Recipe</b>, <b>Save recipe...</b> to keep the current steps, <b>Delete recipe</b> to remove
 one of yours. Ready-made ones: <b>Make searchable (OCR)</b>, <b>Archive (OCR + PDF/A)</b>,
 <b>Confidential (watermark + flatten)</b>, <b>Bates number for production</b> and <b>Shrink
 for email</b>. Passwords typed in steps are never saved in a recipe. The last steps and output
-choices are remembered for the next time.</li>
-<li><b>Output:</b> <b>A "Processed" folder next to each file</b> (the default), or <b>This
+choices are remembered for the next time.</p>
+<h3 id="batch-3">Output</h3>
+<p><b>A "Processed" folder next to each file</b> (the default), or <b>This
 folder</b>, where <b>Keep the folder structure</b> puts the files of a folder's subfolders in
 the same subfolders. <b>File name</b>: {name} (the file's own name), {n} (its number in the
 list: 001, 002...), {date} (today) and {bates} (its first Bates number), such as {name}_ocr.
@@ -2656,12 +3020,14 @@ out when a folder is added again, and so are the files in the output folder when
 the folder added (the results of an earlier run). Nothing is ever written outside the output
 folder: a file already there that is a link is replaced, not written through, and a folder
 there that is a link to another place is skipped. A result whose file is open in a tab is
-skipped too (close the tab to replace it).</li>
-<li><b>Run</b> shows the progress of the file being processed and of all files. <b>Cancel</b>
+skipped too (close the tab to replace it).</p>
+<h3 id="batch-4">Run</h3>
+<p>Shows the progress of the file being processed and of all files. <b>Cancel</b>
 finishes the file being processed, then stops; click it again (<b>Stop now</b>) to stop at
 once, leaving that file out. A file's results appear all together or not at all: nothing
 half-written is ever left. One document is open at a time and its memory is freed before the
-next, so a long run doesn't use more memory as it goes.</li>
+next, so a long run doesn't use more memory as it goes.</p>
+<ul>
 <li>The <b>report</b> at the end lists each file as Done, Skipped or Failed with the reason
 (a wrong password, a file that isn't a PDF, a step that couldn't be done) and what it wrote
 (after redacting, a word still found in the file is reported as a warning: check that file);
@@ -2670,14 +3036,15 @@ shows it again.</li>
 </ul>
 
 <h2 id="preferences">Preferences</h2>
-<ul>
-<li><b>File &gt; Preferences...</b> (Ctrl+K) gathers the options KanzonasPDF remembers in one
+<h3 id="preferences-0">File &gt; Preferences...</h3>
+<p>(Ctrl+K) gathers the options KanzonasPDF remembers in one
 window, with the sections listed on the left. An option that also has a menu command does exactly
 the same as that command, so you can change it in either place. <b>OK</b> uses your changes and
 closes the window; <b>Apply</b> uses them right away and leaves the window open, so you can see
 the effect and keep adjusting; <b>Cancel</b> closes it without the changes made since the last
-Apply.</li>
-<li><b>General:</b> theme (Match Windows, or Match system on Linux and macOS; Light, Dark), <b>Language</b> (Automatic, the language
+Apply.</p>
+<h3 id="preferences-1">General</h3>
+<p>Theme (Match Windows, or Match system on Linux and macOS; Light, Dark), <b>Language</b> (Automatic, the language
 of Windows or of the system; English; Español; Italiano: menus, messages and this manual; 简体中文, Simplified Chinese:
 menus and messages, with this manual in English; Automatic picks it on a Chinese system in simplified characters; a change shows the next time
 KanzonasPDF starts), Ribbon (instead of toolbars), Show group names on ribbon, Show menu bar,
@@ -2686,8 +3053,9 @@ applications menu and open PDFs with it (see KanzonasPDF on Linux). It also tell
 settings are saved (the data folder in portable mode). A saved setting that can't be used (one
 edited by hand, say) is replaced by its default. Should one still stop KanzonasPDF from starting,
 it starts with the default settings, says so, and lists the old ones in
-settings-before-reset.txt in the data folder.</li>
-<li><b>You:</b> the Author name for markups (recorded on new markups and shown on stamps), and
+settings-before-reset.txt in the data folder.</p>
+<h3 id="preferences-2">You</h3>
+<p>The Author name for markups (recorded on new markups and shown on stamps), and
 Signing as, the person whose signature and initials the rows below show (Add... another
 person, Rename... the one chosen, or Remove... them with their saved signature and initials,
 after their PIN if they have one; the first person can be renamed but not removed; until
@@ -2695,17 +3063,20 @@ renamed, they show the Author name), and
 Set up my signature... / Set up my initials... with whether each is saved yet, and Change PIN...
 to set, change or remove the PIN that protects them (leave the new PIN empty to remove it), and
 the Signature width and Initials width used when you click to place them, and the Date format
-the Date tool writes.</li>
-<li><b>Markup styles:</b> pick a tool on the left to set its default colors, line width, font
+the Date tool writes.</p>
+<h3 id="preferences-3">Markup styles</h3>
+<p>Pick a tool on the left to set its default colors, line width, font
 size, fill, opacity and so on, the same settings the Properties panel shows when that tool is
-active. Reset defaults puts a tool back to how KanzonasPDF came.</li>
-<li><b>Start-up and opening:</b> reopen the documents that were open when you closed
+active. Reset defaults puts a tool back to how KanzonasPDF came.</p>
+<h3 id="preferences-4">Start-up and opening</h3>
+<p>Reopen the documents that were open when you closed
 KanzonasPDF (off by default; this also works when a setup closes KanzonasPDF to update it, or
 Windows closes it to shut down or sign out), whether to ask before closing with several documents open (on
 by default), the zoom a document opens
 at (Fit width by default; Fit page, the whole page in the window; Actual size; or the zoom it had
-when you closed it), and whether to reopen it at the page you were on last time.</li>
-<li><b>Saving:</b> how often to back up unsaved changes (every 5 minutes by default; Off turns it
+when you closed it), and whether to reopen it at the page you were on last time.</p>
+<h3 id="preferences-5">Saving</h3>
+<p>How often to back up unsaved changes (every 5 minutes by default; Off turns it
 off). A copy of each document with unsaved changes is kept in the backups folder and deleted when
 you save or close it. If KanzonasPDF or the computer stops unexpectedly, the next start offers to open
 the copies. When a setup or Windows shutting down (on Linux, signing out or shutting down) closes KanzonasPDF, nothing can be asked, so
@@ -2717,11 +3088,13 @@ folder) for 30 days. <b>Backup folder</b>: Change... picks another folder (if Ka
 write there it says so), Use default goes back to the standard one (in the data folder when
 portable). Backups of open documents move to the new folder; recovered copies from earlier stay
 in the old one. Password-protected documents aren't backed up, because the copy wouldn't
-have the password.</li>
-<li><b>Measuring:</b> the units offered for a page that has no scale yet, what feet and inches
+have the password.</p>
+<h3 id="preferences-6">Measuring</h3>
+<p>The units offered for a page that has no scale yet, what feet and inches
 round to (1/2" to 1/64"; 1/16" by default) and the decimal places for other units. Existing
-measurement labels update when you next move or edit them.</li>
-<li><b>Mouse:</b> the mouse mode (<b>Standard</b>, <b>Hand</b> or <b>CAD</b>; the mode's tool
+measurement labels update when you next move or edit them.</p>
+<h3 id="preferences-7">Mouse</h3>
+<div>The mouse mode (<b>Standard</b>, <b>Hand</b> or <b>CAD</b>; the mode's tool
 is the one KanzonasPDF starts with and Escape goes back to), and each mode's own options:
 <ul>
 <li>Standard: Scroll one page per wheel step (on), Free page movement (off).</li>
@@ -2739,17 +3112,21 @@ a grip or a shape.</li>
 around).</li>
 </ul>
 The note under Scroll one page per wheel step says when it applies: only while the whole page
-fits in the window, as after Fit page.</li>
-<li><b>Pages and display:</b> lock the page order, Show comment boxes, Highlight form fields,
+fits in the window, as after Fit page.</div>
+<h3 id="preferences-8">Pages and display</h3>
+<p>Lock the page order, Show comment boxes, Highlight form fields,
 Night mode (white lines on black), Enhance thin lines, Show line weights, Show scale bar, <b>New PDF page size</b> (the size and
 orientation File &gt; New PDF uses, or Ask every time),
 and <b>Grid and snapping</b>, all in one place: grid spacing and units, the darker line
 interval, Show grid, Snap to grid and Snap to objects (the same settings as View &gt; Grid
-settings...).</li>
-<li><b>Reading:</b> the voice Read aloud reads with (the voices installed on the computer; the
+settings...).</p>
+<h3 id="preferences-9">Reading</h3>
+<p>The voice Read aloud reads with (the voices installed on the computer; the
 list is filled when you open it) and its speed, with <b>Test</b> to hear them, and the Auto
-scroll speed.</li>
-<li><b>OCR:</b> the accuracy the Recognize text dialog starts with.</li>
+scroll speed.</p>
+<h3 id="preferences-10">OCR</h3>
+<p>The accuracy the Recognize text dialog starts with.</p>
+<ul>
 <li>Changes apply when you click OK; Cancel leaves everything as it was.</li>
 </ul>
 
@@ -2884,77 +3261,6 @@ def for_mac(html, lang="en"):
 def sections():
     """[(anchor id, title)] of the manual's chapters, in order."""
     return re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', manual_html())
-
-
-class ManualDialog(QDialog):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setWindowTitle(tr("KanzonasPDF user manual"))
-        self.resize(980, 720)
-        lay = QVBoxLayout(self)
-
-        bar = QHBoxLayout()
-        bar.addWidget(QLabel(tr("Find in manual:")))
-        self.find = QLineEdit()
-        self.find.setClearButtonEnabled(True)
-        self.find.setPlaceholderText(tr("Type a word, then Enter for the next match"))
-        self.find.returnPressed.connect(self.find_next)
-        bar.addWidget(self.find, 1)
-        nxt = QPushButton(tr("Next"))
-        nxt.clicked.connect(self.find_next)
-        bar.addWidget(nxt)
-        self.not_found = QLabel("")
-        self.find.textChanged.connect(lambda: self.not_found.setText(""))
-        bar.addWidget(self.not_found)
-        lay.addLayout(bar)
-
-        split = QSplitter()
-        self.contents = QListWidget()
-        self.contents.setMaximumWidth(260)
-        self.contents.setAccessibleName(tr("Contents"))
-        self._anchors = []
-        for anchor, title in sections():
-            self.contents.addItem(title.replace("&amp;", "&"))
-            self._anchors.append(anchor)
-        self.contents.currentRowChanged.connect(self._jump)
-        split.addWidget(self.contents)
-        self.text = QTextBrowser()
-        self.text.setOpenLinks(False)
-        self.text.setHtml(manual_html())
-        split.addWidget(self.text)
-        split.setStretchFactor(1, 1)
-        lay.addWidget(split, 1)
-
-        close = QPushButton(tr("Close"))
-        close.clicked.connect(self.close)
-        row = QHBoxLayout()
-        row.addStretch(1)
-        row.addWidget(close)
-        lay.addLayout(row)
-        QShortcut(QKeySequence.Find, self, activated=self.find.setFocus)
-
-    def _jump(self, row):
-        if 0 <= row < len(self._anchors):
-            self.text.scrollToAnchor(self._anchors[row])
-
-    def find_next(self):
-        word = self.find.text().strip()
-        if not word:
-            return False
-        self.not_found.setText("")
-        if self.text.find(word):
-            return True
-        # wrap around to the top
-        was, top = self.text.textCursor(), self.text.verticalScrollBar().value()
-        cur = self.text.textCursor()
-        cur.movePosition(cur.MoveOperation.Start)
-        self.text.setTextCursor(cur)
-        if self.text.find(word):
-            return True
-        self.text.setTextCursor(was)        # stay where you were reading
-        self.text.verticalScrollBar().setValue(top)
-        self.not_found.setText(tr("Not found"))
-        return False
 
 
 # ---- keeping the manual complete -------------------------------------------------

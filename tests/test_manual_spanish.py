@@ -68,16 +68,18 @@ for fmt in (QSettings.NativeFormat, QSettings.IniFormat):
     QSettings.setPath(fmt, QSettings.UserScope, os.environ["KZ_SETTINGS"])
 from PySide6.QtWidgets import QApplication
 app = QApplication([])
-from kanzonas import i18n, manual, manual_es
+from kanzonas import help_window, i18n, manual, manual_es
 from kanzonas.main_window import MainWindow
 win = MainWindow()
-dlg = manual.ManualDialog(win)
+dlg = help_window.ManualDialog(win)
 out = {"lang": i18n.language(), "missing": manual.missing_from_manual(win),
        "sections": [a for a, _ in manual.sections()],
        "spanish_html": (manual.manual_html() is manual_es.MANUAL) if sys.platform != "darwin"
                        else manual.manual_html() == manual.for_mac(manual_es.MANUAL, "es"),
        "title": dlg.windowTitle(),
-       "contents": [dlg.contents.item(i).text() for i in range(dlg.contents.count())],
+       # (the contents tree: "Contents", then "2. Chapter"...; its names without the numbers)
+       "contents": [dlg.contents.topLevelItem(i).text(0).split(". ", 1)[-1]
+                    for i in range(dlg.contents.topLevelItemCount())],
        "found": dlg.find.setText("censura") or dlg.find_next()}
 sys.stdout.write("RESULT " + json.dumps(out) + "\n")
 sys.stdout.flush()
@@ -102,6 +104,7 @@ class InSpanish(unittest.TestCase):
         self.assertTrue(self.result["spanish_html"])
         self.assertEqual(self.result["title"], "Manual del usuario de KanzonasPDF")
         self.assertIn("Primeros pasos", self.result["contents"])
+        self.assertIn("Todos los comandos", self.result["contents"])        # (made from the commands)
         self.assertTrue(self.result["found"])
 
     def test_every_menu_command_is_in_the_spanish_manual(self):

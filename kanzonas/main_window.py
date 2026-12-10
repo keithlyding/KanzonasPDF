@@ -5715,7 +5715,8 @@ class MainWindow(QMainWindow):
     @staticmethod
     def action_name(a):
         """An action's name as the user sees it: its menu text without the & and the "..."."""
-        return a.text().split("\t")[0].replace("&", "").strip().rstrip(".")
+        return a.text().split("\t")[0].replace("&&", "\x00").replace("&", "") \
+            .replace("\x00", "&").strip().rstrip(".")
 
     def _shortcut_actions(self):
         """{stable id: QAction} for every action that can have a shortcut. The id is the
@@ -6875,9 +6876,15 @@ class MainWindow(QMainWindow):
         CommandPalette(self).exec()
 
     def show_manual(self):
-        from .manual import ManualDialog
+        """Help > User manual (F1). Opened with a tool picked (other than Select or Hand), it
+        opens at that tool's topic."""
+        from .help_window import ManualDialog
         if getattr(self, "_manual", None) is None:
             self._manual = ManualDialog(self)
+        if not self._manual.isVisible():
+            a = getattr(self, "tool_actions", {}).get(self.tool)
+            if a is not None and self.tool not in ("select", "hand"):
+                self._manual.show_topic(self.action_name(a))
         self._manual.show()
         self._manual.raise_()
         self._manual.activateWindow()

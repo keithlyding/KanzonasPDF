@@ -12251,3 +12251,294 @@ msgstr "¿Abrir ahora la copia más pequeña?"
 
 msgid "Right to left"
 msgstr "De derecha a izquierda"
+
+msgid "Other commands"
+msgstr "Otros comandos"
+
+msgid "Save the document under another name or in another folder"
+msgstr "Guardar el documento con otro nombre o en otra carpeta"
+
+msgid "Print the document"
+msgstr "Imprimir el documento"
+
+msgid "Close the document shown (it asks first when there are unsaved changes)"
+msgstr "Cerrar el documento que se muestra (pregunta antes si hay cambios sin guardar)"
+
+msgid "Close the program"
+msgstr "Cerrar el programa"
+
+msgid "Delete the selected markups"
+msgstr "Eliminar las marcas seleccionadas"
+
+msgid "The name recorded on your markups and printed on stamps"
+msgstr "El nombre que se guarda en sus marcas y se imprime en los sellos"
+
+msgid "Find a word or phrase in the document"
+msgstr "Buscar una palabra o frase en el documento"
+
+msgid "Go to the next place the word searched for is found"
+msgstr "Ir al siguiente lugar donde se encuentra la palabra buscada"
+
+msgid "Go to the place before, where the word searched for is found"
+msgstr "Ir al lugar anterior donde se encuentra la palabra buscada"
+
+msgid "Show the page larger"
+msgstr "Mostrar la página más grande"
+
+msgid "Show the page smaller"
+msgstr "Mostrar la página más pequeña"
+
+msgid "Show the page at its printed size (100%)"
+msgstr "Mostrar la página a su tamaño impreso (100 %)"
+
+msgid "Show or hide the Pages panel: a small picture of each page"
+msgstr "Mostrar u ocultar el panel Páginas: una imagen pequeña de cada página"
+
+msgid "Show or hide the Bookmarks panel"
+msgstr "Mostrar u ocultar el panel Marcadores"
+
+msgid "Show or hide the Properties panel: the color, border and style of what's selected or of the tool"
+msgstr "Mostrar u ocultar el panel Propiedades: el color, el borde y el estilo de lo seleccionado o de la herramienta"
+
+msgid "Show or hide the Tool chest: your saved markups, ready to place"
+msgstr "Mostrar u ocultar la Caja de herramientas: sus marcas guardadas, listas para colocar"
+
+msgid "Show or hide the list of the document's markups"
+msgstr "Mostrar u ocultar la lista de marcas del documento"
+
+msgid "Show the document twice, side by side, to see two places at once"
+msgstr "Mostrar el documento dos veces, lado a lado, para ver dos lugares a la vez"
+
+msgid "The grid's spacing, color and whether markups snap to it"
+msgstr "El espaciado y el color de la cuadrícula, y si las marcas se ajustan a ella"
+
+msgid "Light or dark, as the operating system is set"
+msgstr "Claro u oscuro, según la configuración del sistema operativo"
+
+msgid "Dark text on a light background"
+msgstr "Texto oscuro sobre fondo claro"
+
+msgid "Light text on a dark background"
+msgstr "Texto claro sobre fondo oscuro"
+
+msgid "Show each toolbar button's name beside its icon"
+msgstr "Mostrar el nombre de cada botón de la barra de herramientas junto a su icono"
+
+msgid "See and change the keyboard shortcuts of every command"
+msgstr "Ver y cambiar los métodos abreviados de teclado de todos los comandos"
+
+msgid "Line the selected items up on their centers, one above the other"
+msgstr "Alinear los elementos seleccionados por sus centros, uno encima de otro"
+
+msgid "Line the selected items up on their middles, side by side"
+msgstr "Alinear los elementos seleccionados por su mitad, uno al lado de otro"
+
+msgid "Align to the item selected first"
+msgstr "Alinear con el elemento seleccionado primero"
+
+msgid "Align to the item selected last"
+msgstr "Alinear con el elemento seleccionado último"
+
+msgid "Align to the box around everything selected"
+msgstr "Alinear con el rectángulo que rodea todo lo seleccionado"
+
+msgid "Align to the page's edges and center"
+msgstr "Alinear con los bordes y el centro de la página"
+
+msgid "Let every locked markup be moved and changed again"
+msgstr "Permitir de nuevo mover y cambiar todas las marcas bloqueadas"
+
+msgid "Add a header and footer, page numbers or Bates numbers to the pages"
+msgstr "Añadir a las páginas un encabezado y pie de página, números de página o números Bates"
+
+msgid "Find words or patterns (phone numbers, e-mail addresses...) and mark them for redaction"
+msgstr "Buscar palabras o patrones (números de teléfono, direcciones de correo...) y marcarlos para censurar"
+
+msgid "Black out for good what every redaction mark covers"
+msgstr "Tapar de forma definitiva lo que cubre cada marca de censura"
+
+msgid "Save a copy of the document that takes less space"
+msgstr "Guardar una copia del documento que ocupa menos espacio"
+
+msgid "Set the drawing's scale, so measurements read in real units"
+msgstr "Establecer la escala del dibujo, para que las mediciones se lean en unidades reales"
+
+msgid "A list of the document's measurements, with totals"
+msgstr "Una lista de las mediciones del documento, con totales"
+
+msgid "Sign the document with a digital certificate, so changes after signing can be detected"
+msgstr "Firmar el documento con un certificado digital, para que se puedan detectar los cambios posteriores a la firma"
+
+msgid "Who signed the document, when, and whether it was changed after"
+msgstr "Quién firmó el documento, cuándo y si se cambió después"
+
+msgid "This manual"
+msgstr "Este manual"
+
+msgid "The program's version, license and credits"
+msgstr "La versión, la licencia y los créditos del programa"
+
+msgid "Copy the pages selected in the page list, to paste them in this document or another"
+msgstr "Copiar las páginas seleccionadas en la lista de páginas, para pegarlas en este documento o en otro"
+
+msgid "Cut the pages selected in the page list, to paste them somewhere else"
+msgstr "Cortar las páginas seleccionadas en la lista de páginas, para pegarlas en otro lugar"
+
+msgid "Paste the pages copied or cut after the page selected in the page list"
+msgstr "Pegar las páginas copiadas o cortadas después de la página seleccionada en la lista de páginas"
+
+msgid "Insert the pages of another PDF (or pictures) into this document"
+msgstr "Insertar en este documento las páginas de otro PDF (o imágenes)"
+
+msgid "Add an empty page, the size of the current one, after it"
+msgstr "Añadir una página en blanco, del tamaño de la actual, después de ella"
+
+msgid "Save the selected pages as a new PDF"
+msgstr "Guardar las páginas seleccionadas como un PDF nuevo"
+
+msgid "Show or hide the boxes beside the page with the comments' text"
+msgstr "Mostrar u ocultar los cuadros junto a la página con el texto de los comentarios"
+
+msgid "Draw, type or load your signature, kept for signing documents"
+msgstr "Dibujar, escribir o cargar su firma, guardada para firmar documentos"
+
+msgid "Draw, type or load your initials, kept for initialing pages"
+msgstr "Dibujar, escribir o cargar sus iniciales, guardadas para poner iniciales en las páginas"
+
+msgid "Remove the document's password and restrictions (you need its owner password)"
+msgstr "Quitar la contraseña y las restricciones del documento (necesita su contraseña de propietario)"
+
+msgid "Remove every digital signature from the document"
+msgstr "Quitar todas las firmas digitales del documento"
+
+msgid "Place your signature or initials on many pages at once"
+msgstr "Colocar su firma o sus iniciales en muchas páginas a la vez"
+
+msgid "Sign or initial every signature placeholder in the document"
+msgstr "Firmar o poner iniciales en todos los marcadores de posición de firma del documento"
+
+msgid "Black out for good what the selected redaction marks cover"
+msgstr "Tapar de forma definitiva lo que cubren las marcas de censura seleccionadas"
+
+msgid "Delete the document's comments and markups (you choose which)"
+msgstr "Eliminar los comentarios y las marcas del documento (usted elige cuáles)"
+
+msgid "Set the selected comment's review status to Accepted"
+msgstr "Poner el estado de revisión del comentario seleccionado en Aceptado"
+
+msgid "Set the selected comment's review status to Rejected"
+msgstr "Poner el estado de revisión del comentario seleccionado en Rechazado"
+
+msgid "Set the selected comment's review status to Cancelled"
+msgstr "Poner el estado de revisión del comentario seleccionado en Cancelado"
+
+msgid "Set the selected comment's review status to Completed"
+msgstr "Poner el estado de revisión del comentario seleccionado en Completado"
+
+msgid "Take the review status off the selected comment"
+msgstr "Quitar el estado de revisión del comentario seleccionado"
+
+msgid "Mark or unmark the selected comment (a check mark only you use)"
+msgstr "Marcar o desmarcar el comentario seleccionado (una marca de verificación que solo usa usted)"
+
+msgid "Open a protected document's restricted features with its password"
+msgstr "Desbloquear con su contraseña las funciones restringidas de un documento protegido"
+
+msgid "Save the document as a Word file"
+msgstr "Guardar el documento como archivo de Word"
+
+msgid "Save the document's tables as an Excel file"
+msgstr "Guardar las tablas del documento como archivo de Excel"
+
+msgid "Save each page as a PowerPoint slide"
+msgstr "Guardar cada página como una diapositiva de PowerPoint"
+
+msgid "Save the pages' lines and text as an AutoCAD drawing"
+msgstr "Guardar las líneas y el texto de las páginas como un dibujo de AutoCAD"
+
+msgid "Save each page as a PNG picture"
+msgstr "Guardar cada página como una imagen PNG"
+
+msgid "Save each page as a JPEG picture"
+msgstr "Guardar cada página como una imagen JPEG"
+
+msgid "Save the document's text as a plain text file"
+msgstr "Guardar el texto del documento como archivo de texto sin formato"
+
+msgid "Add a text or picture watermark to the pages"
+msgstr "Añadir a las páginas una marca de agua de texto o de imagen"
+
+msgid "Remove a background color or picture from the pages"
+msgstr "Quitar de las páginas un color o una imagen de fondo"
+
+msgid "Put the bookmarks in the order of the pages they go to"
+msgstr "Ordenar los marcadores según las páginas a las que llevan"
+
+msgid "Put the bookmarks in alphabetical order"
+msgstr "Ordenar los marcadores alfabéticamente"
+
+msgid "Open every bookmark that has bookmarks under it"
+msgstr "Abrir todos los marcadores que tienen marcadores debajo"
+
+msgid "Close every bookmark that has bookmarks under it"
+msgstr "Cerrar todos los marcadores que tienen marcadores debajo"
+
+msgid "Make the selected bookmark bold, or plain again"
+msgstr "Poner en negrita el marcador seleccionado, o quitarle la negrita"
+
+msgid "Make the selected bookmark italic, or plain again"
+msgstr "Poner en cursiva el marcador seleccionado, o quitarle la cursiva"
+
+msgid "Choose the selected bookmark's color"
+msgstr "Elegir el color del marcador seleccionado"
+
+msgid "Every command of the program, by menu, with its shortcut and what it does. Type any of them in the command palette (Help > Command palette, Ctrl+Shift+P), or, in CAD mode, on the command line at the bottom of the window: from the second letter it lists the commands whose name starts with what you typed."
+msgstr "Todos los comandos del programa, por menú, con su método abreviado y lo que hacen. Escriba cualquiera de ellos en la paleta de comandos (Ayuda > Paleta de comandos, Ctrl+Shift+P) o, en el modo CAD, en la línea de comandos de la parte inferior de la ventana: desde la segunda letra muestra los comandos cuyo nombre empieza por lo que escribió."
+
+msgid "In CAD mode, type a command's short name or the start of its name over the drawing and press Enter. Enter on an empty line repeats the last command."
+msgstr "En el modo CAD, escriba sobre el dibujo el nombre corto de un comando o el comienzo de su nombre y pulse Enter. Enter en una línea vacía repite el último comando."
+
+msgid "Short names"
+msgstr "Nombres cortos"
+
+msgid "What it does"
+msgstr "Qué hace"
+
+msgid "Back (Alt+Left)"
+msgstr "Atrás (Alt+Izquierda)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Adelante (Alt+Derecha)"
+
+msgid "Search the manual: Enter for the next place, Shift+Enter for the one before"
+msgstr "Buscar en el manual: Enter para el siguiente lugar, Shift+Enter para el anterior"
+
+msgid "Search the manual"
+msgstr "Buscar en el manual"
+
+msgid "Smaller text (Ctrl+minus)"
+msgstr "Texto más pequeño (Ctrl+menos)"
+
+msgid "Larger text (Ctrl+plus)"
+msgstr "Texto más grande (Ctrl+más)"
+
+msgid "Places found"
+msgstr "Lugares encontrados"
+
+msgid "Previous chapter"
+msgstr "Capítulo anterior"
+
+msgid "Next chapter"
+msgstr "Capítulo siguiente"
+
+msgid "Shortcut:"
+msgstr "Método abreviado:"
+
+msgid "Tip:"
+msgstr "Consejo:"
+
+msgid "All commands"
+msgstr "Todos los comandos"
+
+msgid "{n} found"
+msgstr "{n} encontrados"
