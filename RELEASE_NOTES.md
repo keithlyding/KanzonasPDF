@@ -17,6 +17,7 @@ see the English.
 
 **Fixed**
 - Export to Word: the lines of a signature row came out as pictures that pushed their labels out of sight, and a table's lines close to its text could be cut short.
+- Export to Word: a round logo on a scanned page came out with white slits across it.
 
 ## 1.20 (es)
 
@@ -26,6 +27,7 @@ see the English.
 
 **Correcciones**
 - Exportar a Word: las líneas de una fila de firmas salían como imágenes que ocultaban sus etiquetas, y las líneas de una tabla cercanas a su texto podían salir cortadas.
+- Exportar a Word: un logotipo redondo de una página escaneada salía con rayas blancas que lo cruzaban.
 
 ## 1.20 (it)
 
@@ -35,6 +37,7 @@ see the English.
 
 **Correzioni**
 - Esporta in Word: le linee di una riga di firme uscivano come immagini che nascondevano le loro etichette, e le linee di una tabella vicine al suo testo potevano uscire tagliate.
+- Esporta in Word: un logo rotondo su una pagina scansionata usciva attraversato da strisce bianche.
 
 ## 1.20 (zh_CN)
 
@@ -44,6 +47,7 @@ see the English.
 
 **修复**
 - 导出到 Word：签名栏的线以前会变成图片，把下面的标签挤出视野；表格中靠近文字的线可能被截短。
+- 导出到 Word：扫描页上的圆形标志以前会被白色细缝横穿。
 
 ## 1.19.10
 
