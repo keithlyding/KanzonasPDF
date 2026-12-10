@@ -231,7 +231,7 @@ a decision changes or a piece of work lands. Details of each version are in
   (command_help.py; the owner: "all the commands for cad mode and the command palette need to
   be listed together with a description"), so it can't fall behind. The chapters are being
   rewritten in the new style one at a time (the owner: "one chapter at a time"); Text markup
-  and comments is first. The window itself is Kanzonas-Site's (the owner, 10 Dec
+  and comments was first, Getting started and Moving around next (1.19.5). The window itself is Kanzonas-Site's (the owner, 10 Dec
   2026: "Template lives here. Contents stay in the respective chat sessions and their repos";
   then one shared window file for every app), copied in unchanged by tools/update_help.py,
   with wider line spacing than the first draft (the owner: "the lines are spaced way too

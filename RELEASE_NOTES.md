@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.19.5
+
+**New**
+- The help's Getting started and Moving around chapters are rewritten: each topic shows its shortcut and where to find it first, then the steps, with tips set apart.
+
+## 1.19.5 (es)
+
+**Novedades**
+- Los capítulos Primeros pasos y Desplazarse por el documento de la ayuda están reescritos: cada tema muestra primero su atajo y dónde encontrarlo, luego los pasos, con los consejos aparte.
+
+## 1.19.5 (it)
+
+**Novità**
+- I capitoli Primi passi e Spostarsi nel documento della guida sono stati riscritti: ogni argomento mostra prima la scorciatoia e dove trovarlo, poi i passaggi, con i suggerimenti a parte.
+
+## 1.19.5 (zh_CN)
+
+**新增**
+- 帮助中的“入门”和“在文档中移动”两章已重写：每个主题先列出快捷键和所在位置，然后是步骤，提示单独列出。
+
 ## 1.19.4
 
 **Fixed**
