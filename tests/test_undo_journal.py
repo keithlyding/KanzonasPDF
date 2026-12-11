@@ -692,6 +692,27 @@ class History(Quiet):
         v.undo()
         self.assertEqual(canon(v.doc), redacted)
 
+    def test_a_stream_made_before_the_journal_and_saved_survives_an_undo(self):
+        # a document put in place of the open one (Apply redactions with cleanup) has no
+        # journal until its next edit; a legend drawn again in that step made its drawing
+        # there, in memory. Saved then (as a copy for undo, or Save), MuPDF marked it saved,
+        # and its undo of the first change to that drawing (Replace pages turning the
+        # legend) gave it back empty. Random battery, seed 2026121003
+        v = self.view()
+        _redact(v, True)
+        doc = v.doc
+        self.assertIsNone(v._journal)       # (the new document's starts at its next edit)
+        x = doc.get_new_xref()
+        doc.update_object(x, "<</Type/XObject/Subtype/Form/BBox[0 0 10 10]>>")
+        doc.update_stream(x, b"0 0 m 10 10 l S")
+        v._snapshot()
+        rect_markup(v, 1)                   # (the journal starts)
+        before = canon(v.doc)
+        v.modify(lambda: doc.xref_set_key(x, "Matrix", "[0 1 -1 0 0 0]"), [0])
+        v.undo()
+        self.assertEqual(doc.xref_stream(x), b"0 0 m 10 10 l S")
+        self.assertEqual(canon(v.doc), before)
+
     def test_save_after_undo_writes_the_undone_document(self):
         v = self.view()
         start = canon(v.doc)
