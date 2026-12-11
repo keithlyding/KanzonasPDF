@@ -714,18 +714,34 @@ class InlineEditor(QFrame):
         d.setTextWidth(-1)
         return d.idealWidth()
 
+    def _backward(self):
+        """The text reads right to left (its first paragraph, as right_to_left decides)."""
+        from . import right_to_left as rtl
+        first = self.text.document().begin().text()
+        return rtl.has_rtl(first) and rtl.rtl_paragraph(first)
+
     def _grow(self):
-        """Widen as you type until the page's right edge (then wrap), and grow downward."""
+        """Widen as you type until the page's edge (then wrap), and grow downward. Text read
+        right to left grows to the left, its right end staying where it is, as Edit text
+        writes it on the page (it grew to the right: MrWorldAr, #179, 10 Dec 2026)."""
         if not self.resized_by_user:
             # as wide as the text (no wider than the line it replaces needs, and room for
-            # the cursor), growing and shrinking as you type, up to the page's right edge
+            # the cursor), growing and shrinking as you type, up to the page's edge
             need = int(self._natural_width() + 2 * MARGIN + 6)
             least = int(max(self.home.width() * self._mag + 2 * MARGIN + 6,
                             2 * MARGIN + 6 + QFontMetricsF(self.text.font()).averageCharWidth()))
-            limit = self.parentWidget().width() - self.x() - 4
+            backward = self._backward()
+            right = self.x() + self.width()
+            limit = right - 4 if backward else self.parentWidget().width() - self.x() - 4
             want = max(least, min(need, limit))
             if want != self.width():
-                self.resize(want, self.height())
+                if backward:
+                    # (the box's start moves with its left side: only a drag moves the text)
+                    shift = self.width() - want
+                    self.setGeometry(right - want, self.y(), want, self.height())
+                    self._start_pos += QPoint(shift, 0)
+                else:
+                    self.resize(want, self.height())
         doc = self.text.document()
         h = doc.size().height()
         # (a paragraph's box covers the old paragraph; enlarged text isn't over it)
