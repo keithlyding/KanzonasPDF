@@ -9,6 +9,38 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.6
+
+**Fixed**
+- KanzonasPDF takes up much less space: about 120 MB less once installed on Windows (from about 510 MB to about 390 MB) and about 70 MB less on Linux and the Mac, and the downloads are smaller too. The files left out came with the libraries the app is built from and were never used: AI page-layout models, files for programmers, a video plugin and Qt's translations into languages the app doesn't offer.
+
+**New**
+- In the user manual's search box, words typed in quotes are found as whole words only: "arc" finds Arc but not search or arcs.
+
+## 1.20.6 (es)
+
+**Correcciones**
+- KanzonasPDF ocupa mucho menos espacio: unos 120 MB menos una vez instalado en Windows (de unos 510 MB a unos 390 MB) y unos 70 MB menos en Linux y Mac, y las descargas también son más pequeñas. Los archivos que se quitaron venían con las bibliotecas con las que se construye la aplicación y nunca se usaban: modelos de IA de análisis de páginas, archivos para programadores, un complemento de vídeo y las traducciones de Qt a idiomas que la aplicación no ofrece.
+
+**Novedades**
+- En el cuadro de búsqueda del manual del usuario, las palabras escritas entre comillas se buscan solo como palabras completas: «arco» encuentra Arco pero no arcos ni marco.
+
+## 1.20.6 (it)
+
+**Correzioni**
+- KanzonasPDF occupa molto meno spazio: circa 120 MB in meno una volta installato su Windows (da circa 510 MB a circa 390 MB) e circa 70 MB in meno su Linux e Mac, e anche i download sono più piccoli. I file tolti arrivavano con le librerie con cui è costruita l'app e non venivano mai usati: modelli di IA per l'analisi delle pagine, file per programmatori, un plugin video e le traduzioni di Qt in lingue che l'app non offre.
+
+**Novità**
+- Nella casella di ricerca del manuale utente, le parole scritte tra virgolette vengono cercate solo come parole intere: «arco» trova Arco ma non arcobaleno né marco.
+
+## 1.20.6 (zh_CN)
+
+**修复**
+- KanzonasPDF 占用的空间小了很多：在 Windows 上安装后少了约 120 MB（从约 510 MB 降到约 390 MB），在 Linux 和 Mac 上少了约 70 MB，下载文件也更小了。删除的文件是随构建本应用所用的库一起附带的，从未被使用：用于页面版面分析的 AI 模型、供程序员使用的文件、一个视频插件，以及本应用未提供的语言的 Qt 翻译。
+
+**新功能**
+- 在用户手册的搜索框中，用引号括起来的单词只按完整单词查找："arc" 会找到 Arc，但不会找到 search 或 arcs。
+
 ## 1.20.5
 
 **New**
