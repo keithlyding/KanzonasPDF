@@ -110,7 +110,7 @@ jobs:
       - name: Build exe
         run: python -m PyInstaller ${{ env.PYINSTALLER_OPTIONS }} run.py
 
-      - name: Leave out what the app never uses (Qt's multimedia backends, FFmpeg)
+      - name: Leave out what the app never uses (packaging/trim_build.py)
         run: python packaging/trim_build.py dist\KanzonasPDF
 
       - name: Explorer's thumbnails and Preview pane (KanzonasPDFShell.dll, shell_ext/)
@@ -645,7 +645,7 @@ jobs:
       - name: Build the app folder (PyInstaller, the same options as Windows)
         run: python -m PyInstaller ${{ env.PYINSTALLER_OPTIONS }} --runtime-hook packaging/linux/pyi_rth_linux_env.py run.py
 
-      - name: Leave out what the app never uses (Qt's multimedia backends, FFmpeg)
+      - name: Leave out what the app never uses (packaging/trim_build.py)
         run: python packaging/trim_build.py dist/KanzonasPDF
 
       - name: License and source notice
@@ -830,7 +830,7 @@ jobs:
       - name: Build the app (PyInstaller, the same options as Windows and Linux)
         run: python -m PyInstaller ${{ env.PYINSTALLER_OPTIONS }} run.py
 
-      - name: Leave out what the app never uses (Qt's multimedia backends, FFmpeg)
+      - name: Leave out what the app never uses (packaging/trim_build.py)
         run: python packaging/trim_build.py dist/KanzonasPDF.app
 
       - name: License and source notice
