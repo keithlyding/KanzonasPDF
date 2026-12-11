@@ -26,7 +26,7 @@ from .i18n import tr
 from .inline_editor import InlineEditor
 from .outside import page_outside_margins
 from . import markup_layers, render_layers
-from . import spaces
+from . import find_text, spaces
 from .page_widget import PageWidget
 
 PAGE_GAP = 12
@@ -8662,14 +8662,11 @@ class DocumentView(QScrollArea):
             copy = self._open_snapshot(self._snapshot())
             copy.xref_set_key(copy.pdf_catalog(), "OCProperties", "null")
         src = copy or doc
-        flags = pymupdf.TEXT_DEHYPHENATE | pymupdf.TEXT_PRESERVE_WHITESPACE | \
-            pymupdf.TEXT_PRESERVE_LIGATURES         # (search_for's own, without the clip)
         try:
             out = {}
             for i in range(src.page_count):
-                page = src[i]
-                tp = page.get_textpage(clip=pymupdf.INFINITE_RECT(), flags=flags)
-                out[i] = page.search_for(text, textpage=tp)
+                out[i] = find_text.search(src[i], text, flags=find_text.FLAGS,
+                                          clip=pymupdf.INFINITE_RECT())[0]
             return out
         finally:
             if copy is not None:
@@ -13782,8 +13779,7 @@ class DocumentView(QScrollArea):
             if i >= self.doc.page_count:
                 continue
             page = self.doc[i]
-            tp = page.get_textpage(flags=self.SEARCH_FLAGS)     # (as search_for makes it)
-            hits = page.search_for(text, textpage=tp)
+            hits, tp = find_text.search(page, text)
             if hits:
                 self.search_hits[i] = hits
                 self._search_groups[i] = self._match_groups(tp, hits)
@@ -13802,9 +13798,6 @@ class DocumentView(QScrollArea):
         else:
             self.statusMessage.emit(self._search_status())
         self.searchChanged.emit(*self.search_position())
-
-    SEARCH_FLAGS = (pymupdf.TEXT_DEHYPHENATE | pymupdf.TEXT_PRESERVE_WHITESPACE |
-                    pymupdf.TEXT_PRESERVE_LIGATURES | pymupdf.TEXT_MEDIABOX_CLIP)
 
     @staticmethod
     def _match_groups(textpage, rects):
