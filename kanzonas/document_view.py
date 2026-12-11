@@ -4678,7 +4678,8 @@ class DocumentView(QScrollArea):
             for i, _mode, words in spans:
                 rects = [r for r in self.line_rects(words) if r.width > 1 and r.height > 1]
                 if rects:
-                    by_page[i] = rects
+                    by_page[i] = find_text.clear_of_other_lines(
+                        self.doc[i].get_textpage(flags=find_text.FLAGS), rects)
         if not by_page:
             return
 
@@ -8665,8 +8666,9 @@ class DocumentView(QScrollArea):
         try:
             out = {}
             for i in range(src.page_count):
-                out[i] = find_text.search(src[i], text, flags=find_text.FLAGS,
-                                          clip=pymupdf.INFINITE_RECT())[0]
+                rects, tp = find_text.search(src[i], text, flags=find_text.FLAGS,
+                                             clip=pymupdf.INFINITE_RECT())
+                out[i] = find_text.clear_of_other_lines(tp, rects)
             return out
         finally:
             if copy is not None:

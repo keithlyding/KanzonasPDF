@@ -37,6 +37,40 @@ def search(page, text, flags=FLAGS | pymupdf.TEXT_MEDIABOX_CLIP, clip=None):
     return rects, tp
 
 
+def clear_of_other_lines(tp, rects):
+    """rects (of text on tp's page: found, or selected) each cut back at its top and bottom
+    to where the letters of the lines above and below it start, for redaction marks. A
+    letter's box spans its font's full height, so in tightly set text a word's box reaches
+    into the next lines, and MuPDF's Apply redactions removes every letter whose box touches
+    a mark (and the mark's fill covered them): applied, Search & redact took letters off
+    the line above. Cut back, the mark still touches all of its own letters (MuPDF shrinks
+    each letter's box by a tenth before looking); where lines overlap so much that little
+    would be left, the mark is a band through the middle of its line."""
+    if not rects:
+        return rects
+    lines = _lines(tp)
+    out = []
+    for rect in rects:
+        rect = pymupdf.Rect(rect)
+        top, bottom = rect.y0, rect.y1
+        for _b, box, chars in lines:
+            middle = (box.y0 + box.y1) / 2
+            if rect.y0 <= middle <= rect.y1 or not box.intersects(rect):
+                continue                    # (its own line, or apart from it)
+            for c, r in chars:
+                if c.isspace() or r.x1 <= rect.x0 or r.x0 >= rect.x1:
+                    continue
+                if middle < rect.y0:
+                    top = max(top, r.y1)
+                else:
+                    bottom = min(bottom, r.y0)
+        if bottom - top < 0.4 * rect.height:
+            mid, half = (rect.y0 + rect.y1) / 2, 0.15 * rect.height
+            top, bottom = mid - half, mid + half
+        out.append(pymupdf.Rect(rect.x0, top, rect.x1, bottom))
+    return out
+
+
 def _lines(tp):
     """[(block number, line's bbox, [(char, its bbox), ...]), ...]: the textpage's lines in
     reading order."""

@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.4
+
+**Fixed**
+- Search & redact, and redacting selected text, could also remove letters from the lines just above and below the words when the lines are set close together. The marks now stop where the next lines' letters begin, so only the words are removed.
+
+## 1.20.4 (es)
+
+**Correcciones**
+- Buscar y censurar, y censurar el texto seleccionado, podían quitar también letras de las líneas justo encima y debajo de las palabras cuando las líneas están muy juntas. Ahora las marcas terminan donde empiezan las letras de las líneas vecinas, de modo que solo se quitan las palabras.
+
+## 1.20.4 (it)
+
+**Correzioni**
+- Cerca e oscura, e l'oscuramento del testo selezionato, potevano togliere anche lettere dalle righe subito sopra e sotto le parole quando le righe sono molto vicine. Ora i contrassegni si fermano dove iniziano le lettere delle righe vicine, così vengono tolte solo le parole.
+
+## 1.20.4 (zh_CN)
+
+**修复**
+- 当行距很小时，“搜索并涂黑”以及涂黑所选文本可能会同时删除这些单词正上方和正下方行中的字母。现在标记会在相邻行的字母开始处停止，因此只会删除这些单词。
+
 ## 1.20.3
 
 **Fixed**
