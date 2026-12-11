@@ -513,7 +513,14 @@ the wheel).</li><li><b>Previous page</b>: right-click, Backspace, the Left or Up
 or P.</li><li><b>Home</b> and <b>End</b>: the first and last page; type a page number and press
 Enter to go there.</li><li><b>B</b> (or the period key) turns the screen black and <b>W</b> (or
 the comma key) white, to take the audience's eyes off the slide; any key brings the page
-back.</li><li><b>L</b> shows a <b>laser pointer</b>: a red dot that follows the mouse.</li></ul>
+back.</li><li><b>L</b> shows a <b>laser pointer</b>: a red dot that follows the mouse.</li>
+<li><b>Links</b> work: click one to follow it (the pointer turns into a hand over a link).
+<b>Alt+Left</b> goes back to the page you came from and <b>Alt+Right</b> forward again. A web
+address asks first, then opens in your browser; a link to another file ends the presentation and
+opens it in the window.</li><li><b>Zoom</b>: <b>Ctrl+wheel</b> zooms in or out where the pointer
+is, <b>Ctrl+plus</b> and <b>Ctrl+minus</b> at the middle of the screen, and <b>Ctrl+0</b> fits the
+page again (so does turning the page). Zoomed in, drag to move around the page; a click without
+dragging still turns the page or follows a link.</li></ul>
 <p>The mouse pointer hides itself after two seconds without moving. <b>Escape</b> ends the
 presentation, and the window shows the page you ended on. F5 again brings the presentation
 forward.</p>
@@ -1265,7 +1272,7 @@ fonts every PDF viewer has, so the comment looks the same everywhere. Letters th
 have (Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app,
 every character of them.</p>
 <p>Each paragraph takes its direction from its own text: one in Arabic, Persian or Hebrew reads
-right to left and lines up on the right.</p>
+right to left and lines up on the right, in the window you type it in too.</p>
 <p class="tip">To write text that's part of the page, click an empty spot with <b>Edit text</b>
 (see <a href="#edittext">Editing the PDF's own text</a>).</p>
 <h3 id="markup-callout">Callout</h3>
@@ -2628,7 +2635,8 @@ used.</p>
 joined as the language joins them, and each paragraph takes its direction from its first letter
 that has one.</p>
 <ul>
-<li>A Persian paragraph reads right to left and lines up on the right.</li>
+<li>A Persian paragraph reads right to left and lines up on the right. While you type, the box
+grows to the left: the line's right end stays where it is, as it will on the page.</li>
 <li>An English one with a few Arabic words in it reads left to right, the Arabic words in their
 own order.</li>
 </ul>
@@ -5085,6 +5093,8 @@ a Mac, the table shows the Mac's keys.</p>
 <tr><td>Ctrl+R</td><td>Rulers on / off</td></tr>
 <tr><td>Ctrl+Shift+L / F5</td><td>Full screen (Escape leaves it) / Presentation</td></tr>
 <tr><td>B / W / L (presentation)</td><td>Black screen / white screen / laser pointer</td></tr>
+<tr><td>Ctrl+wheel / Ctrl+plus / Ctrl+minus / Ctrl+0 (presentation)</td><td>Zoom where the pointer is / zoom in / zoom out / fit the page</td></tr>
+<tr><td>Alt+Left / Alt+Right (presentation)</td><td>Back to the page a link left / forward again</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Single page / Continuous / Two pages / Two pages continuous</td></tr>
 <tr><td>Ctrl+4</td><td>Reading view (the page's text reflowed)</td></tr>
 <tr><td>Ctrl+Shift+V / Ctrl+Shift+B</td><td>Read this page / the whole document aloud</td></tr>

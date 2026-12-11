@@ -567,7 +567,15 @@ arriba, Re Pág o P.</li><li><b>Inicio</b> y <b>Fin</b>: la primera y la última
 número de página y presione Enter para ir a ella.</li><li><b>B</b> (o la tecla del punto) pone
 la pantalla en negro y <b>W</b> (o la tecla de la coma) en blanco, para que el público deje de
 mirar la diapositiva; cualquier tecla devuelve la página.</li><li><b>L</b> muestra un
-<b>puntero láser</b>: un punto rojo que sigue al mouse.</li></ul>
+<b>puntero láser</b>: un punto rojo que sigue al mouse.</li><li>Los <b>vínculos</b>
+funcionan: haga clic en uno para seguirlo (sobre un vínculo el puntero se vuelve una mano).
+<b>Alt+Izquierda</b> vuelve a la página de la que vino y <b>Alt+Derecha</b> avanza otra vez. Una
+dirección web pregunta primero y luego se abre en su navegador; un vínculo a otro archivo termina
+la presentación y lo abre en la ventana.</li><li><b>Zoom</b>: <b>Ctrl+rueda</b> acerca o aleja
+donde está el puntero, <b>Ctrl+más</b> y <b>Ctrl+menos</b> en el centro de la pantalla, y
+<b>Ctrl+0</b> vuelve a ajustar la página (también al pasar de página). Con zoom, arrastre para
+moverse por la página; un clic sin arrastrar sigue pasando la página o siguiendo un
+vínculo.</li></ul>
 <p>El puntero del mouse se oculta tras dos segundos sin moverse. <b>Escape</b> termina la
 presentación y la ventana muestra la página en la que terminó. F5 otra vez trae la presentación
 al frente.</p>
@@ -1373,7 +1381,7 @@ en cualquier visor de PDF hasta que se acopla. Su fuente puede ser Helvetica, Ti
 igual en todas partes. Las letras que esas fuentes no tienen (chino, japonés, coreano, árabe,
 griego, ruso...) se toman de fuentes incluidas en la aplicación, todos sus caracteres.</p>
 <p>Cada párrafo toma su dirección de su propio texto: uno en árabe, persa o hebreo se lee de
-derecha a izquierda y se alinea a la derecha.</p>
+derecha a izquierda y se alinea a la derecha, también en la ventana donde lo escribe.</p>
 <p class="tip">Para escribir texto que forme parte de la página, haga clic en un lugar vacío con
 <b>Editar texto</b> (vea <a href="#edittext">Editar el texto propio del PDF</a>).</p>
 <h3 id="markup-callout">Llamada</h3>
@@ -2853,7 +2861,9 @@ estado le indica qué fuente se usó.</p>
 otro texto: las letras se unen como las une el idioma, y cada párrafo toma su dirección de su
 primera letra que la tiene.</p>
 <ul>
-<li>Un párrafo en persa se lee de derecha a izquierda y se alinea a la derecha.</li>
+<li>Un párrafo en persa se lee de derecha a izquierda y se alinea a la derecha. Mientras
+escribe, el cuadro crece hacia la izquierda: el extremo derecho de la línea se queda donde está,
+como quedará en la página.</li>
 <li>Uno en inglés con algunas palabras en árabe se lee de izquierda a derecha, con las palabras
 árabes en su propio orden.</li>
 </ul>
@@ -5532,6 +5542,8 @@ tecla presionada. En un Mac, la tabla muestra las teclas del Mac.</p>
 <tr><td>Ctrl+R</td><td>Activar / desactivar las reglas</td></tr>
 <tr><td>Ctrl+Shift+L / F5</td><td>Pantalla completa (Escape sale) / Presentación</td></tr>
 <tr><td>B / W / L (presentación)</td><td>Pantalla negra / pantalla blanca / puntero láser</td></tr>
+<tr><td>Ctrl+rueda / Ctrl+más / Ctrl+menos / Ctrl+0 (presentación)</td><td>Zoom donde está el puntero / acercar / alejar / ajustar la página</td></tr>
+<tr><td>Alt+Izquierda / Alt+Derecha (presentación)</td><td>Volver a la página que dejó un vínculo / avanzar otra vez</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Una sola página / Continua / Dos páginas / Dos páginas continuas</td></tr>
 <tr><td>Ctrl+4</td><td>Vista de lectura (el texto de la página recompuesto)</td></tr>
 <tr><td>Ctrl+Shift+V / Ctrl+Shift+B</td><td>Leer en voz alta esta página / todo el documento</td></tr>

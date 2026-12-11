@@ -20,10 +20,14 @@ here, with where they stand:
 1. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
     and the translations. MrWorldAr (#179, 9 Dec 2026): "its good but its not much usefull (at
     least for me)": what he asked for was right-to-left text in Edit text (done in 1.19).
-2. **Better links between pages and areas** (#179, asked with the presentation ideas): links
-    are in the app's scope (the Links tool), so this one isn't ruled out with the
-    presentations. Asked what it means beyond the Links tool (9 Dec 2026, on #179); no answer
-    yet.
+2. **Links to an area of a page that zoom in on it** (#179, 10 Dec 2026, his answer to the
+    owner's question: a teacher zooms into a figure or a part of a poster and goes back to the
+    whole). Links are in the app's scope (the Links tool). A PDF link already says how its
+    target is shown (keep the zoom, fit the page, or fit a rectangle), so this would be a
+    choice made when making the link ("Go to page" or "Go to this area"), not a setting for
+    the reader: the owner asked (11 Dec 2026) whether people who don't want to be zoomed in
+    should have a setting; not decided yet. Back is there already (the buttons by the tabs,
+    Alt+Left; in a presentation, Alt+Left since 1.20.5).
 
 ### Not planned: outside the app's scope (the owner, 10 Dec 2026)
 Each failed the scope test in AGENTS.md (two or more "no" answers): it would add weight and
@@ -43,11 +47,30 @@ clutter for everyone for a feature few would use. Kept here in case more people 
   dropped from "pages of any size"): slide-making; a Custom size covers it.
 - **Presentations, as an alternative to LaTeX Beamer** (a ribbon tab for templates and themes,
   new pages from a template, Xournal++-style style and content layers): making slides is a
-  presentation program's job.
+  presentation program's job. Asked again on #179 (10 Dec 2026) as a separate slide-making app
+  built on KanzonasPDF, to replace PowerPoint, Beamer, Prezi and Sozi: the same answer (the
+  owner, 11 Dec 2026).
+- **Math in text boxes** (Markdown with LaTeX math, drawn by KaTeX, MathJax or ziamath, kept
+  editable; #179, 10 Dec 2026): a new library, and not something a typical user would miss
+  (the owner, 11 Dec 2026: "No math, as it doesn't pass the test"; on 9 Dec: "I don't want to
+  do math").
+- **Plugins or extensions** (for the features above, so the app stays light for others; #179,
+  10 Dec 2026): a plugin system is a large piece to build and keep working, and it would bring
+  in only features already ruled out (the owner, 11 Dec 2026: "No plugins").
+- **CMYK tools** (as Acrobat Pro's print production tools: separations, ink coverage; #206,
+  11 Dec 2026, asked to help the app as an Acrobat alternative, not needed by him): for
+  printers' prepress, not a typical user, and they would need their own panel (the owner,
+  11 Dec 2026: "No cmyk tools").
+- **A pen, highlighter and fading pen in presentation mode** (#179, 10 Dec 2026): as the
+  fading pen above; markups are made in the window. Zoom in presentation mode was taken
+  (1.20.5).
 
 Already in the app: Crop pages, Full screen, the laser pointer in presentation mode (L), SVG
 through the Image tool, Fill opacity. Fixed: the Pen staying picked (1.18.2); Arabic in headers,
-footers and watermarks (1.18.2, copied and searched as typed in 1.18.4). #182 item 9 (the Pen
+footers and watermarks (1.18.2, copied and searched as typed in 1.18.4); from #179 on 10 Dec
+2026, in 1.20.5: links in presentation mode (a click turned the page), right-to-left text
+starting on the left in the windows text boxes and sticky notes are typed in, and Edit text's
+box growing to the right for right-to-left text. #182 item 9 (the Pen
 and Pencil drop back after each stroke) is the Reuse button being off.
 
 ## Candidates for removal or hiding (the owner, 10 Dec 2026)

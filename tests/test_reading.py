@@ -16,6 +16,7 @@ sys.path.insert(0, ROOT)
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pymupdf  # noqa: E402
+import shiboken6  # noqa: E402
 from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, Qt, Signal  # noqa: E402
 from PySide6.QtGui import QMouseEvent  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
@@ -59,6 +60,7 @@ class _Base(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix="kz-reading-")
         self.path = os.path.join(self.dir, "book.pdf")
         two_column_pdf(self.path, self.pages, self.size)
+        self.add_to_file(self.path)
         self.w = MainWindow()
         self.w._close_confirmed = True
         self.w.resize(1200, 900)
@@ -67,6 +69,9 @@ class _Base(unittest.TestCase):
         for _ in range(3):
             APP.processEvents()
         self.v = self.w.view()
+
+    def add_to_file(self, path):
+        """(For a test class to change the file before it's opened.)"""
 
     def tearDown(self):
         reading.window_closing(self.w)
@@ -200,6 +205,175 @@ class Presentation(_Base):
         self.assertLessEqual(w, p.width() + 1)
         self.assertLessEqual(h, p.height() + 1)
         p.close()
+
+
+class _PresentationBase(_Base):
+    """A presentation of a file with a link to page 5 and one to a web address on page 1."""
+    pages = 6
+    TO_PAGE = pymupdf.Rect(72, 40, 300, 80)            # "Chapter 1", to page 5
+    TO_WEB = pymupdf.Rect(72, 455, 540, 525)           # the footnote, to a web address
+
+    def add_to_file(self, path):
+        doc = pymupdf.open(path)
+        pg = doc[0]
+        pg.insert_link({"kind": pymupdf.LINK_GOTO, "from": self.TO_PAGE, "page": 4,
+                        "to": pymupdf.Point(0, 0)})
+        pg.insert_link({"kind": pymupdf.LINK_URI, "from": self.TO_WEB,
+                        "uri": "https://example.com/notes"})
+        doc.saveIncr()
+        doc.close()
+
+    def at(self, p, rect):
+        """Where the middle of rect (page 0's points) is on the presentation's screen."""
+        r = self.v.doc[0].rect
+        s = min(p.width() / r.width, p.height() / r.height)
+        x0, y0 = (p.width() - r.width * s) / 2, (p.height() - r.height * s) / 2
+        return QPoint(int(x0 + (rect.x0 + rect.x1) / 2 * s), int(y0 + (rect.y0 + rect.y1) / 2 * s))
+
+    def start(self):
+        self.v.goto_page(0)
+        p = reading.start_presentation(self.w)
+        APP.processEvents()
+        self.addCleanup(lambda: p.close() if shiboken6.isValid(p) and p.isVisible() else None)
+        return p
+
+
+class PresentationLinks(_PresentationBase):
+    """A click on a link in a presentation follows it (it turned the page: MrWorldAr, #179,
+    10 Dec 2026); Alt+Left goes back, Alt+Right forward."""
+
+    def test_a_link_to_a_page_and_back(self):
+        p = self.start()
+        QTest.mouseClick(p, Qt.LeftButton, pos=self.at(p, self.TO_PAGE))
+        self.assertEqual(p.page, 4)                 # (not 1: the page wasn't just turned)
+        QTest.keyClick(p, Qt.Key_Left, Qt.AltModifier)
+        self.assertEqual(p.page, 0)                 # back where the link was
+        QTest.keyClick(p, Qt.Key_Right, Qt.AltModifier)
+        self.assertEqual(p.page, 4)                 # and forward again
+        QTest.mouseClick(p, Qt.LeftButton, pos=self.at(p, pymupdf.Rect(300, 700, 310, 710)))
+        self.assertEqual(p.page, 5)                 # a click off a link turns the page
+        QTest.keyClick(p, Qt.Key_Left)
+        self.assertEqual(p.page, 4)                 # (Left alone: the page before)
+
+    def test_the_pointer_is_a_hand_over_a_link(self):
+        p = self.start()
+        for rect, shape in ((self.TO_PAGE, Qt.PointingHandCursor),
+                            (pymupdf.Rect(300, 700, 310, 710), Qt.ArrowCursor)):
+            QTest.mouseMove(p, self.at(p, rect))
+            ev = QMouseEvent(QEvent.MouseMove, QPointF(self.at(p, rect)),
+                             QPointF(p.mapToGlobal(self.at(p, rect))),
+                             Qt.NoButton, Qt.NoButton, Qt.NoModifier)
+            p.mouseMoveEvent(ev)
+            self.assertEqual(p.cursor().shape(), shape)
+
+    def test_a_web_link_asks_then_opens(self):
+        p = self.start()
+        opened = []
+        from PySide6.QtGui import QDesktopServices
+        with mock.patch.object(self.v, "_confirm_web", return_value=True) as ask, \
+                mock.patch.object(QDesktopServices, "openUrl",
+                                  lambda url: opened.append(url.toString())):
+            QTest.mouseClick(p, Qt.LeftButton, pos=self.at(p, self.TO_WEB))
+        self.assertEqual(opened, ["https://example.com/notes"])
+        self.assertIs(ask.call_args[0][1], p)       # (asked over the presentation)
+        self.assertEqual(p.page, 0)
+        self.assertTrue(p.isVisible())
+
+    def test_with_the_laser_a_click_turns_the_page(self):
+        p = self.start()
+        QTest.keyClick(p, Qt.Key_L)
+        QTest.mouseClick(p, Qt.LeftButton, pos=self.at(p, self.TO_PAGE))
+        self.assertEqual(p.page, 1)
+
+
+class PresentationZoom(_PresentationBase):
+    """Zoom in a presentation (the owner, 11 Dec 2026): Ctrl+wheel where the pointer is,
+    Ctrl+plus / Ctrl+minus, Ctrl+0 to fit; a drag moves the page, a click still turns it."""
+
+    def wheel(self, p, at, notches=1, mods=Qt.ControlModifier):
+        from PySide6.QtGui import QWheelEvent
+        ev = QWheelEvent(QPointF(at), QPointF(p.mapToGlobal(at)), QPoint(0, 0),
+                         QPoint(0, 120 * notches), Qt.NoButton, mods, Qt.NoScrollPhase,
+                         False)
+        p.wheelEvent(ev)
+
+    def page_point(self, p, at):
+        origin, s = p._place()
+        return ((at.x() - origin.x()) / s, (at.y() - origin.y()) / s)
+
+    def test_ctrl_wheel_zooms_where_the_pointer_is(self):
+        p = self.start()
+        at = self.at(p, self.TO_PAGE)
+        before = self.page_point(p, at)
+        self.wheel(p, at, 2)
+        self.assertAlmostEqual(p.zoom, 1.25 ** 2)
+        after = self.page_point(p, at)
+        self.assertAlmostEqual(before[0], after[0], places=3)   # (the same spot under it)
+        self.assertAlmostEqual(before[1], after[1], places=3)
+        self.assertEqual(p.page, 0)                 # (zoomed, not turned)
+        self.wheel(p, at, -5)
+        self.assertEqual(p.zoom, 1.0)               # never smaller than the page fitted
+        self.wheel(p, at, -1, Qt.NoModifier)        # the wheel alone still turns the page
+        self.assertEqual(p.page, 1)
+
+    def test_keys_zoom_and_fit(self):
+        p = self.start()
+        QTest.keyClick(p, Qt.Key_Plus, Qt.ControlModifier)
+        QTest.keyClick(p, Qt.Key_Equal, Qt.ControlModifier)
+        self.assertAlmostEqual(p.zoom, 1.25 ** 2)
+        QTest.keyClick(p, Qt.Key_Minus, Qt.ControlModifier)
+        self.assertAlmostEqual(p.zoom, 1.25)
+        for _ in range(20):
+            QTest.keyClick(p, Qt.Key_Plus, Qt.ControlModifier)
+        self.assertEqual(p.zoom, 8.0)               # (8 times at most)
+        QTest.keyClick(p, Qt.Key_0, Qt.ControlModifier)
+        self.assertEqual(p.zoom, 1.0)
+        self.assertEqual(p._typed, "")              # (Ctrl+0 isn't a page number typed)
+        QTest.keyClick(p, Qt.Key_Plus, Qt.ControlModifier)
+        QTest.keyClick(p, Qt.Key_Space)
+        self.assertEqual((p.page, p.zoom), (1, 1.0))    # a page turned is fitted again
+
+    def test_a_drag_moves_the_page_and_a_click_turns_it(self):
+        p = self.start()
+        for _ in range(4):
+            QTest.keyClick(p, Qt.Key_Plus, Qt.ControlModifier)
+        mid = QPoint(p.width() // 2, p.height() // 2)
+        origin = QPointF(p._origin)
+        QTest.mousePress(p, Qt.LeftButton, pos=mid)
+        ev = QMouseEvent(QEvent.MouseMove, QPointF(mid + QPoint(40, 30)),
+                         QPointF(p.mapToGlobal(mid + QPoint(40, 30))),
+                         Qt.LeftButton, Qt.LeftButton, Qt.NoModifier)
+        p.mouseMoveEvent(ev)
+        QTest.mouseRelease(p, Qt.LeftButton, pos=mid + QPoint(40, 30))
+        moved = p._origin - origin
+        self.assertGreater(moved.x(), 0)            # (as far as the page's edge allows)
+        self.assertEqual(p.page, 0)                 # a drag doesn't turn the page
+        QTest.mouseClick(p, Qt.LeftButton, pos=mid)
+        self.assertEqual((p.page, p.zoom), (1, 1.0))
+
+    def test_a_link_zoomed_in_is_where_it_shows(self):
+        p = self.start()
+        at = self.at(p, self.TO_PAGE)
+        self.wheel(p, at, 3)
+        QTest.mouseClick(p, Qt.LeftButton, pos=self.at_zoomed(p, self.TO_PAGE))
+        self.assertEqual(p.page, 4)
+
+    def at_zoomed(self, p, rect):
+        origin, s = p._place()
+        return QPoint(int(origin.x() + (rect.x0 + rect.x1) / 2 * s),
+                      int(origin.y() + (rect.y0 + rect.y1) / 2 * s))
+
+    def test_only_the_part_on_screen_is_drawn_sharp(self):
+        p = self.start()
+        for _ in range(8):
+            QTest.keyClick(p, Qt.Key_Plus, Qt.ControlModifier)
+        p._draw_sharp()
+        key, pm, _where = p._sharp
+        self.assertEqual(key, p._sharp_key())
+        dpr = pm.devicePixelRatio()
+        self.assertLessEqual(pm.width() / dpr, p.width() + 2)
+        self.assertLessEqual(pm.height() / dpr, p.height() + 2)
+        p.repaint()                                 # (drawn with the sharp part)
 
 
 class PageLayouts(_Base):

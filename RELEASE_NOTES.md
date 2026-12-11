@@ -9,6 +9,46 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.5
+
+**New**
+- Presentation mode can zoom: Ctrl+mouse wheel zooms where the pointer is, Ctrl+plus and Ctrl+minus zoom in and out, and Ctrl+0 fits the page again. Zoomed in, drag to move around the page.
+
+**Fixed**
+- Links now work in presentation mode: clicking one follows it instead of turning the page. Alt+Left goes back to the page you came from, and Alt+Right forward again.
+- Persian, Arabic and Hebrew now start on the right in the windows where you type sticky notes, text boxes, callouts and comments.
+- When editing right-to-left text with Edit text, the box now grows to the left as you type, keeping the line's right end in place.
+
+## 1.20.5 (es)
+
+**Novedades**
+- El modo presentación ahora tiene zoom: Ctrl+rueda del mouse acerca donde está el puntero, Ctrl+más y Ctrl+menos acercan y alejan, y Ctrl+0 vuelve a ajustar la página. Con zoom, arrastre para moverse por la página.
+
+**Correcciones**
+- Los vínculos ahora funcionan en el modo presentación: al hacer clic en uno se sigue el vínculo en lugar de pasar de página. Alt+Izquierda vuelve a la página de la que vino y Alt+Derecha avanza otra vez.
+- El persa, el árabe y el hebreo ahora empiezan a la derecha en las ventanas donde se escriben notas adhesivas, cuadros de texto, llamadas y comentarios.
+- Al editar texto de derecha a izquierda con Editar texto, el cuadro ahora crece hacia la izquierda mientras escribe y mantiene en su lugar el extremo derecho de la línea.
+
+## 1.20.5 (it)
+
+**Novità**
+- La modalità presentazione ora ha lo zoom: Ctrl+rotellina del mouse ingrandisce dove si trova il puntatore, Ctrl+più e Ctrl+meno ingrandiscono e riducono, e Ctrl+0 adatta di nuovo la pagina. Con lo zoom, trascina per spostarti sulla pagina.
+
+**Correzioni**
+- I collegamenti ora funzionano nella modalità presentazione: un clic su uno lo segue invece di girare pagina. Alt+Sinistra torna alla pagina da cui sei arrivato e Alt+Destra va di nuovo avanti.
+- Persiano, arabo ed ebraico ora iniziano a destra nelle finestre in cui scrivi note adesive, caselle di testo, richiami e commenti.
+- Quando modifichi testo da destra a sinistra con Modifica testo, il riquadro ora cresce verso sinistra mentre scrivi, tenendo ferma l'estremità destra della riga.
+
+## 1.20.5 (zh_CN)
+
+**新功能**
+- 演示模式现在可以缩放：Ctrl+鼠标滚轮在指针所在处缩放，Ctrl+加号和 Ctrl+减号放大和缩小，Ctrl+0 重新使页面适合屏幕。放大后，拖动可在页面上移动。
+
+**修复**
+- 链接现在可以在演示模式中使用：单击链接会跟随链接，而不是翻页。Alt+左箭头返回到来源页面，Alt+右箭头再次前进。
+- 在输入便签、文本框、引线标注和注释的窗口中，波斯语、阿拉伯语和希伯来语现在从右侧开始。
+- 使用“编辑文本”编辑从右到左的文本时，输入时文本框现在向左扩展，行的右端保持不动。
+
 ## 1.20.4
 
 **Fixed**
