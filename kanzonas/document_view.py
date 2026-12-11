@@ -18,7 +18,7 @@ from PySide6.QtGui import (QColor, QGuiApplication, QPixmap, QPainter, QPen, QCu
                            QMouseEvent, QRegion)
 from PySide6.QtWidgets import (QScrollArea, QWidget, QVBoxLayout, QGridLayout, QInputDialog,
                                QMessageBox, QLineEdit, QProgressDialog, QApplication,
-                               QMenu, QPlainTextEdit, QHBoxLayout, QLabel, QPushButton)
+                               QMenu, QHBoxLayout, QLabel, QPushButton)
 
 from . import annotations, dialogs, hit_index, review, signatures, smart_forms, text_edit, \
     undo_journal
@@ -6081,7 +6081,8 @@ class DocumentView(QScrollArea):
         self.clear_text_selection()
         self.statusMessage.emit(tr("Link added (Ctrl+Z undoes it)"))
 
-    def _confirm_web(self, uri):
+    def _confirm_web(self, uri, parent=None):
+        """Ask before opening uri (parent: the window to ask over, this view by default)."""
         from PySide6.QtWidgets import QCheckBox
         from . import paths
         s = paths.settings()
@@ -6090,7 +6091,7 @@ class DocumentView(QScrollArea):
         box = QMessageBox(QMessageBox.Question, tr("Open link"),
                           tr("This document wants to open:\n\n{address}\n\nOpen it in your "
                              "browser (or email program)?").format(address=uri[:500]),
-                          QMessageBox.Yes | QMessageBox.No, self)
+                          QMessageBox.Yes | QMessageBox.No, parent or self)
         box.setDefaultButton(QMessageBox.Yes)
         again = QCheckBox(tr("Don't ask again"))
         box.setCheckBox(again)
@@ -12236,9 +12237,8 @@ class DocumentView(QScrollArea):
             start = smart_forms.percent_text(start) or start
             if 0 < (w.text_maxlen or 0) < len(start) and start.endswith("%"):
                 start = start[:-1]          # (a bare number is a percent too)
-        ed = QPlainTextEdit(pw) if multiline else QLineEdit(pw)
+        ed = dialogs.plain_text_box(start, pw) if multiline else QLineEdit(pw)
         if multiline:
-            ed.setPlainText(start)
             from . import spelling
             spelling.install(ed)
         else:

@@ -283,7 +283,12 @@ The owner sets this list; nothing below is promised until it's here.
   docs/REQUESTS.md; not scheduled). On 10 Dec 2026 the owner moved five back to
   docs/REQUESTS.md, as failing the scope test in AGENTS.md: the laser trail and disappearing
   pen, a custom ribbon tab, reading modes, icons from symbol fonts and auto-numbered captions.
-  - **Zoom to content**: a zoom leaving out the empty margins.
+  - **Zoom to content**: a zoom leaving out the empty margins (the owner, 11 Dec 2026: "I'm
+    good with adding zoom to content"; a branch was started, claude/fit-content).
+  - Done in 1.20.5 (#179, 10 Dec 2026): links work in presentation mode, with Alt+Left and
+    Alt+Right; zoom in presentation mode (the owner, 11 Dec 2026: "If they show a pdf in
+    fullscreen, it would be nice if they could control minor things"); right-to-left text
+    starts on the right in the text windows, and Edit text's box grows to the left for it.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
     the page size"): a Custom size in New PDF and Insert blank page (no Slide 16:9 preset: the
     owner dropped it on 10 Dec 2026, as slide-making), and **resizing pages that already exist** (the owner: "Resize should be able to change

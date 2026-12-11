@@ -6,7 +6,7 @@ tables, lists and links, and the menu commands named as the Italian interface na
 
 MANUAL = """
 <h1>Manuale utente di KanzonasPDF</h1>
-<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio (o F3) va al successivo e Shift+Invio (Shift+F3) al precedente. Le frecce in alto, o Alt+Sinistra e Alt+Destra, tornano indietro e avanti tra i punti che hai aperto. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+meno, Ctrl+più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
+<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio (o F3) va al successivo e Shift+Invio (Shift+F3) al precedente. Le frecce in alto, o Alt+Sinistra e Alt+Destra, tornano indietro e avanti tra i punti che hai aperto. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+Meno, Ctrl+Più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
 
 <h2 id="start">Primi passi</h2>
 <p class="intro">Apri, crea e salva i PDF, e orientati nella finestra: la barra multifunzione in
@@ -576,7 +576,14 @@ sinistra o su, Page Up o P.</li><li><b>Home</b> ed <b>End</b>: la prima e l'ulti
 digita un numero di pagina e premi Invio per andarci.</li><li><b>B</b> (o il tasto punto) rende
 lo schermo nero e <b>W</b> (o il tasto virgola) bianco, per distogliere lo sguardo del pubblico
 dalla diapositiva; qualsiasi tasto riporta la pagina.</li><li><b>L</b> mostra un <b>puntatore
-laser</b>: un punto rosso che segue il mouse.</li></ul>
+laser</b>: un punto rosso che segue il mouse.</li><li>I <b>collegamenti</b> funzionano: fai
+clic su uno per seguirlo (sopra un collegamento il puntatore diventa una mano). <b>Alt+Sinistra</b>
+torna alla pagina da cui sei arrivato e <b>Alt+Destra</b> va di nuovo avanti. Un indirizzo web
+chiede prima e poi si apre nel browser; un collegamento a un altro file termina la presentazione
+e lo apre nella finestra.</li><li><b>Zoom</b>: <b>Ctrl+rotellina</b> ingrandisce o riduce dove si
+trova il puntatore, <b>Ctrl+Più</b> e <b>Ctrl+Meno</b> al centro dello schermo, e <b>Ctrl+0</b>
+adatta di nuovo la pagina (anche girare pagina lo fa). Con lo zoom, trascina per spostarti sulla
+pagina; un clic senza trascinare gira ancora la pagina o segue un collegamento.</li></ul>
 <p>Il puntatore del mouse si nasconde dopo due secondi di immobilità. <b>Esc</b> termina la
 presentazione, e la finestra mostra la pagina su cui hai finito. Premendo di nuovo F5 la
 presentazione torna in primo piano.</p>
@@ -1387,7 +1394,7 @@ visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le letter
 caratteri non hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri
 inclusi nell'app, tutte.</p>
 <p>Ogni paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge
-da destra a sinistra ed è allineato a destra.</p>
+da destra a sinistra ed è allineato a destra, anche nella finestra in cui lo scrivi.</p>
 <p class="tip">Per scrivere testo che fa parte della pagina, fai clic su un punto vuoto con
 <b>Modifica testo</b> (vedi <a href="#edittext">Modificare il testo del PDF</a>).</p>
 <h3 id="markup-callout">Richiamo</h3>
@@ -2886,7 +2893,9 @@ quale font è stato usato.</p>
 testo: le lettere si uniscono come le unisce la lingua, e ogni paragrafo prende la direzione dalla
 sua prima lettera che ne ha una.</p>
 <ul>
-<li>Un paragrafo in persiano si legge da destra a sinistra ed è allineato a destra.</li>
+<li>Un paragrafo in persiano si legge da destra a sinistra ed è allineato a destra. Mentre
+scrivi, il riquadro cresce verso sinistra: l'estremità destra della riga resta dov'è, come sarà
+sulla pagina.</li>
 <li>Uno in inglese con qualche parola araba si legge da sinistra a destra, con le parole arabe nel
 loro ordine.</li>
 </ul>
@@ -5542,6 +5551,8 @@ premuto. Su un Mac, la tabella mostra i tasti del Mac.</p>
 <tr><td>Ctrl+R</td><td>Attiva / disattiva i Righelli</td></tr>
 <tr><td>Ctrl+Shift+L / F5</td><td>Schermo intero (Esc per uscire) / Presentazione</td></tr>
 <tr><td>B / W / L (presentazione)</td><td>Schermo nero / schermo bianco / puntatore laser</td></tr>
+<tr><td>Ctrl+rotellina / Ctrl+Più / Ctrl+Meno / Ctrl+0 (presentazione)</td><td>Zoom dove si trova il puntatore / ingrandisci / riduci / adatta la pagina</td></tr>
+<tr><td>Alt+Sinistra / Alt+Destra (presentazione)</td><td>Torna alla pagina lasciata da un collegamento / di nuovo avanti</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Pagina singola / Continua / Due pagine / Due pagine continue</td></tr>
 <tr><td>Ctrl+4</td><td>Modalità lettura (il testo della pagina reimpaginato)</td></tr>
 <tr><td>Ctrl+Shift+V / Ctrl+Shift+B</td><td>Leggi questa pagina / Leggi tutto il documento ad alta voce</td></tr>
