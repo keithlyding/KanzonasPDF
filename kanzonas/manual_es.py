@@ -9,7 +9,7 @@ every menu command is in the manual also works in Spanish. Keep it in step with 
 
 MANUAL = """
 <h1>Manual del usuario de KanzonasPDF</h1>
-<p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter (o F3) va al siguiente y Shift+Enter (Shift+F3) al anterior. Las flechas de arriba, o Alt+Izquierda y Alt+Derecha, vuelven atrás y adelante por los lugares que ha abierto. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+menos, Ctrl+más) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
+<p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter (o F3) va al siguiente y Shift+Enter (Shift+F3) al anterior. Las flechas de arriba, o Alt+Izquierda y Alt+Derecha, vuelven atrás y adelante por los lugares que ha abierto. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+Minus, Ctrl+Plus) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
 
 <h2 id="start">Primeros pasos</h2>
 <p class="intro">Abra, cree y guarde archivos PDF, y oriéntese en la ventana: la cinta arriba,
@@ -572,7 +572,7 @@ funcionan: haga clic en uno para seguirlo (sobre un vínculo el puntero se vuelv
 <b>Alt+Izquierda</b> vuelve a la página de la que vino y <b>Alt+Derecha</b> avanza otra vez. Una
 dirección web pregunta primero y luego se abre en su navegador; un vínculo a otro archivo termina
 la presentación y lo abre en la ventana.</li><li><b>Zoom</b>: <b>Ctrl+rueda</b> acerca o aleja
-donde está el puntero, <b>Ctrl+más</b> y <b>Ctrl+menos</b> en el centro de la pantalla, y
+donde está el puntero, <b>Ctrl+Plus</b> y <b>Ctrl+Minus</b> en el centro de la pantalla, y
 <b>Ctrl+0</b> vuelve a ajustar la página (también al pasar de página). Con zoom, arrastre para
 moverse por la página; un clic sin arrastrar sigue pasando la página o siguiendo un
 vínculo.</li></ul>
@@ -5542,7 +5542,7 @@ tecla presionada. En un Mac, la tabla muestra las teclas del Mac.</p>
 <tr><td>Ctrl+R</td><td>Activar / desactivar las reglas</td></tr>
 <tr><td>Ctrl+Shift+L / F5</td><td>Pantalla completa (Escape sale) / Presentación</td></tr>
 <tr><td>B / W / L (presentación)</td><td>Pantalla negra / pantalla blanca / puntero láser</td></tr>
-<tr><td>Ctrl+rueda / Ctrl+más / Ctrl+menos / Ctrl+0 (presentación)</td><td>Zoom donde está el puntero / acercar / alejar / ajustar la página</td></tr>
+<tr><td>Ctrl+rueda / Ctrl+Plus / Ctrl+Minus / Ctrl+0 (presentación)</td><td>Zoom donde está el puntero / acercar / alejar / ajustar la página</td></tr>
 <tr><td>Alt+Izquierda / Alt+Derecha (presentación)</td><td>Volver a la página que dejó un vínculo / avanzar otra vez</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Una sola página / Continua / Dos páginas / Dos páginas continuas</td></tr>
 <tr><td>Ctrl+4</td><td>Vista de lectura (el texto de la página recompuesto)</td></tr>

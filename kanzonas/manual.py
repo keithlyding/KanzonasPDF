@@ -14,7 +14,7 @@ from .i18n import language
 
 MANUAL = """
 <h1>KanzonasPDF user manual</h1>
-<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter (or F3) goes to the next one and Shift+Enter (Shift+F3) to the one before. The arrows at the top, or Alt+Left and Alt+Right, go back and forward through the places you've opened. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+minus, Ctrl+plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
+<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter (or F3) goes to the next one and Shift+Enter (Shift+F3) to the one before. The arrows at the top, or Alt+Left and Alt+Right, go back and forward through the places you've opened. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+Minus, Ctrl+Plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
 
 <h2 id="start">Getting started</h2>
 <p class="intro">Open, start and save PDFs, and find your way around the window: the ribbon at
@@ -518,7 +518,7 @@ back.</li><li><b>L</b> shows a <b>laser pointer</b>: a red dot that follows the 
 <b>Alt+Left</b> goes back to the page you came from and <b>Alt+Right</b> forward again. A web
 address asks first, then opens in your browser; a link to another file ends the presentation and
 opens it in the window.</li><li><b>Zoom</b>: <b>Ctrl+wheel</b> zooms in or out where the pointer
-is, <b>Ctrl+plus</b> and <b>Ctrl+minus</b> at the middle of the screen, and <b>Ctrl+0</b> fits the
+is, <b>Ctrl+Plus</b> and <b>Ctrl+Minus</b> at the middle of the screen, and <b>Ctrl+0</b> fits the
 page again (so does turning the page). Zoomed in, drag to move around the page; a click without
 dragging still turns the page or follows a link.</li></ul>
 <p>The mouse pointer hides itself after two seconds without moving. <b>Escape</b> ends the
@@ -5093,7 +5093,7 @@ a Mac, the table shows the Mac's keys.</p>
 <tr><td>Ctrl+R</td><td>Rulers on / off</td></tr>
 <tr><td>Ctrl+Shift+L / F5</td><td>Full screen (Escape leaves it) / Presentation</td></tr>
 <tr><td>B / W / L (presentation)</td><td>Black screen / white screen / laser pointer</td></tr>
-<tr><td>Ctrl+wheel / Ctrl+plus / Ctrl+minus / Ctrl+0 (presentation)</td><td>Zoom where the pointer is / zoom in / zoom out / fit the page</td></tr>
+<tr><td>Ctrl+wheel / Ctrl+Plus / Ctrl+Minus / Ctrl+0 (presentation)</td><td>Zoom where the pointer is / zoom in / zoom out / fit the page</td></tr>
 <tr><td>Alt+Left / Alt+Right (presentation)</td><td>Back to the page a link left / forward again</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Single page / Continuous / Two pages / Two pages continuous</td></tr>
 <tr><td>Ctrl+4</td><td>Reading view (the page's text reflowed)</td></tr>

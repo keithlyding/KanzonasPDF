@@ -12,7 +12,7 @@ see the English.
 ## 1.20.5
 
 **New**
-- Presentation mode can zoom: Ctrl+mouse wheel zooms where the pointer is, Ctrl+plus and Ctrl+minus zoom in and out, and Ctrl+0 fits the page again. Zoomed in, drag to move around the page.
+- Presentation mode can zoom: Ctrl+mouse wheel zooms where the pointer is, Ctrl+Plus and Ctrl+Minus zoom in and out, and Ctrl+0 fits the page again. Zoomed in, drag to move around the page.
 
 **Fixed**
 - Links now work in presentation mode: clicking one follows it instead of turning the page. Alt+Left goes back to the page you came from, and Alt+Right forward again.
@@ -22,7 +22,7 @@ see the English.
 ## 1.20.5 (es)
 
 **Novedades**
-- El modo presentación ahora tiene zoom: Ctrl+rueda del mouse acerca donde está el puntero, Ctrl+más y Ctrl+menos acercan y alejan, y Ctrl+0 vuelve a ajustar la página. Con zoom, arrastre para moverse por la página.
+- El modo presentación ahora tiene zoom: Ctrl+rueda del mouse acerca donde está el puntero, Ctrl+Plus y Ctrl+Minus acercan y alejan, y Ctrl+0 vuelve a ajustar la página. Con zoom, arrastre para moverse por la página.
 
 **Correcciones**
 - Los vínculos ahora funcionan en el modo presentación: al hacer clic en uno se sigue el vínculo en lugar de pasar de página. Alt+Izquierda vuelve a la página de la que vino y Alt+Derecha avanza otra vez.
@@ -32,7 +32,7 @@ see the English.
 ## 1.20.5 (it)
 
 **Novità**
-- La modalità presentazione ora ha lo zoom: Ctrl+rotellina del mouse ingrandisce dove si trova il puntatore, Ctrl+più e Ctrl+meno ingrandiscono e riducono, e Ctrl+0 adatta di nuovo la pagina. Con lo zoom, trascina per spostarti sulla pagina.
+- La modalità presentazione ora ha lo zoom: Ctrl+rotellina del mouse ingrandisce dove si trova il puntatore, Ctrl+Più e Ctrl+Meno ingrandiscono e riducono, e Ctrl+0 adatta di nuovo la pagina. Con lo zoom, trascina per spostarti sulla pagina.
 
 **Correzioni**
 - I collegamenti ora funzionano nella modalità presentazione: un clic su uno lo segue invece di girare pagina. Alt+Sinistra torna alla pagina da cui sei arrivato e Alt+Destra va di nuovo avanti.
