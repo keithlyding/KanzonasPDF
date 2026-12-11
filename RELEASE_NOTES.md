@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.2
+
+**Fixed**
+- Undo could leave a markup legend empty (showing only "KZLegend") after Apply redactions, Save and a later change to the legend, such as Replace pages on its sheet.
+
+## 1.20.2 (es)
+
+**Correcciones**
+- Deshacer podía dejar vacía una leyenda de marcas (mostrando solo "KZLegend") después de Aplicar censuras, Guardar y un cambio posterior en la leyenda, como Reemplazar páginas en su hoja.
+
+## 1.20.2 (it)
+
+**Correzioni**
+- Annulla poteva lasciare vuota una legenda dei markup (con solo "KZLegend") dopo Applica oscuramenti, Salva e una modifica successiva alla legenda, come Sostituisci pagine sul suo foglio.
+
+## 1.20.2 (zh_CN)
+
+**修复**
+- 在“应用涂黑”、保存，然后对图例做了后续更改（例如在其所在图纸上“替换页面”）之后，撤销可能会使标记图例变为空白（只显示“KZLegend”）。
+
 ## 1.20.1
 
 **New**
