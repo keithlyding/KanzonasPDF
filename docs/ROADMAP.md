@@ -452,7 +452,10 @@ The owner sets this list; nothing below is promised until it's here.
   them; nothing locks a file to KanzonasPDF.
 - **Private**: no account, no telemetry; the only call home is the optional update check.
 - **Fast and light, like PDF-XChange**: the speed and memory budgets in AGENTS.md are checked
-  by every build; heavy libraries load only when used.
+  by every build; heavy libraries load only when used. What the libraries bring along and the
+  app never uses leaves every build (packaging/trim_build.py, kanzonas/build_contents.py;
+  1.20.6, after the owner noticed the app had passed 500 MB: PyMuPDF 2.1's layout models had
+  added 55 MB in 1.11), and the self-test fails if it comes back.
 - **Undo goes through MuPDF's journal** (undo_journal.py), not a copy per edit.
 - **Releases**: every change goes through a pull request; the Windows and Linux builds must pass
   (a rule on `main` enforces it); merging a new version publishes it, with SHA-256 checksums.
