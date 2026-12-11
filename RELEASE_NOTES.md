@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.3
+
+**Fixed**
+- Find could highlight the wrong words on pages where a word is split by a hyphen at the end of a line: after that line, matches were shown on other words. Search & redact had the same problem and could mark other words than the ones found. Both now mark the words found, and a split word is still found as one match.
+
+## 1.20.3 (es)
+
+**Correcciones**
+- Buscar podía resaltar palabras equivocadas en páginas donde una palabra está dividida por un guion al final de una línea: después de esa línea, las coincidencias se mostraban sobre otras palabras. Buscar y censurar tenía el mismo problema y podía marcar otras palabras que las encontradas. Ahora ambos marcan las palabras encontradas, y una palabra dividida se sigue encontrando como una sola coincidencia.
+
+## 1.20.3 (it)
+
+**Correzioni**
+- Trova poteva evidenziare le parole sbagliate nelle pagine in cui una parola è divisa da un trattino alla fine di una riga: dopo quella riga, le corrispondenze apparivano su altre parole. Cerca e oscura aveva lo stesso problema e poteva contrassegnare parole diverse da quelle trovate. Ora entrambi contrassegnano le parole trovate, e una parola divisa viene ancora trovata come una sola corrispondenza.
+
+## 1.20.3 (zh_CN)
+
+**修复**
+- 在某个单词于行尾被连字符断开的页面上，“查找”可能会高亮错误的单词：在该行之后，匹配项会显示在其他单词上。“搜索并涂黑”也有同样的问题，可能会标记与找到的单词不同的单词。现在两者都会标记找到的单词，被断开的单词仍作为一个匹配项找到。
+
 ## 1.20.2
 
 **Fixed**
