@@ -186,6 +186,29 @@ class Window(unittest.TestCase):
         self.addCleanup(again.deleteLater)
         self.assertEqual(again.size, self.d.size)
 
+    def test_a_plus_makes_the_text_larger(self):
+        # the owner (12 Dec 2026): "A+ and A- don't change the text size. They only change the
+        # margin size". Qt took the text's size from the document's font, not the style sheet.
+        from PySide6.QtGui import QFontMetricsF
+        self.d.go(2)
+        self.d.text_size(-99)
+        small = self.d.text.document().defaultFont().pointSizeF()
+        line = QFontMetricsF(self.d.text.document().defaultFont()).height()
+        self.d.text_size(99)
+        big = self.d.text.document().defaultFont().pointSizeF()
+        self.assertEqual((small, big), (help_window.SIZES[0], help_window.SIZES[-1]))
+        self.assertGreater(QFontMetricsF(self.d.text.document().defaultFont()).height(),
+                           line * 1.8)
+        # (a paragraph's own block: drawn at the document's size)
+        block = self.d.text.document().firstBlock()
+        while block.isValid() and not block.text().strip():
+            block = block.next()
+        self.assertAlmostEqual(QFontMetricsF(block.charFormat().font()).height(),
+                               QFontMetricsF(self.d.text.document().defaultFont()).height(),
+                               delta=8)
+        self.d.text_size(-99)
+        self.d.text_size(help_window.SIZES.index(help_window.DEFAULT_SIZE))
+
     def test_f1_opens_the_topic_of_the_tool_in_use(self):
         self.w.set_tool("note")                 # (Note: the Sticky note topic)
         self.w.show_manual()

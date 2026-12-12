@@ -1,6 +1,6 @@
 # KanzonasPDF's help window comes from Kanzonas-Site, its single source of
 # truth. Written by tools/update_help.py: don't edit by hand.
 repo: https://github.com/keithlyding/Kanzonas-Site
-commit: 9bde2ee74b63d68378559240f170a81fed5fb61f
+commit: 57658a5341f01a323daa8e3cb9048317f0dc2cef
 path: help/help_window.py
-sha256: 82afdaf3a6c19e3c1b74eb5327ce1e42570aaf1357550431a02e7f1db82e995a
+sha256: 79ab168418046f008c195e5d82a7ab53b702a13ff5632dcf525abc930e945dcf

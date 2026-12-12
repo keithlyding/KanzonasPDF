@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.7
+
+**Fixed**
+- In the user manual, A+ and A− (Ctrl+Plus, Ctrl+Minus) now make the text itself larger or smaller; before, they only changed the margins. The text starts a little larger, and the size you pick is kept for the next time you open the manual.
+
+## 1.20.7 (es)
+
+**Correcciones**
+- En el manual del usuario, A+ y A− (Ctrl+Plus, Ctrl+Minus) ahora agrandan o reducen el propio texto; antes solo cambiaban los márgenes. El texto empieza un poco más grande, y el tamaño que elija se mantiene la próxima vez que abra el manual.
+
+## 1.20.7 (it)
+
+**Correzioni**
+- Nel manuale utente, A+ e A− (Ctrl+Più, Ctrl+Meno) ora ingrandiscono o rimpiccioliscono il testo stesso; prima cambiavano solo i margini. Il testo parte un po' più grande, e la dimensione che scegli viene mantenuta la prossima volta che apri il manuale.
+
+## 1.20.7 (zh_CN)
+
+**修复**
+- 在用户手册中，A+ 和 A−（Ctrl+Plus、Ctrl+Minus）现在会放大或缩小文字本身；以前它们只改变页边距。文字默认会稍大一些，并且你选择的大小会在下次打开手册时保留。
+
 ## 1.20.6
 
 **Fixed**
