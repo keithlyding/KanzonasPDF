@@ -24,7 +24,16 @@ class FitContent(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.views = []
-        self.addCleanup(lambda: [v.close_doc() for v in self.views])
+        self.addCleanup(self.close_views)
+
+    def close_views(self):
+        # (a view left shown stays on screen, a window of its own, and takes the next tests'
+        # mouse moves: test_fit_fields' hover saw nothing)
+        for v in self.views:
+            v.close_doc()
+            v.hide()
+            v.deleteLater()
+        APP.processEvents()
 
     def view(self, build, rotate=0):
         d = F.open()
