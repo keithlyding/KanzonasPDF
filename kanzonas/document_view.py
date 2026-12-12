@@ -30,6 +30,7 @@ from . import find_text, spaces
 from .page_widget import PageWidget
 
 PAGE_GAP = 12
+CONTENT_BOX_PIXELS = 1600   # Fit content measures the page in a render this long at most
 # tools whose selection is the page's own content (Edit objects; Edit text, the text it
 # selects with a click): Copy, Cut, Paste and Duplicate work on it as page content
 OBJECT_TOOLS = ("editobjects", "edittext")
@@ -1312,6 +1313,8 @@ class DocumentView(QScrollArea):
             self.fit_page()
         elif self.fit_mode == "markups":
             self.fit_markups()
+        elif self.fit_mode == "content":
+            self.fit_content()
         self.goto_page(page)
         if not self.fit_mode == "page":
             self.center_horizontally(page)
@@ -1683,7 +1686,8 @@ class DocumentView(QScrollArea):
         self.goto_page(min(page, self.doc.page_count - 1))
 
     # ---- zoom -------------------------------------------------------------
-    fit_mode = None     # "width" / "page" while the zoom follows the window size
+    fit_mode = None     # "width" / "page" / "markups" / "content" while the zoom follows the
+    #                     window size
 
     def _zoom_cap(self):
         """Highest zoom for this file: 6400%, or less when a page, or all the pages stacked
@@ -1773,6 +1777,84 @@ class DocumentView(QScrollArea):
         w = self.pages[page]
         self.verticalScrollBar().setValue(int(w.y() - (self.viewport().height() - w.height()) / 2))
         self.center_horizontally(page)
+        self._on_scroll()
+
+    def content_box(self, index):
+        """What is drawn on page `index` (its content and, when shown, its markups), in page
+        coordinates as shown, found in a small render of it: blank paper, a white background
+        and empty margins are left out. None: nothing drawn. Kept until the page changes."""
+        import numpy as np
+        cache = self.__dict__.setdefault("_content_boxes", {})
+        key = (self._gen, self.show_markups)
+        hit = cache.get(index)
+        if hit is not None and hit[0] == key:
+            return hit[1]
+        from .page_widget import check_content
+        r = self.page_rects[index]
+        s = min(2.0, CONTENT_BOX_PIXELS / max(r.width, r.height, 1))
+        pw = self.pages[index]
+        check_content(self, index)
+        # the content as the page shows it, whole, when it has been drawn big enough (a sheet
+        # of 60,000 lines: 1 s to render again)
+        shown = [(k[1], pm) for k, pm in self._rc.renders.items()
+                 if k[0] == index and k[2] is None and
+                 max(pm.width, pm.height) >= CONTENT_BOX_PIXELS / 4]
+        renders = [max(shown, key=lambda x: x[0])] if shown else \
+            [(s, pw._display_list())]
+        annots = pw._annots()
+        if annots is not None:
+            renders.append((s, annots))
+        box = None
+        for s, src in renders:
+            pix = src if isinstance(src, pymupdf.Pixmap) else \
+                src.get_pixmap(matrix=pymupdf.Matrix(s, s), alpha=False)
+            a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, pix.n)
+            ink = (a < 240).any(axis=2)         # (anti-aliased paper edges stay out)
+            rows = np.flatnonzero(ink.any(axis=1))
+            if not len(rows):
+                continue
+            cols = np.flatnonzero(ink.any(axis=0))
+            b = pymupdf.Rect(cols[0] / s, rows[0] / s, (cols[-1] + 1) / s, (rows[-1] + 1) / s)
+            box = b if box is None else box | b
+        if box is not None:
+            box = box & pymupdf.Rect(0, 0, r.width, r.height)
+        cache[index] = (key, box)
+        return box
+
+    def fit_content(self):
+        """View > Fit content (Ctrl+3): zoom to what is drawn on the page in view, leaving out
+        its empty margins (as Acrobat's Fit Visible), centered in the window. A blank page:
+        Fit page."""
+        page = self.current_page()
+        box = self.content_box(page)
+        if box is None or box.is_empty:
+            self.fit_page()
+            return
+        pad = max(box.width, box.height) * 0.02 + 4     # a little paper around it
+        box = pymupdf.Rect(box.x0 - pad, box.y0 - pad, box.x1 + pad, box.y1 + pad)
+        # (zoomed in, both scroll bars usually show: room for them)
+        avail_w = self.viewport().width() - 2 * PAGE_GAP
+        avail_h = self.viewport().height() - 2 * PAGE_GAP
+        if not self.verticalScrollBar().isVisible():
+            avail_w -= self.verticalScrollBar().sizeHint().width()
+        if not self.horizontalScrollBar().isVisible():
+            avail_h -= self.horizontalScrollBar().sizeHint().height()
+        self.set_zoom(min(avail_w / box.width, avail_h / box.height), keep_fit=True)
+        self.fit_mode = "content"
+        self._show_index(page)
+        self._center_box(page, box)
+        # again once the scroll bars that the new zoom brings have taken their room
+        QTimer.singleShot(0, lambda: self._center_box(page, box, later=True))
+
+    def _center_box(self, page, box, later=False):
+        import shiboken6
+        if later and (not shiboken6.isValid(self) or self.fit_mode != "content" or
+                      page >= len(self.pages)):
+            return
+        w = self.pages[page]
+        mid = w.mapTo(self.widget(), w.shown_rect(box).center().toPoint())
+        self.verticalScrollBar().setValue(int(mid.y() - self.viewport().height() / 2))
+        self.horizontalScrollBar().setValue(int(mid.x() - self.viewport().width() / 2))
         self._on_scroll()
 
     highlight_fields = True        # shade fillable form fields (View / Forms menu)
@@ -11509,6 +11591,8 @@ class DocumentView(QScrollArea):
             self.fit_page()
         elif self.fit_mode == "markups":
             self.fit_markups()
+        elif self.fit_mode == "content":
+            self.fit_content()
 
     # ---- signatures & initials -------------------------------------------------------
     SIG_WIDTH = {"signature": 144.0, "initials": 54.0}     # default size in points

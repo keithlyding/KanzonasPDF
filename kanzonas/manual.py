@@ -309,14 +309,17 @@ middle button opens the link.</p>
 <p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
 <p class="where">View menu; Home tab &gt; Zoom; the zoom slider and zoom box on the bottom
 bar</p>
-<p>Ctrl+mouse wheel zooms too. <b>Fit width</b> is Ctrl+2, <b>Fit page</b> Ctrl+0 and <b>Actual size</b> Ctrl+1.</p>
+<p>Ctrl+mouse wheel zooms too. <b>Fit width</b> is Ctrl+2, <b>Fit page</b> Ctrl+0, <b>Fit content</b> Ctrl+3 and <b>Actual size</b> Ctrl+1.</p>
+<p><b>View &gt; Fit content</b> (also in the zoom box's list) zooms to what is drawn on the page,
+leaving out its empty margins, and centers it: a small drawing on a big sheet fills the window.
+Markups that are shown count as part of the drawing; a blank page uses Fit page.</p>
 <p>In the zoom box, type a percent from 10% to 6400%: 25.5 and 25,5 both work, and so does 1,000
 for 1000%. A zoom that isn't a whole percent shows one decimal.</p>
 <p>With the mouse wheel the page follows at once, a little blurred, and is drawn sharp as soon
 as the wheel stops. Heavy drawings and big scans fill in the same way after any zoom or scroll,
 the middle of the window first, so the window never waits for them.</p>
-<p><b>Fit width</b> and <b>Fit page</b> keep fitting when the window or a side panel changes
-size, until you choose a zoom yourself. Documents open at Fit width, at the page you were on
+<p><b>Fit width</b>, <b>Fit page</b> and <b>Fit content</b> keep fitting when the window or a side
+panel changes size, until you choose a zoom yourself. Documents open at Fit width, at the page you were on
 last time; change both in Preferences &gt; Start-up and opening (<b>Zoom when opening</b> and
 <b>Reopen at the page I was on last time</b>).</p>
 <p class="tip">A very long document can't zoom quite as high: all its pages, one under the other,
@@ -5077,7 +5080,7 @@ a Mac, the table shows the Mac's keys.</p>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>Rotate page right / left</td></tr>
 <tr><td>Ctrl+Shift+Up / Down</td><td>Move page up / down</td></tr>
 <tr><td>Ctrl+Plus / Ctrl+Minus</td><td>Zoom in / Zoom out</td></tr>
-<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+1</td><td>Fit width / fit page / actual size</td></tr>
+<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+3 / Ctrl+1</td><td>Fit width / fit page / fit content / actual size</td></tr>
 <tr><td>Ctrl+F, Enter / F3, Shift+Enter / Shift+F3</td><td>Find, next match, previous match</td></tr>
 <tr><td>Ctrl+H</td><td>Replace text</td></tr>
 <tr><td>Ctrl+Shift+N</td><td>Move tab to new window</td></tr>

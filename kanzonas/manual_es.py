@@ -334,14 +334,18 @@ el botón central abre el vínculo.</p>
 <p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
 <p class="where">Menú Ver; pestaña Inicio &gt; Zoom; el control deslizante y el cuadro de zoom
 de la barra inferior</p>
-<p>Ctrl+rueda del mouse también acerca y aleja. <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0 y <b>Tamaño real</b> Ctrl+1.</p>
+<p>Ctrl+rueda del mouse también acerca y aleja. <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0, <b>Ajustar al contenido</b> Ctrl+3 y <b>Tamaño real</b> Ctrl+1.</p>
+<p><b>Ver &gt; Ajustar al contenido</b> (también en la lista del cuadro de zoom) ajusta el zoom a lo
+que está dibujado en la página, sin sus márgenes vacíos, y lo centra: un dibujo pequeño en un
+plano grande llena la ventana. Las marcas visibles cuentan como parte del dibujo; una página en
+blanco usa Ajustar página.</p>
 <p>En el cuadro de zoom, escriba un porcentaje del 10% al 6400%: 25.5 y 25,5 funcionan igual, y
 1,000 es 1000%. Un zoom que no es un porcentaje entero se muestra con un decimal.</p>
 <p>Con la rueda del mouse la página sigue al instante, algo borrosa, y se dibuja nítida en cuanto
 la rueda se detiene. Los planos pesados y los escaneos grandes se completan igual después de
 cualquier zoom o desplazamiento, primero el centro de la ventana, así la ventana nunca los
 espera.</p>
-<p><b>Ajustar al ancho</b> y <b>Ajustar página</b> siguen ajustando cuando la ventana o un panel
+<p><b>Ajustar al ancho</b>, <b>Ajustar página</b> y <b>Ajustar al contenido</b> siguen ajustando cuando la ventana o un panel
 lateral cambian de tamaño, hasta que usted elige un zoom. Los documentos se abren con Ajustar al
 ancho, en la página donde estaba la última vez; cambie las dos cosas en Preferencias &gt; Inicio
 y apertura (<b>Zoom al abrir</b> y <b>Volver a abrir en la página donde estaba la última
@@ -5526,7 +5530,7 @@ tecla presionada. En un Mac, la tabla muestra las teclas del Mac.</p>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>Girar página a la derecha / a la izquierda</td></tr>
 <tr><td>Ctrl+Shift+Up / Down</td><td>Mover página hacia arriba / hacia abajo</td></tr>
 <tr><td>Ctrl+Plus / Ctrl+Minus</td><td>Acercar / Alejar</td></tr>
-<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+1</td><td>Ajustar al ancho / ajustar página / tamaño real</td></tr>
+<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+3 / Ctrl+1</td><td>Ajustar al ancho / ajustar página / ajustar al contenido / tamaño real</td></tr>
 <tr><td>Ctrl+F, Enter / F3, Shift+Enter / Shift+F3</td><td>Buscar, coincidencia siguiente, coincidencia anterior</td></tr>
 <tr><td>Ctrl+H</td><td>Reemplazar texto</td></tr>
 <tr><td>Ctrl+Shift+N</td><td>Mover pestaña a una nueva ventana</td></tr>

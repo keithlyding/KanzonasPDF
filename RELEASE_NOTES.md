@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.8
+
+**New**
+- Fit content (Ctrl+3, in the View menu and the zoom box's list) zooms to what is drawn on the page and leaves out its empty margins, so a small drawing on a big sheet fills the window. It keeps fitting when the window changes size, as Fit width and Fit page do.
+
+## 1.20.8 (es)
+
+**Novedades**
+- Ajustar al contenido (Ctrl+3, en el menú Ver y en la lista del cuadro de zoom) ajusta el zoom a lo que está dibujado en la página y deja fuera sus márgenes vacíos, de modo que un dibujo pequeño en un plano grande llena la ventana. Sigue ajustando cuando la ventana cambia de tamaño, como Ajustar al ancho y Ajustar página.
+
+## 1.20.8 (it)
+
+**Novità**
+- Adatta al contenuto (Ctrl+3, nel menu Visualizza e nell'elenco della casella dello zoom) adatta lo zoom a ciò che è disegnato nella pagina e lascia fuori i margini vuoti, così un piccolo disegno su una tavola grande riempie la finestra. Continua ad adattare la vista quando la finestra cambia dimensione, come Adatta alla larghezza e Adatta alla pagina.
+
+## 1.20.8 (zh_CN)
+
+**新功能**
+- “适合内容”（Ctrl+3，位于“视图”菜单和缩放框的列表中）会缩放到页面上实际绘制的内容，并去掉空白页边距，因此大图纸上的小图形会占满窗口。窗口大小改变时它会继续适合，就像“适合宽度”和“适合页面”一样。
+
 ## 1.20.7
 
 **Fixed**

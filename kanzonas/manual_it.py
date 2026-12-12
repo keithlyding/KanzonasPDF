@@ -335,14 +335,18 @@ clic con il tasto centrale apre il collegamento.</p>
 <p class="shortcut">Ctrl+Più / Ctrl+Meno</p>
 <p class="where">Menu Visualizza; scheda Home &gt; Zoom; il cursore e la casella dello zoom
 nella barra inferiore</p>
-<p>Anche Ctrl+rotellina del mouse esegue lo zoom. <b>Adatta alla larghezza</b> è Ctrl+2, <b>Adatta alla pagina</b> Ctrl+0 e <b>Dimensioni reali</b> Ctrl+1.</p>
+<p>Anche Ctrl+rotellina del mouse esegue lo zoom. <b>Adatta alla larghezza</b> è Ctrl+2, <b>Adatta alla pagina</b> Ctrl+0, <b>Adatta al contenuto</b> Ctrl+3 e <b>Dimensioni reali</b> Ctrl+1.</p>
+<p><b>Visualizza &gt; Adatta al contenuto</b> (anche nell'elenco della casella dello zoom) adatta lo
+zoom a ciò che è disegnato nella pagina, senza i margini vuoti, e lo centra: un piccolo disegno
+su una tavola grande riempie la finestra. Le annotazioni visibili contano come parte del disegno;
+una pagina vuota usa Adatta alla pagina.</p>
 <p>Nella casella dello zoom, digita una percentuale dal 10% al 6400%: 25.5 e 25,5 funzionano
 entrambi, e anche 1,000 vale 1000%. Uno zoom non intero viene mostrato con un decimale.</p>
 <p>Con la rotellina del mouse la pagina segue subito, un po' sfocata, e torna nitida appena la
 rotellina si ferma. I disegni pesanti e le scansioni grandi si completano allo stesso modo dopo
 ogni zoom o scorrimento, partendo dal centro della finestra, così la finestra non resta mai ad
 aspettarli.</p>
-<p><b>Adatta alla larghezza</b> e <b>Adatta alla pagina</b> continuano ad adattare la vista quando
+<p><b>Adatta alla larghezza</b>, <b>Adatta alla pagina</b> e <b>Adatta al contenuto</b> continuano ad adattare la vista quando
 la finestra o un pannello laterale cambiano dimensione, finché non scegli tu uno zoom. I documenti
 si aprono con Adatta alla larghezza, alla pagina in cui eri l'ultima volta; puoi cambiare
 entrambe le cose in Preferenze &gt; Avvio e apertura (<b>Zoom all'apertura</b> e <b>Riapri
@@ -5535,7 +5539,7 @@ premuto. Su un Mac, la tabella mostra i tasti del Mac.</p>
 <tr><td>Ctrl+Shift+Più / Meno</td><td>Ruota pagina a destra / a sinistra</td></tr>
 <tr><td>Ctrl+Shift+Up / Down</td><td>Sposta pagina su / giù</td></tr>
 <tr><td>Ctrl+Più / Ctrl+Meno</td><td>Ingrandisci / Riduci</td></tr>
-<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+1</td><td>Adatta alla larghezza / Adatta alla pagina / Dimensioni reali</td></tr>
+<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+3 / Ctrl+1</td><td>Adatta alla larghezza / Adatta alla pagina / Adatta al contenuto / Dimensioni reali</td></tr>
 <tr><td>Ctrl+F, Invio / F3, Shift+Invio / Shift+F3</td><td>Trova, risultato successivo, risultato precedente</td></tr>
 <tr><td>Ctrl+H</td><td>Sostituisci testo</td></tr>
 <tr><td>Ctrl+Shift+N</td><td>Sposta scheda in una nuova finestra</td></tr>

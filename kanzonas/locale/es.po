@@ -12578,3 +12578,9 @@ msgstr "Reintentar"
 
 msgid "Ask GitHub again now"
 msgstr "Volver a consultar GitHub ahora"
+
+msgid "Fit content"
+msgstr "Ajustar al contenido"
+
+msgid "Zoom to what is drawn on the page, leaving out its empty margins"
+msgstr "Ajustar el zoom a lo que está dibujado en la página, sin sus márgenes vacíos"

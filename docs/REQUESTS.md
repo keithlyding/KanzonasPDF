@@ -20,15 +20,6 @@ here, with where they stand:
 1. **Right-to-left interface languages** (Persian, Arabic): menus and panels right to left,
     and the translations. MrWorldAr (#179, 9 Dec 2026): "its good but its not much usefull (at
     least for me)": what he asked for was right-to-left text in Edit text (done in 1.19).
-2. **Links to an area of a page that zoom in on it** (#179, 10 Dec 2026, his answer to the
-    owner's question: a teacher zooms into a figure or a part of a poster and goes back to the
-    whole). Links are in the app's scope (the Links tool). A PDF link already says how its
-    target is shown (keep the zoom, fit the page, or fit a rectangle), so this would be a
-    choice made when making the link ("Go to page" or "Go to this area"), not a setting for
-    the reader: the owner asked (11 Dec 2026) whether people who don't want to be zoomed in
-    should have a setting; not decided yet. Back is there already (the buttons by the tabs,
-    Alt+Left; in a presentation, Alt+Left since 1.20.5).
-
 ### Not planned: outside the app's scope (the owner, 10 Dec 2026)
 Each failed the scope test in AGENTS.md (two or more "no" answers): it would add weight and
 clutter for everyone for a feature few would use. Kept here in case more people ask for one.
@@ -57,6 +48,12 @@ clutter for everyone for a feature few would use. Kept here in case more people 
 - **Plugins or extensions** (for the features above, so the app stays light for others; #179,
   10 Dec 2026): a plugin system is a large piece to build and keep working, and it would bring
   in only features already ruled out (the owner, 11 Dec 2026: "No plugins").
+- **Links to an area of a page that zoom in on it** (#179, 10 Dec 2026: a teacher zooms into
+  a figure or a part of a poster and goes back to the whole). The owner, 12 Dec 2026: not to be
+  done, as it works against how the author made the document. (A PDF link can already say how
+  its target is shown, and the link's maker would choose it; the app goes to a link's page and
+  place and keeps the reader's zoom.) Zoom in presentation mode (1.20.5) and Back (Alt+Left)
+  cover the teacher's case by hand.
 - **CMYK tools** (as Acrobat Pro's print production tools: separations, ink coverage; #206,
   11 Dec 2026, asked to help the app as an Acrobat alternative, not needed by him): for
   printers' prepress, not a typical user, and they would need their own panel (the owner,
