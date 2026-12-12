@@ -238,8 +238,46 @@ a decision changes or a piece of work lands. Details of each version are in
   with wider line spacing than the first draft (the owner: "the lines are spaced way too
   tightly"); the manual and what the window shows are this app's own, and every change to
   the help is checked with the Kanzonas-Site session before it merges (AGENTS.md).
+- **Scanned pages in Edit objects and CAD mode** (1.19.9; the owner, 10 Dec 2026: on a scanned
+  and OCR'd document "it doesn't highlight like it used to. I can't click on things either. I
+  can only double click. And my lasso select doesn't work at all"). The recognized text (OCR:
+  invisible text lying on a picture) is the page's text there: hover, click, box and lasso take
+  it. Moved or deleted without the scan's picture it goes through Edit text's scanned-line path
+  (the words in the picture covered, written again to match); with the picture it goes along
+  as it is; its look isn't restyled there. Other invisible text (a CAD line font's searchable
+  copy) is still left out.
+  Edit text on scanned lines (same release, the owner: "it doesn't do a great job of matching
+  size of text"): the size comes out right also when the OCR lost the spaces between words,
+  and grain on the paper no longer makes regular letters bold; a click on recognized words
+  with Edit text selects them.
+- **Export to Word of scanned pages** (1.19.10; the owner, 10 Dec 2026: "export to word only
+  exports it as pictures of each page"). A scanned page with recognized text is rebuilt before
+  pdf2docx reads it: its lines written to show in the font matched to the scan, its ruled
+  tables as lines (a Word table), its logo and signature as pictures. Turned pages keep their
+  text in Word (they lost it, printed ones too). With it: OCR puts back the spaces between
+  words the engine drops; condensed scanned letters (a date stamp) are written narrowed at
+  their own height; stretched text keeps its stretch when written again. Still rough: pdf2docx
+  lays out a header's lines its own way, and short lines of digits can come out the wrong
+  weight.
 
-- 1.19.9 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **Fit content** (View menu, the
+- 1.20 (the owner, 10 Dec 2026: "If we can make this bullet proof, we can headline this
+  feature"): **Export to Word of scanned pages** holds up on real forms and letters: bold and
+  italic word by word, underlined headings, a form's lines to write on as underscores (beside
+  a label, a signature's line over its label, a date's __/__/__) and its check boxes as box
+  characters. On a scanned state citation: pictures 57 to 6, recognized words kept 98.4% to
+  99.9%. With it, **updates follow the shared standard 2.0** from Kanzonas-Site (first start
+  of the day and 8 AM; a check that can't reach GitHub says so, with Try again). Next:
+  **Export to PowerPoint with editable text** (the owner: "can you also do export to
+  PowerPoint?"): each slide the page without its text as a picture, its text as text boxes
+  matched the same way.
+- 1.19.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **auto-hide ribbon** as in
+  Office. With the ribbon collapsed, a click on a tab opens it, pushing the page down (not
+  over it), until a command is used, the window is clicked elsewhere (that click goes no
+  further, so it can't land where the page was a moment before) or Escape is pressed; a
+  double-click keeps it open. Double-clicking a tab to collapse the ribbon never worked (the
+  press Qt sends after a double-click opened it again at once), fixed with it.
+
+- 1.20.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **Fit content** (View menu, the
   zoom box's list, Ctrl+3 as Acrobat's Fit Visible): the zoom fits what is drawn on the page in
   view, leaving out its empty margins, and keeps fitting as Fit page does. What is drawn is
   found in the page's own render (a white background and blank paper are left out; shown
@@ -252,6 +290,12 @@ The owner sets this list; nothing below is promised until it's here.
   docs/REQUESTS.md; not scheduled). On 10 Dec 2026 the owner moved five back to
   docs/REQUESTS.md, as failing the scope test in AGENTS.md: the laser trail and disappearing
   pen, a custom ribbon tab, reading modes, icons from symbol fonts and auto-numbered captions.
+  - Done in 1.20.8: **Fit content** (Ctrl+3), a zoom leaving out the empty margins (the
+    owner, 11 Dec 2026: "I'm good with adding zoom to content").
+  - Done in 1.20.5 (#179, 10 Dec 2026): links work in presentation mode, with Alt+Left and
+    Alt+Right; zoom in presentation mode (the owner, 11 Dec 2026: "If they show a pdf in
+    fullscreen, it would be nice if they could control minor things"); right-to-left text
+    starts on the right in the text windows, and Edit text's box grows to the left for it.
   - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
     it closes again on a click on the page or Escape.
   - **Pages of any size** (the owner, 9 Dec 2026: "I do think we should allow for changing
@@ -417,7 +461,10 @@ The owner sets this list; nothing below is promised until it's here.
   them; nothing locks a file to KanzonasPDF.
 - **Private**: no account, no telemetry; the only call home is the optional update check.
 - **Fast and light, like PDF-XChange**: the speed and memory budgets in AGENTS.md are checked
-  by every build; heavy libraries load only when used.
+  by every build; heavy libraries load only when used. What the libraries bring along and the
+  app never uses leaves every build (packaging/trim_build.py, kanzonas/build_contents.py;
+  1.20.6, after the owner noticed the app had passed 500 MB: PyMuPDF 2.1's layout models had
+  added 55 MB in 1.11), and the self-test fails if it comes back.
 - **Undo goes through MuPDF's journal** (undo_journal.py), not a copy per edit.
 - **Releases**: every change goes through a pull request; the Windows and Linux builds must pass
   (a rule on `main` enforces it); merging a new version publishes it, with SHA-256 checksums.

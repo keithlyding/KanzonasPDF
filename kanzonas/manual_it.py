@@ -6,7 +6,7 @@ tables, lists and links, and the menu commands named as the Italian interface na
 
 MANUAL = """
 <h1>Manuale utente di KanzonasPDF</h1>
-<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio (o F3) va al successivo e Shift+Invio (Shift+F3) al precedente. Le frecce in alto, o Alt+Sinistra e Alt+Destra, tornano indietro e avanti tra i punti che hai aperto. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+meno, Ctrl+più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
+<p>Un lettore ed editor PDF gratuito. Scegli un capitolo qui sotto, o nel sommario a sinistra (gli argomenti di ogni capitolo sono sotto di esso). Oppure cerca: scrivi nella casella in alto; i punti trovati sono elencati a sinistra, Invio (o F3) va al successivo e Shift+Invio (Shift+F3) al precedente. Le parole tra virgolette vengono cercate solo come parole intere: «arco» trova Arco ma non arcobaleno né marco. Le frecce in alto, o Alt+Sinistra e Alt+Destra, tornano indietro e avanti tra i punti che hai aperto. Con uno strumento scelto, F1 apre il suo argomento. A&minus; e A+ (Ctrl+Meno, Ctrl+Più) cambiano la dimensione del testo. L'ultimo capitolo, <b>Tutti i comandi</b>, elenca ogni comando con la sua scorciatoia e ciò che fa.</p>
 
 <h2 id="start">Primi passi</h2>
 <p class="intro">Apri, crea e salva i PDF, e orientati nella finestra: la barra multifunzione in
@@ -122,7 +122,9 @@ menu File, Modifica, Visualizza... Quando è nascosta, il pulsante &#9776; a des
 della barra multifunzione contiene tutti i menu, e tutte le scorciatoie da tastiera continuano a
 funzionare.</li>
 <li><b>Visualizza &gt; Comprimi barra multifunzione</b> (Ctrl+F1, o doppio clic su una scheda)
-mostra solo i nomi delle schede; fai clic su una scheda per riaprirla.</li>
+mostra solo i nomi delle schede. Fai clic su una scheda per aprirla per un momento: si richiude
+quando usi un comando, fai clic altrove nella finestra o premi Esc (quel clic non fa
+altro). Fai doppio clic su una scheda per lasciare aperta la barra.</li>
 <li>Togli la spunta da <b>Visualizza &gt; Barra multifunzione (al posto delle barre degli
 strumenti)</b> per le classiche barre degli strumenti compatte (zoom, numero di pagina e Trova
 tornano allora nella barra degli strumenti superiore).</li>
@@ -578,7 +580,14 @@ sinistra o su, Page Up o P.</li><li><b>Home</b> ed <b>End</b>: la prima e l'ulti
 digita un numero di pagina e premi Invio per andarci.</li><li><b>B</b> (o il tasto punto) rende
 lo schermo nero e <b>W</b> (o il tasto virgola) bianco, per distogliere lo sguardo del pubblico
 dalla diapositiva; qualsiasi tasto riporta la pagina.</li><li><b>L</b> mostra un <b>puntatore
-laser</b>: un punto rosso che segue il mouse.</li></ul>
+laser</b>: un punto rosso che segue il mouse.</li><li>I <b>collegamenti</b> funzionano: fai
+clic su uno per seguirlo (sopra un collegamento il puntatore diventa una mano). <b>Alt+Sinistra</b>
+torna alla pagina da cui sei arrivato e <b>Alt+Destra</b> va di nuovo avanti. Un indirizzo web
+chiede prima e poi si apre nel browser; un collegamento a un altro file termina la presentazione
+e lo apre nella finestra.</li><li><b>Zoom</b>: <b>Ctrl+rotellina</b> ingrandisce o riduce dove si
+trova il puntatore, <b>Ctrl+Più</b> e <b>Ctrl+Meno</b> al centro dello schermo, e <b>Ctrl+0</b>
+adatta di nuovo la pagina (anche girare pagina lo fa). Con lo zoom, trascina per spostarti sulla
+pagina; un clic senza trascinare gira ancora la pagina o segue un collegamento.</li></ul>
 <p>Il puntatore del mouse si nasconde dopo due secondi di immobilità. <b>Esc</b> termina la
 presentazione, e la finestra mostra la pagina su cui hai finito. Premendo di nuovo F5 la
 presentazione torna in primo piano.</p>
@@ -1389,7 +1398,7 @@ visualizzatore PDF possiede, quindi il commento appare uguale ovunque. Le letter
 caratteri non hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengono da caratteri
 inclusi nell'app, tutte.</p>
 <p>Ogni paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge
-da destra a sinistra ed è allineato a destra.</p>
+da destra a sinistra ed è allineato a destra, anche nella finestra in cui lo scrivi.</p>
 <p class="tip">Per scrivere testo che fa parte della pagina, fai clic su un punto vuoto con
 <b>Modifica testo</b> (vedi <a href="#edittext">Modificare il testo del PDF</a>).</p>
 <h3 id="markup-callout">Richiamo</h3>
@@ -2464,8 +2473,19 @@ comandi della scheda CAD la modificano (vedi <a href="#cad">Modalità CAD</a>).<
 cambiane le parole, il carattere e la dimensione con Modifica testo. Le immagini e le linee sotto
 di esso restano.</p>
 <p class="tip">Se un altro testo lo sovrappone così da vicino che anche alcune delle sue lettere
-verrebbero rimosse, KanzonasPDF chiede prima conferma. Il testo invisibile (il livello di testo
-riconosciuto di uno scanner) non viene selezionato.</p>
+verrebbero rimosse, KanzonasPDF chiede prima conferma.</p>
+<p><b>Pagine scansionate:</b> il testo riconosciuto su una scansione (OCR) si sceglie qui, anche
+nella modalità CAD, come le parole che si vedono nella scansione.</p>
+<ul>
+<li>Il puntatore le contorna; un clic, un riquadro o un lazo le prende.</li>
+<li>Spostate o eliminate da sole, anche le parole nella scansione si spostano o spariscono, come
+con Modifica testo (vedi <a href="#edittext-13">Pagine scansionate</a>).</li>
+<li>Prese insieme all'immagine della scansione (un riquadro attorno all'intera tavola), si spostano
+con essa così come sono.</li>
+<li>Il loro colore, font e dimensione si cambiano con Modifica testo, non qui.</li>
+</ul>
+<p>Altro testo invisibile, come la copia ricercabile del testo di un disegno CAD, non viene
+selezionato: un clic lì prende le linee disegnate.</p>
 <h3 id="editobjects-2">Gruppi</h3>
 <p>Un gruppo di disegno che la pagina posiziona come un unico pezzo (le annotazioni appiattite e i
 timbri diventano gruppi di questo tipo, e alcuni programmi esportano un intero disegno come un solo
@@ -2877,7 +2897,9 @@ quale font è stato usato.</p>
 testo: le lettere si uniscono come le unisce la lingua, e ogni paragrafo prende la direzione dalla
 sua prima lettera che ne ha una.</p>
 <ul>
-<li>Un paragrafo in persiano si legge da destra a sinistra ed è allineato a destra.</li>
+<li>Un paragrafo in persiano si legge da destra a sinistra ed è allineato a destra. Mentre
+scrivi, il riquadro cresce verso sinistra: l'estremità destra della riga resta dov'è, come sarà
+sulla pagina.</li>
 <li>Uno in inglese con qualche parola araba si legge da sinistra a destra, con le parole arabe nel
 loro ordine.</li>
 </ul>
@@ -2896,6 +2918,10 @@ vecchie parole in ogni font standard e nei font installati più comuni (Arial, C
 Roman, Courier New e altri), normale, grassetto e corsivo, le confronta con le lettere scansionate e
 usa il più simile, alla dimensione e sulla linea di base adatte, nel colore dell'inchiostro della
 scansione (grigio, blu...).</li>
+<li>Le lettere strette o larghe, come le maiuscole condensate di un timbro con la data, sono
+scritte nel font alla loro stessa altezza, ristrette o allargate perché la nuova riga sia lunga
+quanto la vecchia. Anche l'editor mostra il testo ristretto, e la barra di stato indica la
+larghezza ("Adattato alla scansione: Helvetica Grassetto, 19 pt, al 66% di larghezza...").</li>
 <li>L'editor si apre in quel font e in quella dimensione, e la barra di stato indica cosa è stato
 abbinato ("Adattato alla scansione: Helvetica Bold, 11 pt"). Un font o una dimensione scelti in
 Proprietà hanno comunque la precedenza.</li>
@@ -4383,8 +4409,13 @@ stesso (circa 45 MB) due minuti dopo l'ultima pagina letta.</p>
 <p>Con qualsiasi precisione, una pagina scansionata capovolta viene riconosciuta e letta
 raddrizzata, e le righe capovolte o in verticale sulla pagina ricevono il loro testo dove si
 trovano le lettere, così Trova e Cerca e oscura coprono le parole giuste.</p>
+<p>Le parole che il motore attacca tra loro (spesso legge una riga in maiuscolo come
+GENERALNOTES) riprendono i loro spazi dai vuoti che le separano nella scansione, così Trova, la
+copia ed Esporta in Word vedono parole separate. Gli spazi che il motore ha letto restano
+sempre.</p>
 <p class="tip">Modifica testo poi cambia le parole della scansione con un font corrispondente (vedi
-<a href="#edittext">Modificare il testo del PDF</a>).</p>
+<a href="#edittext">Modificare il testo del PDF</a>), ed Esporta in Word ne fa paragrafi e
+tabelle (vedi <a href="#document-8">Esporta</a>).</p>
 <h3 id="document-1">Oscuramento</h3>
 <p class="shortcut">Shift+R</p>
 <p class="where">Documento &gt; Oscuramento; Proteggi &gt; Oscuramento</p>
@@ -4559,9 +4590,34 @@ un'immagine che copre l'intera pagina; per queste usa una Filigrana.</p>
 <li>Immagini (PNG), Immagini (JPEG);</li>
 <li>Testo semplice (.txt).</li>
 </ul>
-<p>PowerPoint crea una diapositiva per pagina con un'immagine della pagina (per mostrarla com'è; il
-testo e i disegni di una diapositiva non si possono modificare come testo e forme di
-PowerPoint).</p>
+<p>Word crea paragrafi, tabelle e immagini dalla pagina, da modificare in Word. Una pagina girata
+con Ruota pagine esce come la vedi.</p>
+<p>Le <b>pagine scansionate</b> devono prima avere il testo riconosciuto (Strumenti &gt; Riconosci
+testo (OCR)..., o l'OCR del tuo scanner). Allora:</p>
+<ul>
+<li>ogni riga è scritta come testo, nel font, nella dimensione e nel colore che corrispondono
+alla scansione; le parole in grassetto e in corsivo restano in grassetto e in corsivo, parola
+per parola, e un titolo sottolineato resta sottolineato;</li>
+<li>le linee di una tabella o di un modulo diventano una tabella di Word;</li>
+<li>le linee su cui scrivere di un modulo (accanto a un'etichetta, o sopra di essa come per una
+firma) diventano trattini bassi (______) dove si trovano, e le sue caselle diventano caratteri
+di casella (&#9744;, &#9746; se spuntate), così puoi compilare il modulo in Word;</li>
+<li>il resto di ciò che è stampato (un logo, una firma, un timbro) entra come immagini.</li>
+</ul>
+<p>Confronta il testo con la scansione: il riconoscimento può leggere male qualche lettera. Una
+pagina scansionata senza testo riconosciuto entra come un'unica immagine. Il messaggio alla fine
+dell'esportazione elenca le pagine scansionate di ciascun tipo.</p>
+<p>PowerPoint crea una diapositiva per pagina:</p>
+<ul>
+<li>il testo della pagina in caselle di testo che puoi modificare (una per riga), nel suo
+carattere, dimensione e colore, dove si trova sulla pagina;</li>
+<li>sopra un'immagine del resto della pagina: i suoi disegni, immagini e annotazioni, che non si
+possono modificare come forme di PowerPoint;</li>
+<li>il testo della pagina, di nuovo, nelle note del relatore della diapositiva.</li>
+</ul>
+<p>Il testo che non è orizzontale (ruotato, o scritto lungo un disegno) resta nell'immagine. Le
+pagine scansionate con testo riconosciuto sono lette come per Word, quindi anche il loro testo
+esce come testo. Un carattere che il computer non ha, PowerPoint lo mostra con uno simile.</p>
 <p>Le immagini sono una per pagina, con il nome che scegli più il numero di pagina (plan_p1.png,
 plan_p2.png...); se qualcuna esiste già, ti viene chiesto una sola volta prima di
 sostituirle.</p>
@@ -5209,15 +5265,25 @@ note ci sono; altrimenti in inglese).</p>
 dalla sua piattaforma).</li>
 </ul>
 <p><b>Guida &gt; Verifica aggiornamenti automaticamente</b>, spuntato (impostazione
-predefinita), verifica in silenzio una volta al giorno: pochi secondi dopo l'avvio dell'app, e di
-nuovo ogni giorno finché resta aperta. Quando c'è una versione più recente, un avviso in fondo
+predefinita), verifica in silenzio:</p>
+<ul>
+<li>la prima volta che apri KanzonasPDF ogni giorno, pochi secondi dopo l'avvio (riaprirlo lo
+stesso giorno non verifica);</li>
+<li>alle 8 del mattino, ora del tuo computer, se KanzonasPDF è aperto in quel momento (se il
+computer è in sospensione alle 8: quando si riattiva).</li>
+</ul>
+<p>Non verifica mai in altri momenti. Quando c'è una versione più recente, un avviso in fondo
 alla finestra propone <b>Novità</b> (le stesse note), <b>Aggiorna ora</b>, <b>Scarica</b>,
 <b>Salta questa versione</b> e <b>Più tardi</b>. Quando non c'è nulla di più recente, la barra di
 stato lo segnala per qualche secondo ("Verifica aggiornamenti: Hai già la versione più
 recente").</p>
+<p>Quando la verifica non riesce a raggiungere GitHub (nessuna connessione, GitHub non ha
+risposto o è stato raggiunto il limite di GitHub per la tua rete), un avviso in fondo alla
+finestra lo segnala, con <b>Riprova</b> e <b>Chiudi</b>. Puoi continuare a lavorare; non riprova
+da sola.</p>
 <p>Non viene scaricato né installato nulla finché non fai clic su un pulsante. Togli la spunta
-alla verifica automatica per non contattare mai GitHub. Se la tua rete blocca GitHub, la verifica
-automatica semplicemente non trova nulla.</p>
+alla verifica automatica e KanzonasPDF non contatta mai GitHub da solo; Guida &gt; Verifica
+aggiornamenti lo contatta comunque quando la scegli.</p>
 <h3 id="install-8">Guida &gt; Segnala un problema o suggerisci un'idea...</h3>
 <p><b>Guida &gt; Segnala un problema o suggerisci un'idea...</b> apre la pagina di KanzonasPDF su
 GitHub nel browser, con moduli per segnalare un bug o proporre un'idea (per inviarli serve un
@@ -5489,6 +5555,8 @@ premuto. Su un Mac, la tabella mostra i tasti del Mac.</p>
 <tr><td>Ctrl+R</td><td>Attiva / disattiva i Righelli</td></tr>
 <tr><td>Ctrl+Shift+L / F5</td><td>Schermo intero (Esc per uscire) / Presentazione</td></tr>
 <tr><td>B / W / L (presentazione)</td><td>Schermo nero / schermo bianco / puntatore laser</td></tr>
+<tr><td>Ctrl+rotellina / Ctrl+Più / Ctrl+Meno / Ctrl+0 (presentazione)</td><td>Zoom dove si trova il puntatore / ingrandisci / riduci / adatta la pagina</td></tr>
+<tr><td>Alt+Sinistra / Alt+Destra (presentazione)</td><td>Torna alla pagina lasciata da un collegamento / di nuovo avanti</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Pagina singola / Continua / Due pagine / Due pagine continue</td></tr>
 <tr><td>Ctrl+4</td><td>Modalità lettura (il testo della pagina reimpaginato)</td></tr>
 <tr><td>Ctrl+Shift+V / Ctrl+Shift+B</td><td>Leggi questa pagina / Leggi tutto il documento ad alta voce</td></tr>

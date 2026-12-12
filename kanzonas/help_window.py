@@ -30,7 +30,7 @@ import re
 import unicodedata
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QKeySequence, QPalette, QShortcut, QTextCharFormat, \
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPalette, QShortcut, QTextCharFormat, \
     QTextCursor, QTextDocument, QImage
 from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QPushButton, QSplitter, QStackedWidget, QStyle,
@@ -51,10 +51,10 @@ def tr(text):
     return _translate(text) if _translate is not None else text
 
 
-TEMPLATE_VERSION = "3.0.2"     # raised with every change here (help/README.md in Kanzonas-Site)
+TEMPLATE_VERSION = "3.0.4"     # raised with every change here (help/README.md in Kanzonas-Site)
 
 SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
-DEFAULT_SIZE = 11
+DEFAULT_SIZE = 12
 COLUMN = 760            # widest the text gets at the default size (px); wider windows center it
 HOME = -1               # the contents page (before chapter 1)
 
@@ -67,6 +67,16 @@ def colors(dark):
                 "gray": "#9a9a9a", "found": "#6b5a00", "here": "#a86400"}
     return {"accent": "#1f5fa8", "tipbg": "#fff6d6", "tip": "#9a6b00", "key": "#e6e9ee",
             "gray": "#707070", "found": "#fff17a", "here": "#ffb347"}
+
+
+def set_style(doc, dark, size):
+    """The look and text size of doc. Qt takes a page's text size from the document's default
+    font, not from body's font-size in the style sheet (up to 3.0.3 A+ and A- only changed the
+    margins)."""
+    font = QFont(doc.defaultFont())
+    font.setPointSizeF(size)
+    doc.setDefaultFont(font)
+    doc.setDefaultStyleSheet(style_sheet(dark, size))
 
 
 def style_sheet(dark, size):
@@ -105,8 +115,36 @@ def fold(text):
     return "".join(_fold_char(c) for c in text)
 
 
-def words(query):
-    return fold(query).split()
+QUOTES = "\"\u201c\u201d\u201e\u00ab\u00bb"   # " “ ” „ « »
+
+
+def terms(query):
+    """What's typed, folded, as (text, whole): a word typed plainly, or what's between quotes
+    (a word or a phrase) to be found as whole words only. A quote not closed yet runs to the
+    end."""
+    out = []
+    for i, part in enumerate(re.split("[%s]" % QUOTES, fold(query))):
+        if i % 2:
+            phrase = " ".join(part.split())
+            if phrase:
+                out.append((phrase, True))
+        else:
+            out.extend((w, False) for w in part.split())
+    return out
+
+
+def find_all(text, term, whole_start, whole_end):
+    """Where term is in text; whole_start / whole_end: only where no letter or digit is right
+    before / right after it."""
+    found = []
+    start = text.find(term)
+    while start >= 0:
+        end = start + len(term)
+        if not ((whole_start and start > 0 and text[start - 1].isalnum())
+                or (whole_end and end < len(text) and text[end].isalnum())):
+            found.append(start)
+        start = text.find(term, start + 1)
+    return found
 
 
 # ---- the manual, cut into chapters -------------------------------------------------------
@@ -383,7 +421,7 @@ class ManualDialog(QDialog):
             self.ahead.clear()
         if index != self.current:
             self.current = index
-            self.text.document().setDefaultStyleSheet(style_sheet(self.dark(), self.size))
+            set_style(self.text.document(), self.dark(), self.size)
             self.text.setHtml(self.html_of(index))
             self._center()
         self._mark()
@@ -539,7 +577,7 @@ class ManualDialog(QDialog):
         doc = self._docs.get(index)
         if doc is None:
             doc = QTextDocument()
-            doc.setDefaultStyleSheet(style_sheet(self.dark(), self.size))
+            set_style(doc, self.dark(), self.size)
             doc.setHtml(self.html_of(index))
             folded = fold(doc.toRawText())
             self._docs[index] = doc = (doc, folded)
@@ -547,38 +585,35 @@ class ManualDialog(QDialog):
 
     def _search(self):
         """Find what's typed in every chapter: the words together, or else, in a paragraph
-        that has them all, each of them."""
+        that has them all, each of them. What's in quotes is found as whole words only."""
         query = self.find.text()
         if query == self._query:
             return
         self._query = query
         self.matches, self.at = [], -1
-        ws = words(query)
-        if not ws:
+        ts = terms(query)
+        if not ts:
             self.count.setText("")
             self.side.setCurrentWidget(self.contents)
             self._mark()
             self._follow()
             return
-        phrase = " ".join(ws)
+        phrase = " ".join(t for t, _whole in ts)
         for i in range(len(self.chapters)):
             _doc, text = self._doc(i)
             text = re.sub(r"\s", " ", text)
-            start = text.find(phrase)
-            while start >= 0:
+            for start in find_all(text, phrase, ts[0][1], ts[-1][1]):
                 self.matches.append((i, start, len(phrase)))
-                start = text.find(phrase, start + 1)
-        if not self.matches and len(ws) > 1:
+        if not self.matches and len(ts) > 1:
             for i in range(len(self.chapters)):
                 _doc, text = self._doc(i)
                 pos = 0
                 for para in re.split("[\u2029\u2028]", text):
-                    if all(w in para for w in ws):
-                        for w in ws:
-                            s = para.find(w)
-                            while s >= 0:
-                                self.matches.append((i, pos + s, len(w)))
-                                s = para.find(w, s + 1)
+                    para = re.sub(r"\s", " ", para)
+                    found = [find_all(para, t, whole, whole) for t, whole in ts]
+                    if all(found):
+                        for (t, _whole), starts in zip(ts, found):
+                            self.matches.extend((i, pos + s, len(t)) for s in starts)
                     pos += len(para) + 1
             self.matches.sort()
         self._list_results()

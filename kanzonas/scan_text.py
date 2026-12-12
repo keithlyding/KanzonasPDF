@@ -27,8 +27,29 @@ MIN_CHARS = 3            # fewer letters than this can't tell fonts apart
 INK_STEP = 60            # gray levels below the paper that count as a letter (for the color)
 MARK_STEP = 25           # ... as something printed, faint letter edges included (extent)
 FAINT_STEP = 12          # ... as a faint ruled line of a form
+RULE_BRIDGE = 1          # pixels: a ruled line broken by no wider gaps is one line (pinholes)
 GAMMA = 2.2              # scanners store gray gamma-encoded
 SURE = 0.65              # below this match score the old words (OCR text) don't fit the letters
+MIN_STRETCH, MAX_STRETCH = 0.5, 1.6   # how much narrower or wider a font may be written
+BOLD_STROKE = 0.112      # letters whose strokes are this thick (share of the size) are bold:
+                         # regular typefaces' stems measure 0.07-0.11, bold ones' 0.12-0.16
+THIN_STROKE = 0.06       # thinner than any typeface's stems: letters printed hollow (a poor
+                         # copy of a heading) or a wrong size; the weight is left to the ink
+HOLLOW_GAIN = 1.6        # strokes this much thicker with their pinholes filled: letters printed
+                         # hollow, outlined and hatched inside (a poor copy of bold letters)
+SPECK_PT2 = 1.2          # a dot of ink this small (square points) on its own is a speck, and
+SHADED = 0.02            # specks over this share of the picture around a line: a shading
+                         # printed as dots (a shaded box on a form); they aren't letters
+LEAN_DEG = 6             # letters leaning this far (degrees) are italic: italics lean 8-16
+LEAN_MOST = 16           # (further, it's slanted strokes: a "7", a "/"),
+LEAN_GAIN = 1.08         # when leaning them back lines up their stems this much better
+WORD_LEAN_GAIN = 1.1     # (for one word of at least 3 letters, which has fewer stems)
+FEW_LETTERS = 8          # a line this short has few strokes: a pixel's blur moves them much
+                         # (bold by its strokes only when its ink says so too)
+WORD_STEP = 1.35         # a line's bold words' strokes are this much thicker than its others,
+WORD_MARGIN = 1.15       # and each word this far past BOLD_STROKE (thicker or thinner) to
+                         # differ from its line: a short word's strokes are few, a pixel of
+                         # blur moves them much
 
 # Candidate fonts: (key, label, kind, bold, italic, how to get it). Built-in PDF fonts always
 # exist; the installed ones are used when present (normalized names as in text_edit._norm).
@@ -125,24 +146,69 @@ class _View:
         return pymupdf.Point(pt) * self._to - self._shift
 
 
-def _longest_run(row):
-    best = cur = 0
-    for v in row:
-        cur = cur + 1 if v else 0
-        if cur > best:
-            best = cur
+def _longest_run(row, bridge=0, solid=0.9):
+    """The longest run of True in row, over gaps of no more than bridge where the runs joined
+    are at least solid ink (a line a copier printed with pinholes is one run; a row of
+    letters close together isn't, its gaps many)."""
+    edges = np.flatnonzero(np.diff(np.r_[0, np.asarray(row, bool).view(np.int8), 0]))
+    if not len(edges):
+        return 0
+    starts, ends = edges[::2], edges[1::2]
+    lengths = ends - starts
+    best, a, ink = int(lengths.max()), starts[0], 0
+    for i in range(len(starts)):
+        if i and starts[i] - ends[i - 1] > bridge:
+            a, ink = starts[i], 0
+        ink += lengths[i]
+        if ink >= solid * (ends[i] - a):
+            best = max(best, int(ends[i] - a))
     return best
 
 
-def _find_ink(view, box_px, base_y):
+def _short_runs(rows, longest):
+    """rows (a True/False array) without its runs across longer than longest, nor the ink
+    a row or two above and below them (a printed line's blurred edges, broken into bits)."""
+    long = np.zeros_like(rows)
+    for r, out in zip(rows, long):
+        edges = np.flatnonzero(np.diff(np.r_[0, r.view(np.int8), 0]))
+        for a, b in zip(edges[::2], edges[1::2]):
+            if b - a > longest:
+                out[a:b] = True
+    if not long.any():
+        return rows
+    near = long.copy()
+    for k in (1, 2):
+        near[k:] |= long[:-k]
+        near[:-k] |= long[k:]
+    return rows & ~near
+
+
+def _unshaded(mark):
+    """mark without the dots of a shading printed as dots (see SHADED), which would be taken
+    for the letters' ink and make them taller than they are; as it is when there's none."""
+    if not mark.any():
+        return mark
+    import cv2
+    _n, labels, stats, _ = cv2.connectedComponentsWithStats(mark.astype(np.uint8),
+                                                            connectivity=8)
+    area = stats[1:, cv2.CC_STAT_AREA]
+    small = area <= SPECK_PT2 * ZOOM * ZOOM
+    if area[small].sum() < SHADED * mark.size:
+        return mark
+    return np.r_[False, ~small][labels]
+
+
+def _find_ink(view, box_px, base_y, short=False):
     """The old line's letters in the picture: (x0, y0, x1, y1) pixel box of them, the cover
     boxes (the same, minus rows a ruled line runs through), paper and ink colors (0-1 RGB),
     and the binary letter mask inside the box. None when nothing is printed there.
-    base_y: the text layer's baseline (pixels), to tell the line from its neighbors."""
+    base_y: the text layer's baseline (pixels), to tell the line from its neighbors.
+    short: a line of a letter or two, whose body is all its inked rows (in one letter the
+    rows dense with ink can be a small part of it: the top bar of a "7")."""
     gray = view.gray
     hgt, wid = gray.shape
     paper = float(np.percentile(gray, 90))
-    mark = gray < paper - MARK_STEP
+    mark = _unshaded(gray < paper - MARK_STEP)
     faint = gray < paper - FAINT_STEP
     x0 = max(0, int(box_px.x0))
     x1 = min(wid, int(np.ceil(box_px.x1)))
@@ -151,8 +217,12 @@ def _find_ink(view, box_px, base_y):
     if x1 - x0 < 2 or y1 - y0 < 2 or not mark[y0:y1, x0:x1].any():
         return None
 
+    # a letter's bar is never longer than the line is tall: in a line of a letter or two, a
+    # run across most of it is the letter's own (the middle bar of a "6"), not a rule
+    letter = 1.2 * (y1 - y0)
+
     def is_rule(y, a, b):                   # one unbroken faint run across most of the line
-        return _longest_run(faint[y, a:b]) > 0.6 * (b - a)
+        return _longest_run(faint[y, a:b], RULE_BRIDGE) > max(0.6 * (b - a), letter)
 
     # The line's body (its lowercase letters, or capitals): the band of rows dense with ink
     # whose bottom is nearest the text layer's baseline. OCR boxes often reach into the
@@ -181,7 +251,7 @@ def _find_ink(view, box_px, base_y):
     # 2) its body: from the first to the last row dense with ink (the top and bottom of the
     # lowercase letters: their curves, serifs and bars)
     sub = counts[c0:c1]
-    dense = np.nonzero(sub >= 0.4 * sub.max())[0]
+    dense = np.nonzero(sub > 0 if short else sub >= 0.4 * sub.max())[0]
     by0, by1 = y0 + c0 + int(dense[0]), y0 + c0 + int(dense[-1]) + 1
     body = max(1, by1 - by0)
     h_px = max(4.0, body / 0.52)            # about the font size: x-height is about half of it
@@ -197,10 +267,16 @@ def _find_ink(view, box_px, base_y):
         y0 -= 1
     while y1 < hi and text_row(y1):
         y1 += 1
+    # (stopped by a line drawn under the text, an underline: the descenders crossing it are
+    # cut off, and the letters come out shorter than they are)
+    ruled = any(y < hgt and mark[y, x0:x1].any() and is_rule(y, x0, x1)
+                for y in (y1, y1 + 1))
     # sideways over letter and word gaps (a gap wider than half the line height ends it)
     gap = max(2, int(0.5 * h_px))
     keep = [y for y in range(y0, y1) if not is_rule(y, x0, x1)]
-    cols = mark[keep].any(axis=0) if keep else mark[y0:y1].any(axis=0)
+    # (not along a line drawn on from the text: "Name: ____" ends at the colon. Its piece in
+    # the box is short, but no letter's bar is longer than the line is tall)
+    cols = _short_runs(mark[keep] if keep else mark[y0:y1], letter).any(axis=0)
     while True:
         ahead = np.nonzero(cols[x1:x1 + gap])[0]
         if not len(ahead):
@@ -230,7 +306,7 @@ def _find_ink(view, box_px, base_y):
         elif r and start is not None:
             bands.append((x0, y0 + start, x1, y0 + i))
             start = None
-    found = {"core": core, "bands": bands, "paper_level": paper, "mark": mark,
+    found = {"core": core, "bands": bands, "paper_level": paper, "mark": mark, "ruled": ruled,
              "paper": None, "color": None, "body": body, "h_px": h_px}
     paper_rgb = np.median(view.rgb[~mark].reshape(-1, 3), axis=0) if (~mark).any() else \
         np.array([255, 255, 255])
@@ -265,12 +341,165 @@ def _letters(view, found, core):
     # how much ink, over the letters' whole area (blurred halo included): blur moves ink but
     # keeps its amount. Measured this way, regular and bold scans of real documents fall
     # on the regular and bold fonts' ink shares.
+    # The paper is its middle gray between the letters: grain and noise lighten and darken
+    # it alike and cancel out (the paper's top gray, or leaving out what's lighter, would
+    # count its grain as ink and make regular letters look bold).
     lin = (g / 255.0) ** GAMMA
-    lp, lf = (paper / 255.0) ** GAMMA, (float(np.percentile(g, 2)) / 255.0) ** GAMMA
+    blank = g[~(g < paper - MARK_STEP)]
+    lp = (float(np.median(blank)) / 255.0) ** GAMMA if blank.size else (paper / 255.0) ** GAMMA
+    lf = (float(np.percentile(g, 2)) / 255.0) ** GAMMA
     found.update(core=core, fit=(x0 + k0, y0 + r0, x0 + k1, y0 + r1),
                  color=tuple(float(c) / 255 for c in text_rgb), mask=mask[r0:r1, k0:k1],
-                 mass=float(np.clip((lp - lin) / max(1e-6, lp - lf), 0, 1).mean()))
+                 mass=float(np.clip((lp - lin) / max(1e-6, lp - lf), None, 1).mean()))
     return True
+
+
+def _stroke(mask, hollow=False):
+    """How thick the letters' strokes are (pixels): the middle length of the runs of ink
+    across each row, most of which cross a stem (bars and curves along the row give a few
+    long ones, which the middle leaves out). Letters a poor copier printed hollow (their
+    outline, hatched inside) are measured whole: their runs would be the outline's. hollow
+    True: measured whole in any case (a word of a line printed hollow: a short word may not
+    show it)."""
+    if not mask.size:
+        return 0.0
+    raw = _runs(mask)
+    if not raw:
+        return 0.0
+    whole = _runs(_closed(mask))
+    return whole if hollow or whole >= HOLLOW_GAIN * raw else raw
+
+
+def _hollow(mask):
+    """True when the letters in mask are printed hollow (see _stroke)."""
+    raw = _runs(mask) if mask.size else 0.0
+    return bool(raw) and _runs(_closed(mask)) >= HOLLOW_GAIN * raw
+
+
+def _closed(mask):
+    """mask with its gaps of up to 2 pixels filled (dilated, then eroded, by 3 x 3): the
+    hatching inside a hollow letter becomes its ink; a solid stroke stays as thick."""
+    m = mask.astype(bool)
+    grow = m.copy()
+    grow[1:] |= m[:-1]
+    grow[:-1] |= m[1:]
+    wide = grow.copy()
+    wide[:, 1:] |= grow[:, :-1]
+    wide[:, :-1] |= grow[:, 1:]
+    shrink = wide.copy()
+    shrink[1:] &= wide[:-1]
+    shrink[:-1] &= wide[1:]
+    out = shrink.copy()
+    out[:, 1:] &= shrink[:, :-1]
+    out[:, :-1] &= shrink[:, 1:]
+    return out
+
+
+def _runs(mask):
+    """The middle length of the runs of ink across mask's rows (pixels; 0 when none)."""
+    m = np.pad(mask.astype(np.int8), ((0, 0), (1, 1)))
+    d = np.diff(m, axis=1)
+    starts, ends = np.nonzero(d == 1), np.nonzero(d == -1)
+    runs = ends[1] - starts[1]                   # (row-major: they pair up in order)
+    return float(np.median(runs)) if runs.size else 0.0
+
+
+def _lean(mask):
+    """How far the letters lean (degrees, to the right) and how much better leaning them back
+    by that lines their stems up (the ink in fewer, fuller columns) than as they stand."""
+    ys, xs = np.nonzero(mask)
+    if len(xs) < 20:
+        return 0, 1.0
+    up = (mask.shape[0] - 1 - ys).astype(float)        # height above the bottom row
+    sharp = {}
+    for deg in range(0, 22, 2):
+        x = np.round(xs - up * np.tan(np.radians(deg))).astype(int)
+        sharp[deg] = float((np.bincount(x - x.min()).astype(float) ** 2).sum())
+    best = max(sharp, key=sharp.get)
+    return best, sharp[best] / max(1.0, sharp[0])
+
+
+def _leans(mask, gain=LEAN_GAIN):
+    """True when the letters lean as italics do (see _lean)."""
+    deg, better = _lean(mask)
+    return LEAN_DEG <= deg <= LEAN_MOST and better >= gain
+
+
+def _bold_strokes(stroke, size, hollow=False):
+    """True when strokes stroke points thick make letters of that size bold, False when
+    regular; None when they are too thin for that to tell (see THIN_STROKE), or when letters
+    printed hollow (only bold ones are: a regular letter's strokes are too thin to outline)
+    don't measure bold even whole (the hatching too sparse to fill)."""
+    if size <= 0 or stroke / size < THIN_STROKE:
+        return None
+    if hollow and stroke / size < BOLD_STROKE:
+        return None
+    return stroke / size >= BOLD_STROKE
+
+
+def _word_parts(mask, n, size):
+    """The line's letters (size points tall) parted into n words at their n - 1 widest gaps: [(x0, x1)] columns,
+    or None when those gaps aren't clearly wider than any gap left (between letters) or too
+    narrow to be a space at all (a misread space, words run together)."""
+    cols = np.r_[False, mask.any(axis=0), False].astype(np.int8)
+    d = np.diff(cols)
+    starts, ends = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]     # inked column runs
+    gaps = starts[1:] - ends[:-1]
+    k = n - 1
+    if k < 1 or len(gaps) < k:
+        return None
+    order = np.argsort(-gaps, kind="stable")
+    cut = np.sort(order[:k])
+    if gaps[order[k - 1]] < 0.12 * size * ZOOM or \
+            (len(gaps) > k and gaps[order[k - 1]] < 1.4 * gaps[order[k]]):
+        return None
+    edges = [int(ends[i]) for i in cut] + [mask.shape[1]]
+    lefts = [0] + [int(starts[i + 1]) for i in cut]
+    return list(zip(lefts, edges))
+
+
+def _per_word(result, mask, words, size):
+    """Put each word's weight and slant in result ("words", "word_leans"; see _word_weights
+    and _word_leans) when the line parts into its words."""
+    parts = _word_parts(mask, len(words), size) if size > 0 else None
+    result["words"] = _word_weights(mask, parts, size)
+    result["word_leans"] = _word_leans(mask, parts, words)
+
+
+def _word_weights(mask, parts, size):
+    """Bold or not for each of the line's words (parts: _word_parts), by its own letters'
+    strokes: a line can start with a bold label ("Inspection Number:") and go on in regular.
+    None for a word whose strokes don't tell clearly (it has its line's weight); None in all
+    when the line's words aren't clearly of two weights."""
+    if size <= 0 or not parts:
+        return None
+    hollow = _hollow(mask)
+    strokes = [_stroke(mask[:, a:b], hollow) / ZOOM for a, b in parts]
+    out = [None if _bold_strokes(t, size, hollow) is None
+           else True if t / size >= BOLD_STROKE * WORD_MARGIN
+           else False if t / size <= BOLD_STROKE / WORD_MARGIN else None for t in strokes]
+    bold = [t for t, w in zip(strokes, out) if w]
+    plain = [t for t, w in zip(strokes, out) if w is False]
+    if bold and plain and np.median(bold) < WORD_STEP * np.median(plain):
+        return None          # (not clearly two weights: a pixel's blur on a few short words)
+    return out
+
+
+def _word_leans(mask, parts, words):
+    """Italic or not for each of the line's words (parts: _word_parts): True when it leans,
+    False when it stands clearly upright, None when it can't tell (fewer than 3 letters,
+    digits and signs: a "7" or a "#" has slanted strokes of its own)."""
+    if not parts:
+        return None
+    out = []
+    for (a, b), word in zip(parts, words):
+        if sum(c.isalpha() for c in word) < 3:
+            out.append(None)
+            continue
+        deg, _better = _lean(mask[:, a:b])
+        out.append(True if _leans(mask[:, a:b], WORD_LEAN_GAIN) else False if deg == 0
+                   else None)
+    return out
 
 
 def _trim_symbols(found, lead, trail, h_px):
@@ -373,6 +602,17 @@ def _grow(m):
     return g
 
 
+def _squeeze(mask):
+    """The letters with every gap between them cut to at most a sliver: OCR often loses or
+    adds the spaces between words ("GENERALNOTES"), so the candidate fonts' drawing of the
+    OCR text and the scanned letters are compared, and fitted by width, without them."""
+    cap = max(1, int(round(0.15 * mask.shape[0])))
+    at = np.arange(mask.shape[1])
+    # how far each column is from the last inked one (0 on ink): a gap keeps its first columns
+    run = at - np.maximum.accumulate(np.where(mask.any(axis=0), at, -1))
+    return mask[:, run <= cap]
+
+
 def _score(scan, drawn, h_ratio):
     """How alike the scanned letters and a candidate's are: (shape 0-1, the candidate's ink
     share). Shape = overlap of the letters (a pixel of slack), and how tall they come out at
@@ -385,6 +625,21 @@ def _score(scan, drawn, h_ratio):
     recall = (scan & _grow(cand)).sum() / a
     shape = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     return float(shape * h_ratio ** 2), float(cand.mean())
+
+
+def _plain_size(text, ink_h, found):
+    """The size of Helvetica whose letters are as tall as the scanned ones (ink_h points
+    tall), for a line no candidate matched: Helvetica drawing the line's own words, so
+    capitals, ascenders and descenders count as they do in the scan. Without usable words,
+    from the height of the line's body (its lowercase letters, or capitals when it has none)."""
+    guess = found["body"] / ZOOM / 0.52
+    drawn = _drawn(BUILTIN[0] + (None,), text) if text.strip() else None
+    if drawn is not None:
+        size = REF_SIZE * ink_h / drawn[1].height
+        # (words misread as marks only, "---" or ",,", are much shorter than the letters)
+        if 0.6 < size / guess < 1.6:
+            return round(size, 1)
+    return round(guess, 1)
 
 
 def analyze(page, line, old_text):
@@ -410,7 +665,8 @@ def analyze(page, line, old_text):
         view = _View(tmp[0], search, turn)
         a, b = view.to_px(box.tl), view.to_px(box.br)
         box_px = pymupdf.Rect(min(a.x, b.x), min(a.y, b.y), max(a.x, b.x), max(a.y, b.y))
-        found = _find_ink(view, box_px, view.to_px(spans[0]["origin"]).y)
+        short = len([c for c in old_text if c.strip()]) < MIN_CHARS
+        found = _find_ink(view, box_px, view.to_px(spans[0]["origin"]).y, short)
     finally:
         tmp.close()
     if found is None:
@@ -423,7 +679,7 @@ def analyze(page, line, old_text):
     first = spans[0]
     result = {"cover": cover, "paper": found["paper"], "color": found["color"], "font": None,
               "label": "Helvetica", "kind": "sans", "bold": False, "italic": False,
-              "unsure": False, "lead": "", "trail": "", "cover_letters": None,
+              "unsure": False, "stretch": 1.0, "lead": "", "trail": "", "cover_letters": None,
               "size": float(max(s["size"] for s in spans)),
               "origin": pymupdf.Point(first["origin"])}
     # the old words as the fonts can draw them (symbols such as a checkbox drawn by the
@@ -455,42 +711,136 @@ def analyze(page, line, old_text):
     if len([c for c in text if c.strip()]) < MIN_CHARS:
         if not all(_invisible(sp) for sp in spans):
             return None                  # too little to tell it's the scan's own words
-        result["size"] = round(found["body"] / ZOOM / 0.52, 1)
+        result["size"] = _plain_size("" if partial else text, ink_h, found)
         return result
     # 1) the typeface by the letters' shape; 2) regular, bold or italic of it by how much ink
     # the letters hold (blur thickens or thins strokes, but keeps the amount of ink)
-    tried = []
+    tried = []                         # (shape, candidate, its box, scale, ink, letter shape)
+    squeezed = _squeeze(found["mask"])
     for cand in candidates():
         drawn = _drawn(cand, text)
         if drawn is None:
             continue
         mask, cbox, font = drawn
-        scale = ink_h / cbox.height if partial else ink_w / cbox.width   # REF_SIZE -> scan
-        h_ratio = 1.0 if partial else \
-            min(cbox.height * scale, ink_h) / max(cbox.height * scale, ink_h)
-        shape, ink = _score(found["mask"], mask, h_ratio)
-        tried.append((shape, cand, cbox, scale, ink))
+        if partial:
+            scale = ink_h / cbox.height                     # REF_SIZE -> scan
+            shape, ink = _score(found["mask"], mask, 1.0)
+            letters = shape
+        else:
+            # fitted by width, the words as the OCR spaced them; or, when it lost or added
+            # spaces between words, the letters without the gaps between them
+            fits = []
+            tight = _squeeze(mask)
+            for scan, drawn_mask, w_scan, w_cand in (
+                    (found["mask"], mask, ink_w, cbox.width),
+                    (squeezed, tight, squeezed.shape[1] / ZOOM, tight.shape[1])):
+                k = w_scan / w_cand
+                h_ratio = min(cbox.height * k, ink_h) / max(cbox.height * k, ink_h)
+                one, ink = _score(scan, drawn_mask, 1.0)
+                fits.append((one * h_ratio ** 2, ink, k, one))
+            (shape, ink, scale, letters), alt = fits
+            if alt[0] > shape + 0.02:
+                shape, ink, scale, letters = alt
+        tried.append((shape, cand, cbox, scale, ink, letters))
     if not tried:
         return result if all(_invisible(sp) for sp in spans) else None
-    family = max(tried, key=lambda t: t[0] * (1.01 if t[1][5] is None else 1.0))[1][1]
+    def narrowing(t):       # how much wider or narrower the scan's letters are than t's
+        return t[3] / (ink_h / t[2].height)
+
+    def fits(t):
+        """How well t draws the scanned letters: their shape, and how tall they come out at
+        the width that fits. A condensed or wide typeface (a date stamp's narrow capitals)
+        is matched by a candidate written narrower or wider, so its proportions count only
+        a little when they are within reach of that."""
+        k = narrowing(t)
+        if partial or not MIN_STRETCH <= k <= MAX_STRETCH:
+            return t[0]
+        return max(t[0], t[5] * min(k, 1 / k) ** 0.25)
+    # how well each typeface fits (its best candidate), and whether the letters hold as
+    # much ink as bold ones: for a line matched to no typeface surely, which the page's
+    # other lines may settle (Export to Word: export._rebuilt_scan)
+    by_family = {}
+    for t in tried:
+        by_family[t[1][1]] = max(by_family.get(t[1][1], 0.0), fits(t))
+    result["fits"] = by_family
+    plain = [t[4] for t in tried if not t[1][3] and not t[1][4] and t[4] > 0]
+    heavy = [t[4] for t in tried if t[1][3] and t[4] > 0]
+    if plain and heavy and found["mass"] > 0:
+        mass = np.log(found["mass"])
+        result["heavy"] = bool(abs(mass - np.log(np.median(heavy))) <
+                               abs(mass - np.log(np.median(plain))))
+    family = max(tried, key=lambda t: fits(t) * (1.01 if t[1][5] is None else 1.0))[1][1]
     same = [t for t in tried if t[1][1] == family]
-    shape0 = max(t[0] for t in same)
+    shape0 = max(fits(t) for t in same)
+    # the weight and slant: by how much ink the letters hold (blur thickens or thins strokes
+    # but keeps the amount of ink) and by their shape, each counting (a clear difference in
+    # shape wins, as between Times and Times Bold; a small one, as a typeface that isn't
+    # among the candidates gives, leaves it to the ink)
+    letters0 = max(t[5] for t in same)
     best = min(same, key=lambda t: abs(np.log(max(1e-6, found["mass"]) / max(1e-6, t[4])))
-               - (0.5 if t[0] >= shape0 - 0.03 else 0.0))
-    best = (best[0], best[1], best[2], best[3], shape0)
-    sc, cand, cbox, scale, shape = best
+               + 2.0 * (letters0 - t[5]))
+    # bold or not by how thick the strokes are, when they can be measured: the ink can't tell
+    # a typeface heavier than its nearest candidate (Liberation Mono beside Courier) from
+    # that candidate's bold
+    stroke = _stroke(found["mask"]) / ZOOM                       # points
+    hollow = _hollow(found["mask"])
+    heavy = _bold_strokes(stroke, REF_SIZE * min(best[3], ink_h / best[2].height), hollow)
+    if heavy and len([c for c in text if c.strip()]) < FEW_LETTERS and \
+            result.get("heavy") is False and not hollow:
+        heavy = False             # (hollow letters hold less ink than they would solid)
+    if heavy is not None:
+        result["heavy"] = heavy
+    if heavy is not None and bool(best[1][3]) != heavy:
+        other = [t for t in same if bool(t[1][3]) == heavy and t[1][4] == best[1][4]]
+        if other:
+            best = min(other, key=lambda t: abs(np.log(max(1e-6, found["mass"]) /
+                                                        max(1e-6, t[4])))
+                       + 2.0 * (letters0 - t[5]))
+    # italic or upright by how the letters lean (a typeface's italic draws other letters too,
+    # but the shapes alone leave it close)
+    leans = not partial and _leans(found["mask"])
+    result["leans"] = leans
+    if not partial and leans != bool(best[1][4]):
+        other = [t for t in same if bool(t[1][4]) == leans and t[1][3] == best[1][3]]
+        if other:
+            best = max(other, key=lambda t: t[5])
+    cand, cbox, scale, shape = best[1], best[2], best[3], shape0
     if shape < SURE:
         if not all(_invisible(sp) for sp in spans):
             # visible text whose words aren't the letters under it (text added over the
             # scan): not a scanned line; leave the picture alone
             return None
-        # the OCR text doesn't fit the letters (misread): Helvetica with the same x-height
-        result.update(size=round(found["body"] / ZOOM / 0.52, 1), unsure=True)
+        # the OCR text doesn't fit the letters (misread, or a typeface unlike all the
+        # candidates): Helvetica with letters as tall as the scanned ones
+        result.update(size=_plain_size("" if partial else text, ink_h, found), unsure=True)
+        by_stroke = _bold_strokes(stroke, result["size"], hollow)
+        if by_stroke and len([c for c in text if c.strip()]) < FEW_LETTERS and \
+                result.get("heavy") is False and not hollow:
+            by_stroke = False
+        if by_stroke is not None:
+            result["heavy"] = by_stroke
+        if not partial:
+            _per_word(result, found["mask"], text.split(), result["size"])
         return result
-    size = REF_SIZE * scale
+    # The size: the one that fits the width (measured along the whole line, the surest) when
+    # the letters then come out as tall as the scanned ones, as they do in the scan's own
+    # font. A typeface that isn't among the candidates has other proportions (a date stamp's
+    # condensed capitals): the size that fits the letters' height, written narrower or wider
+    # so the line is as long as the scanned one.
+    tall = ink_h / cbox.height
+    if found.get("ruled") and tall < scale:
+        tall = scale        # (underlined: its letters' height is cut short, its width isn't)
+    stretch = 1.0
+    if not partial and abs(np.log(scale / tall)) >= 0.05:
+        stretch = float(min(MAX_STRETCH, max(MIN_STRETCH, scale / tall)))
+        size = REF_SIZE * tall
+    else:
+        size = REF_SIZE * scale
     # the baseline start: where the candidate's origin sits relative to its letters, fitted
     # to the scanned letters' box (left edge and top/bottom)
     sy = (y1 - y0) / ZOOM / cbox.height
+    if found.get("ruled") and not partial:
+        sy = tall                       # (underlined: fitted to the letters' top)
     ox = x0 / ZOOM - cbox.x0 * scale
     oy = y0 / ZOOM - cbox.y0 * sy
     origin = view.to_page(ox * ZOOM, oy * ZOOM)
@@ -499,7 +849,10 @@ def analyze(page, line, old_text):
         o = view.to_px(result["origin"])
         origin = view.to_page(o.x, oy * ZOOM)
     result.update(font=cand, label=cand[1], kind=cand[2], bold=cand[3], italic=cand[4],
-                  size=round(size, 1), origin=origin, score=round(shape, 3))
+                  size=round(size, 1), origin=origin, score=round(shape, 3),
+                  stretch=round(stretch, 2))
+    if not partial:
+        _per_word(result, found["mask"], text.split(), REF_SIZE * min(scale, tall))
     return result
 
 

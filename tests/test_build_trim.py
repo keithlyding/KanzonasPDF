@@ -1,8 +1,12 @@
 """packaging/trim_build.py: what the built app never uses (Qt's multimedia backends and
-PySide6's FFmpeg, which QtTextToSpeech's QtMultimedia brings along) leaves the Windows exe
-folder, the Linux app folder and the macOS app, in each one's own layout; OpenCV's FFmpeg and
-the text-to-speech plugins stay; every build job runs it right after PyInstaller; and the
-self-test's "no FFmpeg in the build" finds what's left.
+PySide6's FFmpeg, which QtTextToSpeech's QtMultimedia brings along, and what
+kanzonas/build_contents.py lists: PyMuPDF's layout models and MuPDF's headers, OpenCV's video
+plugin, Qt's software OpenGL, ezdxf's C sources, Qt's translations into other languages) leaves
+the Windows exe folder, the Linux app folder and the macOS app, in each one's own layout;
+OpenCV's FFmpeg on Linux and the Mac, the text-to-speech plugins, the compiled modules and
+Qt's translations into the app's languages stay; every build job runs it right after
+PyInstaller; and the self-test's "no FFmpeg in the build" and "nothing unused in the build"
+find what's left.
 
     python -m unittest tests.test_build_trim
 """
@@ -33,7 +37,20 @@ LAYOUTS = {
         "_internal/PySide6/plugins/multimedia/windowsmediaplugin.dll",
         "_internal/PySide6/plugins/texttospeech/qtexttospeech_sapi.dll",
         "_internal/PySide6/plugins/texttospeech/qtexttospeech_winrt.dll",
-        "_internal/cv2/opencv_videoio_ffmpeg4110_64.dll",
+        "_internal/cv2/opencv_videoio_ffmpeg4110_64.dll", "_internal/cv2/cv2.pyd",
+        "_internal/PySide6/opengl32sw.dll", "_internal/PySide6/Qt6Gui.dll",
+        "_internal/PySide6/translations/qtbase_es.qm",
+        "_internal/PySide6/translations/qtbase_zh_CN.qm",
+        "_internal/PySide6/translations/qtbase_de.qm",
+        "_internal/PySide6/translations/qt_es.qm",
+        "_internal/PySide6/translations/qtmultimedia_it.qm",
+        "_internal/pymupdf/mupdfcpp64.dll", "_internal/pymupdf/_mupdf.pyd",
+        "_internal/pymupdf/layout/resources/onnx/layout_imf1.onnx",
+        "_internal/pymupdf/mupdf-devel/include/mupdf/classes.h",
+        "_internal/pymupdf/mupdf-devel/lib/mupdfcpp64.lib",
+        "_internal/ezdxf/acc/vector.c", "_internal/ezdxf/acc/vector.pyx",
+        "_internal/ezdxf/acc/constants.h", "_internal/ezdxf/acc/vector.cp312-win_amd64.pyd",
+        "_internal/ezdxf/fonts/font_manager_cache.json",
     ],
     "linux": [
         "KanzonasPDF",
@@ -44,6 +61,12 @@ LAYOUTS = {
         "_internal/libavcodec.so.63 -> PySide6/Qt/lib/libavcodec.so.63",
         "_internal/libQt6Multimedia.so.6 -> PySide6/Qt/lib/libQt6Multimedia.so.6",
         "_internal/opencv_python_headless.libs/libavcodec-c4204469.so.62.28.101",
+        "_internal/PySide6/Qt/translations/qtbase_it.qm",
+        "_internal/PySide6/Qt/translations/qtbase_fr.qm",
+        "_internal/pymupdf/libmupdf.so.28.6",
+        "_internal/pymupdf/layout/resources/onnx/feature_imf1.onnx",
+        "_internal/pymupdf/mupdf-devel/include/mupdf/fitz.h",
+        "_internal/ezdxf/acc/bspline.c", "_internal/ezdxf/acc/bspline.cpython-312-x86_64-linux-gnu.so",
     ],
     "macos": [
         "Contents/MacOS/KanzonasPDF",
@@ -56,19 +79,38 @@ LAYOUTS = {
         "Contents/Resources/PySide6/Qt/plugins/multimedia -> "
         "../../../../Frameworks/PySide6/Qt/plugins/multimedia",
         "Contents/Frameworks/cv2/.dylibs/libavcodec.61.19.100.dylib",
+        "Contents/Resources/pymupdf/layout/resources/onnx/layout_imf1.onnx",
+        "Contents/Frameworks/pymupdf/layout -> ../../Resources/pymupdf/layout",
+        "Contents/Frameworks/pymupdf/_mupdf.so",
+        "Contents/Resources/PySide6/Qt/translations/qtbase_zh_CN.qm",
+        "Contents/Resources/PySide6/Qt/translations/qtbase_ja.qm",
+        "Contents/Frameworks/PySide6/Qt/translations -> ../../../Resources/PySide6/Qt/translations",
     ],
 }
 GONE = {
     "windows": ["_internal/PySide6/avcodec-61.dll", "_internal/PySide6/avformat-61.dll",
                 "_internal/PySide6/avutil-59.dll", "_internal/PySide6/swresample-5.dll",
-                "_internal/PySide6/swscale-8.dll", "_internal/PySide6/plugins/multimedia"],
+                "_internal/PySide6/swscale-8.dll", "_internal/PySide6/plugins/multimedia",
+                "_internal/cv2/opencv_videoio_ffmpeg4110_64.dll",
+                "_internal/PySide6/opengl32sw.dll",
+                "_internal/PySide6/translations/qtbase_de.qm",
+                "_internal/PySide6/translations/qt_es.qm",
+                "_internal/PySide6/translations/qtmultimedia_it.qm",
+                "_internal/pymupdf/layout", "_internal/pymupdf/mupdf-devel",
+                "_internal/ezdxf/acc/vector.c", "_internal/ezdxf/acc/vector.pyx",
+                "_internal/ezdxf/acc/constants.h"],
     "linux": ["_internal/PySide6/Qt/lib/libavcodec.so.63",
               "_internal/PySide6/Qt/lib/libswscale.so.10",
-              "_internal/PySide6/Qt/plugins/multimedia", "_internal/libavcodec.so.63"],
+              "_internal/PySide6/Qt/plugins/multimedia", "_internal/libavcodec.so.63",
+              "_internal/PySide6/Qt/translations/qtbase_fr.qm",
+              "_internal/pymupdf/layout", "_internal/pymupdf/mupdf-devel",
+              "_internal/ezdxf/acc/bspline.c"],
     "macos": ["Contents/Frameworks/PySide6/Qt/lib/libavcodec.62.dylib",
               "Contents/Frameworks/PySide6/Qt/plugins/multimedia",
               "Contents/Frameworks/libavcodec.62.dylib",
-              "Contents/Resources/PySide6/Qt/plugins/multimedia"],
+              "Contents/Resources/PySide6/Qt/plugins/multimedia",
+              "Contents/Resources/pymupdf/layout", "Contents/Frameworks/pymupdf/layout",
+              "Contents/Resources/PySide6/Qt/translations/qtbase_ja.qm"],
 }
 
 
@@ -144,6 +186,27 @@ class Trim(unittest.TestCase):
                 trim_build.trim(top, log=lambda *_: None)
                 self.assertEqual(read_aloud.build_media_check(), "")
         self.assertEqual(read_aloud.build_media_check(), "(not a build)")
+
+    def test_the_self_test_finds_unused_files(self):
+        from kanzonas import build_contents
+        for kind in ("windows", "linux", "macos"):
+            top = tempfile.mkdtemp(prefix="kz-trim-")
+            make(top, LAYOUTS[kind])
+            internal = os.path.join(top, "Contents/Frameworks" if kind == "macos" else
+                                    "_internal")
+            platform = {"windows": "win32", "linux": "linux", "macos": "darwin"}[kind]
+            with mock.patch.object(sys, "frozen", True, create=True), \
+                    mock.patch.object(sys, "_MEIPASS", internal, create=True), \
+                    mock.patch.object(sys, "platform", platform):
+                with self.assertRaises(AssertionError):
+                    build_contents.selftest_check()
+                trim_build.trim(top, log=lambda *_: None)
+                self.assertEqual(build_contents.selftest_check(), "", kind)
+        self.assertEqual(build_contents.selftest_check(), "(not a build)")
+
+    def test_languages_are_the_apps(self):
+        from kanzonas import i18n
+        self.assertEqual(set(trim_build.languages()), set(i18n.LANGUAGES))
 
 
 class Workflow(unittest.TestCase):

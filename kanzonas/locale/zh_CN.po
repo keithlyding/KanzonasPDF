@@ -4007,6 +4007,10 @@ msgstr "{wanted} 未安装该样式，或缺少其中某些字符。已匹配扫
 msgid "Matched the scan: {font}, {size} pt, in the scan's color."
 msgstr "已匹配扫描件：{font}，{size} pt，使用扫描件的颜色。"
 
+#: document_view.py
+msgid "Matched the scan: {font}, {size} pt, {width}% wide (the scan's letters are narrower or wider), in the scan's color."
+msgstr "已匹配扫描件：{font}，{size} pt，宽度 {width}%（扫描件的字母更窄或更宽），使用扫描件的颜色。"
+
 #: document_view.py:8617
 msgid "{font} isn't installed in that style or lacks some of these characters; kept the line's own font."
 msgstr "{font} 未安装该样式，或缺少其中某些字符；已保留该行原有字体。"
@@ -4569,7 +4573,7 @@ msgid "Nothing (the pointer still shows it)"
 msgstr "无（指针移到其上时仍会显示）"
 
 #: link_dialog.py:53
-msgid "Web address or e-mail"
+msgid "Web address or email"
 msgstr "网址或电子邮件"
 
 #: link_dialog.py:56
@@ -6374,10 +6378,6 @@ msgstr "检查更新(&C)..."
 #: main_window.py:1576
 msgid "Check for updates &automatically"
 msgstr "自动检查更新(&A)"
-
-#: main_window.py:1577
-msgid "Once a day at start-up; only tells you, never installs"
-msgstr "每天启动时检查一次；只通知，不会自动安装"
 
 #: main_window.py:1624
 msgid "Convert to drawing"
@@ -9074,8 +9074,16 @@ msgid "Only by {name}"
 msgstr "仅 {name} 的"
 
 #: main_window.py:4587
-msgid "Each page is a picture on its slide; its text is in the speaker notes."
-msgstr "每页作为图片放在各自的幻灯片上；其文本位于演讲者备注中。"
+msgid "Each page is a slide: its text in text boxes you can edit, over a picture of the rest of the page. Its text is also in the speaker notes."
+msgstr "每页成为一张幻灯片：其文本放在可编辑的文本框中，覆盖在页面其余部分的图片上。其文本也在演讲者备注中。"
+
+#: main_window.py
+msgid "Scanned pages ({pages}) were written from their recognized text, in the fonts matched to the scan. Check the text against the scan: recognition can misread letters."
+msgstr "扫描页面（{pages}）已根据其识别出的文本写入，使用与扫描件匹配的字体。请对照扫描件检查文本：识别可能会读错字母。"
+
+#: main_window.py
+msgid "Scanned pages without recognized text ({pages}) are pictures in the document. Run Tools > Recognize text (OCR)... on them first to get their text."
+msgstr "没有识别文本的扫描页面（{pages}）在文档中是图片。请先对其运行“工具 > 识别文本 (OCR)...”以获取文本。"
 
 #: main_window.py:5125
 msgid "Also found in {places}. Those can't be covered with a box. When you apply the redactions, fields, links, stamps and attachments containing it are deleted; in notes, bookmarks and properties it's replaced by [redacted]."
@@ -13252,10 +13260,6 @@ msgstr "无法写入 {name} 所在位置（{error}）。"
 msgid "The download isn't a KanzonasPDF AppImage."
 msgstr "下载的文件不是 KanzonasPDF AppImage。"
 
-#: updates.py:598
-msgid "GitHub sent an unexpected answer. Try again later."
-msgstr "GitHub 返回了意外的应答。请稍后重试。"
-
 #: updates.py:608
 msgid "You have the latest version ({version})."
 msgstr "已是最新版本（{version}）。"
@@ -13271,10 +13275,6 @@ msgstr "下载的文件已损坏（{name}）。请重试。"
 #: updates.py:486
 msgid "The download contains an unsafe file name: {name}"
 msgstr "下载的内容包含不安全的文件名：{name}"
-
-#: updates.py:589
-msgid "Couldn't reach GitHub to check for updates ({error})."
-msgstr "无法连接 GitHub 检查更新（{error}）。"
 
 #: updates.py:720
 msgid "The download failed ({error})."
@@ -13475,7 +13475,7 @@ msgstr "让所有锁定的标注可以再次移动和更改"
 msgid "Add a header and footer, page numbers or Bates numbers to the pages"
 msgstr "为页面添加页眉和页脚、页码或 Bates 编号"
 
-msgid "Find words or patterns (phone numbers, e-mail addresses...) and mark them for redaction"
+msgid "Find words or patterns (phone numbers, email addresses...) and mark them for redaction"
 msgstr "查找词语或模式（电话号码、电子邮件地址……）并标记为待涂黑"
 
 msgid "Black out for good what every redaction mark covers"
@@ -13666,6 +13666,33 @@ msgstr "所有命令"
 
 msgid "{n} found"
 msgstr "找到 {n} 处"
+
+msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
+msgstr "扫描件上识别出的文本在此保持原样：请用“编辑文本”修改其文字（双击这些文字）。"
+
+msgid "At the first start of the day and at 8 AM; only tells you, never installs"
+msgstr "每天首次启动时和早上 8 点检查；只通知，不会自动安装"
+
+msgid "Couldn't check for updates: {why}."
+msgstr "无法检查更新：{why}。"
+
+msgid "no connection to GitHub"
+msgstr "无法连接到 GitHub"
+
+msgid "GitHub didn't answer"
+msgstr "GitHub 没有响应"
+
+msgid "GitHub sent something unexpected"
+msgstr "GitHub 返回了意外的内容"
+
+msgid "GitHub's limit for checks from this network was reached (it resets within an hour)"
+msgstr "已达到 GitHub 对此网络的检查次数上限（一小时内重置）"
+
+msgid "Try again"
+msgstr "重试"
+
+msgid "Ask GitHub again now"
+msgstr "立即再次询问 GitHub"
 
 msgid "Fit content"
 msgstr "适合内容"

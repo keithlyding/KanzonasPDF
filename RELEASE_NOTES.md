@@ -9,6 +9,366 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.8
+
+**New**
+- Fit content (Ctrl+3, in the View menu and the zoom box's list) zooms to what is drawn on the page and leaves out its empty margins, so a small drawing on a big sheet fills the window. It keeps fitting when the window changes size, as Fit width and Fit page do.
+
+## 1.20.8 (es)
+
+**Novedades**
+- Ajustar al contenido (Ctrl+3, en el menú Ver y en la lista del cuadro de zoom) ajusta el zoom a lo que está dibujado en la página y deja fuera sus márgenes vacíos, de modo que un dibujo pequeño en un plano grande llena la ventana. Sigue ajustando cuando la ventana cambia de tamaño, como Ajustar al ancho y Ajustar página.
+
+## 1.20.8 (it)
+
+**Novità**
+- Adatta al contenuto (Ctrl+3, nel menu Visualizza e nell'elenco della casella dello zoom) adatta lo zoom a ciò che è disegnato nella pagina e lascia fuori i margini vuoti, così un piccolo disegno su una tavola grande riempie la finestra. Continua ad adattare la vista quando la finestra cambia dimensione, come Adatta alla larghezza e Adatta alla pagina.
+
+## 1.20.8 (zh_CN)
+
+**新功能**
+- “适合内容”（Ctrl+3，位于“视图”菜单和缩放框的列表中）会缩放到页面上实际绘制的内容，并去掉空白页边距，因此大图纸上的小图形会占满窗口。窗口大小改变时它会继续适合，就像“适合宽度”和“适合页面”一样。
+
+## 1.20.7
+
+**Fixed**
+- In the user manual, A+ and A− (Ctrl+Plus, Ctrl+Minus) now make the text itself larger or smaller; before, they only changed the margins. The text starts a little larger, and the size you pick is kept for the next time you open the manual.
+
+## 1.20.7 (es)
+
+**Correcciones**
+- En el manual del usuario, A+ y A− (Ctrl+Plus, Ctrl+Minus) ahora agrandan o reducen el propio texto; antes solo cambiaban los márgenes. El texto empieza un poco más grande, y el tamaño que elija se mantiene la próxima vez que abra el manual.
+
+## 1.20.7 (it)
+
+**Correzioni**
+- Nel manuale utente, A+ e A− (Ctrl+Più, Ctrl+Meno) ora ingrandiscono o rimpiccioliscono il testo stesso; prima cambiavano solo i margini. Il testo parte un po' più grande, e la dimensione che scegli viene mantenuta la prossima volta che apri il manuale.
+
+## 1.20.7 (zh_CN)
+
+**修复**
+- 在用户手册中，A+ 和 A−（Ctrl+Plus、Ctrl+Minus）现在会放大或缩小文字本身；以前它们只改变页边距。文字默认会稍大一些，并且你选择的大小会在下次打开手册时保留。
+
+## 1.20.6
+
+**Fixed**
+- KanzonasPDF takes up much less space: about 120 MB less once installed on Windows (from about 510 MB to about 390 MB) and about 70 MB less on Linux and the Mac, and the downloads are smaller too. The files left out came with the libraries the app is built from and were never used: AI page-layout models, files for programmers, a video plugin and Qt's translations into languages the app doesn't offer.
+
+**New**
+- In the user manual's search box, words typed in quotes are found as whole words only: "arc" finds Arc but not search or arcs.
+
+## 1.20.6 (es)
+
+**Correcciones**
+- KanzonasPDF ocupa mucho menos espacio: unos 120 MB menos una vez instalado en Windows (de unos 510 MB a unos 390 MB) y unos 70 MB menos en Linux y Mac, y las descargas también son más pequeñas. Los archivos que se quitaron venían con las bibliotecas con las que se construye la aplicación y nunca se usaban: modelos de IA de análisis de páginas, archivos para programadores, un complemento de vídeo y las traducciones de Qt a idiomas que la aplicación no ofrece.
+
+**Novedades**
+- En el cuadro de búsqueda del manual del usuario, las palabras escritas entre comillas se buscan solo como palabras completas: «arco» encuentra Arco pero no arcos ni marco.
+
+## 1.20.6 (it)
+
+**Correzioni**
+- KanzonasPDF occupa molto meno spazio: circa 120 MB in meno una volta installato su Windows (da circa 510 MB a circa 390 MB) e circa 70 MB in meno su Linux e Mac, e anche i download sono più piccoli. I file tolti arrivavano con le librerie con cui è costruita l'app e non venivano mai usati: modelli di IA per l'analisi delle pagine, file per programmatori, un plugin video e le traduzioni di Qt in lingue che l'app non offre.
+
+**Novità**
+- Nella casella di ricerca del manuale utente, le parole scritte tra virgolette vengono cercate solo come parole intere: «arco» trova Arco ma non arcobaleno né marco.
+
+## 1.20.6 (zh_CN)
+
+**修复**
+- KanzonasPDF 占用的空间小了很多：在 Windows 上安装后少了约 120 MB（从约 510 MB 降到约 390 MB），在 Linux 和 Mac 上少了约 70 MB，下载文件也更小了。删除的文件是随构建本应用所用的库一起附带的，从未被使用：用于页面版面分析的 AI 模型、供程序员使用的文件、一个视频插件，以及本应用未提供的语言的 Qt 翻译。
+
+**新功能**
+- 在用户手册的搜索框中，用引号括起来的单词只按完整单词查找："arc" 会找到 Arc，但不会找到 search 或 arcs。
+
+## 1.20.5
+
+**New**
+- Presentation mode can zoom: Ctrl+mouse wheel zooms where the pointer is, Ctrl+Plus and Ctrl+Minus zoom in and out, and Ctrl+0 fits the page again. Zoomed in, drag to move around the page.
+
+**Fixed**
+- Links now work in presentation mode: clicking one follows it instead of turning the page. Alt+Left goes back to the page you came from, and Alt+Right forward again.
+- Persian, Arabic and Hebrew now start on the right in the windows where you type sticky notes, text boxes, callouts and comments.
+- When editing right-to-left text with Edit text, the box now grows to the left as you type, keeping the line's right end in place.
+
+## 1.20.5 (es)
+
+**Novedades**
+- El modo presentación ahora tiene zoom: Ctrl+rueda del mouse acerca donde está el puntero, Ctrl+Plus y Ctrl+Minus acercan y alejan, y Ctrl+0 vuelve a ajustar la página. Con zoom, arrastre para moverse por la página.
+
+**Correcciones**
+- Los vínculos ahora funcionan en el modo presentación: al hacer clic en uno se sigue el vínculo en lugar de pasar de página. Alt+Izquierda vuelve a la página de la que vino y Alt+Derecha avanza otra vez.
+- El persa, el árabe y el hebreo ahora empiezan a la derecha en las ventanas donde se escriben notas adhesivas, cuadros de texto, llamadas y comentarios.
+- Al editar texto de derecha a izquierda con Editar texto, el cuadro ahora crece hacia la izquierda mientras escribe y mantiene en su lugar el extremo derecho de la línea.
+
+## 1.20.5 (it)
+
+**Novità**
+- La modalità presentazione ora ha lo zoom: Ctrl+rotellina del mouse ingrandisce dove si trova il puntatore, Ctrl+Più e Ctrl+Meno ingrandiscono e riducono, e Ctrl+0 adatta di nuovo la pagina. Con lo zoom, trascina per spostarti sulla pagina.
+
+**Correzioni**
+- I collegamenti ora funzionano nella modalità presentazione: un clic su uno lo segue invece di girare pagina. Alt+Sinistra torna alla pagina da cui sei arrivato e Alt+Destra va di nuovo avanti.
+- Persiano, arabo ed ebraico ora iniziano a destra nelle finestre in cui scrivi note adesive, caselle di testo, richiami e commenti.
+- Quando modifichi testo da destra a sinistra con Modifica testo, il riquadro ora cresce verso sinistra mentre scrivi, tenendo ferma l'estremità destra della riga.
+
+## 1.20.5 (zh_CN)
+
+**新功能**
+- 演示模式现在可以缩放：Ctrl+鼠标滚轮在指针所在处缩放，Ctrl+加号和 Ctrl+减号放大和缩小，Ctrl+0 重新使页面适合屏幕。放大后，拖动可在页面上移动。
+
+**修复**
+- 链接现在可以在演示模式中使用：单击链接会跟随链接，而不是翻页。Alt+左箭头返回到来源页面，Alt+右箭头再次前进。
+- 在输入便签、文本框、引线标注和注释的窗口中，波斯语、阿拉伯语和希伯来语现在从右侧开始。
+- 使用“编辑文本”编辑从右到左的文本时，输入时文本框现在向左扩展，行的右端保持不动。
+
+## 1.20.4
+
+**Fixed**
+- Search & redact, and redacting selected text, could also remove letters from the lines just above and below the words when the lines are set close together. The marks now stop where the next lines' letters begin, so only the words are removed.
+
+## 1.20.4 (es)
+
+**Correcciones**
+- Buscar y censurar, y censurar el texto seleccionado, podían quitar también letras de las líneas justo encima y debajo de las palabras cuando las líneas están muy juntas. Ahora las marcas terminan donde empiezan las letras de las líneas vecinas, de modo que solo se quitan las palabras.
+
+## 1.20.4 (it)
+
+**Correzioni**
+- Cerca e oscura, e l'oscuramento del testo selezionato, potevano togliere anche lettere dalle righe subito sopra e sotto le parole quando le righe sono molto vicine. Ora i contrassegni si fermano dove iniziano le lettere delle righe vicine, così vengono tolte solo le parole.
+
+## 1.20.4 (zh_CN)
+
+**修复**
+- 当行距很小时，“搜索并涂黑”以及涂黑所选文本可能会同时删除这些单词正上方和正下方行中的字母。现在标记会在相邻行的字母开始处停止，因此只会删除这些单词。
+
+## 1.20.3
+
+**Fixed**
+- Find could highlight the wrong words on pages where a word is split by a hyphen at the end of a line: after that line, matches were shown on other words. Search & redact had the same problem and could mark other words than the ones found. Both now mark the words found, and a split word is still found as one match.
+
+## 1.20.3 (es)
+
+**Correcciones**
+- Buscar podía resaltar palabras equivocadas en páginas donde una palabra está dividida por un guion al final de una línea: después de esa línea, las coincidencias se mostraban sobre otras palabras. Buscar y censurar tenía el mismo problema y podía marcar otras palabras que las encontradas. Ahora ambos marcan las palabras encontradas, y una palabra dividida se sigue encontrando como una sola coincidencia.
+
+## 1.20.3 (it)
+
+**Correzioni**
+- Trova poteva evidenziare le parole sbagliate nelle pagine in cui una parola è divisa da un trattino alla fine di una riga: dopo quella riga, le corrispondenze apparivano su altre parole. Cerca e oscura aveva lo stesso problema e poteva contrassegnare parole diverse da quelle trovate. Ora entrambi contrassegnano le parole trovate, e una parola divisa viene ancora trovata come una sola corrispondenza.
+
+## 1.20.3 (zh_CN)
+
+**修复**
+- 在某个单词于行尾被连字符断开的页面上，“查找”可能会高亮错误的单词：在该行之后，匹配项会显示在其他单词上。“搜索并涂黑”也有同样的问题，可能会标记与找到的单词不同的单词。现在两者都会标记找到的单词，被断开的单词仍作为一个匹配项找到。
+
+## 1.20.2
+
+**Fixed**
+- Undo could leave a markup legend empty (showing only "KZLegend") after Apply redactions, Save and a later change to the legend, such as Replace pages on its sheet.
+
+## 1.20.2 (es)
+
+**Correcciones**
+- Deshacer podía dejar vacía una leyenda de marcas (mostrando solo "KZLegend") después de Aplicar censuras, Guardar y un cambio posterior en la leyenda, como Reemplazar páginas en su hoja.
+
+## 1.20.2 (it)
+
+**Correzioni**
+- Annulla poteva lasciare vuota una legenda dei markup (con solo "KZLegend") dopo Applica oscuramenti, Salva e una modifica successiva alla legenda, come Sostituisci pagine sul suo foglio.
+
+## 1.20.2 (zh_CN)
+
+**修复**
+- 在“应用涂黑”、保存，然后对图例做了后续更改（例如在其所在图纸上“替换页面”）之后，撤销可能会使标记图例变为空白（只显示“KZLegend”）。
+
+## 1.20.1
+
+**New**
+- Export to PowerPoint: each page's text is now in text boxes you can edit, one per line, in its font, size and color, over a picture of the rest of the page. Scanned pages with recognized text come out as text too. The text is still in the speaker notes.
+
+## 1.20.1 (es)
+
+**Novedades**
+- Exportar a PowerPoint: el texto de cada página ahora está en cuadros de texto que puede editar, uno por línea, con su fuente, tamaño y color, sobre una imagen del resto de la página. Las páginas escaneadas con texto reconocido también salen como texto. El texto sigue estando en las notas del orador.
+
+## 1.20.1 (it)
+
+**Novità**
+- Esporta in PowerPoint: il testo di ogni pagina ora è in caselle di testo che puoi modificare, una per riga, con il suo carattere, la sua dimensione e il suo colore, sopra un'immagine del resto della pagina. Anche le pagine scansionate con testo riconosciuto escono come testo. Il testo è ancora nelle note del relatore.
+
+## 1.20.1 (zh_CN)
+
+**新功能**
+- 导出到 PowerPoint：每页的文字现在放在可编辑的文本框中，每行一个，保留其字体、字号和颜色，叠放在页面其余部分的图片上。已识别文字的扫描页也会以文字导出。文字仍保留在演讲者备注中。
+
+## 1.20
+
+**New**
+- Export to Word of scanned pages holds up on real forms and letters: bold and italic words stay bold and italic, word by word, and underlined headings stay underlined. A form's lines to write on become underscores where they are (a signature's line over its label, a date's line with its slashes), and its check boxes become box characters, so you can fill in the form in Word.
+- Checking for updates: KanzonasPDF now checks the first time you open it each day, and at 8 AM if it's open then, never at other times. When it can't reach GitHub, a notice at the bottom of the window says why, with Try again.
+
+**Fixed**
+- Export to Word: the lines of a signature row came out as pictures that pushed their labels out of sight, and a table's lines close to its text could be cut short.
+- Export to Word: a round logo on a scanned page came out with white slits across it.
+- Export to Word: bold headings a copier printed as outlines came out regular, and the lines in a box shaded with dots came out too large.
+
+## 1.20 (es)
+
+**Novedades**
+- Exportar a Word de páginas escaneadas funciona bien con formularios y cartas reales: las palabras en negrita y en cursiva siguen en negrita y en cursiva, palabra por palabra, y los títulos subrayados siguen subrayados. Las líneas para escribir de un formulario pasan a ser guiones bajos donde están (la línea de una firma sobre su etiqueta, la línea de una fecha con sus barras), y sus casillas pasan a ser caracteres de casilla, para que pueda rellenar el formulario en Word.
+- Buscar actualizaciones: KanzonasPDF ahora busca la primera vez que lo abre cada día, y a las 8 de la mañana si está abierto entonces, nunca en otros momentos. Cuando no puede comunicarse con GitHub, un aviso en la parte inferior de la ventana dice por qué, con Reintentar.
+
+**Correcciones**
+- Exportar a Word: las líneas de una fila de firmas salían como imágenes que ocultaban sus etiquetas, y las líneas de una tabla cercanas a su texto podían salir cortadas.
+- Exportar a Word: un logotipo redondo de una página escaneada salía con rayas blancas que lo cruzaban.
+- Exportar a Word: los títulos en negrita que una fotocopiadora imprimió como contornos salían sin negrita, y las líneas de un recuadro sombreado con puntos salían demasiado grandes.
+
+## 1.20 (it)
+
+**Novità**
+- Esporta in Word delle pagine scansionate funziona bene con moduli e lettere reali: le parole in grassetto e in corsivo restano in grassetto e in corsivo, parola per parola, e i titoli sottolineati restano sottolineati. Le linee su cui scrivere di un modulo diventano trattini bassi dove si trovano (la linea di una firma sopra la sua etichetta, la linea di una data con le sue barre), e le sue caselle diventano caratteri di casella, così puoi compilare il modulo in Word.
+- Verifica aggiornamenti: KanzonasPDF ora verifica la prima volta che lo apri ogni giorno, e alle 8 del mattino se è aperto in quel momento, mai in altri momenti. Quando non riesce a raggiungere GitHub, un avviso in fondo alla finestra dice perché, con Riprova.
+
+**Correzioni**
+- Esporta in Word: le linee di una riga di firme uscivano come immagini che nascondevano le loro etichette, e le linee di una tabella vicine al suo testo potevano uscire tagliate.
+- Esporta in Word: un logo rotondo su una pagina scansionata usciva attraversato da strisce bianche.
+- Esporta in Word: i titoli in grassetto che una fotocopiatrice ha stampato come contorni uscivano senza grassetto, e le righe di un riquadro ombreggiato a puntini uscivano troppo grandi.
+
+## 1.20 (zh_CN)
+
+**新功能**
+- 扫描页“导出到 Word”现在能很好地处理真实的表单和信件：粗体和斜体逐词保留，带下划线的标题仍带下划线。表单上供填写的线会在原位置变成下划线（签名栏标签上方的线、带斜杠的日期栏），复选框变成方框字符，方便在 Word 中填写表单。
+- 检查更新：KanzonasPDF 现在只在每天第一次打开时检查，以及在早上 8 点仍打开时检查，其他时间从不检查。无法连接 GitHub 时，窗口底部的通知会说明原因，并提供“重试”。
+
+**修复**
+- 导出到 Word：签名栏的线以前会变成图片，把下面的标签挤出视野；表格中靠近文字的线可能被截短。
+- 导出到 Word：扫描页上的圆形标志以前会被白色细缝横穿。
+- 导出到 Word：被复印机印成空心轮廓的粗体标题以前会变成常规字体；点状底纹框中的文字以前会变得过大。
+
+## 1.19.10
+
+**New**
+- Export to Word keeps the text, tables and pictures of scanned pages with recognized text (OCR): each line comes out as text in the font and size matched to the scan, ruled tables as Word tables, and a logo or signature as a picture. Before, each scanned page was one picture. Check the text against the scan, since recognition can misread letters.
+
+**Fixed**
+- Recognize text (OCR) puts back the spaces between words the engine ran together ("GENERALNOTES"), so Find, copying and Export to Word see separate words.
+- Export to Word: pages turned with Rotate pages lost all their text; they now come out as they're shown.
+- Edit text on a scanned page: narrow letters, such as a date stamp's, are written as narrow, at their own height, instead of much larger and longer.
+- Text drawn stretched or narrowed (such as CAD text with a width factor) keeps its width when you move, recolor or restyle it in Edit objects, or change it with Edit text.
+
+## 1.19.10 (es)
+
+**Novedades**
+- Exportar a Word conserva el texto, las tablas y las imágenes de las páginas escaneadas con texto reconocido (OCR): cada línea sale como texto con la fuente y el tamaño que coinciden con el escaneo, las tablas con líneas como tablas de Word, y un logotipo o una firma como imagen. Antes, cada página escaneada era una sola imagen. Compare el texto con el escaneo, ya que el reconocimiento puede leer mal algunas letras.
+
+**Correcciones**
+- Reconocer texto (OCR) recupera los espacios entre las palabras que el motor juntaba ("GENERALNOTES"), de modo que Buscar, copiar y Exportar a Word ven palabras separadas.
+- Exportar a Word: las páginas giradas con Girar páginas perdían todo su texto; ahora salen tal como se ven.
+- Editar texto en una página escaneada: las letras estrechas, como las de un sello de fecha, se escriben igual de estrechas y a su propia altura, en lugar de mucho más grandes y largas.
+- El texto dibujado estirado o estrechado (como el texto CAD con un factor de anchura) conserva su anchura al moverlo, cambiarle el color o el estilo en Editar objetos, o cambiarlo con Editar texto.
+
+## 1.19.10 (it)
+
+**Novità**
+- Esporta in Word mantiene il testo, le tabelle e le immagini delle pagine scansionate con testo riconosciuto (OCR): ogni riga esce come testo nel font e nella dimensione che corrispondono alla scansione, le tabelle a linee come tabelle di Word, e un logo o una firma come immagine. Prima ogni pagina scansionata era un'unica immagine. Confronta il testo con la scansione, perché il riconoscimento può leggere male qualche lettera.
+
+**Correzioni**
+- Riconosci testo (OCR) rimette gli spazi tra le parole che il motore attaccava ("GENERALNOTES"), così Trova, la copia ed Esporta in Word vedono parole separate.
+- Esporta in Word: le pagine girate con Ruota pagine perdevano tutto il testo; ora escono come le vedi.
+- Modifica testo su una pagina scansionata: le lettere strette, come quelle di un timbro con la data, vengono scritte altrettanto strette e alla loro altezza, invece che molto più grandi e lunghe.
+- Il testo disegnato allargato o ristretto (come il testo CAD con un fattore di larghezza) mantiene la sua larghezza quando lo sposti, ne cambi colore o stile in Modifica oggetti, o lo modifichi con Modifica testo.
+
+## 1.19.10 (zh_CN)
+
+**新功能**
+- “导出到 Word”现在会保留带有识别文本（OCR）的扫描页上的文本、表格和图片：每一行都作为文本导出，使用与扫描件匹配的字体和字号；带线框的表格导出为 Word 表格；徽标或签名导出为图片。以前每个扫描页都只是一张图片。识别可能会读错字母，请对照扫描件检查文本。
+
+**修复**
+- “识别文本 (OCR)”会补回识别引擎连在一起的单词之间的空格（如“GENERALNOTES”），因此查找、复制和导出到 Word 都能看到分开的单词。
+- 导出到 Word：用“旋转页面”转过的页面以前会丢失全部文本；现在会按显示的样子导出。
+- 在扫描页上“编辑文本”：窄字母（如日期印章上的字母）现在按原来的宽窄和高度写入，而不是变得大得多、长得多。
+- 拉宽或压窄绘制的文本（例如带宽度因子的 CAD 文本）在“编辑对象”中移动、改色或改样式，或用“编辑文本”修改时，会保持原有宽度。
+
+## 1.19.9
+
+**Fixed**
+- Edit objects and CAD mode now find the words on scanned pages with recognized text (OCR): the pointer outlines them, and a click, box or lasso selects them. Moved or deleted, the words in the scan move or go too.
+- Edit text on a scanned page: new text now comes out at the size of the scanned letters, also when the recognized text lost the spaces between words (all-capital headings came out about half as large again) and on grainy paper, where regular letters could be written bold.
+- Edit text on a scanned page: a click on recognized words selects them, as on any page, instead of starting new text there.
+
+## 1.19.9 (es)
+
+**Correcciones**
+- Editar objetos y el modo CAD ahora encuentran las palabras de las páginas escaneadas con texto reconocido (OCR): el puntero las contornea, y un clic, un recuadro o un lazo las selecciona. Al moverlas o eliminarlas, las palabras del escaneo también se mueven o desaparecen.
+- Editar texto en una página escaneada: el texto nuevo sale ahora del tamaño de las letras escaneadas, también cuando el texto reconocido perdió los espacios entre palabras (los títulos en mayúsculas salían casi la mitad más grandes) y en papel con grano, donde las letras normales podían escribirse en negrita.
+- Editar texto en una página escaneada: un clic en las palabras reconocidas las selecciona, como en cualquier página, en lugar de empezar un texto nuevo ahí.
+
+## 1.19.9 (it)
+
+**Correzioni**
+- Modifica oggetti e la modalità CAD ora trovano le parole delle pagine scansionate con testo riconosciuto (OCR): il puntatore le contorna, e un clic, un riquadro o un lazo le seleziona. Spostate o eliminate, anche le parole nella scansione si spostano o spariscono.
+- Modifica testo su una pagina scansionata: il nuovo testo ora esce della dimensione delle lettere scansionate, anche quando il testo riconosciuto ha perso gli spazi tra le parole (i titoli in maiuscolo uscivano quasi la metà più grandi) e su carta granulosa, dove le lettere normali potevano essere scritte in grassetto.
+- Modifica testo su una pagina scansionata: un clic sulle parole riconosciute le seleziona, come su qualsiasi pagina, invece di iniziare lì un nuovo testo.
+
+## 1.19.9 (zh_CN)
+
+**修复**
+- “编辑对象”和 CAD 模式现在可以找到带有识别文本（OCR）的扫描页上的文字：指针悬停时会勾勒出文字轮廓，单击、框选或套索即可选中。移动或删除这些文字时，扫描件中的文字也会随之移动或消失。
+- 在扫描页上“编辑文本”：新文字现在与扫描字母的大小一致，即使识别出的文本丢失了单词之间的空格（全大写标题以前会大出约一半），在有颗粒的纸张上也是如此（以前常规字母可能被写成粗体）。
+- 在扫描页上“编辑文本”：单击识别出的文字会将其选中（与其他页面相同），而不是在那里开始输入新文字。
+
+## 1.19.8
+
+**New**
+- With the ribbon collapsed (Ctrl+F1), a click on a tab opens it for a moment: it closes again when you use a command, click elsewhere or press Escape. Double-click a tab to keep it open.
+
+**Fixed**
+- Double-clicking a ribbon tab now collapses the ribbon (it opened again at once).
+
+## 1.19.8 (es)
+
+**Novedades**
+- Con la cinta contraída (Ctrl+F1), un clic en una pestaña la abre un momento: se cierra de nuevo al usar un comando, hacer clic en otro lugar o pulsar Escape. Haga doble clic en una pestaña para dejarla abierta.
+
+**Correcciones**
+- Hacer doble clic en una pestaña de la cinta ahora la contrae (antes se volvía a abrir enseguida).
+
+## 1.19.8 (it)
+
+**Novità**
+- Con la barra multifunzione compressa (Ctrl+F1), un clic su una scheda la apre per un momento: si richiude quando usi un comando, fai clic altrove o premi Esc. Fai doppio clic su una scheda per lasciarla aperta.
+
+**Correzioni**
+- Il doppio clic su una scheda della barra multifunzione ora la comprime (prima si riapriva subito).
+
+## 1.19.8 (zh_CN)
+
+**新增**
+- 功能区折叠时（Ctrl+F1），单击选项卡会临时展开它：使用命令、单击其他位置或按 Esc 后会再次收起。双击选项卡可保持展开。
+
+**修复**
+- 双击功能区选项卡现在可以折叠功能区（以前会立即重新展开）。
+
+## 1.19.7
+
+**Fixed**
+- "e-mail" is now spelled "email" in the English program and help.
+
+## 1.19.7 (es)
+
+**Correcciones**
+- En la versión en inglés del programa y de la ayuda, "e-mail" ahora se escribe "email". El español no cambia.
+
+## 1.19.7 (it)
+
+**Correzioni**
+- Nella versione inglese del programma e della guida, "e-mail" ora si scrive "email". L'italiano non cambia.
+
+## 1.19.7 (zh_CN)
+
+**修复**
+- 英文版程序和帮助中的 "e-mail" 现在写作 "email"。中文不变。
+
 ## 1.19.6
 
 **New**

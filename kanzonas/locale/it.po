@@ -1284,6 +1284,10 @@ msgstr "{wanted} non è installato in quello stile o non contiene alcuni di ques
 msgid "Matched the scan: {font}, {size} pt, in the scan's color."
 msgstr "Adattato alla scansione: {font}, {size} pt, nel colore della scansione."
 
+#: document_view.py
+msgid "Matched the scan: {font}, {size} pt, {width}% wide (the scan's letters are narrower or wider), in the scan's color."
+msgstr "Adattato alla scansione: {font}, {size} pt, al {width}% di larghezza (le lettere della scansione sono più strette o più larghe), nel colore della scansione."
+
 #: document_view.py:3616
 msgid "Edited in {font}."
 msgstr "Modificato in {font}."
@@ -1785,7 +1789,7 @@ msgid "Add link"
 msgstr "Aggiungi collegamento"
 
 #: link_dialog.py:53
-msgid "Web address or e-mail"
+msgid "Web address or email"
 msgstr "Indirizzo web o e-mail"
 
 #: link_dialog.py:56
@@ -3080,10 +3084,6 @@ msgstr "Chiedi a GitHub se è uscita una versione più recente di KanzonasPDF"
 msgid "Check for updates &automatically"
 msgstr "Verifica aggiornamenti &automaticamente"
 
-#: main_window.py:818
-msgid "Once a day at start-up; only tells you, never installs"
-msgstr "Una volta al giorno all'avvio; ti avvisa soltanto, non installa mai nulla"
-
 #: main_window.py:854
 msgid "&File"
 msgstr "&File"
@@ -4029,8 +4029,16 @@ msgid "{lines} lines, {curves} curves and {text} text items. Images in the PDF a
 msgstr "{lines} linee, {curves} curve e {text} elementi di testo. Le immagini del PDF non sono incluse."
 
 #: main_window.py:2910
-msgid "Each page is a picture on its slide; its text is in the speaker notes."
-msgstr "Ogni pagina è un'immagine sulla sua diapositiva; il testo è nelle note del relatore."
+msgid "Each page is a slide: its text in text boxes you can edit, over a picture of the rest of the page. Its text is also in the speaker notes."
+msgstr "Ogni pagina è una diapositiva: il suo testo in caselle di testo che puoi modificare, sopra un'immagine del resto della pagina. Il suo testo è anche nelle note del relatore."
+
+#: main_window.py
+msgid "Scanned pages ({pages}) were written from their recognized text, in the fonts matched to the scan. Check the text against the scan: recognition can misread letters."
+msgstr "Le pagine scansionate ({pages}) sono state scritte dal loro testo riconosciuto, nei font che corrispondono alla scansione. Confronta il testo con la scansione: il riconoscimento può leggere male qualche lettera."
+
+#: main_window.py
+msgid "Scanned pages without recognized text ({pages}) are pictures in the document. Run Tools > Recognize text (OCR)... on them first to get their text."
+msgstr "Le pagine scansionate senza testo riconosciuto ({pages}) sono immagini nel documento. Esegui prima Strumenti > Riconosci testo (OCR)... su di esse per averne il testo."
 
 #: main_window.py:2939
 msgid "Adding links"
@@ -6778,14 +6786,6 @@ msgstr "Il download contiene un nome di file non sicuro: {name}"
 #: updates.py:151
 msgid "The download isn't a KanzonasPDF portable version."
 msgstr "Il download non è una versione portatile di KanzonasPDF."
-
-#: updates.py:226
-msgid "Couldn't reach GitHub to check for updates ({error})."
-msgstr "Impossibile contattare GitHub per verificare gli aggiornamenti ({error})."
-
-#: updates.py:235
-msgid "GitHub sent an unexpected answer. Try again later."
-msgstr "GitHub ha inviato una risposta inattesa. Riprova più tardi."
 
 #: updates.py:242
 msgid "You have the latest version ({version})."
@@ -12424,7 +12424,7 @@ msgstr "Permetti di nuovo di spostare e modificare tutte le annotazioni bloccate
 msgid "Add a header and footer, page numbers or Bates numbers to the pages"
 msgstr "Aggiungi alle pagine intestazione e piè di pagina, numeri di pagina o numeri Bates"
 
-msgid "Find words or patterns (phone numbers, e-mail addresses...) and mark them for redaction"
+msgid "Find words or patterns (phone numbers, email addresses...) and mark them for redaction"
 msgstr "Trova parole o schemi (numeri di telefono, indirizzi e-mail...) e contrassegnali per l'oscuramento"
 
 msgid "Black out for good what every redaction mark covers"
@@ -12615,6 +12615,33 @@ msgstr "Tutti i comandi"
 
 msgid "{n} found"
 msgstr "{n} trovati"
+
+msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
+msgstr "Il testo riconosciuto su una scansione mantiene qui il suo aspetto: cambia le sue parole con Modifica testo (doppio clic su di esse)."
+
+msgid "At the first start of the day and at 8 AM; only tells you, never installs"
+msgstr "Al primo avvio della giornata e alle 8 del mattino; ti avvisa soltanto, non installa mai nulla"
+
+msgid "Couldn't check for updates: {why}."
+msgstr "Impossibile verificare gli aggiornamenti: {why}."
+
+msgid "no connection to GitHub"
+msgstr "nessuna connessione a GitHub"
+
+msgid "GitHub didn't answer"
+msgstr "GitHub non ha risposto"
+
+msgid "GitHub sent something unexpected"
+msgstr "GitHub ha inviato una risposta inattesa"
+
+msgid "GitHub's limit for checks from this network was reached (it resets within an hour)"
+msgstr "è stato raggiunto il limite di GitHub per le richieste da questa rete (si azzera entro un'ora)"
+
+msgid "Try again"
+msgstr "Riprova"
+
+msgid "Ask GitHub again now"
+msgstr "Interroga di nuovo GitHub ora"
 
 msgid "Fit content"
 msgstr "Adatta al contenuto"

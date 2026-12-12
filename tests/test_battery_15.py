@@ -293,9 +293,11 @@ class Updates(unittest.TestCase):
         reply = mock.Mock()
         reply.error.return_value = QNetworkReply.HostNotFoundError
         reply.errorString.return_value = "offline"
+        reply.attribute.return_value = None                     # (no answer: no HTTP status)
         c.manual = False                                        # (another check meanwhile)
         c._done(reply, manual=True)
-        self.assertTrue(said and "offline" in said[0])
+        # (said in plain words, not the network's own: the Kanzonas apps' updates standard 2.0)
+        self.assertTrue(said and "no connection to GitHub" in said[0], said)
 
     def test_unique_output_delimiter(self):
         from tools import release_notes

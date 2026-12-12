@@ -14,7 +14,7 @@ from .i18n import language
 
 MANUAL = """
 <h1>KanzonasPDF user manual</h1>
-<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter (or F3) goes to the next one and Shift+Enter (Shift+F3) to the one before. The arrows at the top, or Alt+Left and Alt+Right, go back and forward through the places you've opened. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+minus, Ctrl+plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
+<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter (or F3) goes to the next one and Shift+Enter (Shift+F3) to the one before. Words in quotes are found as whole words only: "arc" finds Arc but not search or arcs. The arrows at the top, or Alt+Left and Alt+Right, go back and forward through the places you've opened. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+Minus, Ctrl+Plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
 
 <h2 id="start">Getting started</h2>
 <p class="intro">Open, start and save PDFs, and find your way around the window: the ribbon at
@@ -29,7 +29,7 @@ the top, the panels at the sides and the bar at the bottom.</p>
 <p>Each file opens in its own tab, at the page and zoom you left it. The tab in front has a blue
 line along its top; the others' names are a little dimmer. The arrow at the right end of the
 tabs lists every open document: pick one to show it, however many are open.</p>
-<p>When KanzonasPDF is already open, a PDF opened from Explorer, an e-mail or a browser opens as
+<p>When KanzonasPDF is already open, a PDF opened from Explorer, an email or a browser opens as
 a new tab in it, and the window comes to the front (restored if it was minimized). Opening a
 file that's already open switches to its tab; if the file has changed on disk since it was
 opened, the tab shows it as it is now (asking first if the tab has unsaved changes).</p>
@@ -117,8 +117,10 @@ little taller, like Microsoft Office).</li>
 <li><b>View &gt; Show menu bar</b> (Ctrl+Shift+M) hides or shows the File, Edit, View... menu
 bar. When it's hidden, the &#9776; button at the right of the ribbon tabs has every menu, and
 all keyboard shortcuts still work.</li>
-<li><b>View &gt; Collapse ribbon</b> (Ctrl+F1, or double-click a tab) shows only the tab names;
-click a tab to open it again.</li>
+<li><b>View &gt; Collapse ribbon</b> (Ctrl+F1, or double-click a tab) shows only the tab names.
+Click a tab to open it for a moment: it closes again when you use a command, click elsewhere
+in the window or press Escape (that click does nothing else). Double-click a tab to keep the
+ribbon open.</li>
 <li>Untick <b>View &gt; Ribbon (instead of toolbars)</b> for the classic compact toolbars (zoom,
 page number and Find then go back to the top toolbar).</li>
 </ul>
@@ -333,8 +335,8 @@ there.</p>
 <p>Point at a link to see where it goes. With the <b>Hand</b> tool, click it (the pointer becomes
 a hand). With any other tool, in every mouse mode, <b>Ctrl+click</b> it (holding Ctrl over a link
 shows a hand and where it goes).</p>
-<ul><li>A link to a page in the document goes there.</li><li>A web or e-mail address asks first,
-then opens in your browser or e-mail program (tick <b>Don't ask again</b> to skip the question
+<ul><li>A link to a page in the document goes there.</li><li>A web or email address asks first,
+then opens in your browser or email program (tick <b>Don't ask again</b> to skip the question
 from then on).</li><li>A link to another PDF opens it in a new tab; one to a named spot in it
 opens it at that spot.</li><li>A link to another kind of file asks before opening it. Only common
 documents, pictures, media and drawings are opened: links that would start a program, a script
@@ -355,7 +357,7 @@ on linked text, pictures or markups never opens the link by accident.</p>
 <ol><li>Select what should be clickable: <b>words</b> with the Select tool, <b>markups</b>
 (stamps, text boxes, shapes, pictures, signatures), or the page's own <b>pictures, shapes and
 text</b> with Edit objects.</li><li>Right-click it and choose <b>Add link...</b>.</li><li>Type a
-web or e-mail address (www.example.com is fine; https:// is added), or choose a page in this
+web or email address (www.example.com is fine; https:// is added), or choose a page in this
 document.</li><li>Choose its <b>Look</b>.</li></ol>
 <p>Only the words selected become clickable; a selection over several lines makes one link. The
 looks:</p>
@@ -514,7 +516,14 @@ the wheel).</li><li><b>Previous page</b>: right-click, Backspace, the Left or Up
 or P.</li><li><b>Home</b> and <b>End</b>: the first and last page; type a page number and press
 Enter to go there.</li><li><b>B</b> (or the period key) turns the screen black and <b>W</b> (or
 the comma key) white, to take the audience's eyes off the slide; any key brings the page
-back.</li><li><b>L</b> shows a <b>laser pointer</b>: a red dot that follows the mouse.</li></ul>
+back.</li><li><b>L</b> shows a <b>laser pointer</b>: a red dot that follows the mouse.</li>
+<li><b>Links</b> work: click one to follow it (the pointer turns into a hand over a link).
+<b>Alt+Left</b> goes back to the page you came from and <b>Alt+Right</b> forward again. A web
+address asks first, then opens in your browser; a link to another file ends the presentation and
+opens it in the window.</li><li><b>Zoom</b>: <b>Ctrl+wheel</b> zooms in or out where the pointer
+is, <b>Ctrl+Plus</b> and <b>Ctrl+Minus</b> at the middle of the screen, and <b>Ctrl+0</b> fits the
+page again (so does turning the page). Zoomed in, drag to move around the page; a click without
+dragging still turns the page or follows a link.</li></ul>
 <p>The mouse pointer hides itself after two seconds without moving. <b>Escape</b> ends the
 presentation, and the window shows the page you ended on. F5 again brings the presentation
 forward.</p>
@@ -1266,7 +1275,7 @@ fonts every PDF viewer has, so the comment looks the same everywhere. Letters th
 have (Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app,
 every character of them.</p>
 <p>Each paragraph takes its direction from its own text: one in Arabic, Persian or Hebrew reads
-right to left and lines up on the right.</p>
+right to left and lines up on the right, in the window you type it in too.</p>
 <p class="tip">To write text that's part of the page, click an empty spot with <b>Edit text</b>
 (see <a href="#edittext">Editing the PDF's own text</a>).</p>
 <h3 id="markup-callout">Callout</h3>
@@ -2244,7 +2253,19 @@ selection, Shift takes out of it and Escape clears it, and the CAD tab's command
 <p>Text isn't resized, rotated or re-stacked here: change its words, font and size with Edit
 text. Pictures and lines under it stay.</p>
 <p class="tip">If other text overlaps it so closely that some of its letters would go too,
-KanzonasPDF asks first. Invisible text (a scanner's recognized-text layer) isn't selected.</p>
+KanzonasPDF asks first.</p>
+<p><b>Scanned pages:</b> the text recognized on a scan (OCR) is picked here, in CAD mode too, as
+the words you see in the scan.</p>
+<ul>
+<li>The pointer outlines them; a click, box or lasso takes them.</li>
+<li>Moved or deleted on their own, the words in the scan move or go too, as with Edit text (see
+<a href="#edittext-13">Scanned pages</a>).</li>
+<li>Taken with the scan's picture (a box around the whole sheet), they move with it as they
+are.</li>
+<li>Their color, font and size are changed with Edit text, not here.</li>
+</ul>
+<p>Other invisible text, such as the searchable copy of a CAD drawing's text, isn't selected: a
+click there takes the lines drawn.</p>
 <h3 id="editobjects-2">Groups</h3>
 <p>A drawing group the page places as one piece (flattened markups and stamps become these, and
 some programs export a whole drawing as one) is selected, moved, resized, rotated, deleted and
@@ -2617,7 +2638,8 @@ used.</p>
 joined as the language joins them, and each paragraph takes its direction from its first letter
 that has one.</p>
 <ul>
-<li>A Persian paragraph reads right to left and lines up on the right.</li>
+<li>A Persian paragraph reads right to left and lines up on the right. While you type, the box
+grows to the left: the line's right end stays where it is, as it will on the page.</li>
 <li>An English one with a few Arabic words in it reads left to right, the Arabic words in their
 own order.</li>
 </ul>
@@ -2634,6 +2656,10 @@ the picture too:</p>
 font and in common installed ones (Arial, Calibri, Times New Roman, Courier New and others),
 regular, bold and italic, compares them with the scanned letters, and uses the closest one, at the
 size and on the baseline that fit, in the scan's ink color (gray, blue...).</li>
+<li>Narrow or wide letters, such as a date stamp's condensed capitals, are written in the font
+at their own height, narrowed or widened so the new line is as long as the old one. The editor shows
+the text narrowed too, and the status bar says how wide ("Matched the scan: Helvetica Bold,
+19 pt, 66% wide...").</li>
 <li>The editor opens in that font and size, and the status bar says what was matched ("Matched the
 scan: Helvetica Bold, 11 pt"). A font or size picked in Properties still wins.</li>
 <li>Form lines under the text and the text of the lines above and below stay as they are. A
@@ -4008,8 +4034,12 @@ read.</p>
 <p>At every accuracy, a page scanned upside down is noticed and read turned upright, and lines
 that are upside down or standing up on the page get their text where their letters are, so Find
 and Search &amp; redact cover the right words.</p>
+<p>Words the engine runs together (it often reads a line of capitals as GENERALNOTES) get their
+spaces back from the gaps between them on the scan, so Find, copying and Export to Word see
+separate words. Spaces the engine did read are always kept.</p>
 <p class="tip">Edit text then changes the scan's words in a matching font (see
-<a href="#edittext">Editing the PDF's own text</a>).</p>
+<a href="#edittext">Editing the PDF's own text</a>), and Export to Word makes paragraphs and
+tables of them (see <a href="#document-8">Export</a>).</p>
 <h3 id="document-1">Redaction</h3>
 <p class="shortcut">Shift+R</p>
 <p class="where">Document &gt; Redaction; Protect &gt; Redaction</p>
@@ -4169,8 +4199,34 @@ covering the whole page; use a Watermark for those.</p>
 <li>Images (PNG), Images (JPEG);</li>
 <li>Plain text (.txt).</li>
 </ul>
-<p>PowerPoint makes one slide per page holding a picture of the page (to show it as it looks; the
-text and drawings on a slide can't be edited as PowerPoint text and shapes).</p>
+<p>Word makes paragraphs, tables and pictures of the page, for editing in Word. A page turned
+with Rotate pages comes out as it's shown.</p>
+<p><b>Scanned pages</b> need their text recognized first (Tools &gt; Recognize text (OCR)..., or
+your scanner's OCR). Then:</p>
+<ul>
+<li>each line is written as text, in the font, size and color matched to the scan; bold and
+italic words stay bold and italic, word by word, and an underlined heading stays
+underlined;</li>
+<li>the lines of a table or form become a Word table;</li>
+<li>a form's lines to write on (beside a label, or over it as for a signature) become
+underscores (______) where they are, and its check boxes become box characters (&#9744;,
+&#9746; when ticked), so you can fill in the form in Word;</li>
+<li>what else is printed (a logo, a signature, a stamp) comes in as pictures.</li>
+</ul>
+<p>Check the text against the scan: recognition can misread letters. A scanned page without
+recognized text comes in as one picture. The message after exporting lists the scanned pages of
+each kind.</p>
+<p>PowerPoint makes one slide per page:</p>
+<ul>
+<li>the page's text in text boxes you can edit (one per line), in its font, size and color,
+where it is on the page;</li>
+<li>over a picture of the rest of the page: its drawings, pictures and markups, which can't be
+edited as PowerPoint shapes;</li>
+<li>the page's text again in the slide's speaker notes.</li>
+</ul>
+<p>Text that isn't level (turned, or written along a drawing) stays in the picture. Scanned pages
+with recognized text are read as for Word, so their text comes out as text too. A font the
+computer doesn't have is shown by PowerPoint in a similar one.</p>
 <p>Images make one picture per page, named after the name you choose plus the page number
 (plan_p1.png, plan_p2.png...); if any of them exist already, you're asked once before they're
 replaced.</p>
@@ -4759,15 +4815,23 @@ English).</p>
 <li><b>Update now</b> updates this copy in place (see <a href="#install-4">Update</a>; not in the
 PortableApps.com version, which its platform updates).</li>
 </ul>
-<p><b>Help &gt; Check for updates automatically</b>, ticked (the default), checks quietly once a
-day: a few seconds after the app starts, and again every day while it stays open. When there's a
-newer version, a notice at the bottom of the window offers <b>What's new</b> (the same notes),
-<b>Update now</b>, <b>Download</b>, <b>Skip this version</b> and <b>Later</b>. When there's
-nothing newer, the status bar says so for a few seconds ("Checked for updates: You have the
-latest version").</p>
-<p>Nothing is downloaded or installed until you click a button. Untick the automatic check to
-never contact GitHub. If your network blocks GitHub, the automatic check simply finds
-nothing.</p>
+<p><b>Help &gt; Check for updates automatically</b>, ticked (the default), checks quietly:</p>
+<ul>
+<li>the first time you open KanzonasPDF each day, a few seconds after it starts (opening it
+again that day doesn't check);</li>
+<li>at 8 AM, your computer's time, if KanzonasPDF is open then (asleep at 8 AM: when the
+computer wakes).</li>
+</ul>
+<p>It never checks at other times. When there's a newer version, a notice at the bottom of the
+window offers <b>What's new</b> (the same notes), <b>Update now</b>, <b>Download</b>, <b>Skip
+this version</b> and <b>Later</b>. When there's nothing newer, the status bar says so for a few
+seconds ("Checked for updates: You have the latest version").</p>
+<p>When the check can't reach GitHub (no connection, GitHub didn't answer, or GitHub's limit
+for your network was reached), a notice at the bottom of the window says so, with <b>Try
+again</b> and <b>Close</b>. You can keep working; it doesn't try again by itself.</p>
+<p>Nothing is downloaded or installed until you click a button. Untick the automatic check and
+KanzonasPDF never contacts GitHub by itself; Help &gt; Check for updates still asks when you
+choose it.</p>
 <h3 id="install-8">Help &gt; Report a problem or suggest an idea...</h3>
 <p><b>Help &gt; Report a problem or suggest an idea...</b> opens KanzonasPDF's page on GitHub in
 your browser, with forms for a bug report or an idea (a free GitHub account is needed to send
@@ -5032,6 +5096,8 @@ a Mac, the table shows the Mac's keys.</p>
 <tr><td>Ctrl+R</td><td>Rulers on / off</td></tr>
 <tr><td>Ctrl+Shift+L / F5</td><td>Full screen (Escape leaves it) / Presentation</td></tr>
 <tr><td>B / W / L (presentation)</td><td>Black screen / white screen / laser pointer</td></tr>
+<tr><td>Ctrl+wheel / Ctrl+Plus / Ctrl+Minus / Ctrl+0 (presentation)</td><td>Zoom where the pointer is / zoom in / zoom out / fit the page</td></tr>
+<tr><td>Alt+Left / Alt+Right (presentation)</td><td>Back to the page a link left / forward again</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Single page / Continuous / Two pages / Two pages continuous</td></tr>
 <tr><td>Ctrl+4</td><td>Reading view (the page's text reflowed)</td></tr>
 <tr><td>Ctrl+Shift+V / Ctrl+Shift+B</td><td>Read this page / the whole document aloud</td></tr>
