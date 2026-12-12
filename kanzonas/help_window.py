@@ -30,7 +30,7 @@ import re
 import unicodedata
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QKeySequence, QPalette, QShortcut, QTextCharFormat, \
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPalette, QShortcut, QTextCharFormat, \
     QTextCursor, QTextDocument, QImage
 from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QPushButton, QSplitter, QStackedWidget, QStyle,
@@ -51,10 +51,10 @@ def tr(text):
     return _translate(text) if _translate is not None else text
 
 
-TEMPLATE_VERSION = "3.0.3"     # raised with every change here (help/README.md in Kanzonas-Site)
+TEMPLATE_VERSION = "3.0.4"     # raised with every change here (help/README.md in Kanzonas-Site)
 
 SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
-DEFAULT_SIZE = 11
+DEFAULT_SIZE = 12
 COLUMN = 760            # widest the text gets at the default size (px); wider windows center it
 HOME = -1               # the contents page (before chapter 1)
 
@@ -67,6 +67,16 @@ def colors(dark):
                 "gray": "#9a9a9a", "found": "#6b5a00", "here": "#a86400"}
     return {"accent": "#1f5fa8", "tipbg": "#fff6d6", "tip": "#9a6b00", "key": "#e6e9ee",
             "gray": "#707070", "found": "#fff17a", "here": "#ffb347"}
+
+
+def set_style(doc, dark, size):
+    """The look and text size of doc. Qt takes a page's text size from the document's default
+    font, not from body's font-size in the style sheet (up to 3.0.3 A+ and A- only changed the
+    margins)."""
+    font = QFont(doc.defaultFont())
+    font.setPointSizeF(size)
+    doc.setDefaultFont(font)
+    doc.setDefaultStyleSheet(style_sheet(dark, size))
 
 
 def style_sheet(dark, size):
@@ -411,7 +421,7 @@ class ManualDialog(QDialog):
             self.ahead.clear()
         if index != self.current:
             self.current = index
-            self.text.document().setDefaultStyleSheet(style_sheet(self.dark(), self.size))
+            set_style(self.text.document(), self.dark(), self.size)
             self.text.setHtml(self.html_of(index))
             self._center()
         self._mark()
@@ -567,7 +577,7 @@ class ManualDialog(QDialog):
         doc = self._docs.get(index)
         if doc is None:
             doc = QTextDocument()
-            doc.setDefaultStyleSheet(style_sheet(self.dark(), self.size))
+            set_style(doc, self.dark(), self.size)
             doc.setHtml(self.html_of(index))
             folded = fold(doc.toRawText())
             self._docs[index] = doc = (doc, folded)
