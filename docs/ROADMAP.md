@@ -283,6 +283,13 @@ a decision changes or a piece of work lands. Details of each version are in
   found in the page's own render (a white background and blank paper are left out; shown
   markups count): 0.06 s on a 60,000-line sheet already drawn, 1 s when it must render it.
   No ribbon button (the scope test).
+- 1.20.9 (the owner, 12 Dec 2026, a valve's manual made with InDesign): **Export to Word of
+  pages made by a program**: drawings come in as pictures with their labels on them (one was
+  lost before), signs from a font of signs (circled numbers, Wingdings) as small pictures of
+  them, and tables told apart only by shaded rows as Word tables. Still rough (pdf2docx): a
+  page in two columns comes out as a borderless grid, and a page number placed by a large
+  gap above it can spill onto a page of its own when the text comes out longer in Word's
+  fonts.
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.

@@ -57,13 +57,15 @@ def to_word(pdf_bytes, out_path, pages=None, progress=None):
     and color matched to the scan, the ruled lines of tables and forms as lines, and what
     else is printed (a logo, a signature) as pictures; pdf2docx then makes paragraphs and
     tables of them. pdf2docx also leaves out the text of a turned page (Rotate pages): those
-    are drawn upright first, as they're shown. Returns {"rebuilt": [page numbers, 1-based], "unread": [scanned pages
-    without recognized text, kept as pictures]}."""
+    are drawn upright first, as they're shown. A page made by a program with a drawing, a
+    sign from a font of signs or a table told apart by shaded rows is made ready for pdf2docx
+    first (word_native.prepare). Returns {"rebuilt": [page numbers, 1-based], "unread":
+    [scanned pages without recognized text, kept as pictures]}."""
     from pdf2docx import Converter
     src = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     wanted = list(_pages(src, pages))
     try:
-        out, rebuilt, unread = _readable(src, wanted, progress)
+        out, rebuilt, unread = _readable(src, wanted, progress, word=True)
         if out is not None:
             data, convert_pages = out.tobytes(garbage=3, deflate=True), None
             out.close()
@@ -92,18 +94,23 @@ def to_word(pdf_bytes, out_path, pages=None, progress=None):
     return {"rebuilt": rebuilt, "unread": unread}
 
 
-def _readable(src, wanted, progress=None):
+def _readable(src, wanted, progress=None, word=False):
     """The pages wanted (indexes into src) as a document whose text shows and stands upright,
     for the exports that read a page's text where it shows (Word, PowerPoint): scanned pages
     with recognized text rebuilt (_rebuilt_scan), pages turned with Rotate pages drawn as
-    they're shown, the others as they are. (document, rebuilt, unread): document None when
+    they're shown, for Word (word: True) pages made by a program made ready for pdf2docx
+    (word_native), the others as they are. (document, rebuilt, unread): document None when
     no page needs either (src as it is); rebuilt and unread the 1-based numbers of the
     scanned pages rebuilt and of those without recognized text (left pictures)."""
     from . import scan_text
     rebuilt = []
     scans = {i for i in wanted if scan_text.scanned_page(src[i])}
     unread = [i + 1 for i in wanted if i not in scans and _bare_scan(src[i])]
-    if not scans and not any(src[i].rotation for i in wanted):
+    native = set()
+    if word:
+        from . import word_native
+        native = {i for i in wanted if i not in scans and word_native.needed(src[i])}
+    if not scans and not native and not any(src[i].rotation for i in wanted):
         return None, rebuilt, unread
     out = pymupdf.open()
     for i in wanted:
@@ -123,6 +130,17 @@ def _readable(src, wanted, progress=None):
             _upright(out, src, i)
         else:
             out.insert_pdf(src, from_page=i, to_page=i)
+        if i in native:
+            try:
+                word_native.prepare(out[-1])
+            except Exception:
+                # (a page that can't be made ready goes in as it is: pdf2docx lays it
+                # out as it would have)
+                out.delete_page(-1)
+                if src[i].rotation:
+                    _upright(out, src, i)
+                else:
+                    out.insert_pdf(src, from_page=i, to_page=i)
     return out, rebuilt, unread
 
 

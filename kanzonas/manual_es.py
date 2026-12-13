@@ -4575,6 +4575,13 @@ imagen que cubre toda la página; para esas páginas use una Marca de agua.</p>
 </ul>
 <p>Word crea párrafos, tablas e imágenes a partir de la página, para editarla en Word. Una página
 girada con Girar páginas sale tal como se ve.</p>
+<p><b>Los dibujos</b> de una página (una pieza, un esquema eléctrico, un logotipo) entran como
+imágenes, con sus rótulos escritos en ellas.</p>
+<p><b>Los signos</b> de una fuente de signos (un número en un círculo, un símbolo de Wingdings)
+entran como pequeñas imágenes de ellos, ya que Word los mostraría en otra fuente, como letras
+o cuadros.</p>
+<p><b>Las tablas con filas sombreadas</b> (una fila gris sí y otra no, sin líneas) se
+convierten en tablas de Word, con sus columnas alineadas.</p>
 <p>Las <b>páginas escaneadas</b> necesitan antes su texto reconocido (Herramientas &gt; Reconocer
 texto (OCR)..., o el OCR de su escáner). Entonces:</p>
 <ul>

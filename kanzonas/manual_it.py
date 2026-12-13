@@ -4592,6 +4592,12 @@ un'immagine che copre l'intera pagina; per queste usa una Filigrana.</p>
 </ul>
 <p>Word crea paragrafi, tabelle e immagini dalla pagina, da modificare in Word. Una pagina girata
 con Ruota pagine esce come la vedi.</p>
+<p><b>I disegni</b> di una pagina (un pezzo, uno schema elettrico, un logo) entrano come
+immagini, con le loro etichette scritte sopra.</p>
+<p><b>I segni</b> di un font di segni (un numero cerchiato, un simbolo di Wingdings) entrano
+come piccole immagini, perché Word li mostrerebbe in un altro font, come lettere o quadratini.</p>
+<p><b>Le tabelle a righe ombreggiate</b> (una riga grigia sì e una no, senza linee) diventano
+tabelle di Word, con le colonne allineate.</p>
 <p>Le <b>pagine scansionate</b> devono prima avere il testo riconosciuto (Strumenti &gt; Riconosci
 testo (OCR)..., o l'OCR del tuo scanner). Allora:</p>
 <ul>
