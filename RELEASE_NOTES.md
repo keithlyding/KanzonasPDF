@@ -9,6 +9,34 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.9
+
+**Fixed**
+- Export to Word of pages made by a program (not scanned): drawings come in as pictures with their labels on them, instead of going missing or leaving their labels scattered over the page.
+- Signs from a font of signs (circled numbers, Wingdings symbols) come in as small pictures of them, instead of letters or boxes.
+- Tables told apart only by shaded rows become Word tables with their columns in line.
+
+## 1.20.9 (es)
+
+**Correcciones**
+- Exportar a Word de páginas creadas por un programa (no escaneadas): los dibujos entran como imágenes con sus rótulos escritos en ellas, en lugar de perderse o dejar sus rótulos dispersos por la página.
+- Los signos de una fuente de signos (números en un círculo, símbolos de Wingdings) entran como pequeñas imágenes de ellos, en lugar de letras o cuadros.
+- Las tablas cuyas filas solo se distinguen por el sombreado se convierten en tablas de Word con sus columnas alineadas.
+
+## 1.20.9 (it)
+
+**Correzioni**
+- Esporta in Word di pagine create da un programma (non scansionate): i disegni entrano come immagini con le etichette scritte sopra, invece di andare persi o di lasciare le etichette sparse nella pagina.
+- I segni di un font di segni (numeri cerchiati, simboli di Wingdings) entrano come piccole immagini, invece di lettere o quadratini.
+- Le tabelle con righe distinte solo dall'ombreggiatura diventano tabelle di Word con le colonne allineate.
+
+## 1.20.9 (zh_CN)
+
+**修复**
+- 导出为 Word（由程序生成而非扫描的页面）：图形会作为图片导入，并带有写在上面的标注，不再丢失或把标注散落在页面上。
+- 符号字体中的符号（带圈数字、Wingdings 符号）会作为小图片导入，不再显示为字母或方框。
+- 仅靠底纹区分行的表格会变成列对齐的 Word 表格。
+
 ## 1.20.8
 
 **New**

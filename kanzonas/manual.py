@@ -4201,6 +4201,12 @@ covering the whole page; use a Watermark for those.</p>
 </ul>
 <p>Word makes paragraphs, tables and pictures of the page, for editing in Word. A page turned
 with Rotate pages comes out as it's shown.</p>
+<p><b>Drawings</b> on a page (a part, a wiring diagram, a logo) come in as pictures, with
+their labels written on them.</p>
+<p><b>Signs</b> from a font of signs (a circled number, a Wingdings symbol) come in as small
+pictures of them, since Word would show them in another font, as letters or boxes.</p>
+<p><b>Tables with shaded rows</b> (every other row gray, no lines) become Word tables, their
+columns in line.</p>
 <p><b>Scanned pages</b> need their text recognized first (Tools &gt; Recognize text (OCR)..., or
 your scanner's OCR). Then:</p>
 <ul>
