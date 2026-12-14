@@ -4127,6 +4127,24 @@ fonts embedded);</li>
 <p class="tip">It checks the common requirements of PDF/A-2b (and of PDF/A-3b for a file that says
 it is one), not every one: for a formal validation, use <b>veraPDF</b>, free, from the PDF
 Association (verapdf.org).</p>
+<h3 id="document-props">Document properties...</h3>
+<p class="where">File &gt; Document properties...</p>
+<p>Shows the document's title, author, subject and keywords, which you can change, and what the
+file is.</p>
+<p><b>Title</b>, <b>Author</b>, <b>Subject</b> and <b>Keywords</b> are what document libraries,
+file managers and search engines show for the file and search in. Separate keywords with
+commas.</p>
+<p><b>OK</b> changes them in one step, which Undo takes back. Save writes them into the file, with
+the date they were changed.</p>
+<p>A file can hold its properties twice: in its document information and in its XMP metadata (a
+PDF/A file has to). Both are changed, so they always say the same.</p>
+<p>Below them: the file's name, folder and size, its pages and the first page's size, its PDF
+version, the program it was made with (<b>Application</b>) and the one that wrote the PDF
+(<b>PDF producer</b>), when it was created and last changed, its protection, whether it says it
+is PDF/A and whether it is tagged for screen readers.</p>
+<p class="tip">A PDF protected against changes shows its properties but can't change them. To
+change them in many files at once, use the Set document properties step of
+<a href="#batch">Batch processing</a>.</p>
 <h3 id="document-5">Compare documents...</h3>
 <p class="where">File &gt; Compare documents...; Document &gt; Compare documents...; Pages tab
 &gt; Document</p>

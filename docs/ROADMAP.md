@@ -290,6 +290,13 @@ a decision changes or a piece of work lands. Details of each version are in
   page in two columns comes out as a borderless grid, and a page number placed by a large
   gap above it can spill onto a page of its own when the text comes out longer in Word's
   fonts.
+- 1.20.11 (faded-indigo, #212, 13 Dec 2026; the owner, 13 Dec 2026: "Do the document
+  properties please also"): **Document properties** (File menu, no ribbon button: the scope
+  test passes it on all three questions). The title, author, subject and keywords to change,
+  one undo step, written into the document information and into the XMP metadata when the
+  file has some (a PDF/A file has to keep both the same); below them what the file is (size,
+  pages, page size, PDF version, the programs that made it, its dates, its protection, PDF/A,
+  tagged). Batch processing's Set document properties still does many files at once.
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.

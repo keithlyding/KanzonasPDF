@@ -13699,3 +13699,75 @@ msgstr "适合内容"
 
 msgid "Zoom to what is drawn on the page, leaving out its empty margins"
 msgstr "缩放到页面上绘制的内容，不含空白边距"
+
+msgid "{bytes} bytes"
+msgstr "{bytes} 字节"
+
+msgid "Encrypted ({method})"
+msgstr "已加密（{method}）"
+
+msgid "Application"
+msgstr "应用程序"
+
+msgid "PDF producer"
+msgstr "PDF 生成器"
+
+msgid "Created"
+msgstr "创建时间"
+
+msgid "Modified"
+msgstr "修改时间"
+
+msgid "PDF/A"
+msgstr "PDF/A"
+
+msgid "Tagged (accessible)"
+msgstr "已标记（无障碍）"
+
+msgid "Document properties"
+msgstr "文档属性"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Separated by commas"
+msgstr "用逗号分隔"
+
+msgid "Page size"
+msgstr "页面大小"
+
+msgid "PDF version"
+msgstr "PDF 版本"
+
+msgid "{size} {unit} ({bytes} bytes)"
+msgstr "{size} {unit}（{bytes} 字节）"
+
+msgid "Changing the document"
+msgstr "更改文档"
+
+msgid "Copying text and pictures"
+msgstr "复制文本和图片"
+
+msgid "Adding comments"
+msgstr "添加注释"
+
+msgid "Filling in form fields"
+msgstr "填写表单域"
+
+msgid "Not allowed:"
+msgstr "不允许："
+
+msgid "File size"
+msgstr "文件大小"
+
+msgid "This PDF is protected against changes: its properties can be read but not changed."
+msgstr "此 PDF 受保护，不能更改：可以查看其属性，但不能更改。"
+
+msgid "PDF/A-{part}"
+msgstr "PDF/A-{part}"
+
+msgid "Doc&ument properties..."
+msgstr "文档属性(&U)..."
+
+msgid "The document's title, author, subject and keywords, and what the file is"
+msgstr "文档的标题、作者、主题和关键词，以及文件的信息"

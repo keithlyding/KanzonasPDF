@@ -980,6 +980,9 @@ class MainWindow(QMainWindow):
                                       tip=tr("List what keeps this document from being PDF/A, "
                                              "page by page, and what Save as PDF/A fixes"))
         self.a_print = self._act(tr("&Print..."), self.print_doc, QKeySequence.Print)
+        self.a_doc_props = self._act(tr("Doc&ument properties..."), self.document_properties,
+                                     tip=tr("The document's title, author, subject and keywords, "
+                                            "and what the file is"))
         self.a_close = self._act(tr("&Close tab"), lambda: self.close_tab(self.tabs.currentIndex()),
                                  "Ctrl+W")
         # (Ctrl+F4 too, Windows' own key for closing a document; Keyboard shortcuts changes
@@ -1651,7 +1654,7 @@ class MainWindow(QMainWindow):
         em.addActions(self.export_actions)
         m.addAction(self.a_compare)
         m.addSeparator()
-        m.addAction(self.a_print)
+        m.addActions([self.a_doc_props, self.a_print])
         m.addSeparator()
         m.addAction(self.a_prefs)
         m.addSeparator()
@@ -2181,7 +2184,7 @@ class MainWindow(QMainWindow):
         v = self.view()
         has = v is not None
         for a in (self.a_save, self.a_save_as, self.a_save_pdfa, self.a_check_pdfa,
-                  self.a_print, self.a_close, self.a_detach,
+                  self.a_print, self.a_doc_props, self.a_close, self.a_detach,
                   self.a_find,
                   self.a_find_next, self.a_find_prev, self.a_zoom_in, self.a_zoom_out,
                   self.a_fit_width, self.a_fit_page, self.a_actual, self.a_rot_l, self.a_rot_r,
@@ -3978,6 +3981,16 @@ class MainWindow(QMainWindow):
         (pymupdf.PDF_PERM_MODIFY, tr("Changing the document (text, pages, content)"), False),
         (pymupdf.PDF_PERM_ASSEMBLE, tr("Inserting, deleting and rotating pages"), False),
     ]
+
+    def document_properties(self):
+        """File > Document properties...: see and change the title, author, subject and
+        keywords (doc_properties)."""
+        v = self.view()
+        if v is None:
+            return
+        from . import doc_properties
+        if doc_properties.show(self, v):
+            self._update_ui()
 
     def security_properties(self, preset_restrict=False):
         import json
