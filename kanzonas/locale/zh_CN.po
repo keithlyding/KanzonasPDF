@@ -13771,3 +13771,6 @@ msgstr "文档属性(&U)..."
 
 msgid "The document's title, author, subject and keywords, and what the file is"
 msgstr "文档的标题、作者、主题和关键词，以及文件的信息"
+
+msgid "{n} more: Enter goes through them all"
+msgstr "还有 {n} 处：按 Enter 逐一查看全部"

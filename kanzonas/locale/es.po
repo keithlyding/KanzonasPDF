@@ -12656,3 +12656,6 @@ msgstr "Propiedades del d&ocumento..."
 
 msgid "The document's title, author, subject and keywords, and what the file is"
 msgstr "El título, el autor, el asunto y las palabras clave del documento, y qué es el archivo"
+
+msgid "{n} more: Enter goes through them all"
+msgstr "{n} más: Enter los recorre todos"

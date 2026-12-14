@@ -12720,3 +12720,6 @@ msgstr "Proprietà del doc&umento..."
 
 msgid "The document's title, author, subject and keywords, and what the file is"
 msgstr "Titolo, autore, oggetto e parole chiave del documento, e che cos'è il file"
+
+msgid "{n} more: Enter goes through them all"
+msgstr "Altri {n}: Invio li scorre tutti"
