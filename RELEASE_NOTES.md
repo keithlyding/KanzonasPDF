@@ -9,6 +9,38 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.12
+
+**Fixed**
+- Searching the user manual no longer freezes for a few seconds: it starts searching as you type from the second letter (press Enter to search for a single letter), and lists the first 200 places found; Enter and F3 still go through them all.
+
+**New**
+- The user manual's window has minimize and maximize buttons.
+
+## 1.20.12 (es)
+
+**Correcciones**
+- Buscar en el manual del usuario ya no se queda congelado unos segundos: busca mientras escribe a partir de la segunda letra (pulse Enter para buscar una sola letra) y muestra los primeros 200 lugares encontrados; Enter y F3 siguen recorriéndolos todos.
+
+**Novedades**
+- La ventana del manual del usuario tiene botones para minimizar y maximizar.
+
+## 1.20.12 (it)
+
+**Correzioni**
+- La ricerca nel manuale utente non si blocca più per qualche secondo: cerca mentre scrivi a partire dalla seconda lettera (premi Invio per cercare una sola lettera) ed elenca i primi 200 punti trovati; Invio e F3 continuano a scorrerli tutti.
+
+**Novità**
+- La finestra del manuale utente ha i pulsanti per ridurre a icona e ingrandire.
+
+## 1.20.12 (zh_CN)
+
+**修复**
+- 搜索用户手册时不再卡住几秒：从第二个字母起边输入边搜索（只搜索一个字母时请按 Enter），并列出找到的前 200 处；Enter 和 F3 仍会逐一查看全部。
+
+**新功能**
+- 用户手册窗口有最小化和最大化按钮。
+
 ## 1.20.11
 
 **New**
