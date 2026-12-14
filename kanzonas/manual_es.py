@@ -4498,6 +4498,26 @@ estándar;</li>
 <p class="tip">Revisa los requisitos comunes de PDF/A-2b (y de PDF/A-3b para un archivo que dice
 serlo), no todos: para una validación formal, use <b>veraPDF</b>, gratuito, de la PDF Association
 (verapdf.org).</p>
+<h3 id="document-props">Propiedades del documento...</h3>
+<p class="where">Archivo &gt; Propiedades del documento...</p>
+<p>Muestra el título, el autor, el asunto y las palabras clave del documento, que puede cambiar, y
+qué es el archivo.</p>
+<p><b>El título</b>, <b>el autor</b>, <b>el asunto</b> y <b>las palabras clave</b> son lo que las
+bibliotecas de documentos, los exploradores de archivos y los buscadores muestran del archivo y
+donde buscan. Separe las palabras clave con comas.</p>
+<p><b>Aceptar</b> los cambia en un solo paso, que Deshacer revierte. Guardar los escribe en el
+archivo, con la fecha en que se cambiaron.</p>
+<p>Un archivo puede guardar sus propiedades dos veces: en su información del documento y en sus
+metadatos XMP (un archivo PDF/A debe hacerlo). Se cambian las dos, así que siempre dicen lo
+mismo.</p>
+<p>Debajo: el nombre, la carpeta y el tamaño del archivo, sus páginas y el tamaño de la primera
+página, su versión de PDF, el programa con que se hizo (<b>Aplicación</b>) y el que escribió el
+PDF (<b>Productor del PDF</b>), cuándo se creó y cuándo se cambió por última vez, su protección,
+si dice ser PDF/A y si está etiquetado para lectores de pantalla.</p>
+<p>Para cambiarlas en muchos archivos a la vez, use el paso Establecer propiedades del documento
+de <a href="#batch">Procesamiento por lotes</a>.</p>
+<p class="tip">Un PDF protegido contra cambios muestra sus propiedades, pero no se pueden
+cambiar.</p>
 <h3 id="document-5">Comparar documentos...</h3>
 <p class="where">Archivo &gt; Comparar documentos...; Documento &gt; Comparar documentos...;
 pestaña Páginas &gt; Documento</p>

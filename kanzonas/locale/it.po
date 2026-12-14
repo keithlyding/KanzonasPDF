@@ -12648,3 +12648,75 @@ msgstr "Adatta al contenuto"
 
 msgid "Zoom to what is drawn on the page, leaving out its empty margins"
 msgstr "Adatta lo zoom a ciò che è disegnato nella pagina, senza i margini vuoti"
+
+msgid "{bytes} bytes"
+msgstr "{bytes} byte"
+
+msgid "Encrypted ({method})"
+msgstr "Crittografato ({method})"
+
+msgid "Application"
+msgstr "Applicazione"
+
+msgid "PDF producer"
+msgstr "Produttore PDF"
+
+msgid "Created"
+msgstr "Creato"
+
+msgid "Modified"
+msgstr "Modificato"
+
+msgid "PDF/A"
+msgstr "PDF/A"
+
+msgid "Tagged (accessible)"
+msgstr "Con tag (accessibile)"
+
+msgid "Document properties"
+msgstr "Proprietà del documento"
+
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Separated by commas"
+msgstr "Separate da virgole"
+
+msgid "Page size"
+msgstr "Dimensioni pagina"
+
+msgid "PDF version"
+msgstr "Versione PDF"
+
+msgid "{size} {unit} ({bytes} bytes)"
+msgstr "{size} {unit} ({bytes} byte)"
+
+msgid "Changing the document"
+msgstr "Modifica del documento"
+
+msgid "Copying text and pictures"
+msgstr "Copia di testo e immagini"
+
+msgid "Adding comments"
+msgstr "Aggiunta di commenti"
+
+msgid "Filling in form fields"
+msgstr "Compilazione dei campi modulo"
+
+msgid "Not allowed:"
+msgstr "Non consentito:"
+
+msgid "File size"
+msgstr "Dimensione del file"
+
+msgid "This PDF is protected against changes: its properties can be read but not changed."
+msgstr "Questo PDF è protetto dalle modifiche: le sue proprietà si possono leggere ma non cambiare."
+
+msgid "PDF/A-{part}"
+msgstr "PDF/A-{part}"
+
+msgid "Doc&ument properties..."
+msgstr "Proprietà del doc&umento..."
+
+msgid "The document's title, author, subject and keywords, and what the file is"
+msgstr "Titolo, autore, oggetto e parole chiave del documento, e che cos'è il file"

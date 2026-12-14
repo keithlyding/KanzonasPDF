@@ -4513,6 +4513,26 @@ standard;</li>
 <p class="tip">Verifica i requisiti comuni di PDF/A-2b (e di PDF/A-3b per un file che dichiara di
 esserlo), non tutti: per una convalida formale, usa <b>veraPDF</b>, gratuito, della PDF
 Association (verapdf.org).</p>
+<h3 id="document-props">Proprietà del documento...</h3>
+<p class="where">File &gt; Proprietà del documento...</p>
+<p>Mostra titolo, autore, oggetto e parole chiave del documento, che puoi cambiare, e che cos'è il
+file.</p>
+<p><b>Il titolo</b>, <b>l'autore</b>, <b>l'oggetto</b> e <b>le parole chiave</b> sono ciò che
+archivi di documenti, gestori di file e motori di ricerca mostrano del file e in cui cercano.
+Separa le parole chiave con virgole.</p>
+<p><b>OK</b> li cambia in un solo passo, che Annulla annulla. Salva li scrive nel file, con la data
+in cui sono stati cambiati.</p>
+<p>Un file può contenere le sue proprietà due volte: nelle informazioni del documento e nei
+metadati XMP (un file PDF/A deve farlo). Vengono cambiate entrambe, così dicono sempre la stessa
+cosa.</p>
+<p>Sotto: nome, cartella e dimensione del file, le sue pagine e le dimensioni della prima pagina,
+la versione PDF, il programma con cui è stato creato (<b>Applicazione</b>) e quello che ha
+scritto il PDF (<b>Produttore PDF</b>), quando è stato creato e modificato l'ultima volta, la sua
+protezione, se dichiara di essere PDF/A e se ha i tag per i lettori di schermo.</p>
+<p>Per cambiarle in molti file insieme, usa il passo Imposta proprietà documento di
+<a href="#batch">Elaborazione batch</a>.</p>
+<p class="tip">Un PDF protetto dalle modifiche mostra le sue proprietà ma non si possono
+cambiare.</p>
 <h3 id="document-5">Confronta documenti...</h3>
 <p class="where">File &gt; Confronta documenti...; Documento &gt; Confronta documenti...; scheda
 Pagine &gt; Documento</p>
