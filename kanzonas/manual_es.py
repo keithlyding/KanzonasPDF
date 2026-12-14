@@ -4514,9 +4514,10 @@ mismo.</p>
 página, su versión de PDF, el programa con que se hizo (<b>Aplicación</b>) y el que escribió el
 PDF (<b>Productor del PDF</b>), cuándo se creó y cuándo se cambió por última vez, su protección,
 si dice ser PDF/A y si está etiquetado para lectores de pantalla.</p>
-<p class="tip">Un PDF protegido contra cambios muestra sus propiedades, pero no se pueden cambiar.
-Para cambiarlas en muchos archivos a la vez, use el paso Establecer propiedades del documento de
-<a href="#batch">Procesamiento por lotes</a>.</p>
+<p>Para cambiarlas en muchos archivos a la vez, use el paso Establecer propiedades del documento
+de <a href="#batch">Procesamiento por lotes</a>.</p>
+<p class="tip">Un PDF protegido contra cambios muestra sus propiedades, pero no se pueden
+cambiar.</p>
 <h3 id="document-5">Comparar documentos...</h3>
 <p class="where">Archivo &gt; Comparar documentos...; Documento &gt; Comparar documentos...;
 pestaña Páginas &gt; Documento</p>

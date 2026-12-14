@@ -4529,9 +4529,10 @@ cosa.</p>
 la versione PDF, il programma con cui è stato creato (<b>Applicazione</b>) e quello che ha
 scritto il PDF (<b>Produttore PDF</b>), quando è stato creato e modificato l'ultima volta, la sua
 protezione, se dichiara di essere PDF/A e se ha i tag per i lettori di schermo.</p>
-<p class="tip">Un PDF protetto dalle modifiche mostra le sue proprietà ma non si possono cambiare.
-Per cambiarle in molti file insieme, usa il passo Imposta proprietà documento di
+<p>Per cambiarle in molti file insieme, usa il passo Imposta proprietà documento di
 <a href="#batch">Elaborazione batch</a>.</p>
+<p class="tip">Un PDF protetto dalle modifiche mostra le sue proprietà ma non si possono
+cambiare.</p>
 <h3 id="document-5">Confronta documenti...</h3>
 <p class="where">File &gt; Confronta documenti...; Documento &gt; Confronta documenti...; scheda
 Pagine &gt; Documento</p>

@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.11
+
+**New**
+- File > Document properties... shows the document's title, author, subject and keywords, which you can change, and what the file is: its size, pages, page size, PDF version, the programs that made it, its dates, its protection, and whether it is PDF/A or tagged.
+
+## 1.20.11 (es)
+
+**Novedades**
+- Archivo > Propiedades del documento... muestra el título, el autor, el asunto y las palabras clave del documento, que puede cambiar, y qué es el archivo: su tamaño, páginas, tamaño de página, versión de PDF, los programas que lo crearon, sus fechas, su protección y si es PDF/A o está etiquetado.
+
+## 1.20.11 (it)
+
+**Novità**
+- File > Proprietà del documento... mostra titolo, autore, oggetto e parole chiave del documento, che puoi cambiare, e che cos'è il file: dimensione, pagine, dimensioni della pagina, versione PDF, i programmi che l'hanno creato, le date, la protezione e se è PDF/A o ha i tag.
+
+## 1.20.11 (zh_CN)
+
+**新功能**
+- 文件 > 文档属性... 显示文档的标题、作者、主题和关键词（可以更改），以及文件的信息：大小、页数、页面大小、PDF 版本、创建它的程序、日期、保护设置，以及它是否为 PDF/A 或已标记。
+
 ## 1.20.10
 
 **Fixed**

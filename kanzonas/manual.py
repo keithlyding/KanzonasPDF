@@ -4142,9 +4142,9 @@ PDF/A file has to). Both are changed, so they always say the same.</p>
 version, the program it was made with (<b>Application</b>) and the one that wrote the PDF
 (<b>PDF producer</b>), when it was created and last changed, its protection, whether it says it
 is PDF/A and whether it is tagged for screen readers.</p>
-<p class="tip">A PDF protected against changes shows its properties but can't change them. To
-change them in many files at once, use the Set document properties step of
+<p>To change them in many files at once, use the Set document properties step of
 <a href="#batch">Batch processing</a>.</p>
+<p class="tip">A PDF protected against changes shows its properties but can't change them.</p>
 <h3 id="document-5">Compare documents...</h3>
 <p class="where">File &gt; Compare documents...; Document &gt; Compare documents...; Pages tab
 &gt; Document</p>
