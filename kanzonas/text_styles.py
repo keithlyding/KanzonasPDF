@@ -401,6 +401,25 @@ def _span_entries(span, found, d=None):
         # (letters read right to left: the row runs the other way along the line)
         _match(text, row[::-1], len(row) - 1 - i, out)
         return out
+    starts = [j for j in range(i, len(row)) if row[j][5] - row[i][5] <= 0.01]
+    if len(starts) > 1 and d is not None:
+        # (a copy of the line in another font lying on it, starting at the same point: its
+        # letters are in the same row, and the copy whose end is the span's is this one.
+        # Nightly battery, issue #213, seed 2026121301)
+        end = te._along(pymupdf.Rect(span["bbox"]), {"dir": d})[1]
+        best = None
+        for j in starts:
+            if row[j][0] != text[0]:
+                continue
+            got = [None] * len(text)
+            _match(text, row, j, got)
+            last = next((e for e in reversed(got) if e is not None), None)
+            score = (-sum(e is not None for e in got), abs(last[4] - end))
+            if best is None or score < best[0]:
+                best = (score, got)
+        if best is not None:
+            out[:] = best[1]
+            return out
     _match(text, row, i, out)
     return out
 
@@ -415,6 +434,17 @@ def _match(text, row, j, out, k0=0):
         ch = text[k]
         while j < len(row) and row[j][0] != ch and row[j][0].isspace() and not ch.isspace():
             j += 1
+        prev = out[k - 1] if k > 0 else None
+        if prev is not None and j < len(row):
+            # (another copy of the line in another font on the same baseline, its letters
+            # in the same row between these: the letter that starts where the one before
+            # ends is this line's. Nightly battery, issue #213, seed 2026121301)
+            if row[j][0] != ch or abs(row[j][3] - prev[4]) > 0.01:
+                tol = 0.5 * (prev[4] - prev[3])
+                near = [i for i in range(j, min(len(row), j + 8))
+                        if row[i][0] == ch and abs(row[i][3] - prev[4]) <= tol]
+                if near:
+                    j = min(near, key=lambda i: (abs(row[i][3] - prev[4]), i))
         if j >= len(row) or row[j][0] != ch:
             break
         out[k] = row[j]
@@ -506,17 +536,28 @@ def _run_ends(line, found, lo, hi, size):
                 break
     if row is None:
         return lo, hi
-    mine = [k for k, e in enumerate(row) if lo - 0.01 <= (e[3] + e[4]) / 2 <= hi + 0.01]
-    if not mine:
-        return lo, hi
+    # (only the letters before or after the line's own: a copy of the line in
+    # another font lying on it has its letters in the same row, and its end isn't this
+    # line's run. Nightly battery, issue #213, seed 2026121301)
     gap = 0.5 * size
-    a, b = mine[0], mine[-1]
-    while a > 0 and row[a][3] - row[a - 1][4] <= gap:
-        a -= 1
-    while b + 1 < len(row) and row[b + 1][3] - row[b][4] <= gap:
-        b += 1
-    ink = [e for e in row[a:b + 1] if not e[0].isspace()]
-    return min([lo] + [e[3] for e in ink]), max([hi] + [e[4] for e in ink])
+    start = end = None
+    at = lo
+    for e in sorted((e for e in row if (e[3] + e[4]) / 2 < lo - 0.01),
+                    key=lambda e: -e[4]):
+        if at - e[4] > gap:
+            break
+        at = min(at, e[3])
+        if not e[0].isspace():
+            start = at
+    at = hi
+    for e in sorted((e for e in row if (e[3] + e[4]) / 2 > hi + 0.01),
+                    key=lambda e: e[3]):
+        if e[3] - at > gap:
+            break
+        at = max(at, e[4])
+        if not e[0].isspace():
+            end = at
+    return min(lo, start if start is not None else lo), max(hi, end if end is not None else hi)
 
 
 def _bar_fit(geom, info, v):

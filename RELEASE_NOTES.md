@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.10
+
+**Fixed**
+- Text made bold or italic and underlined, when it lies on a copy of itself, showed Underline off in the Properties panel: it was read as underlined on its first letter only.
+
+## 1.20.10 (es)
+
+**Correcciones**
+- El texto puesto en negrita o cursiva y subrayado, cuando está sobre una copia de sí mismo, mostraba Subrayado desactivado en el panel Propiedades: se leía como subrayado solo en su primera letra.
+
+## 1.20.10 (it)
+
+**Correzioni**
+- Il testo reso grassetto o corsivo e sottolineato, quando si trova sopra una copia di sé stesso, mostrava Sottolinea come disattivato nel pannello Proprietà: veniva letto come sottolineato solo sulla prima lettera.
+
+## 1.20.10 (zh_CN)
+
+**修复**
+- 设为粗体或斜体并加下划线的文字，当它叠在自身的一份副本上时，属性面板显示下划线为关闭：它被读成只有第一个字母带下划线。
+
 ## 1.20.9
 
 **Fixed**
