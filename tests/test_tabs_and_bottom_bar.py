@@ -97,6 +97,18 @@ class Window(unittest.TestCase):
         for part in (w.pointer_label, w.zoom_slider, w.view_group, w.reuse_btn, w.scale_label):
             self.assertTrue(part.isVisible())
 
+    def test_the_bottom_bar_after_its_controls_are_gone(self):
+        # a closing window's labels can be deleted before its bar is resized or fitted
+        # (seen in the Linux build: "Internal C++ object (QLabel) already deleted")
+        import shiboken6
+        sb = self.w.statusBar()
+        shiboken6.delete(self.w.pointer_label)
+        shiboken6.delete(self.w.zoom_slider)
+        sb.fit()
+        self.w.resize(500, 600)
+        pump()
+        self.assertTrue(all(shiboken6.isValid(c) for c in sb.squeeze))
+
     def test_the_fit_commands_in_the_zoom_boxs_list(self):
         box = self.w.zoom_box
         items = [box.itemText(i) for i in range(box.count())]

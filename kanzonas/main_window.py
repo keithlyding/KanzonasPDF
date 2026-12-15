@@ -644,8 +644,12 @@ class _StatusBar(QStatusBar):
 
     def fit(self):
         """Hide the controls in `squeeze` that don't fit, and show again the ones that do."""
-        if self._fitting:
+        import shiboken6
+        if self._fitting or not shiboken6.isValid(self):
             return
+        # a closing window's controls can go before its bar (a resize on the way out)
+        self.squeeze = [w for w in self.squeeze if shiboken6.isValid(w)]
+        self._squeezed = {w for w in self._squeezed if shiboken6.isValid(w)}
         self._fitting = True
         try:
             def on_bar(w):          # wanted on the bar: shown, or hidden here for room
@@ -658,7 +662,8 @@ class _StatusBar(QStatusBar):
                 return w.sizeHint().width() - apart + (1 if inner else self.GAP)
 
             wanted = [w for w in self.squeeze if on_bar(w) and
-                      (w.parentWidget() is self or on_bar(w.parentWidget()))]
+                      (w.parentWidget() is self or
+                       (w.parentWidget() is not None and on_bar(w.parentWidget())))]
             need = sum(w.sizeHint().width() + self.GAP for w in self._kept()) + \
                 self._grip() + 12
             shown = list(wanted)
@@ -6992,7 +6997,7 @@ class MainWindow(QMainWindow):
             w.show()
         sb.unsqueeze(self.view_group)
         self.view_group.setVisible(ribbon)
-        QTimer.singleShot(0, sb.fit)
+        QTimer.singleShot(0, sb, sb.fit)       # (dropped if the bar is gone by then)
         tb.setVisible(not ribbon)
         self.menuBar().setVisible(not ribbon or self.a_menu_bar.isChecked())
         self.menu_btn.setVisible(ribbon and not self.a_menu_bar.isChecked()
