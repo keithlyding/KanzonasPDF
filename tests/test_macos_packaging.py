@@ -358,16 +358,17 @@ class Workflow(unittest.TestCase):
     def test_a_mac_never_found_skips_the_mac_version_only(self):
         # GitHub's Macs are sometimes all taken: the macOS job ends after 15 minutes without
         # a runner or a step, and the release goes out without the Mac version (the owner,
-        # 23 Nov 2026). Such a job's result is failure ("The job was not acquired by Runner
-        # of type hosted even after multiple attempts"; 1 and 9 Dec 2026, when the publish
-        # job was skipped for want of it), so the job runs for failure and cancelled alike
-        # and "Did the Mac build run?" decides: a Mac build that started, and then failed or
-        # was cancelled, still publishes nothing. Windows and Linux must have succeeded.
+        # 23 Nov 2026). GitHub has reported such a job's result as failure (1 and 9 Dec 2026)
+        # and otherwise (15 Dec 2026, when a condition taking success, cancelled or failure
+        # still skipped the publish job), so the job's condition doesn't ask the macOS
+        # result at all and "Did the Mac build run?" decides: a Mac build that started, and
+        # then failed or was cancelled, still publishes nothing. Windows and Linux must have
+        # succeeded.
         pub = self.jobs["publish"]
         cond = " ".join(pub["if"].split())
         self.assertIn("needs.build.result == 'success' && needs.linux.result == 'success'", cond)
-        self.assertIn("(needs.macos.result == 'success' || needs.macos.result == 'cancelled' "
-                      "|| needs.macos.result == 'failure')", cond)
+        self.assertTrue(cond.startswith("always() && "))
+        self.assertNotIn("needs.macos", cond)
         self.assertNotIn("needs.build.result == 'failure'", cond)
         self.assertNotIn("needs.linux.result == 'failure'", cond)
         steps = {s.get("name"): s for s in pub["steps"]}
