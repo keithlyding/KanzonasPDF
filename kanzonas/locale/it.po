@@ -12765,3 +12765,9 @@ msgstr "Lo spazio da una riga alla successiva: 1 è singola, 1.5 una e mezza, 2 
 
 msgid "Like AutoCAD: the scroll wheel zooms at the cursor; hold the wheel down and drag to move the sheet; a plus cursor; click, move, click for a box (left to right selects what's inside, right to left what it touches) or hold the button for a lasso; the CAD tab's commands (F2 switches CAD on and off)"
 msgstr "Come in AutoCAD: la rotellina esegue lo zoom sul cursore; tieni premuta la rotellina e trascina per spostare la tavola; un cursore a croce; clic, sposta, clic per un riquadro (da sinistra a destra seleziona ciò che contiene, da destra a sinistra ciò che tocca) oppure tieni premuto il pulsante per un lazo; i comandi della scheda CAD (F2 attiva e disattiva CAD)"
+
+msgid "Show the next document's tab (after the last, the first)"
+msgstr "Mostra la scheda del documento successivo (dopo l'ultima, la prima)"
+
+msgid "Show the previous document's tab (before the first, the last)"
+msgstr "Mostra la scheda del documento precedente (prima della prima, l'ultima)"

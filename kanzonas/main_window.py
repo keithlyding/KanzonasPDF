@@ -1079,11 +1079,14 @@ class MainWindow(QMainWindow):
         # the first, Ctrl+W, and a key given there replaces both)
         self.a_close.setShortcuts([QKeySequence("Ctrl+W"), QKeySequence("Ctrl+F4")])
         # the next or previous document's tab, round from the last to the first, as in web
-        # browsers and Acrobat (MrWorldAr, #218); in no menu: the palette and Keyboard
+        # browsers and Acrobat (MrWorldAr, #217); in no menu: the palette and Keyboard
         # shortcuts have them
-        self.a_next_tab = self._act(tr("Next tab"), lambda: self._step_tab(1), "Ctrl+Tab")
+        self.a_next_tab = self._act(tr("Next tab"), lambda: self._step_tab(1), "Ctrl+Tab",
+                                    tr("Show the next document's tab (after the last, the first)"))
         self.a_prev_tab = self._act(tr("Previous tab"), lambda: self._step_tab(-1),
-                                    "Ctrl+Shift+Tab")
+                                    "Ctrl+Shift+Tab",
+                                    tr("Show the previous document's tab (before the first, "
+                                       "the last)"))
         self.addActions([self.a_next_tab, self.a_prev_tab])     # (keys from anywhere in it)
         if sys.platform == "darwin":
             # macOS: Quit (Command-Q, in the application menu) ends the whole program, from

@@ -12701,3 +12701,9 @@ msgstr "El espacio de una línea a la siguiente: 1 es sencillo, 1.5 uno y medio,
 
 msgid "Like AutoCAD: the scroll wheel zooms at the cursor; hold the wheel down and drag to move the sheet; a plus cursor; click, move, click for a box (left to right selects what's inside, right to left what it touches) or hold the button for a lasso; the CAD tab's commands (F2 switches CAD on and off)"
 msgstr "Como en AutoCAD: la rueda del mouse acerca y aleja en el cursor; mantenga presionada la rueda y arrastre para mover el plano; un cursor en cruz; clic, mover, clic para un recuadro (de izquierda a derecha selecciona lo que queda dentro, de derecha a izquierda lo que toca) o mantenga presionado el botón para un lazo; los comandos de la pestaña CAD (F2 activa y desactiva CAD)"
+
+msgid "Show the next document's tab (after the last, the first)"
+msgstr "Mostrar la pestaña del documento siguiente (después de la última, la primera)"
+
+msgid "Show the previous document's tab (before the first, the last)"
+msgstr "Mostrar la pestaña del documento anterior (antes de la primera, la última)"
