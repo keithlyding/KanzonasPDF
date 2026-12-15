@@ -957,10 +957,11 @@ jobs:
     # (always(): without it a macOS job that didn't succeed stops this one before "Did the
     # Mac build run?" can tell a Mac never found from a build that failed or stopped halfway.
     # Nothing here asks what the macOS job's result was: GitHub has given a Mac never found
-    # as failure (1 and 9 Dec 2026) and as something else again (15 Dec 2026, 1.20.13: the
-    # job "cancelled", yet a condition taking success, cancelled or failure skipped this
-    # job), and "Did the Mac build run?" decides from the job itself, failing this job for
-    # a Mac build that started and didn't finish)
+    # as failure (1 and 9 Dec 2026) and as "abandoned" (15 Dec 2026, 1.20.13: shown as
+    # cancelled on the job's page, given to this job as abandoned, not a value GitHub
+    # documents; a condition taking success, cancelled or failure skipped this job twice),
+    # and "Did the Mac build run?" decides from the job itself, failing this job for a Mac
+    # build that started and didn't finish)
     if: >-
       always() &&
       (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) &&

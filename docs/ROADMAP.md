@@ -460,8 +460,9 @@ The owner sets this list; nothing below is promised until it's here.
   we can skip a build for Mac with no issues"). GitHub's Mac machines are sometimes all taken:
   a macOS job that never got one is cancelled after 15 minutes without running a step, and the
   release then goes out with Windows and Linux only (the publish job's "Did the Mac build
-  run?" asks GitHub). A Mac build that failed, or started and was cancelled, still publishes
-  nothing. On a Mac, the update check offers only releases that have the disk image
+  run?" asks GitHub, from the job itself: GitHub has called such a job failure and, on 15 Dec
+  for 1.20.13, "abandoned", so the publish job doesn't go by that name). A Mac build that
+  failed, or started and was cancelled, still publishes nothing. On a Mac, the update check offers only releases that have the disk image
   (`updates.up_to_one_with`).
 - **The battery runs every night** (owner, 23 Nov: "add a nightly battery test that runs at
   12am"). .github/workflows/nightly-battery.yml runs tests/battery_random.py on main at 05:00
