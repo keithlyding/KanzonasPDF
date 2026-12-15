@@ -290,6 +290,35 @@ class InTheApp(unittest.TestCase):
         v.undo()
         self.assertEqual(texts(v.doc[0]), [HEBREW])
 
+    def test_a_wrapped_persian_block_opens_whole_and_stays_one_block(self):
+        # (each of its lines opened as a box of its own, and they couldn't be made one
+        # again: MrWorldAr, #179, 12 Dec 2026)
+        d = pymupdf.open()
+        p = d.new_page()
+        text_edit.add_text(p, pymupdf.Point(100, 100), PERSIAN + " " + ARABIC, size=14,
+                           wrap_width=150)
+        v = open_view(d, self)
+        self.assertGreater(len(lines_of(v.doc[0])), 2)
+        for rnd in range(2):
+            lines = lines_of(v.doc[0])
+            blocks = added_text.find(v.doc[0], lines)
+            self.assertEqual([len(b.lines) for b in blocks], [len(lines)], rnd)
+            r, ln = lines[1]
+            pt = pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
+            v.edit_text_at(0, pt)
+            ed = v._inline
+            self.assertIsNotNone(ed)
+            self.assertEqual(ed.text.toPlainText().replace("\n", " "),
+                             PERSIAN + " " + ARABIC + (" " + HEBREW) * rnd)
+            ed.text.moveCursor(ed.text.textCursor().MoveOperation.End)
+            ed.text.insertPlainText(" " + HEBREW)
+            v.commit_pending()
+        lines = lines_of(v.doc[0])
+        blocks = added_text.find(v.doc[0], lines)
+        self.assertEqual([len(b.lines) for b in blocks], [len(lines)])
+        self.assertEqual(added_text.contents(v.doc[0], blocks[0])[0].text,
+                         PERSIAN + " " + ARABIC + " " + HEBREW + " " + HEBREW)
+
     def test_right_to_left_shows_in_the_editor_menu_only_for_such_text(self):
         from kanzonas.inline_editor import InlineEditor
         from PySide6.QtCore import QRectF

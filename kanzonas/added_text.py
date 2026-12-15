@@ -87,8 +87,8 @@ def _end_of(data, pos):
             depth -= 1
             if depth == 0:
                 return m.start(), m.end(), draws
-        elif tok in _SHOW:
-            draws = True
+        elif tok in _SHOW or tok == b"Do":
+            draws = True                # (Do: a right-to-left row, right_to_left.py)
         elif tok == b"BI":
             return None
     return None
@@ -200,6 +200,9 @@ def find(page, lines, found=None):
         o = h[1]["spans"][0]["origin"]
         grid.setdefault(_cell(*o), []).append(h)
     from .text_styles import direction
+    # rows reading right to left end at the block's right edge (text_styles.write_lines),
+    # their first letter there: found by the room they take, not by where they start
+    rtl_lines = [h for h in lines if te._rtl(te.line_text(h[1]))]
     blocks, owner = [], {}
     for mk in found:
         p = mk["props"]
@@ -225,6 +228,8 @@ def find(page, lines, found=None):
                         dist = abs(across) + abs(along)
                         if best is None or dist < best[0]:
                             best = (dist, h)
+            if best is None and rtl_lines:
+                best = _rtl_row(rtl_lines, want, d, n, p["width"])
             rows.append(best[1] if best else None)
         if any(rows):
             blk = Block(p, rows)
@@ -237,6 +242,30 @@ def find(page, lines, found=None):
                     owner[id(h[1])] = (blk, k)
             blocks.append(blk)
     return [b for b in blocks if any(b.rows)]
+
+
+def _rtl_row(rtl_lines, want, d, n, width):
+    """The line of rtl_lines written as a right-to-left row of a block whose row starts at
+    want (along d, lines n apart; width: the block's, 0 or None: as wide as its longest
+    row): on that baseline, taking room from want on (to want + width). (overlap, line) or
+    None."""
+    best = None
+    for h in rtl_lines:
+        rect, ln = h
+        if abs(ln["dir"][0] - d[0]) > 0.02 or abs(ln["dir"][1] - d[1]) > 0.02:
+            continue
+        o = ln["spans"][0]["origin"]
+        across = (o[0] - want.x) * n[0] + (o[1] - want.y) * n[1]
+        if abs(across) > max(0.6, 0.25 * te.main_span(ln)["size"]):
+            continue
+        along = [(x - want.x) * d[0] + (y - want.y) * d[1]
+                 for x, y in ((rect.x0, rect.y0), (rect.x1, rect.y1))]
+        a0, a1 = min(along), max(along)
+        end = width if width else a1
+        room = min(a1, end) - max(a0, 0.0)
+        if room > 1.0 and (best is None or room > best[0]):
+            best = (room, h)
+    return best
 
 
 def block_of(blocks, line):

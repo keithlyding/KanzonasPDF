@@ -1,5 +1,5 @@
-"""View > Fit content (Ctrl+3): the zoom fits what is drawn on the page in view, leaving out
-its empty margins, and centers it; a white background doesn't count as drawn, markups do,
+"""View > Fit to content (Ctrl+3): the zoom fits the width of what is drawn on the page in
+view, leaving out its empty side margins, and centers it sideways; a white background doesn't count as drawn, markups do,
 and a blank page falls back to Fit page.
 
     QT_QPA_PLATFORM=offscreen python -m unittest tests.test_fit_content
@@ -68,21 +68,35 @@ class FitContent(unittest.TestCase):
         for got, want in zip(box, (199, 299, 301, 381)):
             self.assertAlmostEqual(got, want, delta=2)
 
-    def test_zooms_and_centers(self):
+    def test_fits_the_contents_width_and_centers_it(self):
         def build(page):
-            page.draw_rect(F.Rect(200, 300, 300, 380), color=(0, 0, 0), width=2)
+            page.draw_rect(F.Rect(150, 100, 450, 700), color=(0, 0, 0), width=2)
         v = self.view(build)
-        v.fit_page()
-        page_zoom = v.zoom
+        v.fit_width()
+        width_zoom = v.zoom
         v.fit_content()
         APP.processEvents()
         self.assertEqual(v.fit_mode, "content")
-        self.assertGreater(v.zoom, page_zoom * 3, "the drawing fills the window, not the page")
-        # the drawing (with a little paper around it) fits: its height is the tighter side
-        self.assertLess(v.zoom * 82, v.viewport().height())
-        x, y = self.shown_center(v, F.Rect(199, 299, 301, 381))
+        # the drawing is half the page's width: about twice Fit to width's zoom
+        self.assertAlmostEqual(v.zoom / width_zoom, 612 / 314, delta=0.15)
+        self.assertGreater(v.zoom * 302, v.viewport().width() * 0.9)
+        self.assertLess(v.zoom * 302, v.viewport().width())
+        x, _y = self.shown_center(v, F.Rect(149, 99, 451, 701))
         self.assertAlmostEqual(x, v.viewport().width() / 2, delta=3)
-        self.assertAlmostEqual(y, v.viewport().height() / 2, delta=3)
+
+    def test_keeps_the_place_on_the_page(self):
+        def build(page):
+            page.draw_rect(F.Rect(150, 100, 450, 700), color=(0, 0, 0), width=2)
+        v = self.view(build)
+        v.fit_width()
+        bar = v.verticalScrollBar()
+        w = v.pages[0]
+        bar.setValue(int(w.y() + w.height() * 0.25))
+        APP.processEvents()
+        v.fit_content()
+        APP.processEvents()
+        w = v.pages[0]
+        self.assertAlmostEqual((bar.value() - w.y()) / w.height(), 0.25, delta=0.02)
 
     def test_markups_count_and_hidden_markups_dont(self):
         def build(page):

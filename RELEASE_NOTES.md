@@ -9,6 +9,62 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.13
+
+**New**
+- F11 is Full screen, as in most programs (Ctrl+Shift+L still works); the CAD mouse mode moves to F2.
+- Ctrl+Tab and Ctrl+Shift+Tab go to the next and previous tab, and every tab is the same width (a long name is shortened in the middle; point at the tab for all of it).
+- The fit commands are called Fit to width, Fit to page, Fit to content and Fit to page and markups, and all four are at the end of the zoom box's list on the bottom bar. Fit to content now fills the window's width with what's on the page, leaving out the side margins: good for reading a book on a laptop.
+- Line spacing for text boxes and callouts, in Properties (1 single, 1.5, 2 double...).
+- Ctrl+= zooms in, as well as Ctrl+Plus.
+
+**Fixed**
+- The window can be snapped to half of a laptop's screen: the bottom bar hides its least needed parts when the window is narrow.
+- Undoing (or redoing) back to where you saved takes the * off the tab.
+- Right-to-left text (Persian, Arabic, Hebrew) written with Edit text opens again as one block, not as a separate box for each line.
+
+## 1.20.13 (es)
+
+**Novedades**
+- F11 es Pantalla completa, como en la mayoría de los programas (Ctrl+Shift+L sigue funcionando); el modo del mouse CAD pasa a F2.
+- Ctrl+Tab y Ctrl+Shift+Tab van a la pestaña siguiente y a la anterior, y todas las pestañas tienen el mismo ancho (un nombre largo se acorta por el medio; señale la pestaña para verlo entero).
+- Los cuatro comandos de ajuste (Ajustar al ancho, Ajustar página, Ajustar al contenido y Ajustar página y marcas) están al final de la lista del cuadro de zoom de la barra inferior. Ajustar al contenido ahora llena el ancho de la ventana con lo que hay en la página, sin los márgenes de los lados: ideal para leer un libro en una laptop.
+- Interlineado para cuadros de texto y llamadas, en Propiedades (1 sencillo, 1.5, 2 doble...).
+- Ctrl+= acerca, además de Ctrl+Plus.
+
+**Correcciones**
+- La ventana se puede ajustar a media pantalla de una laptop: la barra inferior oculta lo menos necesario cuando la ventana es angosta.
+- Deshacer (o rehacer) hasta donde guardó quita el * de la pestaña.
+- El texto de derecha a izquierda (persa, árabe, hebreo) escrito con Editar texto vuelve a abrirse como un solo bloque, no como un cuadro aparte para cada línea.
+
+## 1.20.13 (it)
+
+**Novità**
+- F11 è Schermo intero, come nella maggior parte dei programmi (Ctrl+Shift+L funziona ancora); la modalità del mouse CAD passa a F2.
+- Ctrl+Tab e Ctrl+Shift+Tab passano alla scheda successiva e alla precedente, e tutte le schede hanno la stessa larghezza (un nome lungo è accorciato nel mezzo; punta la scheda per vederlo intero).
+- I comandi di adattamento si chiamano Adatta alla larghezza, Adatta alla pagina, Adatta al contenuto e Adatta alla pagina e annotazioni, e tutti e quattro sono in fondo all'elenco della casella dello zoom sulla barra in basso. Adatta al contenuto ora riempie la larghezza della finestra con ciò che c'è nella pagina, senza i margini ai lati: ideale per leggere un libro su un portatile.
+- Interlinea per caselle di testo e callout, in Proprietà (1 singola, 1.5, 2 doppia...).
+- Ctrl+= ingrandisce, oltre a Ctrl+Più.
+
+**Correzioni**
+- La finestra si può agganciare a metà dello schermo di un portatile: la barra in basso nasconde le parti meno necessarie quando la finestra è stretta.
+- Annullando (o ripristinando) fino a dove hai salvato, l'* sparisce dalla scheda.
+- Il testo da destra a sinistra (persiano, arabo, ebraico) scritto con Modifica testo si riapre come un solo blocco, non come una casella separata per ogni riga.
+
+## 1.20.13 (zh_CN)
+
+**新功能**
+- F11 为全屏，与大多数程序一致（Ctrl+Shift+L 仍可使用）；CAD 鼠标模式改为 F2。
+- Ctrl+Tab 和 Ctrl+Shift+Tab 切换到下一个和上一个标签页；所有标签页宽度相同（过长的名称从中间省略，指向标签页可看到完整名称）。
+- 四个适合命令（适合宽度、适合页面、适合内容、适合页面和标注）都在底部栏缩放框列表的末尾。“适合内容”现在让页面上的内容填满窗口宽度，去掉左右边距，适合在笔记本电脑上读书。
+- 文本框和标注框可在“属性”中设置行距（1 为单倍、1.5、2 为双倍……）。
+- 除 Ctrl+Plus 外，Ctrl+= 也可放大。
+
+**修复**
+- 窗口可以贴靠到笔记本电脑屏幕的一半：窗口变窄时，底部栏会隐藏最不常用的部分。
+- 撤销（或重做）回到上次保存的位置时，标签页上的 * 会消失。
+- 用“编辑文本”写入的从右到左文字（波斯语、阿拉伯语、希伯来语）再次作为一个整体打开，而不是每行一个单独的框。
+
 ## 1.20.12
 
 **Fixed**

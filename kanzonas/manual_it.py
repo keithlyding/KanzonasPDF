@@ -19,9 +19,12 @@ alto, i pannelli ai lati e la barra in basso.</p>
 <li>Scegli il PDF.</li>
 </ol>
 <p>Ogni file si apre in una propria scheda, alla pagina e con lo zoom in cui l'avevi lasciato. La
-scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui. La
-freccia all'estremità destra delle schede elenca tutti i documenti aperti: scegline uno per
-mostrarlo, per quanti ce ne siano.</p>
+scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui. Tutte
+le schede hanno la stessa larghezza: un nome lungo è accorciato nel mezzo (la fine resta), e
+puntando una scheda vedi il nome intero e la cartella. <b>Ctrl+Tab</b> passa alla scheda
+successiva e <b>Ctrl+Shift+Tab</b> alla precedente, dall'ultima di nuovo alla prima, come nei
+browser web. La freccia all'estremità destra delle schede elenca tutti i documenti aperti:
+scegline uno per mostrarlo, per quanti ce ne siano.</p>
 <p>Se KanzonasPDF è già aperto, un PDF aperto da Esplora file, da un'e-mail o da un browser si
 apre in una nuova scheda al suo interno e la finestra passa in primo piano (ripristinata se era
 ridotta a icona). Se apri un file già aperto passi alla sua scheda; se il file è cambiato sul
@@ -67,6 +70,9 @@ tolga). Vengono conservati fino a 100 passaggi. Ogni passaggio conserva solo ci�
 ha cambiato, quindi annullare e ripetere è rapido e tutti i 100 passaggi entrano anche in PDF
 molto grandi. La cronologia resta comunque entro un limite di memoria (256 MB per documento, 512 MB
 per tutti i documenti aperti insieme; i passaggi più vecchi vengono eliminati per primi).</p>
+<p>Annullando o ripristinando fino a dove hai salvato il documento l'ultima volta (o l'hai
+aperto), l'* sulla sua scheda sparisce: non c'è niente da salvare. Un passaggio in più in un
+senso o nell'altro lo rimette.</p>
 <p class="tip">Se Annulla diventa grigio prima di tornare al punto di partenza, i passaggi
 precedenti sono oltre i 100 conservati (o il limite di memoria) e non si possono annullare. Il
 file com'era all'apertura resta sul disco finché non lo salvi sopra.</p>
@@ -136,10 +142,15 @@ per tipo: Annotazioni, Forme, Misure, Firma, Campi modulo, Strumenti pagina e Di
 <p>In basso a destra: la navigazione tra le pagine (prima, precedente, numero di pagina,
 successiva, ultima pagina), Adatta alla pagina, Adatta alla larghezza, Dimensioni reali, un
 cursore dello zoom e la casella dello zoom con riduci e ingrandisci, come in PDF-XChange Editor.
-Poi le dimensioni della pagina e la posizione del puntatore ("8.50 &times; 11.00
+L'elenco della casella dello zoom ha, dopo le percentuali, Adatta alla larghezza, Adatta al
+contenuto, Adatta alla pagina e Adatta alla pagina e annotazioni. Poi le dimensioni della pagina e la posizione del puntatore ("8.50 &times; 11.00
 in&nbsp;&nbsp;(1.25, 3.40)": dall'angolo in alto a sinistra della pagina come viene mostrata,
 nelle unità dei righelli), <b>Riusa</b> e la scala di disegno della pagina corrente (in rosso se
 non ne ha una; fai clic per impostarla).</p>
+<p>In una finestra stretta (agganciata a metà schermo, per esempio) la barra tiene la navigazione
+tra le pagine e la casella dello zoom e nasconde il resto finché ci sta: prima la posizione del
+puntatore, poi il cursore dello zoom, i tre pulsanti dello zoom, Riusa e la scala. Tornano
+quando la finestra è di nuovo abbastanza larga.</p>
 <p>Con <b>Riusa</b> attivo (il predefinito), dopo aver disegnato un'annotazione il suo strumento
 resta scelto per la successiva. Disattivo: si torna allo strumento della modalità mouse
 (Seleziona, Mano o Modifica oggetti), come fa il pulsante Reuse di Bluebeam. In entrambi i casi
@@ -257,9 +268,9 @@ tue note.</p>
 <p class="tip">Per dare lo spazio a tutti, usa <b>Pagine &gt; Aggiungi spazio attorno alla
 pagina...</b>: quello spazio fa parte della pagina.</p>
 <ul>
-<li><b>Visualizza &gt; Adatta pagina e annotazioni</b> (anche nell'elenco della casella dello
-zoom) mostra una pagina con tutto ciò che le sta accanto; Adatta pagina e Adatta larghezza
-adattano le pagine come sempre.</li>
+<li><b>Visualizza &gt; Adatta alla pagina e annotazioni</b> (anche nell'elenco della casella dello
+zoom) mostra una pagina con tutto ciò che le sta accanto; Adatta alla pagina e Adatta alla
+larghezza adattano le pagine come sempre.</li>
 <li><b>Revisione &gt; Mostra annotazioni</b> le nasconde o le mostra tutte; <b>Mostra annotazioni
 sulla pagina</b> e <b>Mostra annotazioni fuori dalle pagine</b> nascondono un tipo o l'altro (con
 quelle fuori nascoste, lo spazio attorno alle pagine si richiude).</li>
@@ -335,11 +346,12 @@ clic con il tasto centrale apre il collegamento.</p>
 <p class="shortcut">Ctrl+Più / Ctrl+Meno</p>
 <p class="where">Menu Visualizza; scheda Home &gt; Zoom; il cursore e la casella dello zoom
 nella barra inferiore</p>
-<p>Anche Ctrl+rotellina del mouse esegue lo zoom. <b>Adatta alla larghezza</b> è Ctrl+2, <b>Adatta alla pagina</b> Ctrl+0, <b>Adatta al contenuto</b> Ctrl+3 e <b>Dimensioni reali</b> Ctrl+1.</p>
-<p><b>Visualizza &gt; Adatta al contenuto</b> (anche nell'elenco della casella dello zoom) adatta lo
-zoom a ciò che è disegnato nella pagina, senza i margini vuoti, e lo centra: un piccolo disegno
-su una tavola grande riempie la finestra. Le annotazioni visibili contano come parte del disegno;
-una pagina vuota usa Adatta alla pagina.</p>
+<p>Anche Ctrl+rotellina del mouse esegue lo zoom, e anche <b>Ctrl+=</b> ingrandisce (senza Shift). <b>Adatta alla larghezza</b> è Ctrl+2, <b>Adatta alla pagina</b> Ctrl+0, <b>Adatta al contenuto</b> Ctrl+3 e <b>Dimensioni reali</b> Ctrl+1. I quattro comandi di adattamento sono anche in fondo all'elenco della casella dello zoom.</p>
+<p><b>Visualizza &gt; Adatta al contenuto</b> adatta lo zoom perché ciò che è disegnato nella
+pagina riempia la larghezza della finestra, senza i margini vuoti ai lati, e tiene il punto in cui
+sei nella pagina, come Adatta alla larghezza: un libro con margini ampi si legge più grande su un
+portatile, e un piccolo disegno su una tavola grande riempie la finestra da un lato all'altro. Le
+annotazioni visibili contano come parte del disegno; una pagina vuota usa Adatta alla pagina.</p>
 <p>Nella casella dello zoom, digita una percentuale dal 10% al 6400%: 25.5 e 25,5 funzionano
 entrambi, e anche 1,000 vale 1000%. Uno zoom non intero viene mostrato con un decimale.</p>
 <p>Con la rotellina del mouse la pagina segue subito, un po' sfocata, e torna nitida appena la
@@ -452,7 +464,7 @@ Mano nella modalità del mouse Mano.</p>
 finestra, un pannello o la barra multifunzione, la rotellina scorre ciò che li contiene e ne
 lascia stare il valore: fai clic, oppure usa i tasti freccia o le sue frecce, per cambiarlo.</p>
 <h3 id="navigate-11">Modalità del mouse</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">Scheda Home &gt; Mouse (Seleziona, Mano e CAD); il menu Visualizza; Preferenze
 &gt; Mouse</p>
 <p>Tre modi di lavorare, ognuno con le sue opzioni (vedi <a href="#preferences">Preferenze</a>). La scelta viene ricordata.</p>
@@ -472,7 +484,7 @@ tavola, così puoi muoverti in un disegno con qualsiasi strumento attivo. Come i
 premuto <b>Ctrl</b> e gira la rotellina per scorrere in alto e in basso. Le pagine stanno su
 un'area di lavoro aperta, il puntatore è una <b>croce</b> (tranne con la Mano), la selezione
 funziona come nei programmi CAD e compare la scheda <b>CAD</b>, in primo piano, con Sposta, Copia,
-Ruota e gli altri comandi CAD (vedi <a href="#cad">Modalità CAD</a>). F11 la attiva, e la
+Ruota e gli altri comandi CAD (vedi <a href="#cad">Modalità CAD</a>). F2 la attiva, e la
 disattiva tornando alla modalità che avevi.</li></ul>
 <h3 id="navigate-12">Movimento libero della pagina (trascina la pagina oltre i bordi)</h3>
 <p class="where">Menu Visualizza; sotto la freccia di scheda Visualizza &gt;
@@ -556,19 +568,18 @@ documento finché non li disattivi.</p>
 in caratteri grandi oppure ad alta voce. Si trovano nel menu Visualizza e nella scheda
 <b>Lettura</b> della barra multifunzione.</p>
 <h3 id="reading-0">Schermo intero</h3>
-<p class="shortcut">Ctrl+Shift+L</p>
+<p class="shortcut">F11</p>
 <p class="where">Visualizza &gt; Schermo intero; scheda Lettura &gt; Schermo</p>
 <p>Solo le pagine, su tutto lo schermo: le barre degli strumenti o la barra multifunzione, la
 barra dei menu, i pannelli, le schede e la barra di stato sono nascosti. Porta il puntatore sul
 bordo superiore dello schermo e scende una barra sottile con pagina precedente e successiva,
 zoom, i layout di pagina, Modalità lettura, Leggi questa pagina ed <b>Esci da schermo
 intero</b>; scompare quando il puntatore torna giù.</p>
-<p><b>Esc</b> esce dallo schermo intero, e lo stesso fa di nuovo Ctrl+Shift+L; tutto torna
+<p><b>Esc</b> esce dallo schermo intero, e lo stesso fa di nuovo F11; tutto torna
 com'era. Quando è scelto uno strumento, il primo Esc lo rilascia, come al solito, e il successivo
 esce (anche in Modalità lettura).</p>
-<p class="tip">F11, che molti programmi usano per lo schermo intero, in KanzonasPDF attiva la
-modalità del mouse CAD, e Ctrl+L blocca le annotazioni. Ctrl+Shift+L è vicino al Ctrl+L di
-Acrobat.</p>
+<p class="tip">F11 è lo schermo intero, come nella maggior parte dei programmi; funziona anche
+Ctrl+Shift+L. La modalità del mouse CAD è F2.</p>
 <h3 id="reading-1">Presentazione</h3>
 <p class="shortcut">F5</p>
 <p class="where">Visualizza &gt; Presentazione; scheda Lettura &gt; Schermo</p>
@@ -661,7 +672,7 @@ e Due pagine gira anche le pagine.</p>
 sposta, clic invece di trascinare, una riga di comando su cui digitare, e Sposta, Copia, Ruota e
 gli altri comandi della scheda CAD.</p>
 <h3 id="cad-mode">Attivare la modalità CAD</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">Visualizza &gt; Mouse: CAD; scheda Home &gt; Mouse; Preferenze &gt; Mouse</p>
 <p>La modalità CAD parte con <b>Modifica oggetti</b>, che seleziona tutto insieme: le linee, il
 testo e le immagini del disegno stesso e le annotazioni disegnate sopra (nuvole, linee, note...),
@@ -1399,6 +1410,9 @@ caratteri non hanno (cinese, giapponese, coreano, arabo, greco, russo...) vengon
 inclusi nell'app, tutte.</p>
 <p>Ogni paragrafo prende la direzione dal proprio testo: uno in arabo, persiano o ebraico si legge
 da destra a sinistra ed è allineato a destra, anche nella finestra in cui lo scrivi.</p>
+<p><b>Interlinea</b>, in Proprietà, imposta lo spazio da una riga alla successiva in una casella
+di testo o in un callout: 1 è singola (il predefinito), 1.5 una e mezza, 2 doppia. Una casella
+che segue il suo testo cresce o si riduce con esso.</p>
 <p class="tip">Per scrivere testo che fa parte della pagina, fai clic su un punto vuoto con
 <b>Modifica testo</b> (vedi <a href="#edittext">Modificare il testo del PDF</a>).</p>
 <h3 id="markup-callout">Richiamo</h3>
@@ -5069,7 +5083,7 @@ KanzonasPDF per aggiornarlo, o quando Windows lo chiude per spegnersi o disconne
 <li><b>Chiedi prima di chiudere KanzonasPDF con più documenti aperti</b> (attivato per
 impostazione predefinita). Se uno di essi ha modifiche non salvate, KanzonasPDF chiede
 sempre.</li>
-<li><b>Zoom all'apertura</b>: Adatta larghezza (l'impostazione predefinita), Adatta alla pagina
+<li><b>Zoom all'apertura</b>: Adatta alla larghezza (l'impostazione predefinita), Adatta alla pagina
 (la pagina intera nella finestra), Dimensioni reali (100%), o Lo zoom che aveva alla
 chiusura.</li>
 <li><b>Riapri all'ultima pagina visualizzata</b> (attivato per impostazione predefinita).</li>
@@ -5462,7 +5476,7 @@ salvate</td></tr>
 <tr><td>Comando-Opzione-F</td><td>Sostituisci testo (Comando-H nasconde l'app su un
 Mac)</td></tr>
 </table>
-<p>Per i tasti funzione (F1 questo manuale, F11 modalità CAD, F12 modalità notturna...) tieni
+<p>Per i tasti funzione (F1 questo manuale, F2 modalità CAD, F11 schermo intero, F12 modalità notturna...) tieni
 premuto fn sulla maggior parte delle tastiere Mac. Se macOS usa un tasto per sé, cambialo in
 <b>Visualizza &gt; Scorciatoie da tastiera...</b> o in Impostazioni di Sistema &gt; Tastiera.</p>
 <p>Il tasto Elimina (&#9003;) elimina ciò che è selezionato.</p>
@@ -5564,22 +5578,23 @@ premuto. Su un Mac, la tabella mostra i tasti del Mac.</p>
 <tr><td>Tasti freccia (con qualcosa selezionato)</td><td>Lo spostano di 1 pt; con Shift di 10 pt; con Ctrl di 0,1 pt</td></tr>
 <tr><td>Ctrl+Shift+Più / Meno</td><td>Ruota pagina a destra / a sinistra</td></tr>
 <tr><td>Ctrl+Shift+Up / Down</td><td>Sposta pagina su / giù</td></tr>
-<tr><td>Ctrl+Più / Ctrl+Meno</td><td>Ingrandisci / Riduci</td></tr>
+<tr><td>Ctrl+Più (o Ctrl+=) / Ctrl+Meno</td><td>Ingrandisci / Riduci</td></tr>
 <tr><td>Ctrl+2 / Ctrl+0 / Ctrl+3 / Ctrl+1</td><td>Adatta alla larghezza / Adatta alla pagina / Adatta al contenuto / Dimensioni reali</td></tr>
 <tr><td>Ctrl+F, Invio / F3, Shift+Invio / Shift+F3</td><td>Trova, risultato successivo, risultato precedente</td></tr>
 <tr><td>Ctrl+H</td><td>Sostituisci testo</td></tr>
 <tr><td>Ctrl+Shift+N</td><td>Sposta scheda in una nuova finestra</td></tr>
+<tr><td>Ctrl+Tab / Ctrl+Shift+Tab</td><td>Scheda successiva / scheda precedente</td></tr>
 <tr><td>Alt+Down / Alt+Up</td><td>Commento successivo / precedente</td></tr>
 <tr><td>Alt+Left / Alt+Right</td><td>Indietro / Avanti (dov'eri prima di un salto)</td></tr>
 <tr><td>F1</td><td>Questo manuale</td></tr>
 <tr><td>Ctrl+Shift+P</td><td>Tavolozza dei comandi</td></tr>
 <tr><td>Ctrl+F1</td><td>Comprimi barra multifunzione / espandila di nuovo</td></tr>
 <tr><td>Ctrl+Shift+M</td><td>Mostra barra dei menu: attiva / disattiva (layout con barra multifunzione)</td></tr>
-<tr><td>F11</td><td>Mouse: CAD, attiva / disattiva (disattivandolo si torna a Standard o Mano, quella che avevi)</td></tr>
+<tr><td>F2</td><td>Mouse: CAD, attiva / disattiva (disattivandolo si torna a Standard o Mano, quella che avevi)</td></tr>
 <tr><td>Lettere, Invio (modalità CAD)</td><td>Digita un comando nella riga di comando (M Sposta, CO Copia, RO Ruota...); Invio lo esegue e, su una riga vuota, ripete l'ultimo. Le scorciatoie degli strumenti a una lettera non valgono in modalità CAD (quelle con Shift+lettera sì), a meno che Preferenze &gt; Mouse non disattivi la digitazione nella riga di comando.</td></tr>
 <tr><td>F12</td><td>Attiva / disattiva la Modalità notturna (linee bianche su nero)</td></tr>
 <tr><td>Ctrl+R</td><td>Attiva / disattiva i Righelli</td></tr>
-<tr><td>Ctrl+Shift+L / F5</td><td>Schermo intero (Esc per uscire) / Presentazione</td></tr>
+<tr><td>F11 (o Ctrl+Shift+L) / F5</td><td>Schermo intero (Esc per uscire) / Presentazione</td></tr>
 <tr><td>B / W / L (presentazione)</td><td>Schermo nero / schermo bianco / puntatore laser</td></tr>
 <tr><td>Ctrl+rotellina / Ctrl+Più / Ctrl+Meno / Ctrl+0 (presentazione)</td><td>Zoom dove si trova il puntatore / ingrandisci / riduci / adatta la pagina</td></tr>
 <tr><td>Alt+Sinistra / Alt+Destra (presentazione)</td><td>Torna alla pagina lasciata da un collegamento / di nuovo avanti</td></tr>

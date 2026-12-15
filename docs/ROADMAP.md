@@ -297,6 +297,31 @@ a decision changes or a piece of work lands. Details of each version are in
   file has some (a PDF/A file has to keep both the same); below them what the file is (size,
   pages, page size, PDF version, the programs that made it, its dates, its protection, PDF/A,
   tagged). Batch processing's Set document properties still does many files at once.
+- 1.20.13 (MrWorldAr, #179, #217, #218; the owner, 15 Dec 2026: "Fix the bugs, add ctrl+tab
+  and ctrl + shift + tab, equalize tab sizes, add a fit to width and a fit to content ... Change
+  cad mode to something different. In most apps, f11 is full screen ... Add the line-height
+  setting"):
+  - **Fit to width, Fit to page, Fit to content, Fit to page and markups**: the fit commands'
+    names (the owner: "they need to be called fit to width, fit to content, fit to page,
+    etc"), all four at the end of the zoom box's list on the bottom bar, no new buttons (the
+    owner, 15 Dec 2026: "No don't add buttons. Use the same format as what's already in the
+    bottom right"). **Fit to content** now fits the content's width (the side margins left
+    out, the place on the page kept), as ReadEra's and Acrobat's Fit Visible: "The contents'
+    width" (the owner). Spanish keeps Ajustar página (Ajustar a página is Snap to page).
+  - **F11 is Full screen** (Ctrl+Shift+L still works), **F2 the CAD mouse** (the owner:
+    "Don't take up a hot key that is commonly used in adobe or a web browser for something
+    else that is regularly used by people"). Saved shortcuts follow the renamed commands.
+  - **Ctrl+Tab and Ctrl+Shift+Tab** go to the next and previous tab; every tab is the same
+    width, a long name shortened in the middle. **Ctrl+=** zooms in too.
+  - **Half-screen**: the bottom bar hides its least needed parts in a narrow window (the
+    window's narrowest went from 951 to under 500 pixels), so Windows can snap it to half a
+    laptop's screen.
+  - **The * clears** when undo or redo goes back to where the document was saved or opened.
+  - **Right-to-left text written by the app is one block again** in Edit text (each line
+    opened as a box of its own: its rows are drawn as forms, which the block's marker didn't
+    count as letters, and they end on the right).
+  - **Line spacing** for text boxes and callouts (Properties): single as before; other
+    spacings are laid out from rich text, as right-to-left text already was.
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.
@@ -327,6 +352,13 @@ The owner sets this list; nothing below is promised until it's here.
   - **A hint between Select and Edit objects** (the owner: "I like the hint idea as a first
     step for edit vs select"): clicking the page's own content with Select, or a markup with
     Edit objects, says which tool picks it.
+  - **Capture area by a freehand shape** (MrWorldAr, #218; the owner, 15 Dec 2026: "Put the
+    freehand shape capture on the roadmap"; not scheduled): Capture area takes a lasso as
+    well as a box, what's outside the shape left out of the picture.
+  - **A freehand eraser** (MrWorldAr, #218; the owner, 15 Dec 2026: "Not sure on the freehand
+    eraser... add it to the roadmap though"; not scheduled, to be decided): the Eraser drawn
+    across ink, either taking out only the parts of strokes it touches (as a real eraser) or
+    a lasso taking whole strokes. Today it deletes a markup clicked or those in a box.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against

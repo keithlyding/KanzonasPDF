@@ -205,8 +205,8 @@ class Modes(Window):
         self.open()
         line = self.w.cad_command_line()
         from kanzonas.palette import Finder
-        Finder(self.w).remember("Fit page")
-        self.assertEqual(line.last, ("action", "Fit page"))
+        Finder(self.w).remember("Fit to page")
+        self.assertEqual(line.last, ("action", "Fit to page"))
 
     def test_the_list_goes_with_the_bar_and_the_focus(self):
         self.open()

@@ -141,15 +141,17 @@ class FullScreen(_Base):
         self.assertEqual(bar.y(), 0)
         move(400)
         self.assertFalse(bar.isVisible())
-        w.a_full_screen.trigger()                   # Ctrl+Shift+L again: back
+        w.a_full_screen.trigger()                   # F11 again: back
         APP.processEvents()
         self.assertFalse(w.isFullScreen())
         self.assertFalse(bar.isVisible())
 
     def test_shortcuts(self):
-        self.assertEqual(self.w.a_full_screen.shortcut().toString(), "Ctrl+Shift+L")
+        # F11, as in most programs (MrWorldAr, #218); Ctrl+Shift+L, its key before, too
+        self.assertEqual([k.toString() for k in self.w.a_full_screen.shortcuts()],
+                         ["F11", "Ctrl+Shift+L"])
         self.assertEqual(self.w.a_present.shortcut().toString(), "F5")
-        self.assertEqual(self.w.a_cad_mouse.shortcut().toString(), "F11")    # (unchanged)
+        self.assertEqual(self.w.a_cad_mouse.shortcut().toString(), "F2")
         self.assertEqual(self.w.a_lock.shortcut().toString(), "Ctrl+L")
 
 

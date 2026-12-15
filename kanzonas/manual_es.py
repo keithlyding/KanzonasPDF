@@ -23,8 +23,11 @@ los paneles a los lados y la barra de abajo.</p>
 </ol>
 <p>Cada archivo se abre en su propia pestaña, en la página y con el zoom con que lo dejó. La
 pestaña de delante tiene una línea azul arriba; los nombres de las demás se ven un poco más
-tenues. La flecha del extremo derecho de las pestañas muestra la lista de todos los documentos
-abiertos: elija uno para verlo, por muchos que haya.</p>
+tenues. Todas las pestañas tienen el mismo ancho: un nombre largo se acorta por el medio (su
+final queda), y al señalar una pestaña se ve el nombre entero y la carpeta. <b>Ctrl+Tab</b> va a
+la pestaña siguiente y <b>Ctrl+Shift+Tab</b> a la anterior, de la última vuelve a la primera,
+como en los navegadores web. La flecha del extremo derecho de las pestañas muestra la lista de
+todos los documentos abiertos: elija uno para verlo, por muchos que haya.</p>
 <p>Si KanzonasPDF ya está abierto, un PDF que se abre desde el Explorador, un correo electrónico o
 un navegador se abre en una nueva pestaña en él, y la ventana pasa al frente (se restaura si
 estaba minimizada). Abrir un archivo que ya está abierto cambia a su pestaña; si el archivo
@@ -71,6 +74,8 @@ quite). Se conservan hasta 100 pasos. Cada paso guarda solo lo que cambió la ed
 deshacer y rehacer son rápidos y los 100 pasos caben incluso en PDF muy grandes. El historial
 sigue sin superar un límite de memoria (256 MB por documento, 512 MB para todos los documentos
 abiertos juntos; los pasos más antiguos se descartan primero).</p>
+<p>Al deshacer o rehacer hasta donde guardó el documento por última vez (o lo abrió), el * de su
+pestaña desaparece: no hay nada que guardar. Un paso más en cualquier sentido lo vuelve a poner.</p>
 <p class="tip">Si Deshacer se pone gris antes de volver al punto de partida, los pasos anteriores
 quedan fuera de los 100 que se conservan (o del límite de memoria) y no se pueden deshacer. El
 archivo tal como se abrió sigue en el disco hasta que lo guarde encima.</p>
@@ -138,11 +143,17 @@ Dibujo.</p>
 <h3 id="start-statusbar">Barra inferior</h3>
 <p>Abajo a la derecha: la navegación de páginas (primera, anterior, número de página, siguiente,
 última página), Ajustar página, Ajustar al ancho, Tamaño real, un control deslizante de zoom y el
-cuadro de zoom con alejar y acercar, como PDF-XChange Editor. Luego el tamaño de la página y
+cuadro de zoom con alejar y acercar, como PDF-XChange Editor. La lista del cuadro de zoom tiene,
+después de los porcentajes, Ajustar al ancho, Ajustar al contenido, Ajustar página y Ajustar
+página y marcas. Luego el tamaño de la página y
 dónde está el puntero en ella ("8.50 &times; 11.00 in&nbsp;&nbsp;(1.25, 3.40)": desde la esquina
 superior izquierda de la página tal como se ve, en las unidades de las reglas), <b>Reutilizar</b>,
 y la escala del dibujo de la página actual (en rojo cuando no tiene ninguna; haga clic en ella
 para establecerla).</p>
+<p>En una ventana angosta (ajustada a media pantalla, por ejemplo) la barra conserva la
+navegación de páginas y el cuadro de zoom y oculta lo demás hasta que cabe: primero el lugar del
+puntero, luego el control deslizante de zoom, los tres botones de zoom, Reutilizar y la escala.
+Vuelven cuando la ventana tiene de nuevo el ancho suficiente.</p>
 <p><b>Reutilizar</b> activado (lo predeterminado): después de dibujar una marca, su herramienta
 queda elegida para la siguiente. Desactivado: se vuelve a la herramienta del modo del mouse
 (Seleccionar, Mano o Editar objetos), como el botón Reuse de Bluebeam. En ambos casos lo que
@@ -334,11 +345,12 @@ el botón central abre el vínculo.</p>
 <p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
 <p class="where">Menú Ver; pestaña Inicio &gt; Zoom; el control deslizante y el cuadro de zoom
 de la barra inferior</p>
-<p>Ctrl+rueda del mouse también acerca y aleja. <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0, <b>Ajustar al contenido</b> Ctrl+3 y <b>Tamaño real</b> Ctrl+1.</p>
-<p><b>Ver &gt; Ajustar al contenido</b> (también en la lista del cuadro de zoom) ajusta el zoom a lo
-que está dibujado en la página, sin sus márgenes vacíos, y lo centra: un dibujo pequeño en un
-plano grande llena la ventana. Las marcas visibles cuentan como parte del dibujo; una página en
-blanco usa Ajustar página.</p>
+<p>Ctrl+rueda del mouse también acerca y aleja, y <b>Ctrl+=</b> también acerca (sin Shift). <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0, <b>Ajustar al contenido</b> Ctrl+3 y <b>Tamaño real</b> Ctrl+1. Los cuatro comandos de ajuste están también al final de la lista del cuadro de zoom.</p>
+<p><b>Ver &gt; Ajustar al contenido</b> ajusta el zoom para que lo dibujado en la página llene el
+ancho de la ventana, sin sus márgenes vacíos de los lados, y conserva su lugar en la página, como
+Ajustar al ancho: un libro con márgenes anchos se lee más grande en una laptop, y un dibujo
+pequeño en un plano grande llena la ventana de lado a lado. Las marcas visibles cuentan como
+parte del dibujo; una página en blanco usa Ajustar página.</p>
 <p>En el cuadro de zoom, escriba un porcentaje del 10% al 6400%: 25.5 y 25,5 funcionan igual, y
 1,000 es 1000%. Un zoom que no es un porcentaje entero se muestra con un decimal.</p>
 <p>Con la rueda del mouse la página sigue al instante, algo borrosa, y se dibuja nítida en cuanto
@@ -447,7 +459,7 @@ Mano en el modo del mouse Mano.</p>
 ventana, un panel o la cinta, la rueda desplaza lo que lo contiene y deja su valor como está:
 haga clic en él, o use las teclas de flecha o sus flechas, para cambiarlo.</p>
 <h3 id="navigate-11">Modo del mouse</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">Pestaña Inicio &gt; Mouse (Seleccionar, Mano y CAD); el menú Ver; Preferencias
 &gt; Mouse</p>
 <p>Tres maneras de trabajar, cada una con sus propias opciones (vea <a href="#preferences">Preferencias</a>). Su elección se recuerda.</p>
@@ -467,7 +479,7 @@ mueve la hoja, de modo que puede recorrer un dibujo con cualquier herramienta ac
 Bluebeam, mantenga presionada <b>Ctrl</b> y gire la rueda para desplazarse hacia arriba y hacia
 abajo. Las páginas están sobre un lienzo abierto, el puntero es una <b>cruz</b> (excepto con la
 Mano), la selección funciona como en CAD y aparece la pestaña <b>CAD</b>, al frente, con Mover,
-Copiar, Girar y los demás comandos CAD (vea <a href="#cad">Modo CAD</a>). F11 lo activa, y otra
+Copiar, Girar y los demás comandos CAD (vea <a href="#cad">Modo CAD</a>). F2 lo activa, y otra
 vez vuelve al modo que tenía.</li></ul>
 <h3 id="navigate-12">Movimiento libre de la página (arrastrar la página más allá de sus bordes)</h3>
 <p class="where">Menú Ver; bajo la flecha de pestaña Ver &gt; Visualización</p>
@@ -548,18 +560,18 @@ demás lugares. Quedan activadas para todos los documentos hasta que las desacti
 <p class="intro">Lea en toda la pantalla, con una página o dos lado a lado, como texto grande y
 sencillo, o en voz alta. Están en el menú Ver y en la pestaña <b>Lectura</b> de la cinta.</p>
 <h3 id="reading-0">Pantalla completa</h3>
-<p class="shortcut">Ctrl+Shift+L</p>
+<p class="shortcut">F11</p>
 <p class="where">Ver &gt; Pantalla completa; pestaña Lectura &gt; Pantalla</p>
 <p>Solo las páginas, en toda la pantalla: se ocultan las barras de herramientas o la cinta, la
 barra de menús, los paneles, las pestañas y la barra de estado. Lleve el puntero hasta el borde
 superior de la pantalla y baja una barra delgada con la página anterior y la siguiente, el zoom,
 las disposiciones de páginas, Vista de lectura, Leer esta página y <b>Salir de pantalla
 completa</b>; se va cuando el puntero vuelve a bajar.</p>
-<p><b>Escape</b> sale de la pantalla completa, y también Ctrl+Shift+L otra vez; todo vuelve a
+<p><b>Escape</b> sale de la pantalla completa, y también F11 otra vez; todo vuelve a
 quedar como estaba. Si hay una herramienta elegida, el primer Escape la suelta, como siempre, y
 el siguiente sale (también desde la Vista de lectura).</p>
-<p class="tip">F11, que muchos programas usan para la pantalla completa, activa el modo del mouse
-CAD en KanzonasPDF, y Ctrl+L bloquea marcas. Ctrl+Shift+L se parece al Ctrl+L de Acrobat.</p>
+<p class="tip">F11 es la pantalla completa, como en la mayoría de los programas; Ctrl+Shift+L
+también funciona. El modo del mouse CAD es F2.</p>
 <h3 id="reading-1">Presentación</h3>
 <p class="shortcut">F5</p>
 <p class="where">Ver &gt; Presentación; pestaña Lectura &gt; Pantalla</p>
@@ -651,7 +663,7 @@ detiene. En Una sola página y Dos páginas también pasa las páginas.</p>
 clic en lugar de arrastrar, una línea de comandos en la que escribir, y Mover, Copiar, Girar y los
 demás comandos de la pestaña CAD.</p>
 <h3 id="cad-mode">Activar el modo CAD</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">Ver &gt; Mouse: CAD; pestaña Inicio &gt; Mouse; Preferencias &gt; Mouse</p>
 <p>El modo CAD empieza con <b>Editar objetos</b>, que selecciona todo a la vez: las líneas, el
 texto y las imágenes propios del dibujo y las marcas dibujadas encima (nubes, líneas, notas...), en
@@ -1386,6 +1398,9 @@ igual en todas partes. Las letras que esas fuentes no tienen (chino, japonés, c
 griego, ruso...) se toman de fuentes incluidas en la aplicación, todos sus caracteres.</p>
 <p>Cada párrafo toma su dirección de su propio texto: uno en árabe, persa o hebreo se lee de
 derecha a izquierda y se alinea a la derecha, también en la ventana donde lo escribe.</p>
+<p><b>Interlineado</b>, en Propiedades, fija el espacio de una línea a la siguiente en un cuadro
+de texto o una llamada: 1 es sencillo (lo predeterminado), 1.5 uno y medio, 2 doble. Un cuadro
+que sigue a su texto crece o se achica con él.</p>
 <p class="tip">Para escribir texto que forme parte de la página, haga clic en un lugar vacío con
 <b>Editar texto</b> (vea <a href="#edittext">Editar el texto propio del PDF</a>).</p>
 <h3 id="markup-callout">Llamada</h3>
@@ -5454,7 +5469,7 @@ guardar</td></tr>
 <tr><td>Comando-Opción-F</td><td>Reemplazar texto (Comando-H oculta la aplicación en un
 Mac)</td></tr>
 </table>
-<p>Para las teclas de función (F1 este manual, F11 modo CAD, F12 modo nocturno...) mantenga
+<p>Para las teclas de función (F1 este manual, F2 modo CAD, F11 pantalla completa, F12 modo nocturno...) mantenga
 pulsada fn en la mayoría de los teclados de Mac. Si macOS usa una tecla para sí mismo, cámbiela en
 <b>Ver &gt; Métodos abreviados de teclado...</b> o en Ajustes del Sistema &gt; Teclado.</p>
 <p>La tecla Eliminar (&#9003;) elimina lo seleccionado.</p>
@@ -5556,22 +5571,23 @@ tecla presionada. En un Mac, la tabla muestra las teclas del Mac.</p>
 <tr><td>Teclas de flecha (con algo seleccionado)</td><td>Moverlo 1 pt; con Shift, 10 pt; con Ctrl, 0.1 pt</td></tr>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>Girar página a la derecha / a la izquierda</td></tr>
 <tr><td>Ctrl+Shift+Up / Down</td><td>Mover página hacia arriba / hacia abajo</td></tr>
-<tr><td>Ctrl+Plus / Ctrl+Minus</td><td>Acercar / Alejar</td></tr>
+<tr><td>Ctrl+Plus (o Ctrl+=) / Ctrl+Minus</td><td>Acercar / Alejar</td></tr>
 <tr><td>Ctrl+2 / Ctrl+0 / Ctrl+3 / Ctrl+1</td><td>Ajustar al ancho / ajustar página / ajustar al contenido / tamaño real</td></tr>
 <tr><td>Ctrl+F, Enter / F3, Shift+Enter / Shift+F3</td><td>Buscar, coincidencia siguiente, coincidencia anterior</td></tr>
 <tr><td>Ctrl+H</td><td>Reemplazar texto</td></tr>
 <tr><td>Ctrl+Shift+N</td><td>Mover pestaña a una nueva ventana</td></tr>
+<tr><td>Ctrl+Tab / Ctrl+Shift+Tab</td><td>Pestaña siguiente / pestaña anterior</td></tr>
 <tr><td>Alt+Down / Alt+Up</td><td>Comentario siguiente / anterior</td></tr>
 <tr><td>Alt+Left / Alt+Right</td><td>Atrás / Adelante (donde estaba antes de un salto)</td></tr>
 <tr><td>F1</td><td>Este manual</td></tr>
 <tr><td>Ctrl+Shift+P</td><td>Paleta de comandos</td></tr>
 <tr><td>Ctrl+F1</td><td>Contraer cinta / volver a expandirla</td></tr>
 <tr><td>Ctrl+Shift+M</td><td>Mostrar barra de menús: activar / desactivar (diseño con cinta)</td></tr>
-<tr><td>F11</td><td>Mouse: CAD, activar / desactivar (al desactivarlo vuelve a Estándar o Mano, el que tenía)</td></tr>
+<tr><td>F2</td><td>Mouse: CAD, activar / desactivar (al desactivarlo vuelve a Estándar o Mano, el que tenía)</td></tr>
 <tr><td>Letras, Enter (modo CAD)</td><td>Escribir un comando en la línea de comandos (M Mover, CO Copiar, RO Girar...); Enter lo ejecuta y, con la línea vacía, repite el último. Los atajos de una sola letra de las herramientas no se aplican en el modo CAD (los de Shift y una letra, sí), salvo que Preferencias &gt; Mouse desactive escribir en la línea de comandos.</td></tr>
 <tr><td>F12</td><td>Activar / desactivar el modo nocturno (líneas blancas sobre negro)</td></tr>
 <tr><td>Ctrl+R</td><td>Activar / desactivar las reglas</td></tr>
-<tr><td>Ctrl+Shift+L / F5</td><td>Pantalla completa (Escape sale) / Presentación</td></tr>
+<tr><td>F11 (o Ctrl+Shift+L) / F5</td><td>Pantalla completa (Escape sale) / Presentación</td></tr>
 <tr><td>B / W / L (presentación)</td><td>Pantalla negra / pantalla blanca / puntero láser</td></tr>
 <tr><td>Ctrl+rueda / Ctrl+Plus / Ctrl+Minus / Ctrl+0 (presentación)</td><td>Zoom donde está el puntero / acercar / alejar / ajustar la página</td></tr>
 <tr><td>Alt+Izquierda / Alt+Derecha (presentación)</td><td>Volver a la página que dejó un vínculo / avanzar otra vez</td></tr>

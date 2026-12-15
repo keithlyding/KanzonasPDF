@@ -13774,3 +13774,45 @@ msgstr "文档的标题、作者、主题和关键词，以及文件的信息"
 
 msgid "{n} more: Enter goes through them all"
 msgstr "还有 {n} 处：按 Enter 逐一查看全部"
+
+msgid "Fit to &width"
+msgstr "适合宽度(&W)"
+
+msgid "Fit to &page"
+msgstr "适合页面(&P)"
+
+msgid "Fit to content"
+msgstr "适合内容"
+
+msgid "Fit to page and &markups"
+msgstr "适合页面和标注(&M)"
+
+msgid "Fit to width"
+msgstr "适合宽度"
+
+msgid "Fit to page"
+msgstr "适合页面"
+
+msgid "Fit to page (whole page in the window)"
+msgstr "适合页面（窗口中显示整页）"
+
+msgid "Zoom so what is drawn on the page fills the window's width, leaving out its empty side margins"
+msgstr "缩放到页面上绘制的内容填满窗口宽度，不含左右空白边距"
+
+msgid "Scroll wheel: one page per step when the whole page fits (zoom with Fit to page)"
+msgstr "滚轮：整页可见时每滚动一格翻一页（使用“适合页面”缩放）"
+
+msgid "Next tab"
+msgstr "下一个标签页"
+
+msgid "Previous tab"
+msgstr "上一个标签页"
+
+msgid "Line spacing"
+msgstr "行距"
+
+msgid "The space from one line to the next: 1 is single, 1.5 one and a half, 2 double"
+msgstr "一行到下一行的间距：1 为单倍，1.5 为 1.5 倍，2 为双倍"
+
+msgid "Like AutoCAD: the scroll wheel zooms at the cursor; hold the wheel down and drag to move the sheet; a plus cursor; click, move, click for a box (left to right selects what's inside, right to left what it touches) or hold the button for a lasso; the CAD tab's commands (F2 switches CAD on and off)"
+msgstr "与 AutoCAD 相同：滚轮以光标为中心缩放；按住滚轮拖动可移动图纸；十字光标；单击、移动、再单击可拉出选择框（从左到右选择框内的对象，从右到左选择与框接触的对象），或按住按钮进行套索选择；使用 CAD 选项卡中的命令（F2 开启或关闭 CAD 模式）"
