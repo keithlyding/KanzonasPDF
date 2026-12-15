@@ -148,8 +148,8 @@ después de los porcentajes, Ajustar al ancho, Ajustar al contenido, Ajustar pá
 página y marcas. Luego el tamaño de la página y
 dónde está el puntero en ella ("8.50 &times; 11.00 in&nbsp;&nbsp;(1.25, 3.40)": desde la esquina
 superior izquierda de la página tal como se ve, en las unidades de las reglas), <b>Reutilizar</b>,
-y la escala del dibujo de la página actual (en rojo cuando no tiene ninguna; haga clic en ella
-para establecerla).</p>
+y la escala del dibujo de la página actual (en gris, "sin establecer", cuando no tiene
+ninguna; haga clic en ella para establecerla).</p>
 <p>En una ventana angosta (ajustada a media pantalla, por ejemplo) la barra conserva la
 navegación de páginas y el cuadro de zoom y oculta lo demás hasta que cabe: primero el lugar del
 puntero, luego el control deslizante de zoom, los tres botones de zoom, Reutilizar y la escala.

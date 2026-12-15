@@ -17,6 +17,7 @@ see the English.
 - The fit commands are called Fit to width, Fit to page, Fit to content and Fit to page and markups, and all four are at the end of the zoom box's list on the bottom bar. Fit to content now fills the window's width with what's on the page, leaving out the side margins: good for reading a book on a laptop.
 - Line spacing for text boxes and callouts, in Properties (1 single, 1.5, 2 double...).
 - Ctrl+= zooms in, as well as Ctrl+Plus.
+- The bottom bar's "Scale: not set" is plain gray, not red: a page with no scale isn't an error.
 
 **Fixed**
 - The window can be snapped to half of a laptop's screen: the bottom bar hides its least needed parts when the window is narrow.
@@ -31,6 +32,7 @@ see the English.
 - Los cuatro comandos de ajuste (Ajustar al ancho, Ajustar página, Ajustar al contenido y Ajustar página y marcas) están al final de la lista del cuadro de zoom de la barra inferior. Ajustar al contenido ahora llena el ancho de la ventana con lo que hay en la página, sin los márgenes de los lados: ideal para leer un libro en una laptop.
 - Interlineado para cuadros de texto y llamadas, en Propiedades (1 sencillo, 1.5, 2 doble...).
 - Ctrl+= acerca, además de Ctrl+Plus.
+- "Escala: sin establecer" en la barra inferior ahora es gris, no rojo: una página sin escala no es un error.
 
 **Correcciones**
 - La ventana se puede ajustar a media pantalla de una laptop: la barra inferior oculta lo menos necesario cuando la ventana es angosta.
@@ -45,6 +47,7 @@ see the English.
 - I comandi di adattamento si chiamano Adatta alla larghezza, Adatta alla pagina, Adatta al contenuto e Adatta alla pagina e annotazioni, e tutti e quattro sono in fondo all'elenco della casella dello zoom sulla barra in basso. Adatta al contenuto ora riempie la larghezza della finestra con ciò che c'è nella pagina, senza i margini ai lati: ideale per leggere un libro su un portatile.
 - Interlinea per caselle di testo e callout, in Proprietà (1 singola, 1.5, 2 doppia...).
 - Ctrl+= ingrandisce, oltre a Ctrl+Più.
+- "Scala: non impostata" nella barra in basso ora è grigia, non rossa: una pagina senza scala non è un errore.
 
 **Correzioni**
 - La finestra si può agganciare a metà dello schermo di un portatile: la barra in basso nasconde le parti meno necessarie quando la finestra è stretta.
@@ -59,6 +62,7 @@ see the English.
 - 四个适合命令（适合宽度、适合页面、适合内容、适合页面和标注）都在底部栏缩放框列表的末尾。“适合内容”现在让页面上的内容填满窗口宽度，去掉左右边距，适合在笔记本电脑上读书。
 - 文本框和标注框可在“属性”中设置行距（1 为单倍、1.5、2 为双倍……）。
 - 除 Ctrl+Plus 外，Ctrl+= 也可放大。
+- 底部栏的“比例：未设置”改为普通灰色，不再是红色：没有比例的页面并不是错误。
 
 **修复**
 - 窗口可以贴靠到笔记本电脑屏幕的一半：窗口变窄时，底部栏会隐藏最不常用的部分。

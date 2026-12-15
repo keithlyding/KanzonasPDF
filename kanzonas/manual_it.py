@@ -145,8 +145,8 @@ cursore dello zoom e la casella dello zoom con riduci e ingrandisci, come in PDF
 L'elenco della casella dello zoom ha, dopo le percentuali, Adatta alla larghezza, Adatta al
 contenuto, Adatta alla pagina e Adatta alla pagina e annotazioni. Poi le dimensioni della pagina e la posizione del puntatore ("8.50 &times; 11.00
 in&nbsp;&nbsp;(1.25, 3.40)": dall'angolo in alto a sinistra della pagina come viene mostrata,
-nelle unità dei righelli), <b>Riusa</b> e la scala di disegno della pagina corrente (in rosso se
-non ne ha una; fai clic per impostarla).</p>
+nelle unità dei righelli), <b>Riusa</b> e la scala di disegno della pagina corrente (in grigio,
+"non impostata", se non ne ha una; fai clic per impostarla).</p>
 <p>In una finestra stretta (agganciata a metà schermo, per esempio) la barra tiene la navigazione
 tra le pagine e la casella dello zoom e nasconde il resto finché ci sta: prima la posizione del
 puntatore, poi il cursore dello zoom, i tre pulsanti dello zoom, Riusa e la scala. Tornano

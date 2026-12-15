@@ -138,8 +138,8 @@ page, Fit to width, Actual size, a zoom slider and the zoom box with zoom out an
 PDF-XChange Editor. The zoom box's list has Fit to width, Fit to content, Fit to page and Fit to
 page and markups after its percentages. Then the page's size and where the pointer is on it ("8.50 &times; 11.00
 in&nbsp;&nbsp;(1.25, 3.40)": from the page's top-left corner as it's shown, in the rulers'
-units), <b>Reuse</b>, and the current page's drawing scale (red when it has none; click it to
-set it).</p>
+units), <b>Reuse</b>, and the current page's drawing scale (in plain gray, "not set", when it has
+none; click it to set it).</p>
 <p>In a narrow window (snapped to half the screen, say) the bar keeps the page navigation and the
 zoom box and hides the rest until it fits: first the pointer's place, then the zoom slider, the
 three zoom buttons (Fit to page, Fit to width, Actual size), Reuse and the scale. They come back when the window is wide enough again.</p>
