@@ -223,8 +223,8 @@ class PreferencesDialog(QDialog):
         self.confirm_exit.setChecked(win.settings.value("confirm_exit", "true") != "false")
         form.addRow(self.confirm_exit)
         self.open_view = QComboBox()
-        for key, label in (("width", tr("Fit width")),
-                           ("page", tr("Fit page (whole page in the window)")),
+        for key, label in (("width", tr("Fit to width")),
+                           ("page", tr("Fit to page (whole page in the window)")),
                            ("actual", tr("Actual size (100%)")),
                            ("last", tr("The zoom it had when I closed it"))):
             self.open_view.addItem(label, key)

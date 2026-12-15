@@ -30,7 +30,7 @@ from . import find_text, spaces
 from .page_widget import PageWidget
 
 PAGE_GAP = 12
-CONTENT_BOX_PIXELS = 1600   # Fit content measures the page in a render this long at most
+CONTENT_BOX_PIXELS = 1600   # Fit to content measures the page in a render this long at most
 # tools whose selection is the page's own content (Edit objects; Edit text, the text it
 # selects with a click): Copy, Cut, Paste and Duplicate work on it as page content
 OBJECT_TOOLS = ("editobjects", "edittext")
@@ -93,6 +93,13 @@ def _page_held(doc):
 
 atexit.register(gc.unfreeze)    # (Python's last collection skips what's set aside)
 
+
+# Where the document was when last saved (or opened), in the undo and redo lists: the step
+# on top of the undo list (_BOTTOM: none) and the one on top of the redo list (None: none).
+# Undo or redo back there clears the unsaved-changes mark (the * on the tab; MrWorldAr,
+# #217). Steps are told apart by identity; a step that comes back as a new object (a copy of
+# the whole document) leaves the mark on, as does any change made outside modify.
+_BOTTOM = object()
 
 # The undo and redo lists hold three kinds of step: bytes (the whole document saved before
 # the edit, as up to 1.6, where the journal can't serve), _JStep (entries in MuPDF's journal)
@@ -1060,6 +1067,7 @@ class DocumentView(QScrollArea):
         self._search_gen = 0            # bumped to stop a running search
         self._undo = []
         self._redo = []
+        self._clean_mark = (_BOTTOM, None)  # as opened: nothing to undo or redo
         self._pan_origin = None
         self._clear_caches()
         self._fonts_added = False
@@ -1289,7 +1297,7 @@ class DocumentView(QScrollArea):
             self._show_spread(before)
 
     def set_page_layout(self, layout, cover=None):
-        """View > Page layout. The page in view stays in view; Fit width / Fit page fit
+        """View > Page layout. The page in view stays in view; Fit to width / Fit to page fit
         the new layout."""
         if layout not in PAGE_LAYOUTS:
             layout = "continuous"
@@ -1755,7 +1763,7 @@ class DocumentView(QScrollArea):
         self.show_whole_page(page)
 
     def fit_markups(self):
-        """Zoom > Fit page and markups: the page in view with the markups kept beside it (its
+        """Zoom > Fit to page and markups: the page in view with the markups kept beside it (its
         room around it) in the window, centered."""
         page = self.current_page()
         r = self.page_rects[page]
@@ -1822,38 +1830,33 @@ class DocumentView(QScrollArea):
         return box
 
     def fit_content(self):
-        """View > Fit content (Ctrl+3): zoom to what is drawn on the page in view, leaving out
-        its empty margins (as Acrobat's Fit Visible), centered in the window. A blank page:
-        Fit page."""
+        """View > Fit to content (Ctrl+3): zoom so what is drawn on the page in view fills the
+        window's width, its empty side margins left out (as Acrobat's Fit Visible), and keep
+        the place on the page, as Fit to width does. A blank page: Fit to page."""
         page = self.current_page()
         box = self.content_box(page)
         if box is None or box.is_empty:
             self.fit_page()
             return
-        pad = max(box.width, box.height) * 0.02 + 4     # a little paper around it
-        box = pymupdf.Rect(box.x0 - pad, box.y0 - pad, box.x1 + pad, box.y1 + pad)
-        # (zoomed in, both scroll bars usually show: room for them)
-        avail_w = self.viewport().width() - 2 * PAGE_GAP
-        avail_h = self.viewport().height() - 2 * PAGE_GAP
+        pad = box.width * 0.02 + 4                      # a little paper either side
+        box = pymupdf.Rect(box.x0 - pad, box.y0, box.x1 + pad, box.y1)
+        avail = self.viewport().width() - 2 * PAGE_GAP - 4
         if not self.verticalScrollBar().isVisible():
-            avail_w -= self.verticalScrollBar().sizeHint().width()
-        if not self.horizontalScrollBar().isVisible():
-            avail_h -= self.horizontalScrollBar().sizeHint().height()
-        self.set_zoom(min(avail_w / box.width, avail_h / box.height), keep_fit=True)
+            avail -= self.verticalScrollBar().sizeHint().width()
+        self.set_zoom(avail / box.width, keep_fit=True)
         self.fit_mode = "content"
-        self._show_index(page)
         self._center_box(page, box)
-        # again once the scroll bars that the new zoom brings have taken their room
+        # again once a scroll bar that the new zoom brings has taken its room
         QTimer.singleShot(0, lambda: self._center_box(page, box, later=True))
 
     def _center_box(self, page, box, later=False):
+        """Scroll sideways so the middle of box (page points) is in the middle of the window."""
         import shiboken6
         if later and (not shiboken6.isValid(self) or self.fit_mode != "content" or
                       page >= len(self.pages)):
             return
         w = self.pages[page]
         mid = w.mapTo(self.widget(), w.shown_rect(box).center().toPoint())
-        self.verticalScrollBar().setValue(int(mid.y() - self.viewport().height() / 2))
         self.horizontalScrollBar().setValue(int(mid.x() - self.viewport().width() / 2))
         self._on_scroll()
 
@@ -2687,6 +2690,7 @@ class DocumentView(QScrollArea):
         self.commit_pending()           # a text edit in progress becomes its own undo step
         from . import cad_select
         cad_select.drop(self)
+        was_clean = not self._dirty
         # a burst of arrow-key nudges is one undo step: later presses join the first one
         merge = getattr(self, "_merge_edit", False) and bool(self._undo)
         journal = self._journal_now()
@@ -2764,7 +2768,12 @@ class DocumentView(QScrollArea):
             self._redo.clear()
             self._measure_journal()
             self._trim_history()
-        self.dirty = True
+            self._follow_clean_mark(was_clean)
+        self._keep_mark = True
+        try:
+            self.dirty = True
+        finally:
+            self._keep_mark = False
         # any edit can change the page text: the next Find searches again
         self._search_text = None
         self._search_todo = None
@@ -3076,6 +3085,13 @@ class DocumentView(QScrollArea):
         self._history_step(self._redo, self._undo, 1)
 
     def _history_step(self, source, target, way):
+        self._keep_mark = True
+        try:
+            self._history_move(source, target, way)
+        finally:
+            self._keep_mark = False
+
+    def _history_move(self, source, target, way):
         self.drop_held()                # (the pages it was on may be other pages now)
         self._prune_history()
         if not source:
@@ -3099,6 +3115,9 @@ class DocumentView(QScrollArea):
             # (a layer made or taken away, as the first drawing on the Drawing tab makes
             # one: the Layers panel lists them again)
             self.layersChanged.emit()
+        self._follow_clean_mark(False)
+        if self._at_clean_mark():
+            self.dirty = False          # back where it was saved: nothing to save
         # (the view told of the change while the step was between the two lists: Redo
         # stayed grayed out after an undo, and Ctrl+Y did nothing. Found by
         # tests/battery_random.py)
@@ -3172,6 +3191,8 @@ class DocumentView(QScrollArea):
     # its last backup
     revision = 0
     _dirty = False
+    _clean_mark = None
+    _keep_mark = False          # set while modify, undo or redo changes the document
 
     @property
     def _inline(self):
@@ -3197,6 +3218,41 @@ class DocumentView(QScrollArea):
         if was != (fn is not None):
             self.pendingChanged.emit()
 
+    def _at_clean_mark(self):
+        """Whether the undo and redo lists stand where they stood when the document was
+        saved (or opened)."""
+        mark = self._clean_mark
+        if mark is None:
+            return False
+        top = self._undo[-1] if self._undo else _BOTTOM
+        up = self._redo[-1] if self._redo else None
+        return top is mark[0] and up is mark[1]
+
+    def _set_clean_mark(self):
+        """The document is saved as it is now."""
+        top = self._undo[-1] if self._undo else _BOTTOM
+        up = self._redo[-1] if self._redo else None
+        # (a whole copy of the document isn't kept alive for this: no mark)
+        self._clean_mark = None if isinstance(top, bytes) or isinstance(up, bytes) else \
+            (top, up)
+
+    def _follow_clean_mark(self, was_clean):
+        """After an edit: from the saved state, the saved state is now "this new step undone";
+        an edit that joined the step before it (or made none) can't be undone back there.
+        A mark whose steps left the lists can't be reached again."""
+        mark = self._clean_mark
+        if mark is None:
+            return
+        top = self._undo[-1] if self._undo else _BOTTOM
+        if was_clean:
+            mark = None if top is mark[0] or isinstance(top, bytes) else (mark[0], top)
+        if mark is not None:
+            steps = self._undo + self._redo
+            if not (mark[0] is _BOTTOM or any(x is mark[0] for x in steps)) or \
+                    not (mark[1] is None or any(x is mark[1] for x in steps)):
+                mark = None
+        self._clean_mark = mark
+
     def has_unsaved(self):
         """Whether Save has anything to do: changes not saved yet, a document never saved, or
         text typed in a box on the page and not applied yet."""
@@ -3211,6 +3267,8 @@ class DocumentView(QScrollArea):
     def dirty(self, value):
         if value:
             self.revision += 1
+            if not self._keep_mark:
+                self._clean_mark = None     # a change undo can't take back to the saved one
             if self._cad_cmd is not None:
                 # a change the command didn't make itself (Delete, a page rotated...): it
                 # ends, once this change is done (cad_apply marks its own changes as seen)
@@ -7338,7 +7396,8 @@ class DocumentView(QScrollArea):
             if "rotation" in changed and "rotation" in m["props"]:
                 m = annotations.rotated(m, changed["rotation"])
             if annotations.fits_text(m) and (set(keys) & {"fit", "fontsize", "font", "width",
-                                                          "stroke"} or "rotation" in changed):
+                                                          "stroke", "line_height"} or
+                                             "rotation" in changed):
                 m = annotations.fitted(self.doc[self.selection[0]], m)      # (issue #90)
             out.append((x, m))
         self.commit_models(self.selection[0], out)
@@ -11572,7 +11631,7 @@ class DocumentView(QScrollArea):
         self._place_rulers()
         if self.free_pan:
             self.apply_canvas()
-        # Fit width / Fit page keep fitting when the window or the side panels change size
+        # Fit to width / page / content keep fitting when the window or the side panels change size
         # (the window often grows to its final size just after a file opens)
         if self.fit_mode and e.size().width() != e.oldSize().width() or \
                 self.fit_mode == "page" and e.size().height() != e.oldSize().height():
@@ -14160,6 +14219,7 @@ class DocumentView(QScrollArea):
         if self.dirty or sec is not None:
             self._orig_data = None          # the file on disk is our rewrite now
         self.dirty = False
+        self._set_clean_mark()
         self.documentChanged.emit()
 
     def _write_file(self, tmp, sec):

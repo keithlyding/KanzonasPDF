@@ -12659,3 +12659,51 @@ msgstr "El título, el autor, el asunto y las palabras clave del documento, y qu
 
 msgid "{n} more: Enter goes through them all"
 msgstr "{n} más: Enter los recorre todos"
+
+msgid "Fit to &width"
+msgstr "Ajustar al anc&ho"
+
+msgid "Fit to &page"
+msgstr "Ajustar &página"
+
+msgid "Fit to content"
+msgstr "Ajustar al contenido"
+
+msgid "Fit to page and &markups"
+msgstr "Ajustar página y &marcas"
+
+msgid "Fit to width"
+msgstr "Ajustar al ancho"
+
+msgid "Fit to page"
+msgstr "Ajustar página"
+
+msgid "Fit to page (whole page in the window)"
+msgstr "Ajustar página (la página entera en la ventana)"
+
+msgid "Zoom so what is drawn on the page fills the window's width, leaving out its empty side margins"
+msgstr "Ajustar el zoom para que lo dibujado en la página llene el ancho de la ventana, sin sus márgenes vacíos de los lados"
+
+msgid "Scroll wheel: one page per step when the whole page fits (zoom with Fit to page)"
+msgstr "Rueda del mouse: una página por paso cuando la página completa cabe (zoom con Ajustar página)"
+
+msgid "Next tab"
+msgstr "Pestaña siguiente"
+
+msgid "Previous tab"
+msgstr "Pestaña anterior"
+
+msgid "Line spacing"
+msgstr "Interlineado"
+
+msgid "The space from one line to the next: 1 is single, 1.5 one and a half, 2 double"
+msgstr "El espacio de una línea a la siguiente: 1 es sencillo, 1.5 uno y medio, 2 doble"
+
+msgid "Like AutoCAD: the scroll wheel zooms at the cursor; hold the wheel down and drag to move the sheet; a plus cursor; click, move, click for a box (left to right selects what's inside, right to left what it touches) or hold the button for a lasso; the CAD tab's commands (F2 switches CAD on and off)"
+msgstr "Como en AutoCAD: la rueda del mouse acerca y aleja en el cursor; mantenga presionada la rueda y arrastre para mover el plano; un cursor en cruz; clic, mover, clic para un recuadro (de izquierda a derecha selecciona lo que queda dentro, de derecha a izquierda lo que toca) o mantenga presionado el botón para un lazo; los comandos de la pestaña CAD (F2 activa y desactiva CAD)"
+
+msgid "Show the next document's tab (after the last, the first)"
+msgstr "Mostrar la pestaña del documento siguiente (después de la última, la primera)"
+
+msgid "Show the previous document's tab (before the first, the last)"
+msgstr "Mostrar la pestaña del documento anterior (antes de la primera, la última)"

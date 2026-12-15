@@ -12723,3 +12723,51 @@ msgstr "Titolo, autore, oggetto e parole chiave del documento, e che cos'è il f
 
 msgid "{n} more: Enter goes through them all"
 msgstr "Altri {n}: Invio li scorre tutti"
+
+msgid "Fit to &width"
+msgstr "Adatta alla &larghezza"
+
+msgid "Fit to &page"
+msgstr "Adatta alla &pagina"
+
+msgid "Fit to content"
+msgstr "Adatta al contenuto"
+
+msgid "Fit to page and &markups"
+msgstr "Adatta alla pagina e &annotazioni"
+
+msgid "Fit to width"
+msgstr "Adatta alla larghezza"
+
+msgid "Fit to page"
+msgstr "Adatta alla pagina"
+
+msgid "Fit to page (whole page in the window)"
+msgstr "Adatta alla pagina (pagina intera nella finestra)"
+
+msgid "Zoom so what is drawn on the page fills the window's width, leaving out its empty side margins"
+msgstr "Adatta lo zoom perché ciò che è disegnato nella pagina riempia la larghezza della finestra, senza i margini vuoti ai lati"
+
+msgid "Scroll wheel: one page per step when the whole page fits (zoom with Fit to page)"
+msgstr "Rotellina: una pagina per scatto quando la pagina intera è visibile (zoom con Adatta alla pagina)"
+
+msgid "Next tab"
+msgstr "Scheda successiva"
+
+msgid "Previous tab"
+msgstr "Scheda precedente"
+
+msgid "Line spacing"
+msgstr "Interlinea"
+
+msgid "The space from one line to the next: 1 is single, 1.5 one and a half, 2 double"
+msgstr "Lo spazio da una riga alla successiva: 1 è singola, 1.5 una e mezza, 2 doppia"
+
+msgid "Like AutoCAD: the scroll wheel zooms at the cursor; hold the wheel down and drag to move the sheet; a plus cursor; click, move, click for a box (left to right selects what's inside, right to left what it touches) or hold the button for a lasso; the CAD tab's commands (F2 switches CAD on and off)"
+msgstr "Come in AutoCAD: la rotellina esegue lo zoom sul cursore; tieni premuta la rotellina e trascina per spostare la tavola; un cursore a croce; clic, sposta, clic per un riquadro (da sinistra a destra seleziona ciò che contiene, da destra a sinistra ciò che tocca) oppure tieni premuto il pulsante per un lazo; i comandi della scheda CAD (F2 attiva e disattiva CAD)"
+
+msgid "Show the next document's tab (after the last, the first)"
+msgstr "Mostra la scheda del documento successivo (dopo l'ultima, la prima)"
+
+msgid "Show the previous document's tab (before the first, the last)"
+msgstr "Mostra la scheda del documento precedente (prima della prima, l'ultima)"

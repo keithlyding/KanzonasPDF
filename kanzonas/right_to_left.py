@@ -607,14 +607,17 @@ def prune(doc):
 _FAMILIES = {"helv": "sans-serif", "TiRo": "serif", "Cour": "monospace"}
 
 
-def rich_text(text, size, rgb, font="helv"):
+def rich_text(text, size, rgb, font="helv", line_height=1.0):
     """A FreeText markup's rich text (its /RC, XHTML) for text: each paragraph a block of
     its own direction (its first letter with one: rtl_paragraph), so MuPDF lays each out
     as it reads (a plain text box's layout reads every line left to right). size: points;
-    rgb: (r, g, b) from 0 to 1; font: the markup's font (helv, TiRo or Cour). Written with
+    rgb: (r, g, b) from 0 to 1; font: the markup's font (helv, TiRo or Cour); line_height:
+    the line spacing, 1 = single (1.2 times the size, as a plain text box's). Written with
     no space between its tags: MuPDF lays a space there out as an empty first line."""
     style = "font-size:%gpt;color:#%02x%02x%02x;font-family:%s" % (
         size, *(min(255, max(0, round(c * 255))) for c in rgb), _FAMILIES.get(font, "sans-serif"))
+    if abs(line_height - 1.0) > 1e-6:
+        style += ";line-height:%g" % round(1.2 * line_height, 4)
     blocks = []
     for para in text.split("\n"):
         way = "rtl" if rtl_paragraph(para) else "ltr"
