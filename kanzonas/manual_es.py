@@ -23,8 +23,10 @@ los paneles a los lados y la barra de abajo.</p>
 </ol>
 <p>Cada archivo se abre en su propia pestaña, en la página y con el zoom con que lo dejó. La
 pestaña de delante tiene una línea azul arriba; los nombres de las demás se ven un poco más
-tenues. Todas las pestañas tienen el mismo ancho: un nombre largo se acorta por el medio (su
-final queda), y al señalar una pestaña se ve el nombre entero y la carpeta. <b>Ctrl+Tab</b> va a
+tenues.</p>
+<p>Todas las pestañas tienen el mismo ancho: un nombre largo se acorta por el medio (su final
+queda), y al señalar una pestaña se ve el nombre entero y la carpeta.</p>
+<p><b>Ctrl+Tab</b> va a
 la pestaña siguiente y <b>Ctrl+Shift+Tab</b> a la anterior, de la última vuelve a la primera,
 como en los navegadores web. La flecha del extremo derecho de las pestañas muestra la lista de
 todos los documentos abiertos: elija uno para verlo, por muchos que haya.</p>
@@ -349,8 +351,8 @@ de la barra inferior</p>
 <p><b>Ver &gt; Ajustar al contenido</b> ajusta el zoom para que lo dibujado en la página llene el
 ancho de la ventana, sin sus márgenes vacíos de los lados, y conserva su lugar en la página, como
 Ajustar al ancho: un libro con márgenes anchos se lee más grande en una laptop, y un dibujo
-pequeño en un plano grande llena la ventana de lado a lado. Las marcas visibles cuentan como
-parte del dibujo; una página en blanco usa Ajustar página.</p>
+pequeño en un plano grande llena la ventana de lado a lado.</p>
+<p>Las marcas visibles cuentan como parte del dibujo; una página en blanco usa Ajustar página.</p>
 <p>En el cuadro de zoom, escriba un porcentaje del 10% al 6400%: 25.5 y 25,5 funcionan igual, y
 1,000 es 1000%. Un zoom que no es un porcentaje entero se muestra con un decimal.</p>
 <p>Con la rueda del mouse la página sigue al instante, algo borrosa, y se dibuja nítida en cuanto

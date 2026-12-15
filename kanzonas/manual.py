@@ -27,9 +27,10 @@ the top, the panels at the sides and the bar at the bottom.</p>
 <li>Choose the PDF.</li>
 </ol>
 <p>Each file opens in its own tab, at the page and zoom you left it. The tab in front has a blue
-line along its top; the others' names are a little dimmer. Every tab is the same width: a long
-name is shortened in the middle (its end stays), and pointing at a tab shows the whole name and
-folder. <b>Ctrl+Tab</b> goes to the next tab and <b>Ctrl+Shift+Tab</b> to the previous one, round
+line along its top; the others' names are a little dimmer.</p>
+<p>Every tab is the same width: a long name is shortened in the middle (its end stays), and
+pointing at a tab shows the whole name and folder.</p>
+<p><b>Ctrl+Tab</b> goes to the next tab and <b>Ctrl+Shift+Tab</b> to the previous one, round
 from the last to the first, as in web browsers. The arrow at the right end of the tabs lists
 every open document: pick one to show it, however many are open.</p>
 <p>When KanzonasPDF is already open, a PDF opened from Explorer, an email or a browser opens as
@@ -322,8 +323,8 @@ bar</p>
 <p><b>View &gt; Fit to content</b> zooms so what is drawn on the page fills the window's width,
 leaving out its empty side margins, and keeps your place on the page, as Fit to width does: a
 book with wide margins reads larger on a laptop, and a small drawing on a big sheet fills the
-window across. Markups that are shown count as part of the drawing; a blank page uses Fit to
-page.</p>
+window across.</p>
+<p>Markups that are shown count as part of the drawing; a blank page uses Fit to page.</p>
 <p>In the zoom box, type a percent from 10% to 6400%: 25.5 and 25,5 both work, and so does 1,000
 for 1000%. A zoom that isn't a whole percent shows one decimal.</p>
 <p>With the mouse wheel the page follows at once, a little blurred, and is drawn sharp as soon

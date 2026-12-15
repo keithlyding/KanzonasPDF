@@ -19,9 +19,10 @@ alto, i pannelli ai lati e la barra in basso.</p>
 <li>Scegli il PDF.</li>
 </ol>
 <p>Ogni file si apre in una propria scheda, alla pagina e con lo zoom in cui l'avevi lasciato. La
-scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui. Tutte
-le schede hanno la stessa larghezza: un nome lungo è accorciato nel mezzo (la fine resta), e
-puntando una scheda vedi il nome intero e la cartella. <b>Ctrl+Tab</b> passa alla scheda
+scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui.</p>
+<p>Tutte le schede hanno la stessa larghezza: un nome lungo è accorciato nel mezzo (la fine
+resta), e puntando una scheda vedi il nome intero e la cartella.</p>
+<p><b>Ctrl+Tab</b> passa alla scheda
 successiva e <b>Ctrl+Shift+Tab</b> alla precedente, dall'ultima di nuovo alla prima, come nei
 browser web. La freccia all'estremità destra delle schede elenca tutti i documenti aperti:
 scegline uno per mostrarlo, per quanti ce ne siano.</p>
@@ -350,8 +351,9 @@ nella barra inferiore</p>
 <p><b>Visualizza &gt; Adatta al contenuto</b> adatta lo zoom perché ciò che è disegnato nella
 pagina riempia la larghezza della finestra, senza i margini vuoti ai lati, e tiene il punto in cui
 sei nella pagina, come Adatta alla larghezza: un libro con margini ampi si legge più grande su un
-portatile, e un piccolo disegno su una tavola grande riempie la finestra da un lato all'altro. Le
-annotazioni visibili contano come parte del disegno; una pagina vuota usa Adatta alla pagina.</p>
+portatile, e un piccolo disegno su una tavola grande riempie la finestra da un lato all'altro.</p>
+<p>Le annotazioni visibili contano come parte del disegno; una pagina vuota usa Adatta alla
+pagina.</p>
 <p>Nella casella dello zoom, digita una percentuale dal 10% al 6400%: 25.5 e 25,5 funzionano
 entrambi, e anche 1,000 vale 1000%. Uno zoom non intero viene mostrato con un decimale.</p>
 <p>Con la rotellina del mouse la pagina segue subito, un po' sfocata, e torna nitida appena la
