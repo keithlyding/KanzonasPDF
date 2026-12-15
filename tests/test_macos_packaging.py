@@ -359,8 +359,9 @@ class Workflow(unittest.TestCase):
         # GitHub's Macs are sometimes all taken: the macOS job ends after 15 minutes without
         # a runner or a step, and the release goes out without the Mac version (the owner,
         # 23 Nov 2026). GitHub has reported such a job's result as failure (1 and 9 Dec 2026)
-        # and otherwise (15 Dec 2026, when a condition taking success, cancelled or failure
-        # still skipped the publish job), so the job's condition doesn't ask the macOS
+        # and as "abandoned" (15 Dec 2026, 1.20.13, not a value GitHub documents; a condition
+        # taking success, cancelled or failure skipped the publish job), so the job's
+        # condition doesn't ask the macOS
         # result at all and "Did the Mac build run?" decides: a Mac build that started, and
         # then failed or was cancelled, still publishes nothing. Windows and Linux must have
         # succeeded.
