@@ -9,6 +9,42 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.15
+
+**New**
+- Pages > Page size... gives existing pages any size: pick a paper size or type the width and height, and choose where the drawing stays (center, a corner or a side). Nothing is scaled: a bigger page gets empty space around the drawing, a smaller one hides what falls outside it (Remove crop shows it again).
+- File > New PDF takes a custom size: type the width and height in inches, millimeters or points.
+
+**Fixed**
+- After Add space around page with space added at the top or bottom, Crop pages, Remove crop and Set page boxes failed with "CropBox not in MediaBox".
+
+## 1.20.15 (es)
+
+**Nuevo**
+- Páginas > Tamaño de página... da a las páginas existentes cualquier tamaño: elija un tamaño de papel o escriba el ancho y el alto, y elija dónde queda el dibujo (centro, una esquina o un lado). Nada se escala: una página más grande recibe espacio vacío alrededor del dibujo y una más pequeña oculta lo que queda fuera (Quitar recorte lo vuelve a mostrar).
+- Archivo > Nuevo PDF acepta un tamaño personalizado: escriba el ancho y el alto en pulgadas, milímetros o puntos.
+
+**Corregido**
+- Después de Agregar espacio alrededor de la página con espacio arriba o abajo, Recortar páginas, Quitar recorte y Establecer cuadros de página fallaban con "CropBox not in MediaBox".
+
+## 1.20.15 (it)
+
+**Novità**
+- Pagine > Dimensioni pagina... dà alle pagine esistenti qualsiasi dimensione: scegli un formato di carta o scrivi larghezza e altezza, e scegli dove resta il disegno (al centro, in un angolo o su un lato). Niente viene scalato: una pagina più grande riceve spazio vuoto attorno al disegno, una più piccola nasconde ciò che resta fuori (Rimuovi ritaglio lo mostra di nuovo).
+- File > Nuovo PDF accetta una dimensione personalizzata: scrivi larghezza e altezza in pollici, millimetri o punti.
+
+**Corretto**
+- Dopo Aggiungi spazio attorno alla pagina con spazio in alto o in basso, Ritaglia pagine, Rimuovi ritaglio e Imposta riquadri di pagina fallivano con "CropBox not in MediaBox".
+
+## 1.20.15 (zh_CN)
+
+**新增**
+- 页面 > 页面大小... 可将现有页面设为任意大小：选择纸张大小或输入宽度和高度，并选择图形保留的位置（居中、某个角或某一边）。不做任何缩放：页面变大时图形周围增加空白，变小时隐藏超出的部分（取消裁剪可重新显示）。
+- 文件 > 新建 PDF 支持自定义大小：以英寸、毫米或磅输入宽度和高度。
+
+**修复**
+- 使用"在页面周围添加空白"在上方或下方添加空白后，裁剪页面、取消裁剪和设置页面框会失败并提示"CropBox not in MediaBox"。
+
 ## 1.20.14
 
 **New**

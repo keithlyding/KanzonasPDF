@@ -363,14 +363,20 @@ class PreferencesDialog(QDialog):
         # File > New PDF: the page size, or ask each time
         from . import new_pdf
         name, landscape = new_pdf.remembered(win.settings)
-        self.new_size = new_pdf.size_combo(with_ask=True)
+        self.new_size = new_pdf.size_combo(with_ask=True,
+                                           custom=new_pdf.custom_size(win.settings))
         ask = win.settings.value("new_pdf_ask", "true") != "false"
         self.new_size.setCurrentIndex(max(0, self.new_size.findData(new_pdf.ASK if ask
                                                                      else name)))
         self.new_size.setToolTip(tr("File > New PDF uses this size, or asks every time (the "
-                                    "size you choose then is the one it suggests next time)"))
+                                    "size you choose then is the one it suggests next time; a "
+                                    "custom size is typed in there)"))
         self.new_orient = new_pdf.orientation_combo()
         self.new_orient.setCurrentIndex(1 if landscape else 0)
+        # (a custom size is used as it was typed: no orientation)
+        self.new_size.currentIndexChanged.connect(lambda _i: self.new_orient.setEnabled(
+            self.new_size.currentData() != new_pdf.CUSTOM))
+        self.new_orient.setEnabled(self.new_size.currentData() != new_pdf.CUSTOM)
         row = QHBoxLayout()
         row.addWidget(self.new_size, 1)
         row.addWidget(self.new_orient)

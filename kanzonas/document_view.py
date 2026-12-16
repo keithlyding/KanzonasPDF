@@ -13427,7 +13427,7 @@ class DocumentView(QScrollArea):
         as shown (left, top, right, bottom), or None to remove it}, on pages; one undo step.
         Raises ValueError (a sentence to show) before changing anything when a box wouldn't
         fit on one of the pages."""
-        from . import print_production as pp
+        from . import page_space, print_production as pp
         plan = []
         for i in pages:
             page = self.doc[i]
@@ -13436,7 +13436,7 @@ class DocumentView(QScrollArea):
                 boxes[which] = None if margins is None else pp.margins_box(page, margins)
             trim = boxes.get("trimbox", pp.page_box(page, "trimbox"))
             bleed = boxes.get("bleedbox", pp.page_box(page, "bleedbox"))
-            media = page.mediabox + (-0.01, -0.01, 0.01, 0.01)
+            media = page_space.media_as_crop(page) + (-0.01, -0.01, 0.01, 0.01)
             for which, r in boxes.items():
                 if r is not None and (r.width < 1 or r.height < 1):
                     raise ValueError(tr("Page {n}: the {box} would have no size.").format(
@@ -13500,6 +13500,7 @@ class DocumentView(QScrollArea):
         """Crop page index (or every page) to rect, given in page index's unrotated page
         coordinates. Only the visible area changes (the crop box): Remove crop brings the
         rest back. On other pages the same box is used, measured from their own top left."""
+        from . import page_space
         rect = pymupdf.Rect(rect).normalize()
         targets = range(self.doc.page_count) if all_pages else [index]
 
@@ -13507,10 +13508,10 @@ class DocumentView(QScrollArea):
             for i in targets:
                 page = self.doc[i]
                 cb = page.cropbox
-                box = (rect + (cb.x0, cb.y0, cb.x0, cb.y0)) & page.mediabox
+                box = (rect + (cb.x0, cb.y0, cb.x0, cb.y0)) & page_space.media_as_crop(page)
                 if box.width >= 2 and box.height >= 2:
                     before = annotations.page_origin(page)
-                    page.set_cropbox(box)
+                    page_space.set_crop(page, box)
                     page = self.doc[i]
                     annotations.sync_page(page)
                     annotations.rebase_page(page, annotations.page_origin(page) - before)
@@ -13536,17 +13537,36 @@ class DocumentView(QScrollArea):
         self.statusMessage.emit(tr("Space added (Ctrl+Z undoes it; Crop pages takes it off "
                                    "again)"))
 
+    def resize_pages(self, pages, size, anchor):
+        """Pages > Page size: pages given size (width, height, points, as shown), nothing on
+        them scaled, the drawing kept at anchor (page_space.resize); one undo step. Raises
+        ValueError (a sentence to show) before changing anything when a page can't take it."""
+        from . import page_space
+        for i in pages:
+            why = page_space.check_size(self.doc[i], size)
+            if why:
+                raise ValueError(why)
+
+        def do():
+            for i in pages:
+                page_space.resize(self.doc[i], size, anchor)
+        self.modify(do, structural=True, changed=list(pages))
+        self.statusMessage.emit(tr("Page size changed (Ctrl+Z undoes it)"))
+
     def remove_crop(self, index, all_pages=False):
+        from . import page_space
         targets = range(self.doc.page_count) if all_pages else [index]
-        if not any(self.doc[i].cropbox != self.doc[i].mediabox for i in targets):
+        if not any(page_space.cropped(self.doc[i]) for i in targets):
             self.statusMessage.emit(tr("Not cropped"))
             return
 
         def do():
             for i in targets:
                 page = self.doc[i]
+                if not page_space.cropped(page):
+                    continue
                 before = annotations.page_origin(page)
-                page.set_cropbox(page.mediabox)
+                page_space.set_crop(page, None)
                 page = self.doc[i]
                 annotations.sync_page(page)
                 annotations.rebase_page(page, annotations.page_origin(page) - before)

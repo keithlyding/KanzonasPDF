@@ -776,7 +776,7 @@ class Battery:
             (self.op_field, 2), (self.op_form, 4), (self.op_rotate_page, 3),
             (self.op_insert_blank, 2),
             (self.op_delete_page, 2), (self.op_move_page, 2), (self.op_reorder, 1),
-            (self.op_duplicate_page, 1), (self.op_crop, 2), (self.op_bookmarks, 1),
+            (self.op_duplicate_page, 1), (self.op_crop, 2), (self.op_page_size, 1), (self.op_bookmarks, 1),
             (self.op_auto_bookmarks, 2),
             (self.op_replace_pages, 2), (self.op_layout, 3),
             (self.op_watermark, 1), (self.op_flatten, 1), (self.op_redact, 2),
@@ -2236,13 +2236,26 @@ class Battery:
     def op_crop(self):
         v = self.v
         i = self.page()
-        if self.rnd.random() < 0.4 and v.doc[i].cropbox != v.doc[i].mediabox:
+        from kanzonas import page_space
+        if self.rnd.random() < 0.4 and page_space.cropped(v.doc[i]):
             v.remove_crop(i, all_pages=self.rnd.random() < 0.3)
             return
         cb = v.doc[i].cropbox
         m = self.rnd.uniform(5, 60)
         v.crop_pages(i, pymupdf.Rect(m, m, cb.width - m, cb.height - m),
                      all_pages=self.rnd.random() < 0.2)
+
+    def op_page_size(self):
+        """Pages > Page size: the page (sometimes every page) bigger or smaller, the drawing
+        kept at a random anchor (page_space.resize)."""
+        from kanzonas import page_space
+        v = self.v
+        i = self.page()
+        r = v.doc[i].rect
+        size = (r.width * self.rnd.uniform(0.6, 1.6), r.height * self.rnd.uniform(0.6, 1.6))
+        anchor = self.rnd.choice(page_space.ANCHORS)[1]
+        pages = list(range(v.doc.page_count)) if self.rnd.random() < 0.2 else [i]
+        v.resize_pages(pages, size, anchor)
 
     def op_replace_pages(self):
         """Pages > Replace pages, through the window's own step: one to three pages from

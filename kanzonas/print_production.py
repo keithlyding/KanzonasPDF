@@ -50,15 +50,15 @@ def set_box(page, which, rect):
     if rect is None:
         doc.xref_set_key(page.xref, KEYS[which], "null")
         return
+    from .page_space import media_as_crop, set_crop
     rect = pymupdf.Rect(rect).normalize()
-    media = page.mediabox
+    media = media_as_crop(page)
     if rect.width < 1 or rect.height < 1:
         raise ValueError(tr("The {box} would have no size.").format(box=box_label(which)))
     if not (media + (-0.01, -0.01, 0.01, 0.01)).contains(rect):
         raise ValueError(tr("The {box} would reach past the page's media box (its whole "
                             "sheet): use smaller margins.").format(box=box_label(which)))
-    rect &= media
-    getattr(page, "set_" + which)(rect)
+    set_crop(page, rect & media, KEYS[which])
 
 
 def box_label(which):

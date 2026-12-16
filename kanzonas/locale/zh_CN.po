@@ -13667,6 +13667,30 @@ msgstr "所有命令"
 msgid "{n} found"
 msgstr "找到 {n} 处"
 
+msgid "Custom ({w} x {h} in)"
+msgstr "自定义（{w} x {h} 英寸）"
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid "Width"
+msgstr "宽度"
+
+msgid "Top left"
+msgstr "左上"
+
+msgid "Top right"
+msgstr "右上"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "A page must be at least 2 points on a side."
+msgstr "页面每边至少须为 2 磅。"
+
 msgid "That's part of the page itself: Edit objects picks it (Select picks markups and text)."
 msgstr "这是页面本身的一部分：请用“编辑对象”选取（“选择”用于选取标注和文字）。"
 
@@ -13739,6 +13763,28 @@ msgstr "描述"
 msgid "Separated by commas"
 msgstr "用逗号分隔"
 
+msgid "Page size"
+msgstr "页面大小"
+
+msgid "Keep the drawing at"
+msgstr "保持绘图位置"
+
+msgid "Nothing is scaled: the drawing, text, pictures and markups keep their size and stay together. A bigger page gets empty space around them; a smaller one hides what falls outside it (Pages > Remove crop shows it again), but it stays in the file: Redact and Apply redactions remove it for good."
+msgstr "不会缩放任何内容：绘图、文字、图片和标注保持原大小并保持在一起。页面变大时周围会留出空白；页面变小时会隐藏超出部分（页面 > 取消裁剪可再次显示），但它仍留在文件中：用“涂黑”和“应用涂黑”可将其彻底删除。"
+
+msgid "Page size changed (Ctrl+Z undoes it)"
+msgstr "页面大小已更改（按 Ctrl+Z 撤销）"
+
+msgid "Page si&ze..."
+msgstr "页面大小(&Z)..."
+
+msgid "Give pages another size, a paper size or your own, with nothing on them scaled"
+msgstr "为页面设置其他大小（纸张大小或自定义），不缩放页面上的任何内容"
+
+msgid "File > New PDF uses this size, or asks every time (the size you choose then is the one it suggests next time; a custom size is typed in there)"
+msgstr "文件 > 新建 PDF 使用此大小，或每次询问（届时选择的大小会作为下次的建议；自定义大小在那里输入）"
+
+msgctxt "ribbon"
 msgid "Page size"
 msgstr "页面大小"
 

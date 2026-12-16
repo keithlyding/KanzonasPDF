@@ -1217,6 +1217,9 @@ class MainWindow(QMainWindow):
                                      tip=tr("Make the page bigger on the sides you choose, "
                                             "with everything on it staying where it is: room "
                                             "for comments, or to paste other sheets in"))
+        self.a_page_size = self._act(tr("Page si&ze..."), self._page_size,
+                                     tip=tr("Give pages another size, a paper size or your "
+                                            "own, with nothing on them scaled"))
         # print production (print_production.py)
         self.a_page_boxes = self._act(tr("Set page &boxes..."), self._page_boxes,
                                       tip=tr("Trim box (the finished size), bleed box and art "
@@ -1949,7 +1952,8 @@ class MainWindow(QMainWindow):
         m.addActions([self.a_copy_pages, self.a_cut_pages, self.a_paste_pages, self.a_dup_pages])
         m.addSeparator()
         m.addActions([self.a_rot_l, self.a_rot_r])
-        m.addActions([self.tool_actions["crop"], self.a_uncrop, self.a_add_space])
+        m.addActions([self.tool_actions["crop"], self.a_uncrop, self.a_add_space,
+                      self.a_page_size])
         pm = m.addMenu(tr("Print pro&duction"))
         pm.addActions([self.a_page_boxes, self.a_fix_hairlines, self.a_print_check,
                        self.a_show_boxes])
@@ -3583,6 +3587,14 @@ class MainWindow(QMainWindow):
                 v.remove_crop(cur, scope == "all")
             v.setFocus()                # so Escape still puts the Crop tool down
 
+    def _page_size(self):
+        v = self.view()
+        if v is None:
+            return
+        from .page_space import PageSizeDialog
+        PageSizeDialog(self, v).exec()
+        v.setFocus()
+
     def _add_page_space(self):
         v = self.view()
         if v is None:
@@ -3671,7 +3683,7 @@ class MainWindow(QMainWindow):
         if not v:
             from . import new_pdf
             size = new_pdf.ask(self, self.settings) if pictures else \
-                new_pdf.page_size(*new_pdf.remembered(self.settings))
+                new_pdf.remembered_size(self.settings)
             if size is None:
                 return
             got = self._insert_options(False, pictures) if pictures else (0, False)
@@ -6617,7 +6629,7 @@ class MainWindow(QMainWindow):
         "z_forward": tr("Forward"), "z_backward": tr("Backward"), "z_back": tr("To back"),
         "tool_redact": tr("Redact"), "tool_placeholder": tr("Placeholder"),
         "tool_erasecontent": tr("Erase content", ctx="ribbon"), "tool_capture": tr("Capture"),
-        "tool_crop": tr("Crop"), "a_uncrop": tr("Remove crop"), "a_add_space": tr("Add space"),
+        "tool_crop": tr("Crop"), "a_uncrop": tr("Remove crop"), "a_add_space": tr("Add space"), "a_page_size": tr("Page size", ctx="ribbon"),
         "tool_link": tr("Links", ctx="ribbon"),
         "a_page_boxes": tr("Page boxes"), "a_fix_hairlines": tr("Fix hairlines"),
         "a_print_check": tr("Check for printing"), "a_show_boxes": tr("Show boxes"),
@@ -6651,6 +6663,7 @@ class MainWindow(QMainWindow):
         "a_combine": "file-document-multiple-outline",
         "a_insert_blank": "file-outline", "a_uncrop": "crop-free",
         "a_add_space": "arrow-expand-all",
+        "a_page_size": "resize",
         "a_page_boxes": "border-outside", "a_fix_hairlines": "format-line-weight",
         "a_print_check": "printer-search", "a_show_boxes": "border-style",
         "a_scale_bar": "map-legend",
@@ -6793,7 +6806,8 @@ class MainWindow(QMainWindow):
         ])
         r.add_tab(tr("Pages"), [
             (tr("Rotate"), "large", [self.a_rot_l, self.a_rot_r]),
-            (tr("Crop"), "small", [t["crop"], self.a_uncrop, self.a_add_space]),
+            (tr("Crop"), "small", [t["crop"], self.a_uncrop, self.a_add_space,
+                                   self.a_page_size]),
             # (Extract and Replace pages share one button; moving pages is mostly done by
             # dragging them in the Pages panel: Move up and down under the arrow)
             (tr("Organize"), "small", [self.a_insert_pdf, self.a_insert_blank, self.a_del_page,
