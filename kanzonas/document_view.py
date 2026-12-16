@@ -8991,6 +8991,26 @@ class DocumentView(QScrollArea):
             self._text_obj_cache[index] = items
         return self._text_obj_cache[index]
 
+    def hint_other_tool(self, index, pt, tool):
+        """A click that picked nothing with one tool on what the other one picks says so in
+        the status bar (the owner, 9 Dec 2026: "I like the hint idea as a first step for edit
+        vs select"): Select on the page's own lines or pictures, Edit objects on a markup.
+        Returns the message shown, or None."""
+        if self.cad_like():
+            return None                 # (CAD mode picks both kinds with either tool)
+        msg = None
+        if tool == "select":
+            item = None if self.text_cursor_at(index, pt) else self.object_at(index, pt)
+            if item is not None and item.get("kind") != "text":
+                msg = tr("That's part of the page itself: Edit objects picks it (Select "
+                         "picks markups and text).")
+        elif tool == "editobjects" and self.annot_at(index, pt) is not None:
+            msg = tr("That's a markup: Select picks it (Edit objects picks the page's own "
+                     "text, lines and pictures).")
+        if msg:
+            self.statusMessage.emit(msg)
+        return msg
+
     def _scan_text(self, index, lines):
         """Of lines ([(rect, line)]), the invisible ones lying on a picture: a scan's
         recognized text (OCR), written over the words it read. Edit objects and CAD mode

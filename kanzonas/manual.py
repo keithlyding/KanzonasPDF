@@ -2248,6 +2248,9 @@ Select group</p>
 itself, not on markups. In the CAD mouse mode it takes the markups drawn on the drawing too (see
 <a href="#cad">CAD mode</a>).</p>
 <p>Lines are picked up within a few pixels; a filled shape is picked up anywhere inside it.</p>
+<p class="tip">Outside CAD mode, clicking the wrong kind of thing says in the status bar which tool
+picks it: <b>Select</b> on the page's own lines or pictures, <b>Edit objects</b> on a
+markup.</p>
 <h3 id="editobjects-1">Text</h3>
 <p>The page's own text (text you added, and the text of the PDF) is selected a paragraph at a
 time: click a word to select its paragraph. Everything you added in one go comes together.</p>

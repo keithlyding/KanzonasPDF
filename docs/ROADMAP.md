@@ -322,6 +322,11 @@ a decision changes or a piece of work lands. Details of each version are in
     count as letters, and they end on the right).
   - **Line spacing** for text boxes and callouts (Properties): single as before; other
     spacings are laid out from rich text, as right-to-left text already was.
+- 1.20.14 (MrWorldAr, #182; the owner, 9 Dec 2026: "I like the hint idea as a first step for
+  edit vs select"): **a hint between Select and Edit objects**. Outside CAD mode, a click with
+  Select on the page's own lines or pictures (not its text, which Select selects), or with
+  Edit objects on a markup, says in the status bar which tool picks it
+  (DocumentView.hint_other_tool, through the cached hit indexes: one lookup per click).
 - 1.20.15 (MrWorldAr, #179; the owner, 9 Dec 2026: "I do think we should allow for changing
   the page size", "Resize should be able to change pages that already exist"): **Pages > Page
   size...** gives the pages chosen a paper size or a custom width and height, the drawing kept
@@ -332,7 +337,6 @@ a decision changes or a piece of work lands. Details of each version are in
   page stays one click with the current page's size, then Page size changes it (a size
   question on every Insert blank page would slow the usual case); no Slide 16:9 preset (the
   owner dropped it on 10 Dec 2026, as slide-making). In the random battery (op_page_size).
-
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.
@@ -355,9 +359,6 @@ The owner sets this list; nothing below is promised until it's here.
     pen, highlighter, laser, eraser, next and previous, fading when the mouse is still, with a
     list to choose its tools. Kept after the scope test (the owner, 10 Dec 2026), though it
     leans toward presentations: keep it small, with no settings beyond the list of tools.
-  - **A hint between Select and Edit objects** (the owner: "I like the hint idea as a first
-    step for edit vs select"): clicking the page's own content with Select, or a markup with
-    Edit objects, says which tool picks it.
   - **Capture area by a freehand shape** (MrWorldAr, #218; the owner, 15 Dec 2026: "Put the
     freehand shape capture on the roadmap"; not scheduled): Capture area takes a lasso as
     well as a box, what's outside the shape left out of the picture.

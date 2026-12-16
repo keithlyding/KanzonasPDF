@@ -2466,6 +2466,9 @@ della pagina stessa, non sulle annotazioni. Nella modalità mouse CAD prende anc
 disegnate sul disegno (vedi <a href="#cad">Modalità CAD</a>).</p>
 <p>Le linee vengono prese entro pochi pixel; una forma piena viene presa in qualsiasi punto al suo
 interno.</p>
+<p class="tip">Fuori dalla modalità CAD, un clic sul tipo di cosa sbagliato indica nella barra di
+stato quale strumento lo prende: <b>Seleziona</b> sulle linee o sulle immagini della pagina
+stessa, <b>Modifica oggetti</b> su un'annotazione.</p>
 <h3 id="editobjects-1">Testo</h3>
 <p>Il testo della pagina (il testo che hai aggiunto e il testo del PDF) viene selezionato un
 paragrafo alla volta: fai clic su una parola per selezionarne il paragrafo. Tutto ciò che hai

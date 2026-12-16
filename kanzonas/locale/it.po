@@ -12640,6 +12640,12 @@ msgstr "In basso a destra"
 msgid "A page must be at least 2 points on a side."
 msgstr "Una pagina deve misurare almeno 2 punti per lato."
 
+msgid "That's part of the page itself: Edit objects picks it (Select picks markups and text)."
+msgstr "Questo fa parte della pagina stessa: lo prende Modifica oggetti (Seleziona prende annotazioni e testo)."
+
+msgid "That's a markup: Select picks it (Edit objects picks the page's own text, lines and pictures)."
+msgstr "Questa è un'annotazione: la prende Seleziona (Modifica oggetti prende testo, linee e immagini della pagina stessa)."
+
 msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
 msgstr "Il testo riconosciuto su una scansione mantiene qui il suo aspetto: cambia le sue parole con Modifica testo (doppio clic su di esse)."
 

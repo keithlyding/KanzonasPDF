@@ -13691,6 +13691,12 @@ msgstr "右下"
 msgid "A page must be at least 2 points on a side."
 msgstr "页面每边至少须为 2 磅。"
 
+msgid "That's part of the page itself: Edit objects picks it (Select picks markups and text)."
+msgstr "这是页面本身的一部分：请用“编辑对象”选取（“选择”用于选取标注和文字）。"
+
+msgid "That's a markup: Select picks it (Edit objects picks the page's own text, lines and pictures)."
+msgstr "这是标注：请用“选择”选取（“编辑对象”用于选取页面本身的文字、线条和图片）。"
+
 msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
 msgstr "扫描件上识别出的文本在此保持原样：请用“编辑文本”修改其文字（双击这些文字）。"
 
