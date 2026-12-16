@@ -282,6 +282,39 @@ class OnACopyOfItself(unittest.TestCase):
         self.assertEqual([round(text_edit.main_span(ln)["size"]) for ln in lines], [12])
         self.assertTrue(v.object_text_style()["underline"])
 
+class NoLetterSelectedTwice(unittest.TestCase):
+    def test_text_read_joined_to_its_neighbor_is_selected_once(self):
+        # (a word restyled beside a leader of dots on its baseline, both selected: the page
+        # read them as one line, the leader was selected again as that line and the word on
+        # its own too, and Properties, crediting the strikethrough to one of the two, showed
+        # Strikethrough off. Nightly battery, issue #225, seed 2026121603, tagged)
+        from kanzonas.document_view import DocumentView
+        d = pymupdf.open()
+        p = d.new_page()
+        p.insert_text((54, 110), "Start", fontname="hebo", fontsize=12)
+        p.insert_text((88, 110), " . . . . . . . . 1", fontname="helv", fontsize=12)
+        path = os.path.join(tempfile.mkdtemp(), "leader.pdf")
+        d.save(path)
+        v = DocumentView(path)
+        self.addCleanup(v.close_doc)
+        self.addCleanup(setattr, v, "dirty", False)
+        self.assertEqual([[s["text"] for s in ln["spans"]] for _r, ln in v._lines(0)],
+                         [["Start", " . . . . . . . . 1"]])
+        v.select_objects(0, v.text_objects(0))
+        v.style_text_objects({"strike": True})
+        self.assertTrue(v.object_text_style()["strike"])
+        # the leader as the joined line, and the word as a line of its own
+        line = v._lines(0)[0][1]
+        word = pymupdf.Rect(line["spans"][0]["bbox"])
+        alone = {"kind": "text", "rect": word, "quad": word.quad, "n": 5,
+                 "lines": [(word, dict(line, bbox=tuple(word), spans=line["spans"][:1]))]}
+        v._reselect_objects(0, [v.text_objects(0)[0], alone])
+        spans = [(s["text"], tuple(s["origin"])) for it in v.obj_sel[1]
+                 for _r, ln in it["lines"] for s in ln["spans"]]
+        self.assertEqual(len(spans), len(set(spans)))
+        self.assertTrue(v.object_text_style()["strike"])
+
+
 class InABoldFontOfItsOwn(unittest.TestCase):
     def test_bold_taken_off_text_in_an_embedded_bold_font_reads_back_off(self):
         # (text in an embedded bold font whose family has no regular in the PDF or on the

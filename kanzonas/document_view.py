@@ -689,6 +689,50 @@ def _spans_in(lines, line, d):
     return box, {"bbox": box, "dir": found[0][1], "spans": [s for s, _dir in found]}
 
 
+def _spans_once(items):
+    """items with no letters twice: the spans a text item shares with one before it (the
+    same text at the same spot) taken out of it, and an item left with none dropped. Text
+    restyled beside other text on its baseline can be read joined to it, and the other text,
+    selected too, was then selected again as part of it: Properties read the joined line's
+    strikethrough for one of the two only and showed it off (nightly battery, issue #225,
+    seed 2026121603, tagged)."""
+    seen, out = set(), []
+    for it in items:
+        if it["kind"] != "text":
+            out.append(it)
+            continue
+        lines = []
+        for _r, ln in it.get("lines") or []:
+            spans = []
+            for sp in ln["spans"]:
+                key = (sp["text"], round(sp["origin"][0], 1), round(sp["origin"][1], 1))
+                if not sp["text"].strip() or key not in seen:
+                    spans.append(sp)
+                    if sp["text"].strip():
+                        seen.add(key)
+            if not any(sp["text"].strip() for sp in spans):
+                continue
+            if len(spans) == len(ln["spans"]):
+                lines.append((_r, ln))
+                continue
+            box = pymupdf.Rect()
+            for sp in spans:
+                box |= pymupdf.Rect(sp["bbox"])
+            lines.append((box, dict(ln, bbox=tuple(box), spans=spans)))
+        if not lines:
+            continue
+        if len(lines) == len(it["lines"]) and all(a is b for a, b in zip(lines, it["lines"])):
+            out.append(it)
+            continue
+        box = pymupdf.Rect()
+        for r, _ln in lines:
+            box |= r
+        part = dict(it, rect=box, quad=box.quad, lines=lines)
+        part.pop("added", None)         # (part of an Add text block is no longer all of it)
+        out.append(part)
+    return out
+
+
 def _text_kept(texts, item, lines):
     """The paragraph that is text item (read before an undo or redo) after it: the one with
     the same lines nearest to where it was (the step moved it back), else the one where it
@@ -9359,7 +9403,7 @@ class DocumentView(QScrollArea):
                     again.append(found)
             elif it["n"] in by_n:
                 again.append(by_n[it["n"]])
-        self.select_objects(index, again)
+        self.select_objects(index, _spans_once(again))
 
     def _both_refused(self):
         """A selection of the drawing's objects and markups together: True (saying why) when
@@ -10231,6 +10275,7 @@ class DocumentView(QScrollArea):
                 found = self._text_again(index, it, r, texts_now, k, at)
                 if found is not None and all(found is not x for x in again):
                     again.append(found)
+            again = _spans_once(again)
             self.obj_sel = (index, again) if again else None
         self.pages[index].update()
         self.selectionChanged.emit()    # menus (Arrange) follow the reselected objects

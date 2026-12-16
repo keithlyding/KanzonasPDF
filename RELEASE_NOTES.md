@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.16
+
+**Fixed**
+- Text given Strikethrough beside other selected text on the same line (a heading next to its leader of dots, for example) could show Strikethrough off in the Properties panel: the page read the two as one line and the text was selected twice.
+
+## 1.20.16 (es)
+
+**Correcciones**
+- El texto al que se aplicaba Tachado junto a otro texto seleccionado en la misma línea (por ejemplo, un título junto a su línea de puntos) podía mostrar Tachado desactivado en el panel Propiedades: la página leía los dos como una sola línea y el texto quedaba seleccionado dos veces.
+
+## 1.20.16 (it)
+
+**Correzioni**
+- Il testo a cui si applicava Barrato accanto ad altro testo selezionato sulla stessa riga (per esempio un titolo accanto alla sua riga di puntini) poteva mostrare Barrato come disattivato nel pannello Proprietà: la pagina leggeva i due come una sola riga e il testo risultava selezionato due volte.
+
+## 1.20.16 (zh_CN)
+
+**修复**
+- 对与同一行上其他选中文字相邻的文字（例如标题和它旁边的点线）应用删除线后，属性面板可能显示删除线为关闭：页面把两者读成一行，该文字被选中了两次。
+
 ## 1.20.15
 
 **New**
