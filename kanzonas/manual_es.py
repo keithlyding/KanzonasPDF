@@ -2441,6 +2441,9 @@ forman parte de la propia página, no sobre las marcas. En el modo del mouse CAD
 marcas dibujadas encima (vea <a href="#cad">Modo CAD</a>).</p>
 <p>Las líneas se detectan a unos pocos píxeles; una forma con relleno se detecta en cualquier
 punto de su interior.</p>
+<p class="tip">Fuera del modo CAD, un clic en el tipo de cosa equivocado indica en la barra de
+estado qué herramienta lo toma: <b>Seleccionar</b> en las líneas o imágenes propias de la
+página, <b>Editar objetos</b> en una marca.</p>
 <h3 id="editobjects-1">Texto</h3>
 <p>El texto propio de la página (el texto que agregó y el texto del PDF) se selecciona párrafo a
 párrafo: haga clic en una palabra para seleccionar su párrafo. Todo lo que agregó de una vez se

@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.20.14
+
+**New**
+- Clicking the wrong kind of thing now says which tool picks it: Select on the page's own lines or pictures, or Edit objects on a markup, shows a hint in the status bar (not in CAD mode).
+
+## 1.20.14 (es)
+
+**Novedades**
+- Hacer clic en algo que la herramienta no toma ahora indica cuál lo toma: Seleccionar sobre las líneas o imágenes propias de la página, o Editar objetos sobre una marca, muestra una sugerencia en la barra de estado (no en el modo CAD).
+
+## 1.20.14 (it)
+
+**Novità**
+- Un clic sul tipo di elemento sbagliato ora dice quale strumento lo prende: Seleziona sulle linee o immagini proprie della pagina, o Modifica oggetti su un'annotazione, mostra un suggerimento nella barra di stato (non in modalità CAD).
+
+## 1.20.14 (zh_CN)
+
+**新功能**
+- 点错对象类型时，现在会提示应使用哪个工具：用“选择”点击页面本身的线条或图片，或用“编辑对象”点击标注时，状态栏会显示提示（CAD 模式下除外）。
+
 ## 1.20.13
 
 **New**
