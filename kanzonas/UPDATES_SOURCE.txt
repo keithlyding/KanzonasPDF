@@ -1,0 +1,7 @@
+# When KanzonasPDF checks for updates comes from Kanzonas-Site, its single
+# source of truth. Written by tools/update_schedule_source.py: don't edit by
+# hand.
+repo: https://github.com/keithlyding/Kanzonas-Site
+commit: be9dc8742f46112eb2f9121bcf0739679243e676
+path: updates/update_schedule.py
+sha256: fcfe6c34fa46ff937ee126cd7ce12283d9859a1347e0b15b39b6b9e0160190b9

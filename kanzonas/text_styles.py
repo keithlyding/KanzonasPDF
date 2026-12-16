@@ -69,6 +69,10 @@ class Style(NamedTuple):
     alt: int = 0                    # (1: runs its font can't write, given another one)
     alpha: int = 255                # opacity, 0..255; 0: invisible (render mode 3, or no ink)
     back: int = -1                  # the text's background color (sRGB), -1: none
+    # how much wider than the font draws them the letters are (1: as the font has them; a CAD
+    # program's width factor, a PDF's horizontal scaling, an OCR layer fitted to the words
+    # read). size is then the letters' height, as without stretch
+    stretch: float = 1.0
 
 
 _BOLD_WORDS = re.compile(r"bold|black|heavy|demi|semibold", re.I)
@@ -82,15 +86,16 @@ def natural(font, flags=0):
             bool(flags & 2) or bool(_ITALIC_WORDS.search(name)))
 
 
-def span_style(span, bold=False, italic=False):
+def span_style(span, bold=False, italic=False, stretch=1.0):
     """The Style of a span from the page's text (bold / italic: drawn so, thickened or
-    slanted)."""
+    slanted; stretch: its letters', _stretch: the size given is then their height)."""
     flags = int(span.get("flags", 0)) & _KEEP_FLAGS
     font = _SUBSET.sub("", span.get("font", ""))    # (two subsets of a font are one font)
     nb, ni = natural(font, flags)
-    return Style(font, flags, round(float(span["size"]), 2),
+    size = float(span["size"]) / (stretch ** 0.5 if stretch != 1.0 else 1.0)
+    return Style(font, flags, round(size, 2),
                  int(span.get("color", 0)), nb or bold, ni or italic,
-                 alpha=max(0, min(255, int(span.get("alpha", 255)))))
+                 alpha=max(0, min(255, int(span.get("alpha", 255)))), stretch=stretch)
 
 
 _SUBSET = re.compile(r"^[A-Z]{6}\+")
@@ -281,8 +286,27 @@ def _rows(tp):
                        round(c.size, 1))
                 rows.setdefault(key, []).append(
                     [char, c.flags, (vx * dx + vy * dy) / h, min(a0, a1), max(a0, a1),
-                     ox * dx + oy * dy, ox, oy])
+                     ox * dx + oy * dy, ox, oy, _stretch(c, abs(vy * dx - vx * dy))])
     return rows
+
+
+def _stretch(c, height):
+    """How much wider than its font draws it letter c (an fz_stext_char) is: MuPDF gives a
+    letter's size as the square root of how much it's scaled across and along (a letter of
+    16 points drawn half as wide again reads 19.6) and its box as high as the font's
+    ascender to descender at the letter's height (height: across the text). 1.0 for a
+    letter as the font has it, or one that can't be told. (Read for each letter: MuPDF's
+    font handles can't be told apart from Python to keep what was read.)"""
+    try:
+        m = pymupdf.mupdf
+        ad = m.ll_fz_font_ascender(c.font) - m.ll_fz_font_descender(c.font)
+    except Exception:
+        return 1.0                      # (a font MuPDF can't tell of: as drawn)
+    if ad <= 0 or c.size <= 0 or height <= 0:
+        return 1.0
+    ratio = height / (ad * c.size)      # (the letter's height over its size)
+    k = round(1.0 / (ratio * ratio), 2)
+    return k if 0.2 <= k <= 5 and abs(k - 1) >= 0.02 else 1.0
 
 
 def _found(rows):
@@ -377,6 +401,25 @@ def _span_entries(span, found, d=None):
         # (letters read right to left: the row runs the other way along the line)
         _match(text, row[::-1], len(row) - 1 - i, out)
         return out
+    starts = [j for j in range(i, len(row)) if row[j][5] - row[i][5] <= 0.01]
+    if len(starts) > 1 and d is not None:
+        # (a copy of the line in another font lying on it, starting at the same point: its
+        # letters are in the same row, and the copy whose end is the span's is this one.
+        # Nightly battery, issue #213, seed 2026121301)
+        end = te._along(pymupdf.Rect(span["bbox"]), {"dir": d})[1]
+        best = None
+        for j in starts:
+            if row[j][0] != text[0]:
+                continue
+            got = [None] * len(text)
+            _match(text, row, j, got)
+            last = next((e for e in reversed(got) if e is not None), None)
+            score = (-sum(e is not None for e in got), abs(last[4] - end))
+            if best is None or score < best[0]:
+                best = (score, got)
+        if best is not None:
+            out[:] = best[1]
+            return out
     _match(text, row, i, out)
     return out
 
@@ -391,6 +434,17 @@ def _match(text, row, j, out, k0=0):
         ch = text[k]
         while j < len(row) and row[j][0] != ch and row[j][0].isspace() and not ch.isspace():
             j += 1
+        prev = out[k - 1] if k > 0 else None
+        if prev is not None and j < len(row):
+            # (another copy of the line in another font on the same baseline, its letters
+            # in the same row between these: the letter that starts where the one before
+            # ends is this line's. Nightly battery, issue #213, seed 2026121301)
+            if row[j][0] != ch or abs(row[j][3] - prev[4]) > 0.01:
+                tol = 0.5 * (prev[4] - prev[3])
+                near = [i for i in range(j, min(len(row), j + 8))
+                        if row[i][0] == ch and abs(row[i][3] - prev[4]) <= tol]
+                if near:
+                    j = min(near, key=lambda i: (abs(row[i][3] - prev[4]), i))
         if j >= len(row) or row[j][0] != ch:
             break
         out[k] = row[j]
@@ -418,7 +472,8 @@ def _span_entries_along(span, found, d, out):
         return out
     _match(text, row, j, out, 1)
     if out[1] is not None and out[1][3] > at:
-        out[0] = [text[0]] + list(out[1][1:3]) + [at, out[1][3]] + [at, ox, oy]
+        out[0] = [text[0]] + list(out[1][1:3]) + [at, out[1][3]] + [at, ox, oy] + \
+            list(out[1][8:9])           # (its stretch, the next letter's)
     return out
 
 
@@ -435,12 +490,13 @@ def _line_info(line, found):
         entries = _span_entries(s, found, line["dir"]) if found else [None] * len(s["text"])
         styles = {}
         for ch, e in zip(s["text"], entries):
-            sb = bool(e and e[1] & _FILLED and e[1] & _STROKED and len(e) > 8 and
-                      e[8][0] >= 0.01 * s["size"] and _same_color(e[8][1], s["color"]))
+            sb = bool(e and e[1] & _FILLED and e[1] & _STROKED and len(e) > 9 and
+                      e[9][0] >= 0.01 * s["size"] and _same_color(e[9][1], s["color"]))
             si = bool(e and e[2] > 0.08)
-            st = styles.get((sb, si))
+            k = e[8] if e and len(e) > 8 else 1.0
+            st = styles.get((sb, si, k))
             if st is None:
-                st = styles[(sb, si)] = span_style(s, sb, si)
+                st = styles[(sb, si, k)] = span_style(s, sb, si, k)
             out.append([ch, st, (e[3], e[4]) if e else None])
         prev = s
     return out
@@ -480,17 +536,28 @@ def _run_ends(line, found, lo, hi, size):
                 break
     if row is None:
         return lo, hi
-    mine = [k for k, e in enumerate(row) if lo - 0.01 <= (e[3] + e[4]) / 2 <= hi + 0.01]
-    if not mine:
-        return lo, hi
+    # (only the letters before or after the line's own: a copy of the line in
+    # another font lying on it has its letters in the same row, and its end isn't this
+    # line's run. Nightly battery, issue #213, seed 2026121301)
     gap = 0.5 * size
-    a, b = mine[0], mine[-1]
-    while a > 0 and row[a][3] - row[a - 1][4] <= gap:
-        a -= 1
-    while b + 1 < len(row) and row[b + 1][3] - row[b][4] <= gap:
-        b += 1
-    ink = [e for e in row[a:b + 1] if not e[0].isspace()]
-    return min([lo] + [e[3] for e in ink]), max([hi] + [e[4] for e in ink])
+    start = end = None
+    at = lo
+    for e in sorted((e for e in row if (e[3] + e[4]) / 2 < lo - 0.01),
+                    key=lambda e: -e[4]):
+        if at - e[4] > gap:
+            break
+        at = min(at, e[3])
+        if not e[0].isspace():
+            start = at
+    at = hi
+    for e in sorted((e for e in row if (e[3] + e[4]) / 2 > hi + 0.01),
+                    key=lambda e: e[3]):
+        if e[3] - at > gap:
+            break
+        at = max(at, e[4])
+        if not e[0].isspace():
+            end = at
+    return min(lo, start if start is not None else lo), max(hi, end if end is not None else hi)
 
 
 def _bar_fit(geom, info, v):
@@ -1080,7 +1147,14 @@ def direction(rotate):
 
 
 def _width(fonts, key, text):
-    return fonts[key].font.text_length(text, fontsize=key.size)
+    return fonts[key].font.text_length(text, fontsize=key.size) * key.stretch
+
+
+def _stretch_along(d, k):
+    """A morph matrix stretching by k along direction d (a unit vector, page space)."""
+    dx, dy = d
+    return pymupdf.Matrix(1 + (k - 1) * dx * dx, (k - 1) * dx * dy, (k - 1) * dx * dy,
+                          1 + (k - 1) * dy * dy, 0, 0)
 
 
 def _groups(chars):
@@ -1267,8 +1341,14 @@ def write_row(shape, origin, rotate, row_pieces, fonts):
         turn = None
         if quarter:
             kw["rotate"] = int(round(rotate)) % 360
+            if k.stretch != 1.0:
+                turn = _stretch_along(d, k.stretch)
+                kw["morph"] = (pt, turn)
         else:
-            turn = pymupdf.Matrix(rotate)       # (insert_text turns only by quarters)
+            # (insert_text turns only by quarters; a stretch along the level text first)
+            turn = pymupdf.Matrix(rotate)
+            if k.stretch != 1.0:
+                turn = pymupdf.Matrix(k.stretch, 1) * turn
             kw["morph"] = (pt, turn)
         if f.bold:
             kw.update(render_mode=2, fill=rgb, border_width=STROKE)

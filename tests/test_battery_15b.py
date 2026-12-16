@@ -206,7 +206,7 @@ class CommandLine(Window):
         line = self.line()
         for text in ("ex", "EX", "a", "u", "p", "re", "ch", "sa"):
             self.assertIsNone(line._pick(text), text)
-        self.assertEqual(line._pick("fit page"), ("action", "Fit page"))
+        self.assertEqual(line._pick("fit to page"), ("action", "Fit to page"))
         self.assertEqual(line._pick("save as"), ("action", "Save As"))
         line.edit.setText("ex")
         line.run()

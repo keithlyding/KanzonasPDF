@@ -14,7 +14,7 @@ from .i18n import language
 
 MANUAL = """
 <h1>KanzonasPDF user manual</h1>
-<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter (or F3) goes to the next one and Shift+Enter (Shift+F3) to the one before. The arrows at the top, or Alt+Left and Alt+Right, go back and forward through the places you've opened. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+minus, Ctrl+plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
+<p>A free PDF reader and editor. Pick a chapter below, or in the contents on the left (each chapter's topics are under it). Or search: type in the box at the top; the places found are listed on the left, Enter (or F3) goes to the next one and Shift+Enter (Shift+F3) to the one before. Words in quotes are found as whole words only: "arc" finds Arc but not search or arcs. The arrows at the top, or Alt+Left and Alt+Right, go back and forward through the places you've opened. With a tool picked, F1 opens its topic. A&minus; and A+ (Ctrl+Minus, Ctrl+Plus) change the size of the text. The last chapter, <b>All commands</b>, lists every command with its shortcut and what it does.</p>
 
 <h2 id="start">Getting started</h2>
 <p class="intro">Open, start and save PDFs, and find your way around the window: the ribbon at
@@ -27,9 +27,13 @@ the top, the panels at the sides and the bar at the bottom.</p>
 <li>Choose the PDF.</li>
 </ol>
 <p>Each file opens in its own tab, at the page and zoom you left it. The tab in front has a blue
-line along its top; the others' names are a little dimmer. The arrow at the right end of the
-tabs lists every open document: pick one to show it, however many are open.</p>
-<p>When KanzonasPDF is already open, a PDF opened from Explorer, an e-mail or a browser opens as
+line along its top; the others' names are a little dimmer.</p>
+<p>Every tab is the same width: a long name is shortened in the middle (its end stays), and
+pointing at a tab shows the whole name and folder.</p>
+<p><b>Ctrl+Tab</b> goes to the next tab and <b>Ctrl+Shift+Tab</b> to the previous one, round
+from the last to the first, as in web browsers. The arrow at the right end of the tabs lists
+every open document: pick one to show it, however many are open.</p>
+<p>When KanzonasPDF is already open, a PDF opened from Explorer, an email or a browser opens as
 a new tab in it, and the window comes to the front (restored if it was minimized). Opening a
 file that's already open switches to its tab; if the file has changed on disk since it was
 opened, the tab shows it as it is now (asking first if the tab has unsaved changes).</p>
@@ -69,6 +73,8 @@ name. (Save As with the document's own name saves it.)</p>
 to 100 steps are kept. Each step keeps only what the edit changed, so undo and redo are quick
 and all 100 steps fit even on very large PDFs. The history still stays within a memory budget
 (256 MB per document, 512 MB for all open documents together; the oldest steps go first).</p>
+<p>Undo or redo back to where you last saved the document (or opened it) and the * on its tab
+goes away: there's nothing to save. One more step either way brings it back.</p>
 <p class="tip">When Undo turns gray before you're back to where you started, the steps before it
 are past the 100 kept (or the memory budget) and can't be undone. The file as it was opened is
 still on disk until you save over it.</p>
@@ -118,8 +124,10 @@ little taller, like Microsoft Office).</li>
 <li><b>View &gt; Show menu bar</b> (Ctrl+Shift+M) hides or shows the File, Edit, View... menu
 bar. When it's hidden, the &#9776; button at the right of the ribbon tabs has every menu, and
 all keyboard shortcuts still work.</li>
-<li><b>View &gt; Collapse ribbon</b> (Ctrl+F1, or double-click a tab) shows only the tab names;
-click a tab to open it again.</li>
+<li><b>View &gt; Collapse ribbon</b> (Ctrl+F1, or double-click a tab) shows only the tab names.
+Click a tab to open it for a moment: it closes again when you use a command, click elsewhere
+in the window or press Escape (that click does nothing else). Double-click a tab to keep the
+ribbon open.</li>
 <li>Untick <b>View &gt; Ribbon (instead of toolbars)</b> for the classic compact toolbars (zoom,
 page number and Find then go back to the top toolbar).</li>
 </ul>
@@ -127,12 +135,16 @@ page number and Find then go back to the top toolbar).</li>
 Edit text and Edit objects first, the others in submenus by kind: Markup, Shapes, Measure, Sign,
 Form fields, Page tools and Drawing.</p>
 <h3 id="start-statusbar">Bottom bar</h3>
-<p>At the bottom right: page navigation (first, previous, page number, next, last page), Fit
-page, Fit width, Actual size, a zoom slider and the zoom box with zoom out and zoom in, like
-PDF-XChange Editor. Then the page's size and where the pointer is on it ("8.50 &times; 11.00
+<p>At the bottom right: page navigation (first, previous, page number, next, last page), Fit to
+page, Fit to width, Actual size, a zoom slider and the zoom box with zoom out and zoom in, like
+PDF-XChange Editor. The zoom box's list has Fit to width, Fit to content, Fit to page and Fit to
+page and markups after its percentages. Then the page's size and where the pointer is on it ("8.50 &times; 11.00
 in&nbsp;&nbsp;(1.25, 3.40)": from the page's top-left corner as it's shown, in the rulers'
-units), <b>Reuse</b>, and the current page's drawing scale (red when it has none; click it to
-set it).</p>
+units), <b>Reuse</b>, and the current page's drawing scale (in plain gray, "not set", when it has
+none; click it to set it).</p>
+<p>In a narrow window (snapped to half the screen, say) the bar keeps the page navigation and the
+zoom box and hides the rest until it fits: first the pointer's place, then the zoom slider, the
+three zoom buttons (Fit to page, Fit to width, Actual size), Reuse and the scale. They come back when the window is wide enough again.</p>
 <p><b>Reuse</b> on (the default): after you draw a markup, its tool stays picked for the next
 one. Off: the tool goes back to the mouse mode's tool (Select, Hand or Edit objects), as
 Bluebeam's Reuse button does. Either way what you drew stays selected, so Properties changes
@@ -237,8 +249,8 @@ Acrobat you can at most see them by zooming out), so use them for your own notes
 <p class="tip">To give everyone the room, use <b>Pages &gt; Add space around page...</b>
 instead: that space is part of the page.</p>
 <ul>
-<li><b>View &gt; Fit page and markups</b> (also in the zoom box's list) shows a page with
-everything beside it; Fit page and Fit width fit the pages as always.</li>
+<li><b>View &gt; Fit to page and markups</b> (also in the zoom box's list) shows a page with
+everything beside it; Fit to page and Fit to width fit the pages as always.</li>
 <li><b>Review &gt; Show markups</b> hides or shows all of them; <b>Show markups on the page</b>
 and <b>Show markups outside pages</b> hide one kind or the other (with those outside hidden, the
 room around the pages closes up).</li>
@@ -308,14 +320,19 @@ middle button opens the link.</p>
 <p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
 <p class="where">View menu; Home tab &gt; Zoom; the zoom slider and zoom box on the bottom
 bar</p>
-<p>Ctrl+mouse wheel zooms too. <b>Fit width</b> is Ctrl+2, <b>Fit page</b> Ctrl+0 and <b>Actual size</b> Ctrl+1.</p>
+<p>Ctrl+mouse wheel zooms too, and <b>Ctrl+=</b> zooms in as well (no Shift needed). <b>Fit to width</b> is Ctrl+2, <b>Fit to page</b> Ctrl+0, <b>Fit to content</b> Ctrl+3 and <b>Actual size</b> Ctrl+1. The four fit commands are also at the end of the zoom box's list.</p>
+<p><b>View &gt; Fit to content</b> zooms so what is drawn on the page fills the window's width,
+leaving out its empty side margins, and keeps your place on the page, as Fit to width does: a
+book with wide margins reads larger on a laptop, and a small drawing on a big sheet fills the
+window across.</p>
+<p>Markups that are shown count as part of the drawing; a blank page uses Fit to page.</p>
 <p>In the zoom box, type a percent from 10% to 6400%: 25.5 and 25,5 both work, and so does 1,000
 for 1000%. A zoom that isn't a whole percent shows one decimal.</p>
 <p>With the mouse wheel the page follows at once, a little blurred, and is drawn sharp as soon
 as the wheel stops. Heavy drawings and big scans fill in the same way after any zoom or scroll,
 the middle of the window first, so the window never waits for them.</p>
-<p><b>Fit width</b> and <b>Fit page</b> keep fitting when the window or a side panel changes
-size, until you choose a zoom yourself. Documents open at Fit width, at the page you were on
+<p><b>Fit to width</b>, <b>Fit to page</b> and <b>Fit to content</b> keep fitting when the window or a side
+panel changes size, until you choose a zoom yourself. Documents open at Fit to width, at the page you were on
 last time; change both in Preferences &gt; Start-up and opening (<b>Zoom when opening</b> and
 <b>Reopen at the page I was on last time</b>).</p>
 <p class="tip">A very long document can't zoom quite as high: all its pages, one under the other,
@@ -331,8 +348,8 @@ there.</p>
 <p>Point at a link to see where it goes. With the <b>Hand</b> tool, click it (the pointer becomes
 a hand). With any other tool, in every mouse mode, <b>Ctrl+click</b> it (holding Ctrl over a link
 shows a hand and where it goes).</p>
-<ul><li>A link to a page in the document goes there.</li><li>A web or e-mail address asks first,
-then opens in your browser or e-mail program (tick <b>Don't ask again</b> to skip the question
+<ul><li>A link to a page in the document goes there.</li><li>A web or email address asks first,
+then opens in your browser or email program (tick <b>Don't ask again</b> to skip the question
 from then on).</li><li>A link to another PDF opens it in a new tab; one to a named spot in it
 opens it at that spot.</li><li>A link to another kind of file asks before opening it. Only common
 documents, pictures, media and drawings are opened: links that would start a program, a script
@@ -353,7 +370,7 @@ on linked text, pictures or markups never opens the link by accident.</p>
 <ol><li>Select what should be clickable: <b>words</b> with the Select tool, <b>markups</b>
 (stamps, text boxes, shapes, pictures, signatures), or the page's own <b>pictures, shapes and
 text</b> with Edit objects.</li><li>Right-click it and choose <b>Add link...</b>.</li><li>Type a
-web or e-mail address (www.example.com is fine; https:// is added), or choose a page in this
+web or email address (www.example.com is fine; https:// is added), or choose a page in this
 document.</li><li>Choose its <b>Look</b>.</li></ol>
 <p>Only the words selected become clickable; a selection over several lines makes one link. The
 looks:</p>
@@ -401,7 +418,7 @@ the Hand mouse mode.</p>
 the ribbon, the wheel scrolls what it's in and leaves its value alone: click it, or use the arrow
 keys or its arrows, to change it.</p>
 <h3 id="navigate-11">Mouse mode</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">Home tab &gt; Mouse (Select, Hand and CAD); the View menu; Preferences &gt;
 Mouse</p>
 <p>Three ways to work, each with its own options (see <a href="#preferences">Preferences</a>).
@@ -419,7 +436,7 @@ and out around the cursor and holding the wheel down moves the sheet, so you can
 drawing while any tool is active. Like Bluebeam, hold <b>Ctrl</b> and turn the wheel to scroll up
 and down. The pages sit on an open canvas, the pointer is a <b>plus</b> (except with the Hand),
 selecting works like CAD and the <b>CAD</b> tab appears, in front, with Move, Copy, Rotate and
-the other CAD commands (see <a href="#cad">CAD mode</a>). F11 switches it on, and off again to the
+the other CAD commands (see <a href="#cad">CAD mode</a>). F2 switches it on, and off again to the
 mode you had.</li></ul>
 <h3 id="navigate-12">Free page movement (drag the page past its edges)</h3>
 <p class="where">View menu; under the arrow of View tab &gt; Display</p>
@@ -431,7 +448,7 @@ Hand mode, off in Standard mode, on in CAD mode).</p>
 <h3 id="navigate-13">Scroll one page per wheel step</h3>
 <p class="where">View menu; on by default</p>
 <p>When the whole page fits in the window, top to bottom and side to side (for example after
-<b>Fit page</b>), each step of the scroll wheel jumps to the next or previous page, centered,
+<b>Fit to page</b>), each step of the scroll wheel jumps to the next or previous page, centered,
 instead of scrolling a little. As soon as you zoom in so that any edge of the page is outside the
 window, the wheel scrolls normally. Turn it off for smooth scrolling. Each mouse mode remembers
 its own setting; in CAD mode the wheel zooms instead.</p>
@@ -447,7 +464,7 @@ long documents it keeps searching the rest in the background (the count reads "3
 status bar shows how many pages are done) while you keep working. Changing the text or editing
 the document starts a fresh search.</p>
 <p>The match you're on is shaded orange with a bold orange frame that stays big enough to spot
-even when you're zoomed out and the text is tiny. In <b>Fit page</b> view, each match brings its
+even when you're zoomed out and the text is tiny. In <b>Fit to page</b> view, each match brings its
 whole page in front, centered.</p>
 <h3 id="navigate-15">Replace text...</h3>
 <p class="shortcut">Ctrl+H</p>
@@ -491,17 +508,17 @@ turn them off.</p>
 <p class="intro">Read on the whole screen, one page or two side by side, as large plain text, or
 out loud. These are in the View menu and on the ribbon's <b>Reading</b> tab.</p>
 <h3 id="reading-0">Full screen</h3>
-<p class="shortcut">Ctrl+Shift+L</p>
+<p class="shortcut">F11</p>
 <p class="where">View &gt; Full screen; Reading tab &gt; Screen</p>
 <p>Only the pages, on the whole screen: the toolbars or ribbon, menu bar, panels, tabs and status
 bar are hidden. Move the pointer to the very top edge of the screen and a slim bar comes down
 with the previous and next page, zoom, the page layouts, Reading view, Read this page and
 <b>Exit full screen</b>; it goes away when the pointer moves down again.</p>
-<p><b>Escape</b> leaves full screen, and so does Ctrl+Shift+L again; everything comes back as it
+<p><b>Escape</b> leaves full screen, and so does F11 again; everything comes back as it
 was. When a tool is picked, the first Escape puts it down, as usual, and the next one leaves (in
 the Reading view too).</p>
-<p class="tip">F11, which many programs use for full screen, switches the CAD mouse mode in
-KanzonasPDF, and Ctrl+L locks markups. Ctrl+Shift+L is close to Acrobat's Ctrl+L.</p>
+<p class="tip">F11 is full screen, as in most programs; Ctrl+Shift+L works too. The CAD mouse
+mode is F2.</p>
 <h3 id="reading-1">Presentation</h3>
 <p class="shortcut">F5</p>
 <p class="where">View &gt; Presentation; Reading tab &gt; Screen</p>
@@ -512,7 +529,14 @@ the wheel).</li><li><b>Previous page</b>: right-click, Backspace, the Left or Up
 or P.</li><li><b>Home</b> and <b>End</b>: the first and last page; type a page number and press
 Enter to go there.</li><li><b>B</b> (or the period key) turns the screen black and <b>W</b> (or
 the comma key) white, to take the audience's eyes off the slide; any key brings the page
-back.</li><li><b>L</b> shows a <b>laser pointer</b>: a red dot that follows the mouse.</li></ul>
+back.</li><li><b>L</b> shows a <b>laser pointer</b>: a red dot that follows the mouse.</li>
+<li><b>Links</b> work: click one to follow it (the pointer turns into a hand over a link).
+<b>Alt+Left</b> goes back to the page you came from and <b>Alt+Right</b> forward again. A web
+address asks first, then opens in your browser; a link to another file ends the presentation and
+opens it in the window.</li><li><b>Zoom</b>: <b>Ctrl+wheel</b> zooms in or out where the pointer
+is, <b>Ctrl+Plus</b> and <b>Ctrl+Minus</b> at the middle of the screen, and <b>Ctrl+0</b> fits the
+page again (so does turning the page). Zoomed in, drag to move around the page; a click without
+dragging still turns the page or follows a link.</li></ul>
 <p>The mouse pointer hides itself after two seconds without moving. <b>Escape</b> ends the
 presentation, and the window shows the page you ended on. F5 again brings the presentation
 forward.</p>
@@ -534,7 +558,7 @@ page.</li>
 cover) is alone on the right, so the left and right pages of the book line up: 2 and 3, 4 and 5,
 and so on. Without it, the pages pair 1 and 2, 3 and 4.</li></ul>
 <p>With two pages side by side, the Left and Right arrows, Next page and Previous page move a
-whole spread; Fit width fits the two pages across the window and Fit page the whole spread.</p>
+whole spread; Fit to width fits the two pages across the window and Fit to page the whole spread.</p>
 <p>Every tool works in every layout, and in full screen too (each change is a step Undo takes
 back). With two pages side by side, Edit objects' <b>Paste</b> (Ctrl+V) puts what was copied on
 the page under the pointer, a selection dragged from one page onto the one beside it moves
@@ -580,7 +604,7 @@ it turns the pages too.</p>
 instead of dragging, a command line to type on, and the CAD tab's Move, Copy, Rotate and the
 other commands.</p>
 <h3 id="cad-mode">Turn on CAD mode</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">View &gt; Mouse: CAD; Home tab &gt; Mouse; Preferences &gt; Mouse</p>
 <p>CAD mode starts with <b>Edit objects</b>, which selects everything at once: the drawing's own
 lines, text and pictures and the markups drawn on it (clouds, lines, notes...), in one
@@ -1264,7 +1288,10 @@ fonts every PDF viewer has, so the comment looks the same everywhere. Letters th
 have (Chinese, Japanese, Korean, Arabic, Greek, Russian...) come from fonts built into the app,
 every character of them.</p>
 <p>Each paragraph takes its direction from its own text: one in Arabic, Persian or Hebrew reads
-right to left and lines up on the right.</p>
+right to left and lines up on the right, in the window you type it in too.</p>
+<p><b>Line spacing</b> in Properties sets the space from one line to the next for a text box or
+a callout: 1 is single (the default), 1.5 one and a half, 2 double. A box that follows its text
+grows or shrinks with it.</p>
 <p class="tip">To write text that's part of the page, click an empty spot with <b>Edit text</b>
 (see <a href="#edittext">Editing the PDF's own text</a>).</p>
 <h3 id="markup-callout">Callout</h3>
@@ -2242,7 +2269,19 @@ selection, Shift takes out of it and Escape clears it, and the CAD tab's command
 <p>Text isn't resized, rotated or re-stacked here: change its words, font and size with Edit
 text. Pictures and lines under it stay.</p>
 <p class="tip">If other text overlaps it so closely that some of its letters would go too,
-KanzonasPDF asks first. Invisible text (a scanner's recognized-text layer) isn't selected.</p>
+KanzonasPDF asks first.</p>
+<p><b>Scanned pages:</b> the text recognized on a scan (OCR) is picked here, in CAD mode too, as
+the words you see in the scan.</p>
+<ul>
+<li>The pointer outlines them; a click, box or lasso takes them.</li>
+<li>Moved or deleted on their own, the words in the scan move or go too, as with Edit text (see
+<a href="#edittext-13">Scanned pages</a>).</li>
+<li>Taken with the scan's picture (a box around the whole sheet), they move with it as they
+are.</li>
+<li>Their color, font and size are changed with Edit text, not here.</li>
+</ul>
+<p>Other invisible text, such as the searchable copy of a CAD drawing's text, isn't selected: a
+click there takes the lines drawn.</p>
 <h3 id="editobjects-2">Groups</h3>
 <p>A drawing group the page places as one piece (flattened markups and stamps become these, and
 some programs export a whole drawing as one) is selected, moved, resized, rotated, deleted and
@@ -2615,7 +2654,8 @@ used.</p>
 joined as the language joins them, and each paragraph takes its direction from its first letter
 that has one.</p>
 <ul>
-<li>A Persian paragraph reads right to left and lines up on the right.</li>
+<li>A Persian paragraph reads right to left and lines up on the right. While you type, the box
+grows to the left: the line's right end stays where it is, as it will on the page.</li>
 <li>An English one with a few Arabic words in it reads left to right, the Arabic words in their
 own order.</li>
 </ul>
@@ -2632,6 +2672,10 @@ the picture too:</p>
 font and in common installed ones (Arial, Calibri, Times New Roman, Courier New and others),
 regular, bold and italic, compares them with the scanned letters, and uses the closest one, at the
 size and on the baseline that fit, in the scan's ink color (gray, blue...).</li>
+<li>Narrow or wide letters, such as a date stamp's condensed capitals, are written in the font
+at their own height, narrowed or widened so the new line is as long as the old one. The editor shows
+the text narrowed too, and the status bar says how wide ("Matched the scan: Helvetica Bold,
+19 pt, 66% wide...").</li>
 <li>The editor opens in that font and size, and the status bar says what was matched ("Matched the
 scan: Helvetica Bold, 11 pt"). A font or size picked in Properties still wins.</li>
 <li>Form lines under the text and the text of the lines above and below stay as they are. A
@@ -4024,8 +4068,12 @@ read.</p>
 <p>At every accuracy, a page scanned upside down is noticed and read turned upright, and lines
 that are upside down or standing up on the page get their text where their letters are, so Find
 and Search &amp; redact cover the right words.</p>
+<p>Words the engine runs together (it often reads a line of capitals as GENERALNOTES) get their
+spaces back from the gaps between them on the scan, so Find, copying and Export to Word see
+separate words. Spaces the engine did read are always kept.</p>
 <p class="tip">Edit text then changes the scan's words in a matching font (see
-<a href="#edittext">Editing the PDF's own text</a>).</p>
+<a href="#edittext">Editing the PDF's own text</a>), and Export to Word makes paragraphs and
+tables of them (see <a href="#document-8">Export</a>).</p>
 <h3 id="document-1">Redaction</h3>
 <p class="shortcut">Shift+R</p>
 <p class="where">Document &gt; Redaction; Protect &gt; Redaction</p>
@@ -4113,6 +4161,24 @@ fonts embedded);</li>
 <p class="tip">It checks the common requirements of PDF/A-2b (and of PDF/A-3b for a file that says
 it is one), not every one: for a formal validation, use <b>veraPDF</b>, free, from the PDF
 Association (verapdf.org).</p>
+<h3 id="document-props">Document properties...</h3>
+<p class="where">File &gt; Document properties...</p>
+<p>Shows the document's title, author, subject and keywords, which you can change, and what the
+file is.</p>
+<p><b>Title</b>, <b>Author</b>, <b>Subject</b> and <b>Keywords</b> are what document libraries,
+file managers and search engines show for the file and search in. Separate keywords with
+commas.</p>
+<p><b>OK</b> changes them in one step, which Undo takes back. Save writes them into the file, with
+the date they were changed.</p>
+<p>A file can hold its properties twice: in its document information and in its XMP metadata (a
+PDF/A file has to). Both are changed, so they always say the same.</p>
+<p>Below them: the file's name, folder and size, its pages and the first page's size, its PDF
+version, the program it was made with (<b>Application</b>) and the one that wrote the PDF
+(<b>PDF producer</b>), when it was created and last changed, its protection, whether it says it
+is PDF/A and whether it is tagged for screen readers.</p>
+<p>To change them in many files at once, use the Set document properties step of
+<a href="#batch">Batch processing</a>.</p>
+<p class="tip">A PDF protected against changes shows its properties but can't change them.</p>
 <h3 id="document-5">Compare documents...</h3>
 <p class="where">File &gt; Compare documents...; Document &gt; Compare documents...; Pages tab
 &gt; Document</p>
@@ -4185,8 +4251,40 @@ covering the whole page; use a Watermark for those.</p>
 <li>Images (PNG), Images (JPEG);</li>
 <li>Plain text (.txt).</li>
 </ul>
-<p>PowerPoint makes one slide per page holding a picture of the page (to show it as it looks; the
-text and drawings on a slide can't be edited as PowerPoint text and shapes).</p>
+<p>Word makes paragraphs, tables and pictures of the page, for editing in Word. A page turned
+with Rotate pages comes out as it's shown.</p>
+<p><b>Drawings</b> on a page (a part, a wiring diagram, a logo) come in as pictures, with
+their labels written on them.</p>
+<p><b>Signs</b> from a font of signs (a circled number, a Wingdings symbol) come in as small
+pictures of them, since Word would show them in another font, as letters or boxes.</p>
+<p><b>Tables with shaded rows</b> (every other row gray, no lines) become Word tables, their
+columns in line.</p>
+<p><b>Scanned pages</b> need their text recognized first (Tools &gt; Recognize text (OCR)..., or
+your scanner's OCR). Then:</p>
+<ul>
+<li>each line is written as text, in the font, size and color matched to the scan; bold and
+italic words stay bold and italic, word by word, and an underlined heading stays
+underlined;</li>
+<li>the lines of a table or form become a Word table;</li>
+<li>a form's lines to write on (beside a label, or over it as for a signature) become
+underscores (______) where they are, and its check boxes become box characters (&#9744;,
+&#9746; when ticked), so you can fill in the form in Word;</li>
+<li>what else is printed (a logo, a signature, a stamp) comes in as pictures.</li>
+</ul>
+<p>Check the text against the scan: recognition can misread letters. A scanned page without
+recognized text comes in as one picture. The message after exporting lists the scanned pages of
+each kind.</p>
+<p>PowerPoint makes one slide per page:</p>
+<ul>
+<li>the page's text in text boxes you can edit (one per line), in its font, size and color,
+where it is on the page;</li>
+<li>over a picture of the rest of the page: its drawings, pictures and markups, which can't be
+edited as PowerPoint shapes;</li>
+<li>the page's text again in the slide's speaker notes.</li>
+</ul>
+<p>Text that isn't level (turned, or written along a drawing) stays in the picture. Scanned pages
+with recognized text are read as for Word, so their text comes out as text too. A font the
+computer doesn't have is shown by PowerPoint in a similar one.</p>
 <p>Images make one picture per page, named after the name you choose plus the page number
 (plan_p1.png, plan_p2.png...); if any of them exist already, you're asked once before they're
 replaced.</p>
@@ -4581,7 +4679,7 @@ also works when a setup closes KanzonasPDF to update it, or Windows closes it to
 sign out.</li>
 <li><b>Ask before closing KanzonasPDF with several documents open</b> (on by default). With
 unsaved changes in any of them, KanzonasPDF always asks.</li>
-<li><b>Zoom when opening</b>: Fit width (the default), Fit page (the whole page in the window),
+<li><b>Zoom when opening</b>: Fit to width (the default), Fit to page (the whole page in the window),
 Actual size (100%), or The zoom it had when I closed it.</li>
 <li><b>Reopen at the page I was on last time</b> (on by default).</li>
 </ul>
@@ -4633,7 +4731,7 @@ on but the lasso: CAD mode holds no button unless you ask for it.</li>
 <p>With Click, move, click off, CAD mode drags as the other modes do: a press, drag and release
 draws a selection box (or a lasso), moves the selection, a grip or a shape.</p>
 <p>The note under Scroll one page per wheel step says when it applies: only while the whole page
-fits in the window, as after Fit page.</p>
+fits in the window, as after Fit to page.</p>
 <p class="tip">Whoever had the CAD-style mouse before version 1.5 has Letters typed over the
 drawing go to the command line off, so the one-letter tool shortcuts they used keep working.</p>
 <h3 id="preferences-8">Pages and display</h3>
@@ -4776,15 +4874,23 @@ English).</p>
 <li><b>Update now</b> updates this copy in place (see <a href="#install-4">Update</a>; not in the
 PortableApps.com version, which its platform updates).</li>
 </ul>
-<p><b>Help &gt; Check for updates automatically</b>, ticked (the default), checks quietly once a
-day: a few seconds after the app starts, and again every day while it stays open. When there's a
-newer version, a notice at the bottom of the window offers <b>What's new</b> (the same notes),
-<b>Update now</b>, <b>Download</b>, <b>Skip this version</b> and <b>Later</b>. When there's
-nothing newer, the status bar says so for a few seconds ("Checked for updates: You have the
-latest version").</p>
-<p>Nothing is downloaded or installed until you click a button. Untick the automatic check to
-never contact GitHub. If your network blocks GitHub, the automatic check simply finds
-nothing.</p>
+<p><b>Help &gt; Check for updates automatically</b>, ticked (the default), checks quietly:</p>
+<ul>
+<li>the first time you open KanzonasPDF each day, a few seconds after it starts (opening it
+again that day doesn't check);</li>
+<li>at 8 AM, your computer's time, if KanzonasPDF is open then (asleep at 8 AM: when the
+computer wakes).</li>
+</ul>
+<p>It never checks at other times. When there's a newer version, a notice at the bottom of the
+window offers <b>What's new</b> (the same notes), <b>Update now</b>, <b>Download</b>, <b>Skip
+this version</b> and <b>Later</b>. When there's nothing newer, the status bar says so for a few
+seconds ("Checked for updates: You have the latest version").</p>
+<p>When the check can't reach GitHub (no connection, GitHub didn't answer, or GitHub's limit
+for your network was reached), a notice at the bottom of the window says so, with <b>Try
+again</b> and <b>Close</b>. You can keep working; it doesn't try again by itself.</p>
+<p>Nothing is downloaded or installed until you click a button. Untick the automatic check and
+KanzonasPDF never contacts GitHub by itself; Help &gt; Check for updates still asks when you
+choose it.</p>
 <h3 id="install-8">Help &gt; Report a problem or suggest an idea...</h3>
 <p><b>Help &gt; Report a problem or suggest an idea...</b> opens KanzonasPDF's page on GitHub in
 your browser, with forms for a bug report or an idea (a free GitHub account is needed to send
@@ -4931,7 +5037,7 @@ of File.</p>
 <tr><td>Command-Q</td><td>Quit: closes every window, asking about unsaved changes</td></tr>
 <tr><td>Command-Option-F</td><td>Replace text (Command-H hides the app on a Mac)</td></tr>
 </table>
-<p>For the function keys (F1 this manual, F11 CAD mode, F12 night mode...) hold fn on most Mac
+<p>For the function keys (F1 this manual, F2 CAD mode, F11 full screen, F12 night mode...) hold fn on most Mac
 keyboards. If macOS uses a key for itself, change it in <b>View &gt; Keyboard shortcuts...</b>
 or in System Settings &gt; Keyboard.</p>
 <p>The Delete key (&#9003;) deletes what's selected.</p>
@@ -5032,23 +5138,26 @@ a Mac, the table shows the Mac's keys.</p>
 <tr><td>Arrow keys (something selected)</td><td>Move it 1 pt; with Shift 10 pt; with Ctrl 0.1 pt</td></tr>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>Rotate page right / left</td></tr>
 <tr><td>Ctrl+Shift+Up / Down</td><td>Move page up / down</td></tr>
-<tr><td>Ctrl+Plus / Ctrl+Minus</td><td>Zoom in / Zoom out</td></tr>
-<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+1</td><td>Fit width / fit page / actual size</td></tr>
+<tr><td>Ctrl+Plus (or Ctrl+=) / Ctrl+Minus</td><td>Zoom in / Zoom out</td></tr>
+<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+3 / Ctrl+1</td><td>Fit to width / fit to page / fit to content / actual size</td></tr>
 <tr><td>Ctrl+F, Enter / F3, Shift+Enter / Shift+F3</td><td>Find, next match, previous match</td></tr>
 <tr><td>Ctrl+H</td><td>Replace text</td></tr>
 <tr><td>Ctrl+Shift+N</td><td>Move tab to new window</td></tr>
+<tr><td>Ctrl+Tab / Ctrl+Shift+Tab</td><td>Next tab / previous tab</td></tr>
 <tr><td>Alt+Down / Alt+Up</td><td>Next / previous comment</td></tr>
 <tr><td>Alt+Left / Alt+Right</td><td>Back / Forward (where you were before a jump)</td></tr>
 <tr><td>F1</td><td>This manual</td></tr>
 <tr><td>Ctrl+Shift+P</td><td>Command palette</td></tr>
 <tr><td>Ctrl+F1</td><td>Collapse ribbon / expand it again</td></tr>
 <tr><td>Ctrl+Shift+M</td><td>Show menu bar on / off (ribbon layout)</td></tr>
-<tr><td>F11</td><td>Mouse: CAD on / off (off goes back to Standard or Hand, whichever you had)</td></tr>
+<tr><td>F2</td><td>Mouse: CAD on / off (off goes back to Standard or Hand, whichever you had)</td></tr>
 <tr><td>Letters, Enter (CAD mode)</td><td>Type a command on the command line (M Move, CO Copy, RO Rotate...); Enter runs it, and on an empty line repeats the last one. One-letter tool shortcuts don't apply in CAD mode (Shift+letter ones do), unless Preferences &gt; Mouse turns typing to the command line off.</td></tr>
 <tr><td>F12</td><td>Night mode (white lines on black) on / off</td></tr>
 <tr><td>Ctrl+R</td><td>Rulers on / off</td></tr>
-<tr><td>Ctrl+Shift+L / F5</td><td>Full screen (Escape leaves it) / Presentation</td></tr>
+<tr><td>F11 (or Ctrl+Shift+L) / F5</td><td>Full screen (Escape leaves it) / Presentation</td></tr>
 <tr><td>B / W / L (presentation)</td><td>Black screen / white screen / laser pointer</td></tr>
+<tr><td>Ctrl+wheel / Ctrl+Plus / Ctrl+Minus / Ctrl+0 (presentation)</td><td>Zoom where the pointer is / zoom in / zoom out / fit the page</td></tr>
+<tr><td>Alt+Left / Alt+Right (presentation)</td><td>Back to the page a link left / forward again</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Single page / Continuous / Two pages / Two pages continuous</td></tr>
 <tr><td>Ctrl+4</td><td>Reading view (the page's text reflowed)</td></tr>
 <tr><td>Ctrl+Shift+V / Ctrl+Shift+B</td><td>Read this page / the whole document aloud</td></tr>

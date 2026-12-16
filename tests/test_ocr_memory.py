@@ -108,7 +108,7 @@ class Tiles(unittest.TestCase):
 
         read_in = set()
 
-        def fake_read(image):
+        def fake_read(image, upright=None):
             read_in.add(threading.get_ident())
             return [([[100, 100], [300, 100], [300, 130], [100, 130]], "word", 0.9)]
         with mock.patch.object(ocr.Rendering, "tile", watched), \
@@ -124,7 +124,7 @@ class Tiles(unittest.TestCase):
     def test_in_a_worker_or_here_the_same_lines(self):
         scan = scanned_sheet()
 
-        def fake_read(image):
+        def fake_read(image, upright=None):
             # a line at each tile's corners and middle: those in the shared margins are kept
             # by one tile only
             h, w = image.shape[:2]
@@ -148,7 +148,7 @@ class Tiles(unittest.TestCase):
         r = ocr.Rendering(scan[0], dpi=200)
         calls = []
 
-        def fake_read(image):
+        def fake_read(image, upright=None):
             calls.append(1)
             return []
         with mock.patch.object(ocr, "_read", fake_read):

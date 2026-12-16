@@ -238,8 +238,91 @@ a decision changes or a piece of work lands. Details of each version are in
   with wider line spacing than the first draft (the owner: "the lines are spaced way too
   tightly"); the manual and what the window shows are this app's own, and every change to
   the help is checked with the Kanzonas-Site session before it merges (AGENTS.md).
+- **Scanned pages in Edit objects and CAD mode** (1.19.9; the owner, 10 Dec 2026: on a scanned
+  and OCR'd document "it doesn't highlight like it used to. I can't click on things either. I
+  can only double click. And my lasso select doesn't work at all"). The recognized text (OCR:
+  invisible text lying on a picture) is the page's text there: hover, click, box and lasso take
+  it. Moved or deleted without the scan's picture it goes through Edit text's scanned-line path
+  (the words in the picture covered, written again to match); with the picture it goes along
+  as it is; its look isn't restyled there. Other invisible text (a CAD line font's searchable
+  copy) is still left out.
+  Edit text on scanned lines (same release, the owner: "it doesn't do a great job of matching
+  size of text"): the size comes out right also when the OCR lost the spaces between words,
+  and grain on the paper no longer makes regular letters bold; a click on recognized words
+  with Edit text selects them.
+- **Export to Word of scanned pages** (1.19.10; the owner, 10 Dec 2026: "export to word only
+  exports it as pictures of each page"). A scanned page with recognized text is rebuilt before
+  pdf2docx reads it: its lines written to show in the font matched to the scan, its ruled
+  tables as lines (a Word table), its logo and signature as pictures. Turned pages keep their
+  text in Word (they lost it, printed ones too). With it: OCR puts back the spaces between
+  words the engine drops; condensed scanned letters (a date stamp) are written narrowed at
+  their own height; stretched text keeps its stretch when written again. Still rough: pdf2docx
+  lays out a header's lines its own way, and short lines of digits can come out the wrong
+  weight.
 
-- 1.19.10 (MrWorldAr, #179; the owner, 9 Dec 2026: "I do think we should allow for changing
+- 1.20 (the owner, 10 Dec 2026: "If we can make this bullet proof, we can headline this
+  feature"): **Export to Word of scanned pages** holds up on real forms and letters: bold and
+  italic word by word, underlined headings, a form's lines to write on as underscores (beside
+  a label, a signature's line over its label, a date's __/__/__) and its check boxes as box
+  characters. On a scanned state citation: pictures 57 to 6, recognized words kept 98.4% to
+  99.9%. With it, **updates follow the shared standard 2.0** from Kanzonas-Site (first start
+  of the day and 8 AM; a check that can't reach GitHub says so, with Try again). Next:
+  **Export to PowerPoint with editable text** (the owner: "can you also do export to
+  PowerPoint?"): each slide the page without its text as a picture, its text as text boxes
+  matched the same way.
+- 1.19.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **auto-hide ribbon** as in
+  Office. With the ribbon collapsed, a click on a tab opens it, pushing the page down (not
+  over it), until a command is used, the window is clicked elsewhere (that click goes no
+  further, so it can't land where the page was a moment before) or Escape is pressed; a
+  double-click keeps it open. Double-clicking a tab to collapse the ribbon never worked (the
+  press Qt sends after a double-click opened it again at once), fixed with it.
+
+- 1.20.8 (MrWorldAr, #179; on the roadmap since 9 Dec 2026): **Fit content** (View menu, the
+  zoom box's list, Ctrl+3 as Acrobat's Fit Visible): the zoom fits what is drawn on the page in
+  view, leaving out its empty margins, and keeps fitting as Fit page does. What is drawn is
+  found in the page's own render (a white background and blank paper are left out; shown
+  markups count): 0.06 s on a 60,000-line sheet already drawn, 1 s when it must render it.
+  No ribbon button (the scope test).
+- 1.20.9 (the owner, 12 Dec 2026, a valve's manual made with InDesign): **Export to Word of
+  pages made by a program**: drawings come in as pictures with their labels on them (one was
+  lost before), signs from a font of signs (circled numbers, Wingdings) as small pictures of
+  them, and tables told apart only by shaded rows as Word tables. Still rough (pdf2docx): a
+  page in two columns comes out as a borderless grid, and a page number placed by a large
+  gap above it can spill onto a page of its own when the text comes out longer in Word's
+  fonts.
+- 1.20.11 (faded-indigo, #212, 13 Dec 2026; the owner, 13 Dec 2026: "Do the document
+  properties please also"): **Document properties** (File menu, no ribbon button: the scope
+  test passes it on all three questions). The title, author, subject and keywords to change,
+  one undo step, written into the document information and into the XMP metadata when the
+  file has some (a PDF/A file has to keep both the same); below them what the file is (size,
+  pages, page size, PDF version, the programs that made it, its dates, its protection, PDF/A,
+  tagged). Batch processing's Set document properties still does many files at once.
+- 1.20.13 (MrWorldAr, #179, #217, #218; the owner, 15 Dec 2026: "Fix the bugs, add ctrl+tab
+  and ctrl + shift + tab, equalize tab sizes, add a fit to width and a fit to content ... Change
+  cad mode to something different. In most apps, f11 is full screen ... Add the line-height
+  setting"):
+  - **Fit to width, Fit to page, Fit to content, Fit to page and markups**: the fit commands'
+    names (the owner: "they need to be called fit to width, fit to content, fit to page,
+    etc"), all four at the end of the zoom box's list on the bottom bar, no new buttons (the
+    owner, 15 Dec 2026: "No don't add buttons. Use the same format as what's already in the
+    bottom right"). **Fit to content** now fits the content's width (the side margins left
+    out, the place on the page kept), as ReadEra's and Acrobat's Fit Visible: "The contents'
+    width" (the owner). Spanish keeps Ajustar página (Ajustar a página is Snap to page).
+  - **F11 is Full screen** (Ctrl+Shift+L still works), **F2 the CAD mouse** (the owner:
+    "Don't take up a hot key that is commonly used in adobe or a web browser for something
+    else that is regularly used by people"). Saved shortcuts follow the renamed commands.
+  - **Ctrl+Tab and Ctrl+Shift+Tab** go to the next and previous tab; every tab is the same
+    width, a long name shortened in the middle. **Ctrl+=** zooms in too.
+  - **Half-screen**: the bottom bar hides its least needed parts in a narrow window (the
+    window's narrowest went from 951 to under 500 pixels), so Windows can snap it to half a
+    laptop's screen.
+  - **The * clears** when undo or redo goes back to where the document was saved or opened.
+  - **Right-to-left text written by the app is one block again** in Edit text (each line
+    opened as a box of its own: its rows are drawn as forms, which the block's marker didn't
+    count as letters, and they end on the right).
+  - **Line spacing** for text boxes and callouts (Properties): single as before; other
+    spacings are laid out from rich text, as right-to-left text already was.
+- 1.20.15 (MrWorldAr, #179; the owner, 9 Dec 2026: "I do think we should allow for changing
   the page size", "Resize should be able to change pages that already exist"): **Pages > Page
   size...** gives the pages chosen a paper size or a custom width and height, the drawing kept
   where chosen (Keep the drawing at: center, a corner or a side), with nothing scaled, as the
@@ -250,15 +333,21 @@ a decision changes or a piece of work lands. Details of each version are in
   question on every Insert blank page would slow the usual case); no Slide 16:9 preset (the
   owner dropped it on 10 Dec 2026, as slide-making). In the random battery (op_page_size).
 
+
 ## Next
 The owner sets this list; nothing below is promised until it's here.
 - **From MrWorldAr's ideas** (issues #179 and #182; the owner, 9 Dec 2026, moved here from
   docs/REQUESTS.md; not scheduled). On 10 Dec 2026 the owner moved five back to
   docs/REQUESTS.md, as failing the scope test in AGENTS.md: the laser trail and disappearing
   pen, a custom ribbon tab, reading modes, icons from symbol fonts and auto-numbered captions.
+  - Done in 1.20.8: **Fit content** (Ctrl+3), a zoom leaving out the empty margins (the
+    owner, 11 Dec 2026: "I'm good with adding zoom to content").
+  - Done in 1.20.5 (#179, 10 Dec 2026): links work in presentation mode, with Alt+Left and
+    Alt+Right; zoom in presentation mode (the owner, 11 Dec 2026: "If they show a pdf in
+    fullscreen, it would be nice if they could control minor things"); right-to-left text
+    starts on the right in the text windows, and Edit text's box grows to the left for it.
   - **Auto-hide ribbon** as in Office: Collapse ribbon (Ctrl+F1) opens a tab on a click, and
     it closes again on a click on the page or Escape.
-  - **Zoom to content**: a zoom leaving out the empty margins.
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
     PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
     of the page, not a picture of it).
@@ -269,6 +358,13 @@ The owner sets this list; nothing below is promised until it's here.
   - **A hint between Select and Edit objects** (the owner: "I like the hint idea as a first
     step for edit vs select"): clicking the page's own content with Select, or a markup with
     Edit objects, says which tool picks it.
+  - **Capture area by a freehand shape** (MrWorldAr, #218; the owner, 15 Dec 2026: "Put the
+    freehand shape capture on the roadmap"; not scheduled): Capture area takes a lasso as
+    well as a box, what's outside the shape left out of the picture.
+  - **A freehand eraser** (MrWorldAr, #218; the owner, 15 Dec 2026: "Not sure on the freehand
+    eraser... add it to the roadmap though"; not scheduled, to be decided): the Eraser drawn
+    across ink, either taking out only the parts of strokes it touches (as a real eraser) or
+    a lasso taking whole strokes. Today it deletes a markup clicked or those in a box.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against
@@ -370,8 +466,9 @@ The owner sets this list; nothing below is promised until it's here.
   we can skip a build for Mac with no issues"). GitHub's Mac machines are sometimes all taken:
   a macOS job that never got one is cancelled after 15 minutes without running a step, and the
   release then goes out with Windows and Linux only (the publish job's "Did the Mac build
-  run?" asks GitHub). A Mac build that failed, or started and was cancelled, still publishes
-  nothing. On a Mac, the update check offers only releases that have the disk image
+  run?" asks GitHub, from the job itself: GitHub has called such a job failure and, on 15 Dec
+  for 1.20.13, "abandoned", so the publish job doesn't go by that name). A Mac build that
+  failed, or started and was cancelled, still publishes nothing. On a Mac, the update check offers only releases that have the disk image
   (`updates.up_to_one_with`).
 - **The battery runs every night** (owner, 23 Nov: "add a nightly battery test that runs at
   12am"). .github/workflows/nightly-battery.yml runs tests/battery_random.py on main at 05:00
@@ -417,7 +514,10 @@ The owner sets this list; nothing below is promised until it's here.
   them; nothing locks a file to KanzonasPDF.
 - **Private**: no account, no telemetry; the only call home is the optional update check.
 - **Fast and light, like PDF-XChange**: the speed and memory budgets in AGENTS.md are checked
-  by every build; heavy libraries load only when used.
+  by every build; heavy libraries load only when used. What the libraries bring along and the
+  app never uses leaves every build (packaging/trim_build.py, kanzonas/build_contents.py;
+  1.20.6, after the owner noticed the app had passed 500 MB: PyMuPDF 2.1's layout models had
+  added 55 MB in 1.11), and the self-test fails if it comes back.
 - **Undo goes through MuPDF's journal** (undo_journal.py), not a copy per edit.
 - **Releases**: every change goes through a pull request; the Windows and Linux builds must pass
   (a rule on `main` enforces it); merging a new version publishes it, with SHA-256 checksums.

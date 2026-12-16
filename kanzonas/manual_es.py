@@ -9,7 +9,7 @@ every menu command is in the manual also works in Spanish. Keep it in step with 
 
 MANUAL = """
 <h1>Manual del usuario de KanzonasPDF</h1>
-<p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter (o F3) va al siguiente y Shift+Enter (Shift+F3) al anterior. Las flechas de arriba, o Alt+Izquierda y Alt+Derecha, vuelven atrás y adelante por los lugares que ha abierto. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+menos, Ctrl+más) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
+<p>Un lector y editor de PDF gratuito. Elija un capítulo abajo, o en el contenido de la izquierda (los temas de cada capítulo están debajo de él). O busque: escriba en el cuadro de arriba; los lugares encontrados se muestran a la izquierda, Enter (o F3) va al siguiente y Shift+Enter (Shift+F3) al anterior. Las palabras entre comillas se buscan solo como palabras completas: «arco» encuentra Arco pero no arcos ni marco. Las flechas de arriba, o Alt+Izquierda y Alt+Derecha, vuelven atrás y adelante por los lugares que ha abierto. Con una herramienta elegida, F1 abre su tema. A&minus; y A+ (Ctrl+Minus, Ctrl+Plus) cambian el tamaño del texto. El último capítulo, <b>Todos los comandos</b>, muestra cada comando con su método abreviado y lo que hace.</p>
 
 <h2 id="start">Primeros pasos</h2>
 <p class="intro">Abra, cree y guarde archivos PDF, y oriéntese en la ventana: la cinta arriba,
@@ -23,8 +23,13 @@ los paneles a los lados y la barra de abajo.</p>
 </ol>
 <p>Cada archivo se abre en su propia pestaña, en la página y con el zoom con que lo dejó. La
 pestaña de delante tiene una línea azul arriba; los nombres de las demás se ven un poco más
-tenues. La flecha del extremo derecho de las pestañas muestra la lista de todos los documentos
-abiertos: elija uno para verlo, por muchos que haya.</p>
+tenues.</p>
+<p>Todas las pestañas tienen el mismo ancho: un nombre largo se acorta por el medio (su final
+queda), y al señalar una pestaña se ve el nombre entero y la carpeta.</p>
+<p><b>Ctrl+Tab</b> va a
+la pestaña siguiente y <b>Ctrl+Shift+Tab</b> a la anterior, de la última vuelve a la primera,
+como en los navegadores web. La flecha del extremo derecho de las pestañas muestra la lista de
+todos los documentos abiertos: elija uno para verlo, por muchos que haya.</p>
 <p>Si KanzonasPDF ya está abierto, un PDF que se abre desde el Explorador, un correo electrónico o
 un navegador se abre en una nueva pestaña en él, y la ventana pasa al frente (se restaura si
 estaba minimizada). Abrir un archivo que ya está abierto cambia a su pestaña; si el archivo
@@ -72,6 +77,8 @@ quite). Se conservan hasta 100 pasos. Cada paso guarda solo lo que cambió la ed
 deshacer y rehacer son rápidos y los 100 pasos caben incluso en PDF muy grandes. El historial
 sigue sin superar un límite de memoria (256 MB por documento, 512 MB para todos los documentos
 abiertos juntos; los pasos más antiguos se descartan primero).</p>
+<p>Al deshacer o rehacer hasta donde guardó el documento por última vez (o lo abrió), el * de su
+pestaña desaparece: no hay nada que guardar. Un paso más en cualquier sentido lo vuelve a poner.</p>
 <p class="tip">Si Deshacer se pone gris antes de volver al punto de partida, los pasos anteriores
 quedan fuera de los 100 que se conservan (o del límite de memoria) y no se pueden deshacer. El
 archivo tal como se abrió sigue en el disco hasta que lo guarde encima.</p>
@@ -125,7 +132,9 @@ botones (la cinta queda un poco más alta, como en Microsoft Office).</li>
 Archivo, Editar, Ver... Cuando está oculta, el botón &#9776; a la derecha de las pestañas de la
 cinta tiene todos los menús, y todos los métodos abreviados de teclado siguen funcionando.</li>
 <li><b>Ver &gt; Contraer cinta</b> (Ctrl+F1, o doble clic en una pestaña) muestra solo los nombres
-de las pestañas; haga clic en una pestaña para abrirla de nuevo.</li>
+de las pestañas. Haga clic en una pestaña para abrirla un momento: se cierra de nuevo al usar
+un comando, hacer clic en otro lugar de la ventana o pulsar Escape (ese clic no hace nada más).
+Haga doble clic en una pestaña para dejar la cinta abierta.</li>
 <li>Desmarque <b>Ver &gt; Cinta (en lugar de barras de herramientas)</b> para usar las barras de
 herramientas compactas clásicas (el zoom, el número de página y Buscar vuelven entonces a la barra
 de herramientas superior).</li>
@@ -137,11 +146,17 @@ Dibujo.</p>
 <h3 id="start-statusbar">Barra inferior</h3>
 <p>Abajo a la derecha: la navegación de páginas (primera, anterior, número de página, siguiente,
 última página), Ajustar página, Ajustar al ancho, Tamaño real, un control deslizante de zoom y el
-cuadro de zoom con alejar y acercar, como PDF-XChange Editor. Luego el tamaño de la página y
+cuadro de zoom con alejar y acercar, como PDF-XChange Editor. La lista del cuadro de zoom tiene,
+después de los porcentajes, Ajustar al ancho, Ajustar al contenido, Ajustar página y Ajustar
+página y marcas. Luego el tamaño de la página y
 dónde está el puntero en ella ("8.50 &times; 11.00 in&nbsp;&nbsp;(1.25, 3.40)": desde la esquina
 superior izquierda de la página tal como se ve, en las unidades de las reglas), <b>Reutilizar</b>,
-y la escala del dibujo de la página actual (en rojo cuando no tiene ninguna; haga clic en ella
-para establecerla).</p>
+y la escala del dibujo de la página actual (en gris, "sin establecer", cuando no tiene
+ninguna; haga clic en ella para establecerla).</p>
+<p>En una ventana angosta (ajustada a media pantalla, por ejemplo) la barra conserva la
+navegación de páginas y el cuadro de zoom y oculta lo demás hasta que cabe: primero el lugar del
+puntero, luego el control deslizante de zoom, los tres botones de zoom, Reutilizar y la escala.
+Vuelven cuando la ventana tiene de nuevo el ancho suficiente.</p>
 <p><b>Reutilizar</b> activado (lo predeterminado): después de dibujar una marca, su herramienta
 queda elegida para la siguiente. Desactivado: se vuelve a la herramienta del modo del mouse
 (Seleccionar, Mano o Editar objetos), como el botón Reuse de Bluebeam. En ambos casos lo que
@@ -333,14 +348,19 @@ el botón central abre el vínculo.</p>
 <p class="shortcut">Ctrl+Plus / Ctrl+Minus</p>
 <p class="where">Menú Ver; pestaña Inicio &gt; Zoom; el control deslizante y el cuadro de zoom
 de la barra inferior</p>
-<p>Ctrl+rueda del mouse también acerca y aleja. <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0 y <b>Tamaño real</b> Ctrl+1.</p>
+<p>Ctrl+rueda del mouse también acerca y aleja, y <b>Ctrl+=</b> también acerca (sin Shift). <b>Ajustar al ancho</b> es Ctrl+2, <b>Ajustar página</b> Ctrl+0, <b>Ajustar al contenido</b> Ctrl+3 y <b>Tamaño real</b> Ctrl+1. Los cuatro comandos de ajuste están también al final de la lista del cuadro de zoom.</p>
+<p><b>Ver &gt; Ajustar al contenido</b> ajusta el zoom para que lo dibujado en la página llene el
+ancho de la ventana, sin sus márgenes vacíos de los lados, y conserva su lugar en la página, como
+Ajustar al ancho: un libro con márgenes anchos se lee más grande en una laptop, y un dibujo
+pequeño en un plano grande llena la ventana de lado a lado.</p>
+<p>Las marcas visibles cuentan como parte del dibujo; una página en blanco usa Ajustar página.</p>
 <p>En el cuadro de zoom, escriba un porcentaje del 10% al 6400%: 25.5 y 25,5 funcionan igual, y
 1,000 es 1000%. Un zoom que no es un porcentaje entero se muestra con un decimal.</p>
 <p>Con la rueda del mouse la página sigue al instante, algo borrosa, y se dibuja nítida en cuanto
 la rueda se detiene. Los planos pesados y los escaneos grandes se completan igual después de
 cualquier zoom o desplazamiento, primero el centro de la ventana, así la ventana nunca los
 espera.</p>
-<p><b>Ajustar al ancho</b> y <b>Ajustar página</b> siguen ajustando cuando la ventana o un panel
+<p><b>Ajustar al ancho</b>, <b>Ajustar página</b> y <b>Ajustar al contenido</b> siguen ajustando cuando la ventana o un panel
 lateral cambian de tamaño, hasta que usted elige un zoom. Los documentos se abren con Ajustar al
 ancho, en la página donde estaba la última vez; cambie las dos cosas en Preferencias &gt; Inicio
 y apertura (<b>Zoom al abrir</b> y <b>Volver a abrir en la página donde estaba la última
@@ -442,7 +462,7 @@ Mano en el modo del mouse Mano.</p>
 ventana, un panel o la cinta, la rueda desplaza lo que lo contiene y deja su valor como está:
 haga clic en él, o use las teclas de flecha o sus flechas, para cambiarlo.</p>
 <h3 id="navigate-11">Modo del mouse</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">Pestaña Inicio &gt; Mouse (Seleccionar, Mano y CAD); el menú Ver; Preferencias
 &gt; Mouse</p>
 <p>Tres maneras de trabajar, cada una con sus propias opciones (vea <a href="#preferences">Preferencias</a>). Su elección se recuerda.</p>
@@ -462,7 +482,7 @@ mueve la hoja, de modo que puede recorrer un dibujo con cualquier herramienta ac
 Bluebeam, mantenga presionada <b>Ctrl</b> y gire la rueda para desplazarse hacia arriba y hacia
 abajo. Las páginas están sobre un lienzo abierto, el puntero es una <b>cruz</b> (excepto con la
 Mano), la selección funciona como en CAD y aparece la pestaña <b>CAD</b>, al frente, con Mover,
-Copiar, Girar y los demás comandos CAD (vea <a href="#cad">Modo CAD</a>). F11 lo activa, y otra
+Copiar, Girar y los demás comandos CAD (vea <a href="#cad">Modo CAD</a>). F2 lo activa, y otra
 vez vuelve al modo que tenía.</li></ul>
 <h3 id="navigate-12">Movimiento libre de la página (arrastrar la página más allá de sus bordes)</h3>
 <p class="where">Menú Ver; bajo la flecha de pestaña Ver &gt; Visualización</p>
@@ -543,18 +563,18 @@ demás lugares. Quedan activadas para todos los documentos hasta que las desacti
 <p class="intro">Lea en toda la pantalla, con una página o dos lado a lado, como texto grande y
 sencillo, o en voz alta. Están en el menú Ver y en la pestaña <b>Lectura</b> de la cinta.</p>
 <h3 id="reading-0">Pantalla completa</h3>
-<p class="shortcut">Ctrl+Shift+L</p>
+<p class="shortcut">F11</p>
 <p class="where">Ver &gt; Pantalla completa; pestaña Lectura &gt; Pantalla</p>
 <p>Solo las páginas, en toda la pantalla: se ocultan las barras de herramientas o la cinta, la
 barra de menús, los paneles, las pestañas y la barra de estado. Lleve el puntero hasta el borde
 superior de la pantalla y baja una barra delgada con la página anterior y la siguiente, el zoom,
 las disposiciones de páginas, Vista de lectura, Leer esta página y <b>Salir de pantalla
 completa</b>; se va cuando el puntero vuelve a bajar.</p>
-<p><b>Escape</b> sale de la pantalla completa, y también Ctrl+Shift+L otra vez; todo vuelve a
+<p><b>Escape</b> sale de la pantalla completa, y también F11 otra vez; todo vuelve a
 quedar como estaba. Si hay una herramienta elegida, el primer Escape la suelta, como siempre, y
 el siguiente sale (también desde la Vista de lectura).</p>
-<p class="tip">F11, que muchos programas usan para la pantalla completa, activa el modo del mouse
-CAD en KanzonasPDF, y Ctrl+L bloquea marcas. Ctrl+Shift+L se parece al Ctrl+L de Acrobat.</p>
+<p class="tip">F11 es la pantalla completa, como en la mayoría de los programas; Ctrl+Shift+L
+también funciona. El modo del mouse CAD es F2.</p>
 <h3 id="reading-1">Presentación</h3>
 <p class="shortcut">F5</p>
 <p class="where">Ver &gt; Presentación; pestaña Lectura &gt; Pantalla</p>
@@ -566,7 +586,15 @@ arriba, Re Pág o P.</li><li><b>Inicio</b> y <b>Fin</b>: la primera y la última
 número de página y presione Enter para ir a ella.</li><li><b>B</b> (o la tecla del punto) pone
 la pantalla en negro y <b>W</b> (o la tecla de la coma) en blanco, para que el público deje de
 mirar la diapositiva; cualquier tecla devuelve la página.</li><li><b>L</b> muestra un
-<b>puntero láser</b>: un punto rojo que sigue al mouse.</li></ul>
+<b>puntero láser</b>: un punto rojo que sigue al mouse.</li><li>Los <b>vínculos</b>
+funcionan: haga clic en uno para seguirlo (sobre un vínculo el puntero se vuelve una mano).
+<b>Alt+Izquierda</b> vuelve a la página de la que vino y <b>Alt+Derecha</b> avanza otra vez. Una
+dirección web pregunta primero y luego se abre en su navegador; un vínculo a otro archivo termina
+la presentación y lo abre en la ventana.</li><li><b>Zoom</b>: <b>Ctrl+rueda</b> acerca o aleja
+donde está el puntero, <b>Ctrl+Plus</b> y <b>Ctrl+Minus</b> en el centro de la pantalla, y
+<b>Ctrl+0</b> vuelve a ajustar la página (también al pasar de página). Con zoom, arrastre para
+moverse por la página; un clic sin arrastrar sigue pasando la página o siguiendo un
+vínculo.</li></ul>
 <p>El puntero del mouse se oculta tras dos segundos sin moverse. <b>Escape</b> termina la
 presentación y la ventana muestra la página en la que terminó. F5 otra vez trae la presentación
 al frente.</p>
@@ -638,7 +666,7 @@ detiene. En Una sola página y Dos páginas también pasa las páginas.</p>
 clic en lugar de arrastrar, una línea de comandos en la que escribir, y Mover, Copiar, Girar y los
 demás comandos de la pestaña CAD.</p>
 <h3 id="cad-mode">Activar el modo CAD</h3>
-<p class="shortcut">F11</p>
+<p class="shortcut">F2</p>
 <p class="where">Ver &gt; Mouse: CAD; pestaña Inicio &gt; Mouse; Preferencias &gt; Mouse</p>
 <p>El modo CAD empieza con <b>Editar objetos</b>, que selecciona todo a la vez: las líneas, el
 texto y las imágenes propios del dibujo y las marcas dibujadas encima (nubes, líneas, notas...), en
@@ -1372,7 +1400,10 @@ en cualquier visor de PDF hasta que se acopla. Su fuente puede ser Helvetica, Ti
 igual en todas partes. Las letras que esas fuentes no tienen (chino, japonés, coreano, árabe,
 griego, ruso...) se toman de fuentes incluidas en la aplicación, todos sus caracteres.</p>
 <p>Cada párrafo toma su dirección de su propio texto: uno en árabe, persa o hebreo se lee de
-derecha a izquierda y se alinea a la derecha.</p>
+derecha a izquierda y se alinea a la derecha, también en la ventana donde lo escribe.</p>
+<p><b>Interlineado</b>, en Propiedades, fija el espacio de una línea a la siguiente en un cuadro
+de texto o una llamada: 1 es sencillo (lo predeterminado), 1.5 uno y medio, 2 doble. Un cuadro
+que sigue a su texto crece o se achica con él.</p>
 <p class="tip">Para escribir texto que forme parte de la página, haga clic en un lugar vacío con
 <b>Editar texto</b> (vea <a href="#edittext">Editar el texto propio del PDF</a>).</p>
 <h3 id="markup-callout">Llamada</h3>
@@ -2435,8 +2466,19 @@ y los comandos de la pestaña CAD la cambian (vea <a href="#cad">Modo CAD</a>).<
 <p>Aquí el texto no se redimensiona, no se gira ni se reordena en la pila: cambie sus palabras, su
 fuente y su tamaño con Editar texto. Las imágenes y las líneas que tiene debajo se quedan.</p>
 <p class="tip">Si otro texto se superpone tanto que algunas de sus letras también desaparecerían,
-KanzonasPDF pregunta primero. El texto invisible (la capa de texto reconocido de un escáner) no se
-selecciona.</p>
+KanzonasPDF pregunta primero.</p>
+<p><b>Páginas escaneadas:</b> el texto reconocido en un escaneo (OCR) se elige aquí, también en el
+modo CAD, como las palabras que se ven en el escaneo.</p>
+<ul>
+<li>El puntero las contornea; un clic, un recuadro o un lazo las toma.</li>
+<li>Movidas o eliminadas por sí solas, las palabras del escaneo también se mueven o desaparecen,
+como con Editar texto (vea <a href="#edittext-13">Páginas escaneadas</a>).</li>
+<li>Tomadas junto con la imagen del escaneo (un recuadro alrededor de toda la hoja), se mueven con
+ella tal como están.</li>
+<li>Su color, fuente y tamaño se cambian con Editar texto, no aquí.</li>
+</ul>
+<p>Otro texto invisible, como la copia buscable del texto de un dibujo CAD, no se selecciona: un
+clic ahí toma las líneas dibujadas.</p>
 <h3 id="editobjects-2">Grupos</h3>
 <p>Un grupo de dibujo que la página coloca como una sola pieza (las marcas y los sellos acoplados
 se convierten en esto, y algunos programas exportan un dibujo entero como uno solo) se selecciona,
@@ -2841,7 +2883,9 @@ estado le indica qué fuente se usó.</p>
 otro texto: las letras se unen como las une el idioma, y cada párrafo toma su dirección de su
 primera letra que la tiene.</p>
 <ul>
-<li>Un párrafo en persa se lee de derecha a izquierda y se alinea a la derecha.</li>
+<li>Un párrafo en persa se lee de derecha a izquierda y se alinea a la derecha. Mientras
+escribe, el cuadro crece hacia la izquierda: el extremo derecho de la línea se queda donde está,
+como quedará en la página.</li>
 <li>Uno en inglés con algunas palabras en árabe se lee de izquierda a derecha, con las palabras
 árabes en su propio orden.</li>
 </ul>
@@ -2859,6 +2903,10 @@ antiguas en cada fuente estándar y en las fuentes instaladas habituales (Arial,
 Roman, Courier New y otras), normal, negrita y cursiva, las compara con las letras escaneadas y usa
 la más parecida, con el tamaño y sobre la línea base que encajan, en el color de tinta del escaneo
 (gris, azul...).</li>
+<li>Las letras estrechas o anchas, como las mayúsculas condensadas de un sello de fecha, se
+escriben en la fuente a su propia altura, estrechadas o ensanchadas para que la línea nueva sea
+tan larga como la antigua. El editor también muestra el texto estrechado, y la barra de estado indica
+el ancho ("Se igualó el escaneo: Helvetica Negrita, 19 pt, al 66% de ancho...").</li>
 <li>El editor se abre con esa fuente y ese tamaño, y la barra de estado indica con qué se igualó
 ("Se igualó el escaneo: Helvetica Bold, 11 pt"). Una fuente o un tamaño elegidos en Propiedades
 siguen teniendo prioridad.</li>
@@ -4382,8 +4430,13 @@ carta. La memoria que usó el OCR vuelve al sistema cuando termina, y la del pro
 <p>Con cualquier precisión, una página escaneada al revés se detecta y se lee girada a la posición
 correcta, y las líneas que están al revés o en vertical en la página reciben su texto donde están
 sus letras, de modo que Buscar, así como Buscar y censurar, abarcan las palabras correctas.</p>
+<p>Las palabras que el motor junta (a menudo lee una línea en mayúsculas como GENERALNOTES)
+recuperan sus espacios a partir de los huecos que hay entre ellas en el escaneo, de modo que
+Buscar, copiar y Exportar a Word ven palabras separadas. Los espacios que el motor sí leyó se
+conservan siempre.</p>
 <p class="tip">Editar texto cambia luego las palabras del escaneo con una fuente que coincide (vea
-<a href="#edittext">Editar el texto propio del PDF</a>).</p>
+<a href="#edittext">Editar el texto propio del PDF</a>), y Exportar a Word crea párrafos y tablas
+con ellas (vea <a href="#document-8">Exportar</a>).</p>
 <h3 id="document-1">Censura</h3>
 <p class="shortcut">Shift+R</p>
 <p class="where">Documento &gt; Censura; Proteger &gt; Censura</p>
@@ -4482,6 +4535,26 @@ estándar;</li>
 <p class="tip">Revisa los requisitos comunes de PDF/A-2b (y de PDF/A-3b para un archivo que dice
 serlo), no todos: para una validación formal, use <b>veraPDF</b>, gratuito, de la PDF Association
 (verapdf.org).</p>
+<h3 id="document-props">Propiedades del documento...</h3>
+<p class="where">Archivo &gt; Propiedades del documento...</p>
+<p>Muestra el título, el autor, el asunto y las palabras clave del documento, que puede cambiar, y
+qué es el archivo.</p>
+<p><b>El título</b>, <b>el autor</b>, <b>el asunto</b> y <b>las palabras clave</b> son lo que las
+bibliotecas de documentos, los exploradores de archivos y los buscadores muestran del archivo y
+donde buscan. Separe las palabras clave con comas.</p>
+<p><b>Aceptar</b> los cambia en un solo paso, que Deshacer revierte. Guardar los escribe en el
+archivo, con la fecha en que se cambiaron.</p>
+<p>Un archivo puede guardar sus propiedades dos veces: en su información del documento y en sus
+metadatos XMP (un archivo PDF/A debe hacerlo). Se cambian las dos, así que siempre dicen lo
+mismo.</p>
+<p>Debajo: el nombre, la carpeta y el tamaño del archivo, sus páginas y el tamaño de la primera
+página, su versión de PDF, el programa con que se hizo (<b>Aplicación</b>) y el que escribió el
+PDF (<b>Productor del PDF</b>), cuándo se creó y cuándo se cambió por última vez, su protección,
+si dice ser PDF/A y si está etiquetado para lectores de pantalla.</p>
+<p>Para cambiarlas en muchos archivos a la vez, use el paso Establecer propiedades del documento
+de <a href="#batch">Procesamiento por lotes</a>.</p>
+<p class="tip">Un PDF protegido contra cambios muestra sus propiedades, pero no se pueden
+cambiar.</p>
 <h3 id="document-5">Comparar documentos...</h3>
 <p class="where">Archivo &gt; Comparar documentos...; Documento &gt; Comparar documentos...;
 pestaña Páginas &gt; Documento</p>
@@ -4557,9 +4630,43 @@ imagen que cubre toda la página; para esas páginas use una Marca de agua.</p>
 <li>Imágenes (PNG), Imágenes (JPEG);</li>
 <li>Texto sin formato (.txt).</li>
 </ul>
-<p>PowerPoint crea una diapositiva por página con una imagen de la página (para mostrarla tal como
-se ve; el texto y los dibujos de una diapositiva no se pueden editar como texto y formas de
-PowerPoint).</p>
+<p>Word crea párrafos, tablas e imágenes a partir de la página, para editarla en Word. Una página
+girada con Girar páginas sale tal como se ve.</p>
+<p><b>Los dibujos</b> de una página (una pieza, un esquema eléctrico, un logotipo) entran como
+imágenes, con sus rótulos escritos en ellas.</p>
+<p><b>Los signos</b> de una fuente de signos (un número en un círculo, un símbolo de Wingdings)
+entran como pequeñas imágenes de ellos, ya que Word los mostraría en otra fuente, como letras
+o cuadros.</p>
+<p><b>Las tablas con filas sombreadas</b> (una fila gris sí y otra no, sin líneas) se
+convierten en tablas de Word, con sus columnas alineadas.</p>
+<p>Las <b>páginas escaneadas</b> necesitan antes su texto reconocido (Herramientas &gt; Reconocer
+texto (OCR)..., o el OCR de su escáner). Entonces:</p>
+<ul>
+<li>cada línea se escribe como texto, con la fuente, el tamaño y el color que coinciden con el
+escaneo; las palabras en negrita y en cursiva siguen en negrita y en cursiva, palabra por
+palabra, y un título subrayado sigue subrayado;</li>
+<li>las líneas de una tabla o un formulario pasan a ser una tabla de Word;</li>
+<li>las líneas para escribir de un formulario (junto a una etiqueta, o encima de ella como para
+una firma) pasan a ser guiones bajos (______) donde están, y sus casillas pasan a ser caracteres
+de casilla (&#9744;, &#9746; si están marcadas), para que pueda rellenar el formulario en
+Word;</li>
+<li>lo demás que está impreso (un logotipo, una firma, un sello) entra como imágenes.</li>
+</ul>
+<p>Compare el texto con el escaneo: el reconocimiento puede leer mal algunas letras. Una página
+escaneada sin texto reconocido entra como una sola imagen. El mensaje que aparece al terminar la
+exportación indica las páginas escaneadas de cada tipo.</p>
+<p>PowerPoint crea una diapositiva por página:</p>
+<ul>
+<li>el texto de la página en cuadros de texto que puede editar (uno por línea), en su fuente,
+tamaño y color, donde está en la página;</li>
+<li>sobre una imagen del resto de la página: sus dibujos, imágenes y marcas, que no se pueden
+editar como formas de PowerPoint;</li>
+<li>el texto de la página, de nuevo, en las notas del orador de la diapositiva.</li>
+</ul>
+<p>El texto que no está horizontal (girado, o escrito a lo largo de un dibujo) se queda en la
+imagen. Las páginas escaneadas con texto reconocido se leen como para Word, así que su texto
+también sale como texto. Una fuente que el equipo no tiene, PowerPoint la muestra con otra
+parecida.</p>
 <p>Imágenes crea una imagen por página, con el nombre que elija más el número de página
 (plano_p1.png, plano_p2.png...); si alguna ya existe, se le pregunta una vez antes de
 reemplazarlas.</p>
@@ -5212,15 +5319,25 @@ idioma y las notas lo tienen; si no, en inglés).</p>
 actualiza).</li>
 </ul>
 <p><b>Ayuda &gt; Buscar actualizaciones automáticamente</b>, marcado (el valor predeterminado),
-busca discretamente una vez al día: unos segundos después de iniciarse la aplicación, y otra vez
-cada día mientras sigue abierta. Cuando hay una versión más reciente, un aviso en la parte
+busca discretamente:</p>
+<ul>
+<li>la primera vez que abre KanzonasPDF cada día, unos segundos después de iniciarse (abrirlo
+otra vez ese día no busca);</li>
+<li>a las 8 de la mañana, hora de su computadora, si KanzonasPDF está abierto entonces (si la
+computadora está suspendida a las 8: cuando se reactiva).</li>
+</ul>
+<p>Nunca busca en otros momentos. Cuando hay una versión más reciente, un aviso en la parte
 inferior de la ventana ofrece <b>Novedades</b> (las mismas notas), <b>Actualizar ahora</b>,
 <b>Descargar</b>, <b>Omitir esta versión</b> y <b>Más tarde</b>. Cuando no hay nada más reciente,
 la barra de estado lo dice durante unos segundos ("Actualizaciones comprobadas: Tiene la versión
 más reciente").</p>
+<p>Cuando la búsqueda no puede comunicarse con GitHub (sin conexión, GitHub no respondió o se
+alcanzó el límite de GitHub para su red), un aviso en la parte inferior de la ventana lo dice,
+con <b>Reintentar</b> y <b>Cerrar</b>. Puede seguir trabajando; no vuelve a intentarlo por sí
+sola.</p>
 <p>No se descarga ni se instala nada hasta que hace clic en un botón. Desmarque la búsqueda
-automática para no contactar nunca con GitHub. Si su red bloquea GitHub, la búsqueda automática
-simplemente no encuentra nada.</p>
+automática y KanzonasPDF nunca se comunica con GitHub por sí solo; Ayuda &gt; Buscar
+actualizaciones sigue consultándolo cuando usted lo elige.</p>
 <h3 id="install-8">Ayuda &gt; Informar un problema o sugerir una idea...</h3>
 <p><b>Ayuda &gt; Informar un problema o sugerir una idea...</b> abre la página de KanzonasPDF en
 GitHub en su navegador, con formularios para informar un error o proponer una idea (se necesita
@@ -5375,7 +5492,7 @@ guardar</td></tr>
 <tr><td>Comando-Opción-F</td><td>Reemplazar texto (Comando-H oculta la aplicación en un
 Mac)</td></tr>
 </table>
-<p>Para las teclas de función (F1 este manual, F11 modo CAD, F12 modo nocturno...) mantenga
+<p>Para las teclas de función (F1 este manual, F2 modo CAD, F11 pantalla completa, F12 modo nocturno...) mantenga
 pulsada fn en la mayoría de los teclados de Mac. Si macOS usa una tecla para sí mismo, cámbiela en
 <b>Ver &gt; Métodos abreviados de teclado...</b> o en Ajustes del Sistema &gt; Teclado.</p>
 <p>La tecla Eliminar (&#9003;) elimina lo seleccionado.</p>
@@ -5477,23 +5594,26 @@ tecla presionada. En un Mac, la tabla muestra las teclas del Mac.</p>
 <tr><td>Teclas de flecha (con algo seleccionado)</td><td>Moverlo 1 pt; con Shift, 10 pt; con Ctrl, 0.1 pt</td></tr>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>Girar página a la derecha / a la izquierda</td></tr>
 <tr><td>Ctrl+Shift+Up / Down</td><td>Mover página hacia arriba / hacia abajo</td></tr>
-<tr><td>Ctrl+Plus / Ctrl+Minus</td><td>Acercar / Alejar</td></tr>
-<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+1</td><td>Ajustar al ancho / ajustar página / tamaño real</td></tr>
+<tr><td>Ctrl+Plus (o Ctrl+=) / Ctrl+Minus</td><td>Acercar / Alejar</td></tr>
+<tr><td>Ctrl+2 / Ctrl+0 / Ctrl+3 / Ctrl+1</td><td>Ajustar al ancho / ajustar página / ajustar al contenido / tamaño real</td></tr>
 <tr><td>Ctrl+F, Enter / F3, Shift+Enter / Shift+F3</td><td>Buscar, coincidencia siguiente, coincidencia anterior</td></tr>
 <tr><td>Ctrl+H</td><td>Reemplazar texto</td></tr>
 <tr><td>Ctrl+Shift+N</td><td>Mover pestaña a una nueva ventana</td></tr>
+<tr><td>Ctrl+Tab / Ctrl+Shift+Tab</td><td>Pestaña siguiente / pestaña anterior</td></tr>
 <tr><td>Alt+Down / Alt+Up</td><td>Comentario siguiente / anterior</td></tr>
 <tr><td>Alt+Left / Alt+Right</td><td>Atrás / Adelante (donde estaba antes de un salto)</td></tr>
 <tr><td>F1</td><td>Este manual</td></tr>
 <tr><td>Ctrl+Shift+P</td><td>Paleta de comandos</td></tr>
 <tr><td>Ctrl+F1</td><td>Contraer cinta / volver a expandirla</td></tr>
 <tr><td>Ctrl+Shift+M</td><td>Mostrar barra de menús: activar / desactivar (diseño con cinta)</td></tr>
-<tr><td>F11</td><td>Mouse: CAD, activar / desactivar (al desactivarlo vuelve a Estándar o Mano, el que tenía)</td></tr>
+<tr><td>F2</td><td>Mouse: CAD, activar / desactivar (al desactivarlo vuelve a Estándar o Mano, el que tenía)</td></tr>
 <tr><td>Letras, Enter (modo CAD)</td><td>Escribir un comando en la línea de comandos (M Mover, CO Copiar, RO Girar...); Enter lo ejecuta y, con la línea vacía, repite el último. Los atajos de una sola letra de las herramientas no se aplican en el modo CAD (los de Shift y una letra, sí), salvo que Preferencias &gt; Mouse desactive escribir en la línea de comandos.</td></tr>
 <tr><td>F12</td><td>Activar / desactivar el modo nocturno (líneas blancas sobre negro)</td></tr>
 <tr><td>Ctrl+R</td><td>Activar / desactivar las reglas</td></tr>
-<tr><td>Ctrl+Shift+L / F5</td><td>Pantalla completa (Escape sale) / Presentación</td></tr>
+<tr><td>F11 (o Ctrl+Shift+L) / F5</td><td>Pantalla completa (Escape sale) / Presentación</td></tr>
 <tr><td>B / W / L (presentación)</td><td>Pantalla negra / pantalla blanca / puntero láser</td></tr>
+<tr><td>Ctrl+rueda / Ctrl+Plus / Ctrl+Minus / Ctrl+0 (presentación)</td><td>Zoom donde está el puntero / acercar / alejar / ajustar la página</td></tr>
+<tr><td>Alt+Izquierda / Alt+Derecha (presentación)</td><td>Volver a la página que dejó un vínculo / avanzar otra vez</td></tr>
 <tr><td>Ctrl+5 / Ctrl+6 / Ctrl+7 / Ctrl+8</td><td>Una sola página / Continua / Dos páginas / Dos páginas continuas</td></tr>
 <tr><td>Ctrl+4</td><td>Vista de lectura (el texto de la página recompuesto)</td></tr>
 <tr><td>Ctrl+Shift+V / Ctrl+Shift+B</td><td>Leer en voz alta esta página / todo el documento</td></tr>

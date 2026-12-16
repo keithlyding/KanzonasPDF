@@ -15,7 +15,8 @@ megabytes. The journal has gaps, filled here:
   object as it is, and a deleted object is made an empty dictionary instead (the journal
   can't bring back a deleted one; nothing refers to it, so a Save leaves it out).
 - Saving (and tobytes) marks the document as just saved, after which the journal's undo
-  of anything changed before did nothing: the mark is put back as it was. PyMuPDF's own
+  of anything changed before did nothing: the mark is put back as it was (also on a
+  document whose journal hasn't started yet: see journaled_save). PyMuPDF's own
   step before a save that sets /PageMode for attachments is left out (it would have
   dropped the redo steps): DocumentView.save does it itself (embedded_clean), inside the
   edit it takes back when there are steps to redo.
@@ -385,7 +386,23 @@ def install():
     def journaled_save(self, *a, **k):
         pdf = _pdf(self)
         if pdf is None:
-            return save(self, *a, **k)
+            # (no journal yet: a document an edit put in place of the open one, whose journal
+            # starts at its next edit. Its changes since it was made, a legend drawn again
+            # among them, stay marked unsaved all the same: marked saved, a stream made here
+            # was in an older part of MuPDF's table of objects once the journal started, and
+            # MuPDF's undo of the first change to it gave it back empty. Random battery,
+            # seed 2026121003: a legend lost its drawing at the undo of Replace pages)
+            incremental = k.get("incremental") or (len(a) > 6 and a[6])
+            try:
+                raw = pymupdf._as_pdf_document(self, required=0).m_internal
+            except Exception:
+                raw = None
+            sections = raw.num_incremental_sections if raw is not None else None
+            try:
+                return save(self, *a, **k)
+            finally:
+                if raw is not None and not incremental:
+                    raw.num_incremental_sections = sections
         raw = pdf.m_internal
         sections = raw.num_incremental_sections
         clean = pymupdf.JM_embedded_clean

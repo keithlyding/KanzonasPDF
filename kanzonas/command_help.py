@@ -59,7 +59,7 @@ def _descriptions():
         "Unlock all markups": tr("Let every locked markup be moved and changed again"),
         "Header  footer, page numbers, Bates": tr("Add a header and footer, page numbers or "
                                                    "Bates numbers to the pages"),
-        "Search  redact": tr("Find words or patterns (phone numbers, e-mail addresses...) "
+        "Search  redact": tr("Find words or patterns (phone numbers, email addresses...) "
                              "and mark them for redaction"),
         "Apply redactions": tr("Black out for good what every redaction mark covers"),
         "Compress (save a smaller copy)": tr("Save a copy of the document that takes less "

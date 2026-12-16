@@ -1296,6 +1296,13 @@ def run(log_path):
         return read_aloud.build_media_check()
     check("no FFmpeg in the build", t_no_ffmpeg)
 
+    def t_nothing_unused():
+        # nor what kanzonas/build_contents.py lists (PyMuPDF's layout models...), and Qt's
+        # translations into the app's languages load
+        from . import build_contents
+        return build_contents.selftest_check()
+    check("nothing unused in the build", t_nothing_unused)
+
     with open(log_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return 0 if ok else 1

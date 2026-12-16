@@ -290,6 +290,35 @@ class InTheApp(unittest.TestCase):
         v.undo()
         self.assertEqual(texts(v.doc[0]), [HEBREW])
 
+    def test_a_wrapped_persian_block_opens_whole_and_stays_one_block(self):
+        # (each of its lines opened as a box of its own, and they couldn't be made one
+        # again: MrWorldAr, #179, 12 Dec 2026)
+        d = pymupdf.open()
+        p = d.new_page()
+        text_edit.add_text(p, pymupdf.Point(100, 100), PERSIAN + " " + ARABIC, size=14,
+                           wrap_width=150)
+        v = open_view(d, self)
+        self.assertGreater(len(lines_of(v.doc[0])), 2)
+        for rnd in range(2):
+            lines = lines_of(v.doc[0])
+            blocks = added_text.find(v.doc[0], lines)
+            self.assertEqual([len(b.lines) for b in blocks], [len(lines)], rnd)
+            r, ln = lines[1]
+            pt = pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
+            v.edit_text_at(0, pt)
+            ed = v._inline
+            self.assertIsNotNone(ed)
+            self.assertEqual(ed.text.toPlainText().replace("\n", " "),
+                             PERSIAN + " " + ARABIC + (" " + HEBREW) * rnd)
+            ed.text.moveCursor(ed.text.textCursor().MoveOperation.End)
+            ed.text.insertPlainText(" " + HEBREW)
+            v.commit_pending()
+        lines = lines_of(v.doc[0])
+        blocks = added_text.find(v.doc[0], lines)
+        self.assertEqual([len(b.lines) for b in blocks], [len(lines)])
+        self.assertEqual(added_text.contents(v.doc[0], blocks[0])[0].text,
+                         PERSIAN + " " + ARABIC + " " + HEBREW + " " + HEBREW)
+
     def test_right_to_left_shows_in_the_editor_menu_only_for_such_text(self):
         from kanzonas.inline_editor import InlineEditor
         from PySide6.QtCore import QRectF
@@ -315,6 +344,82 @@ class InTheApp(unittest.TestCase):
         self.assertEqual(items(1), [("Right to left", False)])
         ed.set_direction(doc.findBlockByNumber(1), True)        # (back: the mark taken off)
         self.assertEqual(doc.findBlockByNumber(1).text(), PERSIAN)
+
+    def editor(self, text, rect=None):
+        from kanzonas.inline_editor import InlineEditor
+        from PySide6.QtCore import QRectF
+        from PySide6.QtWidgets import QWidget
+        host = QWidget()
+        host.resize(800, 400)
+        self.addCleanup(host.deleteLater)
+        host.show()
+        ed = InlineEditor(host, rect or QRectF(400, 20, 120, 20), text, "sans", 14)
+        self.addCleanup(ed.deleteLater)
+        APP.processEvents()
+        return ed
+
+    def test_the_editor_grows_to_the_left_for_persian(self):
+        # (it grew to the right, the left side fixed: MrWorldAr, #179, 10 Dec 2026)
+        ed = self.editor("فارسی")
+        right, x = ed.x() + ed.width(), ed.x()
+        ed.text.moveCursor(ed.text.textCursor().MoveOperation.End)
+        ed.text.insertPlainText(" " + PERSIAN)
+        APP.processEvents()
+        self.assertEqual(ed.x() + ed.width(), right)        # the right side stays
+        self.assertLess(ed.x(), x)                          # and it grew to the left
+        got = []
+        ed.committed.connect(lambda *a: got.append(a))
+        ed.commit()
+        self.assertEqual(got[0][1:3], (0.0, 0.0))           # (grown, not moved)
+
+    def test_the_editor_grows_to_the_right_for_english(self):
+        ed = self.editor("English")
+        x = ed.x()
+        ed.text.moveCursor(ed.text.textCursor().MoveOperation.End)
+        ed.text.insertPlainText(" and a good deal more text after it")
+        APP.processEvents()
+        self.assertEqual(ed.x(), x)
+        got = []
+        ed.committed.connect(lambda *a: got.append(a))
+        ed.commit()
+        self.assertEqual(got[0][1:3], (0.0, 0.0))
+
+    def test_a_persian_box_dragged_still_moves_its_text(self):
+        ed = self.editor("فارسی")
+        ed.text.insertPlainText(PERSIAN)
+        APP.processEvents()
+        ed.move(ed.x() + 30, ed.y() + 10)                   # (a drag of the outline)
+        got = []
+        ed.committed.connect(lambda *a: got.append(a))
+        ed.commit()
+        self.assertEqual(got[0][1:3], (30.0, 10.0))
+
+    def test_note_and_text_box_windows_start_persian_on_the_right(self):
+        # (they kept every paragraph on the left: MrWorldAr, #179, 10 Dec 2026)
+        from kanzonas.dialogs import TextDialog
+        from PySide6.QtGui import QTextCursor
+        dlg = TextDialog(None, "Sticky note", "Note:", PERSIAN + "\nEnglish")
+        self.addCleanup(dlg.deleteLater)
+        dlg.show()
+        APP.processEvents()
+        box = dlg.edit
+        starts = []
+        for n in range(2):
+            c = QTextCursor(box.document().findBlockByNumber(n))
+            box.setTextCursor(c)
+            starts.append(box.cursorRect().x())
+        width = box.viewport().width()
+        self.assertGreater(starts[0], width * 0.8)          # Persian from the right
+        self.assertLess(starts[1], width * 0.2)             # English from the left
+        self.assertEqual(box.toPlainText(), PERSIAN + "\nEnglish")
+        box.clear()
+        from PySide6.QtCore import QMimeData
+        m = QMimeData()
+        m.setHtml("<b>bold</b> words")
+        m.setText("bold words")
+        box.insertFromMimeData(m)
+        self.assertEqual(box.toPlainText(), "bold words")
+        self.assertNotIn("font-weight:700", box.toHtml())   # (pasted in plain)
 
     def test_persian_in_a_pasted_capture_is_edited(self):
         # (issue #182, item 7: a capture keeps its text, and its Persian was refused too)

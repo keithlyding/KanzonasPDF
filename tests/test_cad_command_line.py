@@ -100,13 +100,14 @@ class CommandLine(unittest.TestCase):
     def test_the_list_narrows_as_more_is_typed(self):
         # "the drop down pares down as the typed text gets longer"
         before = None
-        for n in range(2, len("fit page") + 1):
-            rows = self.shown("fit page"[:n])
-            self.assertTrue(rows, "fit page"[:n])
+        for n in range(2, len("fit to page") + 1):
+            rows = self.shown("fit to page"[:n])
+            self.assertTrue(rows, "fit to page"[:n])
             if before is not None:
-                self.assertTrue(set(rows) <= set(before), "fit page"[:n])
+                self.assertTrue(set(rows) <= set(before), "fit to page"[:n])
             before = rows
-        self.assertEqual([r.split("   ")[0] for r in before], ["Fit page", "Fit page and markups"])
+        self.assertEqual([r.split("   ")[0] for r in before],
+                         ["Fit to page", "Fit to page and markups"])
 
     def test_no_letters_scattered_through_a_name(self):
         # (before, "rotat" listed Sanitize document and No status: r-o-t-a-t in order)
@@ -117,14 +118,14 @@ class CommandLine(unittest.TestCase):
                                     name.replace("(", " ").replace(":", " ").split()), (text, row))
 
     def test_picked_with_the_arrows_or_the_mouse(self):
-        self.shown("fit p")
+        self.shown("fit to p")
         self.line.eventFilter(self.line.edit, key(Qt.Key_Down))
         self.assertEqual(self.line.list.currentItem().data(Qt.UserRole),
-                         ("action", "Fit page and markups"))
+                         ("action", "Fit to page and markups"))
         self.line.eventFilter(self.line.edit, key(Qt.Key_Up))
         with unittest.mock.patch.object(self.line, "_start") as start:
             self.line.eventFilter(self.line.edit, key(Qt.Key_Return))
-        start.assert_called_once_with(("action", "Fit page"))
+        start.assert_called_once_with(("action", "Fit to page"))
         self.shown("tr")
         with unittest.mock.patch.object(self.line, "_start") as start:
             self.line.list.itemClicked.emit(self.line.list.item(0))
@@ -180,7 +181,7 @@ class CommandLine(unittest.TestCase):
 
     def test_any_other_command_by_its_name(self):
         self.v.fit_mode = None
-        self.type("fit page")
+        self.type("fit to page")
         self.assertEqual(self.v.fit_mode, "page")
         said = []
         self.w.statusBar().messageChanged.connect(said.append)

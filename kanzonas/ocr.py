@@ -30,6 +30,10 @@ ACCURACY_LABELS = {"auto": tr("Auto (fast, redo sharper if needed)"),
                    "high": tr("High (400 dpi, checks every orientation: small print, poor "
                               "scans)")}
 
+# how much surer (the recognizer's confidence, 0..1) a line must read turned upside down to be
+# taken as upside down on a page that reads the right way up (see _watch_turns)
+_TURN_MARGIN = 0.1
+
 ENGINE_IDLE_S = 120     # the engine (~45 MB) is let go this long after the last OCR job
 
 _engine = None
@@ -128,7 +132,28 @@ def _watch_turns(engine):
     def classify_turns(img_list):
         out = classify(img_list)
         least = getattr(classify, "cls_thresh", 0.9)
-        engine.kz_flips = ["180" in str(label) and float(conf) > least for label, conf in out[1]]
+        flips = ["180" in str(label) and float(conf) > least for label, conf in out[1]]
+        engine.kz_flips = flips
+        read = getattr(engine, "text_recognizer", None)
+        turned = [i for i, f in enumerate(flips) if f]
+        upright = getattr(engine, "kz_upright", None)
+        if upright is None:
+            upright = len(turned) * 2 < len(flips)
+        if turned and read is not None and upright:
+            # on a picture read mostly the right way up, a line it turned is read both ways
+            # and stays upright unless turned reads clearly better: the classifier alone
+            # takes a short word that still looks like letters upside down ("pump" for
+            # "dwnd") for one, and the recognizer then reads both about as surely; a line
+            # really upside down reads as nonsense the wrong way. (A picture mostly upside
+            # down is read turned whole: read_page.)
+            try:
+                both, _t = read([img_list[i] for i in turned] + [out[0][i] for i in turned])
+                for j, i in enumerate(turned):
+                    if float(both[len(turned) + j][1]) < float(both[j][1]) + _TURN_MARGIN:
+                        out[0][i] = img_list[i]
+                        flips[i] = False
+            except Exception:
+                pass    # (the classifier's word stands)
         return out
     engine.get_crop_img_list = crop_list
     engine.text_cls = classify_turns
@@ -150,11 +175,18 @@ def _reading_order(box, flipped):
     return box[k:] + box[:k]
 
 
-def _read(image):
-    """Run the engine on one image: [(box in reading order, text, confidence), ...]."""
+def _read(image, upright=None):
+    """Run the engine on one image: [(box in reading order, text, confidence), ...]. upright:
+    True when the image is known to read the right way up as a whole (a strip of one line
+    cut from a page read already): a line the classifier turns stays upright unless it reads
+    clearly better turned (see _watch_turns); None: judged from the image's own lines."""
     engine = _get_engine()
     engine.kz_boxes = engine.kz_flips = None
-    result, _ = engine(image)
+    engine.kz_upright = upright
+    try:
+        result, _ = engine(image)
+    finally:
+        engine.kz_upright = None
     boxes, flips = getattr(engine, "kz_boxes", None), getattr(engine, "kz_flips", None)
     turned = {}
     if boxes and flips and len(boxes) == len(flips):
@@ -237,23 +269,357 @@ def _starts(length):
     return starts
 
 
+# The standard PDF fonts' letters, Helvetica, Times and Courier (thousandths of the type size),
+# ASCII space to tilde: their widths, and the blank on their left and right (side bearings),
+# to tell where the gaps seen between words fall in the text and how wide a gap two letters
+# leave without a space ("1:" leaves a wide one). A line is matched with the one whose
+# proportions fit it best (Courier's letters are all as wide). (Tables, not PyMuPDF: tiles
+# are read on worker threads.)
+_HELV = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
+         556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+         1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
+         667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+         333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
+         556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584]
+_HELV_LEFT = [0, 124, 52, 14, 33, 29, 52, 48, 73, 38, 40, 50, 87, 46, 87, -8, 43, 102, 34, 32,
+              28, 35, 43, 46, 37, 38, 110, 110, 45, 50, 50, 77, 34, 17, 79, 48, 89, 90, 90,
+              44, 83, 100, 17, 79, 80, 75, 76, 38, 91, 38, 93, 48, 21, 85, 30, 22, 22, 13,
+              28, 64, -8, 23, 44, -22, 22, 42, 54, 31, 26, 40, 18, 35, 70, 66, -18, 58, 68,
+              70, 70, 36, 54, 26, 69, 34, 14, 65, 10, 6, 17, 20, 31, 43, 100, 29, 75]
+_HELV_RIGHT = [0, 70, 50, 14, 31, 30, 30, 49, 42, 77, 46, 50, 86, 49, 87, -6, 49, 209, 45, 50,
+               36, 43, 43, 36, 43, 47, 64, 63, 50, 50, 45, 47, 64, 14, 44, 45, 55, 54, 32, 69,
+               78, 84, 74, 9, 23, 72, 76, 36, 50, 36, 43, 46, 18, 77, 22, 15, 18, 6, 28, 28,
+               -6, 69, 44, -22, 102, 21, 33, 23, 61, 43, 20, 75, 70, 72, 69, -2, 70, 71, 69,
+               46, 33, 61, 12, 41, 24, 74, 14, 14, 27, 22, 43, 58, 100, 72, 76]
+
+_TIRO = [250, 333, 408, 500, 500, 833, 778, 180, 333, 333, 500, 564, 250, 333, 250, 278, 500,
+        500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444, 921,
+        722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722, 556,
+        722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500, 333,
+        444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500, 500,
+        500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541]
+_TIRO_LEFT = [0, 130, 77, 5, 44, 61, 42, 48, 48, 29, 69, 30, 56, 39, 70, -9, 24, 111, 30, 43,
+             12, 32, 34, 20, 56, 30, 81, 80, 76, 30, 76, 68, 116, 15, 17, 28, 16,
+             12, 12, 32, 19, 18, 10, 34, 12, 12, 12, 34, 16, 34, 17, 42, 17, 14,
+             16, 5, 10, 22, 9, 88, -9, 34, 25, 2, 19, 37, 3, 25, 27, 25, 20, 28, 9,
+             16, -70, 7, 19, 16, 16, 29, 5, 24, 5, 51, 13, 9, 19, 21, 17, 14, 27,
+             100, 67, 130, 42]
+_TIRO_RIGHT = [0, 95, 77, 4, 43, 61, 28, 47, 29, 48, 68, 30, 55, 48, 69, -9, 24, 106, 25, 69,
+              28, 62, 32, 51, 55, 41, 86, 59, 76, 30, 76, 30, 112, 16, 74, 34, 37,
+              14, 10, 13, 20, 18, 19, -1, 13, 26, 15, 34, 14, 21, 8, 65, 18, 17,
+              25, 12, 18, 19, 14, 34, -9, 88, 25, 1, 91, 2, 32, 32, 9, 20, -50,
+              30, 13, 25, 84, -5, 21, 3, 15, 30, 30, 12, -2, 41, -1, 21, 23, 28,
+              21, 25, 26, 130, 67, 100, 40]
+_COUR = [600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600,
+        600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600]
+_COUR_LEFT = [0, 235, 140, 87, 108, 84, 100, 230, 289, 142, 108, 67, 130, 67, 221, 108, 108,
+             108, 79, 91, 100, 91, 131, 100, 108, 131, 221, 134, 60, 46, 66, 129,
+             100, 4, 38, 58, 38, 38, 38, 58, 48, 108, 79, 38, 58, 6, 17, 46, 38,
+             46, 38, 87, 67, 35, 4, 15, 35, 46, 98, 275, 108, 150, 108, -17, 150,
+             67, 17, 79, 58, 58, 100, 58, 38, 87, 142, 58, 87, 6, 48, 67, 17, 58,
+             79, 98, 38, 38, 25, 25, 46, 46, 110, 192, 275, 192, 87]
+_COUR_RIGHT = [0, 234, 140, 86, 107, 85, 116, 230, 136, 283, 107, 66, 251, 66, 220, 107, 107,
+              107, 116, 96, 116, 95, 84, 116, 107, 84, 220, 244, 72, 45, 66, 107,
+              116, 3, 53, 60, 74, 74, 74, 32, 44, 107, 11, 22, 53, 1, 32, 45, 95,
+              45, 5, 86, 66, 34, 3, 14, 34, 45, 97, 149, 107, 274, 107, -18, 274,
+              53, 53, 59, 11, 74, 53, 32, 43, 86, 134, 53, 86, 1, 54, 66, 53, 11,
+              53, 97, 95, 53, 24, 24, 45, 45, 105, 191, 274, 191, 86]
+# (name: widths, left and right bearings, a space's width)
+_MODELS = (("helv", _HELV, _HELV_LEFT, _HELV_RIGHT), ("tiro", _TIRO, _TIRO_LEFT, _TIRO_RIGHT),
+           ("cour", _COUR, _COUR_LEFT, _COUR_RIGHT))
+
+
+def _width(c):
+    o = ord(c)
+    return _HELV[o - 32] if 32 <= o <= 126 else 556
+
+
+def _metrics(c, widths, left, right):
+    o = ord(c)
+    if 32 <= o <= 126:
+        return widths[o - 32], left[o - 32], right[o - 32]
+    return widths[16], 40, 40                  # (another letter: as wide as a digit)
+
+
+def _despeckled(ink, most, letters):
+    """ink without the specks no more than most pixels across when it sits on a shaded
+    (halftone) background, whose dots fill the gaps between words: many more specks than
+    the line has letters (any thread). On paper it's left as it is: the bits of letters a
+    poor copy breaks up are specks too, and the gaps between them aren't spaces."""
+    try:
+        import cv2
+    except ImportError:
+        return ink                           # (without OpenCV: the gaps as they are)
+    import numpy as np
+    count, labels, stats, _c = cv2.connectedComponentsWithStats(ink.astype(np.uint8), 8)
+    if count <= 1:
+        return ink
+    small = (stats[:, cv2.CC_STAT_WIDTH] <= most) & (stats[:, cv2.CC_STAT_HEIGHT] <= most)
+    small[0] = False
+    if small.sum() < 2 * letters:
+        return ink
+    return ink & ~small[labels]
+
+
+def _cut_rule(ink):
+    """ink without the end of a line drawn under the text that the box's left or right edge
+    takes in ("Name: ____": a sliver of the line after the colon, which would be a piece of
+    a word of its own, and the gap before it a space: "Name :"): low and thin ink at the
+    box's side, below the letters' baseline (any thread)."""
+    try:
+        import cv2
+    except ImportError:
+        return ink
+    import numpy as np
+    h, w = ink.shape
+    count, labels, stats, _c = cv2.connectedComponentsWithStats(ink.astype(np.uint8), 8)
+    cut = np.zeros(count, bool)
+    for k in range(1, count):
+        x, y, cw, ch, _area = stats[k]
+        if (x == 0 or x + cw >= w) and y >= 0.75 * h and ch <= 0.15 * h:
+            cut[k] = True
+    return ink & ~cut[labels] if cut.any() else ink
+
+
+def _spaced(gray, box, text):
+    """text with the spaces between words that the engine dropped put back ("GENERALNOTES"
+    for "GENERAL NOTES": it often reads a line of English that way), from the gaps seen
+    between the words in the picture. gray: the pixels the box is in (any thread: numpy
+    only). Spaces it read are kept; a line it spaced as the picture shows is left alone."""
+    import numpy as np
+    (ax, ay), (bx, by) = box[0], box[1]                  # top edge, in reading order
+    if abs(by - ay) > 0.1 * abs(bx - ax) or bx == ax:
+        return text                    # (only lines running level: across or upside down)
+    words = text.split()
+    if not words or not any(c.isalnum() for c in text):
+        return text
+    xs, ys = [p[0] for p in box], [p[1] for p in box]
+    left, right = max(0, int(min(xs))), min(gray.shape[1], int(np.ceil(max(xs))))
+    top, bottom = max(0, int(min(ys))), min(gray.shape[0], int(np.ceil(max(ys))))
+    tall = bottom - top
+    if tall < 6 or right - left < 2 * tall:
+        return text
+    g = gray[top:bottom, left:right]
+    if bx < ax:
+        g = g[::-1, ::-1]                      # (upside down: turned to read)
+    paper, dark = float(np.percentile(g, 90)), float(np.percentile(g, 2))
+    if paper - dark < 40:
+        return text
+    ink = _cut_rule(_despeckled(g < (paper + dark) / 2, max(2, int(0.15 * tall)),
+                                sum(len(w) for w in words)))
+    rows = np.nonzero(ink.any(axis=1))[0]
+    if not len(rows):
+        return text
+    cols = ink.any(axis=0)
+    inked = np.nonzero(cols)[0]
+    if len(inked) < 2:
+        return text
+    cols = cols[inked[0]:inked[-1] + 1]
+    tall = rows[-1] - rows[0] + 1             # the letters' own height, not the box's
+    runs, start = [], None                     # blank runs inside the line: [start, end)
+    for i, v in enumerate(cols):
+        if not v and start is None:
+            start = i
+        elif v and start is not None:
+            runs.append((start, i))
+            start = None
+    if not runs:
+        return text
+    # gaps that may be between words: well wider than the gaps between letters, and a fair
+    # part of the letters' height (a space is about a quarter of an em; capitals are 0.7 em
+    # tall, a line with ascenders and descenders 0.9)
+    letter_gap = float(np.median([b - a for a, b in runs]))
+    gaps = [(a, b) for a, b in runs if b - a >= max(0.2 * tall, 2.5 * letter_gap)]
+    if len(gaps) <= len(words) - 1:
+        return text
+    edges = [0] + [x for gap in gaps for x in gap] + [len(cols)]
+    pieces = np.array([edges[i + 1] - edges[i] for i in range(0, len(edges), 2)], float)
+    letters = "".join(words)
+    n = len(letters)
+    if n < len(pieces):
+        return text
+    read, k = set(), 0
+    for w in words[:-1]:                       # the spaces it read
+        k += len(w)
+        read.add(k)
+    ok = np.triu(np.ones((n + 1, n + 1), bool), 1)
+    # not starting a piece where it read a space costs a little: a near tie goes its way
+    off = np.array([0.0 if a in read else 1.0 for a in range(n + 1)])
+
+    def fit(units, scale, nudge):
+        """Each piece of ink gets a run of letters as wide as it is, all fitted at once (a
+        running total would carry one word's error into the next): (the letters before
+        each gap, in order; how far off the fit is)."""
+        run = units * scale
+        cost = np.full(n + 1, np.inf)
+        cost[0] = 0.0
+        back = []
+        for j, piece in enumerate(pieces):
+            step = np.where(ok, cost[:, None] + (run - piece) ** 2 +
+                            (nudge * off[:, None] if j else 0.0), np.inf)
+            back.append(np.argmin(step, axis=0))
+            cost = step[back[-1], np.arange(n + 1)]
+        cuts, b = [], n
+        for j in range(len(pieces) - 1, 0, -1):
+            b = int(back[j][b])
+            cuts.append(b)
+        return cuts[::-1], float(cost[n])
+
+    best = None
+    for _name, widths, left, right in _MODELS:
+        adv, lsb, rsb = (np.array(v, float) for v in
+                         zip(*(_metrics(c, widths, left, right) for c in letters)))
+        at = np.concatenate([[0], np.cumsum(adv)])
+        # units[a, b]: how wide the ink of letters a..b-1 is (thousandths of the type size)
+        units = at[None, :] - at[:, None] - np.concatenate([lsb, [0]])[:, None] - \
+            np.concatenate([[0], rsb])[None, :]
+        scale = pieces.sum() / max(1.0, units[0, n])
+        for _again in range(2):                # (the scale again from the letters' runs)
+            cuts, cost = fit(units, scale, (0.3 * float(adv.mean()) * scale) ** 2)
+            bounds = [0] + cuts + [n]
+            drawn = sum(units[bounds[i], bounds[i + 1]] for i in range(len(pieces)))
+            scale = pieces.sum() / max(1.0, drawn)       # pixels per thousandth of the size
+        # (Helvetica's proportions unless another font's fit better by more than chance:
+        # on a short line a wrong one can fit about as well)
+        if best is None or cost < 0.85 * best[0]:
+            best = (cost, cuts, scale, lsb, rsb, widths[0])
+    _cost, cuts, scale, lsb, rsb, space = best
+    # a gap is a space when it's clearly wider than the two letters leave without one (their
+    # side bearings) and half a space more; on a line it spaced, also nearly as wide as the
+    # narrowest space it read
+    spaced = [b - a for (a, b), k in zip(gaps, cuts) if k in read]
+    least = 0.8 * min(spaced) if spaced else 0
+    out = set(read)
+    for (a, b), k in zip(gaps, cuts):
+        if 0 < k < n and b - a >= max(least, (rsb[k - 1] + lsb[k] + 0.5 * space) * scale):
+            out.add(k)
+    out = sorted(out)
+    return " ".join(letters[a:b] for a, b in zip([0] + out, out + [None]))
+
+
+EDGE_PX = 6             # a line this close to a tile's inner edge (or a third of its height, if
+                        # more: the engine's box stops short of the ink) was cut by it
+
+
 def _read_tile(tile, tx, ty, x0, y0, xs, ys):
-    """Read one tile (any thread: no PyMuPDF here); its lines in whole-image pixels, each
-    line once: the tile that holds its centre outside the shared overlap keeps it."""
+    """Read one tile (any thread: no PyMuPDF here): (its lines, the pieces of lines its inner
+    edges cut), in whole-image pixels. Each whole line once: the tile that holds its centre
+    outside the shared overlap keeps it. A line longer than the overlap is cut by a tile's
+    edge, and each tile reads its piece ("December 1, 202" and "ber 1, 2026"): those are read
+    again whole (_rejoin)."""
     import numpy as np
     result = _read(np.ascontiguousarray(np.stack([tile] * 3, axis=-1)))
+    h, w = tile.shape[:2]
     lo_x = x0 + (OVERLAP_PX / 2 if tx > 0 else 0)
     hi_x = x0 + TILE_PX - (OVERLAP_PX / 2 if tx < len(xs) - 1 else 0)
     lo_y = y0 + (OVERLAP_PX / 2 if ty > 0 else 0)
     hi_y = y0 + TILE_PX - (OVERLAP_PX / 2 if ty < len(ys) - 1 else 0)
-    out = []
+    out, cut = [], []
     for box, text, conf in result:
+        bx = [p[0] for p in box]
+        by = [p[1] for p in box]
+        near = max(EDGE_PX, (min(max(bx) - min(bx), max(by) - min(by))) / 3)
+        across = (tx > 0 and min(bx) <= near) or (tx < len(xs) - 1 and max(bx) >= w - near)
+        down = (ty > 0 and min(by) <= near) or (ty < len(ys) - 1 and max(by) >= h - near)
+        try:
+            text = _spaced(tile, box, text)
+        except Exception:
+            pass        # (spaces are a nicety: the line as the engine read it)
         box = [[p[0] + x0, p[1] + y0] for p in box]
         cx = sum(p[0] for p in box) / 4
         cy = sum(p[1] for p in box) / 4
-        if lo_x <= cx < hi_x and lo_y <= cy < hi_y:
+        mine = lo_x <= cx < hi_x and lo_y <= cy < hi_y
+        if across or down:
+            # (kept with its piece of the line: what's written if it can't be read whole)
+            cut.append((min(bx) + x0, min(by) + y0, max(bx) + x0, max(by) + y0, across,
+                        (box, text, conf) if mine else None))
+        elif mine:
             out.append((box, text, conf))
-    return out
+    return out, cut
+
+
+def _rejoin(cut, lines):
+    """The places to read again whole: the pieces tiles' edges cut, those of one line joined
+    (side by side on a row, or its top and bottom halves), less those a tile read whole
+    already (a line cut by one tile's edge lies whole in its neighbour's overlap). Rectangles
+    (x0, y0, x1, y1, the pieces' own readings to keep if it can't be read whole) in
+    whole-image pixels."""
+    # [x0, y0, x1, y1, cut by a side edge, readings]
+    groups = [list(r[:5]) + [[r[5]] if r[5] else []] for r in cut]
+    joined = True
+    while joined:
+        joined = False
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                a, b = groups[i], groups[j]
+                tall = max(a[3] - a[1], b[3] - b[1])
+                over_y = min(a[3], b[3]) - max(a[1], b[1])
+                over_x = min(a[2], b[2]) - max(a[0], b[0])
+                # pieces side by side on one row, or (cut by a top or bottom edge) a line's
+                # top and bottom halves
+                row = over_y >= 0.5 * min(a[3] - a[1], b[3] - b[1]) and over_x >= -tall
+                halves = not (a[4] and b[4]) and \
+                    over_x >= 0.5 * min(a[2] - a[0], b[2] - b[0]) and over_y >= -0.5 * tall
+                if row or halves:
+                    groups[i] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]),
+                                 max(a[3], b[3]), a[4] and b[4], a[5] + b[5]]
+                    del groups[j]
+                    joined = True
+                    break
+            if joined:
+                break
+
+    return [tuple(g[:4]) + (g[5],) for g in groups if not _covered(g, lines)]
+
+
+def _covered(g, lines):
+    """True when a line in lines covers most of the rectangle g (x0, y0, x1, y1...)."""
+    area = max(1.0, (g[2] - g[0]) * (g[3] - g[1]))
+    for box, _text, _conf in lines:
+        xs, ys = [p[0] for p in box], [p[1] for p in box]
+        ox = min(g[2], max(xs)) - max(g[0], min(xs))
+        oy = min(g[3], max(ys)) - max(g[1], min(ys))
+        if ox > 0 and oy > 0 and ox * oy >= 0.6 * area:
+            return True
+    return False
+
+
+def _read_strip(strip, x0, y0, where):
+    """The line in where (x0, y0, x1, y1: whole-image pixels) read again from strip, its pixels
+    (no more above and below than the line's box: a neighbour's letters in it spoil the
+    reading), as one line (any thread: no PyMuPDF here): [(box, text, confidence)], or []."""
+    import numpy as np
+    h, w = strip.shape[:2]
+    if h < 4 or w < 4:
+        return []
+    # paper added on the right until it's much wider than tall: the engine then reads it as
+    # one line (otherwise it looks for lines in it, and on a short one finds its words)
+    paper = int(np.percentile(strip, 90))
+    wide = max(w, int(9 * h))
+    padded = np.full((h, wide), paper, np.uint8)
+    padded[:, :w] = strip
+    try:
+        result = _read(np.ascontiguousarray(np.stack([padded] * 3, axis=-1)), upright=True)
+    except Exception:
+        return []        # (the line stays as the tiles read it, in pieces: not lost)
+    if len(result) != 1:
+        return []
+    box, text, conf = result[0]
+    text = text.strip()
+    gx0, gy0, gx1, gy1 = where[0] - x0, where[1] - y0, where[2] - x0, where[3] - y0
+    corners = ((gx0, gy0), (gx1, gy0), (gx1, gy1), (gx0, gy1))
+    if box[0][0] > box[1][0]:                  # (read turned upside down)
+        corners = corners[2:] + corners[:2]
+    box = [list(c) for c in corners]
+    try:
+        text = _spaced(strip, box, text)
+    except Exception:
+        pass        # (as in _read_tile)
+    return [([[p[0] + x0, p[1] + y0] for p in box], text, conf)]
 
 
 def recognize(rendering, cancelled=lambda: False, executor=None, wait=None):
@@ -291,7 +657,7 @@ def recognize_steps(rendering, cancelled=lambda: False, executor=None):
     done its future is yielded (come back in a moment). Returns the lines, as recognize(): what
     was read so far when cancelled() says so."""
     xs, ys = _starts(rendering.width), _starts(rendering.height)
-    out = []
+    out, cut = [], []
     pending = None
 
     def result(fut):
@@ -309,18 +675,45 @@ def recognize_steps(rendering, cancelled=lambda: False, executor=None):
                 continue
             args = (tile, tx, ty, x0, y0, xs, ys)
             if executor is None:
-                out += _read_tile(*args)
+                got, pieces = _read_tile(*args)
+                out += got
+                cut += pieces
                 continue
             fut = executor.submit(_read_tile, *args)
             if pending is not None:                   # (read while this one was rendered)
                 got = yield from result(pending)
                 if got is None:
                     return out
-                out += got
+                out += got[0]
+                cut += got[1]
             pending = fut
     if pending is not None:
         got = yield from result(pending)
-        out += got or []
+        if got is None:
+            return out
+        out += got[0]
+        cut += got[1]
+    # lines the tiles' edges cut: each read again whole, from a strip around it
+    for g in _rejoin(cut, out):
+        if cancelled():
+            return out
+        tall = g[3] - g[1]
+        sx0, sy0 = max(0, int(g[0] - 0.3 * tall)), max(0, int(g[1]))
+        sx1 = min(rendering.width, int(g[2] + 0.3 * tall) + 1)
+        sy1 = min(rendering.height, int(g[3]) + 1)
+        strip = rendering.tile(sx0, sy0, sx1 - sx0, sy1 - sy0)
+        if executor is None:
+            got = _read_strip(strip, sx0, sy0, g[:4])
+        else:
+            got = yield from result(executor.submit(_read_strip, strip, sx0, sy0, g[:4]))
+            if got is None:
+                return out
+        if not got:
+            got = sorted(g[4], key=lambda r: (r[0][0][1], r[0][0][0]))   # (its pieces, then)
+        for box, text, conf in got:          # (a line a tile read whole isn't read twice)
+            xs, ys = [p[0] for p in box], [p[1] for p in box]
+            if not _covered((min(xs), min(ys), max(xs), max(ys)), out):
+                out.append((box, text, conf))
     return out
 
 

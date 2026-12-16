@@ -8,10 +8,11 @@ window's title, extra chapters (an app's generated list of commands), its pictur
 mode, settings and translator (set_translator).
 
 Contents on the left: the chapters, numbered, each with its topics (its <h3> headings, numbered
-7.1, 7.2...). The search box finds a word or several, in any chapter, as you type: the left
-side then lists every place found (its chapter and topic, and the words around it), Enter
-goes to the next one and Shift+Enter to the one before, and every one in the chapter shown is
-marked. Back and Forward (Alt+Left, Alt+Right) go through the places visited; A- and A+
+7.1, 7.2...). The search box finds a word or several, in any chapter, as you type (from the
+second letter; Enter searches for one): the left side then lists the places found (its chapter
+and topic, and the words around it; the first 200, and how many more), Enter goes to the next
+one and Shift+Enter to the one before, and every one in the chapter shown is marked. The
+window can be maximized. Back and Forward (Alt+Left, Alt+Right) go through the places visited; A- and A+
 (Ctrl+minus, Ctrl+plus, Ctrl+wheel) change the text size, remembered.
 
 The manual is HTML: <h1> the title, then a paragraph of introduction, then the chapters.
@@ -25,12 +26,13 @@ The manual is HTML: <h1> the title, then a paragraph of introduction, then the c
   <span class="cap">...</span>    a picture's caption, in gray
 """
 
+import bisect
 import html
 import re
 import unicodedata
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QKeySequence, QPalette, QShortcut, QTextCharFormat, \
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPalette, QShortcut, QTextCharFormat, \
     QTextCursor, QTextDocument, QImage
 from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QPushButton, QSplitter, QStackedWidget, QStyle,
@@ -51,12 +53,14 @@ def tr(text):
     return _translate(text) if _translate is not None else text
 
 
-TEMPLATE_VERSION = "3.0.2"     # raised with every change here (help/README.md in Kanzonas-Site)
+TEMPLATE_VERSION = "3.0.5"     # raised with every change here (help/README.md in Kanzonas-Site)
 
 SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
-DEFAULT_SIZE = 11
+DEFAULT_SIZE = 12
 COLUMN = 760            # widest the text gets at the default size (px); wider windows center it
 HOME = -1               # the contents page (before chapter 1)
+LISTED = 200            # places found listed on the left (Enter and F3 go through them all)
+LIVE_FROM = 2          # letters typed before searching starts as you type (Enter: any)
 
 
 # ---- colors (template A, the owner's choice, 10 Dec 2026: blue numbered headings, tips in
@@ -67,6 +71,16 @@ def colors(dark):
                 "gray": "#9a9a9a", "found": "#6b5a00", "here": "#a86400"}
     return {"accent": "#1f5fa8", "tipbg": "#fff6d6", "tip": "#9a6b00", "key": "#e6e9ee",
             "gray": "#707070", "found": "#fff17a", "here": "#ffb347"}
+
+
+def set_style(doc, dark, size):
+    """The look and text size of doc. Qt takes a page's text size from the document's default
+    font, not from body's font-size in the style sheet (up to 3.0.3 A+ and A- only changed the
+    margins)."""
+    font = QFont(doc.defaultFont())
+    font.setPointSizeF(size)
+    doc.setDefaultFont(font)
+    doc.setDefaultStyleSheet(style_sheet(dark, size))
 
 
 def style_sheet(dark, size):
@@ -105,8 +119,36 @@ def fold(text):
     return "".join(_fold_char(c) for c in text)
 
 
-def words(query):
-    return fold(query).split()
+QUOTES = "\"\u201c\u201d\u201e\u00ab\u00bb"   # " “ ” „ « »
+
+
+def terms(query):
+    """What's typed, folded, as (text, whole): a word typed plainly, or what's between quotes
+    (a word or a phrase) to be found as whole words only. A quote not closed yet runs to the
+    end."""
+    out = []
+    for i, part in enumerate(re.split("[%s]" % QUOTES, fold(query))):
+        if i % 2:
+            phrase = " ".join(part.split())
+            if phrase:
+                out.append((phrase, True))
+        else:
+            out.extend((w, False) for w in part.split())
+    return out
+
+
+def find_all(text, term, whole_start, whole_end):
+    """Where term is in text; whole_start / whole_end: only where no letter or digit is right
+    before / right after it."""
+    found = []
+    start = text.find(term)
+    while start >= 0:
+        end = start + len(term)
+        if not ((whole_start and start > 0 and text[start - 1].isalnum())
+                or (whole_end and end < len(text) and text[end].isalnum())):
+            found.append(start)
+        start = text.find(term, start + 1)
+    return found
 
 
 # ---- the manual, cut into chapters -------------------------------------------------------
@@ -225,6 +267,9 @@ class ManualDialog(QDialog):
     def __init__(self, manual, parent=None, title="", extra=(), pictures=None, icons=None,
                  dark=None, settings=None, settings_key="manual_size"):
         super().__init__(parent)
+        # (a window of its own with a maximize button: a dialog has none on Windows)
+        self.setWindowFlags(Qt.Window | Qt.WindowTitleHint | Qt.WindowSystemMenuHint
+                            | Qt.WindowMinMaxButtonsHint | Qt.WindowCloseButtonHint)
         self.setWindowTitle(title)
         self.resize(1080, 760)
         self._pictures_of, self._icons, self._dark = pictures, icons, dark
@@ -242,7 +287,8 @@ class ManualDialog(QDialog):
             manual, [Chapter(cid, name, body) for cid, name, body in extra])
         self.current = None
         self.history, self.ahead = [], []
-        self._docs = {}             # chapter -> QTextDocument as shown (for searching)
+        self._docs = {}             # chapter -> (QTextDocument as shown, its text folded,
+                                    # its text, where its topics start), for searching
         self.matches = []           # [(chapter, start, length)]
         self.at = -1                # the match shown
         self._query = None
@@ -328,7 +374,7 @@ class ManualDialog(QDialog):
 
         self._fill_contents()
         self._search_timer = QTimer(self, singleShot=True, interval=150)
-        self._search_timer.timeout.connect(self._search)
+        self._search_timer.timeout.connect(lambda: self._search(live=True))
         self.find.textChanged.connect(self._typed)
         QShortcut(QKeySequence.Find, self, activated=self._focus_find)
         QShortcut(QKeySequence("Alt+Left"), self, activated=self.back)
@@ -383,7 +429,7 @@ class ManualDialog(QDialog):
             self.ahead.clear()
         if index != self.current:
             self.current = index
-            self.text.document().setDefaultStyleSheet(style_sheet(self.dark(), self.size))
+            set_style(self.text.document(), self.dark(), self.size)
             self.text.setHtml(self.html_of(index))
             self._center()
         self._mark()
@@ -539,46 +585,48 @@ class ManualDialog(QDialog):
         doc = self._docs.get(index)
         if doc is None:
             doc = QTextDocument()
-            doc.setDefaultStyleSheet(style_sheet(self.dark(), self.size))
+            set_style(doc, self.dark(), self.size)
             doc.setHtml(self.html_of(index))
-            folded = fold(doc.toRawText())
-            self._docs[index] = doc = (doc, folded)
+            raw = doc.toRawText()
+            self._docs[index] = doc = (doc, fold(raw), raw, self._topic_positions(doc))
         return doc
 
-    def _search(self):
+    def _search(self, live=False):
         """Find what's typed in every chapter: the words together, or else, in a paragraph
-        that has them all, each of them."""
+        that has them all, each of them. What's in quotes is found as whole words only.
+        live (as you type): not for a single letter, which is found everywhere (Enter)."""
         query = self.find.text()
         if query == self._query:
             return
-        self._query = query
+        ts = terms(query)
+        short = sum(len(t) for t, _whole in ts) < LIVE_FROM
         self.matches, self.at = [], -1
-        ws = words(query)
-        if not ws:
+        if live and short and ts:
+            self._query = None          # (Enter searches for it)
+            ts = []
+        else:
+            self._query = query
+        if not ts:
             self.count.setText("")
             self.side.setCurrentWidget(self.contents)
             self._mark()
             self._follow()
             return
-        phrase = " ".join(ws)
+        phrase = " ".join(t for t, _whole in ts)
         for i in range(len(self.chapters)):
-            _doc, text = self._doc(i)
-            text = re.sub(r"\s", " ", text)
-            start = text.find(phrase)
-            while start >= 0:
+            text = re.sub(r"\s", " ", self._doc(i)[1])
+            for start in find_all(text, phrase, ts[0][1], ts[-1][1]):
                 self.matches.append((i, start, len(phrase)))
-                start = text.find(phrase, start + 1)
-        if not self.matches and len(ws) > 1:
+        if not self.matches and len(ts) > 1:
             for i in range(len(self.chapters)):
-                _doc, text = self._doc(i)
+                text = self._doc(i)[1]
                 pos = 0
                 for para in re.split("[\u2029\u2028]", text):
-                    if all(w in para for w in ws):
-                        for w in ws:
-                            s = para.find(w)
-                            while s >= 0:
-                                self.matches.append((i, pos + s, len(w)))
-                                s = para.find(w, s + 1)
+                    para = re.sub(r"\s", " ", para)
+                    found = [find_all(para, t, whole, whole) for t, whole in ts]
+                    if all(found):
+                        for (t, _whole), starts in zip(ts, found):
+                            self.matches.extend((i, pos + s, len(t)) for s in starts)
                     pos += len(para) + 1
             self.matches.sort()
         self._list_results()
@@ -588,11 +636,9 @@ class ManualDialog(QDialog):
 
     def _list_results(self):
         self.results.clear()
-        for n, (i, start, length) in enumerate(self.matches):
-            doc, folded = self._doc(i)
-            raw = doc.toRawText()
-            heads = self._topic_positions(doc)
-            k = sum(1 for p in heads if p <= start) - 1
+        for n, (i, start, length) in enumerate(self.matches[:LISTED]):
+            _doc, _folded, raw, heads = self._doc(i)
+            k = bisect.bisect_right(heads, start) - 1
             where = "%d. %s" % (i + 1, self.chapters[i].title)
             if 0 <= k < len(self.chapters[i].topics):
                 where = "%d.%d %s" % (i + 1, k + 1, self.chapters[i].topics[k][1])
@@ -602,6 +648,11 @@ class ManualDialog(QDialog):
             it = QListWidgetItem("%s\n%s%s%s" % (where, "\u2026" if a else "", snippet,
                                                "\u2026" if b < len(raw) else ""))
             it.setData(Qt.UserRole, n)
+            self.results.addItem(it)
+        more = len(self.matches) - LISTED
+        if more > 0:
+            it = QListWidgetItem(tr("{n} more: Enter goes through them all").format(n=more))
+            it.setFlags(Qt.NoItemFlags)
             self.results.addItem(it)
         self.side.setCurrentWidget(self.results if self.matches else self.contents)
 
@@ -643,7 +694,7 @@ class ManualDialog(QDialog):
         self._mark()
         self.count.setText(tr("{n} of {total}").format(n=n + 1, total=len(self.matches)))
         self.results.blockSignals(True)
-        self.results.setCurrentRow(n)
+        self.results.setCurrentRow(n if n < LISTED else -1)
         self.results.blockSignals(False)
 
     def _mark(self):

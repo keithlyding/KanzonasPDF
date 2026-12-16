@@ -29,6 +29,35 @@ def _media_pdf(page):
     return pymupdf.Rect(r.x0, r.y0, r.x1, r.y1).normalize()
 
 
+def media_as_crop(page):
+    """The media box in the crop box's own terms (PyMuPDF gives page.cropbox with y measured
+    down from the media box's top): the most a crop box can show. Not page.mediabox, which is
+    in PDF user space and differs once the media box doesn't start at y = 0 (add_space)."""
+    mb = page.mediabox
+    return pymupdf.Rect(mb.x0, 0, mb.x1, mb.y1 - mb.y0)
+
+
+def cropped(page):
+    """Whether the page shows less than its media box."""
+    full, cb = media_as_crop(page), page.cropbox
+    return any(abs(a - b) > 0.01 for a, b in zip(cb, full))
+
+
+def set_crop(page, box, key="CropBox"):
+    """Set the crop box (or key: "TrimBox", "BleedBox", "ArtBox") to box, in page.cropbox's
+    terms, kept inside the media box; None for the whole media box (Remove crop). Written
+    straight to the page: rounding can put a box clamped in these terms a hair outside the
+    media box, which PyMuPDF's set_cropbox refuses."""
+    mb = _media_pdf(page)
+    if box is None:
+        pdf = mb
+    else:
+        top = page.mediabox.y1
+        pdf = pymupdf.Rect(box.x0, top - box.y1, box.x1, top - box.y0) & mb
+    arr = "[%s]" % " ".join(("%.4f" % c).rstrip("0").rstrip(".") for c in pdf)
+    page.parent.xref_set_key(page.xref, key, arr)
+
+
 def grown(page, margins):
     """(media box, crop box) in PDF user space with margins (left, top, right, bottom, in
     points, as the page is shown) added outside the crop box, and the media box grown by
@@ -119,10 +148,10 @@ def resize(page, size, anchor=(0.5, 0.5)):
         keep = pymupdf.Rect(x0, y0, x0 + min(w, page.rect.width), y0 + min(h, page.rect.height))
         keep = (keep * page.derotation_matrix).normalize()      # (unrotated page coordinates)
         cb = page.cropbox
-        box = (keep + (cb.x0, cb.y0, cb.x0, cb.y0)) & page.mediabox
+        box = (keep + (cb.x0, cb.y0, cb.x0, cb.y0)) & media_as_crop(page)
         doc, number = page.parent, page.number
         before = annotations.page_origin(page)
-        page.set_cropbox(box)
+        set_crop(page, box)
         page = doc[number]
         annotations.sync_page(page)
         annotations.rebase_page(page, annotations.page_origin(page) - before)

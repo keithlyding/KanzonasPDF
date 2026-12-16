@@ -165,6 +165,58 @@ class Crop(unittest.TestCase):
         got = where(v.doc[0])
         self.assertAlmostEqual(abs(got["rect kept"].tl - P(100, 100)), 0, delta=0.05)
 
+    def test_after_space_above_and_below(self):
+        """Space added at the top or bottom moves the media box off y = 0, where PyMuPDF's
+        crop box coordinates no longer match page.mediabox's: Crop pages, Remove crop, Page
+        size and the trim box once failed there with "CropBox not in MediaBox"."""
+        from kanzonas import print_production as pp
+        for margins in ((0, 36, 0, 0), (0, 0, 0, 36), (20, 30, 40, 50)):
+            path = os.path.join(tempfile.mkdtemp(), "sheet.pdf")
+            sheet(path)
+            v = DocumentView(path)
+            self.addCleanup(v.close_doc)
+            v.add_page_space([0], margins)
+            self.assertFalse(page_space.cropped(v.doc[0]), margins)
+            full = v.doc[0].rect
+            v.crop_pages(0, pymupdf.Rect(10, 10, full.width - 10, full.height - 10))
+            self.assertAlmostEqual(v.doc[0].rect.height, full.height - 20, delta=0.01)
+            self.assertTrue(page_space.cropped(v.doc[0]))
+            v.remove_crop(0)
+            self.assertFalse(page_space.cropped(v.doc[0]), margins)
+            self.assertAlmostEqual(abs(v.doc[0].rect.br - full.br), 0, delta=0.01)
+            v.resize_pages([0], (full.width - 100, full.height - 100), (0.5, 1.0))
+            self.assertAlmostEqual(v.doc[0].rect.height, full.height - 100, delta=0.01)
+            v.set_page_boxes([0], {"trimbox": (5, 5, 5, 5)})
+            trim = pp.page_box(v.doc[0], "trimbox")
+            self.assertAlmostEqual(trim.height, v.doc[0].rect.height - 10, delta=0.01)
+            v.remove_crop(0)
+            self.assertFalse(page_space.cropped(v.doc[0]), margins)
+
+    def test_random_sizes_then_crop(self):
+        """Many Page size changes, crops and Remove crops in a row keep the crop box inside
+        the media box (the battery found one at its 46th step)."""
+        import random
+        path = os.path.join(tempfile.mkdtemp(), "sheet.pdf")
+        sheet(path)
+        v = DocumentView(path)
+        self.addCleanup(v.close_doc)
+        rnd = random.Random(11)
+        for _ in range(60):
+            r = v.doc[0].rect
+            k = rnd.random()
+            if k < 0.5:
+                size = (r.width * rnd.uniform(0.6, 1.4), r.height * rnd.uniform(0.6, 1.4))
+                if page_space.check_size(v.doc[0], size) is None:   # (not over 200 inches)
+                    v.resize_pages([0], size, rnd.choice(page_space.ANCHORS)[1])
+            elif k < 0.8:
+                m = rnd.uniform(5, 40)
+                v.crop_pages(0, pymupdf.Rect(m, m, r.width - m, r.height - m))
+            else:
+                v.remove_crop(0)
+            page = v.doc[0]
+            self.assertTrue((page_space.media_as_crop(page) + (-0.01, -0.01, 0.01, 0.01))
+                            .contains(page.cropbox))
+
 
 class OutsideIsHiddenInformation(unittest.TestCase):
     """Comments kept wholly outside the page (the working space): other PDF programs and

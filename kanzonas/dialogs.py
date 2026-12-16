@@ -1,10 +1,22 @@
 """Small reusable dialogs."""
 
 from PySide6.QtCore import Qt, QEvent
-from PySide6.QtWidgets import (QDialog, QVBoxLayout, QLabel, QPlainTextEdit,
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QLabel, QTextEdit,
                                QDialogButtonBox)
 
 from .i18n import tr
+
+
+def plain_text_box(text="", parent=None):
+    """A box to type lines of plain text in, each paragraph starting on the side its letters
+    are written from: Persian, Arabic or Hebrew from the right, English from the left (Qt's
+    QPlainTextEdit keeps every paragraph on the left: MrWorldAr, #179, 10 Dec 2026, "in rtl
+    languages we start to type from right side ... but in this boxes text starts to type form
+    left side of the box"). Pasted text comes in plain."""
+    box = QTextEdit(parent)
+    box.setAcceptRichText(False)
+    box.setPlainText(text)
+    return box
 
 
 class TextDialog(QDialog):
@@ -15,7 +27,7 @@ class TextDialog(QDialog):
         self.setWindowTitle(title)
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(label))
-        self.edit = QPlainTextEdit(text)
+        self.edit = plain_text_box(text)
         from . import spelling
         spelling.install(self.edit)
         self.edit.installEventFilter(self)
