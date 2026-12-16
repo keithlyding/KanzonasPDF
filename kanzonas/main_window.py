@@ -400,6 +400,25 @@ class _TabBar(QTabBar):
         self.setAcceptDrops(True)
         self._press = None
         self.currentChanged.connect(lambda _i: self._dim_others())
+        # every tab the same width, a long name shortened in the middle (its end, often
+        # what tells two files apart, kept); the whole name and folder on hover (MrWorldAr,
+        # #218: a long name made its tab several times wider than the others)
+        self.setElideMode(Qt.ElideMiddle)
+        self.setExpanding(False)
+
+    TAB_CHARS = 24          # a tab's width, in average characters of its font
+
+    def _tab_width(self):
+        fm = self.fontMetrics()
+        return fm.averageCharWidth() * self.TAB_CHARS + fm.height() * 2     # (+ close button)
+
+    def tabSizeHint(self, index):
+        size = super().tabSizeHint(index)
+        size.setWidth(self._tab_width())
+        return size
+
+    def minimumTabSizeHint(self, index):
+        return self.tabSizeHint(index)
 
     # ---- which document is in front (the owner, 11 Nov: hard to tell in dark mode) ------
     ACCENT_PX = 3
@@ -589,7 +608,80 @@ class _StatusBar(QStatusBar):
     """The status bar. A message too long for the room left of the page controls (often in
     Spanish) ends in "..." instead of running under them; hover over it for all of it. (Qt
     draws a message itself, from C++ as well, as with a menu command's status tip, so the
-    message is drawn here.)"""
+    message is drawn here.)
+
+    On a narrow window (snapped to half of a laptop's screen, MrWorldAr #217) the controls
+    in `squeeze` are hidden, the first first, until the others fit, and come back when there
+    is room again: the bar asks for no more width than the controls always kept on it."""
+
+    GAP = 6             # px between two controls on the bar (with their frames)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.squeeze = []           # controls hidden when the bar is too narrow, first first
+        self._squeezed = set()      # the ones hidden here (shown again when there's room)
+        self._fitting = False
+
+    def _kept(self):
+        """The controls on the bar that are never hidden for room."""
+        return [w for w in self._controls() if w not in self.squeeze]
+
+    def _grip(self):
+        g = self.findChild(QSizeGrip)
+        return g.sizeHint().width() if g is not None and g.isVisible() else 0
+
+    def minimumSizeHint(self):
+        size = super().minimumSizeHint()
+        need = sum(max(w.minimumSizeHint().width(), w.minimumWidth()) + self.GAP
+                   for w in self._kept()) + self._grip() + 12
+        size.setWidth(min(size.width(), need))
+        return size
+
+    def unsqueeze(self, w):
+        """w was shown or hidden for another reason (the ribbon layout): not the bar's to
+        show again."""
+        self._squeezed.discard(w)
+
+    def fit(self):
+        """Hide the controls in `squeeze` that don't fit, and show again the ones that do."""
+        import shiboken6
+        if self._fitting or not shiboken6.isValid(self):
+            return
+        # a closing window's controls can go before its bar (a resize on the way out)
+        self.squeeze = [w for w in self.squeeze if shiboken6.isValid(w)]
+        self._squeezed = {w for w in self._squeezed if shiboken6.isValid(w)}
+        self._fitting = True
+        try:
+            def on_bar(w):          # wanted on the bar: shown, or hidden here for room
+                return w in self._squeezed or not w.isHidden()
+
+            def room(w):            # the width it takes (a group: less what's counted apart)
+                inner = w.parentWidget() is not self
+                apart = sum(x.sizeHint().width() + 1 for x in self.squeeze
+                            if x.parentWidget() is w and not x.isHidden())
+                return w.sizeHint().width() - apart + (1 if inner else self.GAP)
+
+            wanted = [w for w in self.squeeze if on_bar(w) and
+                      (w.parentWidget() is self or
+                       (w.parentWidget() is not None and on_bar(w.parentWidget())))]
+            need = sum(w.sizeHint().width() + self.GAP for w in self._kept()) + \
+                self._grip() + 12
+            shown = list(wanted)
+            while shown and need + sum(room(w) for w in shown) > self.width():
+                shown.pop(0)
+            for w in wanted:
+                if w in shown and w.isHidden():
+                    self._squeezed.discard(w)
+                    w.show()
+                elif w not in shown and not w.isHidden():
+                    self._squeezed.add(w)
+                    w.hide()
+        finally:
+            self._fitting = False
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self.fit()
 
     def _controls(self):
         """The widgets shown on the bar (beside a message: only the ones kept on it), not
@@ -718,6 +810,9 @@ class MainWindow(QMainWindow):
         DocumentView.reuse_tools = self.reuse_btn.isChecked()
         self.statusBar().addPermanentWidget(self.reuse_btn)
         self.statusBar().addPermanentWidget(self.scale_label)
+        # hidden first when the window is narrow (the fit buttons are in the zoom box's list too)
+        self.statusBar().squeeze = [self.pointer_label, self.zoom_slider, self.view_group,
+                                    self.reuse_btn, self.scale_label]
         self._thumb_queue = []
         self._thumb_timer = QTimer(self, interval=0)
         self._thumb_timer.timeout.connect(self._thumb_step)
@@ -980,11 +1075,24 @@ class MainWindow(QMainWindow):
                                       tip=tr("List what keeps this document from being PDF/A, "
                                              "page by page, and what Save as PDF/A fixes"))
         self.a_print = self._act(tr("&Print..."), self.print_doc, QKeySequence.Print)
+        self.a_doc_props = self._act(tr("Doc&ument properties..."), self.document_properties,
+                                     tip=tr("The document's title, author, subject and keywords, "
+                                            "and what the file is"))
         self.a_close = self._act(tr("&Close tab"), lambda: self.close_tab(self.tabs.currentIndex()),
                                  "Ctrl+W")
         # (Ctrl+F4 too, Windows' own key for closing a document; Keyboard shortcuts changes
         # the first, Ctrl+W, and a key given there replaces both)
         self.a_close.setShortcuts([QKeySequence("Ctrl+W"), QKeySequence("Ctrl+F4")])
+        # the next or previous document's tab, round from the last to the first, as in web
+        # browsers and Acrobat (MrWorldAr, #217); in no menu: the palette and Keyboard
+        # shortcuts have them
+        self.a_next_tab = self._act(tr("Next tab"), lambda: self._step_tab(1), "Ctrl+Tab",
+                                    tr("Show the next document's tab (after the last, the first)"))
+        self.a_prev_tab = self._act(tr("Previous tab"), lambda: self._step_tab(-1),
+                                    "Ctrl+Shift+Tab",
+                                    tr("Show the previous document's tab (before the first, "
+                                       "the last)"))
+        self.addActions([self.a_next_tab, self.a_prev_tab])     # (keys from anywhere in it)
         if sys.platform == "darwin":
             # macOS: Quit (Command-Q, in the application menu) ends the whole program, from
             # any window, as Mac programs do
@@ -1031,9 +1139,14 @@ class MainWindow(QMainWindow):
         self.a_zoom_in = self._act(tr("Zoom &in"), lambda: v() and v().zoom_in(), QKeySequence.ZoomIn)
         self.a_zoom_out = self._act(tr("Zoom &out"), lambda: v() and v().zoom_out(),
                                     QKeySequence.ZoomOut)
-        self.a_fit_width = self._act(tr("Fit &width"), lambda: v() and v().fit_width(), "Ctrl+2")
-        self.a_fit_page = self._act(tr("Fit &page"), lambda: v() and v().fit_page(), "Ctrl+0")
+        self.a_fit_width = self._act(tr("Fit to &width"), lambda: v() and v().fit_width(), "Ctrl+2")
+        self.a_fit_page = self._act(tr("Fit to &page"), lambda: v() and v().fit_page(), "Ctrl+0")
         self.a_actual = self._act(tr("&Actual size"), lambda: v() and v().set_zoom(1.0), "Ctrl+1")
+        self.a_fit_content = self._act(tr("Fit to content"), lambda: v() and v().fit_content(),
+                                       "Ctrl+3",
+                                       tip=tr("Zoom so what is drawn on the page fills the "
+                                              "window's width, leaving out its empty side "
+                                              "margins"))
         # going to pages: the keys (Right, Left, Home, End) are the document's own, so these
         # carry no shortcut that would take arrows from a selection or Home / End from a box
         # being typed in; as commands they're in the palette and on the CAD command line
@@ -1143,7 +1256,7 @@ class MainWindow(QMainWindow):
                    "printed); hidden, the room around the pages closes up"))
         self.a_show_outside.setCheckable(True)
         self.a_show_outside.setChecked(True)
-        self.a_fit_markups = self._act(tr("Fit page and &markups"), lambda: v() and v().fit_markups(),
+        self.a_fit_markups = self._act(tr("Fit to page and &markups"), lambda: v() and v().fit_markups(),
                                        tip=tr("Zoom so the page and the markups kept beside it "
                                               "fit in the window"))
         self.a_ocr = self._act(tr("Recognize text (&OCR)..."), self.ocr,
@@ -1368,13 +1481,13 @@ class MainWindow(QMainWindow):
                                       tip=tr("Drag to move the page; click a markup to select "
                                              "it; the wheel scrolls"))
         self.a_cad_mouse = self._act(tr("Mouse: CAD (wheel zooms, hold wheel to pan)"),
-                                     lambda: self.set_mouse_mode("cad", toggle=True), "F11",
+                                     lambda: self.set_mouse_mode("cad", toggle=True), "F2",
                                      tip=tr("Like AutoCAD: the scroll wheel zooms at the cursor; "
                                             "hold the wheel down and drag to move the sheet; a "
                                             "plus cursor; click, move, click for a box (left to "
                                             "right selects what's inside, right to left what it "
                                             "touches) or hold the button for a lasso; the CAD "
-                                            "tab's commands (F11 switches CAD on and off)"))
+                                            "tab's commands (F2 switches CAD on and off)"))
         for a in (self.a_mouse_standard, self.a_mouse_hand, self.a_cad_mouse):
             a.setCheckable(True)
             self.mouse_group.addAction(a)
@@ -1577,7 +1690,7 @@ class MainWindow(QMainWindow):
         self.a_check_updates = self._act(tr("&Check for updates..."), self.check_updates,
                                          tip=tr("Ask GitHub whether a newer KanzonasPDF is out"))
         self.a_auto_updates = QAction(tr("Check for updates &automatically"), self, checkable=True)
-        self.a_auto_updates.setToolTip(tr("Once a day at start-up; only tells you, never installs"))
+        self.a_auto_updates.setToolTip(tr("At the first start of the day and at 8 AM; only tells you, never installs"))
         from .updates import UpdateChecker
         self.a_auto_updates.setChecked(UpdateChecker(self.settings).enabled())
         self.a_auto_updates.toggled.connect(self._toggle_auto_updates)
@@ -1647,7 +1760,7 @@ class MainWindow(QMainWindow):
         em.addActions(self.export_actions)
         m.addAction(self.a_compare)
         m.addSeparator()
-        m.addAction(self.a_print)
+        m.addActions([self.a_doc_props, self.a_print])
         m.addSeparator()
         m.addAction(self.a_prefs)
         m.addSeparator()
@@ -1664,7 +1777,7 @@ class MainWindow(QMainWindow):
         m.addActions([self.a_find, self.a_find_next, self.a_find_prev, self.a_replace])
         m = self.view_menu = mb.addMenu(tr("&View"))
         m.addActions([self.a_zoom_in, self.a_zoom_out, self.a_actual, self.a_fit_width,
-                      self.a_fit_page, self.a_fit_markups])
+                      self.a_fit_page, self.a_fit_content, self.a_fit_markups])
         gm = m.addMenu(tr("Go to"))         # (every free letter is taken in this menu)
         gm.addActions([self.a_next_page, self.a_prev_page, self.a_first_page, self.a_last_page])
         gm.addSeparator()
@@ -1872,7 +1985,9 @@ class MainWindow(QMainWindow):
         self.zoom_box = QComboBox()
         self.zoom_box.setEditable(True)
         self.zoom_box.addItems(ZOOM_PRESETS)
-        self.zoom_box.addItem(tr("Fit page and markups"))
+        # the fit commands at the end of the list (the owner, 15 Dec 2026: not more buttons)
+        for a in self._zoom_box_fits():
+            self.zoom_box.addItem(a.text().replace("&", ""))
         self.zoom_box.setMinimumWidth(80)
         self.zoom_box.lineEdit().returnPressed.connect(self._zoom_from_box)
         self.zoom_box.activated.connect(lambda _: self._zoom_from_box())
@@ -2176,7 +2291,7 @@ class MainWindow(QMainWindow):
         v = self.view()
         has = v is not None
         for a in (self.a_save, self.a_save_as, self.a_save_pdfa, self.a_check_pdfa,
-                  self.a_print, self.a_close, self.a_detach,
+                  self.a_print, self.a_doc_props, self.a_close, self.a_detach,
                   self.a_find,
                   self.a_find_next, self.a_find_prev, self.a_zoom_in, self.a_zoom_out,
                   self.a_fit_width, self.a_fit_page, self.a_actual, self.a_rot_l, self.a_rot_r,
@@ -3416,14 +3531,20 @@ class MainWindow(QMainWindow):
         for b in (self.find_prev_btn, self.find_next_btn):
             b.setEnabled(total > 0)
 
+    def _zoom_box_fits(self):
+        """The fit commands the zoom box lists after its percentages (Fit to page and markups:
+        issue #82, the page with what's beside it)."""
+        return (self.a_fit_width, self.a_fit_content, self.a_fit_page, self.a_fit_markups)
+
     def _zoom_from_box(self):
         v = self.view()
         if not v:
             return
-        if self.zoom_box.currentText() == tr("Fit page and markups"):
-            v.fit_markups()                 # (issue #82: the page with what's beside it)
-            self._update_ui()
-            return
+        for a in self._zoom_box_fits():
+            if self.zoom_box.currentText() == a.text().replace("&", ""):
+                a.trigger()
+                self._update_ui()
+                return
         z = parse_zoom(self.zoom_box.currentText())
         if z is not None:
             v.set_zoom(z / 100)
@@ -3969,6 +4090,16 @@ class MainWindow(QMainWindow):
         (pymupdf.PDF_PERM_MODIFY, tr("Changing the document (text, pages, content)"), False),
         (pymupdf.PDF_PERM_ASSEMBLE, tr("Inserting, deleting and rotating pages"), False),
     ]
+
+    def document_properties(self):
+        """File > Document properties...: see and change the title, author, subject and
+        keywords (doc_properties)."""
+        v = self.view()
+        if v is None:
+            return
+        from . import doc_properties
+        if doc_properties.show(self, v):
+            self._update_ui()
 
     def security_properties(self, preset_restrict=False):
         import json
@@ -4522,6 +4653,11 @@ class MainWindow(QMainWindow):
         else:
             fn = {"word": export.to_word, "excel": export.to_excel,
                   "ppt": export.to_powerpoint, "txt": export.to_text}[eid]
+            if eid in ("word", "ppt"):
+                # scanned pages are matched to the installed fonts: the list is made here, on
+                # this thread (a scan of it under way is advanced by a timer on this thread)
+                from . import text_edit
+                text_edit._system_fonts()
             job = lambda: fn(data, path, pages)
         dlg = QProgressDialog(tr("Exporting to {format}...").format(
             format=label.replace('&', '').rstrip('.')), None, 0, 0, self)
@@ -4551,8 +4687,23 @@ class MainWindow(QMainWindow):
                                "the PDF aren't included.").format(
                 lines=result['lines'], curves=result['curves'], text=result['text'])
         elif eid == "ppt":
-            msg += "\n\n" + tr("Each page is a picture on its slide; its text is in the speaker "
-                               "notes.")
+            msg += "\n\n" + tr("Each page is a slide: its text in text boxes you can edit, "
+                               "over a picture of the rest of the page. Its text is also in the "
+                               "speaker notes.")
+        if eid in ("word", "ppt") and isinstance(result, dict):
+            def _page_list(numbers, most=12):
+                return ", ".join(map(str, numbers[:most])) + (", ..." if len(numbers) > most
+                                                              else "")
+            if result.get("rebuilt"):
+                msg += "\n\n" + tr("Scanned pages ({pages}) were written from their recognized "
+                                   "text, in the fonts matched to the scan. Check the text "
+                                   "against the scan: recognition can misread letters.").format(
+                    pages=_page_list(result["rebuilt"]))
+            if result.get("unread"):
+                msg += "\n\n" + tr("Scanned pages without recognized text ({pages}) are "
+                                   "pictures in the document. Run Tools > Recognize text (OCR)... "
+                                   "on them first to get their text.").format(
+                    pages=_page_list(result["unread"]))
         QMessageBox.information(self, tr("Export"), msg)
 
     # ---- measurement ---------------------------------------------------------------
@@ -5751,7 +5902,10 @@ class MainWindow(QMainWindow):
             self._default_shortcuts = {n: a.shortcut().toString() for n, a in acts.items()}
         renamed = {"CAD-style mouse (wheel zooms, hold wheel to pan)":     # before 1.5
                    "Mouse: CAD (wheel zooms, hold wheel to pan)",
-                   "Dot": "Numbered dot"}                                # before 1.15.15
+                   "Dot": "Numbered dot",                                # before 1.15.15
+                   "Fit width": "Fit to width", "Fit page": "Fit to page",  # before 1.20.13
+                   "Fit content": "Fit to content",
+                   "Fit page and markups": "Fit to page and markups"}
         saved = {renamed.get(n, n): seq for n, seq in saved.items() if isinstance(seq, str)}
         # a key the user put on a command stays theirs: a later release's new default for
         # another command (O for Circle in 1.6.3) would put it on two, and run neither
@@ -5762,25 +5916,29 @@ class MainWindow(QMainWindow):
                 seq = ""
             if seq != a.shortcut().toString():
                 a.setShortcut(QKeySequence(seq))
-        self._redo_second_key(acts)
+        self._second_keys(acts)
         self._refresh_tips()
 
-    def _redo_second_key(self, acts):
-        """Redo answers Ctrl+Shift+Z too, as in most programs, besides Ctrl+Y (the owner, 8 Dec
-        2026; Qt's standard Redo keys have both, but an action set with one QKeySequence gets
-        only the first). Not when Redo was given another key in Keyboard shortcuts, nor when
-        another command has Ctrl+Shift+Z (then neither would run). On macOS, Cmd+Shift+Z is
-        already its key."""
-        redo = self.a_redo
-        first = redo.shortcut()
-        alt = QKeySequence("Ctrl+Shift+Z")
-        default = QKeySequence(QKeySequence.Redo)
-        used = any(a is not redo and alt in a.shortcuts() for a in acts.values())
-        if first == default and first != alt and not used:
-            if redo.shortcuts() != [first, alt]:
-                redo.setShortcuts([first, alt])
-        elif len(redo.shortcuts()) > 1:
-            redo.setShortcut(first)
+    def _second_keys(self, acts):
+        """Commands that answer a second key, as in most programs: Redo Ctrl+Shift+Z besides
+        Ctrl+Y (the owner, 8 Dec 2026), Zoom in Ctrl+= besides Ctrl+Plus (no Shift needed on
+        most keyboards), Full screen Ctrl+Shift+L besides F11 (its key before 1.20.13). Qt's
+        standard keys can list both, but an action set with one QKeySequence gets only the
+        first. Not when the command was given another key in Keyboard shortcuts, nor when
+        another command has the second key (then neither would run)."""
+        for a, default, alt in ((self.a_redo, QKeySequence(QKeySequence.Redo),
+                                 QKeySequence("Ctrl+Shift+Z")),
+                                (self.a_zoom_in, QKeySequence(QKeySequence.ZoomIn),
+                                 QKeySequence("Ctrl+=")),
+                                (self.a_full_screen, QKeySequence("F11"),
+                                 QKeySequence("Ctrl+Shift+L"))):
+            first = a.shortcut()
+            used = any(b is not a and alt in b.shortcuts() for b in acts.values())
+            if first == default and first != alt and not used:
+                if a.shortcuts() != [first, alt]:
+                    a.setShortcuts([first, alt])
+            elif len(a.shortcuts()) > 1:
+                a.setShortcut(first)
 
     def edit_shortcuts(self):
         import json
@@ -6200,7 +6358,7 @@ class MainWindow(QMainWindow):
             v.goto_page(v.page_after(v.current_page(), delta), remember=abs(delta) > 1)
 
     def set_mouse_mode(self, m, toggle=False):
-        """Standard, Hand or CAD. toggle (F11, the CAD button): CAD again goes back to the
+        """Standard, Hand or CAD. toggle (F2, the CAD button): CAD again goes back to the
         mode used before it."""
         from . import mouse_modes
         old = mouse_modes.mode(self.settings)
@@ -6359,7 +6517,7 @@ class MainWindow(QMainWindow):
         self.apply_mouse_mode()
         if key == "page_wheel":
             self.statusBar().showMessage(
-                tr("Scroll wheel: one page per step when the whole page fits (zoom with Fit page)")
+                tr("Scroll wheel: one page per step when the whole page fits (zoom with Fit to page)")
                 if action.isChecked() else tr("Scroll wheel: smooth scrolling"), 4000)
 
     def preferences(self, section=None):
@@ -6420,7 +6578,7 @@ class MainWindow(QMainWindow):
     # ---- ribbon --------------------------------------------------------------------------
     # short labels for ribbon buttons (the menus keep the full names)
     RIBBON_LABELS = {
-        "a_fit_width": tr("Fit width"), "a_fit_page": tr("Fit page"), "a_actual": tr("Actual size"),
+        "a_fit_width": tr("Fit to width"), "a_fit_page": tr("Fit to page"), "a_actual": tr("Actual size"),
         "a_cad_mouse": tr("CAD"), "a_mouse_standard": tr("Select"), "a_mouse_hand": tr("Hand"),
         "a_free_pan": tr("Free movement"), "a_grid": tr("Grid"),
         "a_snap_grid": tr("Snap to grid", ctx="ribbon"),
@@ -6779,6 +6937,11 @@ class MainWindow(QMainWindow):
         self._apply_ui_mode()
         self._apply_icons()
 
+    def _step_tab(self, step):
+        n = self.tabs.count()
+        if n > 1:
+            self.tabs.setCurrentIndex((self.tabs.currentIndex() + step) % n)
+
     def _fill_tab_list(self, menu):
         """The tab list's menu: every open document, the one shown checked."""
         menu.clear()
@@ -6832,7 +6995,9 @@ class MainWindow(QMainWindow):
             self._search_act = tb.addWidget(self.find_group)
         for w in (self.zoom_group, self.nav_group, self.find_group):
             w.show()
+        sb.unsqueeze(self.view_group)
         self.view_group.setVisible(ribbon)
+        QTimer.singleShot(0, sb, sb.fit)       # (dropped if the bar is gone by then)
         tb.setVisible(not ribbon)
         self.menuBar().setVisible(not ribbon or self.a_menu_bar.isChecked())
         self.menu_btn.setVisible(ribbon and not self.a_menu_bar.isChecked()
@@ -7018,22 +7183,80 @@ class MainWindow(QMainWindow):
             self._upd.found.connect(self._update_found)
             self._upd.result.connect(
                 lambda t: QMessageBox.information(self, tr("Check for updates"), t))
-            self._upd.checked.connect(lambda t: self.statusBar().showMessage(
-                tr("Checked for updates: {result}").format(result=t), 8000))
+            self._upd.checked.connect(self._update_checked)
+            self._upd.failed.connect(self._update_failed)
+            self._upd.found.connect(lambda *_a: self._update_failed(None))
         return self._upd
 
     def start_update_check(self):
-        """Called a few seconds after start-up: checks at most once a day, if enabled. While
-        KanzonasPDF stays open, it looks again every hour whether a day has passed. First, after
-        Update now ran a setup, says if the update didn't take."""
+        """Called a few seconds after start-up. The automatic check follows the Kanzonas apps'
+        shared rule (update_schedule): the first start of the day checks, and while KanzonasPDF
+        is open it checks at 8 AM; never at another time, and never again by itself after a
+        check that failed (the notice's Try again does). First, after Update now ran a setup,
+        says if the update didn't take."""
         self._update_outcome()
-        self._updater().check_if_due()
+        if self._updater().start_check_due():
+            self._upd.check(manual=False)
         if getattr(self, "_update_timer", None) is None:
             self._update_timer = QTimer(self)
-            self._update_timer.timeout.connect(lambda: self._updater().check_if_due())
-            self._update_timer.start(3600 * 1000)
+            self._update_timer.setSingleShot(True)
+            self._update_timer.timeout.connect(self._update_timer_fired)
+        self._aim_update_timer()
+
+    def _aim_update_timer(self, now=None):
+        """The timer aimed at the next 8 AM, but looking at the clock at least once an hour (a
+        timer may not count time asleep; a time zone or daylight saving change moves 8 AM)."""
+        from . import update_schedule
+        now = time.time() if now is None else now
+        self._update_target = update_schedule.next_eight(now)
+        self._update_timer.start(update_schedule.wait_ms(now, self._update_target))
+
+    def _update_timer_fired(self):
+        from . import update_schedule
+        now = time.time()
+        if update_schedule.eight_due(now, getattr(self, "_update_target", None)) and \
+                self._updater().enabled():
+            self._upd.check(manual=False)
+        self._aim_update_timer(now)
+
+    def _update_checked(self, text):
+        """An automatic check found nothing newer: said in the status bar for a few seconds."""
+        self._update_failed(None)
+        self.statusBar().showMessage(tr("Checked for updates: {result}").format(result=text),
+                                     8000)
+
+    def _update_failed(self, text):
+        """An automatic check couldn't reach GitHub: a notice at the bottom of the window that
+        stays (nothing to close before going on) until it's closed or a check succeeds, with
+        Try again. text None takes it away."""
+        old = getattr(self, "_update_problem", None)
+        if old is not None:
+            self.statusBar().removeWidget(old)
+            old.deleteLater()
+            self._update_problem = None
+        if text is None:
+            return
+        bar = QWidget()
+        h = QHBoxLayout(bar)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.addWidget(QLabel(text))
+        again = QPushButton(tr("Try again"))
+        again.setToolTip(tr("Ask GitHub again now"))
+        close = QPushButton(tr("Close"))
+        again.clicked.connect(lambda: (self._update_failed(None),
+                                       self.statusBar().showMessage(
+                                           tr("Checking for updates..."), 4000),
+                                       self._updater().check(manual=False)))
+        close.clicked.connect(lambda: self._update_failed(None))
+        h.addWidget(again)
+        h.addWidget(close)
+        self._update_problem = bar
+        self.statusBar().clearMessage()      # a status message would keep the notice hidden
+        self.statusBar().addWidget(bar)
+        bar.show()
 
     def check_updates(self):
+        self._update_failed(None)
         self.statusBar().showMessage(tr("Checking for updates..."), 4000)
         self._updater().check(manual=True)
 

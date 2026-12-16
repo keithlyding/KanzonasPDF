@@ -332,7 +332,9 @@ Applications to the Trash (and delete those two to remove your settings and file
   identity as verified only if they trust your certificate (or you use one from a certificate
   authority). Windows Personal-store signing supports RSA/ECDSA keys; smart-card/token availability depends on the installed Windows key provider and hardware.
 - Export: Word works best for ordinary text documents; Excel needs real (not scanned) tables;
-  PowerPoint slides are page pictures; AutoCAD export is DXF (not DWG) and leaves out images.
+  PowerPoint gives editable text boxes, one per line, over a picture of the rest of the page
+  (drawings and shapes aren't editable, nor is text that isn't level); AutoCAD export is DXF
+  (not DWG) and leaves out images.
 - OCR uses overlapping tiles and caps large sheets at 13000 px on the long side, so very small text on big drawings may be
   missed.
 

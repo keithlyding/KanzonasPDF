@@ -1,5 +1,5 @@
 """Mouse mode: Standard, Hand or CAD (File > Preferences > Mouse, the View menu, the ribbon's
-Home tab; F11 switches CAD on and off). The mode sets the default tool (the one at start-up
+Home tab; F2 switches CAD on and off). The mode sets the default tool (the one at start-up
 and the one Escape goes back to) and how the wheel, the pointer and selecting behave. Each
 mode has its own options, switched on and off in Preferences.
 

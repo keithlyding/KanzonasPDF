@@ -24,7 +24,7 @@ LAYOUT_KEYS = (("single", "Ctrl+5"), ("continuous", "Ctrl+6"), ("two", "Ctrl+7")
 def build_actions(win):
     """The View menu's reading commands (QActions on the window, as a_full_screen etc.)."""
     act = win._act
-    win.a_full_screen = act(tr("Full screen"), lambda: toggle_full_screen(win), "Ctrl+Shift+L",
+    win.a_full_screen = act(tr("Full screen"), lambda: toggle_full_screen(win), "F11",
                             tip=tr("Only the pages, on the whole screen: no toolbars, panels "
                                    "or menus. Move the pointer to the top edge for a slim bar; "
                                    "Escape leaves full screen"))

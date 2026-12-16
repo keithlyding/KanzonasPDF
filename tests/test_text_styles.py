@@ -618,6 +618,32 @@ class Underlines(Fixture):
         st = text_styles.read_line(p, ln)
         self.assertFalse(any(k.underline for k in st.keys), st.text)
 
+    def test_a_copy_in_another_font_lying_on_a_line_doesnt_take_its_underline(self):
+        # (a copy of a line made bold or italic lying on the line it was copied from: their
+        # letters were read as one row, the bold one's after its first letter weren't found,
+        # and its underline read back on that letter only. Nightly battery, issue #213, seed
+        # 2026121301)
+        for rotate in (0, 90):
+            d = pymupdf.open()
+            p = d.new_page()
+            at = pymupdf.Point(200, 300)
+            p.insert_text(at, "bravo", fontsize=9, fontname="helv", rotate=rotate)
+            p.insert_text(at, "bravo", fontsize=9, fontname="hebo", rotate=rotate)
+            n = pymupdf.get_text_length("bravo", fontname="hebo", fontsize=9)
+            if rotate:
+                bar = pymupdf.Rect(at.x + 0.7, at.y - n, at.x + 1.2, at.y)
+            else:
+                bar = pymupdf.Rect(at.x, at.y + 0.7, at.x + n, at.y + 1.2)
+            p.draw_rect(bar, color=None, fill=(0, 0, 0))
+            lines = [ln for _r, ln in text_edit.text_lines(p)]
+            self.assertEqual(sorted(text_edit.main_span(ln)["font"] for ln in lines),
+                             ["Helvetica", "Helvetica-Bold"], rotate)
+            for order in (lines, lines[::-1]):
+                for ln, st in zip(order, text_styles.read_lines(p, order)):
+                    bold = text_edit.main_span(ln)["font"] == "Helvetica-Bold"
+                    self.assertEqual([k.underline for k in st.keys], [bold] * 5,
+                                     (rotate, text_edit.main_span(ln)["font"]))
+
     def test_table_border_and_long_rule_are_not_underlines(self):
         def border(p):
             # a table cell around the paragraph: its bottom border just under the last line

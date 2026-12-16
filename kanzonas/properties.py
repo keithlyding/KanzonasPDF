@@ -150,6 +150,14 @@ class PropertiesPanel(QWidget):
         self.fontsize.setRange(4, 144)
         self.fontsize.setSuffix(" pt")
         self.fontsize.setKeyboardTracking(False)    # (a size typed applies on Enter, once)
+        # a text box's or callout's line spacing: 1 single, 1.5, 2 double (MrWorldAr, #179)
+        self.line_height = QDoubleSpinBox()
+        self.line_height.setRange(0.5, 5.0)
+        self.line_height.setSingleStep(0.25)
+        self.line_height.setDecimals(2)
+        self.line_height.setKeyboardTracking(False)
+        self.line_height.setToolTip(tr("The space from one line to the next: 1 is single, "
+                                       "1.5 one and a half, 2 double"))
         self.depth = QDoubleSpinBox()
         self.depth.setRange(0, 1_000_000)
         self.depth.setDecimals(3)
@@ -402,6 +410,7 @@ class PropertiesPanel(QWidget):
                               ("fill_opacity", tr("Fill opacity"), self.fill_opacity),
                               ("width", tr("Line width"), self.width),
                               ("fontsize", tr("Font size"), self.fontsize),
+                              ("line_height", tr("Line spacing"), self.line_height),
                               ("head_start", tr("Start arrowhead"), self.head_start),
                               ("head", tr("Arrowhead"), self.head),
                               ("head_size", tr("Arrowhead size"), self.head_size),
@@ -428,6 +437,7 @@ class PropertiesPanel(QWidget):
         self.no_stroke.toggled.connect(self._emit)
         self.width.valueChanged.connect(self._emit)
         self.fontsize.valueChanged.connect(self._emit)
+        self.line_height.valueChanged.connect(self._emit)
         self.depth.valueChanged.connect(self._emit)
         self.height.valueChanged.connect(self._emit)
         self.waste.valueChanged.connect(self._emit)
@@ -586,6 +596,8 @@ class PropertiesPanel(QWidget):
             self.fontsize.setValue(float(props["fontsize"]))
             self.rows["fontsize"][0].setText(tr("Text size") if kind == "legend"
                                              else tr("Font size"))
+        if "line_height" in props:
+            self.line_height.setValue(A.line_height(props))
         if "head" in props:
             self._fill_heads(kind)
             self.head.setCurrentIndex(max(0, self.head.findData(props["head"])))
@@ -1045,6 +1057,8 @@ class PropertiesPanel(QWidget):
             p["width"] = self.width.value()
         if "fontsize" in p:
             p["fontsize"] = self.fontsize.value()
+        if "line_height" in p:
+            p["line_height"] = round(self.line_height.value(), 2)
         if "head" in p:
             p["head"] = self.head.currentData() or self.head.currentText()
         for key, combo in (("head_start", self.head_start), ("mid", self.mid),

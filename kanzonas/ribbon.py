@@ -2,7 +2,8 @@
 
 Built from the app's existing QActions (so checked states, shortcuts, enabling and tooltips
 stay in sync with the menus). Double-click a tab (or Ctrl+F1) to collapse it to just the
-tab names; click a tab to open it again.
+tab names. Collapsed, a click on a tab opens it until a command is used, the window is clicked
+elsewhere or Escape is pressed (as Office's auto-hide); a double-click keeps it open.
 
 Compact like LibreOffice's tabbed bar: two rows of small buttons, group names optional, and a
 tab scrolls sideways (mouse wheel) when the window is too narrow for it. Every tab fits a
@@ -12,9 +13,10 @@ used less often share a button with an arrow (SplitButton) or are listed under a
 small ones (Stack) or a row of icon-only ones (Icons).
 """
 
-from PySide6.QtCore import Qt, QSize, Signal
+from PySide6.QtCore import Qt, QSize, Signal, QEvent, QTimer
 from PySide6.QtWidgets import (QTabWidget, QWidget, QHBoxLayout, QVBoxLayout, QGridLayout,
-                               QToolButton, QLabel, QFrame, QSizePolicy, QScrollArea, QMenu)
+                               QToolButton, QLabel, QFrame, QSizePolicy, QScrollArea, QMenu,
+                               QApplication)
 
 from .i18n import tr
 
@@ -193,9 +195,13 @@ class Ribbon(QTabWidget):
         self.setDocumentMode(True)
         self.setObjectName("ribbon")
         self._collapsed = False
+        self._open = False              # collapsed, but a tab is open until it's dismissed
+        self._double = False            # the press that follows a double-click is not a click
+        self._eat_release = False       # the click that closed the open tab goes no further
+        self._watched = set()           # buttons that close the open tab when used
         self._labels = []
         self._show_labels = False
-        self.tabBar().tabBarDoubleClicked.connect(lambda _i: self.set_collapsed(not self._collapsed))
+        self.tabBar().tabBarDoubleClicked.connect(self._tab_double_clicked)
         self.tabBar().tabBarClicked.connect(self._tab_clicked)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
 
@@ -285,13 +291,86 @@ class Ribbon(QTabWidget):
         return self.tabBar().sizeHint().height() + ROWS * SMALL_HEIGHT + 2 + label + 2 + 7 + 4
 
     def set_collapsed(self, on):
+        self._end_open()
         self._collapsed = bool(on)
-        if on:
+        self._fit_height()
+        self.collapsedChanged.emit(self._collapsed)
+
+    def is_open(self):
+        """Collapsed, with a tab opened by a click (closes again by itself)."""
+        return self._open
+
+    def _fit_height(self):
+        if self._collapsed and not self._open:
             self.setMaximumHeight(self.tabBar().sizeHint().height())
         else:
             self.setMaximumHeight(self.expanded_height())
-        self.collapsedChanged.emit(self._collapsed)
 
-    def _tab_clicked(self, _index):
-        if self._collapsed:
-            self.set_collapsed(False)
+    def _tab_clicked(self, index):
+        if self._double:                # Qt sends a press after every double-click
+            self._double = False
+            return
+        if not self._collapsed:
+            return
+        if self._open and index == self.currentIndex():
+            self._end_open()            # a click on the open tab closes it, as in Office
+            return
+        if not self._open:
+            self._start_open()
+
+    def _tab_double_clicked(self, _index):
+        self._double = True
+        QTimer.singleShot(0, self._clear_double)    # no press follows a right double-click
+        self.set_collapsed(not self._collapsed)
+
+    def _clear_double(self):
+        self._double = False
+
+    def _start_open(self):
+        self._open = True
+        for b in self.findChildren(QToolButton):
+            if id(b) not in self._watched and not self.tabBar().isAncestorOf(b):
+                self._watched.add(id(b))
+                b.triggered.connect(self._command_used)
+        QApplication.instance().installEventFilter(self)
+        self._fit_height()
+
+    def _end_open(self):
+        if not self._open:
+            return
+        self._open = False
+        if not self._eat_release:
+            QApplication.instance().removeEventFilter(self)
+        self._fit_height()
+
+    def _command_used(self, _action):
+        if self._open:
+            # after the command has run, so a dialog or menu it opens comes first
+            QTimer.singleShot(0, self._end_open)
+
+    def eventFilter(self, obj, e):
+        t = e.type()
+        if self._eat_release and t == QEvent.MouseButtonRelease and isinstance(obj, QWidget):
+            self._eat_release = False
+            if not self._open:
+                QApplication.instance().removeEventFilter(self)
+            return True
+        if not self._open or not isinstance(obj, QWidget):
+            return False
+        if obj.window() is not self.window():
+            return False                # a dialog or a menu: not a click on the window
+        if t == QEvent.MouseButtonPress:
+            if obj is self or self.isAncestorOf(obj):
+                return False
+            # the click only closes the tab: the page moves up as it closes, so a click
+            # passed on would land somewhere else than where it was aimed
+            self._eat_release = True
+            self._end_open()
+            return True
+        if t == QEvent.ShortcutOverride and e.key() == Qt.Key_Escape:
+            e.accept()                  # Escape closes the tab instead of reaching a shortcut
+            return True
+        if t == QEvent.KeyPress and e.key() == Qt.Key_Escape:
+            self._end_open()
+            return True
+        return False

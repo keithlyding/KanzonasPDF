@@ -1,5 +1,6 @@
 """The page's drawing scale where it can't be missed: the Measure tab's large label and the
-status bar's (red "Scale not set" without one), both opening Set scale; the notice on the
+status bar's (red "Scale not set" on the tab without one, plain gray "not set" in the status
+bar, where red read as an error), both opening Set scale; the notice on the
 first measurement of a page with no scale; and View > Show scale bar, drawn on screen only.
 
     QT_QPA_PLATFORM=offscreen python -m unittest tests.test_scale_display
@@ -137,7 +138,8 @@ class ScaleShown(unittest.TestCase):
         self.assertEqual(panel.text(), "Scale not set")
         self.assertTrue(self.red(panel.value))
         self.assertIn("not set", status.text())
-        self.assertTrue(self.red(status))
+        self.assertFalse(self.red(status))      # the bar's own gray: not an error
+        self.assertEqual(status.styleSheet(), "")
         self.assertIn("Set scale", panel.toolTip())
 
     def test_click_opens_set_scale_and_the_labels_update(self):
@@ -148,11 +150,12 @@ class ScaleShown(unittest.TestCase):
         self.assertEqual(FakeScaleDialog.opened, [1])
         self.assertTrue(M.get_scale(self.v.doc[1])[3])
         self.assertEqual(self.w.scale_panel.text(), "1:100")
-        self.assertFalse(self.red(self.w.scale_label))
-        self.v.undo()                           # back to none: red again
+        self.assertIn("font-weight: bold", self.w.scale_label.styleSheet())
+        self.v.undo()                           # back to none: red again on the tab
         settle()
         self.assertEqual(self.w.scale_panel.text(), "Scale not set")
-        self.assertTrue(self.red(self.w.scale_label))
+        self.assertTrue(self.red(self.w.scale_panel.value))
+        self.assertEqual(self.w.scale_label.styleSheet(), "")   # plain gray in the bar
         # the status bar's label opens it too
         with mock.patch("kanzonas.measure_ui.ScaleDialog", FakeScaleDialog):
             QTest.mouseClick(self.w.scale_label, Qt.LeftButton)

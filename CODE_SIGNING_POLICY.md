@@ -38,7 +38,8 @@ requested by the user or the person installing or operating it, with these excep
 the user controls:
 
 - **Update check:** with Help > *Check for updates automatically* ticked (the default), the
-  program asks GitHub (api.github.com) for the list of KanzonasPDF releases at most once a day.
+  program asks GitHub (api.github.com) for the list of KanzonasPDF releases the first time it is
+  opened each day, and at 8 AM if it is open then.
   No document or personal information is sent. Untick it to turn the check off; Help > *Check
   for updates* then asks only when you choose it.
 - **Updates:** a new version is downloaded from GitHub only when you choose *Update now*.

@@ -1,5 +1,6 @@
 """The page's drawing scale where it can't be missed: a large label on the Measure tab and a
-bold one in the status bar (red "Scale not set" when the page has none), both opening Set
+bold one in the status bar (red "Scale not set" on the Measure tab when the page has none,
+plain gray "not set" in the status bar, so it doesn't look like an error), both opening Set
 scale when clicked; and the graphic scale bar drawn on scaled pages (View > Show scale bar),
 on screen only: it is never printed, exported or saved.
 
@@ -36,7 +37,8 @@ def short_text(scale):
 
 
 class ScaleStatusLabel(QLabel):
-    """The status bar's scale: bold, red while the page has none; a click opens Set scale."""
+    """The status bar's scale: bold, and in the bar's own plain gray while the page has none
+    (red there read as an error); a click opens Set scale."""
     clicked = Signal()
 
     def __init__(self, parent=None):
@@ -45,14 +47,13 @@ class ScaleStatusLabel(QLabel):
         self._state = None
 
     def show_scale(self, text, ok, tip):
-        state = (text, ok, tip, not_set_color())
+        state = (text, ok, tip)
         if state == self._state:
             return                      # (a style sheet set again restyles the status bar)
         self._state = state
         self.setText(text)
         self.setToolTip(tip)
-        self.setStyleSheet("QLabel { font-weight: bold; }" if ok or not text else
-                           "QLabel { font-weight: bold; color: %s; }" % not_set_color())
+        self.setStyleSheet("QLabel { font-weight: bold; }" if ok and text else "")
 
     def mouseReleaseEvent(self, e):
         if e.button() == Qt.LeftButton and self.rect().contains(e.position().toPoint()):

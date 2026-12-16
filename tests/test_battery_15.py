@@ -205,8 +205,8 @@ class Modes(Window):
         self.open()
         line = self.w.cad_command_line()
         from kanzonas.palette import Finder
-        Finder(self.w).remember("Fit page")
-        self.assertEqual(line.last, ("action", "Fit page"))
+        Finder(self.w).remember("Fit to page")
+        self.assertEqual(line.last, ("action", "Fit to page"))
 
     def test_the_list_goes_with_the_bar_and_the_focus(self):
         self.open()
@@ -293,9 +293,11 @@ class Updates(unittest.TestCase):
         reply = mock.Mock()
         reply.error.return_value = QNetworkReply.HostNotFoundError
         reply.errorString.return_value = "offline"
+        reply.attribute.return_value = None                     # (no answer: no HTTP status)
         c.manual = False                                        # (another check meanwhile)
         c._done(reply, manual=True)
-        self.assertTrue(said and "offline" in said[0])
+        # (said in plain words, not the network's own: the Kanzonas apps' updates standard 2.0)
+        self.assertTrue(said and "no connection to GitHub" in said[0], said)
 
     def test_unique_output_delimiter(self):
         from tools import release_notes

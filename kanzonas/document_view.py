@@ -18,7 +18,7 @@ from PySide6.QtGui import (QColor, QGuiApplication, QPixmap, QPainter, QPen, QCu
                            QMouseEvent, QRegion)
 from PySide6.QtWidgets import (QScrollArea, QWidget, QVBoxLayout, QGridLayout, QInputDialog,
                                QMessageBox, QLineEdit, QProgressDialog, QApplication,
-                               QMenu, QPlainTextEdit, QHBoxLayout, QLabel, QPushButton)
+                               QMenu, QHBoxLayout, QLabel, QPushButton)
 
 from . import annotations, dialogs, hit_index, review, signatures, smart_forms, text_edit, \
     undo_journal
@@ -26,10 +26,11 @@ from .i18n import tr
 from .inline_editor import InlineEditor
 from .outside import page_outside_margins
 from . import markup_layers, render_layers
-from . import spaces
+from . import find_text, spaces
 from .page_widget import PageWidget
 
 PAGE_GAP = 12
+CONTENT_BOX_PIXELS = 1600   # Fit to content measures the page in a render this long at most
 # tools whose selection is the page's own content (Edit objects; Edit text, the text it
 # selects with a click): Copy, Cut, Paste and Duplicate work on it as page content
 OBJECT_TOOLS = ("editobjects", "edittext")
@@ -92,6 +93,13 @@ def _page_held(doc):
 
 atexit.register(gc.unfreeze)    # (Python's last collection skips what's set aside)
 
+
+# Where the document was when last saved (or opened), in the undo and redo lists: the step
+# on top of the undo list (_BOTTOM: none) and the one on top of the redo list (None: none).
+# Undo or redo back there clears the unsaved-changes mark (the * on the tab; MrWorldAr,
+# #217). Steps are told apart by identity; a step that comes back as a new object (a copy of
+# the whole document) leaves the mark on, as does any change made outside modify.
+_BOTTOM = object()
 
 # The undo and redo lists hold three kinds of step: bytes (the whole document saved before
 # the edit, as up to 1.6, where the journal can't serve), _JStep (entries in MuPDF's journal)
@@ -1059,6 +1067,7 @@ class DocumentView(QScrollArea):
         self._search_gen = 0            # bumped to stop a running search
         self._undo = []
         self._redo = []
+        self._clean_mark = (_BOTTOM, None)  # as opened: nothing to undo or redo
         self._pan_origin = None
         self._clear_caches()
         self._fonts_added = False
@@ -1288,7 +1297,7 @@ class DocumentView(QScrollArea):
             self._show_spread(before)
 
     def set_page_layout(self, layout, cover=None):
-        """View > Page layout. The page in view stays in view; Fit width / Fit page fit
+        """View > Page layout. The page in view stays in view; Fit to width / Fit to page fit
         the new layout."""
         if layout not in PAGE_LAYOUTS:
             layout = "continuous"
@@ -1312,6 +1321,8 @@ class DocumentView(QScrollArea):
             self.fit_page()
         elif self.fit_mode == "markups":
             self.fit_markups()
+        elif self.fit_mode == "content":
+            self.fit_content()
         self.goto_page(page)
         if not self.fit_mode == "page":
             self.center_horizontally(page)
@@ -1683,7 +1694,8 @@ class DocumentView(QScrollArea):
         self.goto_page(min(page, self.doc.page_count - 1))
 
     # ---- zoom -------------------------------------------------------------
-    fit_mode = None     # "width" / "page" while the zoom follows the window size
+    fit_mode = None     # "width" / "page" / "markups" / "content" while the zoom follows the
+    #                     window size
 
     def _zoom_cap(self):
         """Highest zoom for this file: 6400%, or less when a page, or all the pages stacked
@@ -1751,7 +1763,7 @@ class DocumentView(QScrollArea):
         self.show_whole_page(page)
 
     def fit_markups(self):
-        """Zoom > Fit page and markups: the page in view with the markups kept beside it (its
+        """Zoom > Fit to page and markups: the page in view with the markups kept beside it (its
         room around it) in the window, centered."""
         page = self.current_page()
         r = self.page_rects[page]
@@ -1773,6 +1785,79 @@ class DocumentView(QScrollArea):
         w = self.pages[page]
         self.verticalScrollBar().setValue(int(w.y() - (self.viewport().height() - w.height()) / 2))
         self.center_horizontally(page)
+        self._on_scroll()
+
+    def content_box(self, index):
+        """What is drawn on page `index` (its content and, when shown, its markups), in page
+        coordinates as shown, found in a small render of it: blank paper, a white background
+        and empty margins are left out. None: nothing drawn. Kept until the page changes."""
+        import numpy as np
+        cache = self.__dict__.setdefault("_content_boxes", {})
+        key = (self._gen, self.show_markups)
+        hit = cache.get(index)
+        if hit is not None and hit[0] == key:
+            return hit[1]
+        from .page_widget import check_content
+        r = self.page_rects[index]
+        s = min(2.0, CONTENT_BOX_PIXELS / max(r.width, r.height, 1))
+        pw = self.pages[index]
+        check_content(self, index)
+        # the content as the page shows it, whole, when it has been drawn big enough (a sheet
+        # of 60,000 lines: 1 s to render again)
+        shown = [(k[1], pm) for k, pm in self._rc.renders.items()
+                 if k[0] == index and k[2] is None and
+                 max(pm.width, pm.height) >= CONTENT_BOX_PIXELS / 4]
+        renders = [max(shown, key=lambda x: x[0])] if shown else \
+            [(s, pw._display_list())]
+        annots = pw._annots()
+        if annots is not None:
+            renders.append((s, annots))
+        box = None
+        for s, src in renders:
+            pix = src if isinstance(src, pymupdf.Pixmap) else \
+                src.get_pixmap(matrix=pymupdf.Matrix(s, s), alpha=False)
+            a = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, pix.n)
+            ink = (a < 240).any(axis=2)         # (anti-aliased paper edges stay out)
+            rows = np.flatnonzero(ink.any(axis=1))
+            if not len(rows):
+                continue
+            cols = np.flatnonzero(ink.any(axis=0))
+            b = pymupdf.Rect(cols[0] / s, rows[0] / s, (cols[-1] + 1) / s, (rows[-1] + 1) / s)
+            box = b if box is None else box | b
+        if box is not None:
+            box = box & pymupdf.Rect(0, 0, r.width, r.height)
+        cache[index] = (key, box)
+        return box
+
+    def fit_content(self):
+        """View > Fit to content (Ctrl+3): zoom so what is drawn on the page in view fills the
+        window's width, its empty side margins left out (as Acrobat's Fit Visible), and keep
+        the place on the page, as Fit to width does. A blank page: Fit to page."""
+        page = self.current_page()
+        box = self.content_box(page)
+        if box is None or box.is_empty:
+            self.fit_page()
+            return
+        pad = box.width * 0.02 + 4                      # a little paper either side
+        box = pymupdf.Rect(box.x0 - pad, box.y0, box.x1 + pad, box.y1)
+        avail = self.viewport().width() - 2 * PAGE_GAP - 4
+        if not self.verticalScrollBar().isVisible():
+            avail -= self.verticalScrollBar().sizeHint().width()
+        self.set_zoom(avail / box.width, keep_fit=True)
+        self.fit_mode = "content"
+        self._center_box(page, box)
+        # again once a scroll bar that the new zoom brings has taken its room
+        QTimer.singleShot(0, lambda: self._center_box(page, box, later=True))
+
+    def _center_box(self, page, box, later=False):
+        """Scroll sideways so the middle of box (page points) is in the middle of the window."""
+        import shiboken6
+        if later and (not shiboken6.isValid(self) or self.fit_mode != "content" or
+                      page >= len(self.pages)):
+            return
+        w = self.pages[page]
+        mid = w.mapTo(self.widget(), w.shown_rect(box).center().toPoint())
+        self.horizontalScrollBar().setValue(int(mid.x() - self.viewport().width() / 2))
         self._on_scroll()
 
     highlight_fields = True        # shade fillable form fields (View / Forms menu)
@@ -2605,6 +2690,7 @@ class DocumentView(QScrollArea):
         self.commit_pending()           # a text edit in progress becomes its own undo step
         from . import cad_select
         cad_select.drop(self)
+        was_clean = not self._dirty
         # a burst of arrow-key nudges is one undo step: later presses join the first one
         merge = getattr(self, "_merge_edit", False) and bool(self._undo)
         journal = self._journal_now()
@@ -2682,7 +2768,12 @@ class DocumentView(QScrollArea):
             self._redo.clear()
             self._measure_journal()
             self._trim_history()
-        self.dirty = True
+            self._follow_clean_mark(was_clean)
+        self._keep_mark = True
+        try:
+            self.dirty = True
+        finally:
+            self._keep_mark = False
         # any edit can change the page text: the next Find searches again
         self._search_text = None
         self._search_todo = None
@@ -2994,6 +3085,13 @@ class DocumentView(QScrollArea):
         self._history_step(self._redo, self._undo, 1)
 
     def _history_step(self, source, target, way):
+        self._keep_mark = True
+        try:
+            self._history_move(source, target, way)
+        finally:
+            self._keep_mark = False
+
+    def _history_move(self, source, target, way):
         self.drop_held()                # (the pages it was on may be other pages now)
         self._prune_history()
         if not source:
@@ -3017,6 +3115,9 @@ class DocumentView(QScrollArea):
             # (a layer made or taken away, as the first drawing on the Drawing tab makes
             # one: the Layers panel lists them again)
             self.layersChanged.emit()
+        self._follow_clean_mark(False)
+        if self._at_clean_mark():
+            self.dirty = False          # back where it was saved: nothing to save
         # (the view told of the change while the step was between the two lists: Redo
         # stayed grayed out after an undo, and Ctrl+Y did nothing. Found by
         # tests/battery_random.py)
@@ -3090,6 +3191,8 @@ class DocumentView(QScrollArea):
     # its last backup
     revision = 0
     _dirty = False
+    _clean_mark = None
+    _keep_mark = False          # set while modify, undo or redo changes the document
 
     @property
     def _inline(self):
@@ -3115,6 +3218,41 @@ class DocumentView(QScrollArea):
         if was != (fn is not None):
             self.pendingChanged.emit()
 
+    def _at_clean_mark(self):
+        """Whether the undo and redo lists stand where they stood when the document was
+        saved (or opened)."""
+        mark = self._clean_mark
+        if mark is None:
+            return False
+        top = self._undo[-1] if self._undo else _BOTTOM
+        up = self._redo[-1] if self._redo else None
+        return top is mark[0] and up is mark[1]
+
+    def _set_clean_mark(self):
+        """The document is saved as it is now."""
+        top = self._undo[-1] if self._undo else _BOTTOM
+        up = self._redo[-1] if self._redo else None
+        # (a whole copy of the document isn't kept alive for this: no mark)
+        self._clean_mark = None if isinstance(top, bytes) or isinstance(up, bytes) else \
+            (top, up)
+
+    def _follow_clean_mark(self, was_clean):
+        """After an edit: from the saved state, the saved state is now "this new step undone";
+        an edit that joined the step before it (or made none) can't be undone back there.
+        A mark whose steps left the lists can't be reached again."""
+        mark = self._clean_mark
+        if mark is None:
+            return
+        top = self._undo[-1] if self._undo else _BOTTOM
+        if was_clean:
+            mark = None if top is mark[0] or isinstance(top, bytes) else (mark[0], top)
+        if mark is not None:
+            steps = self._undo + self._redo
+            if not (mark[0] is _BOTTOM or any(x is mark[0] for x in steps)) or \
+                    not (mark[1] is None or any(x is mark[1] for x in steps)):
+                mark = None
+        self._clean_mark = mark
+
     def has_unsaved(self):
         """Whether Save has anything to do: changes not saved yet, a document never saved, or
         text typed in a box on the page and not applied yet."""
@@ -3129,6 +3267,8 @@ class DocumentView(QScrollArea):
     def dirty(self, value):
         if value:
             self.revision += 1
+            if not self._keep_mark:
+                self._clean_mark = None     # a change undo can't take back to the saved one
             if self._cad_cmd is not None:
                 # a change the command didn't make itself (Delete, a page rotated...): it
                 # ends, once this change is done (cad_apply marks its own changes as seen)
@@ -4678,7 +4818,8 @@ class DocumentView(QScrollArea):
             for i, _mode, words in spans:
                 rects = [r for r in self.line_rects(words) if r.width > 1 and r.height > 1]
                 if rects:
-                    by_page[i] = rects
+                    by_page[i] = find_text.clear_of_other_lines(
+                        self.doc[i].get_textpage(flags=find_text.FLAGS), rects)
         if not by_page:
             return
 
@@ -6080,7 +6221,8 @@ class DocumentView(QScrollArea):
         self.clear_text_selection()
         self.statusMessage.emit(tr("Link added (Ctrl+Z undoes it)"))
 
-    def _confirm_web(self, uri):
+    def _confirm_web(self, uri, parent=None):
+        """Ask before opening uri (parent: the window to ask over, this view by default)."""
         from PySide6.QtWidgets import QCheckBox
         from . import paths
         s = paths.settings()
@@ -6089,7 +6231,7 @@ class DocumentView(QScrollArea):
         box = QMessageBox(QMessageBox.Question, tr("Open link"),
                           tr("This document wants to open:\n\n{address}\n\nOpen it in your "
                              "browser (or email program)?").format(address=uri[:500]),
-                          QMessageBox.Yes | QMessageBox.No, self)
+                          QMessageBox.Yes | QMessageBox.No, parent or self)
         box.setDefaultButton(QMessageBox.Yes)
         again = QCheckBox(tr("Don't ask again"))
         box.setCheckBox(again)
@@ -7254,7 +7396,8 @@ class DocumentView(QScrollArea):
             if "rotation" in changed and "rotation" in m["props"]:
                 m = annotations.rotated(m, changed["rotation"])
             if annotations.fits_text(m) and (set(keys) & {"fit", "fontsize", "font", "width",
-                                                          "stroke"} or "rotation" in changed):
+                                                          "stroke", "line_height"} or
+                                             "rotation" in changed):
                 m = annotations.fitted(self.doc[self.selection[0]], m)      # (issue #90)
             out.append((x, m))
         self.commit_models(self.selection[0], out)
@@ -7579,7 +7722,8 @@ class DocumentView(QScrollArea):
             for it in texts:
                 d = objs[it["n"]][1] if it["n"] in objs else pymupdf.Point(0, 0)
                 if it["n"] in objs:
-                    self._move_text_lines(page, [ln for _r, ln in it["lines"]], (d.x, d.y))
+                    self._move_text_lines(page, [ln for _r, ln in it["lines"]], (d.x, d.y),
+                                          scan=self._scan_lines_alone([it]))
                 rects.append(it["rect"] + (d.x, d.y, d.x, d.y))
             return rects
 
@@ -8232,10 +8376,16 @@ class DocumentView(QScrollArea):
                 self._edit_paragraph(index, para, pt)
                 return
         hint = text_edit.font_family_hint(line)
+        from . import text_styles
         if scan:
             # show and write it as the scan looks: the matched font, size and color
             size = scan["size"]
             hint = scan["label"] if scan["font"] and scan["font"][5] else scan["kind"]
+            styled = None               # (written as the scan looks)
+        else:
+            styled = text_styles.read_line(page, line)
+            if styled.main.stretch != 1.0:
+                size = styled.main.size     # (stretched letters: their height)
         chosen = self._edit_font()
         # Properties shows this line's size while it's edited (a size picked there before
         # clicking the line applies to it); whatever is picked applies to this line only
@@ -8254,19 +8404,17 @@ class DocumentView(QScrollArea):
             box = QRectF(c.x() - bw / 2, c.y() - bh / 2, bw, bh)
             box.moveLeft(max(0.0, min(box.left(), w.width() - bw)))
             box.moveTop(max(0.0, min(box.top(), w.height() - bh)))
-        from . import text_styles
-        if scan:
-            styled = None               # (written as the scan looks)
-        else:
-            styled = text_styles.read_line(page, line)
+        base = styled.main._replace(size=round(size, 2)) if styled else None
+        if scan and scan.get("stretch", 1.0) != 1.0 and not chosen:
+            # (a condensed or wide typeface in the scan: typed narrower or wider, as written)
+            base = text_styles.Style(size=round(new_size or size, 2), bold=bool(scan["bold"]),
+                                     stretch=scan["stretch"])
         ed = InlineEditor(w, box, old, chosen[0] if chosen else hint,
                           (new_size or size) * self.zoom,
                           click=w.to_screen_pt(pt) if upright else None,
                           bold=bool(scan and scan["bold"] and not chosen),
                           runs=text_styles.runs_of(styled.text, styled.keys) if styled else None,
-                          zoom=self.zoom,
-                          base=styled.main._replace(size=round(size, 2)) if styled else None,
-                          tools=styled is not None)
+                          zoom=self.zoom, base=base, tools=styled is not None)
         if not upright:
             # the box is upright, the line isn't: put the cursor where the click falls along
             # the line instead (not the whole line selected, which typing would replace)
@@ -8604,10 +8752,15 @@ class DocumentView(QScrollArea):
                     msg = tr("{wanted} isn't installed in that style or lacks some of these "
                              "characters. Matched the scan: {font}, {size} pt, in the scan's "
                              "color.")
+                elif sc.get("stretch", 1.0) != 1.0:
+                    msg = tr("Matched the scan: {font}, {size} pt, {width}% wide (the scan's "
+                             "letters are narrower or wider), in the scan's color.")
                 else:
                     msg = tr("Matched the scan: {font}, {size} pt, in the scan's color.")
                 self.statusMessage.emit(msg.format(wanted=wanted[0] if wanted else "",
-                                                   font=shown, size="%g" % sc["size"]))
+                                                   font=shown, size="%g" % sc["size"],
+                                                   width="%d" % round(
+                                                       100 * sc.get("stretch", 1.0))))
             return
         if font.startswith("KZF"):
             self._fonts_added = True
@@ -8652,14 +8805,12 @@ class DocumentView(QScrollArea):
             copy = self._open_snapshot(self._snapshot())
             copy.xref_set_key(copy.pdf_catalog(), "OCProperties", "null")
         src = copy or doc
-        flags = pymupdf.TEXT_DEHYPHENATE | pymupdf.TEXT_PRESERVE_WHITESPACE | \
-            pymupdf.TEXT_PRESERVE_LIGATURES         # (search_for's own, without the clip)
         try:
             out = {}
             for i in range(src.page_count):
-                page = src[i]
-                tp = page.get_textpage(clip=pymupdf.INFINITE_RECT(), flags=flags)
-                out[i] = page.search_for(text, textpage=tp)
+                rects, tp = find_text.search(src[i], text, flags=find_text.FLAGS,
+                                             clip=pymupdf.INFINITE_RECT())
+                out[i] = find_text.clear_of_other_lines(tp, rects)
             return out
         finally:
             if copy is not None:
@@ -8828,9 +8979,13 @@ class DocumentView(QScrollArea):
             items = [{"kind": "text", "rect": b.rect, "quad": b.rect.quad,
                       "lines": [h for h in b.lines if text_edit.visible(h[1])], "added": b}
                      for b in added]
+            rest = [h for h in self._lines(index) if id(h[1]) not in mine]
             items += [{"kind": "text", "rect": box, "quad": box.quad, "lines": blk}
-                      for box, blk in text_edit.text_blocks(
-                          [h for h in self._lines(index) if id(h[1]) not in mine])]
+                      for box, blk in text_edit.text_blocks(rest)]
+            items += [{"kind": "text", "rect": box, "quad": box.quad, "lines": blk,
+                       "scan": True}
+                      for box, blk in text_edit.text_blocks(self._scan_text(index, rest),
+                                                            hidden=True)]
             for i, it in enumerate(items):
                 it["n"] = self.TEXT_N + i
             self._text_obj_cache[index] = items
@@ -8855,6 +9010,28 @@ class DocumentView(QScrollArea):
         if msg:
             self.statusMessage.emit(msg)
         return msg
+
+    def _scan_text(self, index, lines):
+        """Of lines ([(rect, line)]), the invisible ones lying on a picture: a scan's
+        recognized text (OCR), written over the words it read. Edit objects and CAD mode
+        pick it as the page's text, as you see it in the scan (the owner, 10 Dec 2026: on a
+        scanned and OCR'd drawing, hover, click and lasso found nothing; only a double-click
+        did, as Edit text reads every line). Invisible text on no picture (a CAD program's
+        searchable copy of the text it drew as lines) is still left out: a click there
+        takes the lines drawn."""
+        hidden = [(r, ln) for r, ln in lines if not text_edit.visible(ln)]
+        if not hidden:
+            return []
+        try:
+            if not self.doc[index].get_images():
+                return []           # (no picture on the page: no need to read its objects)
+        except Exception:
+            return []               # (pictures MuPDF can't list: none to lie on)
+        objs = self.content_objects(index)
+        pics = [it["quad"] for it in (objs.items if objs is not None and objs.items else [])
+                if it["kind"] == "picture"]
+        return [(r, ln) for r, ln in hidden
+                if any(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2) in q for q in pics)]
 
     def object_at(self, index, pt):
         """The topmost picture or shape under PDF point pt, or None. Text comes first: what
@@ -9291,7 +9468,8 @@ class DocumentView(QScrollArea):
 
                 def move_text(page, texts):
                     self._move_text_lines(page, [ln for it in texts for _r, ln in it["lines"]],
-                                          (d.x, d.y), self._blocks_of(texts))
+                                          (d.x, d.y), self._blocks_of(texts),
+                                          self._scan_lines_alone(texts))
                     return [it["rect"] + (d.x, d.y, d.x, d.y) for it in texts]
                 self._objects_edit(label, lambda pg, ns: page_objects.transform(pg, ns, mat, objs),
                                    text_fn=move_text)
@@ -10092,7 +10270,7 @@ class DocumentView(QScrollArea):
 
         def move_text(page, texts):
             self._move_text_lines(page, [ln for it in texts for _r, ln in it["lines"]],
-                                  offset, self._blocks_of(texts))
+                                  offset, self._blocks_of(texts), self._scan_lines_alone(texts))
             d = pymupdf.Point(offset)
             return [it["rect"] + (d.x, d.y, d.x, d.y) for it in texts]
         from . import links
@@ -10102,16 +10280,70 @@ class DocumentView(QScrollArea):
                            links_fn=lambda pg: links.follow(pg, old, new_rect, parts=parts))
         return True
 
+    def _scan_lines_alone(self, texts):
+        """The ids of the lines of these Edit objects text items that are a scan's recognized
+        text (text_objects' "scan") taken without the picture they lie on. Those are moved or
+        deleted as Edit text moves or deletes a scanned line, so what you see moves or goes:
+        the words in the picture covered with the paper's color and, moved, written again
+        to match the scan (scan_text). Taken with their picture, they go with it as they
+        are."""
+        sel = self.obj_sel[1] if self.obj_sel is not None else []
+        pics = [it["quad"] for it in sel if it["kind"] == "picture"]
+        out = set()
+        for it in texts:
+            if not it.get("scan"):
+                continue
+            r = it["rect"]
+            if any(pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2) in q for q in pics):
+                continue
+            out.update(id(ln) for _r, ln in it["lines"])
+        return out
+
+    def _rewrite_scan_lines(self, page, lines, offset):
+        """Lines of a scan's recognized text moved by offset (points), or deleted (offset
+        None), each as Edit text does it (text_edit.replace_line on the scan)."""
+        from . import text_styles
+        if offset is not None:
+            # the last line in the direction of the move first: a line written where
+            # another one is still to be taken out would go with it
+            lines = sorted(lines, key=lambda ln: -(
+                (ln["bbox"][0] + ln["bbox"][2]) * offset[0] +
+                (ln["bbox"][1] + ln["bbox"][3]) * offset[1]))
+        for line in lines:
+            text = text_edit.line_text(line)
+            if offset is None:
+                text_edit.replace_line(page, line, "", (0, 0), None, None, None, "auto", {})
+                continue
+            styled = text_styles.read_line(page, line)
+            used = text_edit.replace_line(page, line, text, offset, None, None, None, "auto",
+                                          {}, runs=text_styles.runs_of(styled.text,
+                                                                       styled.keys),
+                                          decor=styled.decor)
+            if (used or "").startswith("KZ"):
+                self._fonts_added = True
+
+    def _scan_text_selected(self):
+        """True (and the status bar says why) when the Edit objects selection holds a scan's
+        recognized text: its color, font and size aren't changed here (it's invisible; the
+        words you see are the scan's)."""
+        if self.obj_sel is None or not any(it.get("scan") for it in self.obj_sel[1]):
+            return False
+        self.statusMessage.emit(tr("Text recognized on a scan keeps its look here: change its "
+                                   "words with Edit text (double-click them)."))
+        return True
+
     @staticmethod
     def _blocks_of(texts):
         """The marked blocks (added_text) of Edit objects text items."""
         return [it["added"] for it in texts if it.get("added") is not None]
 
-    def _move_text_lines(self, page, lines, offset, blocks=()):
+    def _move_text_lines(self, page, lines, offset, blocks=(), scan=()):
         """Move lines of the page's text by offset (points), with the highlights and other
         markups on them. The last line in the direction of the move goes first, so a moved
         line never lands on one that is still to be taken out. blocks: the marked blocks
-        (added_text) among them, each kept one block where it now is."""
+        (added_text) among them, each kept one block where it now is. scan: the ids of the
+        lines that are a scan's recognized text moved without its picture
+        (_scan_lines_alone), each moved as Edit text moves a scanned line."""
         dx, dy = offset
         if not (dx or dy):
             return
@@ -10126,8 +10358,11 @@ class DocumentView(QScrollArea):
             if m is not None:
                 moving.append((x, m))
         del found
+        if scan:
+            self._rewrite_scan_lines(page, [ln for ln in lines if id(ln) in scan], offset)
+            lines = [ln for ln in lines if id(ln) not in scan]
         # all the lines at once (one redaction): one by one, a sheet's labels took a minute
-        used = text_edit.move_lines(page, lines, offset, blocks)
+        used = text_edit.move_lines(page, lines, offset, blocks) if lines else []
         if any(u.startswith("KZ") for u in used):
             self._fonts_added = True
         changes = []
@@ -10301,7 +10536,13 @@ class DocumentView(QScrollArea):
             return
 
         def delete_text(page, texts):
-            text_edit.delete_lines(page, [ln for it in texts for _r, ln in it["lines"]])
+            scan = self._scan_lines_alone(texts)
+            lines = [ln for it in texts for _r, ln in it["lines"]]
+            if scan:
+                self._rewrite_scan_lines(page, [ln for ln in lines if id(ln) in scan], None)
+                lines = [ln for ln in lines if id(ln) not in scan]
+            if lines:
+                text_edit.delete_lines(page, lines)
         from . import links
         boxes = [(pymupdf.Rect(it["rect"]), self._obj_on(it)) for it in items]
 
@@ -10352,6 +10593,8 @@ class DocumentView(QScrollArea):
         is), in one undo step; they stay selected."""
         from . import page_objects
         if self.obj_sel is None or (stroke is None and fill is None and text is None):
+            return
+        if text is not None and self._scan_text_selected():
             return
         index = self.obj_sel[0]
         cache = self._obj_cache.get(index)
@@ -10417,6 +10660,8 @@ class DocumentView(QScrollArea):
         (recolor_objects)."""
         from PySide6.QtGui import QColor
         if self.obj_sel is None or not changes:
+            return
+        if self._scan_text_selected():
             return
         if set(changes) == {"text_color"}:
             c = QColor(changes["text_color"])
@@ -11406,7 +11651,7 @@ class DocumentView(QScrollArea):
         self._place_rulers()
         if self.free_pan:
             self.apply_canvas()
-        # Fit width / Fit page keep fitting when the window or the side panels change size
+        # Fit to width / page / content keep fitting when the window or the side panels change size
         # (the window often grows to its final size just after a file opens)
         if self.fit_mode and e.size().width() != e.oldSize().width() or \
                 self.fit_mode == "page" and e.size().height() != e.oldSize().height():
@@ -11425,6 +11670,8 @@ class DocumentView(QScrollArea):
             self.fit_page()
         elif self.fit_mode == "markups":
             self.fit_markups()
+        elif self.fit_mode == "content":
+            self.fit_content()
 
     # ---- signatures & initials -------------------------------------------------------
     SIG_WIDTH = {"signature": 144.0, "initials": 54.0}     # default size in points
@@ -12153,9 +12400,8 @@ class DocumentView(QScrollArea):
             start = smart_forms.percent_text(start) or start
             if 0 < (w.text_maxlen or 0) < len(start) and start.endswith("%"):
                 start = start[:-1]          # (a bare number is a percent too)
-        ed = QPlainTextEdit(pw) if multiline else QLineEdit(pw)
+        ed = dialogs.plain_text_box(start, pw) if multiline else QLineEdit(pw)
         if multiline:
-            ed.setPlainText(start)
             from . import spelling
             spelling.install(ed)
         else:
@@ -13698,8 +13944,7 @@ class DocumentView(QScrollArea):
             if i >= self.doc.page_count:
                 continue
             page = self.doc[i]
-            tp = page.get_textpage(flags=self.SEARCH_FLAGS)     # (as search_for makes it)
-            hits = page.search_for(text, textpage=tp)
+            hits, tp = find_text.search(page, text)
             if hits:
                 self.search_hits[i] = hits
                 self._search_groups[i] = self._match_groups(tp, hits)
@@ -13718,9 +13963,6 @@ class DocumentView(QScrollArea):
         else:
             self.statusMessage.emit(self._search_status())
         self.searchChanged.emit(*self.search_position())
-
-    SEARCH_FLAGS = (pymupdf.TEXT_DEHYPHENATE | pymupdf.TEXT_PRESERVE_WHITESPACE |
-                    pymupdf.TEXT_PRESERVE_LIGATURES | pymupdf.TEXT_MEDIABOX_CLIP)
 
     @staticmethod
     def _match_groups(textpage, rects):
@@ -13997,6 +14239,7 @@ class DocumentView(QScrollArea):
         if self.dirty or sec is not None:
             self._orig_data = None          # the file on disk is our rewrite now
         self.dirty = False
+        self._set_clean_mark()
         self.documentChanged.emit()
 
     def _write_file(self, tmp, sec):

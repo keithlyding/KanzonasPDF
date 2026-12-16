@@ -1278,6 +1278,10 @@ msgstr "{wanted} no está instalada en ese estilo o le faltan algunos de estos c
 msgid "Matched the scan: {font}, {size} pt, in the scan's color."
 msgstr "Se igualó el escaneo: {font}, {size} pt, en el color del escaneo."
 
+#: document_view.py
+msgid "Matched the scan: {font}, {size} pt, {width}% wide (the scan's letters are narrower or wider), in the scan's color."
+msgstr "Se igualó el escaneo: {font}, {size} pt, al {width}% de ancho (las letras del escaneo son más estrechas o más anchas), en el color del escaneo."
+
 #: document_view.py:3616
 msgid "Edited in {font}."
 msgstr "Editado en {font}."
@@ -3071,10 +3075,6 @@ msgstr "Preguntar a GitHub si hay una versión más reciente de KanzonasPDF"
 msgid "Check for updates &automatically"
 msgstr "Buscar actualizaciones &automáticamente"
 
-#: main_window.py:818
-msgid "Once a day at start-up; only tells you, never installs"
-msgstr "Una vez al día al iniciar; solo le avisa, nunca instala nada"
-
 #: main_window.py:854
 msgid "&File"
 msgstr "&Archivo"
@@ -4020,8 +4020,16 @@ msgid "{lines} lines, {curves} curves and {text} text items. Images in the PDF a
 msgstr "{lines} líneas, {curves} curvas y {text} elementos de texto. Las imágenes del PDF no se incluyen."
 
 #: main_window.py:2910
-msgid "Each page is a picture on its slide; its text is in the speaker notes."
-msgstr "Cada página es una imagen en su diapositiva; su texto está en las notas del orador."
+msgid "Each page is a slide: its text in text boxes you can edit, over a picture of the rest of the page. Its text is also in the speaker notes."
+msgstr "Cada página es una diapositiva: su texto en cuadros de texto que puede editar, sobre una imagen del resto de la página. Su texto también está en las notas del orador."
+
+#: main_window.py
+msgid "Scanned pages ({pages}) were written from their recognized text, in the fonts matched to the scan. Check the text against the scan: recognition can misread letters."
+msgstr "Las páginas escaneadas ({pages}) se escribieron a partir de su texto reconocido, con las fuentes que coinciden con el escaneo. Compare el texto con el escaneo: el reconocimiento puede leer mal algunas letras."
+
+#: main_window.py
+msgid "Scanned pages without recognized text ({pages}) are pictures in the document. Run Tools > Recognize text (OCR)... on them first to get their text."
+msgstr "Las páginas escaneadas sin texto reconocido ({pages}) son imágenes en el documento. Ejecute antes Herramientas > Reconocer texto (OCR)... en ellas para obtener su texto."
 
 #: main_window.py:2939
 msgid "Adding links"
@@ -6773,14 +6781,6 @@ msgstr "La descarga contiene un nombre de archivo no seguro: {name}"
 #: updates.py:151
 msgid "The download isn't a KanzonasPDF portable version."
 msgstr "La descarga no es una versión portátil de KanzonasPDF."
-
-#: updates.py:226
-msgid "Couldn't reach GitHub to check for updates ({error})."
-msgstr "No se pudo conectar con GitHub para buscar actualizaciones ({error})."
-
-#: updates.py:235
-msgid "GitHub sent an unexpected answer. Try again later."
-msgstr "GitHub envió una respuesta inesperada. Inténtelo de nuevo más tarde."
 
 #: updates.py:242
 msgid "You have the latest version ({version})."
@@ -12557,3 +12557,159 @@ msgstr "Eso es parte de la propia página: lo toma Editar objetos (Seleccionar t
 
 msgid "That's a markup: Select picks it (Edit objects picks the page's own text, lines and pictures)."
 msgstr "Eso es una marca: la toma Seleccionar (Editar objetos toma el texto, las líneas y las imágenes propias de la página)."
+
+msgid "Text recognized on a scan keeps its look here: change its words with Edit text (double-click them)."
+msgstr "El texto reconocido en un escaneo conserva aquí su aspecto: cambie sus palabras con Editar texto (doble clic en ellas)."
+
+msgid "At the first start of the day and at 8 AM; only tells you, never installs"
+msgstr "Al iniciar por primera vez cada día y a las 8 de la mañana; solo le avisa, nunca instala nada"
+
+msgid "Couldn't check for updates: {why}."
+msgstr "No se pudieron buscar actualizaciones: {why}."
+
+msgid "no connection to GitHub"
+msgstr "no hay conexión con GitHub"
+
+msgid "GitHub didn't answer"
+msgstr "GitHub no respondió"
+
+msgid "GitHub sent something unexpected"
+msgstr "GitHub envió una respuesta inesperada"
+
+msgid "GitHub's limit for checks from this network was reached (it resets within an hour)"
+msgstr "se alcanzó el límite de GitHub para las consultas desde esta red (se restablece en menos de una hora)"
+
+msgid "Try again"
+msgstr "Reintentar"
+
+msgid "Ask GitHub again now"
+msgstr "Volver a consultar GitHub ahora"
+
+msgid "Fit content"
+msgstr "Ajustar al contenido"
+
+msgid "Zoom to what is drawn on the page, leaving out its empty margins"
+msgstr "Ajustar el zoom a lo que está dibujado en la página, sin sus márgenes vacíos"
+
+msgid "{bytes} bytes"
+msgstr "{bytes} bytes"
+
+msgid "Encrypted ({method})"
+msgstr "Cifrado ({method})"
+
+msgid "Application"
+msgstr "Aplicación"
+
+msgid "PDF producer"
+msgstr "Productor del PDF"
+
+msgid "Created"
+msgstr "Creado"
+
+msgid "Modified"
+msgstr "Modificado"
+
+msgid "PDF/A"
+msgstr "PDF/A"
+
+msgid "Tagged (accessible)"
+msgstr "Etiquetado (accesible)"
+
+msgid "Document properties"
+msgstr "Propiedades del documento"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Separated by commas"
+msgstr "Separadas por comas"
+
+msgid "Page size"
+msgstr "Tamaño de página"
+
+msgid "PDF version"
+msgstr "Versión de PDF"
+
+msgid "{size} {unit} ({bytes} bytes)"
+msgstr "{size} {unit} ({bytes} bytes)"
+
+msgid "Changing the document"
+msgstr "Modificar el documento"
+
+msgid "Copying text and pictures"
+msgstr "Copiar texto e imágenes"
+
+msgid "Adding comments"
+msgstr "Agregar comentarios"
+
+msgid "Filling in form fields"
+msgstr "Rellenar campos de formulario"
+
+msgid "Not allowed:"
+msgstr "No permitido:"
+
+msgid "File size"
+msgstr "Tamaño del archivo"
+
+msgid "This PDF is protected against changes: its properties can be read but not changed."
+msgstr "Este PDF está protegido contra cambios: sus propiedades se pueden leer, pero no cambiar."
+
+msgid "PDF/A-{part}"
+msgstr "PDF/A-{part}"
+
+msgid "Doc&ument properties..."
+msgstr "Propiedades del d&ocumento..."
+
+msgid "The document's title, author, subject and keywords, and what the file is"
+msgstr "El título, el autor, el asunto y las palabras clave del documento, y qué es el archivo"
+
+msgid "{n} more: Enter goes through them all"
+msgstr "{n} más: Enter los recorre todos"
+
+msgid "Fit to &width"
+msgstr "Ajustar al anc&ho"
+
+msgid "Fit to &page"
+msgstr "Ajustar &página"
+
+msgid "Fit to content"
+msgstr "Ajustar al contenido"
+
+msgid "Fit to page and &markups"
+msgstr "Ajustar página y &marcas"
+
+msgid "Fit to width"
+msgstr "Ajustar al ancho"
+
+msgid "Fit to page"
+msgstr "Ajustar página"
+
+msgid "Fit to page (whole page in the window)"
+msgstr "Ajustar página (la página entera en la ventana)"
+
+msgid "Zoom so what is drawn on the page fills the window's width, leaving out its empty side margins"
+msgstr "Ajustar el zoom para que lo dibujado en la página llene el ancho de la ventana, sin sus márgenes vacíos de los lados"
+
+msgid "Scroll wheel: one page per step when the whole page fits (zoom with Fit to page)"
+msgstr "Rueda del mouse: una página por paso cuando la página completa cabe (zoom con Ajustar página)"
+
+msgid "Next tab"
+msgstr "Pestaña siguiente"
+
+msgid "Previous tab"
+msgstr "Pestaña anterior"
+
+msgid "Line spacing"
+msgstr "Interlineado"
+
+msgid "The space from one line to the next: 1 is single, 1.5 one and a half, 2 double"
+msgstr "El espacio de una línea a la siguiente: 1 es sencillo, 1.5 uno y medio, 2 doble"
+
+msgid "Like AutoCAD: the scroll wheel zooms at the cursor; hold the wheel down and drag to move the sheet; a plus cursor; click, move, click for a box (left to right selects what's inside, right to left what it touches) or hold the button for a lasso; the CAD tab's commands (F2 switches CAD on and off)"
+msgstr "Como en AutoCAD: la rueda del mouse acerca y aleja en el cursor; mantenga presionada la rueda y arrastre para mover el plano; un cursor en cruz; clic, mover, clic para un recuadro (de izquierda a derecha selecciona lo que queda dentro, de derecha a izquierda lo que toca) o mantenga presionado el botón para un lazo; los comandos de la pestaña CAD (F2 activa y desactiva CAD)"
+
+msgid "Show the next document's tab (after the last, the first)"
+msgstr "Mostrar la pestaña del documento siguiente (después de la última, la primera)"
+
+msgid "Show the previous document's tab (before the first, the last)"
+msgstr "Mostrar la pestaña del documento anterior (antes de la primera, la última)"
