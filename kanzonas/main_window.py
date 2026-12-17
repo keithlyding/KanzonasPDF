@@ -380,25 +380,7 @@ def show_tool_topic(manual, tool, name):
         if ch.id == tid or any(t == tid for t, _title in ch.topics):
             manual.go(i, None if ch.id == tid else tid)
             return True
-    if manual.show_topic(name):
-        return True
-    # show_topic looks for a whole word, and Chinese has no spaces between words ("删除线"
-    # in "高亮、下划线和删除线"): there, a topic with the name anywhere in its title
-    title = _topic_with(manual, name)
-    return bool(title) and manual.show_topic(title)
-
-
-def _topic_with(manual, name):
-    """The title of the manual's first topic that has name in it (letters' case ignored), for a
-    Chinese name, whose words have no spaces around them; None otherwise."""
-    if not re.search(r"[\u3400-\u9fff]", name):
-        return None
-    want = name.strip().lower()
-    for ch in manual.chapters:
-        for _tid, title in ch.topics:
-            if want in title.lower():
-                return title
-    return None
+    return manual.show_topic(name)
 
 
 # the ribbon's tabs in order, each by an English key: the tab open last is remembered by its
