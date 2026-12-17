@@ -290,8 +290,8 @@ Applications to the Trash (and delete those two to remove your settings and file
 - **Keyboard shortcuts:** View > Keyboard shortcuts... lists them all, and you can change them.
 - **In English, Spanish (Español) and Italian (Italiano):** menus, messages and the user manual follow the language
   of Windows, or pick one in File > Preferences > General > Language. **Simplified Chinese (简体中文)**
-  too, since 1.18: menus and messages (the manual in English); a first version translated with AI,
-  corrected as people report what reads wrong.
+  too, since 1.18: menus and messages, and the user manual since 1.21; a first version translated
+  with AI, corrected as people report what reads wrong.
 
 ## Feedback
 

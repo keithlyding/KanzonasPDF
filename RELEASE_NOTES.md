@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.21
+
+**New**
+- The user manual (Help > User manual, F1) in Simplified Chinese, when the interface is in Chinese. It's a first version translated with AI: if something reads wrong or unnatural, please say so in issue #175 on GitHub.
+
+## 1.21 (es)
+
+**Nuevo**
+- El manual del usuario (Ayuda > Manual del usuario, F1) en chino simplificado, cuando la interfaz está en chino. Es una primera versión traducida con IA: si algo se lee mal o poco natural, díganos en el issue #175 de GitHub.
+
+## 1.21 (it)
+
+**Novità**
+- Il manuale utente (Guida > Manuale utente, F1) in cinese semplificato, quando l'interfaccia è in cinese. È una prima versione tradotta con l'IA: se qualcosa suona sbagliato o poco naturale, segnalalo nell'issue #175 su GitHub.
+
+## 1.21 (zh_CN)
+
+**新增**
+- 界面为中文时，用户手册（帮助 > 用户手册，F1）现在也是简体中文。这是用 AI 翻译的第一版：如果有读起来不对或不自然的地方，请在 GitHub 的 issue #175 中告诉我们。
+
 ## 1.20.16
 
 **Fixed**

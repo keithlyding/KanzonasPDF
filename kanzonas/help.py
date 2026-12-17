@@ -2,9 +2,9 @@
 
 help_window.py is the Kanzonas help window, copied in unchanged from Kanzonas-Site (help/) by
 tools/update_help.py; never edit it here. What is KanzonasPDF's own comes from here: the
-manual (manual.py, manual_es.py, manual_it.py), the All commands chapter made from the menus
-(command_help.py), the pictures, the icons, dark mode, the text size setting and the
-translator.
+manual (manual.py, manual_es.py, manual_it.py, manual_zh_CN.py), the All commands chapter
+made from the menus (command_help.py), the pictures, the icons, dark mode, the text size
+setting and the translator.
 """
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QLabel, QWidget

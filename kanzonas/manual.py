@@ -2,9 +2,10 @@
 
 The manual is kept here as HTML so it is always packaged with the app (no data files).
 Each <h2 id="..."> is a chapter and each <h3 id="..."> a topic in it; help_window.py shows
-them (one chapter at a time, numbered) and says what else a chapter may hold. The Spanish and
-Italian translations are manual_es.MANUAL and manual_it.MANUAL (the same chapters, topics and
-ids); manual_html() gives the one for the interface's language.
+them (one chapter at a time, numbered) and says what else a chapter may hold. The Spanish,
+Italian and Simplified Chinese translations are manual_es.MANUAL, manual_it.MANUAL and
+manual_zh_CN.MANUAL (the same chapters, topics and ids); manual_html() gives the one for the
+interface's language.
 """
 
 import re
@@ -5193,8 +5194,8 @@ here.</p>
 
 
 def manual_html():
-    """The manual in the interface's language: Spanish or Italian when the interface is, else
-    English (on a Mac, its keyboard shortcuts table with the Mac's keys)."""
+    """The manual in the interface's language: Spanish, Italian or Simplified Chinese when the
+    interface is, else English (on a Mac, its keyboard shortcuts table with the Mac's keys)."""
     lang = language()
     if lang == "es":
         from . import manual_es
@@ -5202,6 +5203,9 @@ def manual_html():
     elif lang == "it":
         from . import manual_it
         html = manual_it.MANUAL
+    elif lang == "zh_CN":
+        from . import manual_zh_CN
+        html = manual_zh_CN.MANUAL
     else:
         lang = "en"
         html = MANUAL
@@ -5215,6 +5219,7 @@ MAC_WORDS = {
     "en": ("Option", "Quit (KanzonasPDF menu)"),
     "es": ("Opci\u00f3n", "Salir (men\u00fa KanzonasPDF)"),
     "it": ("Opzione", "Esci (menu KanzonasPDF)"),
+    "zh_CN": ("Option", "\u9000\u51fa\uff08KanzonasPDF \u83dc\u5355\uff09"),
 }
 
 
@@ -5222,7 +5227,7 @@ def for_mac(html, lang="en"):
     """The manual with its keyboard shortcuts table as a Mac's keyboard has them: Cmd where
     it says Ctrl, Option where it says Alt, Quit (Cmd+Q) added, Replace text on
     Cmd+Option+F (Cmd+H hides the program on a Mac), and no menu bar row (the Mac's menu bar
-    is always there). lang: the manual's language ('en', 'es', 'it')."""
+    is always there). lang: the manual's language ('en', 'es', 'it', 'zh_CN')."""
     from .macos import mac_keys
     start = html.find('<h2 id="shortcuts">')
     end = html.find("</table>", start)
@@ -5252,7 +5257,9 @@ NOT_DOCUMENTED = {"exit", "about", "user manual", "close tab"}
 
 
 def _norm(text):
-    text = text.split("\t")[0].replace("&&", "\0").replace("&", "").replace("\0", "&")
+    # (a Chinese menu shows its access key after the name, "页面大小(&Z)...": not in the manual)
+    text = re.sub(r"\(&[^&)]\)", "", text.split("\t")[0])
+    text = text.replace("&&", "\0").replace("&", "").replace("\0", "&")
     return " ".join(text.replace("...", "").replace("…", "").split()).strip().lower()
 
 
