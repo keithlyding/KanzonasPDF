@@ -351,6 +351,43 @@ def _inside(path, folder):
         return False
 
 
+# the manual's topic (or chapter) for a tool F1 can't find by its name: no topic title has
+# the name ("Rectangle": The tools), or a title with it is about something else ("Line":
+# Line width, in Edit objects). By id, the same in every language's manual.
+TOOL_TOPICS = {
+    **dict.fromkeys(("rect", "ellipse", "cloud", "curve", "ink", "line", "arrow"),
+                    "shapes-tools"),
+    **dict.fromkeys(("d_rect", "d_ellipse", "d_cloud", "d_ink", "d_line", "d_arrow"),
+                    "drawing-0"),
+    "underline": "markup-highlight",
+    "m_area": "measure-4", "m_poly": "measure-4",
+    "m_calibrate": "measure-scale",
+    "edittext": "edittext", "addtext": "edittext-0",
+    "redact": "sign-7",
+    "signature": "sign-0", "initials": "sign-0",
+    **dict.fromkeys(("f_text", "f_check", "f_radio", "f_combo"), "forms-3"),
+    "f_sign": "forms-sign", "f_initials": "forms-sign",
+    "link": "navigate-8",
+}
+
+
+def show_tool_topic(manual, tool, name):
+    """Open the manual at the topic of tool, whose menu name is name (F1 with a tool picked):
+    TOOL_TOPICS gives, else the topic named name (ManualDialog.show_topic). False when there's
+    none."""
+    tid = TOOL_TOPICS.get(tool)
+    for i, ch in enumerate(manual.chapters if tid else ()):
+        if ch.id == tid or any(t == tid for t, _title in ch.topics):
+            manual.go(i, None if ch.id == tid else tid)
+            return True
+    if manual.show_topic(name):
+        return True
+    # show_topic looks for a whole word, and Chinese has no spaces between words ("删除线"
+    # in "高亮、下划线和删除线"): there, a topic with the name anywhere in its title
+    title = _topic_with(manual, name)
+    return bool(title) and manual.show_topic(title)
+
+
 def _topic_with(manual, name):
     """The title of the manual's first topic that has name in it (letters' case ignored), for a
     Chinese name, whose words have no spaces around them; None otherwise."""
@@ -7091,14 +7128,7 @@ class MainWindow(QMainWindow):
         if not self._manual.isVisible():
             a = getattr(self, "tool_actions", {}).get(self.tool)
             if a is not None and self.tool not in ("select", "hand"):
-                name = self.action_name(a)
-                if not self._manual.show_topic(name):
-                    # show_topic looks for a whole word, and Chinese has no spaces between
-                    # words ("删除线" in "高亮、下划线和删除线"): there, a topic with the
-                    # name anywhere in its title
-                    title = _topic_with(self._manual, name)
-                    if title:
-                        self._manual.show_topic(title)
+                show_tool_topic(self._manual, self.tool, self.action_name(a))
         self._manual.show()
         self._manual.raise_()
         self._manual.activateWindow()

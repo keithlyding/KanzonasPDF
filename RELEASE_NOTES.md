@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.21.1
+
+**Fixed**
+- F1 with a tool picked now opens that tool's topic in the user manual for every tool. Rectangle, Ellipse, Cloud, Curve, Pen, Polylength, Calibrate Tape Measure, Redact and the form-field tools opened the manual at its contents, and Line, Arrow, Underline, Area, Sign, Initials, Links and Edit text opened a topic about something else.
+
+## 1.21.1 (es)
+
+**Corregido**
+- F1 con una herramienta elegida abre ahora el tema de esa herramienta en el manual del usuario, para todas las herramientas. Rectángulo, Elipse, Nube, Curva, Lápiz, Longitud de polilínea, Calibrar cinta métrica, Censurar y las herramientas de campos de formulario abrían el manual en el índice, y Línea, Flecha, Subrayado, Área, Firmar, Iniciales, Vínculos y Editar texto abrían un tema sobre otra cosa.
+
+## 1.21.1 (it)
+
+**Corretto**
+- F1 con uno strumento scelto ora apre l'argomento di quello strumento nel manuale utente, per tutti gli strumenti. Rettangolo, Ellisse, Nuvola, Curva, Penna, Lunghezza polilinea, Calibra metro a nastro, Oscura e gli strumenti dei campi modulo aprivano il manuale al sommario, e Linea, Freccia, Sottolinea, Area, Firma, Sigla, Collegamenti e Modifica testo aprivano un argomento su altro.
+
+## 1.21.1 (zh_CN)
+
+**修复**
+- 选中工具时按 F1，现在每个工具都会打开用户手册中该工具的主题。此前，矩形、椭圆、云线、曲线、画笔、多段线长度、校准卷尺、涂黑和各表单域工具会打开手册的目录，而直线、箭头、下划线、面积、签名、姓名缩写、链接和编辑文本会打开讲其他内容的主题。
+
 ## 1.21
 
 **New**

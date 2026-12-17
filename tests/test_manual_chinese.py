@@ -97,7 +97,7 @@ out = {"lang": i18n.language(), "missing": manual.missing_from_manual(win),
 # F1 with a tool picked opens at its topic, also where the tool's name is one word inside a
 # Chinese title ("删除线" in "高亮、下划线和删除线")
 out["f1"] = {}
-for tool in ("strikeout", "m_perimeter", "note"):
+for tool in ("strikeout", "m_perimeter", "note", "rect"):
     win.set_tool(tool)
     win.show_manual()
     m = win._manual
@@ -137,6 +137,7 @@ class InChinese(unittest.TestCase):
         self.assertEqual(f1["strikeout"][0], "markup")
         self.assertEqual(f1["m_perimeter"][0], "measure")
         self.assertEqual(f1["note"][0], "markup")
+        self.assertEqual(f1["rect"][0], "shapes")            # (main_window.TOOL_TOPICS)
         for _chapter, name in f1.values():
             self.assertNotIn("(&", name)            # (the menu's access key left out)
 
