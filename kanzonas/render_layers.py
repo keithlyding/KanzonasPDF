@@ -311,23 +311,51 @@ def markup_pictures(page):
     stamps are looked at (the markups that draw pictures; a page of 1,000 other markups:
     no time)."""
     doc = page.parent
-    out = set()
-    todo = []
+    forms = []
     for x, t, _nm in page.annot_xrefs():
         if t != pymupdf.PDF_ANNOT_STAMP:
             continue
         kind, val = doc.xref_get_key(x, "AP/N")
         if kind == "xref":
-            todo.append((int(val.split()[0]), 1))
-    seen = set()
+            forms.append(int(val.split()[0]))
+    return _pictures_drawn(doc, forms)
+
+
+def content_pictures(page):
+    """The object numbers of the pictures the page's content draws, with their soft masks,
+    in the forms it draws too, at any depth. (Not Page.get_images: PyMuPDF stops reading
+    the page's resources at a form it has already met, taking it for a loop, so a page that
+    names one form twice, "Annot16" and "Annot40", lists none of the pictures after it.)"""
+    doc = page.parent
+    if not doc.is_pdf:
+        return set()
+    holder, seen = page.xref, set()
+    while holder and holder not in seen:          # (resources inherited from the page tree)
+        seen.add(holder)
+        if doc.xref_get_key(holder, "Resources")[0] != "null":
+            break
+        kind, parent = doc.xref_get_key(holder, "Parent")
+        holder = int(parent.split()[0]) if kind == "xref" else 0
+    return _pictures_drawn(doc, [holder] if holder else [])
+
+
+def _pictures_drawn(doc, todo):
+    """The pictures (with their soft masks) in the resources of the objects todo (pages or
+    forms), and of the forms those draw, at any depth (each object read once: a loop of
+    forms ends)."""
+    out, seen = set(), set()
+    todo = list(todo)
     while todo:
-        x, depth = todo.pop()
+        x = todo.pop()
         if x in seen:
             continue
         seen.add(x)
-        kind, val = doc.xref_get_key(x, "Resources/XObject")
-        if kind == "xref":
-            kind, val = "dict", doc.xref_object(int(val.split()[0]), compressed=True)
+        try:
+            kind, val = doc.xref_get_key(x, "Resources/XObject")
+            if kind == "xref":
+                kind, val = "dict", doc.xref_object(int(val.split()[0]), compressed=True)
+        except Exception:
+            continue                    # (an object MuPDF can't read: nothing drawn from it)
         if kind != "dict":
             continue
         for n in _REF.findall(val):
@@ -338,8 +366,8 @@ def markup_pictures(page):
                 mask = doc.xref_get_key(n, "SMask")
                 if mask[0] == "xref":
                     out.add(int(mask[1].split()[0]))
-            elif sub == "/Form" and depth < 3:
-                todo.append((n, depth + 1))
+            elif sub == "/Form":
+                todo.append(n)
     return out
 
 
