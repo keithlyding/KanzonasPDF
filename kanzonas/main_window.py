@@ -5916,7 +5916,12 @@ class MainWindow(QMainWindow):
     def action_name(a):
         """An action's name as the user sees it: its menu text without the & and the "..."
         (and without a Chinese menu's access key after the name: "文本框(&X)")."""
-        text = re.sub(r"\(&[^&)]\)", "", a.text().split("\t")[0])
+        return MainWindow.text_name(a.text())
+
+    @staticmethod
+    def text_name(text):
+        """A menu text as a name (action_name)."""
+        text = re.sub(r"\(&[^&)]\)", "", text.split("\t")[0])
         return text.replace("&&", "\x00").replace("&", "").replace("\x00", "&").strip() \
             .rstrip(".")
 
@@ -7110,7 +7115,12 @@ class MainWindow(QMainWindow):
         if not self._manual.isVisible():
             a = getattr(self, "tool_actions", {}).get(self.tool)
             if a is not None and self.tool not in ("select", "hand"):
-                show_tool_topic(self._manual, self.tool, self.action_name(a))
+                from . import i18n
+                from .manual import manual_language
+                name = self.action_name(a)
+                if manual_language() != i18n.language():   # (German, French: English manual)
+                    name = self.text_name(english_name(a.text()))
+                show_tool_topic(self._manual, self.tool, name)
         self._manual.show()
         self._manual.raise_()
         self._manual.activateWindow()

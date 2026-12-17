@@ -19,8 +19,9 @@ data that shows the problem.
 3. Follow the rules in [AGENTS.md](AGENTS.md). In short, every user-facing change updates the
    user manual in the same pull request (`kanzonas/manual.py`, Help > User manual, and its
    Spanish, Italian and Simplified Chinese versions, `manual_es.py`, `manual_it.py` and
-   `manual_zh_CN.py`, with the translations in `kanzonas/locale/`: Spanish, Italian and
-   Simplified Chinese, `zh_CN.po`, for menus and messages).
+   `manual_zh_CN.py`, with the translations in `kanzonas/locale/`: Spanish, Italian,
+   Simplified Chinese (`zh_CN.po`), German (`de.po`) and French (`fr.po`), for menus and
+   messages; German and French have no manual of their own yet).
 4. **Leave the version number, `CHANGELOG.md` and `RELEASE_NOTES.md` alone.** The maintainer
    adds them when your pull request is merged, with the next free number and a credit to you
    by your GitHub handle. (Several pull requests that each set a version collide with each

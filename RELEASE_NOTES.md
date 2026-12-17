@@ -6,8 +6,39 @@ The full details are in [CHANGELOG.md](CHANGELOG.md).
 
 Every version gets a section `## <version>` (a few lines under **New** and **Fixed**), and its
 Spanish translation under `## <version> (es)`. The Windows build fails without them. An Italian
-translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
-see the English.
+translation under `## <version> (it)` is shown to Italian users (since 1.13), a Simplified
+Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
+`(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
+
+## 1.22
+
+**New**
+- KanzonasPDF in German and French: the menus, buttons and messages. Pick Deutsch or Français in File > Preferences > General > Language, or leave it on Automatic, which picks them on a German or French system. The user manual stays in English for now. It's a first version translated with AI: if something reads wrong or unnatural, please say so on GitHub.
+
+## 1.22 (es)
+
+**Nuevo**
+- KanzonasPDF en alemán y francés: los menús, los botones y los mensajes. Elija Deutsch o Français en Archivo > Preferencias > General > Idioma, o déjelo en Automático, que los elige en un sistema en alemán o francés. Por ahora el manual del usuario sigue en inglés. Es una primera versión traducida con IA: si algo se lee mal o poco natural, avísenos en GitHub.
+
+## 1.22 (it)
+
+**Novità**
+- KanzonasPDF in tedesco e francese: menu, pulsanti e messaggi. Scegli Deutsch o Français in File > Preferenze > Generale > Lingua, oppure lascia Automatica, che li sceglie su un sistema in tedesco o francese. Per ora il manuale utente resta in inglese. È una prima versione tradotta con l'IA: se qualcosa suona sbagliato o poco naturale, segnalalo su GitHub.
+
+## 1.22 (zh_CN)
+
+**新增**
+- KanzonasPDF 现有德语和法语版：菜单、按钮和消息。在“文件 > 首选项 > 常规 > 语言”中选择 Deutsch 或 Français，或保留“自动”，在德语或法语系统上会自动选用。用户手册暂时仍为英文。这是用 AI 翻译的第一版：如有读起来不对或不自然的地方，请在 GitHub 上告诉我们。
+
+## 1.22 (de)
+
+**Neu**
+- KanzonasPDF auf Deutsch und Französisch: Menüs, Schaltflächen und Meldungen. Wählen Sie Deutsch oder Français unter Datei > Einstellungen > Allgemein > Sprache, oder lassen Sie Automatisch eingestellt, das sie auf einem deutschen oder französischen System wählt. Das Benutzerhandbuch bleibt vorerst auf Englisch. Dies ist eine erste, mit KI übersetzte Version: Wenn etwas falsch oder unnatürlich klingt, sagen Sie es uns bitte auf GitHub.
+
+## 1.22 (fr)
+
+**Nouveautés**
+- KanzonasPDF en allemand et en français : les menus, les boutons et les messages. Choisissez Deutsch ou Français dans Fichier > Préférences > Général > Langue, ou laissez Automatique, qui les choisit sur un système en allemand ou en français. Le manuel d'utilisation reste en anglais pour l'instant. C'est une première version traduite par IA : si quelque chose sonne faux ou peu naturel, dites-le-nous sur GitHub.
 
 ## 1.21.2
 
