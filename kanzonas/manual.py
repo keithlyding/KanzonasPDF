@@ -4639,9 +4639,9 @@ keep adjusting.</li>
 <ul>
 <li><b>Theme</b>: Match Windows (Match system on Linux and macOS), Light or Dark.</li>
 <li><b>Language</b>: Automatic (the language of Windows, or of the system on Linux and macOS),
-English, Español or Italiano: the menus, messages and this manual. 简体中文 (Simplified Chinese):
-the menus and messages, with this manual in English; Automatic picks it on a Chinese system in
-simplified characters. A change shows the next time KanzonasPDF starts.</li>
+English, Español, Italiano or 简体中文 (Simplified Chinese): the menus, messages and this manual
+(Automatic picks Chinese on a Chinese system in simplified characters). A change shows the next
+time KanzonasPDF starts.</li>
 <li><b>Ribbon (instead of toolbars)</b>, <b>Show group names on ribbon</b>, <b>Show menu
 bar</b> (not on a Mac, where the menu bar is always at the top of the screen), <b>Show text
 labels on toolbars</b> and <b>Check for updates automatically</b>.</li>

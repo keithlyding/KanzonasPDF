@@ -94,6 +94,15 @@ out = {"lang": i18n.language(), "missing": manual.missing_from_manual(win),
        "contents": [dlg.contents.topLevelItem(i).text(0).split(". ", 1)[-1]
                     for i in range(dlg.contents.topLevelItemCount())],
        "found": dlg.find.setText("暗") or dlg.find_next()}
+# F1 with a tool picked opens at its topic, also where the tool's name is one word inside a
+# Chinese title ("删除线" in "高亮、下划线和删除线")
+out["f1"] = {}
+for tool in ("strikeout", "m_perimeter", "note"):
+    win.set_tool(tool)
+    win.show_manual()
+    m = win._manual
+    out["f1"][tool] = [m.chapters[m.current].id, win.action_name(win.tool_actions[tool])]
+    m.close()
 sys.stdout.write("RESULT " + json.dumps(out) + "\n")
 sys.stdout.flush()
 os._exit(0)
@@ -122,6 +131,14 @@ class InChinese(unittest.TestCase):
 
     def test_every_menu_command_is_in_the_chinese_manual(self):
         self.assertEqual(self.result["missing"], [])
+
+    def test_f1_opens_the_topic_of_the_tool_in_use(self):
+        f1 = self.result["f1"]
+        self.assertEqual(f1["strikeout"][0], "markup")
+        self.assertEqual(f1["m_perimeter"][0], "measure")
+        self.assertEqual(f1["note"][0], "markup")
+        for _chapter, name in f1.values():
+            self.assertNotIn("(&", name)            # (the menu's access key left out)
 
     def test_same_chapter_ids_as_the_english_manual(self):
         self.assertEqual(self.result["sections"], ids(manual.MANUAL))
