@@ -53,7 +53,8 @@ def tr(text):
     return _translate(text) if _translate is not None else text
 
 
-TEMPLATE_VERSION = "3.0.5"     # raised with every change here (help/README.md in Kanzonas-Site)
+TEMPLATE_VERSION = "3.0.6"     # raised with every change here (help/README.md in Kanzonas-Site)
+CJK = re.compile("[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff]")  # kana, CJK ideographs, Hangul
 
 SIZES = (9, 10, 11, 12, 13, 14, 16, 18, 20)     # text sizes A- and A+ step through (points)
 DEFAULT_SIZE = 12
@@ -445,12 +446,16 @@ class ManualDialog(QDialog):
 
     def show_topic(self, name):
         """Show the topic named name, or else the first whose name starts with it, or else has
-        it as a word ("Note": Sticky note); False when there's none (F1 with a tool picked)."""
+        it as a word ("Note": Sticky note), or, for a name in Chinese, Japanese or Korean (no
+        spaces between words, so no word boundary to find), has it anywhere; False when there's
+        none (F1 with a tool picked)."""
         want = fold(name).strip()
         if not want:
             return False
         tests = (lambda t: t == want, lambda t: t.startswith(want),
                  lambda t: re.search(r"\b%s\b" % re.escape(want), t) is not None)
+        if CJK.search(want):
+            tests += (lambda t: want in t,)
         for test in tests:
             for i, ch in enumerate(self.chapters):
                 for tid, title in ch.topics:

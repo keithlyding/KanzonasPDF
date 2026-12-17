@@ -216,6 +216,34 @@ class Window(unittest.TestCase):
         m = self.w._manual
         self.assertEqual(m.chapters[m.current].id, "markup")
 
+    def test_f1_finds_a_topic_about_every_tool(self):
+        """Every tool's F1 opens a topic (or chapter) that names it: none opens the contents,
+        and none a topic about something else ("Line": not Line width, in Edit objects)."""
+        from kanzonas import main_window as mw
+        html = manual.MANUAL
+        places = []
+        self.d.go = lambda index, anchor=None, *a, **k: places.append((index, anchor))
+        for tool, act in self.w.tool_actions.items():
+            if tool in ("select", "hand"):
+                continue
+            name = self.w.action_name(act)
+            places.clear()
+            self.assertTrue(mw.show_tool_topic(self.d, tool, name), name)
+            index, anchor = places[-1]
+            tid = anchor or self.d.chapters[index].id
+            start = html.index('id="%s"' % tid)
+            end = min(i for i in (html.find("<h3", start + 1), html.find("<h2", start + 1),
+                                  len(html)) if i > 0)
+            text = re.sub(r"<[^>]+>", "", html[start:end]).lower()
+            self.assertIn(name.lower(), text, "%s: %s" % (tool, tid))
+            # (tools whose name is also in another chapter's title: "Line width", "Area
+            # highlight", "Underline and strikethrough lines" in Edit text)
+            chapter = {"line": "shapes", "arrow": "shapes", "d_line": "drawing",
+                       "underline": "markup", "m_area": "measure", "edittext": "edittext",
+                       "signature": "sign", "link": "navigate"}.get(tool)
+            if chapter:
+                self.assertEqual(self.d.chapters[index].id, chapter, tool)
+
     def test_pictures(self):
         for name in ("page/markup", "icon/highlight", "ribbon/Home/Mark up text"):
             img = self.d.picture(name)
