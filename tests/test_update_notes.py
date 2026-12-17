@@ -62,6 +62,18 @@ class Notes(unittest.TestCase):
                       block)
         self.assertIn("<!-- kanzonas-notes lang=es -->", block)
         self.assertIsNone(release_notes.block(NOTES, "3.0"))
+        # the translations folded under their names; the marks outside the folds' tags
+        self.assertIn("<details><summary>Español</summary>\n\n<!-- kanzonas-notes lang=es "
+                      "-->\n**Novedades**\n- Cohetes.\n<!-- /kanzonas-notes -->\n\n</details>",
+                      block)
+        self.assertNotIn("<details>", block.split("<!-- /kanzonas-notes -->")[0])
+        self.assertEqual(updates.release_notes({"body": block}, "es"), "**Novedades**\n- Cohetes.")
+        self.assertEqual(updates.release_notes({"body": block}), "**New**\n- Rockets.")
+        # the website's "What's new" (Kanzonas-Site pdf/download.js) takes the first marked
+        # part: the English
+        site = re.search(r"<!--\s*([a-z]+-)?notes(?:\s[^>]*)?-->([\s\S]*?)<!--\s*\/\s*"
+                         r"([a-z]+-)?notes\s*-->", block)
+        self.assertEqual(site.group(2).strip(), "**New**\n- Rockets.")
         self.assertNotIn("Cohetes", release_notes.block(NOTES, "2.0"))
 
     def test_notes_since_your_version(self):
