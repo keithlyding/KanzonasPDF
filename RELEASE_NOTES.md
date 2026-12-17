@@ -9,6 +9,26 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.21.2
+
+**Fixed**
+- After pasting a page's own pictures and shapes from another page, a picture could be drawn on screen a pixel off, or a little off in color, from how the saved file shows it.
+
+## 1.21.2 (es)
+
+**Corregido**
+- Después de pegar las imágenes y formas propias de una página desde otra página, una imagen podía verse en pantalla desplazada un píxel, o con el color un poco distinto, respecto a como la muestra el archivo guardado.
+
+## 1.21.2 (it)
+
+**Corretto**
+- Dopo aver incollato le immagini e le forme proprie di una pagina da un'altra pagina, un'immagine poteva apparire sullo schermo spostata di un pixel, o con il colore leggermente diverso, rispetto a come la mostra il file salvato.
+
+## 1.21.2 (zh_CN)
+
+**修复**
+- 从另一页粘贴页面自身的图片和形状后，屏幕上的某张图片可能比保存的文件中的位置偏移一个像素，或颜色略有不同。
+
 ## 1.21.1
 
 **Fixed**

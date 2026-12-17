@@ -826,17 +826,11 @@ class PageWidget(QWidget):
 
     def _pictures(self):
         """The object numbers of the pictures the page's content draws, with their soft
-        masks (in the forms it draws too)."""
-        out = set()
+        masks (in the forms it draws too, at any depth: render_layers.content_pictures)."""
         try:
-            for info in self.view.doc[self.index].get_images(full=True):
-                if info[0] > 0:
-                    out.add(info[0])
-                if info[1] > 0:
-                    out.add(info[1])
+            return RL.content_pictures(self.view.doc[self.index])
         except Exception:
-            pass  # (pictures MuPDF can't list: none)
-        return out
+            return set()        # (pictures MuPDF can't list: none)
 
     def _predecode(self, s):
         """A scanned page at high zoom: its big pictures decoded once, at the size the tiles

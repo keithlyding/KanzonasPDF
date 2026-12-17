@@ -471,6 +471,70 @@ class PictureOverTheEdge(unittest.TestCase):
             same(self, w._pix.toImage(), fresh(v, 0, s), "moved by %s" % d)
 
 
+def picture_in_nested_forms(path):
+    """Page 1 a picture over all of it; page 2 the same picture made smaller, drawn by a form
+    in a form, its resources naming another form twice first ("A1", "A2": as a pasted page's
+    content can be)."""
+    d = pymupdf.open()
+    a = d.new_page(width=612, height=792)
+    rng = np.random.default_rng(7)
+    noise = rng.integers(0, 256, (1200, 1000, 3), dtype=np.uint8)
+    a.insert_image(a.rect, pixmap=pymupdf.Pixmap(pymupdf.csRGB, 1000, 1200, noise.tobytes(),
+                                                 False))
+    img = a.get_images()[0][0]
+    b = d.new_page(width=612, height=792)
+    b.insert_text((72, 72), "Two forms, then a picture in a form in a form", fontsize=10)
+    b.clean_contents()
+
+    def form(bbox, stream, resources=""):
+        x = d.get_new_xref()
+        d.update_object(x, "<</Type/XObject/Subtype/Form/BBox[%s]/Resources<<%s>>>>" % (
+            bbox, resources))
+        d.update_stream(x, stream)
+        return x
+    twice = form("0 0 10 10", b"0 0 1 rg 0 0 10 10 re f")
+    inner = form("0 0 1 1", b"/Im Do", "/XObject<</Im %d 0 R>>" % img)
+    outer = form("0 0 1 1", b"/Inner Do", "/XObject<</Inner %d 0 R>>" % inner)
+    d.xref_set_key(b.xref, "Resources/XObject", "<</A1 %d 0 R/A2 %d 0 R/Pic %d 0 R>>" % (
+        twice, twice, outer))
+    cx = b.get_contents()[0]
+    d.update_stream(cx, d.xref_stream(cx) + b"\nq 1 0 0 1 50 100 cm /A1 Do Q"
+                    b" q 1 0 0 1 80 100 cm /A2 Do Q q 800 0 0 960 137 211 cm /Pic Do Q\n")
+    d.save(path)
+    return img
+
+
+class PictureInNestedForms(unittest.TestCase):
+    """Before a page's content is drawn, MuPDF forgets its pictures (decoded afresh, as for a
+    document just opened). They were listed with Page.get_images, which stops at a form the
+    page names twice, so a picture after it was drawn from the copy decoded for another page:
+    a page part of another one was pasted onto, a picture's edge a row of pixels off the
+    same page opened afresh (random battery, issue #229, seed 2026121703, step 886)."""
+
+    def test_its_pictures_are_found(self):
+        path = os.path.join(tempfile.mkdtemp(), "nested.pdf")
+        img = picture_in_nested_forms(path)
+        d = pymupdf.open(path)
+        self.addCleanup(d.close)
+        self.assertEqual(RL.content_pictures(d[1]), {img})
+        self.assertEqual(RL.content_pictures(d[0]), {img})
+
+    def test_drawn_after_another_page_with_the_picture(self):
+        path = os.path.join(tempfile.mkdtemp(), "nested.pdf")
+        picture_in_nested_forms(path)
+        v = DocumentView(path)
+        v.resize(900, 900)
+        v.show()
+        APP.processEvents()
+        self.addCleanup(v.close_doc)
+        v.set_zoom(1.0)
+        for w in v.pages:                   # (page 1 first: the picture decoded for it)
+            w._pix = None
+            w._render()
+        w = v.pages[1]
+        same(self, w._pix.toImage(), fresh(v, 1, v.zoom * w.devicePixelRatioF()))
+
+
 class Zooming(unittest.TestCase):
     def view(self):
         v = DocumentView(marked_pdf())
