@@ -351,6 +351,19 @@ def _inside(path, folder):
         return False
 
 
+def _topic_with(manual, name):
+    """The title of the manual's first topic that has name in it (letters' case ignored), for a
+    Chinese name, whose words have no spaces around them; None otherwise."""
+    if not re.search(r"[\u3400-\u9fff]", name):
+        return None
+    want = name.strip().lower()
+    for ch in manual.chapters:
+        for _tid, title in ch.topics:
+            if want in title.lower():
+                return title
+    return None
+
+
 # the ribbon's tabs in order, each by an English key: the tab open last is remembered by its
 # key ("ribbon_tab_name"), so a tab added later (1.17's Drawing, after Markup) doesn't open the
 # one beside it. 1.16 and before kept its place ("ribbon_tab"), read in that order.
@@ -5882,9 +5895,11 @@ class MainWindow(QMainWindow):
     # ---- keyboard shortcuts --------------------------------------------------------------
     @staticmethod
     def action_name(a):
-        """An action's name as the user sees it: its menu text without the & and the "..."."""
-        return a.text().split("\t")[0].replace("&&", "\x00").replace("&", "") \
-            .replace("\x00", "&").strip().rstrip(".")
+        """An action's name as the user sees it: its menu text without the & and the "..."
+        (and without a Chinese menu's access key after the name: "文本框(&X)")."""
+        text = re.sub(r"\(&[^&)]\)", "", a.text().split("\t")[0])
+        return text.replace("&&", "\x00").replace("&", "").replace("\x00", "&").strip() \
+            .rstrip(".")
 
     def _shortcut_actions(self):
         """{stable id: QAction} for every action that can have a shortcut. The id is the
@@ -7076,7 +7091,14 @@ class MainWindow(QMainWindow):
         if not self._manual.isVisible():
             a = getattr(self, "tool_actions", {}).get(self.tool)
             if a is not None and self.tool not in ("select", "hand"):
-                self._manual.show_topic(self.action_name(a))
+                name = self.action_name(a)
+                if not self._manual.show_topic(name):
+                    # show_topic looks for a whole word, and Chinese has no spaces between
+                    # words ("删除线" in "高亮、下划线和删除线"): there, a topic with the
+                    # name anywhere in its title
+                    title = _topic_with(self._manual, name)
+                    if title:
+                        self._manual.show_topic(title)
         self._manual.show()
         self._manual.raise_()
         self._manual.activateWindow()

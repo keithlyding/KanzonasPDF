@@ -9,6 +9,38 @@ Spanish translation under `## <version> (es)`. The Windows build fails without t
 translation under `## <version> (it)` is shown to Italian users (since 1.13); without one they
 see the English.
 
+## 1.21
+
+**New**
+- The user manual (Help > User manual, F1) in Simplified Chinese, when the interface is in Chinese. It's a first version translated with AI: if something reads wrong or unnatural, please say so in issue #175 on GitHub.
+
+**Fixed**
+- In Chinese, a text line's size left as it was in Properties now reads 保持该行的字号 (keep the line's font size), not 保持线条大小 (keep the line's size, as for a drawn line).
+
+## 1.21 (es)
+
+**Nuevo**
+- El manual del usuario (Ayuda > Manual del usuario, F1) en chino simplificado, cuando la interfaz está en chino. Es una primera versión traducida con IA: si algo se lee mal o poco natural, díganos en el issue #175 de GitHub.
+
+**Corregido**
+- En chino, el tamaño de una línea de texto que se deja como estaba en Propiedades se lee ahora 保持该行的字号 (mantener el tamaño de letra de la línea), no 保持线条大小 (el tamaño de una línea dibujada).
+
+## 1.21 (it)
+
+**Novità**
+- Il manuale utente (Guida > Manuale utente, F1) in cinese semplificato, quando l'interfaccia è in cinese. È una prima versione tradotta con l'IA: se qualcosa suona sbagliato o poco naturale, segnalalo nell'issue #175 su GitHub.
+
+**Corretto**
+- In cinese, la dimensione di una riga di testo lasciata com'era in Proprietà ora si legge 保持该行的字号 (mantieni la dimensione del carattere della riga), non 保持线条大小 (la dimensione di una linea disegnata).
+
+## 1.21 (zh_CN)
+
+**新增**
+- 界面为中文时，用户手册（帮助 > 用户手册，F1）现在也是简体中文。这是用 AI 翻译的第一版：如果有读起来不对或不自然的地方，请在 GitHub 的 issue #175 中告诉我们。
+
+**修复**
+- 在“属性”中保持文本行原有字号时，现在显示“保持该行的字号”，而不是“保持线条大小”（那是指绘制的线条）。
+
 ## 1.20.16
 
 **Fixed**

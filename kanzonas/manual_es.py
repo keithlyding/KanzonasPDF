@@ -5050,9 +5050,9 @@ seguir ajustando.</li>
 <ul>
 <li><b>Tema</b>: Igual que Windows (Igual que el sistema en Linux y macOS), Claro u Oscuro.</li>
 <li><b>Idioma</b>: Automático (el idioma de Windows, o del sistema en Linux y macOS), English,
-Español o Italiano: los menús, los mensajes y este manual. 简体中文 (chino simplificado): los
-menús y los mensajes, con este manual en inglés; Automático lo elige en un sistema en chino con
-caracteres simplificados. El cambio se ve la próxima vez que se inicia KanzonasPDF.</li>
+Español, Italiano o 简体中文 (chino simplificado): los menús, los mensajes y este manual
+(Automático elige el chino en un sistema en chino con caracteres simplificados). El cambio se ve
+la próxima vez que se inicia KanzonasPDF.</li>
 <li><b>Cinta (en lugar de barras de herramientas)</b>, <b>Mostrar nombres de grupo en la
 cinta</b>, <b>Mostrar barra de menús</b> (no en un Mac, donde la barra de menús está siempre en
 la parte superior de la pantalla), <b>Mostrar etiquetas de texto en las barras de

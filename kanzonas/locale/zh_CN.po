@@ -11637,7 +11637,7 @@ msgstr "边框宽度"
 
 #: properties.py:583
 msgid "Keep the line's size"
-msgstr "保持线条大小"
+msgstr "保持该行的字号"
 
 #: properties.py:585
 msgid "Text size"
