@@ -280,9 +280,9 @@ remplacer du texte, et voir deux endroits à la fois.</p>
 <h3 id="navigate-0">Page suivante / précédente</h3>
 <p class="where">Affichage &gt; Atteindre ; les boutons &#9664; &#9654; à côté du numéro de page dans la barre
 du bas</p>
-<ul><li>Page suivante ou précédente : Droite ou Gauche, Pg suiv ou Pg préc.</li><li>Première ou dernière page : Origine ou Fin.</li><li>Aller à la page : Ctrl+G.</li></ul>
+<ul><li>Page suivante ou précédente : Droite ou Gauche, Pg suiv ou Pg préc.</li><li>Première ou dernière page : Origine ou Fin.</li><li>Aller à la page : Ctrl+Alt+G.</li></ul>
 <p>Tapez un numéro de page dans la zone de page et appuyez sur Entrée pour vous y rendre. <b>Affichage &gt; Atteindre &gt; Aller à
-la page...</b> (Ctrl+G) place le curseur dans la zone de page, prêt pour un numéro. Avec les barres d'outils
+la page...</b> (Ctrl+Alt+G) place le curseur dans la zone de page, prêt pour un numéro. Avec les barres d'outils
 classiques, les boutons et la zone de page se trouvent dans la barre d'outils.</p>
 <p>Affichage &gt; Atteindre contient aussi <b>Page suivante</b>, <b>Page précédente</b>, <b>Première page</b> et <b>Dernière
 page</b> : la palette de commandes et la ligne de commande CAO les trouvent donc aussi (« page suivante », « dernière
@@ -2027,12 +2027,12 @@ ils rendent les intervalles égaux, et les deux éléments extérieurs restent e
 <p>Lorsque des images ou des formes de la page elle-même sont sélectionnées (outil Modifier les objets), elles modifient plutôt leur
 ordre dans la page (voir <a href="#editobjects-9">Ordre de superposition</a>).</p>
 <h3 id="arrange-4">Grouper</h3>
-<p class="shortcut">Ctrl+Maj+G</p>
+<p class="shortcut">Ctrl+G</p>
 <p class="where">Menu Organiser ; onglet Organiser, groupe Groupe ; le menu contextuel</p>
 <p><b>Grouper</b> fait des annotations sélectionnées un seul groupe : un clic sur l'une d'elles les sélectionne toutes, si bien
 qu'elles se déplacent, se copient, changent de style (Propriétés) et se suppriment ensemble. Les copies forment aussi un groupe.</p>
 <ul>
-<li><b>Dissocier</b> (Ctrl+Alt+G) les rend de nouveau indépendantes.</li>
+<li><b>Dissocier</b> (Ctrl+Maj+G) les rend de nouveau indépendantes.</li>
 <li>Grouper des groupes déjà formés parmi elles crée un groupe plus grand.</li>
 <li>Aligner et Répartir déplacent un groupe comme un seul élément, si bien que ses annotations conservent leur place dans celui-ci.</li>
 </ul>
@@ -2291,7 +2291,7 @@ le groupe.</p>
 <p>Un groupe qui remplit toute la page n'est pas sélectionné par un clic (sinon la feuille serait saisie à chaque clic
 sur une zone vierge) : tracez un cadre de sélection autour de la page pour le sélectionner.</p>
 <ul>
-<li>Clic droit &gt; <b>Grouper</b> (Ctrl+Maj+G) réunit les lignes, formes, images, textes
+<li>Clic droit &gt; <b>Grouper</b> (Ctrl+G) réunit les lignes, formes, images, textes
 et groupes sélectionnés en un seul groupe (voir <a href="#arrange-drawing">Grouper le dessin propre à la page</a>).</li>
 <li>Clic droit sur un groupe &gt; <b>Dissocier</b> pour le décomposer : son aspect ne change pas, mais ses formes
 et images deviennent des objets distincts que vous pouvez sélectionner un par un, et son texte peut être modifié avec
@@ -5202,11 +5202,11 @@ un Mac, le tableau affiche les touches du Mac.</p>
 <tr><td>Ctrl+D</td><td>Dupliquer les annotations sélectionnées (avec Modifier les objets, le texte, les images et les formes sélectionnés ; les pages, dans la liste des pages)</td></tr>
 <tr><td>Suppr (dans la liste des pages)</td><td>Supprimer les pages sélectionnées</td></tr>
 <tr><td>Ctrl+L</td><td>Verrouiller la sélection (les annotations sélectionnées)</td></tr>
-<tr><td>Ctrl+Maj+G / Ctrl+Alt+G</td><td>Grouper / Dissocier les annotations sélectionnées, ou les lignes, formes et images sélectionnées de la page</td></tr>
+<tr><td>Ctrl+G / Ctrl+Maj+G</td><td>Grouper / Dissocier les annotations sélectionnées, ou les lignes, formes et images sélectionnées de la page</td></tr>
 <tr><td>Ctrl+Maj+] / Ctrl+] / Ctrl+[ / Ctrl+Maj+[</td><td>Mettre au premier plan / Avancer / Reculer / Mettre en arrière-plan</td></tr>
 <tr><td>Gauche / Droite, Pg préc / Pg suiv</td><td>Page précédente / suivante</td></tr>
 <tr><td>Origine / Fin</td><td>Première / dernière page</td></tr>
-<tr><td>Ctrl+G</td><td>Atteindre la page (la zone de page)</td></tr>
+<tr><td>Ctrl+Alt+G</td><td>Aller à la page (la zone de page)</td></tr>
 <tr><td>Tab / Maj+Tab</td><td>Champ de formulaire suivant / précédent (Espace ou Entrée le remplit)</td></tr>
 <tr><td>Touches fléchées (quelque chose de sélectionné)</td><td>Le déplacer de 1 pt ; avec Maj, de 10 pt ; avec Ctrl, de 0,1 pt</td></tr>
 <tr><td>Ctrl+Maj+Plus / Moins</td><td>Faire pivoter la page vers la droite / la gauche</td></tr>

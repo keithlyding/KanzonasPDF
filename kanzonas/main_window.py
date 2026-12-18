@@ -1046,7 +1046,7 @@ class MainWindow(QMainWindow):
     def _group_cmd_tip():
         return tr("Group the selected markups, or the selected lines, shapes, pictures and text "
                   "of the page: a click on one selects them all, to move, copy or delete them "
-                  "together (Ctrl+Shift+G)")
+                  "together (Ctrl+G)")
 
     def _act(self, text, slot, shortcut=None, tip=None):
         a = _action(text, self)
@@ -1206,9 +1206,11 @@ class MainWindow(QMainWindow):
         self.a_copy_pages = self._act(tr("Copy pa&ges"), lambda: self._page_clip("copy"))
         self.a_cut_pages = self._act(tr("Cut pages"), lambda: self._page_clip("cut"))
         self.a_paste_pages = self._act(tr("Paste pages after selected"), lambda: self._page_clip("paste"))
-        self.a_find_next = self._act(tr("Find next"), lambda: self._find(False), QKeySequence.FindNext)
-        self.a_find_prev = self._act(tr("Find previous"), lambda: self._find(True),
-                                     QKeySequence.FindPrevious)
+        # F3 and Shift+F3 on every system, as the manual says: Qt's own Find next is Ctrl+G
+        # (Cmd+G) on a Mac and on GNOME, the key of Group since 1.23.1 (and of Go to page
+        # before it), where a key on two commands runs neither
+        self.a_find_next = self._act(tr("Find next"), lambda: self._find(False), "F3")
+        self.a_find_prev = self._act(tr("Find previous"), lambda: self._find(True), "Shift+F3")
         self.a_zoom_in = self._act(tr("Zoom &in"), lambda: v() and v().zoom_in(), QKeySequence.ZoomIn)
         self.a_zoom_out = self._act(tr("Zoom &out"), lambda: v() and v().zoom_out(),
                                     QKeySequence.ZoomOut)
@@ -1241,7 +1243,7 @@ class MainWindow(QMainWindow):
                                       tip=tr("First page (Home)"))
         self.a_last_page = self._act(tr("&Last page"), lambda: self._step_page(10 ** 9),
                                      tip=tr("Last page (End)"))
-        self.a_goto_page = self._act(tr("&Go to page..."), self._goto_page_box, "Ctrl+G",
+        self.a_goto_page = self._act(tr("&Go to page..."), self._goto_page_box, "Ctrl+Alt+G",
                                      tip=tr("Type a page number in the page box and press Enter"))
         self.a_sidebar = self._act(tr("Page &thumbnails"), self._toggle_sidebar, "F4")
         self.a_sidebar.setCheckable(True)
@@ -1721,12 +1723,12 @@ class MainWindow(QMainWindow):
         self.a_unlock_all = self._act(tr("&Unlock all markups"), lambda: self._unlock_all())
         # (1.12) groups of markups, and flipping, as Bluebeam's Group and Flip
         self.a_group = self._act(tr("&Group"), lambda: self.view() and
-                                 self.view().group_selection(), "Ctrl+Shift+G",
+                                 self.view().group_selection(), "Ctrl+G",
                                  tip=self._group_cmd_tip())
         self.a_ungroup = self._act(tr("U&ngroup"), lambda: self.view() and
-                                   self.view().ungroup_selection(), "Ctrl+Alt+G",
+                                   self.view().ungroup_selection(), "Ctrl+Shift+G",
                                    tip=tr("Ungroup the selected group: its markups, or its lines, shapes "
-                                          "and pictures, are on their own again (Ctrl+Alt+G)"))
+                                          "and pictures, are on their own again (Ctrl+Shift+G)"))
         self.a_flip_h = self._act(tr("Flip &horizontally"), lambda: self.view() and
                                   self.view().flip_selection(True),
                                   tip=tr("Mirror the selection left for right, across its "
@@ -6257,7 +6259,7 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _goto_page_box(self):
-        """View > Go to > Go to page... (Ctrl+G): the page box, ready to type a number in."""
+        """View > Go to > Go to page... (Ctrl+Alt+G): the page box, ready to type a number in."""
         if self.view() is None:
             return
         box = self.page_spin

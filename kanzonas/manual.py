@@ -284,9 +284,9 @@ replace text, and see two places at once.</p>
 <h3 id="navigate-0">Next / previous page</h3>
 <p class="where">View &gt; Go to; the &#9664; &#9654; buttons beside the page number on the bottom
 bar</p>
-<ul><li>Next or previous page: Right or Left arrow, Page Down or Page Up.</li><li>First or last page: Home or End.</li><li>Go to page: Ctrl+G.</li></ul>
+<ul><li>Next or previous page: Right or Left arrow, Page Down or Page Up.</li><li>First or last page: Home or End.</li><li>Go to page: Ctrl+Alt+G.</li></ul>
 <p>Type a page number in the page box and press Enter to go there. <b>View &gt; Go to &gt; Go to
-page...</b> (Ctrl+G) puts the cursor in the page box, ready for a number. With the classic
+page...</b> (Ctrl+Alt+G) puts the cursor in the page box, ready for a number. With the classic
 toolbars, the buttons and the page box are in the toolbar.</p>
 <p>View &gt; Go to also has <b>Next page</b>, <b>Previous page</b>, <b>First page</b> and <b>Last
 page</b>, so the command palette and the CAD command line find them too ("next page", "last
@@ -2033,12 +2033,12 @@ group</p>
 <p>With pictures or shapes of the page itself selected (Edit objects tool), they change their
 order on the page instead (see <a href="#editobjects-9">Stacking order</a>).</p>
 <h3 id="arrange-4">Group</h3>
-<p class="shortcut">Ctrl+Shift+G</p>
+<p class="shortcut">Ctrl+G</p>
 <p class="where">Arrange menu; Arrange tab, Group group; the right-click menu</p>
 <p><b>Group</b> makes the selected markups one group: a click on any of them selects them all, so
 they move, copy, change style (Properties) and delete together. Copies are a group too.</p>
 <ul>
-<li><b>Ungroup</b> (Ctrl+Alt+G) makes them separate again.</li>
+<li><b>Ungroup</b> (Ctrl+Shift+G) makes them separate again.</li>
 <li>Grouping groups already grouped among them makes one bigger group.</li>
 <li>Align and Distribute move a group as one item, so its markups keep their places in it.</li>
 </ul>
@@ -2297,7 +2297,7 @@ the group.</p>
 <p>A group that fills the whole page isn't picked by a click (that would grab the sheet whenever
 you click blank paper): drag a selection box around the page to select it.</p>
 <ul>
-<li>Right-click &gt; <b>Group</b> (Ctrl+Shift+G) makes the selected lines, shapes, pictures, text
+<li>Right-click &gt; <b>Group</b> (Ctrl+G) makes the selected lines, shapes, pictures, text
 and groups one group (see <a href="#arrange-drawing">Grouping the page's own drawing</a>).</li>
 <li>Right-click a group &gt; <b>Ungroup</b> to take it apart: it looks the same, but its shapes
 and pictures become separate objects you can select one by one, and its text can be changed with
@@ -5136,11 +5136,11 @@ a Mac, the table shows the Mac's keys.</p>
 <tr><td>Ctrl+D</td><td>Duplicate selected markups (with Edit objects, the selected text, pictures and shapes; pages, in the page list)</td></tr>
 <tr><td>Delete (in the page list)</td><td>Delete the selected pages</td></tr>
 <tr><td>Ctrl+L</td><td>Lock selected (the selected markups)</td></tr>
-<tr><td>Ctrl+Shift+G / Ctrl+Alt+G</td><td>Group / Ungroup the selected markups, or the page's selected lines, shapes and pictures</td></tr>
+<tr><td>Ctrl+G / Ctrl+Shift+G</td><td>Group / Ungroup the selected markups, or the page's selected lines, shapes and pictures</td></tr>
 <tr><td>Ctrl+Shift+] / Ctrl+] / Ctrl+[ / Ctrl+Shift+[</td><td>Bring to front / Bring forward / Send backward / Send to back</td></tr>
 <tr><td>Left / Right, Page Up / Page Down</td><td>Previous / next page</td></tr>
 <tr><td>Home / End</td><td>First / last page</td></tr>
-<tr><td>Ctrl+G</td><td>Go to page (the page box)</td></tr>
+<tr><td>Ctrl+Alt+G</td><td>Go to page (the page box)</td></tr>
 <tr><td>Tab / Shift+Tab</td><td>Next / previous form field (Space or Enter fills it)</td></tr>
 <tr><td>Arrow keys (something selected)</td><td>Move it 1 pt; with Shift 10 pt; with Ctrl 0.1 pt</td></tr>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>Rotate page right / left</td></tr>

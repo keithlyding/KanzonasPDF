@@ -14,31 +14,55 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 
 **New**
 - Document tabs shrink to fit: with more files open than fit at the usual width, every tab gets narrower together to fit the window, and the scroll arrows appear only once they're as narrow as they go.
+- Ctrl+G now groups (Group) and Ctrl+Shift+G ungroups (Ungroup), as in PowerPoint, Inkscape and Bluebeam. Go to page moved to Ctrl+Alt+G. A shortcut you changed yourself stays as you set it.
+
+**Fixed**
+- On a Mac (and some Linux desktops), Find next's shortcut was the same as Go to page's, so neither worked. Find next is now F3 and Find previous Shift+F3 everywhere.
 
 ## 1.23.1 (es)
 
 **Nuevo**
 - Las pestañas de documentos se estrechan para caber: con más archivos abiertos de los que caben con el ancho normal, todas las pestañas se estrechan a la vez para caber en la ventana, y las flechas para desplazarse solo aparecen cuando ya no pueden estrecharse más.
+- Ctrl+G ahora agrupa y Ctrl+Shift+G desagrupa, como en PowerPoint, Inkscape y Bluebeam. Ir a la página pasó a Ctrl+Alt+G. Un método abreviado que usted cambió se queda como lo dejó.
+
+**Corregido**
+- En Mac (y en algunos escritorios Linux), el método abreviado de Buscar siguiente era el mismo que el de Ir a la página, así que ninguno funcionaba. Buscar siguiente es ahora F3 y Buscar anterior Shift+F3 en todos los sistemas.
 
 ## 1.23.1 (it)
 
 **Novità**
 - Le schede dei documenti si restringono per starci: con più file aperti di quanti ne stiano alla larghezza normale, tutte le schede si restringono insieme per stare nella finestra, e le frecce per scorrerle compaiono solo quando non possono restringersi di più.
+- Ctrl+G ora raggruppa (Raggruppa) e Ctrl+Shift+G separa (Separa), come in PowerPoint, Inkscape e Bluebeam. Vai a pagina è passato a Ctrl+Alt+G. Una scorciatoia che hai cambiato tu resta come l'hai impostata.
+
+**Corretto**
+- Su Mac (e su alcuni desktop Linux) la scorciatoia di Trova successivo era la stessa di Vai a pagina, quindi nessuna delle due funzionava. Trova successivo ora è F3 e Trova precedente Shift+F3 ovunque.
 
 ## 1.23.1 (zh_CN)
 
 **新增**
 - 文档标签页会缩小以适应窗口：打开的文件按正常宽度放不下时，所有标签页会一起变窄以适应窗口，只有变到最窄后才会出现滚动箭头。
+- Ctrl+G 现在用于编组，Ctrl+Shift+G 用于取消编组，与 PowerPoint、Inkscape 和 Bluebeam 一致。转到页面改为 Ctrl+Alt+G。您自己更改过的快捷键保持不变。
+
+**修复**
+- 在 Mac（以及部分 Linux 桌面）上，“查找下一个”的快捷键与“转到页面”相同，导致两者都无法使用。现在在所有系统上，“查找下一个”为 F3，“查找上一个”为 Shift+F3。
 
 ## 1.23.1 (de)
 
 **Neu**
 - Dokument-Registerkarten werden schmaler, damit sie passen: Sind mehr Dateien geöffnet, als in der normalen Breite Platz haben, werden alle Registerkarten gemeinsam schmaler, bis sie ins Fenster passen, und die Pfeile zum Blättern erscheinen erst, wenn sie nicht schmaler werden können.
+- Strg+G gruppiert jetzt und Strg+Umschalt+G hebt die Gruppierung auf, wie in PowerPoint, Inkscape und Bluebeam. Gehe zu Seite liegt jetzt auf Strg+Alt+G. Eine Tastenkombination, die Sie selbst geändert haben, bleibt so, wie Sie sie eingestellt haben.
+
+**Behoben**
+- Auf dem Mac (und auf manchen Linux-Desktops) hatte Weitersuchen dieselbe Tastenkombination wie Gehe zu Seite, sodass keine von beiden funktionierte. Weitersuchen ist jetzt überall F3 und Rückwärts suchen Umschalt+F3.
 
 ## 1.23.1 (fr)
 
 **Nouveautés**
 - Les onglets des documents rétrécissent pour tenir : avec plus de fichiers ouverts qu'il n'en tient à la largeur normale, tous les onglets rétrécissent ensemble pour tenir dans la fenêtre, et les flèches de défilement n'apparaissent que lorsqu'ils ne peuvent plus rétrécir.
+- Ctrl+G groupe désormais et Ctrl+Maj+G dissocie, comme dans PowerPoint, Inkscape et Bluebeam. Aller à la page passe à Ctrl+Alt+G. Un raccourci que vous avez modifié vous-même reste tel que vous l'avez défini.
+
+**Corrections**
+- Sur Mac (et sur certains bureaux Linux), le raccourci de Suivant (la recherche) était le même que celui d'Aller à la page, si bien qu'aucun des deux ne fonctionnait. Suivant est maintenant F3 et Précédent Maj+F3 partout.
 
 ## 1.23
 

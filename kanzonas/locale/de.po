@@ -5820,8 +5820,8 @@ msgid "Icons on the left edge that open and close the panels, several at once"
 msgstr "Symbole am linken Rand, die die Bereiche öffnen und schließen, auch mehrere gleichzeitig"
 
 #: main_window.py:1025
-msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+Shift+G)"
-msgstr "Ausgewählte Markierungen gruppieren oder die ausgewählten Linien, Formen, Bilder und Texte der Seite: Ein Klick auf eines wählt alle aus, um sie gemeinsam zu verschieben, zu kopieren oder zu löschen (Strg+Umschalt+G)"
+msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+G)"
+msgstr "Ausgewählte Markierungen gruppieren oder die ausgewählten Linien, Formen, Bilder und Texte der Seite: Ein Klick auf eines wählt alle aus, um sie gemeinsam zu verschieben, zu kopieren oder zu löschen (Strg+G)"
 
 #: main_window.py:1051
 msgid "Add bookmark at current &view"
@@ -7116,8 +7116,8 @@ msgid "U&ngroup"
 msgstr "Gruppierung &aufheben"
 
 #: main_window.py:1706
-msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Alt+G)"
-msgstr "Gruppierung der ausgewählten Gruppe aufheben: Ihre Markierungen bzw. ihre Linien, Formen und Bilder sind wieder einzeln (Strg+Alt+G)"
+msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Shift+G)"
+msgstr "Gruppierung der ausgewählten Gruppe aufheben: Ihre Markierungen bzw. ihre Linien, Formen und Bilder sind wieder einzeln (Strg+Umschalt+G)"
 
 #: main_window.py:1708
 msgid "Flip &horizontally"

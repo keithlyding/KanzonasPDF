@@ -145,8 +145,8 @@ MANUAL = """
 <p class="intro">翻页、跳转和返回、缩放和平移、打开和创建链接、查找和替换文本，以及同时查看两个位置。</p>
 <h3 id="navigate-0">下一页 / 上一页</h3>
 <p class="where">视图 &gt; 转到；底部栏上页码旁的 &#9664; &#9654; 按钮</p>
-<ul><li>下一页或上一页：右方向键或左方向键、Page Down 或 Page Up。</li><li>第一页或最后一页：Home 或 End。</li><li>转到页面：Ctrl+G。</li></ul>
-<p>在页码框中输入页码并按 Enter 即可转到该页。<b>视图 &gt; 转到 &gt; 转到页面...</b>（Ctrl+G）会将光标放到页码框中，以便输入页码。使用经典工具栏时，这些按钮和页码框位于工具栏中。</p>
+<ul><li>下一页或上一页：右方向键或左方向键、Page Down 或 Page Up。</li><li>第一页或最后一页：Home 或 End。</li><li>转到页面：Ctrl+Alt+G。</li></ul>
+<p>在页码框中输入页码并按 Enter 即可转到该页。<b>视图 &gt; 转到 &gt; 转到页面...</b>（Ctrl+Alt+G）会将光标放到页码框中，以便输入页码。使用经典工具栏时，这些按钮和页码框位于工具栏中。</p>
 <p>“视图 &gt; 转到”中还有<b>下一页</b>、<b>上一页</b>、<b>第一页</b>和<b>最后一页</b>，因此命令面板和 CAD 命令行也能找到它们（“下一页”、“最后一页”）。</p>
 <h3 id="navigate-1">后退 / 前进</h3>
 <p class="shortcut">Alt+Left / Alt+Right</p>
@@ -1278,11 +1278,11 @@ MANUAL = """
 </table>
 <p>选中页面本身的图片或形状（编辑对象工具）时，这些命令会改为更改它们在页面上的顺序（请参阅<a href="#editobjects-9">叠放顺序</a>）。</p>
 <h3 id="arrange-4">编组</h3>
-<p class="shortcut">Ctrl+Shift+G</p>
+<p class="shortcut">Ctrl+G</p>
 <p class="where">排列菜单；排列选项卡，编组组；右键菜单</p>
 <p><b>编组</b>将所选标注合为一组：单击其中任何一个即可全部选中，因此它们会一起移动、复制、更改样式（属性）和删除。副本也是一组。</p>
 <ul>
-<li><b>取消编组</b>（Ctrl+Alt+G）使它们重新分开。</li>
+<li><b>取消编组</b>（Ctrl+Shift+G）使它们重新分开。</li>
 <li>将其中已编组的组再一起编组，会形成一个更大的组。</li>
 <li>对齐和分布将组作为一个项目移动，因此组内标注的相对位置保持不变。</li>
 </ul>
@@ -1456,7 +1456,7 @@ MANUAL = """
 <p>页面作为一个整体放置的图形组（拼合后的标注和图章会变成这种组，有些程序也会将整张图纸导出为一个组）会作为一个对象被选择、移动、调整大小、旋转、删除和更改叠放顺序，与 Acrobat 和 PDF-XChange 相同。单击组内的文本会选中该组。</p>
 <p>填满整个页面的组不会通过单击选取（否则每次单击空白纸面都会抓起整张图纸）：请围绕页面拖出选择框来选中它。</p>
 <ul>
-<li>右键单击 &gt; <b>编组</b>（Ctrl+Shift+G）将所选的线条、形状、图片、文本和组合为一个组（请参阅<a href="#arrange-drawing">将页面本身的图形编组</a>）。</li>
+<li>右键单击 &gt; <b>编组</b>（Ctrl+G）将所选的线条、形状、图片、文本和组合为一个组（请参阅<a href="#arrange-drawing">将页面本身的图形编组</a>）。</li>
 <li>右键单击组 &gt; <b>取消编组</b>即可将其拆开：外观不变，但其中的形状和图片会成为可逐个选择的单独对象，其中的文本也可以用编辑文本更改。</li>
 <li>只包含另一个组的组（许多程序都这样写入）会一次拆开；内部含有多个组的组在一次取消编组后仍保留这些组。</li>
 </ul>
@@ -3338,11 +3338,11 @@ Support/KanzonasPDF/KanzonasPDF</li>
 <tr><td>Ctrl+D</td><td>为所选标注创建副本（使用“编辑对象”时为所选文本、图片和形状；在页面列表中为页面）</td></tr>
 <tr><td>Delete (在页面列表中)</td><td>删除所选页面</td></tr>
 <tr><td>Ctrl+L</td><td>锁定所选项（所选标注）</td></tr>
-<tr><td>Ctrl+Shift+G / Ctrl+Alt+G</td><td>编组 / 取消编组（所选标注，或页面中所选的线条、形状和图片）</td></tr>
+<tr><td>Ctrl+G / Ctrl+Shift+G</td><td>编组 / 取消编组（所选标注，或页面中所选的线条、形状和图片）</td></tr>
 <tr><td>Ctrl+Shift+] / Ctrl+] / Ctrl+[ / Ctrl+Shift+[</td><td>置于顶层 / 上移一层 / 下移一层 / 置于底层</td></tr>
 <tr><td>Left / Right, Page Up / Page Down</td><td>上一页 / 下一页</td></tr>
 <tr><td>Home / End</td><td>第一页 / 最后一页</td></tr>
-<tr><td>Ctrl+G</td><td>转到页面（页码框）</td></tr>
+<tr><td>Ctrl+Alt+G</td><td>转到页面（页码框）</td></tr>
 <tr><td>Tab / Shift+Tab</td><td>下一个 / 上一个表单域（按 Space 或 Enter 填写）</td></tr>
 <tr><td>方向键 (已选中对象时)</td><td>移动 1 磅；按住 Shift 为 10 磅；按住 Ctrl 为 0.1 磅</td></tr>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>向右旋转页面 / 向左旋转页面</td></tr>

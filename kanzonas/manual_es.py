@@ -307,9 +307,9 @@ buscar y reemplazar texto, y ver dos lugares a la vez.</p>
 <h3 id="navigate-0">Página siguiente / anterior</h3>
 <p class="where">Ver &gt; Ir a; los botones &#9664; &#9654; junto al número de página en la
 barra inferior</p>
-<ul><li>Página siguiente o anterior: flecha derecha o izquierda, Av Pág o Re Pág.</li><li>Primera o última página: Inicio o Fin.</li><li>Ir a la página: Ctrl+G.</li></ul>
+<ul><li>Página siguiente o anterior: flecha derecha o izquierda, Av Pág o Re Pág.</li><li>Primera o última página: Inicio o Fin.</li><li>Ir a la página: Ctrl+Alt+G.</li></ul>
 <p>Escriba un número de página en el cuadro de página y presione Enter para ir a ella. <b>Ver
-&gt; Ir a &gt; Ir a la página...</b> (Ctrl+G) pone el cursor en el cuadro de página, listo para
+&gt; Ir a &gt; Ir a la página...</b> (Ctrl+Alt+G) pone el cursor en el cuadro de página, listo para
 un número. Con las barras de herramientas clásicas, los botones y el cuadro de página están en la
 barra de herramientas.</p>
 <p>Ver &gt; Ir a también tiene <b>Página siguiente</b>, <b>Página anterior</b>, <b>Primera
@@ -2203,13 +2203,13 @@ pestaña CAD, grupo Editar</p>
 en su lugar, el orden de esos objetos en la página (vea
 <a href="#editobjects-9">Orden de apilamiento</a>).</p>
 <h3 id="arrange-4">Agrupar</h3>
-<p class="shortcut">Ctrl+Shift+G</p>
+<p class="shortcut">Ctrl+G</p>
 <p class="where">Menú Organizar; pestaña Organizar, grupo Grupo; el menú del botón derecho</p>
 <p><b>Agrupar</b> hace de las marcas seleccionadas un grupo: un clic en cualquiera las selecciona
 todas, así que se mueven, se copian, cambian de estilo (Propiedades) y se eliminan juntas. Sus
 copias también son un grupo.</p>
 <ul>
-<li><b>Desagrupar</b> (Ctrl+Alt+G) las vuelve a separar.</li>
+<li><b>Desagrupar</b> (Ctrl+Shift+G) las vuelve a separar.</li>
 <li>Agrupar grupos que ya estaban agrupados entre ellas forma un grupo más grande.</li>
 <li>Alinear y Distribuir mueven un grupo como un solo elemento, así que sus marcas mantienen su
 lugar en él.</li>
@@ -2494,7 +2494,7 @@ en Acrobat y PDF-XChange. Un clic en el texto de un grupo selecciona el grupo.</
 que hiciera clic en papel en blanco): arrastre un cuadro de selección alrededor de la página para
 seleccionarlo.</p>
 <ul>
-<li>Botón derecho &gt; <b>Agrupar</b> (Ctrl+Shift+G) hace de las líneas, formas, imágenes, texto y
+<li>Botón derecho &gt; <b>Agrupar</b> (Ctrl+G) hace de las líneas, formas, imágenes, texto y
 grupos seleccionados un solo grupo (vea
 <a href="#arrange-drawing">Agrupar el dibujo propio de la página</a>).</li>
 <li>Haga clic con el botón derecho en un grupo &gt; <b>Desagrupar</b> para separarlo: se ve igual,
@@ -5591,11 +5591,11 @@ tecla presionada. En un Mac, la tabla muestra las teclas del Mac.</p>
 <tr><td>Ctrl+D</td><td>Duplicar las marcas seleccionadas (con Editar objetos, el texto, las imágenes y las formas seleccionados; las páginas, en la lista de páginas)</td></tr>
 <tr><td>Supr (en la lista de páginas)</td><td>Eliminar las páginas seleccionadas</td></tr>
 <tr><td>Ctrl+L</td><td>Bloquear lo seleccionado (las marcas seleccionadas)</td></tr>
-<tr><td>Ctrl+Shift+G / Ctrl+Alt+G</td><td>Agrupar / Desagrupar las marcas seleccionadas, o las líneas, formas e imágenes de la página seleccionadas</td></tr>
+<tr><td>Ctrl+G / Ctrl+Shift+G</td><td>Agrupar / Desagrupar las marcas seleccionadas, o las líneas, formas e imágenes de la página seleccionadas</td></tr>
 <tr><td>Ctrl+Shift+] / Ctrl+] / Ctrl+[ / Ctrl+Shift+[</td><td>Traer al frente / Traer adelante / Enviar atrás / Enviar al fondo</td></tr>
 <tr><td>Izquierda / Derecha, Re Pág / Av Pág</td><td>Página anterior / siguiente</td></tr>
 <tr><td>Inicio / Fin</td><td>Primera / última página</td></tr>
-<tr><td>Ctrl+G</td><td>Ir a la página (el cuadro de página)</td></tr>
+<tr><td>Ctrl+Alt+G</td><td>Ir a la página (el cuadro de página)</td></tr>
 <tr><td>Tab / Shift+Tab</td><td>Campo de formulario siguiente / anterior (Espacio o Enter lo rellena)</td></tr>
 <tr><td>Teclas de flecha (con algo seleccionado)</td><td>Moverlo 1 pt; con Shift, 10 pt; con Ctrl, 0.1 pt</td></tr>
 <tr><td>Ctrl+Shift+Plus / Minus</td><td>Girar página a la derecha / a la izquierda</td></tr>
