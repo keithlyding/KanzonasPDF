@@ -5060,8 +5060,7 @@ continuare a regolare.</li>
 <li><b>Tema</b>: Come Windows (Come il sistema su Linux e macOS), Chiaro o Scuro.</li>
 <li><b>Lingua</b>: Automatica (la lingua di Windows, o del sistema su Linux e macOS), English,
 Español, Italiano, 简体中文 (cinese semplificato), Deutsch o Français: menu, messaggi e questo
-manuale (in tedesco e francese, menu e messaggi, con questo manuale in inglese per ora).
-Automatica sceglie il cinese su un sistema in cinese con caratteri semplificati. La modifica vale
+manuale. Automatica sceglie il cinese su un sistema in cinese con caratteri semplificati. La modifica vale
 dal prossimo avvio di KanzonasPDF.</li>
 <li><b>Barra multifunzione (al posto delle barre degli strumenti)</b>, <b>Mostra i nomi dei
 gruppi sulla barra multifunzione</b>, <b>Mostra barra dei menu</b> (non su un Mac, dove la barra

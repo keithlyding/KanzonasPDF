@@ -24,7 +24,8 @@ from PySide6.QtWidgets import QApplication, QDialog, QLabel  # noqa: E402
 
 APP = QApplication.instance() or QApplication([])
 
-from kanzonas import macos, manual, manual_es, manual_it, manual_zh_CN, text_edit, updates  # noqa: E402
+from kanzonas import (macos, manual, manual_de, manual_es, manual_fr, manual_it,  # noqa: E402
+                      manual_zh_CN, text_edit, updates)
 
 
 def mac():
@@ -350,6 +351,24 @@ class Manual(unittest.TestCase):
         self.assertIn("<td>Cmd+Q</td><td>退出（KanzonasPDF 菜单）</td>", t)
         self.assertIn("<td>Cmd+Option+F</td>", t)
 
+    def test_in_german(self):
+        # (the German manual writes Strg and Umschalt, as German keyboards and Qt do)
+        t = self.table(manual.for_mac(manual_de.MANUAL, "de"))
+        self.assertNotIn("Strg+", t)
+        self.assertNotIn("Ctrl+", t)
+        self.assertNotIn("Shift+", t)
+        self.assertIn("Umschalt+", t)
+        self.assertIn("<td>Cmd+Q</td><td>Beenden (Menü KanzonasPDF)</td>", t)
+        self.assertIn("<td>Cmd+Wahltaste+F</td>", t)
+
+    def test_in_french(self):
+        t = self.table(manual.for_mac(manual_fr.MANUAL, "fr"))
+        self.assertNotIn("Ctrl+", t)
+        self.assertNotIn("Shift+", t)
+        self.assertIn("Maj+", t)
+        self.assertIn("<td>Cmd+Q</td><td>Quitter (menu KanzonasPDF)</td>", t)
+        self.assertIn("<td>Cmd+Option+F</td>", t)
+
     def test_shown_on_a_mac_only(self):
         with mac():
             self.assertIn("<td>Cmd+Q</td>", manual.manual_html())
@@ -357,7 +376,8 @@ class Manual(unittest.TestCase):
             self.assertIs(manual.manual_html(), manual.MANUAL)
 
     def test_the_mac_chapter(self):
-        for html in (manual.MANUAL, manual_es.MANUAL, manual_it.MANUAL, manual_zh_CN.MANUAL):
+        for html in (manual.MANUAL, manual_es.MANUAL, manual_it.MANUAL, manual_zh_CN.MANUAL,
+                     manual_de.MANUAL, manual_fr.MANUAL):
             start = html.index('<h2 id="macos">')
             chapter = html[start:html.index("<h2", start + 5)]
             self.assertNotIn("x86_64.dmg", chapter)
@@ -370,6 +390,8 @@ class Manual(unittest.TestCase):
         self.assertIn("Abrir igualmente", manual_es.MANUAL)
         self.assertIn("Apri comunque", manual_it.MANUAL)
         self.assertIn("仍要打开", manual_zh_CN.MANUAL)
+        self.assertIn("Dennoch öffnen", manual_de.MANUAL)
+        self.assertIn("Ouvrir quand même", manual_fr.MANUAL)
 
 
 if __name__ == "__main__":

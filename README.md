@@ -291,7 +291,7 @@ Applications to the Trash (and delete those two to remove your settings and file
 - **In English, Spanish (Español) and Italian (Italiano):** menus, messages and the user manual follow the language
   of Windows, or pick one in File > Preferences > General > Language. **Simplified Chinese (简体中文)**
   too, since 1.18: menus and messages, and the user manual since 1.21; **German (Deutsch) and
-  French (Français)** since 1.22: menus and messages, with the user manual in English for now.
+  French (Français)** since 1.22: menus and messages, and the user manual since 1.23.
   These are first versions translated with AI, corrected as people report what reads wrong.
 
 ## Feedback

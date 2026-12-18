@@ -23,7 +23,8 @@ from PySide6.QtWidgets import QApplication, QPushButton  # noqa: E402
 
 APP = QApplication.instance() or QApplication([])
 
-from kanzonas import help_window, manual, manual_es, manual_it, manual_zh_CN  # noqa: E402
+from kanzonas import (help_window, manual, manual_de, manual_es, manual_fr,  # noqa: E402
+                      manual_it, manual_zh_CN)
 from kanzonas.help import manual_dialog as ManualDialog  # noqa: E402
 from kanzonas.help_window import HOME, fold  # noqa: E402
 
@@ -33,7 +34,7 @@ def key(k, mods=Qt.NoModifier):
 
 
 class TheText(unittest.TestCase):
-    """The manual's HTML, in the four languages."""
+    """The manual's HTML, in the six languages."""
 
     def test_topics_have_ids_and_the_same_ones_in_every_language(self):
         # (F1 and links between chapters go to a topic by its id, in any language)
@@ -42,7 +43,8 @@ class TheText(unittest.TestCase):
         en = ids(manual.MANUAL)
         self.assertGreater(len(en), 250)
         self.assertEqual(len(en), len(set(en)), "a topic id used twice")
-        for other in (manual_es.MANUAL, manual_it.MANUAL, manual_zh_CN.MANUAL):
+        for other in (manual_es.MANUAL, manual_it.MANUAL, manual_zh_CN.MANUAL, manual_de.MANUAL,
+                      manual_fr.MANUAL):
             self.assertEqual(ids(other), en)
             self.assertEqual(len(re.findall(r"<h3>", other)), 0, "a topic without an id")
         self.assertEqual(len(re.findall(r"<h3>", manual.MANUAL)), 0, "a topic without an id")
