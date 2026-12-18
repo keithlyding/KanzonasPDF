@@ -1379,7 +1379,7 @@ and send, summarize, delete or flatten them. The Review menu has every command; 
 has the ones used most.</p>
 <h3 id="review-0">Add</h3>
 <p class="shortcut">C, N</p>
-<p class="where">Review &gt; Comment and Review &gt; Note; Review tab &gt; Add</p>
+<p class="where">Review &gt; Comment; Review &gt; Note; Review tab &gt; Add</p>
 <p>The <b>Comment</b> tool (C) marks text and adds a comment beside it; the <b>Note</b> tool (N)
 adds a sticky note anywhere. See <a href="#markup-comment">Comment</a> and
 <a href="#markup-note">Sticky note</a>.</p>

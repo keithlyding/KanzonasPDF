@@ -1509,7 +1509,7 @@ stato, e inviali, riepilogali, eliminali o appiattiscili. Il menu Revisione ha t
 scheda Revisione quelli più usati.</p>
 <h3 id="review-0">Aggiungere</h3>
 <p class="shortcut">C, N</p>
-<p class="where">Revisione &gt; Commento e Revisione &gt; Nota; scheda Revisione &gt;
+<p class="where">Revisione &gt; Commento; Revisione &gt; Nota; scheda Revisione &gt;
 Aggiungi</p>
 <p>Lo strumento <b>Commento</b> (C) segna il testo e aggiunge un commento accanto; lo strumento
 <b>Nota</b> (N) aggiunge una nota adesiva in qualsiasi punto. Vedi

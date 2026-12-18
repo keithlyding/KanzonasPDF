@@ -1505,7 +1505,7 @@ und versenden, zusammenfassen, löschen oder reduzieren Sie sie. Das Menü Über
 die meistverwendeten.</p>
 <h3 id="review-0">Hinzufügen</h3>
 <p class="shortcut">C, N</p>
-<p class="where">Überprüfen &gt; Kommentar und Überprüfen &gt; Notiz; Registerkarte Überprüfen &gt; Hinzufügen</p>
+<p class="where">Überprüfen &gt; Kommentar; Überprüfen &gt; Notiz; Registerkarte Überprüfen &gt; Hinzufügen</p>
 <p>Das Werkzeug <b>Kommentar</b> (C) markiert Text und fügt daneben einen Kommentar hinzu; das Werkzeug <b>Notiz</b> (N)
 fügt überall eine Notiz hinzu. Siehe <a href="#markup-comment">Kommentar</a> und
 <a href="#markup-note">Notiz</a>.</p>

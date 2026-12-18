@@ -16,7 +16,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 - The user manual in German and French: with the interface in Deutsch or Français, Help > User manual (F1) opens it in that language. Like the menus, it's a first version translated with AI: if something reads wrong or unnatural, please say so on GitHub.
 
 **Fixed**
-- The user manual sent you to Protect > Sign and Protect > Initials, a submenu that doesn't exist: Initials is in the Protect menu itself.
+- The user manual sent you to Protect > Sign and Protect > Initials, and to Review > Comment and Review > Note, submenus that don't exist: Initials is in the Protect menu itself, and Comment and Note in the Review menu.
 
 ## 1.23 (es)
 
@@ -24,7 +24,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 - El manual del usuario en alemán y francés: con la interfaz en Deutsch o Français, Ayuda > Manual del usuario (F1) lo abre en ese idioma. Como los menús, es una primera versión traducida con IA: si algo se lee mal o poco natural, avísenos en GitHub.
 
 **Corregido**
-- El manual del usuario indicaba Proteger > Firmar y Proteger > Iniciales, un submenú que no existe: Iniciales está en el propio menú Proteger.
+- El manual del usuario indicaba Proteger > Firmar y Proteger > Iniciales, y Revisar > Comentario y Revisar > Nota, submenús que no existen: Iniciales está en el propio menú Proteger, y Comentario y Nota en el menú Revisar.
 
 ## 1.23 (it)
 
@@ -32,7 +32,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 - Il manuale utente in tedesco e francese: con l'interfaccia in Deutsch o Français, Guida > Manuale utente (F1) lo apre in quella lingua. Come i menu, è una prima versione tradotta con l'IA: se qualcosa suona sbagliato o poco naturale, segnalalo su GitHub.
 
 **Corretto**
-- Il manuale utente indicava Proteggi > Firma e Proteggi > Sigla, un sottomenu che non esiste: Sigla è direttamente nel menu Proteggi.
+- Il manuale utente indicava Proteggi > Firma e Proteggi > Sigla, e Revisione > Commento e Revisione > Nota, sottomenu che non esistono: Sigla è direttamente nel menu Proteggi, e Commento e Nota nel menu Revisione.
 
 ## 1.23 (zh_CN)
 

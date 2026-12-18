@@ -1375,7 +1375,7 @@ et envoyez-les, résumez-les, supprimez-les ou aplatissez-les. Le menu Révision
 contient les plus utilisées.</p>
 <h3 id="review-0">Ajouter</h3>
 <p class="shortcut">C, N</p>
-<p class="where">Révision &gt; Commentaire et Révision &gt; Note ; onglet Révision &gt; Ajouter</p>
+<p class="where">Révision &gt; Commentaire ; Révision &gt; Note ; onglet Révision &gt; Ajouter</p>
 <p>L'outil <b>Commentaire</b> (C) marque du texte et ajoute un commentaire à côté ; l'outil <b>Note</b> (N)
 ajoute une note n'importe où. Voir <a href="#markup-comment">Commentaire</a> et
 <a href="#markup-note">Note</a>.</p>
