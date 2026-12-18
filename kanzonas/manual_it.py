@@ -22,6 +22,9 @@ alto, i pannelli ai lati e la barra in basso.</p>
 scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui.</p>
 <p>Tutte le schede hanno la stessa larghezza: un nome lungo è accorciato nel mezzo (la fine
 resta), e puntando una scheda vedi il nome intero e la cartella.</p>
+<p>Se sono aperte più schede di quante ne stiano a quella larghezza, si restringono tutte insieme
+per stare nella finestra. Solo quando non possono restringersi di più compaiono accanto a loro due
+piccole frecce, per scorrere le schede.</p>
 <p><b>Ctrl+Tab</b> passa alla scheda
 successiva e <b>Ctrl+Shift+Tab</b> alla precedente, dall'ultima di nuovo alla prima, come nei
 browser web. La freccia all'estremità destra delle schede elenca tutti i documenti aperti:
@@ -303,9 +306,9 @@ seguire e creare collegamenti, trovare e sostituire testo, e vedere due punti in
 <h3 id="navigate-0">Pagina successiva / precedente</h3>
 <p class="where">Visualizza &gt; Vai a; i pulsanti &#9664; &#9654; accanto al numero di pagina
 nella barra inferiore</p>
-<ul><li>Pagina successiva o precedente: freccia destra o sinistra, Page Down o Page Up.</li><li>Prima o ultima pagina: Home o End.</li><li>Vai a pagina: Ctrl+G.</li></ul>
+<ul><li>Pagina successiva o precedente: freccia destra o sinistra, Page Down o Page Up.</li><li>Prima o ultima pagina: Home o End.</li><li>Vai a pagina: Ctrl+Alt+G.</li></ul>
 <p>Digita un numero di pagina nella casella della pagina e premi Invio per andarci.
-<b>Visualizza &gt; Vai a &gt; Vai a pagina...</b> (Ctrl+G) mette il cursore nella casella della
+<b>Visualizza &gt; Vai a &gt; Vai a pagina...</b> (Ctrl+Alt+G) mette il cursore nella casella della
 pagina, pronta per un numero. Con le barre degli strumenti classiche, i pulsanti e la casella
 della pagina sono nella barra degli strumenti.</p>
 <p>Visualizza &gt; Vai a ha anche <b>Pagina successiva</b>, <b>Pagina precedente</b>, <b>Prima
@@ -2220,13 +2223,13 @@ scheda CAD, gruppo Modifica</p>
 invece il loro ordine nella pagina (vedi
 <a href="#editobjects-9">Ordine di sovrapposizione</a>).</p>
 <h3 id="arrange-4">Raggruppa</h3>
-<p class="shortcut">Ctrl+Shift+G</p>
+<p class="shortcut">Ctrl+G</p>
 <p class="where">Menu Disponi; scheda Disponi, gruppo Gruppo; il menu del clic destro</p>
 <p><b>Raggruppa</b> fa delle annotazioni selezionate un solo gruppo: un clic su una qualsiasi le
 seleziona tutte, così si spostano, si copiano, cambiano stile (Proprietà) e si eliminano insieme.
 Anche le copie sono un gruppo.</p>
 <ul>
-<li><b>Separa</b> (Ctrl+Alt+G) le rende di nuovo indipendenti.</li>
+<li><b>Separa</b> (Ctrl+Shift+G) le rende di nuovo indipendenti.</li>
 <li>Raggruppare gruppi già raggruppati tra loro crea un gruppo più grande.</li>
 <li>Allinea e Distribuisci spostano un gruppo come un solo elemento, così le sue annotazioni
 mantengono il loro posto al suo interno.</li>
@@ -2515,7 +2518,7 @@ oggetto, come in Acrobat e PDF-XChange. Un clic sul testo di un gruppo seleziona
 volta che fai clic sulla carta vuota): trascina un riquadro di selezione attorno alla pagina per
 selezionarlo.</p>
 <ul>
-<li>Clic destro &gt; <b>Raggruppa</b> (Ctrl+Shift+G) fa delle linee, forme, immagini, testo e
+<li>Clic destro &gt; <b>Raggruppa</b> (Ctrl+G) fa delle linee, forme, immagini, testo e
 gruppi selezionati un unico gruppo (vedi
 <a href="#arrange-drawing">Raggruppare il disegno della pagina</a>).</li>
 <li>Fai clic con il tasto destro su un gruppo &gt; <b>Separa</b> per scomporlo: appare uguale, ma
@@ -5595,11 +5598,11 @@ premuto. Su un Mac, la tabella mostra i tasti del Mac.</p>
 <tr><td>Ctrl+D</td><td>Duplica le annotazioni selezionate (con Modifica oggetti, il testo, le immagini e le forme selezionati; le pagine, nell'elenco delle pagine)</td></tr>
 <tr><td>Canc (nell'elenco delle pagine)</td><td>Elimina le pagine selezionate</td></tr>
 <tr><td>Ctrl+L</td><td>Blocca selezionate (le annotazioni selezionate)</td></tr>
-<tr><td>Ctrl+Shift+G / Ctrl+Alt+G</td><td>Raggruppa / Separa le annotazioni selezionate, oppure le linee, forme e immagini della pagina selezionate</td></tr>
+<tr><td>Ctrl+G / Ctrl+Shift+G</td><td>Raggruppa / Separa le annotazioni selezionate, oppure le linee, forme e immagini della pagina selezionate</td></tr>
 <tr><td>Ctrl+Shift+] / Ctrl+] / Ctrl+[ / Ctrl+Shift+[</td><td>Porta in primo piano / Porta avanti / Porta indietro / Porta in fondo</td></tr>
 <tr><td>Left / Right, Page Up / Page Down</td><td>Pagina precedente / successiva</td></tr>
 <tr><td>Home / End</td><td>Prima / ultima pagina</td></tr>
-<tr><td>Ctrl+G</td><td>Vai a pagina (la casella della pagina)</td></tr>
+<tr><td>Ctrl+Alt+G</td><td>Vai a pagina (la casella della pagina)</td></tr>
 <tr><td>Tab / Shift+Tab</td><td>Campo modulo successivo / precedente (Spazio o Invio lo compila)</td></tr>
 <tr><td>Tasti freccia (con qualcosa selezionato)</td><td>Lo spostano di 1 pt; con Shift di 10 pt; con Ctrl di 0,1 pt</td></tr>
 <tr><td>Ctrl+Shift+Più / Meno</td><td>Ruota pagina a destra / a sinistra</td></tr>

@@ -5820,8 +5820,8 @@ msgid "Icons on the left edge that open and close the panels, several at once"
 msgstr "Icônes sur le bord gauche qui ouvrent et ferment les panneaux, plusieurs à la fois"
 
 #: main_window.py:1025
-msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+Shift+G)"
-msgstr "Grouper les annotations sélectionnées, ou les lignes, formes, images et textes sélectionnés de la page : un clic sur l'un d'eux les sélectionne tous, pour les déplacer, copier ou supprimer ensemble (Ctrl+Maj+G)"
+msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+G)"
+msgstr "Grouper les annotations sélectionnées, ou les lignes, formes, images et textes sélectionnés de la page : un clic sur l'un d'eux les sélectionne tous, pour les déplacer, copier ou supprimer ensemble (Ctrl+G)"
 
 #: main_window.py:1051
 msgid "Add bookmark at current &view"
@@ -7116,8 +7116,8 @@ msgid "U&ngroup"
 msgstr "D&issocier"
 
 #: main_window.py:1706
-msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Alt+G)"
-msgstr "Dissocier le groupe sélectionné : ses annotations, ou ses lignes, formes et images, redeviennent indépendantes (Ctrl+Alt+G)"
+msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Shift+G)"
+msgstr "Dissocier le groupe sélectionné : ses annotations, ou ses lignes, formes et images, redeviennent indépendantes (Ctrl+Maj+G)"
 
 #: main_window.py:1708
 msgid "Flip &horizontally"

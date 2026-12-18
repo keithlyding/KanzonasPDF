@@ -5173,8 +5173,8 @@ msgid "Plain &text (.txt)..."
 msgstr "纯文本 (.txt)(&T)..."
 
 #: main_window.py:876
-msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+Shift+G)"
-msgstr "对所选标注，或页面中所选的线条、形状、图片和文本进行编组：单击其中一个即可全部选中，以便一起移动、复制或删除（Ctrl+Shift+G）"
+msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+G)"
+msgstr "对所选标注，或页面中所选的线条、形状、图片和文本进行编组：单击其中一个即可全部选中，以便一起移动、复制或删除（Ctrl+G）"
 
 #: main_window.py:1625
 msgid "Page content: the selected shape and line markups drawn into the page as they look, on the layer KanzonasPDF drawing (measurements, notes, stamps, text and highlights stay markups)"
@@ -7828,8 +7828,8 @@ msgid "Lock the selected markups: they can't be clicked, moved or selected on th
 msgstr "锁定所选标注：在页面上无法单击、移动或选择它们（可在“对象”面板中解锁）"
 
 #: main_window.py:1536
-msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Alt+G)"
-msgstr "取消编组所选编组：其中的标注，或其中的线条、形状和图片，重新各自独立 (Ctrl+Alt+G)"
+msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Shift+G)"
+msgstr "取消编组所选编组：其中的标注，或其中的线条、形状和图片，重新各自独立 (Ctrl+Shift+G)"
 
 #: main_window.py:1540
 msgid "Mirror the selection left for right, across its middle (a group as one)"

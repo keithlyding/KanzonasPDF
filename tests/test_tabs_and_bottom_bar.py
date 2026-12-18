@@ -82,6 +82,49 @@ class Window(unittest.TestCase):
         self.assertEqual(bar.elideMode(), Qt.ElideMiddle)
         self.assertIn("quarterly", bar.tabToolTip(1))       # (all of it on hover)
 
+    def test_the_tabs_shrink_to_fit_before_the_arrows_show(self):
+        """(The owner, 18 Dec 2026.) Few tabs: each the full width. More than fit: all
+        narrower alike, filling the room, with no scroll arrows; the arrows only once every
+        tab is at the narrowest. A wider window gives them their width back."""
+        from PySide6.QtWidgets import QToolButton
+        bar = self.w.tabs.tabBar()
+        full, narrowest = bar._chars_width(bar.TAB_CHARS), bar._chars_width(bar.MIN_CHARS)
+
+        def state():
+            pump()
+            widths = {bar.tabRect(i).width() for i in range(bar.count())}
+            self.assertEqual(len(widths), 1, widths)
+            arrows = any(b.isVisible() for b in bar.findChildren(QToolButton))
+            return widths.pop(), arrows
+
+        self.assertEqual(state(), (full, False), "three tabs in a wide window: the full width")
+        tmp = tempfile.mkdtemp()
+        for i in range(3):
+            d = pymupdf.open()
+            d.new_page()
+            path = os.path.join(tmp, "more %d.pdf" % i)
+            d.save(path)
+            d.close()
+            self.w.open_file(path)
+        width, arrows = state()
+        self.assertLess(width, full, "six tabs that don't fit at the full width shrink")
+        self.assertGreater(width, narrowest)
+        self.assertFalse(arrows, "no arrows while the tabs can still shrink")
+        self.assertLessEqual(bar.tabRect(bar.count() - 1).right(), bar.width())
+        self.assertGreater(width * bar.count(), bar.width() - bar.count(),
+                           "the tabs fill the room")
+        self.w.resize(700, 800)
+        width, arrows = state()
+        self.assertEqual(width, narrowest)
+        self.assertTrue(arrows, "the arrows once every tab is at the narrowest")
+        self.w.resize(1300, 800)
+        width, arrows = state()
+        self.assertGreater(width, narrowest, "a wider window: wider tabs again")
+        self.assertFalse(arrows)
+        for _ in range(3):
+            self.w.close_tab(0)
+        self.assertEqual(state(), (full, False), "back to three: the full width again")
+
     def test_the_bottom_bar_hides_parts_to_fit_a_narrow_window(self):
         w, sb = self.w, self.w.statusBar()
         self.assertLess(w.minimumSizeHint().width(), 600)

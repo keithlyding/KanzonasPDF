@@ -29,6 +29,9 @@ der anderen sind etwas blasser.</p>
 <p>Alle Registerkarten sind gleich breit: Ein langer Name wird in der Mitte gekürzt (sein Ende
 bleibt erhalten), und wenn Sie auf eine Registerkarte zeigen, sehen Sie den ganzen Namen und den
 Ordner.</p>
+<p>Sind mehr Registerkarten geöffnet, als in dieser Breite Platz haben, werden alle gemeinsam
+schmaler, bis sie ins Fenster passen. Erst wenn sie nicht schmaler werden können, erscheinen daneben
+zwei kleine Pfeile, um durch die Registerkarten zu blättern.</p>
 <p><b>Strg+Tab</b> wechselt zur nächsten Registerkarte und <b>Strg+Umschalt+Tab</b> zur
 vorherigen, von der letzten wieder zur ersten, wie in Webbrowsern. Der Pfeil am rechten Ende der
 Registerkarten listet alle geöffneten Dokumente auf: Wählen Sie eines aus, um es anzuzeigen, egal
@@ -324,9 +327,9 @@ erstellen, Text suchen und ersetzen, und zwei Stellen gleichzeitig sehen.</p>
 <h3 id="navigate-0">Nächste / vorherige Seite</h3>
 <p class="where">Ansicht &gt; Gehe zu; die Schaltflächen &#9664; &#9654; neben der Seitenzahl in der unteren
 Leiste</p>
-<ul><li>Nächste oder vorherige Seite: Pfeiltaste Rechts oder Links, Bild ab oder Bild auf.</li><li>Erste oder letzte Seite: Pos1 oder Ende.</li><li>Gehe zu Seite: Strg+G.</li></ul>
+<ul><li>Nächste oder vorherige Seite: Pfeiltaste Rechts oder Links, Bild ab oder Bild auf.</li><li>Erste oder letzte Seite: Pos1 oder Ende.</li><li>Gehe zu Seite: Strg+Alt+G.</li></ul>
 <p>Geben Sie eine Seitenzahl in das Seitenfeld ein und drücken Sie Enter, um dorthin zu springen.
-<b>Ansicht &gt; Gehe zu &gt; Gehe zu Seite...</b> (Strg+G) setzt den Cursor in das Seitenfeld,
+<b>Ansicht &gt; Gehe zu &gt; Gehe zu Seite...</b> (Strg+Alt+G) setzt den Cursor in das Seitenfeld,
 bereit für eine Zahl. Bei den klassischen Symbolleisten befinden sich die Schaltflächen und das
 Seitenfeld in der Symbolleiste.</p>
 <p>Ansicht &gt; Gehe zu enthält auch <b>Nächste Seite</b>, <b>Vorherige Seite</b>, <b>Erste
@@ -2156,12 +2159,12 @@ Bearbeiten</p>
 <p>Sind Bilder oder Formen der Seite selbst ausgewählt (Werkzeug Objekte bearbeiten), ändern sie stattdessen deren
 Reihenfolge auf der Seite (siehe <a href="#editobjects-9">Reihenfolge</a>).</p>
 <h3 id="arrange-4">Gruppieren</h3>
-<p class="shortcut">Strg+Umschalt+G</p>
+<p class="shortcut">Strg+G</p>
 <p class="where">Menü Anordnen; Registerkarte Anordnen, Gruppe Gruppe; das Kontextmenü</p>
 <p><b>Gruppieren</b> macht die ausgewählten Markierungen zu einer Gruppe: Ein Klick auf eine davon wählt alle aus, sodass
 sie gemeinsam verschoben, kopiert, im Stil geändert (Eigenschaften) und gelöscht werden. Auch Kopien sind eine Gruppe.</p>
 <ul>
-<li><b>Gruppierung aufheben</b> (Strg+Alt+G) macht sie wieder einzeln.</li>
+<li><b>Gruppierung aufheben</b> (Strg+Umschalt+G) macht sie wieder einzeln.</li>
 <li>Werden darunter bereits gruppierte Gruppen gruppiert, entsteht eine größere Gruppe.</li>
 <li>Ausrichten und Verteilen verschieben eine Gruppe als ein Element, sodass ihre Markierungen ihre Plätze darin behalten.</li>
 </ul>
@@ -2420,7 +2423,7 @@ die Gruppe aus.</p>
 <p>Eine Gruppe, die die ganze Seite ausfüllt, wird nicht per Klick erfasst (sonst würde bei jedem Klick auf leeres Papier
 das ganze Blatt erfasst): Ziehen Sie einen Auswahlrahmen um die Seite, um sie auszuwählen.</p>
 <ul>
-<li>Rechtsklick &gt; <b>Gruppieren</b> (Strg+Umschalt+G) macht die ausgewählten Linien, Formen, Bilder, Texte
+<li>Rechtsklick &gt; <b>Gruppieren</b> (Strg+G) macht die ausgewählten Linien, Formen, Bilder, Texte
 und Gruppen zu einer Gruppe (siehe <a href="#arrange-drawing">Die eigene Zeichnung der Seite gruppieren</a>).</li>
 <li>Klicken Sie mit der rechten Maustaste auf eine Gruppe &gt; <b>Gruppierung aufheben</b>, um sie aufzulösen: Sie sieht gleich aus, aber ihre Formen
 und Bilder werden zu einzelnen Objekten, die Sie einzeln auswählen können, und ihr Text lässt sich mit
@@ -5318,11 +5321,11 @@ einem Mac zeigt die Tabelle die Tasten des Mac.</p>
 <tr><td>Strg+D</td><td>Ausgewählte Markierungen duplizieren (mit Objekte bearbeiten den ausgewählten Text, die Bilder und Formen; in der Seitenliste Seiten)</td></tr>
 <tr><td>Entf (in der Seitenliste)</td><td>Die ausgewählten Seiten löschen</td></tr>
 <tr><td>Strg+L</td><td>Auswahl sperren (die ausgewählten Markierungen)</td></tr>
-<tr><td>Strg+Umschalt+G / Strg+Alt+G</td><td>Gruppieren / Gruppierung aufheben für die ausgewählten Markierungen oder die ausgewählten Linien, Formen und Bilder der Seite</td></tr>
+<tr><td>Strg+G / Strg+Umschalt+G</td><td>Gruppieren / Gruppierung aufheben für die ausgewählten Markierungen oder die ausgewählten Linien, Formen und Bilder der Seite</td></tr>
 <tr><td>Strg+Umschalt+] / Strg+] / Strg+[ / Strg+Umschalt+[</td><td>In den Vordergrund / Eine Ebene nach vorne / Eine Ebene nach hinten / In den Hintergrund</td></tr>
 <tr><td>Links / Rechts, Bild auf / Bild ab</td><td>Vorherige / nächste Seite</td></tr>
 <tr><td>Pos1 / Ende</td><td>Erste / letzte Seite</td></tr>
-<tr><td>Strg+G</td><td>Gehe zu Seite (das Seitenfeld)</td></tr>
+<tr><td>Strg+Alt+G</td><td>Gehe zu Seite (das Seitenfeld)</td></tr>
 <tr><td>Tab / Umschalt+Tab</td><td>Nächstes / vorheriges Formularfeld (Leertaste oder Enter füllt es aus)</td></tr>
 <tr><td>Pfeiltasten (etwas ausgewählt)</td><td>Um 1 pt verschieben; mit Umschalt 10 pt; mit Strg 0.1 pt</td></tr>
 <tr><td>Strg+Umschalt+Plus / Minus</td><td>Seite nach rechts / links drehen</td></tr>

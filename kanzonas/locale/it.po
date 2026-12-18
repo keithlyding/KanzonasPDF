@@ -11202,12 +11202,12 @@ msgid "Rulers along the top and left of the page, in inches, millimeters or poin
 msgstr "Righelli lungo il bordo superiore e sinistro della pagina, in pollici, millimetri o punti (clic destro su uno per cambiarli) (Ctrl+R)"
 
 #: kanzonas/main_window.py:1335
-msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+Shift+G)"
-msgstr "Raggruppa le annotazioni selezionate, oppure le linee, le forme, le immagini e il testo della pagina selezionati: un clic su uno li seleziona tutti, per spostarli, copiarli o eliminarli insieme (Ctrl+Shift+G)"
+msgid "Group the selected markups, or the selected lines, shapes, pictures and text of the page: a click on one selects them all, to move, copy or delete them together (Ctrl+G)"
+msgstr "Raggruppa le annotazioni selezionate, oppure le linee, le forme, le immagini e il testo della pagina selezionati: un clic su uno li seleziona tutti, per spostarli, copiarli o eliminarli insieme (Ctrl+G)"
 
 #: kanzonas/main_window.py:1340
-msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Alt+G)"
-msgstr "Separa il gruppo selezionato: le sue annotazioni, oppure le sue linee, forme e immagini, tornano indipendenti (Ctrl+Alt+G)"
+msgid "Ungroup the selected group: its markups, or its lines, shapes and pictures, are on their own again (Ctrl+Shift+G)"
+msgstr "Separa il gruppo selezionato: le sue annotazioni, oppure le sue linee, forme e immagini, tornano indipendenti (Ctrl+Shift+G)"
 
 #: kanzonas/main_window.py:1344
 msgid "Mirror the selection left for right, across its middle (a group as one)"
