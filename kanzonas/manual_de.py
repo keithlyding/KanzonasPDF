@@ -29,6 +29,9 @@ der anderen sind etwas blasser.</p>
 <p>Alle Registerkarten sind gleich breit: Ein langer Name wird in der Mitte gekürzt (sein Ende
 bleibt erhalten), und wenn Sie auf eine Registerkarte zeigen, sehen Sie den ganzen Namen und den
 Ordner.</p>
+<p>Sind mehr Registerkarten geöffnet, als in dieser Breite Platz haben, werden alle gemeinsam
+schmaler, bis sie ins Fenster passen. Erst wenn sie nicht schmaler werden können, erscheinen daneben
+zwei kleine Pfeile, um durch die Registerkarten zu blättern.</p>
 <p><b>Strg+Tab</b> wechselt zur nächsten Registerkarte und <b>Strg+Umschalt+Tab</b> zur
 vorherigen, von der letzten wieder zur ersten, wie in Webbrowsern. Der Pfeil am rechten Ende der
 Registerkarten listet alle geöffneten Dokumente auf: Wählen Sie eines aus, um es anzuzeigen, egal

@@ -26,6 +26,9 @@ pestaña de delante tiene una línea azul arriba; los nombres de las demás se v
 tenues.</p>
 <p>Todas las pestañas tienen el mismo ancho: un nombre largo se acorta por el medio (su final
 queda), y al señalar una pestaña se ve el nombre entero y la carpeta.</p>
+<p>Si hay más pestañas abiertas de las que caben con ese ancho, todas se estrechan a la vez para
+caber en la ventana. Solo cuando ya no pueden estrecharse más aparecen dos pequeñas flechas a su
+lado, para desplazarse por las pestañas.</p>
 <p><b>Ctrl+Tab</b> va a
 la pestaña siguiente y <b>Ctrl+Shift+Tab</b> a la anterior, de la última vuelve a la primera,
 como en los navegadores web. La flecha del extremo derecho de las pestañas muestra la lista de

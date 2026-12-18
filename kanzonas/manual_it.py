@@ -22,6 +22,9 @@ alto, i pannelli ai lati e la barra in basso.</p>
 scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui.</p>
 <p>Tutte le schede hanno la stessa larghezza: un nome lungo è accorciato nel mezzo (la fine
 resta), e puntando una scheda vedi il nome intero e la cartella.</p>
+<p>Se sono aperte più schede di quante ne stiano a quella larghezza, si restringono tutte insieme
+per stare nella finestra. Solo quando non possono restringersi di più compaiono accanto a loro due
+piccole frecce, per scorrere le schede.</p>
 <p><b>Ctrl+Tab</b> passa alla scheda
 successiva e <b>Ctrl+Shift+Tab</b> alla precedente, dall'ultima di nuovo alla prima, come nei
 browser web. La freccia all'estremità destra delle schede elenca tutti i documenti aperti:

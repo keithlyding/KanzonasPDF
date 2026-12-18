@@ -31,6 +31,9 @@ the top, the panels at the sides and the bar at the bottom.</p>
 line along its top; the others' names are a little dimmer.</p>
 <p>Every tab is the same width: a long name is shortened in the middle (its end stays), and
 pointing at a tab shows the whole name and folder.</p>
+<p>When more tabs are open than fit at that width, they all get narrower together to fit the
+window. Only when they're as narrow as they go do two small arrows appear beside them, to
+scroll through the tabs.</p>
 <p><b>Ctrl+Tab</b> goes to the next tab and <b>Ctrl+Shift+Tab</b> to the previous one, round
 from the last to the first, as in web browsers. The arrow at the right end of the tabs lists
 every open document: pick one to show it, however many are open.</p>

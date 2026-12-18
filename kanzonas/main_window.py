@@ -458,10 +458,32 @@ class _TabBar(QTabBar):
         self.setExpanding(False)
 
     TAB_CHARS = 24          # a tab's width, in average characters of its font
+    MIN_CHARS = 10          # the narrowest it shrinks to before the scroll arrows show
+
+    def _chars_width(self, chars):
+        fm = self.fontMetrics()
+        return fm.averageCharWidth() * chars + fm.height() * 2      # (+ close button)
+
+    def _room(self):
+        """The width the tabs have: the tab area less the open-documents button beside it."""
+        tabs = self.parentWidget()
+        if not isinstance(tabs, QTabWidget):
+            return None
+        room = tabs.width()
+        corner = tabs.cornerWidget(Qt.TopRightCorner)
+        if corner is not None and corner.isVisible():
+            room -= corner.sizeHint().width()
+        return room
 
     def _tab_width(self):
-        fm = self.fontMetrics()
-        return fm.averageCharWidth() * self.TAB_CHARS + fm.height() * 2     # (+ close button)
+        """Every tab one width: the full width while they all fit, then shrinking together to
+        share the room (the owner, 18 Dec 2026), the scroll arrows only once they're all at
+        the narrowest."""
+        full = self._chars_width(self.TAB_CHARS)
+        room = self._room()
+        if not room or self.count() < 1:
+            return full
+        return max(self._chars_width(self.MIN_CHARS), min(full, room // self.count()))
 
     def tabSizeHint(self, index):
         size = super().tabSizeHint(index)

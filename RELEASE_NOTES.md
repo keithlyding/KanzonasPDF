@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.1
+
+**New**
+- Document tabs shrink to fit: with more files open than fit at the usual width, every tab gets narrower together to fit the window, and the scroll arrows appear only once they're as narrow as they go.
+
+## 1.23.1 (es)
+
+**Nuevo**
+- Las pestañas de documentos se estrechan para caber: con más archivos abiertos de los que caben con el ancho normal, todas las pestañas se estrechan a la vez para caber en la ventana, y las flechas para desplazarse solo aparecen cuando ya no pueden estrecharse más.
+
+## 1.23.1 (it)
+
+**Novità**
+- Le schede dei documenti si restringono per starci: con più file aperti di quanti ne stiano alla larghezza normale, tutte le schede si restringono insieme per stare nella finestra, e le frecce per scorrerle compaiono solo quando non possono restringersi di più.
+
+## 1.23.1 (zh_CN)
+
+**新增**
+- 文档标签页会缩小以适应窗口：打开的文件按正常宽度放不下时，所有标签页会一起变窄以适应窗口，只有变到最窄后才会出现滚动箭头。
+
+## 1.23.1 (de)
+
+**Neu**
+- Dokument-Registerkarten werden schmaler, damit sie passen: Sind mehr Dateien geöffnet, als in der normalen Breite Platz haben, werden alle Registerkarten gemeinsam schmaler, bis sie ins Fenster passen, und die Pfeile zum Blättern erscheinen erst, wenn sie nicht schmaler werden können.
+
+## 1.23.1 (fr)
+
+**Nouveautés**
+- Les onglets des documents rétrécissent pour tenir : avec plus de fichiers ouverts qu'il n'en tient à la largeur normale, tous les onglets rétrécissent ensemble pour tenir dans la fenêtre, et les flèches de défilement n'apparaissent que lorsqu'ils ne peuvent plus rétrécir.
+
 ## 1.23
 
 **New**
