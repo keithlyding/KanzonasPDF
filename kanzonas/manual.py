@@ -4639,9 +4639,10 @@ keep adjusting.</li>
 <ul>
 <li><b>Theme</b>: Match Windows (Match system on Linux and macOS), Light or Dark.</li>
 <li><b>Language</b>: Automatic (the language of Windows, or of the system on Linux and macOS),
-English, Español, Italiano or 简体中文 (Simplified Chinese): the menus, messages and this manual
-(Automatic picks Chinese on a Chinese system in simplified characters). A change shows the next
-time KanzonasPDF starts.</li>
+English, Español, Italiano, 简体中文 (Simplified Chinese), Deutsch or Français: the menus,
+messages and this manual (in German and French, the menus and messages, with this manual in
+English for now). Automatic picks Chinese on a Chinese system in simplified characters. A change
+shows the next time KanzonasPDF starts.</li>
 <li><b>Ribbon (instead of toolbars)</b>, <b>Show group names on ribbon</b>, <b>Show menu
 bar</b> (not on a Mac, where the menu bar is always at the top of the screen), <b>Show text
 labels on toolbars</b> and <b>Check for updates automatically</b>.</li>
@@ -5193,9 +5194,17 @@ here.</p>
 """
 
 
+def manual_language():
+    """The language of the manual manual_html() gives: the interface's, where it has its own
+    manual; else English (German and French, for now)."""
+    lang = language()
+    return lang if lang in ("es", "it", "zh_CN") else "en"
+
+
 def manual_html():
     """The manual in the interface's language: Spanish, Italian or Simplified Chinese when the
-    interface is, else English (on a Mac, its keyboard shortcuts table with the Mac's keys)."""
+    interface is, else English (German and French too, for now; on a Mac, its keyboard shortcuts
+    table with the Mac's keys)."""
     lang = language()
     if lang == "es":
         from . import manual_es
@@ -5275,12 +5284,12 @@ def missing_from_manual(window):
     Used by the self-test so a new feature can't ship without being documented. The names
     are checked in the interface's language against the manual in that language;
     NOT_DOCUMENTED and the recent-files list are recognized by their English names."""
-    from .main_window import english_name
+    from .main_window import action_english
     text = _plain_manual()
     missing = []
 
     def english(a):
-        return _norm(english_name(a.text().split("\t")[0]))
+        return _norm(action_english(a).split("\t")[0])
 
     def walk(menu):
         for a in menu.actions():

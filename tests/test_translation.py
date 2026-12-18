@@ -1,6 +1,6 @@
-"""KanzonasPDF in Spanish, Italian and Simplified Chinese: every text in the code that goes
-through tr() has a Spanish, an Italian and a Chinese translation with the same {fields}; the .po
-reader; the language setting; Qt's own words.
+"""KanzonasPDF in Spanish, Italian, Simplified Chinese, German and French: every text in the code
+that goes through tr() has a translation in each with the same {fields}; the .po reader; the
+language setting; Qt's own words.
 
     QT_QPA_PLATFORM=offscreen python -m unittest tests.test_translation
 """
@@ -38,13 +38,32 @@ class Catalog(unittest.TestCase):
             len(missing), missing[:5]))
         self.assertEqual(fields, [], "the {fields} differ: %s" % fields[:5])
 
+    def test_every_text_has_a_german_translation(self):
+        missing, fields = i18n.untranslated("de")
+        self.assertEqual(missing, [], "no German for %d texts, e.g. %s" % (
+            len(missing), missing[:5]))
+        self.assertEqual(fields, [], "the {fields} differ: %s" % fields[:5])
+
+    def test_every_text_has_a_french_translation(self):
+        missing, fields = i18n.untranslated("fr")
+        self.assertEqual(missing, [], "no French for %d texts, e.g. %s" % (
+            len(missing), missing[:5]))
+        self.assertEqual(fields, [], "the {fields} differ: %s" % fields[:5])
+
+    def test_the_catalogs_keep_the_englishs_line_breaks(self):
+        # (a message laid out on two lines stays on two lines)
+        for lang in ("de", "fr"):
+            for text, translated in i18n.load(lang).items():
+                self.assertEqual(text.count("\n"), translated.count("\n"),
+                                 "%s: %r -> %r" % (lang, text, translated))
+
     def test_the_catalogs_keep_the_englishs_accelerators(self):
         # a menu text with an &accelerator keeps exactly one in each translation ("A & B",
         # with a space after it, is a plain ampersand and no accelerator)
         def accelerators(s):
             return s.replace("&&", "").replace("& ", " ").count("&")
 
-        for lang in ("es", "it", "zh_CN"):
+        for lang in ("es", "it", "zh_CN", "de", "fr"):
             for text, translated in i18n.load(lang).items():
                 english = text.split(i18n.CTX)[-1]
                 if accelerators(english) == 1:
@@ -97,7 +116,15 @@ class Language(unittest.TestCase):
         self.assertEqual(self.pick("auto", "en_US"), "en")
         self.assertEqual(self.pick("auto", "it_IT"), "it")
         self.assertEqual(self.pick("auto", "it_CH"), "it")
-        self.assertEqual(self.pick("auto", "de_DE"), "en")      # no German yet: English
+        self.assertEqual(self.pick("auto", "pt_BR"), "en")      # no Portuguese: English
+
+    def test_automatic_picks_german_and_french_in_every_country(self):
+        for system in ("de_DE", "de_AT", "de_CH"):
+            self.assertEqual(self.pick("auto", system), "de")
+        for system in ("fr_FR", "fr_CA", "fr_BE", "fr_CH"):
+            self.assertEqual(self.pick("auto", system), "fr")
+        self.assertEqual(self.pick("de", "fr_FR"), "de")
+        self.assertEqual(self.pick("fr", "en_US"), "fr")
 
     def test_automatic_picks_simplified_chinese_for_simplified_characters_only(self):
         self.assertEqual(self.pick("auto", "zh_CN"), "zh_CN")
@@ -143,6 +170,27 @@ class Language(unittest.TestCase):
         self.addCleanup(lambda: APP.removeTranslator(t))
         from PySide6.QtCore import QCoreApplication
         self.assertNotEqual(QCoreApplication.translate("QPlatformTheme", "&Yes"), "&Yes")
+
+    def test_preferences_offers_german_and_french(self):
+        self.assertEqual(i18n.LANGUAGES["de"], "Deutsch")
+        self.assertEqual(i18n.LANGUAGES["fr"], "Français")
+
+    def test_qt_buttons_and_keys_in_german_and_french(self):
+        # (the menus show Qt's names of the keys, Strg+S in German, as the catalog's texts do)
+        from PySide6.QtCore import QCoreApplication
+        from PySide6.QtGui import QKeySequence
+        for lang, ctrl in (("de", "Strg+S"), ("fr", "Ctrl+S")):
+            self.pick(lang)
+            t = i18n.install_qt(APP)
+            if t is None:
+                self.skipTest("Qt's %s translations aren't installed here" % lang)
+            try:
+                self.assertNotEqual(QCoreApplication.translate("QPlatformTheme", "&Yes"), "&Yes")
+                if sys.platform != "darwin":        # (a Mac shows its key symbols)
+                    self.assertEqual(QKeySequence("Ctrl+S").toString(QKeySequence.NativeText),
+                                     ctrl)
+            finally:
+                APP.removeTranslator(t)
 
     def test_qt_buttons_in_spanish(self):
         self.pick("es")

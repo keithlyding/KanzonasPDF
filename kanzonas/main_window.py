@@ -49,14 +49,33 @@ _english_of = {}
 def english_name(text):
     """The English a menu or action text was translated from (text itself in English, or when
     it has no translation). Saved shortcuts and the palette's recent commands are keyed by the
-    English name, so they survive a change of language."""
+    English name, so they survive a change of language. A text from tr() knows its English;
+    another is looked up in the catalog, where two texts translated alike can't be told
+    apart: for an action, action_english(a) is exact."""
     from . import i18n
     if i18n.language() == "en":
         return text
+    if getattr(text, "english", ""):
+        return text.english
     if not _english_of:
         for en, translated in i18n.load(i18n.language()).items():
-            _english_of.setdefault(translated, en)
+            _english_of.setdefault(translated, en.split(i18n.CTX)[-1])
     return _english_of.get(text, text)
+
+
+def action_english(a):
+    """An action's text in English (its kz_en, set when it was made: _action)."""
+    return a.property("kz_en") or english_name(a.text())
+
+
+def _action(*args, **kwargs):
+    """A QAction that remembers its text's English (kz_en, action_english): a QAction's text()
+    gives back only the translation."""
+    a = QAction(*args, **kwargs)
+    label = next((x for x in args if isinstance(x, str)), None)
+    if label:
+        a.setProperty("kz_en", english_name(label))
+    return a
 
 
 def parse_page_list(text, count):
@@ -924,7 +943,7 @@ class MainWindow(QMainWindow):
                 ps.addSeparator()
                 continue
             dock, label, icon, tip = entry
-            a = QAction(theme.icon_named(icon), label, self, checkable=True)
+            a = _action(theme.icon_named(icon), label, self, checkable=True)
             self._strip_icons.append((a, icon))
             a.setToolTip(tip)
             a.triggered.connect(lambda _=False, d=dock: self._toggle_panel(d))
@@ -934,7 +953,7 @@ class MainWindow(QMainWindow):
             self.a_attachments.setIcon(theme.icon_named("paperclip"))
             self._strip_icons.append((self.a_attachments, "paperclip"))
         ps.addAction(self.a_attachments)
-        self.a_panel_strip = QAction(tr("Show panel &strip (left edge)"), self, checkable=True)
+        self.a_panel_strip = _action(tr("Show panel &strip (left edge)"), self, checkable=True)
         self.a_panel_strip.setToolTip(tr("Icons on the left edge that open and close the "
                                          "panels, several at once"))
         self.a_panel_strip.setChecked(self.settings.value("panel_strip", "true") != "false")
@@ -1008,7 +1027,7 @@ class MainWindow(QMainWindow):
                   "together (Ctrl+Shift+G)")
 
     def _act(self, text, slot, shortcut=None, tip=None):
-        a = QAction(text, self)
+        a = _action(text, self)
         a.triggered.connect(slot)
         if shortcut:
             a.setShortcut(QKeySequence(shortcut))
@@ -1499,7 +1518,7 @@ class MainWindow(QMainWindow):
         match = tr("Match &Windows") if sys.platform == "win32" else tr("Match &system")
         for key, label in (("system", match), ("light", tr("&Light")),
                            ("dark", tr("&Dark"))):
-            a = QAction(label, self, checkable=True)
+            a = _action(label, self, checkable=True)
             a.triggered.connect(lambda _=False, k=key: self.set_theme(k))
             self.theme_group.addAction(a)
             self.theme_actions[key] = a
@@ -1660,11 +1679,11 @@ class MainWindow(QMainWindow):
                                     tip=tr("Show only the ribbon's tab names (double-click a tab "
                                            "does the same)"))
         self.a_collapse.setCheckable(True)
-        self.a_group_names = QAction(tr("Show &group names on ribbon"), self, checkable=True)
+        self.a_group_names = _action(tr("Show &group names on ribbon"), self, checkable=True)
         self.a_group_names.setToolTip(tr("Name each group of ribbon buttons (makes the ribbon taller)"))
         self.a_group_names.setChecked(self.settings.value("ribbon_group_names", "false") == "true")
         self.a_group_names.toggled.connect(self._toggle_group_names)
-        self.a_menu_bar = QAction(tr("Show &menu bar"), self, checkable=True)
+        self.a_menu_bar = _action(tr("Show &menu bar"), self, checkable=True)
         self.a_menu_bar.setShortcut(QKeySequence("Ctrl+Shift+M"))
         self.a_menu_bar.setToolTip(tr("With the ribbon, hide the menu bar to save space; the "
                                       "\u2630 button at the right of the ribbon tabs has every menu"))
@@ -1703,7 +1722,7 @@ class MainWindow(QMainWindow):
                 ("last", tr("Align to last selected"), tr("to last selected")),
                 ("selection", tr("Align to whole selection"), tr("to whole selection")),
                 ("page", tr("Align to page"), tr("to page"))):
-            a = QAction(label, self, checkable=True)
+            a = _action(label, self, checkable=True)
             a.triggered.connect(lambda _=False, k=key: self._set_align_ref(k))
             self.align_ref_group.addAction(a)
             self.align_ref_actions[key] = a
@@ -1724,7 +1743,7 @@ class MainWindow(QMainWindow):
                                            "ideas in your browser"))
         self.a_check_updates = self._act(tr("&Check for updates..."), self.check_updates,
                                          tip=tr("Ask GitHub whether a newer KanzonasPDF is out"))
-        self.a_auto_updates = QAction(tr("Check for updates &automatically"), self, checkable=True)
+        self.a_auto_updates = _action(tr("Check for updates &automatically"), self, checkable=True)
         self.a_auto_updates.setToolTip(tr("At the first start of the day and at 8 AM; only tells you, never installs"))
         from .updates import UpdateChecker
         self.a_auto_updates.setChecked(UpdateChecker(self.settings).enabled())
@@ -1735,7 +1754,7 @@ class MainWindow(QMainWindow):
         self.tool_group = QActionGroup(self)
         self.tool_actions = {}
         for tid, label, sc, tip in TOOLS:
-            a = QAction(label, self, checkable=True)
+            a = _action(label, self, checkable=True)
             a.setShortcut(QKeySequence(sc))
             tip = kind_tip(tid, tip)
             a.setToolTip(tip)
@@ -1745,7 +1764,7 @@ class MainWindow(QMainWindow):
             self.tool_actions[tid] = a
         self.tool_group.triggered.connect(lambda _a: self._clear_chest())
         for tid, label, sc, tip in MEASURE_TOOLS + EXTRA_TOOLS:
-            a = QAction(label, self, checkable=True)
+            a = _action(label, self, checkable=True)
             if sc:
                 a.setShortcut(QKeySequence(sc))
             tip = kind_tip(tid, tip)
@@ -1755,14 +1774,14 @@ class MainWindow(QMainWindow):
             self.tool_group.addAction(a)
             self.tool_actions[tid] = a
         for tid, label, tip in FORM_TOOLS:
-            a = QAction(label, self, checkable=True)
+            a = _action(label, self, checkable=True)
             a.setToolTip(tip)
             a.setStatusTip(tip)
             a.triggered.connect(lambda _=False, t=tid: self.set_tool(t))
             self.tool_group.addAction(a)
             self.tool_actions[tid] = a
         for tid, label, tip in DRAW_TOOLS:
-            a = QAction(label, self, checkable=True)
+            a = _action(label, self, checkable=True)
             # (its own name for Keyboard shortcuts and the palette's recent commands: the
             # Markup tab's Line is "Line" too)
             a.setProperty("kz_id", "Drawing " + english_name(label))
@@ -1772,7 +1791,7 @@ class MainWindow(QMainWindow):
             a.triggered.connect(lambda _=False, t=tid: self.set_tool(t))
             self.tool_group.addAction(a)
             self.tool_actions[tid] = a
-        self.a_to_drawing = QAction(tr("Convert to drawing"), self)
+        self.a_to_drawing = _action(tr("Convert to drawing"), self)
         tip = tr("Page content: the selected shape and line markups drawn into the page as "
                  "they look, on the layer KanzonasPDF drawing (measurements, notes, stamps, "
                  "text and highlights stay markups)")
@@ -5916,7 +5935,12 @@ class MainWindow(QMainWindow):
     def action_name(a):
         """An action's name as the user sees it: its menu text without the & and the "..."
         (and without a Chinese menu's access key after the name: "文本框(&X)")."""
-        text = re.sub(r"\(&[^&)]\)", "", a.text().split("\t")[0])
+        return MainWindow.text_name(a.text())
+
+    @staticmethod
+    def text_name(text):
+        """A menu text as a name (action_name)."""
+        text = re.sub(r"\(&[^&)]\)", "", text.split("\t")[0])
         return text.replace("&&", "\x00").replace("&", "").replace("\x00", "&").strip() \
             .rstrip(".")
 
@@ -5932,7 +5956,7 @@ class MainWindow(QMainWindow):
             if a.parent() is not self or id(a) in hidden:   # (panels' own small menus)
                 continue
             name = a.property("kz_id") or \
-                english_name(a.text()).split("\t")[0].replace("&", "").strip().rstrip(".")
+                action_english(a).split("\t")[0].replace("&", "").strip().rstrip(".")
             if name and not a.menu() and name not in out:
                 out[name] = a
         return out
@@ -5951,7 +5975,11 @@ class MainWindow(QMainWindow):
                    "Dot": "Numbered dot",                                # before 1.15.15
                    "Fit width": "Fit to width", "Fit page": "Fit to page",  # before 1.20.13
                    "Fit content": "Fit to content",
-                   "Fit page and markups": "Fit to page and markups"}
+                   "Fit page and markups": "Fit to page and markups",
+                   # (saved in Spanish, Italian or Chinese before 1.22 under another text
+                   # translated alike: english_name)
+                   "Strikeout": "Strike", "Sticky note": "Note", "Attached file": "Attach file",
+                   "Canceled": "Cancelled", "Bookmark": "Bookmarks", "Page": "Pages"}
         saved = {renamed.get(n, n): seq for n, seq in saved.items() if isinstance(seq, str)}
         # a key the user put on a command stays theirs: a later release's new default for
         # another command (O for Circle in 1.6.3) would put it on two, and run neither
@@ -7110,7 +7138,12 @@ class MainWindow(QMainWindow):
         if not self._manual.isVisible():
             a = getattr(self, "tool_actions", {}).get(self.tool)
             if a is not None and self.tool not in ("select", "hand"):
-                show_tool_topic(self._manual, self.tool, self.action_name(a))
+                from . import i18n
+                from .manual import manual_language
+                name = self.action_name(a)
+                if manual_language() != i18n.language():   # (German, French: English manual)
+                    name = self.text_name(action_english(a))
+                show_tool_topic(self._manual, self.tool, name)
         self._manual.show()
         self._manual.raise_()
         self._manual.activateWindow()

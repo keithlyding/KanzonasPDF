@@ -1,4 +1,4 @@
-"""Every ribbon tab fits a 1366 x 768 screen, in English, Spanish and Italian, without
+"""Every ribbon tab fits a 1366 x 768 screen, in every language of the app, without
 scrolling sideways (the owner: "Let's fit Spanish stuff on a 1366 pixel screen"); the layout
 is the same in every language; and no command has left the tab it was on.
 
@@ -164,7 +164,7 @@ os._exit(0)
 """
 
 
-LANGS = ("en", "es", "it", "zh_CN")
+LANGS = ("en", "es", "it", "zh_CN", "de", "fr")
 
 
 def run_all():

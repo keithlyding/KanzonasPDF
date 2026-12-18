@@ -3,9 +3,10 @@
 Every text the user sees goes through tr("English text"); a translation is looked up in
 kanzonas/locale/<language>.po (the standard gettext format translators know) and the English
 is used where there's none. The language is File > Preferences > General > Language:
-Automatic (the language of Windows), English, Español, Italiano or 简体中文 (Simplified Chinese:
+Automatic (the language of Windows), English, Español, Italiano, 简体中文 (Simplified Chinese:
 Automatic picks it for a Chinese system in simplified characters, not for one in traditional
-characters); a change applies at the next start.
+characters), Deutsch or Français (German and French for any of their countries: de_AT, fr_CA...);
+a change applies at the next start.
 Qt's own dialogs and buttons (Open, Save, Yes, No) come translated with Qt.
 
 Texts with parts filled in use named fields: tr("Saved {name}").format(name=...), so a
@@ -20,13 +21,14 @@ there's none.
 import os
 import re
 
-LANGUAGES = {"en": "English", "es": "Español", "it": "Italiano", "zh_CN": "简体中文"}
+LANGUAGES = {"en": "English", "es": "Español", "it": "Italiano", "zh_CN": "简体中文", "de": "Deutsch",
+             "fr": "Français"}
 _state = {"lang": None, "catalog": {}}
 
 
 def _wanted():
-    """The language set in Preferences ('auto', 'en', 'es', 'it', 'zh_CN'); KANZONAS_LANG overrides it (the
-    tests run in English)."""
+    """The language set in Preferences ('auto', 'en', 'es', 'it', 'zh_CN', 'de', 'fr'); KANZONAS_LANG
+    overrides it (the tests run in English)."""
     env = os.environ.get("KANZONAS_LANG")
     if env:
         return env
@@ -56,7 +58,7 @@ def code_of(locale):
 
 
 def language():
-    """The language in use: 'en', 'es', 'it' or 'zh_CN'."""
+    """The language in use: 'en', 'es', 'it', 'zh_CN', 'de' or 'fr'."""
     if _state["lang"] is None:
         want = _wanted()
         lang = _system_language() if want == "auto" else want
@@ -68,15 +70,27 @@ def language():
 CTX = "\x04"        # between a msgctxt and its msgid in the catalog's keys (as gettext does)
 
 
+class Text(str):
+    """A translated text that knows its English (Text.english): a command's name in every
+    language, so its saved shortcut, the palette's recent commands and F1 in an English manual
+    find it; looking the English up from the translation can't tell apart two texts translated
+    alike (Strike and Strikeout are both Tachado in Spanish)."""
+    english = ""
+
+
 def tr(text, ctx=None):
-    """text in the user's language (as it is when there's no translation); ctx: the context
-    of a text whose translation differs there (see above)."""
+    """text in the user's language (as it is when there's no translation, an English str);
+    ctx: the context of a text whose translation differs there (see above). A translation is a
+    Text, which keeps the English."""
     if _state["lang"] is None:
         language()
     catalog = _state["catalog"]
-    if ctx:
-        return catalog.get(ctx + CTX + text) or catalog.get(text) or text
-    return catalog.get(text) or text
+    found = (catalog.get(ctx + CTX + text) if ctx else None) or catalog.get(text)
+    if not found:
+        return text
+    out = Text(found)
+    out.english = text
+    return out
 
 
 def po_path(lang):

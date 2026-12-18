@@ -3000,7 +3000,7 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 <h3 id="preferences-1">常规</h3>
 <ul>
 <li><b>主题</b>：跟随 Windows（在 Linux 和 macOS 上为“跟随系统”）、浅色或深色。</li>
-<li><b>语言</b>：自动（Windows 的语言，在 Linux 和 macOS 上为系统的语言）、English、Español、Italiano 或简体中文：影响菜单、消息和本手册（在使用简体字的中文系统上，“自动”会选择简体中文）。更改在下次启动 KanzonasPDF 时生效。</li>
+<li><b>语言</b>：自动（Windows 的语言，在 Linux 和 macOS 上为系统的语言）、English、Español、Italiano、简体中文、Deutsch 或 Français：影响菜单、消息和本手册（德语和法语目前只翻译了菜单和消息，本手册显示英文版；在使用简体字的中文系统上，“自动”会选择简体中文）。更改在下次启动 KanzonasPDF 时生效。</li>
 <li><b>功能区（替代工具栏）</b>、<b>在功能区显示组名</b>、<b>显示菜单栏</b>（Mac 上没有此项，因为菜单栏始终位于屏幕顶部）、<b>在工具栏上显示文本标签</b>和<b>自动检查更新</b>。</li>
 <li>在 Linux 上，还有<b>将 KanzonasPDF 添加到应用程序菜单，并用它打开 PDF</b>（请参阅 <a href="#linux">Linux 上的 KanzonasPDF</a>）。</li>
 </ul>

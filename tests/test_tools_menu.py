@@ -36,7 +36,7 @@ class ToolsMenu(unittest.TestCase):
                                 "Pa&ge tools", "&Drawing"])
 
     def test_letters_unique_in_each_language(self):
-        # (Alt+T, then one letter: each one leads to one place, in English, Spanish, Italian and Chinese;
+        # (Alt+T, then one letter: each one leads to one place, in every language;
         # the menu is built in English here, so each text is looked up in the catalogs)
         from kanzonas import i18n
 
@@ -45,7 +45,7 @@ class ToolsMenu(unittest.TestCase):
             for a in menu.actions():
                 if a.menu() is not None:
                     yield from menus(a.menu())
-        for lang in ("en", "es", "it", "zh_CN"):
+        for lang in ("en", "es", "it", "zh_CN", "de", "fr"):
             catalog = {} if lang == "en" else i18n.load(lang)
             for menu in menus(self.menu):
                 texts = [catalog.get(a.text(), a.text()) for a in menu.actions()
@@ -59,7 +59,7 @@ class ToolsMenu(unittest.TestCase):
         # between them; Jlin-7, issue #175)
         from kanzonas import i18n
         titles = [a.text() for a in self.w.menuBar().actions() if a.menu() is not None]
-        for lang in ("en", "es", "it", "zh_CN"):
+        for lang in ("en", "es", "it", "zh_CN", "de", "fr"):
             catalog = {} if lang == "en" else i18n.load(lang)
             texts = [catalog.get(t, t).replace("&&", "") for t in titles]
             keys = [t[t.index("&") + 1].lower() for t in texts if "&" in t]

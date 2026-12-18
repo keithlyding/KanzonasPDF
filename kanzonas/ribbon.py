@@ -7,7 +7,7 @@ elsewhere or Escape is pressed (as Office's auto-hide); a double-click keeps it 
 
 Compact like LibreOffice's tabbed bar: two rows of small buttons, group names optional, and a
 tab scrolls sideways (mouse wheel) when the window is too narrow for it. Every tab fits a
-1366-pixel-wide screen in English, Spanish and Italian (tests/test_ribbon_fits.py): commands
+1366-pixel-wide screen in every language of the app (tests/test_ribbon_fits.py): commands
 used less often share a button with an arrow (SplitButton) or are listed under a group's own arrow
 (the narrow button at its right end), and a group can mix large buttons with a column of
 small ones (Stack) or a row of icon-only ones (Icons).
@@ -38,10 +38,24 @@ class _Strip(QScrollArea):
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.horizontalScrollBar().setFixedHeight(7)      # thin: only shows when it's needed
+        inner.installEventFilter(self)    # (after QScrollArea's own, so it runs first)
+
+    def _fit_names(self):
+        # scroll instead of squeezing button names: the tab is never narrower than its names
+        # need, measured again whenever they change (a split button's face shows the command
+        # last used, a longer or shorter name; icons are set after building)
+        inner = self.widget()
+        want = inner.sizeHint().width()
+        if inner.minimumWidth() != want:
+            inner.setMinimumWidth(want)
+
+    def eventFilter(self, obj, e):
+        if obj is self.widget() and e.type() == QEvent.LayoutRequest:
+            self._fit_names()
+        return super().eventFilter(obj, e)
 
     def showEvent(self, e):
-        # scroll instead of squeezing button names (measured now: icons are set after building)
-        self.widget().setMinimumWidth(self.widget().sizeHint().width())
+        self._fit_names()
         super().showEvent(e)
 
     def wheelEvent(self, e):

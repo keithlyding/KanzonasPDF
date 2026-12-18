@@ -512,6 +512,13 @@ The owner sets this list; nothing below is promised until it's here.
   who asked (9 Dec 2026: "release our best version and ask for her corrections"); they report
   what reads wrong as they use it, the manual a chapter at a time (#175). Automatic picks it on
   a Chinese system in simplified characters only (traditional ones stay English).
+- **German and French** (1.22; the owner, 17 Dec 2026: "we need to add German and French. Those
+  are two top countries of visits to the website and downloads"): every user-facing text
+  (kanzonas/locale/de.po, fr.po) and the release notes, translated with AI, a first version
+  corrected as people report what reads wrong. The user manuals come later (the owner agreed to
+  the interface first): until then German and French show the English manual, and F1 looks a
+  tool up by its English name. Automatic picks them for any German or French system (de_AT,
+  fr_CA...).
 - **Standard PDF**: markups are standard PDF annotations, so Acrobat, Bluebeam and others see
   them; nothing locks a file to KanzonasPDF.
 - **Private**: no account, no telemetry; the only call home is the optional update check.
