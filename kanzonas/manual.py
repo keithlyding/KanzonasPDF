@@ -5284,12 +5284,12 @@ def missing_from_manual(window):
     Used by the self-test so a new feature can't ship without being documented. The names
     are checked in the interface's language against the manual in that language;
     NOT_DOCUMENTED and the recent-files list are recognized by their English names."""
-    from .main_window import english_name
+    from .main_window import action_english
     text = _plain_manual()
     missing = []
 
     def english(a):
-        return _norm(english_name(a.text().split("\t")[0]))
+        return _norm(action_english(a).split("\t")[0])
 
     def walk(menu):
         for a in menu.actions():

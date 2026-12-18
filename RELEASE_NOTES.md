@@ -15,30 +15,48 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 **New**
 - KanzonasPDF in German and French: the menus, buttons and messages. Pick Deutsch or Français in File > Preferences > General > Language, or leave it on Automatic, which picks them on a German or French system. The user manual stays in English for now. It's a first version translated with AI: if something reads wrong or unnatural, please say so on GitHub.
 
+**Fixed**
+- In Spanish, Italian and Chinese, a keyboard shortcut you set for a few commands, Strike and Note among them, was saved under another command's name, so it could be lost when you changed the language. They now keep their own names, and shortcuts saved before carry over.
+
 ## 1.22 (es)
 
 **Nuevo**
 - KanzonasPDF en alemán y francés: los menús, los botones y los mensajes. Elija Deutsch o Français en Archivo > Preferencias > General > Idioma, o déjelo en Automático, que los elige en un sistema en alemán o francés. Por ahora el manual del usuario sigue en inglés. Es una primera versión traducida con IA: si algo se lee mal o poco natural, avísenos en GitHub.
+
+**Corregido**
+- En español, italiano y chino, un atajo de teclado que usted asignaba a algunos comandos, entre ellos Tachado y Nota, se guardaba con el nombre de otro comando, así que podía perderse al cambiar de idioma. Ahora cada uno conserva su propio nombre, y los atajos guardados antes se mantienen.
 
 ## 1.22 (it)
 
 **Novità**
 - KanzonasPDF in tedesco e francese: menu, pulsanti e messaggi. Scegli Deutsch o Français in File > Preferenze > Generale > Lingua, oppure lascia Automatica, che li sceglie su un sistema in tedesco o francese. Per ora il manuale utente resta in inglese. È una prima versione tradotta con l'IA: se qualcosa suona sbagliato o poco naturale, segnalalo su GitHub.
 
+**Corretto**
+- In spagnolo, italiano e cinese, una scorciatoia da tastiera impostata per alcuni comandi, tra cui Barrato e Nota, veniva salvata con il nome di un altro comando, quindi poteva perdersi cambiando lingua. Ora ognuno mantiene il proprio nome, e le scorciatoie salvate prima restano.
+
 ## 1.22 (zh_CN)
 
 **新增**
 - KanzonasPDF 现有德语和法语版：菜单、按钮和消息。在“文件 > 首选项 > 常规 > 语言”中选择 Deutsch 或 Français，或保留“自动”，在德语或法语系统上会自动选用。用户手册暂时仍为英文。这是用 AI 翻译的第一版：如有读起来不对或不自然的地方，请在 GitHub 上告诉我们。
+
+**修复**
+- 在西班牙语、意大利语和中文界面中，为某些命令（包括删除线和便签）设置的键盘快捷键会以另一个命令的名称保存，因此更改语言后可能丢失。现在每个命令都保留自己的名称，以前保存的快捷键也会保留。
 
 ## 1.22 (de)
 
 **Neu**
 - KanzonasPDF auf Deutsch und Französisch: Menüs, Schaltflächen und Meldungen. Wählen Sie Deutsch oder Français unter Datei > Einstellungen > Allgemein > Sprache, oder lassen Sie Automatisch eingestellt, das sie auf einem deutschen oder französischen System wählt. Das Benutzerhandbuch bleibt vorerst auf Englisch. Dies ist eine erste, mit KI übersetzte Version: Wenn etwas falsch oder unnatürlich klingt, sagen Sie es uns bitte auf GitHub.
 
+**Behoben**
+- Auf Spanisch, Italienisch und Chinesisch wurde ein Tastenkürzel, das Sie für einige Befehle festgelegt hatten (darunter Durchstreichen und Notiz), unter dem Namen eines anderen Befehls gespeichert und konnte beim Wechsel der Sprache verloren gehen. Jeder Befehl behält jetzt seinen eigenen Namen, und früher gespeicherte Tastenkürzel bleiben erhalten.
+
 ## 1.22 (fr)
 
 **Nouveautés**
 - KanzonasPDF en allemand et en français : les menus, les boutons et les messages. Choisissez Deutsch ou Français dans Fichier > Préférences > Général > Langue, ou laissez Automatique, qui les choisit sur un système en allemand ou en français. Le manuel d'utilisation reste en anglais pour l'instant. C'est une première version traduite par IA : si quelque chose sonne faux ou peu naturel, dites-le-nous sur GitHub.
+
+**Corrections**
+- En espagnol, en italien et en chinois, un raccourci clavier défini pour certaines commandes, dont Barrer et Note, était enregistré sous le nom d'une autre commande et pouvait se perdre au changement de langue. Chaque commande garde désormais son propre nom, et les raccourcis enregistrés auparavant sont conservés.
 
 ## 1.21.2
 
