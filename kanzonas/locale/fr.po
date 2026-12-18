@@ -2436,11 +2436,11 @@ msgstr "supprimer les originaux ? Oui ou Non (Entrée : Non)"
 
 #: cad_commands.py:1006
 msgid "Keep them"
-msgstr "Les conserver"
+msgstr "Conserver"
 
 #: cad_commands.py:1007
 msgid "Delete them"
-msgstr "Les supprimer"
+msgstr "Supprimer"
 
 #: cad_commands.py:1023
 msgid "Mirrored"
@@ -5709,7 +5709,7 @@ msgstr "Aligner les bords gauches"
 
 #: main_window.py:296
 msgid "Align centers (horizontally)"
-msgstr "Aligner les centres (horizontalement)"
+msgstr "Aligner au centre (horizontalement)"
 
 #: main_window.py:297
 msgid "Align right edges"
@@ -5721,7 +5721,7 @@ msgstr "Aligner les bords supérieurs"
 
 #: main_window.py:298
 msgid "Align middles (vertically)"
-msgstr "Aligner les milieux (verticalement)"
+msgstr "Aligner au milieu (verticalement)"
 
 #: main_window.py:298
 msgid "Align bottom edges"
@@ -14028,3 +14028,9 @@ msgstr "Ajuster au contenu"
 
 msgid "Zoom to what is drawn on the page, leaving out its empty margins"
 msgstr "Zoomer sur ce qui est dessiné sur la page, sans ses marges vides"
+
+# (1.23) a dot's or a count marker's number in Properties (numbering, not a quantity:
+# "Number" alone is also a form field's number format)
+msgctxt "numbering"
+msgid "Number"
+msgstr "Numéro"

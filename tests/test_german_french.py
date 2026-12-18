@@ -174,7 +174,7 @@ class SameShapeAsTheEnglish(unittest.TestCase):
         for lang, html in MANUALS.items():
             other = dict(re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html))
             same = [k for k in english if english[k] == other.get(k) and
-                    english[k] not in ("macOS", "Linux", "CAD", "OCR")]
+                    english[k] not in ("macOS", "Linux", "CAD", "OCR", "Pages")]
             self.assertEqual(same, [], lang)
 
     def test_key_names_as_the_menus_show_them(self):

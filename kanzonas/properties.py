@@ -294,7 +294,7 @@ class PropertiesPanel(QWidget):
         self.dot_size.setKeyboardTracking(False)
         self.dot_show = QComboBox()
         self.dot_show.addItem(tr("Nothing"), "none")
-        self.dot_show.addItem(tr("Number"), "number")
+        self.dot_show.addItem(tr("Number", ctx="numbering"), "number")
         self.dot_show.addItem(tr("Text"), "text")
         self.dot_show.addItem(tr("Number and text"), "both")
         self.dot_show.setToolTip(tr("What is written with the dot. Its text is asked for when "
@@ -393,7 +393,7 @@ class PropertiesPanel(QWidget):
                               ("size", tr("Dot size"), self.dot_size),
                               ("show", tr("Shows"), self.dot_show),
                               ("group", tr("Group"), group_row),
-                              ("n", tr("Number"), self.number),
+                              ("n", tr("Number", ctx="numbering"), self.number),
                               ("order", "", self.order),
                               ("gaps", "", gaps_row),
                               ("layer", tr("Layer"), self.layer),

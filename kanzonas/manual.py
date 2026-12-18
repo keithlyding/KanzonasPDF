@@ -3762,7 +3762,7 @@ properties moves one field.</p>
 passwords. Everything here is in the <b>Protect</b> menu and on the Protect tab.</p>
 <h3 id="sign-0">Wet signature / initials</h3>
 <p class="shortcut">G / I</p>
-<p class="where">Protect &gt; Sign and Protect &gt; Initials; Protect tab &gt; Sign; Home tab &gt;
+<p class="where">Protect &gt; Sign; Protect &gt; Initials; Protect tab &gt; Sign; Home tab &gt;
 Sign (Initials under its arrow)</p>
 <ol>
 <li>Pick <b>Sign</b> (G) or <b>Initials</b> (I).</li>

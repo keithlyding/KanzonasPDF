@@ -4088,7 +4088,7 @@ defina contraseñas. Todo lo de esta sección está en el menú <b>Proteger</b> 
 Proteger.</p>
 <h3 id="sign-0">Firma / iniciales manuscritas</h3>
 <p class="shortcut">G / I</p>
-<p class="where">Proteger &gt; Firmar y Proteger &gt; Iniciales; pestaña Proteger &gt; Firmar;
+<p class="where">Proteger &gt; Firmar; Proteger &gt; Iniciales; pestaña Proteger &gt; Firmar;
 pestaña Inicio &gt; Firmar (Iniciales bajo su flecha)</p>
 <ol>
 <li>Elija <b>Firmar</b> (G) o <b>Iniciales</b> (I).</li>

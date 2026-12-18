@@ -4108,7 +4108,7 @@ visto e imposta le password. Tutto ciò che è descritto qui si trova nel menu <
 nella scheda Proteggi.</p>
 <h3 id="sign-0">Firma autografa / sigla</h3>
 <p class="shortcut">G / I</p>
-<p class="where">Proteggi &gt; Firma e Proteggi &gt; Sigla; scheda Proteggi &gt; Firma; scheda
+<p class="where">Proteggi &gt; Firma; Proteggi &gt; Sigla; scheda Proteggi &gt; Firma; scheda
 Home &gt; Firma (Sigla sotto la sua freccia)</p>
 <ol>
 <li>Scegli <b>Firma</b> (G) o <b>Sigla</b> (I).</li>

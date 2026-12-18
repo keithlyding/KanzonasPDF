@@ -382,7 +382,10 @@ class Manual(unittest.TestCase):
             chapter = html[start:html.index("<h2", start + 5)]
             self.assertNotIn("x86_64.dmg", chapter)
             self.assertIn("Intel", chapter)                 # (says there's none yet)
-            for word in ("KanzonasPDF-macos-arm64.dmg", "Apple silicon", "14.4",
+            # (Apple's German and French say "Mac mit Apple Chip", "Mac avec puce Apple")
+            apple = {id(manual_de.MANUAL): "Apple Chip",
+                     id(manual_fr.MANUAL): "puce Apple"}.get(id(html), "Apple silicon")
+            for word in ("KanzonasPDF-macos-arm64.dmg", apple, "14.4",
                          "shasum -a 256", "~/Library/Fonts",
                          "com.kanzonaspdf.KanzonasPDF.plist"):
                 self.assertIn(word, chapter)

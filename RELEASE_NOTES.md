@@ -15,15 +15,24 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 **New**
 - The user manual in German and French: with the interface in Deutsch or Français, Help > User manual (F1) opens it in that language. Like the menus, it's a first version translated with AI: if something reads wrong or unnatural, please say so on GitHub.
 
+**Fixed**
+- The user manual sent you to Protect > Sign and Protect > Initials, a submenu that doesn't exist: Initials is in the Protect menu itself.
+
 ## 1.23 (es)
 
 **Nuevo**
 - El manual del usuario en alemán y francés: con la interfaz en Deutsch o Français, Ayuda > Manual del usuario (F1) lo abre en ese idioma. Como los menús, es una primera versión traducida con IA: si algo se lee mal o poco natural, avísenos en GitHub.
 
+**Corregido**
+- El manual del usuario indicaba Proteger > Firmar y Proteger > Iniciales, un submenú que no existe: Iniciales está en el propio menú Proteger.
+
 ## 1.23 (it)
 
 **Novità**
 - Il manuale utente in tedesco e francese: con l'interfaccia in Deutsch o Français, Guida > Manuale utente (F1) lo apre in quella lingua. Come i menu, è una prima versione tradotta con l'IA: se qualcosa suona sbagliato o poco naturale, segnalalo su GitHub.
+
+**Corretto**
+- Il manuale utente indicava Proteggi > Firma e Proteggi > Sigla, un sottomenu che non esiste: Sigla è direttamente nel menu Proteggi.
 
 ## 1.23 (zh_CN)
 
@@ -35,10 +44,17 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 **Neu**
 - Das Benutzerhandbuch auf Deutsch und Französisch: Ist die Oberfläche auf Deutsch oder Français eingestellt, öffnet Hilfe > Benutzerhandbuch (F1) es in dieser Sprache. Wie die Menüs ist es eine erste, mit KI übersetzte Version: Wenn etwas falsch oder unnatürlich klingt, sagen Sie es uns bitte auf GitHub.
 
+**Behoben**
+- In den Eigenschaften heißt das Feld für die Nummer eines nummerierten Punkts oder einer Zählmarkierung jetzt Nummer (statt Zahl).
+
 ## 1.23 (fr)
 
 **Nouveautés**
 - Le manuel d'utilisation en allemand et en français : avec l'interface en Deutsch ou Français, Aide > Manuel d'utilisation (F1) l'ouvre dans cette langue. Comme les menus, c'est une première version traduite par IA : si quelque chose sonne faux ou peu naturel, dites-le-nous sur GitHub.
+
+**Corrections**
+- Dans les propriétés, le champ du numéro d'un point numéroté ou d'un marqueur de comptage s'appelle désormais Numéro (et non Nombre).
+- Les boutons de la commande CAO Miroir s'appellent Conserver et Supprimer : taper leur première lettre choisit le bon.
 
 ## 1.22
 
