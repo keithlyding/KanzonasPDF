@@ -51,8 +51,11 @@ class Keys(unittest.TestCase):
         self.assertEqual(self.key(w.a_goto_page), "Ctrl+Alt+G")
         self.assertEqual(self.key(w.a_find_next), "F3")
         self.assertEqual(self.key(w.a_find_prev), "Shift+F3")
-        self.assertIn("(Ctrl+G)", w.a_group.toolTip())
-        self.assertIn("(Ctrl+Shift+G)", w.a_ungroup.toolTip())
+        shown = lambda keys: keys      # noqa: E731  (the tooltips write a Mac's keys as ⌘G)
+        if sys.platform == "darwin":
+            from kanzonas.macos import mac_keys as shown
+        self.assertIn(shown("(Ctrl+G)"), w.a_group.toolTip())
+        self.assertIn(shown("(Ctrl+Shift+G)"), w.a_ungroup.toolTip())
 
     def test_no_key_on_two_commands(self):
         seen = {}
