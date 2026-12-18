@@ -75,14 +75,14 @@ class NewPdf(Base):
         self.assertTrue(v.untitled)
         self.assertFalse(v.dirty)                              # closes without asking
         self.assertEqual(sized(v.doc), [(1224, 792)])          # 17 x 11 in
-        self.assertEqual(self.w.tabs.tabText(self.w.tabs.currentIndex()), "Untitled 1.pdf")
+        self.assertEqual(self.w.tabs.tabText(self.w.tabs.currentIndex()), "Untitled 1")
         self.assertEqual(self.w.tabs.tabToolTip(self.w.tabs.currentIndex()), "Not saved yet")
         self.assertFalse(os.path.exists(v.path))               # nothing written anywhere
         # remembered for next time, and still asked
         with answer("Letter", seen=seen):
             self.w.a_new.trigger()
         self.assertEqual(seen[-1], ("Tabloid", True))
-        self.assertEqual(self.w.tabs.tabText(self.w.tabs.currentIndex()), "Untitled 2.pdf")
+        self.assertEqual(self.w.tabs.tabText(self.w.tabs.currentIndex()), "Untitled 2")
 
     def test_cancel_makes_nothing(self):
         with answer(None):
@@ -141,7 +141,7 @@ class NewPdf(Base):
         self.assertFalse(v.untitled)
         self.assertEqual(v.path, out)
         self.assertEqual(pymupdf.open(out).page_count, 2)
-        self.assertEqual(self.w.tabs.tabText(self.w.tabs.currentIndex()), "plan.pdf")
+        self.assertEqual(self.w.tabs.tabText(self.w.tabs.currentIndex()), "plan")
         # from now on Save writes the file without asking
         with mock.patch.object(QFileDialog, "getSaveFileName",
                                side_effect=AssertionError("asked again")):

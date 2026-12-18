@@ -26,6 +26,8 @@ pestaña de delante tiene una línea azul arriba; los nombres de las demás se v
 tenues.</p>
 <p>Todas las pestañas tienen el mismo ancho: un nombre largo se acorta por el medio (su final
 queda), y al señalar una pestaña se ve el nombre entero y la carpeta.</p>
+<p>Una pestaña muestra el nombre del archivo sin la extensión .pdf, para que quepa más; la barra
+de título muestra el nombre entero.</p>
 <p>Si hay más pestañas abiertas de las que caben con ese ancho, todas se estrechan a la vez para
 caber en la ventana. Solo cuando ya no pueden estrecharse más aparecen dos pequeñas flechas a su
 lado, para desplazarse por las pestañas.</p>

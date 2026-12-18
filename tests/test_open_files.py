@@ -322,7 +322,7 @@ class RecoveredCopy(Base):
         self.assertTrue(v.untitled)
         self.assertEqual(v.path, orig)
         self.assertEqual(labels(v.doc), ["R1", "R2"])
-        self.assertEqual(self.w.tabs.tabText(self.w.tabs.indexOf(v)), "*plan.pdf (recovered)")
+        self.assertEqual(self.w.tabs.tabText(self.w.tabs.indexOf(v)), "*plan (recovered)")
         self.assertNotIn(copy, self.w.settings.value("recent") or [])
         # Save asks where, offering the original file
         offered = []

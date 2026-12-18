@@ -29,6 +29,8 @@ der anderen sind etwas blasser.</p>
 <p>Alle Registerkarten sind gleich breit: Ein langer Name wird in der Mitte gekürzt (sein Ende
 bleibt erhalten), und wenn Sie auf eine Registerkarte zeigen, sehen Sie den ganzen Namen und den
 Ordner.</p>
+<p>Eine Registerkarte zeigt den Dateinamen ohne die Endung .pdf, damit mehr davon passt; die
+Titelleiste zeigt den ganzen Namen.</p>
 <p>Sind mehr Registerkarten geöffnet, als in dieser Breite Platz haben, werden alle gemeinsam
 schmaler, bis sie ins Fenster passen. Erst wenn sie nicht schmaler werden können, erscheinen daneben
 zwei kleine Pfeile, um durch die Registerkarten zu blättern.</p>
