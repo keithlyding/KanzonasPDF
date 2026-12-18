@@ -34,9 +34,17 @@ def sections(text):
     return out
 
 
+# each translation's name on the release page, in its own language
+LANGUAGES = {"es": "Español", "it": "Italiano", "zh_CN": "简体中文", "de": "Deutsch",
+             "fr": "Français"}
+
+
 def block(text, version, carried=False):
     """The release-text block for version (each language in its own marked part), or None;
-    carried: marked with its number, as a skipped version's notes in a later release."""
+    carried: marked with its number, as a skipped version's notes in a later release. The
+    English shows; each translation is folded under its language's name on the release page
+    (the owner, 17 Dec 2026: four languages one after another were "a lot"). The folds are
+    outside the marks, which the update box and the website read."""
     found = {lang: notes for (v, lang), notes in sections(text).items() if v == version and notes}
     if "en" not in found:
         return None
@@ -45,8 +53,13 @@ def block(text, version, carried=False):
         tag = "" if lang == "en" else " lang=" + lang
         if carried:
             tag += " v=" + version
-        parts.append("<!-- kanzonas-notes%s -->\n%s\n<!-- /kanzonas-notes -->" % (tag, found[lang]))
-    return "\n".join(parts)
+        part = "<!-- kanzonas-notes%s -->\n%s\n<!-- /kanzonas-notes -->" % (tag, found[lang])
+        if lang != "en":
+            # (blank lines around the notes: GitHub reads Markdown inside the fold only then)
+            part = "<details><summary>%s</summary>\n\n%s\n\n</details>" % (
+                LANGUAGES.get(lang, lang), part)
+        parts.append(part)
+    return "\n\n".join(parts)
 
 
 def _key(version):
