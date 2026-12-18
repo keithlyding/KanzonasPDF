@@ -306,8 +306,15 @@ def text_blocks(lines, hidden=False):
             step = abs(_baseline(ln) - _baseline(last))
             a0, a1 = _along(r, ln)
             b0, b1 = _along(lr, last)
+            near = 2 * size             # (a first line's indent)
+            # lined up with the line above: their starts (a paragraph, its first line
+            # indented), their ends (set flush right) or their middles (centered). Lines
+            # that only overlap don't: a book's equation, centered, joined the paragraph line
+            # under it, and its pieces (a fraction's top and bottom) went to different ones
+            # (MrWorldAr, #217)
             if 0.8 * max(size, lsize) < step <= 1.75 * max(size, lsize) and \
-                    (min(a1, b1) - max(a0, b0) > 0 or abs(a0 - b0) < 2 * size):
+                    (abs(a0 - b0) < near or abs(a1 - b1) < size or
+                     abs((a0 + a1) - (b0 + b1)) < size):
                 blk.append((r, ln))
                 break
         else:

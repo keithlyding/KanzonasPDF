@@ -10,6 +10,42 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.2
+
+**Fixed**
+- Moving a formula with Edit objects (or in CAD mode) garbled it: its symbols came out in another font and its pieces could run together. The page's text now moves just as the PDF wrote it, in its own fonts, wherever it can (thanks, MrWorldAr).
+- Edit objects took an equation and the paragraph under it as one piece of text. Lines now join a paragraph only when they line up with the line above.
+
+## 1.23.2 (es)
+
+**Corregido**
+- Mover una fórmula con Editar objetos (o en el modo CAD) la desordenaba: sus símbolos salían en otra fuente y sus partes podían juntarse. El texto de la página ahora se mueve tal como lo escribió el PDF, en sus propias fuentes, siempre que se puede (gracias, MrWorldAr).
+- Editar objetos tomaba una ecuación y el párrafo de debajo como un solo texto. Ahora las líneas se unen a un párrafo solo cuando están alineadas con la línea de arriba.
+
+## 1.23.2 (it)
+
+**Corretto**
+- Spostare una formula con Modifica oggetti (o in modalità CAD) la scompigliava: i suoi simboli uscivano in un altro carattere e le sue parti potevano unirsi. Il testo della pagina ora si sposta così come l'ha scritto il PDF, nei suoi caratteri, quando possibile (grazie, MrWorldAr).
+- Modifica oggetti prendeva un'equazione e il paragrafo sotto come un unico testo. Ora le righe si uniscono a un paragrafo solo quando sono allineate con la riga sopra.
+
+## 1.23.2 (zh_CN)
+
+**修复**
+- 用“编辑对象”（或在 CAD 模式下）移动公式时，公式会变乱：其中的符号换成了其他字体，各部分可能挤在一起。现在页面文本在可能的情况下会按 PDF 原本的写法、用其原有字体移动（感谢 MrWorldAr）。
+- “编辑对象”曾把公式和其下方的段落当作同一段文本。现在只有与上一行对齐的行才会并入同一段落。
+
+## 1.23.2 (de)
+
+**Behoben**
+- Wurde eine Formel mit Objekte bearbeiten (oder im CAD-Modus) verschoben, geriet sie durcheinander: Ihre Symbole erschienen in einer anderen Schrift, und ihre Teile konnten zusammenrutschen. Der Text der Seite wird jetzt, wo möglich, so verschoben, wie das PDF ihn geschrieben hat, in seinen eigenen Schriften (danke, MrWorldAr).
+- Objekte bearbeiten nahm eine Gleichung und den Absatz darunter als einen Text. Zeilen gehören jetzt nur dann zu einem Absatz, wenn sie mit der Zeile darüber ausgerichtet sind.
+
+## 1.23.2 (fr)
+
+**Corrections**
+- Déplacer une formule avec Modifier les objets (ou en mode CAO) la brouillait : ses symboles sortaient dans une autre police et ses morceaux pouvaient se tasser. Le texte de la page se déplace désormais tel que le PDF l'a écrit, dans ses propres polices, dans la mesure du possible (merci, MrWorldAr).
+- Modifier les objets prenait une équation et le paragraphe en dessous pour un seul texte. Les lignes ne rejoignent plus un paragraphe que si elles sont alignées sur la ligne du dessus.
+
 ## 1.23.1
 
 **New**

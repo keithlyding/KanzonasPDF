@@ -2258,6 +2258,7 @@ d'un détail de dessin sélectionne ses tracés, pas ses étiquettes.</li>
 <li>Ctrl+clic ajoute du texte à une sélection.</li>
 <li>Appuyez sur <b>Suppr</b> (ou Retour arrière), ou faites un clic droit &gt; <b>Supprimer</b>, pour l'effacer.</li>
 <li>Faites-le glisser pour le déplacer (les surlignages et autres annotations placés dessus suivent).</li>
+<li>Dans la mesure du possible, il se déplace tel que le PDF l'a écrit, dans ses propres polices : une formule garde ses symboles.</li>
 <li>Copier, Couper, Coller et Dupliquer (Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+D) le copient avec ses styles en tant que
 texte de page, y compris vers une autre page ou un autre document (voir <a href="#clipboard">Copier, couper et
 coller</a>).</li>

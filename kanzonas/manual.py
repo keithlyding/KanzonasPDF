@@ -2264,6 +2264,7 @@ a drawing detail selects its line work, not its labels.</li>
 <li>Ctrl+click adds text to a selection.</li>
 <li>Press <b>Delete</b> (or Backspace), or right-click &gt; <b>Delete</b>, to remove it.</li>
 <li>Drag it to move it (highlights and other markups on it move along).</li>
+<li>Where it can, it moves just as the PDF wrote it, in its own fonts, so a formula keeps its symbols.</li>
 <li>Copy, Cut, Paste and Duplicate (Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+D) copy it with its styles as
 page text, also to another page or document (see <a href="#clipboard">Copy, cut and
 paste</a>).</li>

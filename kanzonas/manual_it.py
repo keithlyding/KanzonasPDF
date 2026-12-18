@@ -2483,6 +2483,8 @@ riquadro attorno a un dettaglio del disegno ne seleziona le linee, non le etiche
 <li>Premi <b>Canc</b> (o Backspace), o tasto destro &gt; <b>Elimina</b>, per rimuoverlo.</li>
 <li>Trascinalo per spostarlo (le evidenziazioni e le altre annotazioni sopra di esso si spostano
 insieme).</li>
+<li>Quando possibile, si sposta così come l'ha scritto il PDF, nei suoi caratteri, quindi una formula conserva i
+suoi simboli.</li>
 <li>Copia, Taglia, Incolla e Duplica (Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+D) lo copiano con i suoi stili
 come testo della pagina, anche in un'altra pagina o documento (vedi
 <a href="#clipboard">Copiare, tagliare e incollare</a>).</li>

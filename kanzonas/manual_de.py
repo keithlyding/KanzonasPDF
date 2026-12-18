@@ -2390,6 +2390,7 @@ ein Zeichnungsdetail dessen Linien auswählt, nicht seine Beschriftungen.</li>
 <li>Strg+Klick fügt Text zu einer Auswahl hinzu.</li>
 <li>Drücken Sie <b>Entf</b> (oder die Rücktaste), oder klicken Sie mit der rechten Maustaste &gt; <b>Löschen</b>, um ihn zu entfernen.</li>
 <li>Ziehen Sie ihn, um ihn zu verschieben (Hervorhebungen und andere Markierungen darauf werden mit verschoben).</li>
+<li>Wo möglich, wird er so verschoben, wie das PDF ihn geschrieben hat, in seinen eigenen Schriften, sodass eine Formel ihre Symbole behält.</li>
 <li>Kopieren, Ausschneiden, Einfügen und Duplizieren (Strg+C, Strg+X, Strg+V, Strg+D) kopieren ihn mit seinen Formatierungen als
 Seitentext, auch auf eine andere Seite oder in ein anderes Dokument (siehe <a href="#clipboard">Kopieren, Ausschneiden und
 Einfügen</a>).</li>
