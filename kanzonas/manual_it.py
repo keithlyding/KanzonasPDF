@@ -22,6 +22,8 @@ alto, i pannelli ai lati e la barra in basso.</p>
 scheda in primo piano ha una linea blu in alto; i nomi delle altre sono un po' più tenui.</p>
 <p>Tutte le schede hanno la stessa larghezza: un nome lungo è accorciato nel mezzo (la fine
 resta), e puntando una scheda vedi il nome intero e la cartella.</p>
+<p>Una scheda mostra il nome del file senza l'estensione .pdf, così ne sta di più; la barra del
+titolo mostra il nome intero.</p>
 <p>Se sono aperte più schede di quante ne stiano a quella larghezza, si restringono tutte insieme
 per stare nella finestra. Solo quando non possono restringersi di più compaiono accanto a loro due
 piccole frecce, per scorrere le schede.</p>

@@ -82,6 +82,28 @@ class Window(unittest.TestCase):
         self.assertEqual(bar.elideMode(), Qt.ElideMiddle)
         self.assertIn("quarterly", bar.tabToolTip(1))       # (all of it on hover)
 
+    def test_tab_names_leave_out_pdf(self):
+        """(The owner, 18 Dec 2026.) A tab shows the name without ".pdf" (any case), so more
+        of it fits; the title bar and the tab's tooltip keep all of it."""
+        tabs = self.w.tabs
+        for i, name in enumerate(NAMES):
+            self.assertEqual(tabs.tabText(i), name)
+            self.assertTrue(tabs.tabToolTip(i).endswith(name + ".pdf"))
+        self.assertTrue(self.w.windowTitle().startswith(NAMES[2] + ".pdf - "))
+        tmp = tempfile.mkdtemp()
+        d = pymupdf.open()
+        d.new_page()
+        path = os.path.join(tmp, "Scan.PDF")
+        d.save(path)
+        d.close()
+        self.w.open_file(path)
+        pump()
+        self.assertEqual(tabs.tabText(tabs.currentIndex()), "Scan")
+        self.w.view().dirty = True
+        self.w._update_ui()
+        self.assertEqual(tabs.tabText(tabs.currentIndex()), "*Scan")
+        self.w.view().dirty = False
+
     def test_the_tabs_shrink_to_fit_before_the_arrows_show(self):
         """(The owner, 18 Dec 2026.) Few tabs: each the full width. More than fit: all
         narrower alike, filling the room, with no scroll arrows; the arrows only once every

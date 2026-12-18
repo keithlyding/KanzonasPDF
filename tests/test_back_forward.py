@@ -222,7 +222,7 @@ class MiddleClick(History):
         self.assertEqual(self.w.tabs.count(), 2)
         tab = self.w.view()
         self.assertIsNot(tab, self.v)
-        self.assertEqual(self.w.tabs.tabText(self.w.tabs.indexOf(tab)), "plan.pdf (view only)")
+        self.assertEqual(self.w.tabs.tabText(self.w.tabs.indexOf(tab)), "plan (view only)")
         self.assertIs(tab.doc, self.v.doc)
         self.assertEqual(tab.current_page(), 20)
         self.assertEqual(self.v.current_page(), 0)          # (the first one stays where it was)

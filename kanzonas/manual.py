@@ -31,6 +31,8 @@ the top, the panels at the sides and the bar at the bottom.</p>
 line along its top; the others' names are a little dimmer.</p>
 <p>Every tab is the same width: a long name is shortened in the middle (its end stays), and
 pointing at a tab shows the whole name and folder.</p>
+<p>A tab shows the file's name without its .pdf extension, so more of it fits; the title bar
+shows the whole name.</p>
 <p>When more tabs are open than fit at that width, they all get narrower together to fit the
 window. Only when they're as narrow as they go do two small arrows appear beside them, to
 scroll through the tabs.</p>

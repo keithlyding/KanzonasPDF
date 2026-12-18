@@ -350,9 +350,12 @@ TAB_MIME = "application/x-kanzonaspdf-tab"
 LAYOUT_VERSION = 2
 
 
-def _doc_name(v):
-    """A document's name on its tab and in the title bar."""
+def _doc_name(v, tab=False):
+    """A document's name in the title bar, or on its tab (tab=True: without ".pdf", so more
+    of the name fits; the owner, 18 Dec 2026. The tab's tooltip shows the whole path)."""
     name = os.path.basename(v.path)
+    if tab and len(name) > 4 and name.lower().endswith(".pdf"):
+        name = name[:-4]
     if v.untitled and getattr(v, "recovered", False):
         # a backup copy opened after a crash, not saved yet (the file name itself stays)
         name = tr("{name} (recovered)").format(name=name)
@@ -2454,7 +2457,7 @@ class MainWindow(QMainWindow):
             for i in range(self.tabs.count()):
                 # only changed names: each set lays out the whole tab bar again
                 w = self.tabs.widget(i)
-                text = ("*" if w.dirty else "") + _doc_name(w)
+                text = ("*" if w.dirty else "") + _doc_name(w, tab=True)
                 if self.tabs.tabText(i) != text:
                     self.tabs.setTabText(i, text)
                 tip = tr("Not saved yet") if w.untitled else w.path
@@ -2500,7 +2503,7 @@ class MainWindow(QMainWindow):
         v = self._load_view(path)
         if v is None:
             return
-        idx = self.tabs.addTab(v, os.path.basename(path))
+        idx = self.tabs.addTab(v, _doc_name(v, tab=True))
         self.tabs.setCurrentIndex(idx)
         self.settings.setValue("last_dir", os.path.dirname(path))
         self._add_recent(path)
@@ -2566,7 +2569,7 @@ class MainWindow(QMainWindow):
         if nv is None or i < 0:
             return None
         current = self.tabs.currentIndex() == i
-        self.tabs.insertTab(i + 1, nv, os.path.basename(nv.path))
+        self.tabs.insertTab(i + 1, nv, _doc_name(nv, tab=True))
         if current:
             self.tabs.setCurrentIndex(i + 1)
         v.commit_pending()
@@ -3095,7 +3098,7 @@ class MainWindow(QMainWindow):
                 v = DocumentView(original, doc=doc)
                 v.recovered = True
                 self._connect_view(v)
-                self.tabs.setCurrentIndex(self.tabs.addTab(v, _doc_name(v)))
+                self.tabs.setCurrentIndex(self.tabs.addTab(v, _doc_name(v, tab=True)))
         except Exception as ex:
             QMessageBox.critical(self, tr("Could not open file"), f"{copy}\n\n{ex}")
             return None
@@ -3905,7 +3908,7 @@ class MainWindow(QMainWindow):
             n += 1
         v = DocumentView(os.path.join(folder, name), doc=doc)
         self._connect_view(v)
-        idx = self.tabs.addTab(v, name)
+        idx = self.tabs.addTab(v, _doc_name(v, tab=True))
         self.tabs.setCurrentIndex(idx)
         self.statusBar().showMessage(tr("{name} isn't saved yet: Save (Ctrl+S) asks where to "
                                         "save it").format(name=name), 5000)
@@ -6314,7 +6317,7 @@ class MainWindow(QMainWindow):
         mv._fitted = True                   # (no first-view fitting: it shows the link's place)
         self._connect_view(mv)
         at = self.tabs.indexOf(v) + 1 if self.tabs.indexOf(v) >= 0 else self.tabs.count()
-        self.tabs.insertTab(at, mv, _doc_name(mv))
+        self.tabs.insertTab(at, mv, _doc_name(mv, tab=True))
         self.tabs.setCurrentIndex(at)
         self._update_ui()
 

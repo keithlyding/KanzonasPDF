@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.3
+
+**New**
+- Document tabs leave out ".pdf", so more of each file's name fits. The title bar and the tab's tooltip still show the whole name.
+
+## 1.23.3 (es)
+
+**Nuevo**
+- Las pestañas de documentos omiten ".pdf", así que cabe más del nombre de cada archivo. La barra de título y la información sobre herramientas de la pestaña siguen mostrando el nombre entero.
+
+## 1.23.3 (it)
+
+**Novità**
+- Le schede dei documenti non mostrano ".pdf", così sta di più del nome di ogni file. La barra del titolo e il suggerimento della scheda mostrano ancora il nome intero.
+
+## 1.23.3 (zh_CN)
+
+**新增**
+- 文档标签页不再显示“.pdf”，因此能显示更多文件名。标题栏和标签页的提示仍显示完整名称。
+
+## 1.23.3 (de)
+
+**Neu**
+- Dokument-Registerkarten lassen „.pdf“ weg, damit mehr vom Dateinamen passt. Die Titelleiste und der Tooltip der Registerkarte zeigen weiterhin den ganzen Namen.
+
+## 1.23.3 (fr)
+
+**Nouveautés**
+- Les onglets des documents n'affichent plus « .pdf », pour qu'il tienne davantage du nom de chaque fichier. La barre de titre et l'info-bulle de l'onglet affichent toujours le nom complet.
+
 ## 1.23.2
 
 **Fixed**

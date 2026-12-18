@@ -27,6 +27,8 @@ haut, les panneaux sur les côtés et la barre en bas.</p>
 bleue en haut ; les noms des autres sont un peu plus pâles.</p>
 <p>Tous les onglets ont la même largeur : un nom long est raccourci au milieu (sa fin reste visible), et
 pointer sur un onglet affiche le nom complet et le dossier.</p>
+<p>Un onglet affiche le nom du fichier sans l'extension .pdf, pour qu'il en tienne davantage ; la
+barre de titre affiche le nom complet.</p>
 <p>Lorsque plus d'onglets sont ouverts qu'il n'en tient à cette largeur, ils se rétrécissent tous
 ensemble pour tenir dans la fenêtre. Ce n'est que lorsqu'ils ne peuvent plus rétrécir que deux
 petites flèches apparaissent à côté, pour faire défiler les onglets.</p>
