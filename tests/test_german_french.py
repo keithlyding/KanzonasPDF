@@ -105,6 +105,17 @@ class GermanAndFrench(unittest.TestCase):
         for lang in ("de", "fr"):
             self.assertEqual(len(self.result[lang]["menus"]), len(en))
 
+    def test_every_manual_imported_by_its_own_name(self):
+        """PyInstaller bundles only the modules it sees imported: 1.23 imported the manuals
+        by a name made at run time, and the built app had none of them (F1 showed nothing in
+        five languages; R. Frisch, 18 Dec 2026). The self-test check "every language's manual
+        in the build" reads them in the built app; this catches it before a build."""
+        src = open(manual.__file__, encoding="utf-8").read()
+        self.assertNotIn("import_module", src)
+        for lang in manual.TRANSLATED:
+            self.assertIn("from . import manual_%s as m" % lang, src)
+            self.assertGreater(manual.translated_manual(lang).count("<h2 "), 10, lang)
+
     def test_the_manual_in_german_and_french(self):
         for lang, title in (("de", "KanzonasPDF-Benutzerhandbuch"),
                             ("fr", "Manuel d'utilisation de KanzonasPDF")):

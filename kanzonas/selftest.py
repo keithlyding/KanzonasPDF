@@ -1267,6 +1267,16 @@ def run(log_path):
         return f"({len(manual.sections())} chapters)"
     check("user manual covers every command", t_manual)
 
+    def t_manuals_built_in():
+        # every translated manual is in the built app (1.23 left them all out: F1 showed
+        # nothing in Spanish, Italian, Chinese, German and French)
+        from . import manual
+        for lang in manual.TRANSLATED:
+            html = manual.translated_manual(lang)
+            assert html.count("<h2 ") > 10, lang
+        return "(" + ", ".join(manual.TRANSLATED) + ")"
+    check("every language's manual in the build", t_manuals_built_in)
+
     def t_spelling():
         # the word list is bundled in the exe (--collect-all spellchecker) and American
         from . import spelling

@@ -5211,14 +5211,30 @@ def manual_html():
     """The manual in the interface's language (Spanish, Italian, Simplified Chinese, German or
     French), else English; on a Mac, its keyboard shortcuts table with the Mac's keys."""
     lang = manual_language()
-    if lang == "en":
-        html = MANUAL
-    else:
-        import importlib
-        html = importlib.import_module("kanzonas.manual_" + lang).MANUAL
+    html = translated_manual(lang) if lang != "en" else MANUAL
     if sys.platform == "darwin":
         html = for_mac(html, lang)
     return html
+
+
+def translated_manual(lang):
+    """A translated manual's text. Each imported by its own name: PyInstaller bundles only the
+    modules it sees imported, so a name made at run time (1.23's importlib) left every
+    translated manual out of the built app, and F1 showed nothing (R. Frisch, 18 Dec 2026).
+    The self-test check "every language's manual in the build" reads them all there."""
+    if lang == "es":
+        from . import manual_es as m
+    elif lang == "it":
+        from . import manual_it as m
+    elif lang == "zh_CN":
+        from . import manual_zh_CN as m
+    elif lang == "de":
+        from . import manual_de as m
+    elif lang == "fr":
+        from . import manual_fr as m
+    else:
+        raise ValueError("no manual in " + lang)
+    return m.MANUAL
 
 
 # the Option key's name and the Quit row of the Mac's shortcut table, in each manual's language
