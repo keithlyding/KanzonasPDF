@@ -10406,8 +10406,15 @@ class DocumentView(QScrollArea):
         if scan:
             self._rewrite_scan_lines(page, [ln for ln in lines if id(ln) in scan], offset)
             lines = [ln for ln in lines if id(ln) not in scan]
-        # all the lines at once (one redaction): one by one, a sheet's labels took a minute
-        used = text_edit.move_lines(page, lines, offset, blocks) if lines else []
+        # the lines shifted where they're written, in their own fonts (a book's math, in
+        # fonts of its own, came out garbled written again: MrWorldAr, #217); else all of
+        # them written again at once (one redaction: one by one, a sheet's labels took a
+        # minute)
+        from . import text_shift
+        if lines and not blocks and text_shift.shift_lines(page, lines, offset):
+            used = []
+        else:
+            used = text_edit.move_lines(page, lines, offset, blocks) if lines else []
         if any(u.startswith("KZ") for u in used):
             self._fonts_added = True
         changes = []

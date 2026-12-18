@@ -2460,6 +2460,8 @@ cuadro alrededor de un detalle de un dibujo selecciona sus trazos, no sus rótul
 quitarlo.</li>
 <li>Arrástrelo para moverlo (los resaltados y otras marcas que tenga encima se mueven con
 él).</li>
+<li>Siempre que se puede, se mueve tal como lo escribió el PDF, en sus propias fuentes, así que una fórmula conserva sus
+símbolos.</li>
 <li>Copiar, Cortar, Pegar y Duplicar (Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+D) lo copian con sus estilos
 como texto de la página, también a otra página o a otro documento (vea
 <a href="#clipboard">Copiar, cortar y pegar</a>).</li>
