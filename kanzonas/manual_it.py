@@ -1509,7 +1509,7 @@ stato, e inviali, riepilogali, eliminali o appiattiscili. Il menu Revisione ha t
 scheda Revisione quelli più usati.</p>
 <h3 id="review-0">Aggiungere</h3>
 <p class="shortcut">C, N</p>
-<p class="where">Revisione &gt; Commento e Revisione &gt; Nota; scheda Revisione &gt;
+<p class="where">Revisione &gt; Commento; Revisione &gt; Nota; scheda Revisione &gt;
 Aggiungi</p>
 <p>Lo strumento <b>Commento</b> (C) segna il testo e aggiunge un commento accanto; lo strumento
 <b>Nota</b> (N) aggiunge una nota adesiva in qualsiasi punto. Vedi
@@ -4108,7 +4108,7 @@ visto e imposta le password. Tutto ciò che è descritto qui si trova nel menu <
 nella scheda Proteggi.</p>
 <h3 id="sign-0">Firma autografa / sigla</h3>
 <p class="shortcut">G / I</p>
-<p class="where">Proteggi &gt; Firma e Proteggi &gt; Sigla; scheda Proteggi &gt; Firma; scheda
+<p class="where">Proteggi &gt; Firma; Proteggi &gt; Sigla; scheda Proteggi &gt; Firma; scheda
 Home &gt; Firma (Sigla sotto la sua freccia)</p>
 <ol>
 <li>Scegli <b>Firma</b> (G) o <b>Sigla</b> (I).</li>
@@ -5060,8 +5060,7 @@ continuare a regolare.</li>
 <li><b>Tema</b>: Come Windows (Come il sistema su Linux e macOS), Chiaro o Scuro.</li>
 <li><b>Lingua</b>: Automatica (la lingua di Windows, o del sistema su Linux e macOS), English,
 Español, Italiano, 简体中文 (cinese semplificato), Deutsch o Français: menu, messaggi e questo
-manuale (in tedesco e francese, menu e messaggi, con questo manuale in inglese per ora).
-Automatica sceglie il cinese su un sistema in cinese con caratteri semplificati. La modifica vale
+manuale. Automatica sceglie il cinese su un sistema in cinese con caratteri semplificati. La modifica vale
 dal prossimo avvio di KanzonasPDF.</li>
 <li><b>Barra multifunzione (al posto delle barre degli strumenti)</b>, <b>Mostra i nomi dei
 gruppi sulla barra multifunzione</b>, <b>Mostra barra dei menu</b> (non su un Mac, dove la barra

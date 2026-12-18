@@ -1497,7 +1497,7 @@ estado, y envíelos, resúmalos, elimínelos o acóplelos. El menú Revisar tien
 la pestaña Revisar, los más usados.</p>
 <h3 id="review-0">Agregar</h3>
 <p class="shortcut">C, N</p>
-<p class="where">Revisar &gt; Comentario y Revisar &gt; Nota; pestaña Revisar &gt; Agregar</p>
+<p class="where">Revisar &gt; Comentario; Revisar &gt; Nota; pestaña Revisar &gt; Agregar</p>
 <p>La herramienta <b>Comentario</b> (C) marca texto y agrega un comentario a su lado; la
 herramienta <b>Nota</b> (N) agrega una nota adhesiva en cualquier lugar. Vea
 <a href="#markup-comment">Comentario</a> y <a href="#markup-note">Nota adhesiva</a>.</p>
@@ -4088,7 +4088,7 @@ defina contraseñas. Todo lo de esta sección está en el menú <b>Proteger</b> 
 Proteger.</p>
 <h3 id="sign-0">Firma / iniciales manuscritas</h3>
 <p class="shortcut">G / I</p>
-<p class="where">Proteger &gt; Firmar y Proteger &gt; Iniciales; pestaña Proteger &gt; Firmar;
+<p class="where">Proteger &gt; Firmar; Proteger &gt; Iniciales; pestaña Proteger &gt; Firmar;
 pestaña Inicio &gt; Firmar (Iniciales bajo su flecha)</p>
 <ol>
 <li>Elija <b>Firmar</b> (G) o <b>Iniciales</b> (I).</li>
@@ -5051,8 +5051,7 @@ seguir ajustando.</li>
 <li><b>Tema</b>: Igual que Windows (Igual que el sistema en Linux y macOS), Claro u Oscuro.</li>
 <li><b>Idioma</b>: Automático (el idioma de Windows, o del sistema en Linux y macOS), English,
 Español, Italiano, 简体中文 (chino simplificado), Deutsch o Français: los menús, los mensajes y
-este manual (en alemán y francés, los menús y los mensajes, con este manual en inglés por ahora).
-Automático elige el chino en un sistema en chino con caracteres simplificados. El cambio se ve
+este manual. Automático elige el chino en un sistema en chino con caracteres simplificados. El cambio se ve
 la próxima vez que se inicia KanzonasPDF.</li>
 <li><b>Cinta (en lugar de barras de herramientas)</b>, <b>Mostrar nombres de grupo en la
 cinta</b>, <b>Mostrar barra de menús</b> (no en un Mac, donde la barra de menús está siempre en

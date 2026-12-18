@@ -13874,3 +13874,9 @@ msgstr "显示下一个文档的标签页（最后一个之后回到第一个）
 
 msgid "Show the previous document's tab (before the first, the last)"
 msgstr "显示上一个文档的标签页（第一个之前回到最后一个）"
+
+# (1.23) a dot's or a count marker's number in Properties (numbering, not a quantity:
+# "Number" alone is also a form field's number format)
+msgctxt "numbering"
+msgid "Number"
+msgstr "数字"

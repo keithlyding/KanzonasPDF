@@ -7141,7 +7141,7 @@ class MainWindow(QMainWindow):
                 from . import i18n
                 from .manual import manual_language
                 name = self.action_name(a)
-                if manual_language() != i18n.language():   # (German, French: English manual)
+                if manual_language() != i18n.language():   # (no manual of its own: the English one)
                     name = self.text_name(action_english(a))
                 show_tool_topic(self._manual, self.tool, name)
         self._manual.show()

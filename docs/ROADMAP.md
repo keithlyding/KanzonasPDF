@@ -515,10 +515,10 @@ The owner sets this list; nothing below is promised until it's here.
 - **German and French** (1.22; the owner, 17 Dec 2026: "we need to add German and French. Those
   are two top countries of visits to the website and downloads"): every user-facing text
   (kanzonas/locale/de.po, fr.po) and the release notes, translated with AI, a first version
-  corrected as people report what reads wrong. The user manuals come later (the owner agreed to
-  the interface first): until then German and French show the English manual, and F1 looks a
-  tool up by its English name. Automatic picks them for any German or French system (de_AT,
-  fr_CA...).
+  corrected as people report what reads wrong. The user manuals followed in 1.23
+  (kanzonas/manual_de.py, manual_fr.py; the owner, 18 Dec 2026: "I want the manual too in both
+  German and French"), translated with AI the same way. Automatic picks them for any German or
+  French system (de_AT, fr_CA...).
 - **Standard PDF**: markups are standard PDF annotations, so Acrobat, Bluebeam and others see
   them; nothing locks a file to KanzonasPDF.
 - **Private**: no account, no telemetry; the only call home is the optional update check.

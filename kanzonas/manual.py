@@ -1379,7 +1379,7 @@ and send, summarize, delete or flatten them. The Review menu has every command; 
 has the ones used most.</p>
 <h3 id="review-0">Add</h3>
 <p class="shortcut">C, N</p>
-<p class="where">Review &gt; Comment and Review &gt; Note; Review tab &gt; Add</p>
+<p class="where">Review &gt; Comment; Review &gt; Note; Review tab &gt; Add</p>
 <p>The <b>Comment</b> tool (C) marks text and adds a comment beside it; the <b>Note</b> tool (N)
 adds a sticky note anywhere. See <a href="#markup-comment">Comment</a> and
 <a href="#markup-note">Sticky note</a>.</p>
@@ -3762,7 +3762,7 @@ properties moves one field.</p>
 passwords. Everything here is in the <b>Protect</b> menu and on the Protect tab.</p>
 <h3 id="sign-0">Wet signature / initials</h3>
 <p class="shortcut">G / I</p>
-<p class="where">Protect &gt; Sign and Protect &gt; Initials; Protect tab &gt; Sign; Home tab &gt;
+<p class="where">Protect &gt; Sign; Protect &gt; Initials; Protect tab &gt; Sign; Home tab &gt;
 Sign (Initials under its arrow)</p>
 <ol>
 <li>Pick <b>Sign</b> (G) or <b>Initials</b> (I).</li>
@@ -4640,9 +4640,8 @@ keep adjusting.</li>
 <li><b>Theme</b>: Match Windows (Match system on Linux and macOS), Light or Dark.</li>
 <li><b>Language</b>: Automatic (the language of Windows, or of the system on Linux and macOS),
 English, Español, Italiano, 简体中文 (Simplified Chinese), Deutsch or Français: the menus,
-messages and this manual (in German and French, the menus and messages, with this manual in
-English for now). Automatic picks Chinese on a Chinese system in simplified characters. A change
-shows the next time KanzonasPDF starts.</li>
+messages and this manual. Automatic picks Chinese on a Chinese system in simplified characters.
+A change shows the next time KanzonasPDF starts.</li>
 <li><b>Ribbon (instead of toolbars)</b>, <b>Show group names on ribbon</b>, <b>Show menu
 bar</b> (not on a Mac, where the menu bar is always at the top of the screen), <b>Show text
 labels on toolbars</b> and <b>Check for updates automatically</b>.</li>
@@ -5194,30 +5193,26 @@ here.</p>
 """
 
 
+# the languages with a manual of their own (kanzonas/manual_<lang>.py)
+TRANSLATED = ("es", "it", "zh_CN", "de", "fr")
+
+
 def manual_language():
     """The language of the manual manual_html() gives: the interface's, where it has its own
-    manual; else English (German and French, for now)."""
+    manual; else English."""
     lang = language()
-    return lang if lang in ("es", "it", "zh_CN") else "en"
+    return lang if lang in TRANSLATED else "en"
 
 
 def manual_html():
-    """The manual in the interface's language: Spanish, Italian or Simplified Chinese when the
-    interface is, else English (German and French too, for now; on a Mac, its keyboard shortcuts
-    table with the Mac's keys)."""
-    lang = language()
-    if lang == "es":
-        from . import manual_es
-        html = manual_es.MANUAL
-    elif lang == "it":
-        from . import manual_it
-        html = manual_it.MANUAL
-    elif lang == "zh_CN":
-        from . import manual_zh_CN
-        html = manual_zh_CN.MANUAL
-    else:
-        lang = "en"
+    """The manual in the interface's language (Spanish, Italian, Simplified Chinese, German or
+    French), else English; on a Mac, its keyboard shortcuts table with the Mac's keys."""
+    lang = manual_language()
+    if lang == "en":
         html = MANUAL
+    else:
+        import importlib
+        html = importlib.import_module("kanzonas.manual_" + lang).MANUAL
     if sys.platform == "darwin":
         html = for_mac(html, lang)
     return html
@@ -5229,14 +5224,21 @@ MAC_WORDS = {
     "es": ("Opci\u00f3n", "Salir (men\u00fa KanzonasPDF)"),
     "it": ("Opzione", "Esci (menu KanzonasPDF)"),
     "zh_CN": ("Option", "\u9000\u51fa\uff08KanzonasPDF \u83dc\u5355\uff09"),
+    "de": ("Wahltaste", "Beenden (Men\u00fc KanzonasPDF)"),
+    "fr": ("Option", "Quitter (menu KanzonasPDF)"),
 }
+
+# the German and French manuals write Ctrl and Shift as their keyboards (and Qt) do: read as
+# Ctrl and Shift to make the Mac's table, then Shift written back in the manual's language
+KEY_WORDS = {"de": (("Strg+", "Ctrl+"), ("Umschalt+", "Shift+")),
+             "fr": (("Maj+", "Shift+"),)}
 
 
 def for_mac(html, lang="en"):
     """The manual with its keyboard shortcuts table as a Mac's keyboard has them: Cmd where
     it says Ctrl, Option where it says Alt, Quit (Cmd+Q) added, Replace text on
     Cmd+Option+F (Cmd+H hides the program on a Mac), and no menu bar row (the Mac's menu bar
-    is always there). lang: the manual's language ('en', 'es', 'it', 'zh_CN')."""
+    is always there). lang: the manual's language ('en', 'es', 'it', 'zh_CN', 'de', 'fr')."""
     from .macos import mac_keys
     start = html.find('<h2 id="shortcuts">')
     end = html.find("</table>", start)
@@ -5244,6 +5246,8 @@ def for_mac(html, lang="en"):
         return html
     option, quit_name = MAC_WORDS.get(lang, MAC_WORDS["en"])
     table = html[start:end]
+    for local, english in KEY_WORDS.get(lang, ()):
+        table = table.replace(local, english)
     table = table.replace("<td>Ctrl+H</td>", "<td>Ctrl+Alt+F</td>")
     table = re.sub(r"<tr><td>Ctrl\+Shift\+M</td>.*?</tr>\n", "", table)
     table = table.replace("<td>Alt (", "<td>%s (" % option)
@@ -5251,6 +5255,9 @@ def for_mac(html, lang="en"):
     quit_row = "<tr><td>Cmd+Q</td><td>%s</td></tr>\n" % quit_name
     head = table.find("</tr>\n") + len("</tr>\n")
     table = table[:head] + quit_row + table[head:]
+    for local, english in KEY_WORDS.get(lang, ()):
+        if english == "Shift+":
+            table = table.replace(english, local)
     return html[:start] + table + html[end:]
 
 

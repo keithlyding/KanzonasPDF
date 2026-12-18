@@ -12759,3 +12759,9 @@ msgstr "Mostrar la pestaña del documento siguiente (después de la última, la 
 
 msgid "Show the previous document's tab (before the first, the last)"
 msgstr "Mostrar la pestaña del documento anterior (antes de la primera, la última)"
+
+# (1.23) a dot's or a count marker's number in Properties (numbering, not a quantity:
+# "Number" alone is also a form field's number format)
+msgctxt "numbering"
+msgid "Number"
+msgstr "Número"
