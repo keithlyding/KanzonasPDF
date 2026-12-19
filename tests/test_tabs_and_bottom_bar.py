@@ -82,6 +82,14 @@ class Window(unittest.TestCase):
         self.assertEqual(bar.elideMode(), Qt.ElideMiddle)
         self.assertIn("quarterly", bar.tabToolTip(1))       # (all of it on hover)
 
+    def test_edit_objects_on_the_classic_tools_bar(self):
+        """(The owner, 19 Dec 2026; MrWorldAr, #217.) With the classic toolbars, Edit objects
+        is on the Tools bar right after Edit text, as on the ribbon's Home tab."""
+        acts = [a for a in self.w.tools_tb.actions() if not a.isSeparator()]
+        t = self.w.tool_actions
+        i = acts.index(t["edittext"])
+        self.assertIs(acts[i + 1], t["editobjects"])
+
     def test_tab_names_leave_out_pdf(self):
         """(The owner, 18 Dec 2026.) A tab shows the name without ".pdf" (any case), so more
         of it fits; the title bar and the tab's tooltip keep all of it."""
