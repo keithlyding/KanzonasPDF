@@ -355,17 +355,6 @@ The owner sets this list; nothing below is promised until it's here.
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
     PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
     of the page, not a picture of it).
-  - **A floating toolbar in Full screen** (the owner: "I like the floating toolbar option"):
-    pen, highlighter, laser, eraser, next and previous, fading when the mouse is still, with a
-    list to choose its tools. Kept after the scope test (the owner, 10 Dec 2026), though it
-    leans toward presentations: keep it small, with no settings beyond the list of tools.
-  - **Capture area by a freehand shape** (MrWorldAr, #218; the owner, 15 Dec 2026: "Put the
-    freehand shape capture on the roadmap"; not scheduled): Capture area takes a lasso as
-    well as a box, what's outside the shape left out of the picture.
-  - **A freehand eraser** (MrWorldAr, #218; the owner, 15 Dec 2026: "Not sure on the freehand
-    eraser... add it to the roadmap though"; not scheduled, to be decided): the Eraser drawn
-    across ink, either taking out only the parts of strokes it touches (as a real eraser) or
-    a lasso taking whole strokes. Today it deletes a markup clicked or those in a box.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against

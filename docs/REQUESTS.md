@@ -120,6 +120,10 @@ intuitive. None is planned. Edit objects was missing from the classic Tools bar:
 6. **"Edit objects is young next to Foxit's"**: no particular case given. Concrete examples
    (a PDF and what went wrong) are welcome; making Edit objects mature is a priority of the
    owner's.
+7. **Taken off the roadmap** (the owner, 19 Dec 2026, "drop those roadmap items": they lean
+   toward presentations): **a floating toolbar in Full screen** (pen, highlighter, laser,
+   eraser, next and previous; "zen mode" or "full screen with tools", MrWorldAr, #182 and
+   #217), **Capture area by a freehand shape** (#218) and **a freehand eraser** (#218).
 
 ## From Jlin-7 (issue #175, Dec 2026)
 1. **The user manual in Simplified Chinese** (the menus are in Chinese since 1.18; the manual
