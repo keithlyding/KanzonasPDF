@@ -88,13 +88,38 @@ lighter step. The scope answers below are Claude's opinion, for the owner to wei
   it; (3) it adds no button, but every new tool needs a place in both and both must keep
   working. Two "no" answers: it fails. The cost is in upkeep, not in download size. Taking it
   out would leave people who chose it with the ribbon: the owner's call, best after asking
-  whether anyone uses it.
+  whether anyone uses it. MrWorldAr uses it (#217, 18 Dec 2026: he asked for its Tools bar
+  to move to the sides and for the menu button there), so at least one person would miss it.
 - **The Reading tab's extras**: Read aloud (the system's voices; it brings Qt's speech and
   multimedia libraries, about 3 MB on Linux), Auto scroll, and Presentation (full screen, one
   page at a time, the laser pointer). Each is about reading (1: yes) and none needs a library
   beyond Qt's own, so they pass, but narrowly: a typical user wouldn't miss Auto scroll
   (2: no), and the tab itself is one more for newcomers to look through. Full screen, the page
   layouts and Reading view on the same tab are everyday reading and not candidates.
+
+## From MrWorldAr (issues #217 and #237, 18 Dec 2026)
+The owner, 19 Dec 2026: the app is a Bluebeam, Acrobat Pro and PDF-XChange Editor alternative
+for technical users (docs/ROADMAP.md, Standing decisions), and these would make it less
+intuitive. None is planned. Edit objects was missing from the classic Tools bar: added in
+1.23.4 (a gap, not a request).
+1. **The Tools bar on the sides** of the window, in toolbar mode. Scope: (1) no, (2) no, (3)
+   yes. Fails.
+2. **Choosing which buttons the Tools bar shows**, as in Foxit (he uses the Pen and Pencil a
+   lot and signatures seldom). Scope: (1) no, (2) no, (3) no, a customization window. Fails.
+3. **The menu button (☰) in toolbar mode too**, the menu bar hidden, as with the ribbon.
+   Scope: (1) no, (2) no, (3) yes, the button and View > Show menu bar exist. Fails narrowly.
+4. **Document tabs, or the menu bar, in the window's title bar**, as in Chrome and Opera
+   (#237). Scope: (1) no, (2) no, (3) no: the app would draw its own window frame and title
+   bar buttons (Windows' snap layouts, each Linux desktop, macOS). Fails. For the room it
+   wants: View > Show menu bar (Ctrl+Shift+M) with the ribbon, Collapse ribbon (Ctrl+F1), Full
+   screen (F11).
+5. **A color pop-up for highlights and underlines**, as in the MuPDF web viewer and newer
+   Foxit: a row of colors next to a text markup just made or clicked. Scope: (1) yes, (2)
+   maybe, (3) yes. Passes on paper; the owner isn't sure (19 Dec 2026, after a mock-up), so it
+   waits here. Today the color is set in the Properties panel (F6).
+6. **"Edit objects is young next to Foxit's"**: no particular case given. Concrete examples
+   (a PDF and what went wrong) are welcome; making Edit objects mature is a priority of the
+   owner's.
 
 ## From Jlin-7 (issue #175, Dec 2026)
 1. **The user manual in Simplified Chinese** (the menus are in Chinese since 1.18; the manual

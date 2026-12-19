@@ -449,6 +449,16 @@ The owner sets this list; nothing below is promised until it's here.
    CODE_SIGNING_POLICY.md). A macOS signature waits for an Apple Developer account.
 
 ## Standing decisions
+- **Who it's for, and what comes first** (the owner, 19 Dec 2026): "This is a Bluebeam/Adobe
+  pro/pdf xchange editor alternative. Its audience is technical users, not art design or
+  presentation." Art, design and presentation work belongs elsewhere: export to Word or
+  PowerPoint and work there, or use Inkscape. The app must stay easy for someone new: "I like
+  Inkscape, but there are so many buttons, to the new use it feels intimidating. I don't want
+  that." What comes first: "I want edit objects to be mature, and I want the app to be smooth,
+  fast, and bug free", and "I also want export to word and ppt to be so amazing because then
+  people can export, manipulate, and then save back as a pdf." Requests that would bend the app
+  toward one person's way of working go to docs/REQUESTS.md, however small, and the scope test
+  in AGENTS.md is applied strictly to them.
 - **Edit text selects like PowerPoint** (owner, 1 Dec: "If I click on text box. Just the text
   box is selected. I can move it or copy it with a single click or a single click and hold. I
   have to double click the selected text box to edit it"). With the Edit text tool a click
