@@ -10296,8 +10296,11 @@ class DocumentView(QScrollArea):
             moved = pymupdf.Rect()
             for it in texts:
                 moved |= pymupdf.Rect(it["rect"]) + (d[0], d[1], d[0], d[1])
-        if not (shown + (-0.5, -0.5, 0.5, 0.5)).contains(moved) if texts else \
-                not moved.intersects(shown):
+        # (closed sides: a straight line's box has no height or no width, and PyMuPDF's
+        # Rect.intersects says an empty box meets nothing, so a level line could not move)
+        off_page = not (moved.x0 <= shown.x1 and moved.x1 >= shown.x0
+                        and moved.y0 <= shown.y1 and moved.y1 >= shown.y0)
+        if not (shown + (-0.5, -0.5, 0.5, 0.5)).contains(moved) if texts else off_page:
             # (the page's own content off the page isn't shown nor read: text partly past
             # the edge lost the letters out there at the next move, and off it altogether it
             # vanished, unselected. Random battery, seed 31: text moved up with the arrow keys

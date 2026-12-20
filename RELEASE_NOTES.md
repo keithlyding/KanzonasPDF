@@ -10,6 +10,54 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.5
+
+**Fixed**
+- Edit objects: a perfectly level or upright line can be moved again (it was refused as off the page).
+- Edit objects: a page heading written together with its page number moves in its own font, without the number.
+- Edit objects: text moved onto a shaded band or a filled box stays in front of it instead of vanishing under it.
+- Edit objects: moving part of a formula no longer rewrites it in other fonts when a sign of the formula sits between its letters.
+
+## 1.23.5 (es)
+
+**Corregido**
+- Editar objetos: una línea perfectamente horizontal o vertical se puede mover de nuevo (se rechazaba como fuera de la página).
+- Editar objetos: un encabezado de página escrito junto con su número de página se mueve en su propia fuente, sin el número.
+- Editar objetos: el texto movido sobre un sombreado o un recuadro relleno queda delante de él en lugar de desaparecer debajo.
+- Editar objetos: mover parte de una fórmula ya no la reescribe en otras fuentes cuando un signo de la fórmula está entre sus letras.
+
+## 1.23.5 (it)
+
+**Corretto**
+- Modifica oggetti: una linea perfettamente orizzontale o verticale si può di nuovo spostare (veniva rifiutata come fuori dalla pagina).
+- Modifica oggetti: un'intestazione di pagina scritta insieme al numero di pagina si sposta nel suo carattere, senza il numero.
+- Modifica oggetti: il testo spostato su un'ombreggiatura o un riquadro pieno resta davanti invece di sparire sotto.
+- Modifica oggetti: spostare parte di una formula non la riscrive più in altri caratteri quando un segno della formula sta tra le sue lettere.
+
+## 1.23.5 (zh_CN)
+
+**修复**
+- 编辑对象：完全水平或垂直的线条又可以移动了（之前会被当作超出页面而拒绝）。
+- 编辑对象：与页码写在一起的页眉标题会以其原本的字体移动，页码留在原处。
+- 编辑对象：移动到底纹或填充框上的文字会显示在其前面，不再消失在下面。
+- 编辑对象：移动公式的一部分时，如果公式中的某个符号位于其字母之间，不再用其他字体重写该公式。
+
+## 1.23.5 (de)
+
+**Behoben**
+- Objekte bearbeiten: Eine genau waagerechte oder senkrechte Linie lässt sich wieder verschieben (sie wurde als außerhalb der Seite abgelehnt).
+- Objekte bearbeiten: Eine Seitenüberschrift, die zusammen mit ihrer Seitenzahl geschrieben ist, wird in ihrer eigenen Schrift verschoben, ohne die Zahl.
+- Objekte bearbeiten: Text, der auf eine Schattierung oder ein gefülltes Feld verschoben wird, bleibt davor, statt darunter zu verschwinden.
+- Objekte bearbeiten: Das Verschieben eines Teils einer Formel schreibt sie nicht mehr in anderen Schriften neu, wenn ein Zeichen der Formel zwischen ihren Buchstaben steht.
+
+## 1.23.5 (fr)
+
+**Corrections**
+- Modifier les objets : une ligne parfaitement horizontale ou verticale peut de nouveau être déplacée (elle était refusée comme hors de la page).
+- Modifier les objets : un titre de page écrit avec son numéro de page se déplace dans sa propre police, sans le numéro.
+- Modifier les objets : le texte déplacé sur une trame ou un cadre rempli reste devant au lieu de disparaître dessous.
+- Modifier les objets : déplacer une partie d'une formule ne la réécrit plus dans d'autres polices quand un signe de la formule se trouve entre ses lettres.
+
 ## 1.23.4
 
 **Fixed**

@@ -16,6 +16,8 @@ lines asked for moved, by exactly the offset, and nothing else did; otherwise th
 writes the lines again as before (text inside a drawing group, a vertical font, clipping
 text...). shift_lines is that whole step.
 """
+import bisect
+
 import pymupdf
 
 from . import page_objects
@@ -31,8 +33,8 @@ def _fmt(v):
 
 
 def _span_starts(page):
-    """[(x, y, text)] where each piece of the page's text starts, as text_edit reads it
-    (each piece as it was written)."""
+    """[(x, y, text, box)] where each piece of the page's text starts, as text_edit reads
+    it (each piece as it was written), and the box it takes."""
     from . import text_edit
     d = text_edit.page_text_dict(page, (pymupdf.TEXTFLAGS_DICT | pymupdf.TEXT_PRESERVE_SPANS) &
                                  ~pymupdf.TEXT_PRESERVE_IMAGES & ~pymupdf.TEXT_MEDIABOX_CLIP)
@@ -43,7 +45,7 @@ def _span_starts(page):
         for ln in b["lines"]:
             for s in ln["spans"]:
                 if s["text"]:
-                    starts.append((s["origin"][0], s["origin"][1], s["text"]))
+                    starts.append((s["origin"][0], s["origin"][1], s["text"], s["bbox"]))
     return starts
 
 
@@ -77,11 +79,19 @@ def _wanted(lines):
     return out
 
 
-def _plan(data, to_page, moving):
+def _plan(data, to_page, moving, split=None, notes=None):
     """[(start, end, replacement bytes)] for the text-showing instructions of data whose
     text starts on a piece moving(x, y) says to move (None: unknown, the whole move given
     up), each shifted by the offset given in page space as the function's second result.
-    moving(x, y) -> (True / False / None, (dx, dy) in page space)."""
+    moving(x, y) -> (True / False / None, (dx, dy) in page space).
+
+    split(start, verdict): for an instruction that may show the text of several pieces
+    (a running head and its page number in one TJ), whether each of its character codes
+    moves ([True / False...], the first piece's verdict given), with what to write it in
+    parts (_Split); None: can't be told (the move given up); []: as a whole.
+
+    notes: a list to get, for each instruction moved whole, what it takes to draw it again
+    elsewhere in the drawing order (_lift): its state there, and whether it can be."""
     out = []
     ctm = pymupdf.Matrix(1, 0, 0, 1, 0, 0)
     stack = []
@@ -91,8 +101,35 @@ def _plan(data, to_page, moving):
     in_text = False
     positioned = False          # a new start since the last instruction that drew text
     last = None                 # the last drawing instruction's verdict (moved or not)
+    # (for notes: the font and spacings set, colors and transparency, a clip or marked
+    # content in effect, the last instruction that drew text in this BT ... ET)
+    st = page_objects._new_state()
+    tf, tc, tw = None, 0.0, 0.0
+    clipped, marked = False, 0
+    shown = None
+    nstack = []
     for op, operands, start, end in page_objects._tokens(data):
         nums = [page_objects._num(t) for t in operands]
+        if notes is not None:
+            if op in page_objects._NOTED:
+                page_objects._note(st, op, data[start:end])
+            elif op in (b"W", b"W*"):
+                clipped = True
+            elif op in (b"BDC", b"BMC"):
+                marked += 1
+            elif op == b"EMC":
+                marked -= 1
+            elif op == b"Tc" and nums and nums[-1] is not None:
+                tc = nums[-1]
+            elif op == b"Tw" and nums and nums[-1] is not None:
+                tw = nums[-1]
+            elif op == b"Tf" and len(operands) >= 2:
+                tf = data[start:end]
+            elif op == b"q":
+                nstack.append((st, tf, tc, tw, clipped))
+                st = {k: (dict(v) if isinstance(v, dict) else list(v)) for k, v in st.items()}
+            elif op == b"Q" and nstack:
+                st, tf, tc, tw, clipped = nstack.pop()
         if op == b"q":
             stack.append(ctm)
             tstack.append((size, scale, rise, lead, render))
@@ -106,6 +143,7 @@ def _plan(data, to_page, moving):
             in_text = True
             tm = tlm = pymupdf.Matrix(1, 0, 0, 1, 0, 0)
             positioned = True
+            shown = None
         elif op == b"ET":
             in_text = False
         elif op == b"Tf" and nums and nums[-1] is not None:
@@ -142,6 +180,14 @@ def _plan(data, to_page, moving):
             tm = tlm
             positioned = True
         full = pymupdf.Matrix(1, 0, 0, 1, 0, rise) * tm * ctm * to_page
+        if not positioned and shown is not None:
+            shown["followed"] = True    # (where the one before ends, this one starts)
+        if notes is not None:
+            shown = {"start": start, "end": end, "followed": False, "liftable":
+                     positioned and op in (b"Tj", b"TJ") and not clipped and not marked
+                     and tf is not None, "ctm": ctm, "tm": tm, "tf": tf, "tc": tc, "tw": tw,
+                     "scale": scale, "lead": lead, "render": render, "rise": rise,
+                     "state": page_objects._state_bytes(st), "at": pymupdf.Point(0, 0) * full}
         if positioned:
             p = pymupdf.Point(0, 0) * full
             verdict, offset = moving(p.x, p.y)
@@ -150,7 +196,17 @@ def _plan(data, to_page, moving):
         else:
             verdict = last              # (written on from the instruction before)
         positioned = False
-        last = verdict
+        parts = None
+        if split is not None:
+            parts = split(start, verdict)
+            if parts is None:
+                return None
+            if parts and len(set(parts.owners)) == 1:
+                verdict = parts.owners[0]
+                parts = None
+            elif parts:
+                verdict = True
+        last = verdict if parts is None else parts.owners[-1]
         if not verdict:
             continue
         if render >= 4 or size == 0 or scale == 0:
@@ -160,6 +216,20 @@ def _plan(data, to_page, moving):
             return None
         u = pymupdf.Point(offset) * ~lin    # the offset in text space
         along = -u.x * 1000.0 / (size * scale)
+        if parts is not None:
+            # (in parts: each part that moves shifted as below, the others as they were)
+            new = []
+            for moves, pre, arr in parts.pieces():
+                if moves:
+                    new.append(pre + b"%s Ts [%s %s %s] TJ %s Ts" % (
+                        _fmt(rise + u.y).encode(), _fmt(along).encode(), arr,
+                        _fmt(-along).encode(), _fmt(rise).encode()))
+                else:
+                    new.append(pre + b"[" + arr + b"] TJ")
+            out.append((start, end, b" " + b" ".join(new)))
+            if shown is not None:
+                shown["liftable"] = False
+            continue
         raw = data[start:end]
         body = _shown(op, raw, len(op))
         if body is None:
@@ -170,7 +240,36 @@ def _plan(data, to_page, moving):
             _fmt(rise + u.y).encode(), _fmt(along).encode(), arr, _fmt(-along).encode(),
             _fmt(rise).encode()))
         out.append((start, end, new))
+        if shown is not None:
+            shown["new"] = new
+            notes.append(shown)
+    if notes is not None:
+        notes.append({"end_ctm": ctm, "end_depth": len(stack), "end_gs": bool(st["gs"])})
     return out
+
+
+class _Split:
+    """One text-showing instruction to be written in parts: owners, whether each of its
+    character codes moves; pieces() -> [(moves, what goes before the text, the TJ array's
+    inside)], one per run of codes that move or stay (autotag's exact split between
+    characters: their positions don't change)."""
+    __slots__ = ("owners", "piece", "data")
+
+    def __init__(self, owners, piece, data):
+        self.owners, self.piece, self.data = owners, piece, data
+
+    def pieces(self):
+        from . import autotag
+        out = []
+        for moves, b in autotag._split_show(self.piece, self.data, self.owners):
+            b = b.rstrip()
+            if b.endswith(b"TJ"):
+                i = b.index(b"[")
+                out.append((moves, b[:i], b[i + 1:b.rindex(b"]")]))
+            else:                               # "<hex> Tj"
+                i = b.rindex(b"<")
+                out.append((moves, b[:i], b[i:b.rindex(b">") + 1]))
+        return out
 
 
 def _shown(op, raw, oplen):
@@ -263,9 +362,13 @@ def shift_lines(page, lines, offset):
     grid_mine, grid_other = {}, {}      # (by whole points: one look per instruction)
     for x, y, _t in want:
         grid_mine.setdefault((round(x), round(y)), []).append((x, y))
-    for x, y, _t in _span_starts(page):
+    other_boxes = []
+    for x, y, _t, box in _span_starts(page):
         if (round(x, 1), round(y, 1)) not in mine:
             grid_other.setdefault((round(x), round(y)), []).append((x, y))
+            other_boxes.append(pymupdf.Rect(box) + (-0.5, -0.5, 0.5, 0.5))
+    mine_boxes = [pymupdf.Rect(sp["bbox"]) + (-0.5, -0.5, 0.5, 0.5)
+                  for ln in lines for sp in ln["spans"] if sp["text"]]
 
     def near(grid, x, y):
         cx, cy = round(x), round(y)
@@ -282,17 +385,130 @@ def shift_lines(page, lines, offset):
             return True, offset
         if hit_other:
             return False, offset
-        # (a start that's no piece's own: inside a piece written in several instructions)
+        # (a start that's no piece's own: inside a piece written in several instructions.
+        # The piece it's in, when only one has it: an equation's "+" lies in the box of the
+        # line around it, read as another piece, starting at the space before it)
+        pt = pymupdf.Point(x, y)
+        in_mine = any(pt in b for b in mine_boxes)
+        in_other = any(pt in b for b in other_boxes)
+        if in_mine != in_other:
+            return in_mine, offset
         inside = [ln for ln in lines if pymupdf.Rect(ln["bbox"]).contains((x, y))]
         return (True if inside else False), offset
 
     from . import pdfcoords
-    plan = _plan(data, pdfcoords.to_page(page), moving)
-    if not plan:
-        return False
-    new = _splice(data, plan)
     count = sum(len("".join(t.split())) for _x, _y, t in want)
-    if not _checked(page, data, new, (dx, dy), count):
-        return False
-    page_objects._set_contents(page, new)
+    notes = []
+    plan = _plan(data, pdfcoords.to_page(page), moving, notes=notes)
+    new = _splice(data, plan) if plan else None
+    if new is None or not _checked(page, data, new, (dx, dy), count):
+        # again, an instruction that shows these lines and other text split between them
+        # (a running head and its page number written in one TJ: the number moved too)
+        split = _splitter(page, data, near, grid_mine, grid_other)
+        notes = []
+        plan = _plan(data, pdfcoords.to_page(page), moving, split, notes)
+        new = _splice(data, plan) if plan else None
+        if new is None or not _checked(page, data, new, (dx, dy), count):
+            return False
+    lifted = _lift(page, data, notes, lines, (dx, dy), count)
+    page_objects._set_contents(page, lifted if lifted is not None else new)
     return True
+
+
+def _lift(page, data, notes, lines, offset, want):
+    """The content with the moved instructions drawn last instead (each in a q ... Q of its
+    own, with its matrix, font, spacings and colors) when, where they went, something the
+    page draws after them would cover them and didn't where they were: a code listing's
+    lines each on a shaded band, moved down, went under the next line's band and vanished.
+    None when nothing covers them, or they can't be drawn elsewhere exactly (a clip or
+    marked content around them, text drawn on from where they end...)."""
+    if len(notes) < 2:
+        return None
+    end, moved = notes[-1], notes[:-1]
+    if end["end_depth"] or end["end_gs"]:
+        return None
+    to_page = pdfcoords_to_page(page)
+    dx, dy = offset
+    boxes = [pymupdf.Rect(ln["bbox"]) for ln in lines]
+    found = page_objects.scan(data)
+    starts = [d["start"] for d in found]
+
+    def bounds(d):
+        if d.get("path"):
+            return pymupdf.Rect(d["box"]).quad.transform(d["ctm"] * to_page).rect
+        return pymupdf.Rect(0, 0, 1, 1).quad.transform(d["ctm"] * to_page).rect
+
+    def covered(n):
+        old = next((b for b in boxes if (b + (-1, -1, 1, 1)).contains(n["at"])), None)
+        if old is None or old.is_empty:
+            return False
+        new = old + (dx, dy, dx, dy)
+        for d in found[bisect.bisect_right(starts, n["start"]):]:
+            if not (d.get("path") and d.get("fill")) and "name" not in d:
+                continue
+            b = bounds(d)
+            if abs(b & new) > 0.25 * abs(new) and abs(b & old) < 0.05 * abs(old):
+                return True
+        return False
+    if not any(covered(n) for n in moved):
+        return None
+    if any(not n["liftable"] or n["followed"] for n in moved):
+        return None
+    back = ~end["end_ctm"]
+    blocks = []
+    for n in moved:
+        m = n["ctm"] * back
+        blocks.append(b"\nq\n%s cm\n0 g 0 G 1 w 0 J 0 j 10 M [] 0 d %s\nBT\n%s\n"
+                      b"%s Tc %s Tw %s Tz %s TL %d Tr %s Ts\n%s Tm\n%s\nET\nQ\n" % (
+                          b" ".join(_fmt(v).encode() for v in m), n["state"], n["tf"],
+                          _fmt(n["tc"]).encode(), _fmt(n["tw"]).encode(),
+                          _fmt(n["scale"] * 100).encode(), _fmt(n["lead"]).encode(),
+                          n["render"], _fmt(n["rise"]).encode(),
+                          b" ".join(_fmt(v).encode() for v in n["tm"]), n["new"].strip()))
+    lifted = _splice(data, [(n["start"], n["end"], b" ") for n in moved]) + b"".join(blocks)
+    return lifted if _checked(page, data, lifted, offset, want) else None
+
+
+def pdfcoords_to_page(page):
+    from . import pdfcoords
+    return pdfcoords.to_page(page)
+
+
+def _splitter(page, data, near, grid_mine, grid_other):
+    """_plan's split for this page: each character code's glyph (MuPDF's trace, matched to
+    the codes by autotag's reader) on a piece's start switches to that piece's verdict."""
+    got = {}
+
+    def split(start, verdict):
+        if "pieces" not in got:
+            from . import autotag
+            try:
+                reader = autotag.PageReader(page, data=data).read()
+                glyphs = autotag.page_glyphs(page)
+            except (RuntimeError, ValueError, KeyError, IndexError):
+                # (a page MuPDF or the reader can't read through: not moved this way)
+                got["pieces"] = None
+            else:
+                got["pieces"] = None if not reader.exact or reader.glyphs != len(glyphs) \
+                    else {p.start: p for p in reader.pieces if p.kind == "text"}
+                got["glyphs"] = glyphs
+        pieces = got["pieces"]
+        if pieces is None:
+            return None
+        p = pieces.get(start)
+        if p is None:
+            return None
+        if not p.codes:
+            return []
+        glyphs = got["glyphs"]
+        owners, cur = [], bool(verdict)
+        for k in range(p.codes):
+            g = glyphs[p.g0 + k]
+            hit_mine, hit_other = near(grid_mine, g.x, g.y), near(grid_other, g.x, g.y)
+            if hit_mine and hit_other:
+                return None
+            if hit_mine or hit_other:
+                cur = hit_mine
+            owners.append(cur)
+        return _Split(owners, p, data)
+    return split

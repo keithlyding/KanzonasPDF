@@ -2464,6 +2464,7 @@ quitarlo.</li>
 él).</li>
 <li>Siempre que se puede, se mueve tal como lo escribió el PDF, en sus propias fuentes, así que una fórmula conserva sus
 símbolos.</li>
+<li>Movido sobre un sombreado o un recuadro relleno, queda delante de él.</li>
 <li>Copiar, Cortar, Pegar y Duplicar (Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+D) lo copian con sus estilos
 como texto de la página, también a otra página o a otro documento (vea
 <a href="#clipboard">Copiar, cortar y pegar</a>).</li>

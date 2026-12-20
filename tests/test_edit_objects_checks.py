@@ -1,0 +1,234 @@
+"""Edit objects on made-up pages: cases found by checking moves and deletes on real PDFs.
+
+    QT_QPA_PLATFORM=offscreen python -m unittest tests.test_edit_objects_checks
+"""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+import pymupdf as F
+from PySide6.QtWidgets import QApplication, QMessageBox
+from unittest.mock import patch
+
+from kanzonas import page_objects, text_edit, text_shift
+from kanzonas.document_view import DocumentView
+
+APP = QApplication.instance() or QApplication([])
+
+
+class EditObjectsChecks(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+        self.addCleanup(patch.stopall)
+        for name in ("information", "warning", "critical"):
+            patch.object(QMessageBox, name, return_value=None).start()
+        self.views = []
+        self.addCleanup(lambda: [v.close_doc() for v in self.views])
+
+    def _view(self, doc, name="page.pdf"):
+        path = self.root / name
+        doc.save(path)
+        doc.close()
+        view = DocumentView(str(path))
+        self.views.append(view)
+        view.set_tool("editobjects")
+        return view
+
+    def _items(self, view):
+        return view.cad_objects(0, page_objects.Box(view.doc[0].rect))
+
+    def test_level_and_upright_lines_move(self):
+        # A straight line's box has no height (or no width); it was refused as "off the
+        # page" because an empty box meets nothing in PyMuPDF's Rect.intersects.
+        doc = F.open()
+        page = doc.new_page()
+        page.draw_line((100, 300), (300, 300), width=1)
+        page.draw_line((400, 100), (400, 250), width=1)
+        view = self._view(doc)
+        for k in range(2):
+            item = self._items(view)[k]
+            view.select_objects(0, [item])
+            box = view.selected_objects_rect()
+            self.assertTrue(view.move_objects(box + (10, 20, 10, 20)))
+        rects = sorted(tuple(d["rect"]) for d in view.doc[0].get_drawings())
+        self.assertEqual(rects, [(110, 320, 310, 320), (410, 120, 410, 270)])
+        view.undo()
+        view.undo()
+        rects = sorted(tuple(d["rect"]) for d in view.doc[0].get_drawings())
+        self.assertEqual(rects, [(100, 300, 300, 300), (400, 100, 400, 250)])
+
+    def test_a_line_moved_off_the_page_is_still_refused(self):
+        doc = F.open()
+        page = doc.new_page()
+        page.draw_line((100, 300), (300, 300), width=1)
+        view = self._view(doc)
+        view.select_objects(0, [self._items(view)[0]])
+        box = view.selected_objects_rect()
+        before = view.doc[0].read_contents()
+        self.assertFalse(view.move_objects(box + (0, 2000, 0, 2000)))
+        self.assertEqual(view.doc[0].read_contents(), before)
+
+
+# (PDF space, y up. A running head and its page number shown by one TJ, as TeX writes them,
+# and the other way round: a number, then a title)
+HEAD = b"""
+BT /tiro 9 Tf 72 800 Td [(CURL)-325(AND)-325(STOKES)-325(THEOREM)-30000(4)]TJ ET
+BT /tiro 9 Tf 72 760 Td [(12)-30000(Chapter title)]TJ ET
+BT /tiro 12 Tf 72 700 Td (Body text stays where it is.) Tj ET
+"""
+
+
+def chars(page):
+    out = []
+    for b in page.get_text("rawdict")["blocks"]:
+        for ln in b.get("lines", ()):
+            for s in ln["spans"]:
+                for c in s["chars"]:
+                    if c["c"].strip():
+                        out.append((c["c"], s["font"], round(c["origin"][0], 1),
+                                    round(c["origin"][1], 1)))
+    return sorted(out)
+
+
+class SharedInstruction(unittest.TestCase):
+    """One TJ that shows the text moved and other text: only the text moved goes, in its
+    own font (it was written again in a stand-in font, the page number moving or not)."""
+
+    def page(self):
+        d = F.open()
+        p = d.new_page()
+        p.insert_font(fontname="tiro")
+        page_objects._set_contents(p, HEAD)
+        self.addCleanup(d.close)
+        return p
+
+    def check_move(self, text):
+        p = self.page()
+        lines = [ln for _r, ln in text_edit.text_lines(p) if text in text_edit.line_text(ln)]
+        self.assertEqual(len(lines), 1)
+        box = F.Rect(lines[0]["bbox"])
+        before = chars(p)
+        self.assertTrue(text_shift.shift_lines(p, lines, (14, 9)))
+        want = sorted((c, f, round(x + 14, 1), round(y + 9, 1)) if F.Point(x, y - 1) in box
+                      else (c, f, x, y) for c, f, x, y in before)
+        self.assertNotEqual(want, before)
+        got = chars(p)
+        self.assertEqual(len(got), len(want))
+        for g, w in zip(got, want):
+            self.assertEqual(g[:2], w[:2])
+            self.assertAlmostEqual(g[2], w[2], delta=0.15)
+            self.assertAlmostEqual(g[3], w[3], delta=0.15)
+        self.assertEqual({f for _c, f, _x, _y in got}, {"Times-Roman"})
+
+    def test_running_head_moves_without_its_page_number(self):
+        self.check_move("THEOREM")
+
+    def test_title_moves_without_the_number_before_it(self):
+        self.check_move("Chapter")
+
+
+# (a code listing as word processors write it: each line on a shaded band, the band drawn
+# just before its line, so the next line's band is drawn after the line above)
+LISTING = b"""
+q 0.93 g 72 700 300 14 re f Q
+q 0 g BT /cour 10 Tf 76 704 Td (first line of code) Tj ET Q
+q 0.93 g 72 686 300 14 re f Q
+q 0 g BT /cour 10 Tf 76 690 Td (second line of code) Tj ET Q
+q 0.93 g 72 672 300 14 re f Q
+q 0 g BT /cour 10 Tf 76 676 Td (third line of code) Tj ET Q
+"""
+
+
+class CoveredWhereItGoes(unittest.TestCase):
+    """Text moved where the page draws something over it later (the next line's band) is
+    drawn last instead, as it was: it vanished under the band."""
+
+    def page(self, content):
+        d = F.open()
+        p = d.new_page()
+        p.insert_font(fontname="cour")
+        page_objects._set_contents(p, content)
+        self.addCleanup(d.close)
+        return p
+
+    def move(self, p, text, offset):
+        lines = [ln for _r, ln in text_edit.text_lines(p) if text in text_edit.line_text(ln)]
+        self.assertEqual(len(lines), 1)
+        box = F.Rect(lines[0]["bbox"])
+        before = chars(p)
+        self.assertTrue(text_shift.shift_lines(p, lines, offset))
+        dx, dy = offset
+        want = sorted((c, f, round(x + dx, 1), round(y + dy, 1))
+                      if F.Point(x, y - 1) in box else (c, f, x, y) for c, f, x, y in before)
+        got = chars(p)
+        self.assertEqual(len(got), len(want))
+        for g, w in zip(got, want):
+            self.assertEqual(g[:2], w[:2])
+            self.assertAlmostEqual(g[2], w[2], delta=0.15)
+            self.assertAlmostEqual(g[3], w[3], delta=0.15)
+        return box + (dx, dy, dx, dy)
+
+    def ink(self, p, rect):
+        pix = p.get_pixmap(dpi=144, clip=rect)
+        s = pix.samples
+        return sum(1 for k in range(0, len(s), pix.n) if s[k] < 100)
+
+    def test_a_line_moved_onto_the_next_band_stays_visible(self):
+        p = self.page(LISTING)
+        where = self.move(p, "first", (150, 14))
+        self.assertGreater(self.ink(p, where), 100)
+        self.assertTrue(page_objects._contents(p).rstrip().endswith(b"Q"))
+        self.assertEqual(page_objects._contents(p).count(b"(first line of code)"), 1)
+
+    def test_a_move_with_nothing_over_it_stays_in_place(self):
+        p = self.page(LISTING)
+        data = page_objects._contents(p)
+        self.move(p, "first", (20, 0))
+        after = page_objects._contents(p)
+        # (still where it was in the drawing order: before the second line's band)
+        self.assertLess(after.find(b"(first line of code)"), after.find(b"72 686 300 14 re"))
+        self.assertEqual(len(data.splitlines()), len(after.splitlines()))
+
+
+# (an equation's denominator, "4 L^2 + z^2": the base letters, then the exponents and the
+# "+" drawn after them, each by its own instruction)
+EQUATION = b"""
+BT /tiro 12 Tf 80 700 Td (4) Tj ET
+BT /tiit 12 Tf 100 700 Td (L) Tj ET
+BT /tiit 12 Tf 126 700 Td (z) Tj ET
+BT /tiro 8 Tf 108.5 705 Td (2) Tj ET
+BT /tiro 12 Tf 115.5 700 Td (+) Tj ET
+BT /tiro 8 Tf 131.5 705 Td (2) Tj ET
+"""
+
+
+class InsideAnotherPiece(unittest.TestCase):
+    """A letter drawn by its own instruction inside the box of a line moved, but read as
+    part of another piece of text, stays: the "+" of an equation moved with its letters,
+    the move was refused, and the text written again in stand-in fonts."""
+
+    def test_the_plus_between_moved_letters_stays(self):
+        d = F.open()
+        p = d.new_page()
+        for name in ("tiro", "tiit"):
+            p.insert_font(fontname=name)
+        page_objects._set_contents(p, EQUATION)
+        self.addCleanup(d.close)
+        got = {text_edit.line_text(ln): ln for _r, ln in text_edit.text_lines(p)}
+        # (L and z as one line, as a paragraph's lines hand them over)
+        line = dict(got["L"])
+        line["spans"] = got["L"]["spans"] + got["z"]["spans"]
+        line["bbox"] = F.Rect(got["L"]["bbox"]) | F.Rect(got["z"]["bbox"])
+        before = chars(p)
+        self.assertTrue(text_shift.shift_lines(p, [line], (14, 9)))
+        moved = [c for c, f, x, y in chars(p) if (c, f, x, y) not in before]
+        self.assertEqual(sorted(moved), ["L", "z"])
+
+
+if __name__ == "__main__":
+    unittest.main()

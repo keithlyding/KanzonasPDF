@@ -448,6 +448,14 @@ The owner sets this list; nothing below is promised until it's here.
   people can export, manipulate, and then save back as a pdf." Requests that would bend the app
   toward one person's way of working go to docs/REQUESTS.md, however small, and the scope test
   in AGENTS.md is applied strictly to them.
+  Edit objects, first pass (1.23.5): a checker kept outside the repository moved and deleted
+  sampled items on real PDFs (a CAD sheet, a scanned notice, a device manual, a valve
+  datasheet, a math book) and compared the page before and after; four bugs it found are fixed
+  (level lines, a running head with its page number, text moved under shading, a formula's
+  sign between moved letters). Still open from that pass: a moved shape keeps its place in the
+  stacking order, so a table line moved into the next row can go under that row's fill (Bring to
+  front brings it back); on math pages the paragraph a click selects can mix an equation's
+  pieces with the text under it.
 - **Edit text selects like PowerPoint** (owner, 1 Dec: "If I click on text box. Just the text
   box is selected. I can move it or copy it with a single click or a single click and hold. I
   have to double click the selected text box to edit it"). With the Edit text tool a click
