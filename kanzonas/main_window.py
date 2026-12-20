@@ -2167,6 +2167,8 @@ class MainWindow(QMainWindow):
                   "polyline", "arc", "curve", "ink")
         main_tools = [self.tool_actions[t[0]] for t in TOOLS if t[0] not in shapes]
         tt.addActions(main_tools[:3])
+        # (Edit objects beside Edit text, as on the ribbon's Home tab: it was missing here)
+        tt.addAction(self.tool_actions["editobjects"])
         tt.addSeparator()
         tt.addActions(main_tools[3:main_tools.index(self.tool_actions["stamp"])])
         # shapes share one button: click = last used shape, arrow = pick another

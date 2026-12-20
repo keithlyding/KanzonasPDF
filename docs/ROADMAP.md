@@ -355,17 +355,6 @@ The owner sets this list; nothing below is promised until it's here.
   - **Paste or insert a PDF as a drawing on a page** (the owner: "Let's add the pdf paste"): a
     PDF page placed through the Image tool or pasted, as SVG is today (lines, shapes and text
     of the page, not a picture of it).
-  - **A floating toolbar in Full screen** (the owner: "I like the floating toolbar option"):
-    pen, highlighter, laser, eraser, next and previous, fading when the mouse is still, with a
-    list to choose its tools. Kept after the scope test (the owner, 10 Dec 2026), though it
-    leans toward presentations: keep it small, with no settings beyond the list of tools.
-  - **Capture area by a freehand shape** (MrWorldAr, #218; the owner, 15 Dec 2026: "Put the
-    freehand shape capture on the roadmap"; not scheduled): Capture area takes a lasso as
-    well as a box, what's outside the shape left out of the picture.
-  - **A freehand eraser** (MrWorldAr, #218; the owner, 15 Dec 2026: "Not sure on the freehand
-    eraser... add it to the roadmap though"; not scheduled, to be decided): the Eraser drawn
-    across ink, either taking out only the parts of strokes it touches (as a real eraser) or
-    a lasso taking whole strokes. Today it deletes a markup clicked or those in a box.
 - **Takeoff and quantity surveying** (the owner, 23 Nov 2026: estimators and quantity surveyors
   are a key audience, pdf.kanzonas.com/pdf-takeoff-software). Seven pieces, in this order, each
   its own release following AGENTS.md, each measured at scale (thousands of markups) against
@@ -449,6 +438,16 @@ The owner sets this list; nothing below is promised until it's here.
    CODE_SIGNING_POLICY.md). A macOS signature waits for an Apple Developer account.
 
 ## Standing decisions
+- **Who it's for, and what comes first** (the owner, 19 Dec 2026): "This is a Bluebeam/Adobe
+  pro/pdf xchange editor alternative. Its audience is technical users, not art design or
+  presentation." Art, design and presentation work belongs elsewhere: export to Word or
+  PowerPoint and work there, or use Inkscape. The app must stay easy for someone new: "I like
+  Inkscape, but there are so many buttons, to the new use it feels intimidating. I don't want
+  that." What comes first: "I want edit objects to be mature, and I want the app to be smooth,
+  fast, and bug free", and "I also want export to word and ppt to be so amazing because then
+  people can export, manipulate, and then save back as a pdf." Requests that would bend the app
+  toward one person's way of working go to docs/REQUESTS.md, however small, and the scope test
+  in AGENTS.md is applied strictly to them.
 - **Edit text selects like PowerPoint** (owner, 1 Dec: "If I click on text box. Just the text
   box is selected. I can move it or copy it with a single click or a single click and hold. I
   have to double click the selected text box to edit it"). With the Edit text tool a click

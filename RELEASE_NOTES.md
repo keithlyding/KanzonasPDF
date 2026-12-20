@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.4
+
+**Fixed**
+- With the classic toolbars (View > Ribbon unticked), the Tools bar now has Edit objects, right after Edit text, as the ribbon does.
+
+## 1.23.4 (es)
+
+**Corregido**
+- Con las barras de herramientas clásicas (Ver > Cinta desmarcada), la barra Herramientas ahora tiene Editar objetos, justo después de Editar texto, como la cinta.
+
+## 1.23.4 (it)
+
+**Corretto**
+- Con le barre degli strumenti classiche (Visualizza > Barra multifunzione deselezionata), la barra Strumenti ora ha Modifica oggetti, subito dopo Modifica testo, come la barra multifunzione.
+
+## 1.23.4 (zh_CN)
+
+**修复**
+- 使用经典工具栏时（取消勾选“视图 > 功能区”），“工具”栏现在也有“编辑对象”，紧跟在“编辑文本”之后，与功能区一致。
+
+## 1.23.4 (de)
+
+**Behoben**
+- Mit den klassischen Symbolleisten (Ansicht > Menüband abgewählt) hat die Symbolleiste Werkzeuge jetzt Objekte bearbeiten, direkt nach Text bearbeiten, wie das Menüband.
+
+## 1.23.4 (fr)
+
+**Corrections**
+- Avec les barres d'outils classiques (Affichage > Ruban décoché), la barre Outils a maintenant Modifier les objets, juste après Modifier le texte, comme le ruban.
+
 ## 1.23.3
 
 **New**
