@@ -195,5 +195,40 @@ class CoveredWhereItGoes(unittest.TestCase):
         self.assertEqual(len(data.splitlines()), len(after.splitlines()))
 
 
+# (an equation's denominator, "4 L^2 + z^2": the base letters, then the exponents and the
+# "+" drawn after them, each by its own instruction)
+EQUATION = b"""
+BT /tiro 12 Tf 80 700 Td (4) Tj ET
+BT /tiit 12 Tf 100 700 Td (L) Tj ET
+BT /tiit 12 Tf 126 700 Td (z) Tj ET
+BT /tiro 8 Tf 108.5 705 Td (2) Tj ET
+BT /tiro 12 Tf 115.5 700 Td (+) Tj ET
+BT /tiro 8 Tf 131.5 705 Td (2) Tj ET
+"""
+
+
+class InsideAnotherPiece(unittest.TestCase):
+    """A letter drawn by its own instruction inside the box of a line moved, but read as
+    part of another piece of text, stays: the "+" of an equation moved with its letters,
+    the move was refused, and the text written again in stand-in fonts."""
+
+    def test_the_plus_between_moved_letters_stays(self):
+        d = F.open()
+        p = d.new_page()
+        for name in ("tiro", "tiit"):
+            p.insert_font(fontname=name)
+        page_objects._set_contents(p, EQUATION)
+        self.addCleanup(d.close)
+        got = {text_edit.line_text(ln): ln for _r, ln in text_edit.text_lines(p)}
+        # (L and z as one line, as a paragraph's lines hand them over)
+        line = dict(got["L"])
+        line["spans"] = got["L"]["spans"] + got["z"]["spans"]
+        line["bbox"] = F.Rect(got["L"]["bbox"]) | F.Rect(got["z"]["bbox"])
+        before = chars(p)
+        self.assertTrue(text_shift.shift_lines(p, [line], (14, 9)))
+        moved = [c for c, f, x, y in chars(p) if (c, f, x, y) not in before]
+        self.assertEqual(sorted(moved), ["L", "z"])
+
+
 if __name__ == "__main__":
     unittest.main()

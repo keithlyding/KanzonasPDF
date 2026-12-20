@@ -33,8 +33,8 @@ def _fmt(v):
 
 
 def _span_starts(page):
-    """[(x, y, text)] where each piece of the page's text starts, as text_edit reads it
-    (each piece as it was written)."""
+    """[(x, y, text, box)] where each piece of the page's text starts, as text_edit reads
+    it (each piece as it was written), and the box it takes."""
     from . import text_edit
     d = text_edit.page_text_dict(page, (pymupdf.TEXTFLAGS_DICT | pymupdf.TEXT_PRESERVE_SPANS) &
                                  ~pymupdf.TEXT_PRESERVE_IMAGES & ~pymupdf.TEXT_MEDIABOX_CLIP)
@@ -45,7 +45,7 @@ def _span_starts(page):
         for ln in b["lines"]:
             for s in ln["spans"]:
                 if s["text"]:
-                    starts.append((s["origin"][0], s["origin"][1], s["text"]))
+                    starts.append((s["origin"][0], s["origin"][1], s["text"], s["bbox"]))
     return starts
 
 
@@ -362,9 +362,13 @@ def shift_lines(page, lines, offset):
     grid_mine, grid_other = {}, {}      # (by whole points: one look per instruction)
     for x, y, _t in want:
         grid_mine.setdefault((round(x), round(y)), []).append((x, y))
-    for x, y, _t in _span_starts(page):
+    other_boxes = []
+    for x, y, _t, box in _span_starts(page):
         if (round(x, 1), round(y, 1)) not in mine:
             grid_other.setdefault((round(x), round(y)), []).append((x, y))
+            other_boxes.append(pymupdf.Rect(box) + (-0.5, -0.5, 0.5, 0.5))
+    mine_boxes = [pymupdf.Rect(sp["bbox"]) + (-0.5, -0.5, 0.5, 0.5)
+                  for ln in lines for sp in ln["spans"] if sp["text"]]
 
     def near(grid, x, y):
         cx, cy = round(x), round(y)
@@ -381,7 +385,14 @@ def shift_lines(page, lines, offset):
             return True, offset
         if hit_other:
             return False, offset
-        # (a start that's no piece's own: inside a piece written in several instructions)
+        # (a start that's no piece's own: inside a piece written in several instructions.
+        # The piece it's in, when only one has it: an equation's "+" lies in the box of the
+        # line around it, read as another piece, starting at the space before it)
+        pt = pymupdf.Point(x, y)
+        in_mine = any(pt in b for b in mine_boxes)
+        in_other = any(pt in b for b in other_boxes)
+        if in_mine != in_other:
+            return in_mine, offset
         inside = [ln for ln in lines if pymupdf.Rect(ln["bbox"]).contains((x, y))]
         return (True if inside else False), offset
 
