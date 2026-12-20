@@ -77,11 +77,16 @@ def _wanted(lines):
     return out
 
 
-def _plan(data, to_page, moving):
+def _plan(data, to_page, moving, split=None):
     """[(start, end, replacement bytes)] for the text-showing instructions of data whose
     text starts on a piece moving(x, y) says to move (None: unknown, the whole move given
     up), each shifted by the offset given in page space as the function's second result.
-    moving(x, y) -> (True / False / None, (dx, dy) in page space)."""
+    moving(x, y) -> (True / False / None, (dx, dy) in page space).
+
+    split(start, verdict): for an instruction that may show the text of several pieces
+    (a running head and its page number in one TJ), whether each of its character codes
+    moves ([True / False...], the first piece's verdict given), with what to write it in
+    parts (_Split); None: can't be told (the move given up); []: as a whole."""
     out = []
     ctm = pymupdf.Matrix(1, 0, 0, 1, 0, 0)
     stack = []
@@ -150,7 +155,17 @@ def _plan(data, to_page, moving):
         else:
             verdict = last              # (written on from the instruction before)
         positioned = False
-        last = verdict
+        parts = None
+        if split is not None:
+            parts = split(start, verdict)
+            if parts is None:
+                return None
+            if parts and len(set(parts.owners)) == 1:
+                verdict = parts.owners[0]
+                parts = None
+            elif parts:
+                verdict = True
+        last = verdict if parts is None else parts.owners[-1]
         if not verdict:
             continue
         if render >= 4 or size == 0 or scale == 0:
@@ -160,6 +175,18 @@ def _plan(data, to_page, moving):
             return None
         u = pymupdf.Point(offset) * ~lin    # the offset in text space
         along = -u.x * 1000.0 / (size * scale)
+        if parts is not None:
+            # (in parts: each part that moves shifted as below, the others as they were)
+            new = []
+            for moves, pre, arr in parts.pieces():
+                if moves:
+                    new.append(pre + b"%s Ts [%s %s %s] TJ %s Ts" % (
+                        _fmt(rise + u.y).encode(), _fmt(along).encode(), arr,
+                        _fmt(-along).encode(), _fmt(rise).encode()))
+                else:
+                    new.append(pre + b"[" + arr + b"] TJ")
+            out.append((start, end, b" " + b" ".join(new)))
+            continue
         raw = data[start:end]
         body = _shown(op, raw, len(op))
         if body is None:
@@ -171,6 +198,30 @@ def _plan(data, to_page, moving):
             _fmt(rise).encode()))
         out.append((start, end, new))
     return out
+
+
+class _Split:
+    """One text-showing instruction to be written in parts: owners, whether each of its
+    character codes moves; pieces() -> [(moves, what goes before the text, the TJ array's
+    inside)], one per run of codes that move or stay (autotag's exact split between
+    characters: their positions don't change)."""
+    __slots__ = ("owners", "piece", "data")
+
+    def __init__(self, owners, piece, data):
+        self.owners, self.piece, self.data = owners, piece, data
+
+    def pieces(self):
+        from . import autotag
+        out = []
+        for moves, b in autotag._split_show(self.piece, self.data, self.owners):
+            b = b.rstrip()
+            if b.endswith(b"TJ"):
+                i = b.index(b"[")
+                out.append((moves, b[:i], b[i + 1:b.rindex(b"]")]))
+            else:                               # "<hex> Tj"
+                i = b.rindex(b"<")
+                out.append((moves, b[:i], b[i:b.rindex(b">") + 1]))
+        return out
 
 
 def _shown(op, raw, oplen):
@@ -287,12 +338,56 @@ def shift_lines(page, lines, offset):
         return (True if inside else False), offset
 
     from . import pdfcoords
-    plan = _plan(data, pdfcoords.to_page(page), moving)
-    if not plan:
-        return False
-    new = _splice(data, plan)
     count = sum(len("".join(t.split())) for _x, _y, t in want)
-    if not _checked(page, data, new, (dx, dy), count):
-        return False
+    plan = _plan(data, pdfcoords.to_page(page), moving)
+    new = _splice(data, plan) if plan else None
+    if new is None or not _checked(page, data, new, (dx, dy), count):
+        # again, an instruction that shows these lines and other text split between them
+        # (a running head and its page number written in one TJ: the number moved too)
+        split = _splitter(page, data, near, grid_mine, grid_other)
+        plan = _plan(data, pdfcoords.to_page(page), moving, split)
+        new = _splice(data, plan) if plan else None
+        if new is None or not _checked(page, data, new, (dx, dy), count):
+            return False
     page_objects._set_contents(page, new)
     return True
+
+
+def _splitter(page, data, near, grid_mine, grid_other):
+    """_plan's split for this page: each character code's glyph (MuPDF's trace, matched to
+    the codes by autotag's reader) on a piece's start switches to that piece's verdict."""
+    got = {}
+
+    def split(start, verdict):
+        if "pieces" not in got:
+            from . import autotag
+            try:
+                reader = autotag.PageReader(page, data=data).read()
+                glyphs = autotag.page_glyphs(page)
+            except (RuntimeError, ValueError, KeyError, IndexError):
+                # (a page MuPDF or the reader can't read through: not moved this way)
+                got["pieces"] = None
+            else:
+                got["pieces"] = None if not reader.exact or reader.glyphs != len(glyphs) \
+                    else {p.start: p for p in reader.pieces if p.kind == "text"}
+                got["glyphs"] = glyphs
+        pieces = got["pieces"]
+        if pieces is None:
+            return None
+        p = pieces.get(start)
+        if p is None:
+            return None
+        if not p.codes:
+            return []
+        glyphs = got["glyphs"]
+        owners, cur = [], bool(verdict)
+        for k in range(p.codes):
+            g = glyphs[p.g0 + k]
+            hit_mine, hit_other = near(grid_mine, g.x, g.y), near(grid_other, g.x, g.y)
+            if hit_mine and hit_other:
+                return None
+            if hit_mine or hit_other:
+                cur = hit_mine
+            owners.append(cur)
+        return _Split(owners, p, data)
+    return split
