@@ -132,5 +132,68 @@ class SharedInstruction(unittest.TestCase):
         self.check_move("Chapter")
 
 
+# (a code listing as word processors write it: each line on a shaded band, the band drawn
+# just before its line, so the next line's band is drawn after the line above)
+LISTING = b"""
+q 0.93 g 72 700 300 14 re f Q
+q 0 g BT /cour 10 Tf 76 704 Td (first line of code) Tj ET Q
+q 0.93 g 72 686 300 14 re f Q
+q 0 g BT /cour 10 Tf 76 690 Td (second line of code) Tj ET Q
+q 0.93 g 72 672 300 14 re f Q
+q 0 g BT /cour 10 Tf 76 676 Td (third line of code) Tj ET Q
+"""
+
+
+class CoveredWhereItGoes(unittest.TestCase):
+    """Text moved where the page draws something over it later (the next line's band) is
+    drawn last instead, as it was: it vanished under the band."""
+
+    def page(self, content):
+        d = F.open()
+        p = d.new_page()
+        p.insert_font(fontname="cour")
+        page_objects._set_contents(p, content)
+        self.addCleanup(d.close)
+        return p
+
+    def move(self, p, text, offset):
+        lines = [ln for _r, ln in text_edit.text_lines(p) if text in text_edit.line_text(ln)]
+        self.assertEqual(len(lines), 1)
+        box = F.Rect(lines[0]["bbox"])
+        before = chars(p)
+        self.assertTrue(text_shift.shift_lines(p, lines, offset))
+        dx, dy = offset
+        want = sorted((c, f, round(x + dx, 1), round(y + dy, 1))
+                      if F.Point(x, y - 1) in box else (c, f, x, y) for c, f, x, y in before)
+        got = chars(p)
+        self.assertEqual(len(got), len(want))
+        for g, w in zip(got, want):
+            self.assertEqual(g[:2], w[:2])
+            self.assertAlmostEqual(g[2], w[2], delta=0.15)
+            self.assertAlmostEqual(g[3], w[3], delta=0.15)
+        return box + (dx, dy, dx, dy)
+
+    def ink(self, p, rect):
+        pix = p.get_pixmap(dpi=144, clip=rect)
+        s = pix.samples
+        return sum(1 for k in range(0, len(s), pix.n) if s[k] < 100)
+
+    def test_a_line_moved_onto_the_next_band_stays_visible(self):
+        p = self.page(LISTING)
+        where = self.move(p, "first", (150, 14))
+        self.assertGreater(self.ink(p, where), 100)
+        self.assertTrue(page_objects._contents(p).rstrip().endswith(b"Q"))
+        self.assertEqual(page_objects._contents(p).count(b"(first line of code)"), 1)
+
+    def test_a_move_with_nothing_over_it_stays_in_place(self):
+        p = self.page(LISTING)
+        data = page_objects._contents(p)
+        self.move(p, "first", (20, 0))
+        after = page_objects._contents(p)
+        # (still where it was in the drawing order: before the second line's band)
+        self.assertLess(after.find(b"(first line of code)"), after.find(b"72 686 300 14 re"))
+        self.assertEqual(len(data.splitlines()), len(after.splitlines()))
+
+
 if __name__ == "__main__":
     unittest.main()
