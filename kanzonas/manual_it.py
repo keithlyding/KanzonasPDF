@@ -2636,6 +2636,9 @@ ritagliato da un contorno di ritaglio, non lo è più dove arriva.</p>
 il loro posto nell'ordine di disegno (il testo stampato sopra un'immagine resta sopra), i colori e
 gli stili delle linee, e le immagini non vengono ricompresse, quindi la qualità non cala. Ctrl+Z
 annulla ogni modifica.</li>
+<li>Un'eccezione: il testo, una linea o un contorno spostato su un'area ombreggiata o piena
+disegnata dopo passa davanti, così non sparisce sotto. Una forma piena o un'immagine mantiene il
+suo posto (coprirebbe ciò su cui finisce); usa <b>Porta in primo piano</b> per metterla sopra.</li>
 <li>Gli oggetti dentro un oggetto raggruppato (un form XObject; usa prima Separa) e i contorni di
 ritaglio non si possono selezionare con questo strumento.</li>
 <li>Nei disegni molto grandi, il primo clic su una pagina richiede un attimo mentre la pagina viene

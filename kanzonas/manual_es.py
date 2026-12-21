@@ -2608,6 +2608,10 @@ un contorno de recorte donde estaba, deja de estarlo donde queda.</p>
 el orden de dibujo (el texto impreso sobre una imagen sigue encima), sus colores y sus estilos de
 línea, y las imágenes no se vuelven a comprimir, así que la calidad no baja. Ctrl+Z deshace cada
 cambio.</li>
+<li>Una excepción: el texto, una línea o un contorno movido sobre una zona sombreada o rellena
+dibujada después pasa delante de ella, para que no desaparezca debajo. Una forma rellena o una
+imagen conserva su lugar (taparía lo que hay donde cae); use <b>Traer al frente</b> para ponerla
+encima.</li>
 <li>Los objetos dentro de un objeto agrupado (un XObject de formulario; use primero Desagrupar) y
 los contornos de recorte no se pueden seleccionar con esta herramienta.</li>
 <li>En los dibujos muy grandes, el primer clic en una página tarda un momento mientras se lee la

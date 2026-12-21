@@ -280,10 +280,13 @@ def scan_with_clips(data):
     return out, clip_paths
 
 
-def scan_steps(data, out, clip_paths=None):
+def scan_steps(data, out, clip_paths=None, end_state=None):
     """scan() a little at a time: a generator that fills out, pausing (yield) every STEP
     instructions, so a big drawing can be read in idle time without freezing the window.
     clip_paths: a list to get the clipping paths (see scan_with_clips).
+    end_state: a dict to get the state at the end of the drawing: "depth" (how many  q  are
+    still open), "ctm" and "marks" (how many marked contents are still open); left empty
+    when the drawing couldn't be read to its end.
 
     Entries share what doesn't change between them (their "ctm" Matrix, "state" bytes and
     "ctx"): nothing changes those in place, an edit puts new ones in its copies."""
@@ -507,6 +510,8 @@ def scan_steps(data, out, clip_paths=None):
                 sb = _state_bytes(st)
             out.append({"start": start, "end": end, "ctm": ctm, "name": None,
                         "state": sb, "ctx": ctx})
+    if end_state is not None:
+        end_state.update(depth=len(stack), ctm=ctm, marks=len(bdc))
 
 
 def _bezier(p0, p1, p2, p3):
@@ -1469,13 +1474,15 @@ def _clip_span_end(data, q, s, e):
 
 
 @_gc_paused
-def transform(page, ns, t_page, objs=None):
+def transform(page, ns, t_page, objs=None, lift=False):
     """Apply t_page (a Matrix in unrotated page coordinates) to objects ns. An object this
     module moved before already sits in a  q <M> cm ... Q  wrapper: the new move is folded
     into that one matrix, so nudging a shape a hundred times doesn't nest a hundred
     wrappers.
 
     objs: the page's Objects (already read) to reuse instead of reading the drawing again.
+    lift: a moved line or outline that lands under a fill drawn after it is drawn last
+    (lift_covered), so it doesn't vanish under it.
     Returns the page's new Objects, updated in place of a second full read (None when it
     can't be: then read it again)."""
     tm = pdfcoords.to_page(page)
@@ -1524,7 +1531,190 @@ def transform(page, ns, t_page, objs=None):
     data = _splice(data, pieces)
     _set_contents(page, data)
     same = objs is not None and objs.found is found      # (else its lines don't apply)
-    return _moved(page, data, found, pieces, objs if same else None, t_page, clips_moved)
+    got = _moved(page, data, found, pieces, objs if same else None, t_page, clips_moved)
+    if lift:
+        lifted = lift_covered(page, got, ns, t_page)
+        if lifted is not None:
+            return lifted
+    return got
+
+
+LIFT_COVERED = 0.25     # share of a moved line's box under a later fill where it lands
+LIFT_WAS = 0.05         # ... and at most this share under that fill where it was
+_WRAP_ANY = re.compile(rb"\nq ((?:-?[\d.]+ +){6})cm\n")
+
+
+def lift_covered(page, objs, ns, t_page):
+    """After objects ns of objs (the page's Objects, read) were moved by t_page: each of
+    them that is a line or outline (stroked, not filled) and now lies under a filled shape
+    or picture drawn after it, which didn't cover it where it was, is drawn last instead,
+    so it stays in sight (moved text does the same: text_shift._lift). A filled shape or
+    picture keeps its place in the drawing order, as in other editors (it would cover what
+    it lands on); Arrange still changes it.
+
+    The line is drawn last as it was: its colors, line style and transparency, the clipping
+    paths and layers it was drawn in, and the wrappers an earlier move or Properties gave
+    it (so the next move or Properties finds them). Checked by reading the result: each
+    lifted line must read back with the same box, width and painting, else nothing is
+    lifted. Returns the page's new Objects, or None when nothing was lifted."""
+    items = objs.items
+    moving = set(ns)
+    picked = []
+    for n in sorted(moving):
+        i = bisect.bisect_left(items, n, key=lambda it: it["n"])
+        if i < len(items) and items[i]["n"] == n and items[i]["kind"] == "shape" and \
+                items[i]["stroke"] and not items[i]["fill"]:
+            picked.append(items[i])
+    if not picked:
+        return None
+    import numpy as np
+    back = ~pymupdf.Matrix(t_page)
+    new = [pymupdf.Rect(it["rect"]) + (-0.5, -0.5, 0.5, 0.5) for it in picked]
+    around = pymupdf.Rect(new[0])
+    for r in new[1:]:
+        around |= r
+    # (the fills and pictures drawn near where they land, looked for once: a big drawing's
+    # group of lines moved together isn't one search of the whole page per line)
+    cover = [o for o in (items[j] for j in objs.at_index().meeting(around))
+             if o["n"] not in moving and (o["kind"] == "picture" or
+                                          (o["kind"] == "shape" and o["fill"]))]
+    if not cover:
+        return None
+    cn = np.array([o["n"] for o in cover])
+    cx0, cy0, cx1, cy1 = (np.array([getattr(o["rect"], k) for o in cover])
+                          for k in ("x0", "y0", "x1", "y1"))
+
+    def share(box):
+        a = (box.x1 - box.x0) * (box.y1 - box.y0)
+        w = np.minimum(cx1, box.x1) - np.maximum(cx0, box.x0)
+        h = np.minimum(cy1, box.y1) - np.maximum(cy0, box.y0)
+        return np.where((w > 0) & (h > 0), w * h, 0.0) / a
+
+    lift = []
+    for it, box in zip(picked, new):
+        old = (pymupdf.Rect(it["rect"]) * back) + (-0.5, -0.5, 0.5, 0.5)
+        if np.any((cn > it["n"]) & (share(box) > LIFT_COVERED) & (share(old) < LIFT_WAS)):
+            lift.append(it["n"])
+    return _lift(page, objs, lift) if lift else None
+
+
+def _lift(page, objs, lift):
+    """lift_covered's rewrite: objects lift (their numbers in objs) drawn last."""
+    data = objs.data
+    found, clip_paths, end = [], [], {}
+    for _ in scan_steps(data, found, clip_paths, end):
+        pass
+    if end.get("depth") != 0 or end.get("marks") or len(found) != len(objs.found):
+        return None
+    cur0 = end["ctm"]
+    pieces, tail, done = [], [], []
+    starts = [x["start"] for x in found]
+    for n in lift:
+        d = found[n]
+        unit = _lift_unit(data, d, starts)
+        if unit is None:
+            continue
+        u0, u1 = unit
+        inner, opened = _opened(data[u0:d["start"]])
+        if inner is None:
+            continue
+        marks, clips = d.get("ctx") or ((), ())
+        if any(b"/MCID" in m for m in marks):
+            continue            # (a tagged PDF's content item: it can't be there twice)
+        marks = marks[:len(marks) - opened]             # (the ones opened outside it)
+        paths = [clip_paths[c] for c in clips]
+        if any(p[0] is None for p in paths):
+            continue
+        out = [b"\n" + m for m in marks] + [b"\nq\n"]
+        cur = cur0
+        for s_, e_, cctm in paths:
+            if s_ >= u0:
+                continue                                # (set inside it: it comes along)
+            out.append(b"%.6f %.6f %.6f %.6f %.4f %.4f cm\n" % tuple(cctm * ~cur))
+            out.append(data[s_:e_] + b" n\n")
+            cur = cctm
+        base = ~inner * d["ctm"]                        # (the matrix where it starts)
+        out.append(b"%.6f %.6f %.6f %.6f %.4f %.4f cm\n" % tuple(base * ~cur))
+        out.append(_DEFAULTS + b" " + d.get("state", b"") + b"\n")
+        out.append(data[u0:u1] + b"\nQ\n" + b"EMC\n" * len(marks))
+        pieces.append((u0, u1, b" "))
+        tail.append(b"".join(out))
+        done.append(n)
+    if not done:
+        return None
+    new_data = _splice(data, pieces) + b"".join(tail)
+    new_found = scan(new_data)
+    gone = set(done)
+    keep = [n for n in range(len(found)) if n not in gone]
+    order = keep + done
+    if len(new_found) != len(order):
+        return None
+    tm = pdfcoords.to_page(page)
+    for k in range(len(keep), len(order)):
+        a, b = found[order[k]], new_found[k]
+        if not b.get("path") or (a["stroke"], a["fill"]) != (b["stroke"], b["fill"]):
+            return None
+        ra = pymupdf.Rect(a["box"]) * (a["ctm"] * tm)
+        rb = pymupdf.Rect(b["box"]) * (b["ctm"] * tm)
+        scale_a = math.sqrt(abs(a["ctm"].a * a["ctm"].d - a["ctm"].b * a["ctm"].c))
+        scale_b = math.sqrt(abs(b["ctm"].a * b["ctm"].d - b["ctm"].b * b["ctm"].c))
+        if max(abs(ra.x0 - rb.x0), abs(ra.y0 - rb.y0), abs(ra.x1 - rb.x1),
+               abs(ra.y1 - rb.y1)) > 0.01 or \
+                abs(a["width"] * scale_a - b["width"] * scale_b) > 0.01:
+            return None
+    _add_reset_gs(page)
+    _set_contents(page, new_data)
+    ident = pymupdf.Matrix(1, 0, 0, 1, 0, 0)
+    origin = [(n, ident if n in done else None) for n in order]
+    return _rebuilt(page, new_data, new_found, objs, origin, clips_kept=False)
+
+
+def _lift_unit(data, d, starts):
+    """(start, end) of what _lift moves for object d: its instructions with the
+    q <matrix> cm ... Q  wrapper a move put around them (around its own clip's  q ... Q
+    too, when it was moved with it), and the  q <colors, line style> ... Q  wrapper
+    Properties put around that, if any. None when it has no move's wrapper (then it wasn't
+    moved here)."""
+    s, e = d["start"], d["end"]
+    own = _OWN_COLOR.search(data, max(0, s - 400), s)
+    if own and own.end() == s:
+        k = len(_WRAP_ANY.findall(own.group(3) or b"")) + 1
+        if k > 1 and data[e:e + 3 * k] == b"\nQ\n" * k:
+            return own.start(), e + 3 * k
+    w = _WRAP.search(data, max(0, s - 200), s)
+    if w and w.end() == s and data[e:e + 3] == b"\nQ\n":
+        return w.start(), e + 3
+    span = _own_clip_span(data, starts, s, e)
+    if span is not None:
+        q0, q1 = span
+        w = _WRAP.search(data, max(0, q0 - 200), q0)
+        if w and w.end() == q0 and data[q1:q1 + 3] == b"\nQ\n":
+            return w.start(), q1 + 3
+    return None
+
+
+def _opened(head):
+    """(the matrix the  cm  instructions in head, read in order, add, the marked contents
+    still open at its end) for the instructions ahead of an object in what _lift moves; the
+    matrix is None when it can't be told (an unbalanced  Q)."""
+    m, stack, marks = pymupdf.Matrix(1, 0, 0, 1, 0, 0), [], 0
+    for op, args, _s, _e in _tokens(head):
+        if op == b"q":
+            stack.append(m)
+        elif op == b"Q":
+            if not stack:
+                return None, 0
+            m = stack.pop()
+        elif op == b"cm" and len(args) >= 6:
+            vals = [_num(t) for t in args[-6:]]
+            if None in vals:
+                return None, 0
+            m = pymupdf.Matrix(*vals) * m
+        elif op in (b"BDC", b"BMC"):
+            marks += 1
+        elif op == b"EMC":
+            marks -= 1
+    return m, max(marks, 0)
 
 
 def _clip_piece(data, span, d, n, t_pdf):
@@ -1743,7 +1933,7 @@ def move_to(page, ns, old_rect, new_rect, objs=None):
     sx = r.width / o.width if o.width else 1.0
     sy = r.height / o.height if o.height else 1.0
     t = pymupdf.Matrix(1, 0, 0, 1, -o.x0, -o.y0) * pymupdf.Matrix(sx, 0, 0, sy, r.x0, r.y0)
-    return transform(page, ns, t, objs)
+    return transform(page, ns, t, objs, lift=True)
 
 
 def rotate(page, ns, rect, degrees, objs=None):

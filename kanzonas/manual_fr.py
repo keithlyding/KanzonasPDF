@@ -2397,6 +2397,9 @@ de la page.</li>
 <li>Seuls les objets sélectionnés changent : le déplacement, le redimensionnement et la rotation conservent leur place dans
 l'ordre de dessin (un texte imprimé sur une image reste au-dessus), leurs couleurs et leurs styles de ligne, et
 les images ne sont pas recompressées : la qualité ne baisse pas. Ctrl+Z annule chaque modification.</li>
+<li>Une exception : un texte, une ligne ou un contour déplacé sur une zone tramée ou remplie dessinée après
+passe devant, pour ne pas disparaître dessous. Une forme remplie ou une image garde sa place (elle couvrirait ce
+sur quoi elle arrive) ; utilisez <b>Mettre au premier plan</b> pour la mettre au-dessus.</li>
 <li>Les objets à l'intérieur d'un objet groupé (un XObject de formulaire ; utilisez d'abord Dissocier) et les contours de détourage
 ne peuvent pas être sélectionnés avec cet outil.</li>
 <li>Sur les très grands dessins, le premier clic sur une page prend un moment, le temps que la page soit
