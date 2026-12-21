@@ -259,6 +259,14 @@ class BoxIndex:
             setattr(out, k, a)
         return out
 
+    def meeting(self, rect):
+        """Indexes (in order) of the boxes that meet rect (a pymupdf.Rect), edges included."""
+        import numpy as np
+        if not self.size:
+            return []
+        return np.flatnonzero((self.x0 <= rect.x1) & (self.x1 >= rect.x0) &
+                              (self.y0 <= rect.y1) & (self.y1 >= rect.y0)).tolist()
+
     def near(self, x, y, pad=0.0):
         """Indexes (in order) of the boxes within about pad of point (x, y)."""
         import numpy as np

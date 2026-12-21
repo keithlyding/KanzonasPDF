@@ -2403,6 +2403,9 @@ where it was, it isn't any more where it lands.</p>
 <li>Only the selected objects change: moving, resizing and rotating keep their place in the
 drawing order (text printed over a picture stays on top), their colors and line styles, and
 pictures aren't recompressed, so quality doesn't drop. Ctrl+Z undoes each change.</li>
+<li>One exception: text, a line or an outline moved onto a shaded or filled area drawn after it
+comes in front of it, so it doesn't vanish under it. A filled shape or picture keeps its place (it
+would cover what it lands on); use <b>Bring to front</b> to put it on top.</li>
 <li>Objects inside a grouped object (a form XObject; use Ungroup first) and clipping outlines
 can't be selected with this tool.</li>
 <li>On very large drawings, the first click on a page takes a moment while the page is

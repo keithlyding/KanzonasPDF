@@ -2529,6 +2529,9 @@ ist es das an seiner neuen Stelle nicht mehr.</p>
 <li>Nur die ausgewählten Objekte ändern sich: Beim Verschieben, Skalieren und Drehen behalten sie ihren Platz in der
 Zeichenreihenfolge (Text, der über ein Bild gedruckt ist, bleibt oben), ihre Farben und Linienstile, und
 Bilder werden nicht neu komprimiert, sodass die Qualität nicht sinkt. Strg+Z macht jede Änderung rückgängig.</li>
+<li>Eine Ausnahme: Text, eine Linie oder ein Umriss, der auf eine schattierte oder gefüllte Fläche verschoben wird,
+die danach gezeichnet ist, kommt davor, damit er nicht darunter verschwindet. Eine gefüllte Form oder ein Bild behält
+seinen Platz (es würde verdecken, worauf es landet); mit <b>In den Vordergrund</b> legen Sie es nach oben.</li>
 <li>Objekte innerhalb eines gruppierten Objekts (ein Form-XObject; heben Sie zuerst die Gruppierung auf) und Beschneidungsumrisse
 können mit diesem Werkzeug nicht ausgewählt werden.</li>
 <li>Bei sehr großen Zeichnungen dauert der erste Klick auf eine Seite einen Moment, während die Seite

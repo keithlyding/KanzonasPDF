@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.6
+
+**Fixed**
+- Edit objects: a line or outline moved onto a shaded or filled area stays in front of it instead of vanishing under it. Filled shapes and pictures keep their place; Bring to front puts them on top.
+
+## 1.23.6 (es)
+
+**Corregido**
+- Editar objetos: una línea o un contorno movido sobre una zona sombreada o rellena queda delante de ella en lugar de desaparecer debajo. Las formas rellenas y las imágenes conservan su lugar; Traer al frente las pone encima.
+
+## 1.23.6 (it)
+
+**Corretto**
+- Modifica oggetti: una linea o un contorno spostato su un'area ombreggiata o piena resta davanti invece di sparire sotto. Le forme piene e le immagini mantengono il loro posto; Porta in primo piano le mette sopra.
+
+## 1.23.6 (zh_CN)
+
+**修复**
+- 编辑对象：移动到底纹或填充区域上的线条或轮廓会显示在其前面，不再被遮住。填充形状和图片保持原位置；使用置于顶层可将其放到最上面。
+
+## 1.23.6 (de)
+
+**Behoben**
+- Objekte bearbeiten: Eine Linie oder ein Umriss, auf eine schattierte oder gefüllte Fläche verschoben, bleibt davor, statt darunter zu verschwinden. Gefüllte Formen und Bilder behalten ihren Platz; In den Vordergrund legt sie nach oben.
+
+## 1.23.6 (fr)
+
+**Corrections**
+- Modifier les objets : une ligne ou un contour déplacé sur une zone tramée ou remplie reste devant au lieu de disparaître dessous. Les formes remplies et les images gardent leur place ; Mettre au premier plan les met au-dessus.
+
 ## 1.23.5
 
 **Fixed**
