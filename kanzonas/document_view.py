@@ -8888,8 +8888,16 @@ class DocumentView(QScrollArea):
                                        "too)."))
             return
         self.clear_selection()
-        self.modify(lambda: erase.erase(self.doc[index], rect), [index])
-        self.statusMessage.emit(tr("Erased the content inside the box (Ctrl+Z undoes it)"))
+        lost = []
+        self.modify(lambda: erase.erase(self.doc[index], rect, lost), [index])
+        if lost:
+            # (a hatch or other pattern fill crossing the box couldn't be put back around it:
+            # said, not passed over as a clean erase)
+            self.statusMessage.emit(tr("Erased the content inside the box, but a patterned "
+                                       "fill crossing its edge couldn't be kept around it "
+                                       "(Ctrl+Z undoes it)"))
+        else:
+            self.statusMessage.emit(tr("Erased the content inside the box (Ctrl+Z undoes it)"))
 
     def capture_area(self, index, rect):
         """Capture tool (Bluebeam Snapshot): copy what's in the box, markups included. Ctrl+V

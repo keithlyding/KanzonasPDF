@@ -1320,6 +1320,10 @@ msgstr "Questa pagina ha segni di oscuramento non ancora applicati. Applicali o 
 msgid "Erased the content inside the box (Ctrl+Z undoes it)"
 msgstr "Contenuto del riquadro cancellato (Ctrl+Z annulla)"
 
+#: document_view.py
+msgid "Erased the content inside the box, but a patterned fill crossing its edge couldn't be kept around it (Ctrl+Z undoes it)"
+msgstr "Contenuto del riquadro cancellato, ma un riempimento a motivo che attraversa il bordo non è stato mantenuto intorno (Ctrl+Z annulla)"
+
 #: document_view.py:3680 document_view.py:4036 document_view.py:4059
 msgid "Copying pictures or page content"
 msgstr "Copia di immagini o del contenuto della pagina"

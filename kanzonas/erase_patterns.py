@@ -406,9 +406,32 @@ def find_crossing(page, box):
     return w.found
 
 
+def _own_resources(doc, page):
+    """Give the page a Resources dictionary of its own when it has none and inherits one
+    from a Pages node: a copy of that one (a direct dictionary, or a new object for an
+    indirect one), so what is added for the page isn't added for the other pages. False
+    when it has none at all."""
+    if doc.xref_get_key(page.xref, "Resources")[0] != "null":
+        return True
+    for xref, key in _page_chain(page)[1:]:
+        t, v = doc.xref_get_key(xref, key)
+        if t == "dict":
+            doc.xref_set_key(page.xref, "Resources", v)
+            return True
+        if t == "xref":
+            copy = doc.get_new_xref()
+            doc.update_object(copy, doc.xref_object(_xref_of(v), compressed=True))
+            doc.xref_set_key(page.xref, "Resources", f"{copy} 0 R")
+            return True
+    return False
+
+
 def _set_resource(doc, page, category, name, value):
     """Resources/<category>/<name> = value on the page, following indirect dictionaries
-    (xref_set_key can't). False when the page has no Resources of its own to add to."""
+    (xref_set_key can't). False when the page has no Resources to add to (its own, or a copy
+    of the ones it inherits: _own_resources)."""
+    if not _own_resources(doc, page):
+        return False
     owner, path = page.xref, "Resources"
     t, v = doc.xref_get_key(owner, path)
     if t == "xref":
