@@ -10,6 +10,7 @@ import importlib.util
 import io
 import os
 import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,7 +34,7 @@ class HelpSource(unittest.TestCase):
 
     def test_a_window_edited_here_is_caught(self):
         tool = _tool()
-        data = open(tool.WINDOW, "rb").read().replace(b"150%", b"140%")
+        data = Path(tool.WINDOW).read_bytes().replace(b"150%", b"140%")
         real_open = open
 
         def fake_open(path, mode="r", *a, **k):
@@ -46,7 +47,7 @@ class HelpSource(unittest.TestCase):
 
     def test_a_file_that_isnt_the_window_is_refused(self):
         tool = _tool()
-        self.assertEqual(tool.usable(open(tool.WINDOW, "rb").read()), [])
+        self.assertEqual(tool.usable(Path(tool.WINDOW).read_bytes()), [])
         self.assertTrue(tool.usable(b"def f(:\n"))
         self.assertTrue(tool.usable(b"class ManualDialog:\n    pass\n"))   # (no version)
 

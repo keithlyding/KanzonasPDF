@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -204,8 +205,8 @@ class Command(unittest.TestCase):
     def test_compare_documents_offers_text_mode_and_opens_the_result(self):
         folder = tempfile.mkdtemp()
         old_path, new_path = os.path.join(folder, "spec rev A.pdf"), os.path.join(folder, "spec rev B.pdf")
-        open(old_path, "wb").write(spec(False))
-        open(new_path, "wb").write(spec(True))
+        Path(old_path).write_bytes(spec(False))
+        Path(new_path).write_bytes(spec(True))
         w = MainWindow()
         w.show()
         w.open_file(new_path)

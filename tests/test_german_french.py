@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -110,7 +111,7 @@ class GermanAndFrench(unittest.TestCase):
         by a name made at run time, and the built app had none of them (F1 showed nothing in
         five languages; R. Frisch, 18 Dec 2026). The self-test check "every language's manual
         in the build" reads them in the built app; this catches it before a build."""
-        src = open(manual.__file__, encoding="utf-8").read()
+        src = Path(manual.__file__).read_text(encoding="utf-8")
         self.assertNotIn("import_module", src)
         for lang in manual.TRANSLATED:
             self.assertIn("from . import manual_%s as m" % lang, src)

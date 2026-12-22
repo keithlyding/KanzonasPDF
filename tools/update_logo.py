@@ -64,12 +64,14 @@ def check():
     """Problems with this copy (empty when the logo, branding_data and the record agree)."""
     problems = []
     rec = read_record()
-    data = open(LOGO, "rb").read()
+    with open(LOGO, "rb") as f:
+        data = f.read()
     if hashlib.sha256(data).hexdigest() != rec.get("sha256"):
         problems.append("assets/kanzonas-logo-source.png isn't the file assets/LOGO_SOURCE.txt "
                         "names: logos come from Kanzonas-Site (tools/update_logo.py)")
     ns = {}
-    exec(compile(open(BRANDING, encoding="utf-8").read(), BRANDING, "exec"), ns)
+    with open(BRANDING, encoding="utf-8") as f:
+        exec(compile(f.read(), BRANDING, "exec"), ns)
     if ns["LOGO"] != data:
         problems.append("kanzonas/branding_data.py's LOGO isn't assets/kanzonas-logo-source.png")
     if png_size(data) != SIZE:
@@ -89,7 +91,8 @@ def update(commit):
         raise SystemExit("the logo at that commit isn't %d x %d" % SIZE)
     with open(LOGO, "wb") as f:
         f.write(data)
-    text = open(BRANDING, encoding="utf-8").read()
+    with open(BRANDING, encoding="utf-8") as f:
+        text = f.read()
     with open(BRANDING, "w", encoding="utf-8", newline="\n") as f:
         f.write(branding_with_logo(text, data))
     with open(RECORD, "w", encoding="utf-8", newline="\n") as f:

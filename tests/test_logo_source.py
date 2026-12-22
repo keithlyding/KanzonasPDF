@@ -9,6 +9,7 @@ hand (or branding_data.py out of step with it) fails this test. No download: it 
 import importlib.util
 import os
 import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -32,7 +33,7 @@ class LogoSource(unittest.TestCase):
 
     def test_a_logo_edited_here_is_caught(self):
         tool = _tool()
-        data = open(tool.LOGO, "rb").read()
+        data = Path(tool.LOGO).read_bytes()
         real_open = open
 
         def fake_open(path, mode="r", *a, **k):
@@ -46,11 +47,11 @@ class LogoSource(unittest.TestCase):
 
     def test_updating_keeps_the_icons(self):
         tool = _tool()
-        text = open(tool.BRANDING, encoding="utf-8").read()
+        text = Path(tool.BRANDING).read_text(encoding="utf-8")
         new = tool.branding_with_logo(text, b"\x89PNG\r\n\x1a\nnot really")
         cut = text.index("LOGO = ")
         self.assertEqual(new[:cut], text[:cut])
-        self.assertEqual(tool.branding_with_logo(text, open(tool.LOGO, "rb").read()), text)
+        self.assertEqual(tool.branding_with_logo(text, Path(tool.LOGO).read_bytes()), text)
 
 
 if __name__ == "__main__":

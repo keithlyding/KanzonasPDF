@@ -12,6 +12,7 @@ import re
 import sys
 import unittest
 from unittest import mock
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -163,12 +164,12 @@ class SkippedVersions(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out}):
             self.assertEqual(release_notes.main(["x", "1.13.2", "--published", lst,
                                                  "--github-output"]), 0)
-        got = open(out, encoding="utf-8").read()
+        got = Path(out).read_text(encoding="utf-8")
         self.assertIn("<!-- kanzonas-notes v=1.13.1 -->", got)    # (the real skipped one)
         with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out + "2"}):
             release_notes.main(["x", "1.13.2", "--published", os.path.join(d, "none"),
                                 "--github-output"])
-        self.assertNotIn("v=1.13.1", open(out + "2", encoding="utf-8").read())
+        self.assertNotIn("v=1.13.1", Path(out + "2").read_text(encoding="utf-8"))
 
 
 class OddAnswers(unittest.TestCase):

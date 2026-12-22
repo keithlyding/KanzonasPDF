@@ -11,6 +11,7 @@ import importlib.util
 import io
 import os
 import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -34,7 +35,7 @@ class UpdateScheduleSource(unittest.TestCase):
 
     def test_a_schedule_edited_here_is_caught(self):
         tool = _tool()
-        data = open(tool.SCHEDULE, "rb").read().replace(b"CHECK_HOUR = 8", b"CHECK_HOUR = 9")
+        data = Path(tool.SCHEDULE).read_bytes().replace(b"CHECK_HOUR = 8", b"CHECK_HOUR = 9")
         real_open = open
 
         def fake_open(path, mode="r", *a, **k):
@@ -47,7 +48,7 @@ class UpdateScheduleSource(unittest.TestCase):
 
     def test_a_file_that_isnt_the_schedule_is_refused(self):
         tool = _tool()
-        self.assertEqual(tool.usable(open(tool.SCHEDULE, "rb").read()), [])
+        self.assertEqual(tool.usable(Path(tool.SCHEDULE).read_bytes()), [])
         self.assertTrue(tool.usable(b"def f(:\n"))
         self.assertTrue(tool.usable(b"def next_eight(now):\n    pass\n"))
 
