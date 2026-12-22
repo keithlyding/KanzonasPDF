@@ -12769,3 +12769,26 @@ msgstr "Mostrar la pestaña del documento anterior (antes de la primera, la últ
 msgctxt "numbering"
 msgid "Number"
 msgstr "Número"
+
+# (1.23.10) after the first signature in a document: Just sign, or Protect with a password...
+msgid "Signed. Do you also want to protect this document against changes?"
+msgstr "Firmado. ¿Quiere proteger también este documento contra cambios?"
+
+msgid ""
+"Most signed documents don't need it: choose Just sign.\n"
+"\n"
+"Protecting sets a permissions password when you save. Anyone can still open, read and print it, and you can unlock it later with the password. It asks PDF programs not to allow changes, but doesn't prove that nothing changed: a digital signature does (Protect > Digitally sign with certificate...).\n"
+"\n"
+"Tip: keep an unsigned copy if you may need to change it."
+msgstr ""
+"La mayoría de los documentos firmados no lo necesitan: elija Solo firmar.\n"
+"\n"
+"Proteger pone una contraseña de permisos al guardar. Cualquiera podrá seguir abriéndolo, leyéndolo e imprimiéndolo, y usted podrá desbloquearlo más adelante con la contraseña. Pide a los programas PDF que no permitan cambios, pero no demuestra que nada haya cambiado: una firma digital sí lo hace (Proteger > Firmar digitalmente con certificado...).\n"
+"\n"
+"Sugerencia: conserve una copia sin firmar por si necesita cambiarlo."
+
+msgid "Just sign"
+msgstr "Solo firmar"
+
+msgid "Protect with a password..."
+msgstr "Proteger con una contraseña..."

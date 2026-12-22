@@ -13884,3 +13884,26 @@ msgstr "显示上一个文档的标签页（第一个之前回到最后一个）
 msgctxt "numbering"
 msgid "Number"
 msgstr "数字"
+
+# (1.23.10) after the first signature in a document: Just sign, or Protect with a password...
+msgid "Signed. Do you also want to protect this document against changes?"
+msgstr "已签名。是否还要保护此文档不被更改？"
+
+msgid ""
+"Most signed documents don't need it: choose Just sign.\n"
+"\n"
+"Protecting sets a permissions password when you save. Anyone can still open, read and print it, and you can unlock it later with the password. It asks PDF programs not to allow changes, but doesn't prove that nothing changed: a digital signature does (Protect > Digitally sign with certificate...).\n"
+"\n"
+"Tip: keep an unsigned copy if you may need to change it."
+msgstr ""
+"大多数已签名的文档不需要保护：请选择“仅签名”。\n"
+"\n"
+"保护会在保存时设置权限密码。任何人仍可打开、阅读和打印该文档，您以后可以用该密码解锁。它要求 PDF 程序不允许更改，但不能证明文档没有被改动：数字签名可以证明（保护 > 使用证书进行数字签名...）。\n"
+"\n"
+"提示：如果以后可能需要修改，请保留一份未签名的副本。"
+
+msgid "Just sign"
+msgstr "仅签名"
+
+msgid "Protect with a password..."
+msgstr "用密码保护..."

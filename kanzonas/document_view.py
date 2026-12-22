@@ -11815,6 +11815,35 @@ class DocumentView(QScrollArea):
         self.signedDocument.emit()
         self.oneShotPlaced.emit()
 
+    DATE_FONT, DATE_SIZE, DATE_COLOR = "helv", 10, (0.1, 0.1, 0.1)
+    # (the date preview's page: the font's whole line, its baseline this far below the top)
+    _DATE_ABOVE, _DATE_BELOW = 11, 3.5
+
+    def date_preview(self, index, pt):
+        """Date tool: (a picture of today's date as the tool writes it, the displayed rect it
+        takes with its baseline at unrotated pt), shown see-through under the pointer before
+        the click, as a signature is. Drawn by MuPDF with the same font, size and color as
+        place_date, so the preview is the date the click writes."""
+        text = signatures.date_text()
+        cached = getattr(self, "_date_preview", None)
+        if cached is None or cached[0] != text:
+            width = pymupdf.get_text_length(text, fontname=self.DATE_FONT,
+                                            fontsize=self.DATE_SIZE) + 1
+            d = pymupdf.open()
+            try:
+                pg = d.new_page(width=width, height=self._DATE_ABOVE + self._DATE_BELOW)
+                pg.insert_text((0, self._DATE_ABOVE), text, fontsize=self.DATE_SIZE,
+                               fontname=self.DATE_FONT, color=self.DATE_COLOR)
+                pix = pg.get_pixmap(matrix=pymupdf.Matrix(4, 4), alpha=True)
+                img = QImage(pix.samples, pix.width, pix.height, pix.stride,
+                             QImage.Format_RGBA8888_Premultiplied).copy()
+            finally:
+                d.close()
+            cached = self._date_preview = (text, QPixmap.fromImage(img), width)
+        p = pymupdf.Point(pt) * self.doc[index].rotation_matrix
+        return cached[1], pymupdf.Rect(p.x, p.y - self._DATE_ABOVE, p.x + cached[2],
+                                       p.y + self._DATE_BELOW)
+
     def place_date(self, index, pt):
         """Date tool: today's date (format from Preferences > You) written into the page with
         its baseline at pt, reading upright as displayed."""
@@ -11822,8 +11851,8 @@ class DocumentView(QScrollArea):
 
         def do():
             pg = self.doc[index]
-            pg.insert_text(pymupdf.Point(pt), text, fontsize=10, fontname="helv",
-                           color=(0.1, 0.1, 0.1), rotate=pg.rotation)
+            pg.insert_text(pymupdf.Point(pt), text, fontsize=self.DATE_SIZE,
+                           fontname=self.DATE_FONT, color=self.DATE_COLOR, rotate=pg.rotation)
         # dating a form field is filling in the form; anywhere else it changes the page
         on_field = self.widget_at(index, pymupdf.Point(pt)) is not None
         self.modify(do, [index], permission=pymupdf.PDF_PERM_FORM if on_field

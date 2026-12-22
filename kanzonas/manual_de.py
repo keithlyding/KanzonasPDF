@@ -3922,6 +3922,18 @@ Initialen einrichten....</li>
 <li>Wie jedes Bild auf der Seite kann eine platzierte Unterschrift mit Objekte bearbeiten verschoben oder gelöscht werden
 (oder mit Strg+Z direkt nach dem Platzieren).</li>
 </ul>
+<p>Die erste Unterschrift in einem Dokument fragt, ob es auch geschützt werden soll:</p>
+<ul>
+<li><b>Nur unterschreiben</b> (Eingabe) lässt es, wie es ist, und das brauchen die meisten
+unterschriebenen Dokumente.</li>
+<li><b>Mit Kennwort schützen...</b> setzt beim Speichern ein Berechtigungskennwort, wie es
+Schützen &gt; Sicherheitseigenschaften (Kennwörter und Berechtigungen)... jederzeit tut.</li>
+<li><b>Nicht mehr fragen</b>, aktiviert, beendet die Frage dauerhaft; Sicherheitseigenschaften
+schützt ein Dokument trotzdem, wann immer Sie wollen.</li>
+</ul>
+<p><b>Was ein Kennwort nicht beweist:</b> Ein Berechtigungskennwort bittet PDF-Programme, keine
+Änderungen zuzulassen, beweist aber nicht, dass nichts geändert wurde. Eine Unterschrift mit
+Schützen &gt; Mit Zertifikat digital signieren... tut das.</p>
 <h3 id="sign-1">Datum</h3>
 <p class="shortcut">Strg+;</p>
 <p class="where">Schützen &gt; Datum; Registerkarte Schützen &gt; Unterschreiben</p>
@@ -3930,6 +3942,9 @@ Initialen einrichten....</li>
 <li>Klicken Sie dorthin, wo das heutige Datum hingehört, zum Beispiel neben eine Unterschrift oder in das eigene Datumsfeld
 eines Dokuments.</li>
 </ol>
+<p>Vor dem Klick erscheint das heutige Datum halbtransparent unter dem Mauszeiger, genau dort, wo
+der Klick es schreibt: Der Mauszeiger zeigt, wo seine Buchstaben beginnen, auf der Linie, auf der
+sie stehen.</p>
 <p>Es ist vom Unterschreiben getrennt, sodass ein Formular, das bereits ein Datum druckt, keines doppelt erhält. Das Format
 (etwa 10/08/2026 oder October 08, 2026) wird unter Datei &gt; Einstellungen &gt; Sie festgelegt.</p>
 <p>Das Datieren eines Formularfelds (und das Unterschreiben eines Unterschrifts- oder Initialenfelds) funktioniert in einem geschützten Formular, das

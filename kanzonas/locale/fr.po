@@ -14038,3 +14038,26 @@ msgstr "Zoomer sur ce qui est dessiné sur la page, sans ses marges vides"
 msgctxt "numbering"
 msgid "Number"
 msgstr "Numéro"
+
+# (1.23.10) after the first signature in a document: Just sign, or Protect with a password...
+msgid "Signed. Do you also want to protect this document against changes?"
+msgstr "Signé. Voulez-vous aussi protéger ce document contre les modifications ?"
+
+msgid ""
+"Most signed documents don't need it: choose Just sign.\n"
+"\n"
+"Protecting sets a permissions password when you save. Anyone can still open, read and print it, and you can unlock it later with the password. It asks PDF programs not to allow changes, but doesn't prove that nothing changed: a digital signature does (Protect > Digitally sign with certificate...).\n"
+"\n"
+"Tip: keep an unsigned copy if you may need to change it."
+msgstr ""
+"La plupart des documents signés n'en ont pas besoin : choisissez Signer seulement.\n"
+"\n"
+"Protéger définit un mot de passe d'autorisations à l'enregistrement. Tout le monde peut toujours l'ouvrir, le lire et l'imprimer, et vous pouvez le déverrouiller plus tard avec le mot de passe. Cela demande aux programmes PDF de ne pas autoriser de modifications, mais ne prouve pas que rien n'a changé : une signature numérique le prouve (Protéger > Signer numériquement avec un certificat...).\n"
+"\n"
+"Conseil : gardez une copie non signée si vous risquez de devoir le modifier."
+
+msgid "Just sign"
+msgstr "Signer seulement"
+
+msgid "Protect with a password..."
+msgstr "Protéger par mot de passe..."

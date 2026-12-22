@@ -3782,6 +3782,19 @@ mes initiales....</li>
 <li>Comme toute image de la page, une signature placée peut être déplacée ou supprimée avec Modifier les objets
 (ou par Ctrl+Z juste après l'avoir placée).</li>
 </ul>
+<p>La première signature d'un document demande s'il faut aussi le protéger :</p>
+<ul>
+<li><b>Signer seulement</b> (Entrée) le laisse tel quel, ce dont la plupart des documents
+signés ont besoin.</li>
+<li><b>Protéger par mot de passe...</b> définit un mot de passe d'autorisations à
+l'enregistrement, comme le fait à tout moment Protéger &gt; Propriétés de sécurité (mots de
+passe et autorisations)....</li>
+<li><b>Ne plus demander</b>, coché, supprime la question pour de bon ; Propriétés de sécurité
+protège toujours un document quand vous le souhaitez.</li>
+</ul>
+<p><b>Ce qu'un mot de passe ne prouve pas :</b> un mot de passe d'autorisations demande aux
+programmes PDF de ne pas autoriser de modifications, mais ne prouve pas que rien n'a changé.
+Une signature faite avec Protéger &gt; Signer numériquement avec un certificat... le prouve.</p>
 <h3 id="sign-1">Date</h3>
 <p class="shortcut">Ctrl+;</p>
 <p class="where">Protéger &gt; Date; onglet Protéger &gt; Signer</p>
@@ -3790,6 +3803,8 @@ mes initiales....</li>
 <li>Cliquez à l'endroit où va la date du jour, par exemple à côté d'une signature ou dans le champ de date propre au
 document.</li>
 </ol>
+<p>Avant le clic, la date du jour apparaît en transparence sous le pointeur, exactement là où le
+clic l'écrit : le pointeur indique où commencent ses lettres, sur la ligne où elles reposent.</p>
 <p>Elle est distincte de la signature, si bien qu'un formulaire qui imprime déjà une date n'en reçoit pas deux. Le format
 (comme 10/08/2026 ou October 08, 2026) se règle dans Fichier &gt; Préférences &gt; Vous.</p>
 <p>Dater un champ de formulaire (et signer un champ de signature ou d'initiales) fonctionne sur un formulaire protégé qui
