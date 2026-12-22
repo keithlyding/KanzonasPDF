@@ -525,8 +525,10 @@ def failure_text(reply):
     that finished with an error): no connection, GitHub didn't answer, GitHub's limit for this
     network, or something unexpected. Never a bare error code."""
     status = reply.attribute(QNetworkRequest.HttpStatusCodeAttribute)
+    # (rawHeader takes the header's name as text: PySide6 6.7 and later refuse bytes, and
+    # GitHub's limit showed as a TypeError instead of these words)
     if status in (403, 429) and (status == 429 or bytes(
-            reply.rawHeader(b"x-ratelimit-remaining")).strip() == b"0"):
+            reply.rawHeader("x-ratelimit-remaining")).strip() == b"0"):
         why = tr("GitHub's limit for checks from this network was reached (it resets within "
                  "an hour)")
     elif reply.error() in (QNetworkReply.OperationCanceledError, QNetworkReply.TimeoutError):
