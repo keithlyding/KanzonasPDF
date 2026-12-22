@@ -35,6 +35,7 @@ import re
 import subprocess
 import sys
 import tokenize
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -109,7 +110,7 @@ def models():
 def prints():
     out = []
     for path in files("kanzonas/**/*.py"):
-        tree = ast.parse(open(path, encoding="utf-8").read(), path)
+        tree = ast.parse(Path(path).read_text(encoding="utf-8"), path)
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and \
                     node.func.id == "print":
@@ -134,7 +135,7 @@ class _Code:
         for path in files("kanzonas/**/*.py", "tests/**/*.py", "tools/**/*.py"):
             if rel(path) in ("tools/slop_check.py", "tests/test_slop.py"):
                 continue                # (they name made-up things on purpose)
-            src = open(path, encoding="utf-8").read()
+            src = Path(path).read_text(encoding="utf-8")
             tree = ast.parse(src, path)
             if rel(path).startswith("kanzonas/"):
                 name = os.path.splitext(os.path.basename(path))[0]
@@ -162,7 +163,7 @@ class _Code:
             # (names in strings too: settings keys, CSS, a workflow's names)
             self.words.update(re.findall(r"[A-Za-z_]\w*", src))
         for path in files(".github/workflows/*.yml", "shell_ext/*", "installer/*.iss"):
-            self.words.update(re.findall(r"[A-Za-z_]\w*", open(path, encoding="utf-8").read()))
+            self.words.update(re.findall(r"[A-Za-z_]\w*", Path(path).read_text(encoding="utf-8")))
 
     @staticmethod
     def _names(node):
@@ -273,7 +274,7 @@ def _user_texts():
     the catalogs' translations, the release notes and the README."""
     for path in files("kanzonas/**/*.py"):
         name = os.path.basename(path)
-        tree = ast.parse(open(path, encoding="utf-8").read(), path)
+        tree = ast.parse(Path(path).read_text(encoding="utf-8"), path)
         if name.startswith("manual"):
             for node in ast.walk(tree):
                 if isinstance(node, ast.Constant) and isinstance(node.value, str):
@@ -326,7 +327,7 @@ def _comments(path):
 def swallowed():
     out = []
     for path in files("kanzonas/**/*.py"):
-        text = open(path, encoding="utf-8").read()
+        text = Path(path).read_text(encoding="utf-8")
         src = text.split("\n")
         commented = {ln for ln, _c, _t in _comments(path)}
         tree = ast.parse(text, path)
@@ -382,7 +383,7 @@ def duplicates(min_statements=6):
     seen = {}
     out = []
     for path in files("kanzonas/**/*.py"):
-        tree = ast.parse(open(path, encoding="utf-8").read(), path)
+        tree = ast.parse(Path(path).read_text(encoding="utf-8"), path)
         for node in ast.walk(tree):
             if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 continue

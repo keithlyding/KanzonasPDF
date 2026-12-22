@@ -61,7 +61,8 @@ def usable(data):
 def check():
     """Problems with this copy (empty when the window and the record agree)."""
     rec = read_record()
-    data = open(WINDOW, "rb").read()
+    with open(WINDOW, "rb") as f:
+        data = f.read()
     problems = []
     if hashlib.sha256(data).hexdigest() != rec.get("sha256"):
         problems.append("kanzonas/help_window.py isn't the file kanzonas/HELP_SOURCE.txt "

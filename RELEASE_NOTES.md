@@ -10,6 +10,42 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.9
+
+**Fixed**
+- Updated PyMuPDF, the PDF engine, to 2.3 (MuPDF 1.28.7), with its fixes.
+- Save as PDF/A: a CMYK picture set to be smoothed gets its color profile, so the file passes as PDF/A.
+
+## 1.23.9 (es)
+
+**Corregido**
+- Se actualizó PyMuPDF, el motor de PDF, a la versión 2.3 (MuPDF 1.28.7), con sus correcciones.
+- Guardar como PDF/A: una imagen CMYK marcada para suavizarse recibe su perfil de color, así el archivo es PDF/A válido.
+
+## 1.23.9 (it)
+
+**Corretto**
+- Aggiornato PyMuPDF, il motore PDF, alla versione 2.3 (MuPDF 1.28.7), con le sue correzioni.
+- Salva come PDF/A: un'immagine CMYK impostata per essere smussata riceve il suo profilo colore, così il file è un PDF/A valido.
+
+## 1.23.9 (zh_CN)
+
+**修复**
+- PDF 引擎 PyMuPDF 已更新到 2.3（MuPDF 1.28.7），包含其修复。
+- 另存为 PDF/A：设置为平滑显示的 CMYK 图片会获得其颜色配置文件，文件因此符合 PDF/A。
+
+## 1.23.9 (de)
+
+**Behoben**
+- PyMuPDF, die PDF-Engine, auf 2.3 (MuPDF 1.28.7) aktualisiert, mit ihren Korrekturen.
+- Als PDF/A speichern: Ein CMYK-Bild, das geglättet werden soll, erhält sein Farbprofil, sodass die Datei als PDF/A gültig ist.
+
+## 1.23.9 (fr)
+
+**Corrections**
+- PyMuPDF, le moteur PDF, mis à jour en 2.3 (MuPDF 1.28.7), avec ses corrections.
+- Enregistrer au format PDF/A : une image CMJN réglée pour être lissée reçoit son profil de couleur, et le fichier est un PDF/A valide.
+
 ## 1.23.8
 
 **Fixed**

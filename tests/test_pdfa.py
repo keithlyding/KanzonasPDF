@@ -329,6 +329,37 @@ class DrawingGroups(unittest.TestCase):
             self.assertIn("Placed page text", out[0].get_text())
 
 
+class CmykPicture(unittest.TestCase):
+    def test_a_smoothed_cmyk_picture_gets_its_profile(self):
+        # A picture naming /DeviceCMYK itself and set to be smoothed (as MuPDF 1.28.7 writes
+        # one, and other programs do): the fix of Interpolate wrote the object anew, and the
+        # profile set on it next was lost, so the file wasn't PDF/A.
+        d = pymupdf.open()
+        p = d.new_page()
+        x = d.get_new_xref()
+        d.update_object(x, "<</Type/XObject/Subtype/Image/Width 2/Height 2/BitsPerComponent 8"
+                           "/ColorSpace/DeviceCMYK/Interpolate true>>")
+        d.update_stream(x, bytes([0, 255, 0, 0] * 4))
+        d.xref_set_key(p.xref, "Resources", "<</XObject <</Im1 %d 0 R>>>>" % x)
+        c = d.get_new_xref()
+        d.update_object(c, "<<>>")
+        d.update_stream(c, b"q 100 0 0 100 50 50 cm /Im1 Do Q")
+        d.xref_set_key(p.xref, "Contents", "%d 0 R" % c)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "out.pdf")
+            result = pdfa.convert(d.tobytes(), path)
+            self.assertEqual(result["remaining"], [])
+            with pymupdf.open(path) as out:
+                self.assertEqual(pdfa.check(out), [])
+                pics = [i for i in range(1, out.xref_length())
+                        if out.xref_get_key(i, "Subtype") == ("name", "/Image")]
+                self.assertEqual(len(pics), 1)
+                kind, cs = out.xref_get_key(pics[0], "ColorSpace")
+                self.assertEqual(kind, "xref")
+                self.assertIn("/ICCBased", out.xref_object(int(cs.split()[0])))
+                self.assertEqual(out.xref_get_key(pics[0], "Interpolate"), ("bool", "false"))
+
+
 class KeepsAGoodOutputIntent(unittest.TestCase):
     def test_cmyk_intent_kept_and_rgb_gets_a_profile(self):
         d = pymupdf.open()
@@ -445,6 +476,9 @@ class Pieces(unittest.TestCase):
             data = pdfa.icc_profile(kind)
             self.assertEqual(data[16:20], space)
             self.assertEqual(data[36:40], b"acsp")
+            # (MuPDF's own, whole: since MuPDF 1.28.7 read from a Photoshop picture it writes)
+            self.assertEqual(len(data), int.from_bytes(data[:4], "big"))
+            self.assertGreater(len(data), 2000)
 
 
 class Commands(unittest.TestCase):

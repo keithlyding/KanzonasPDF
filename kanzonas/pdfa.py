@@ -306,19 +306,26 @@ _profiles = {}
 def icc_profile(kind):
     """The ICC profile MuPDF draws with ("rgb": Artifex's sRGB profile; "cmyk": Artifex's CMYK
     SWOP profile), as bytes. They're the profiles built into MuPDF (AGPL, as all of it):
-    the copy keeps the colors exactly as KanzonasPDF shows them. See NOTICE.md."""
+    the copy keeps the colors exactly as KanzonasPDF shows them. See NOTICE.md.
+
+    They're read from a tiny Photoshop picture MuPDF writes, which carries its colorspace's
+    profile. (They used to be read from the color space MuPDF adds to a PDF; since MuPDF
+    1.28.7, PyMuPDF 2.3, that is a plain /DeviceRGB or /DeviceCMYK without a profile. The
+    bytes are the same either way.)"""
     if kind not in _profiles:
+        import tempfile
         icc_was_on = m.fz_colorspace_is_icc(m.fz_device_rgb())
         if not icc_was_on:
             m.fz_enable_icc()
         try:
-            doc = pymupdf.open()
-            pdf = pymupdf._as_pdf_document(doc)
-            cs = m.fz_device_rgb() if kind == "rgb" else m.fz_device_cmyk()
-            arr = m.pdf_resolve_indirect(m.pdf_add_colorspace(pdf, cs))
-            stream = m.pdf_array_get(arr, 1)
-            _profiles[kind] = _data(stream)
-            doc.close()
+            cs = pymupdf.csRGB if kind == "rgb" else pymupdf.csCMYK
+            pm = pymupdf.Pixmap(cs, pymupdf.IRect(0, 0, 1, 1), False)
+            with tempfile.TemporaryDirectory(prefix="kanzonas-icc-") as tmp:
+                path = os.path.join(tmp, "p.psd")      # (MuPDF writes PSD only to a file)
+                pm.save(path)
+                with open(path, "rb") as f:
+                    psd = f.read()
+            _profiles[kind] = _psd_profile(psd)
         finally:
             if not icc_was_on:
                 m.fz_disable_icc()
@@ -354,6 +361,25 @@ def _stream_of(obj, key):
     None."""
     raw = m.pdf_dict_gets(obj, key)
     return raw if m.pdf_is_stream(raw) else None
+
+
+def _psd_profile(psd):
+    """The ICC profile in a Photoshop file's image resources (resource 1039)."""
+    if psd[:4] != b"8BPS":
+        raise ValueError("not a Photoshop file")
+    pos = 26
+    pos += 4 + struct.unpack(">I", psd[pos:pos + 4])[0]       # (its color table)
+    end = pos + 4 + struct.unpack(">I", psd[pos:pos + 4])[0]  # (its image resources)
+    pos += 4
+    while pos + 12 <= end and psd[pos:pos + 4] == b"8BIM":
+        rid = struct.unpack(">H", psd[pos + 4:pos + 6])[0]
+        name = psd[pos + 6]
+        pos += 6 + ((name + 2) & ~1)                           # (a padded Pascal name)
+        size = struct.unpack(">I", psd[pos:pos + 4])[0]
+        if rid == 1039:
+            return psd[pos + 4:pos + 4 + size]
+        pos += 4 + size + (size & 1)
+    raise ValueError("no ICC profile in the Photoshop file")
 
 
 def _data(stream):
@@ -1357,7 +1383,9 @@ class _Pass:
             self.problem("graphics", page, tr("A picture is set to be smoothed when enlarged "
                                               "(Interpolate)."))
             if self.fix:
-                self.doc.xref_set_key(xref, "Interpolate", "false")
+                # (on the object as loaded, as every other fix here: xref_set_key wrote the
+                # object anew, and the CMYK profile set on the loaded one next was lost)
+                m.pdf_dict_put_bool(obj, m.pdf_new_name("Interpolate"), 0)
         bpc = _get(obj, "BitsPerComponent")
         if m.pdf_is_number(bpc):
             mask = m.pdf_to_bool(_get(obj, "ImageMask"))

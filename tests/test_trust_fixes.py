@@ -23,7 +23,7 @@ class CertificateTests(unittest.TestCase):
         path = digisign.create_certificate(
             "Test", "t@example.com", "Kanzonas", "pw",
             path=os.path.join(folder, "me.p12"))
-        _key, cert, _extra = pkcs12.load_key_and_certificates(open(path, "rb").read(), b"pw")
+        _key, cert, _extra = pkcs12.load_key_and_certificates(Path(path).read_bytes(), b"pw")
         usage = cert.extensions.get_extension_for_class(x509.KeyUsage).value
         self.assertFalse(usage.key_cert_sign)
         basic = cert.extensions.get_extension_for_class(x509.BasicConstraints)
