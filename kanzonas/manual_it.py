@@ -4138,13 +4138,18 @@ pollici per una firma e 0,75 pollici per la sigla).</li>
 <li>Come qualsiasi immagine della pagina, una firma posizionata si può spostare o eliminare con
 Modifica oggetti (oppure con Ctrl+Z subito dopo averla posizionata).</li>
 </ul>
-<p>La prima firma in un documento chiede se vuoi anche proteggerlo. <b>Solo firma</b> (Invio) lo
-lascia com'è, ed è ciò che serve alla maggior parte dei documenti firmati. <b>Proteggi con una
-password...</b> imposta una password dei permessi al salvataggio, come fa in qualsiasi momento
-Proteggi &gt; Proprietà di sicurezza (password &amp; permessi).... Seleziona <b>Non chiedere
-più</b> per non ricevere più la domanda. Una password dei permessi chiede ai programmi PDF di non
-consentire modifiche, ma non dimostra che nulla sia cambiato: una firma fatta con Proteggi &gt;
-Firma digitalmente con certificato... sì.</p>
+<p>La prima firma in un documento chiede se vuoi anche proteggerlo:</p>
+<ul>
+<li><b>Solo firma</b> (Invio) lo lascia com'è, ed è ciò che serve alla maggior parte dei
+documenti firmati.</li>
+<li><b>Proteggi con una password...</b> imposta una password dei permessi al salvataggio, come
+fa in qualsiasi momento Proteggi &gt; Proprietà di sicurezza (password &amp; permessi)....</li>
+<li><b>Non chiedere più</b>, selezionato, toglie la domanda per sempre; Proprietà di sicurezza
+protegge comunque un documento quando vuoi.</li>
+</ul>
+<p><b>Cosa non dimostra una password:</b> una password dei permessi chiede ai programmi PDF di
+non consentire modifiche, ma non dimostra che nulla sia cambiato. Una firma fatta con Proteggi
+&gt; Firma digitalmente con certificato... sì.</p>
 <h3 id="sign-1">Data</h3>
 <p class="shortcut">Ctrl+;</p>
 <p class="where">Proteggi &gt; Data; scheda Proteggi &gt; Firma</p>

@@ -3922,13 +3922,18 @@ Initialen einrichten....</li>
 <li>Wie jedes Bild auf der Seite kann eine platzierte Unterschrift mit Objekte bearbeiten verschoben oder gelöscht werden
 (oder mit Strg+Z direkt nach dem Platzieren).</li>
 </ul>
-<p>Die erste Unterschrift in einem Dokument fragt, ob es auch geschützt werden soll. <b>Nur
-unterschreiben</b> (Eingabe) lässt es, wie es ist, und das brauchen die meisten unterschriebenen
-Dokumente. <b>Mit Kennwort schützen...</b> setzt beim Speichern ein Berechtigungskennwort, wie es
-Schützen &gt; Sicherheitseigenschaften (Kennwörter und Berechtigungen)... jederzeit tut. Aktivieren
-Sie <b>Nicht mehr fragen</b>, damit die Frage nicht mehr kommt. Ein Berechtigungskennwort bittet
-PDF-Programme, keine Änderungen zuzulassen, beweist aber nicht, dass nichts geändert wurde: Das tut
-eine Unterschrift mit Schützen &gt; Mit Zertifikat digital signieren....</p>
+<p>Die erste Unterschrift in einem Dokument fragt, ob es auch geschützt werden soll:</p>
+<ul>
+<li><b>Nur unterschreiben</b> (Eingabe) lässt es, wie es ist, und das brauchen die meisten
+unterschriebenen Dokumente.</li>
+<li><b>Mit Kennwort schützen...</b> setzt beim Speichern ein Berechtigungskennwort, wie es
+Schützen &gt; Sicherheitseigenschaften (Kennwörter und Berechtigungen)... jederzeit tut.</li>
+<li><b>Nicht mehr fragen</b>, aktiviert, beendet die Frage dauerhaft; Sicherheitseigenschaften
+schützt ein Dokument trotzdem, wann immer Sie wollen.</li>
+</ul>
+<p><b>Was ein Kennwort nicht beweist:</b> Ein Berechtigungskennwort bittet PDF-Programme, keine
+Änderungen zuzulassen, beweist aber nicht, dass nichts geändert wurde. Eine Unterschrift mit
+Schützen &gt; Mit Zertifikat digital signieren... tut das.</p>
 <h3 id="sign-1">Datum</h3>
 <p class="shortcut">Strg+;</p>
 <p class="where">Schützen &gt; Datum; Registerkarte Schützen &gt; Unterschreiben</p>

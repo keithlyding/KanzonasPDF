@@ -4119,13 +4119,18 @@ pulgadas para una firma y 0.75 pulgadas para las iniciales al principio).</li>
 <li>Como cualquier imagen de la página, una firma colocada se puede mover o eliminar con Editar
 objetos (o con Ctrl+Z justo después de colocarla).</li>
 </ul>
-<p>La primera firma de un documento pregunta si también quiere protegerlo. <b>Solo firmar</b>
-(Intro) lo deja como está, que es lo que necesitan la mayoría de los documentos firmados.
-<b>Proteger con una contraseña...</b> pone una contraseña de permisos al guardar, como hace en
-cualquier momento Proteger &gt; Propiedades de seguridad (contraseñas y permisos).... Marque
-<b>No volver a preguntar</b> para que no pregunte más. Una contraseña de permisos pide a los
-programas PDF que no permitan cambios, pero no demuestra que nada haya cambiado: una firma hecha
-con Proteger &gt; Firmar digitalmente con certificado... sí lo hace.</p>
+<p>La primera firma de un documento pregunta si también quiere protegerlo:</p>
+<ul>
+<li><b>Solo firmar</b> (Intro) lo deja como está, que es lo que necesitan la mayoría de los
+documentos firmados.</li>
+<li><b>Proteger con una contraseña...</b> pone una contraseña de permisos al guardar, como hace
+en cualquier momento Proteger &gt; Propiedades de seguridad (contraseñas y permisos)....</li>
+<li><b>No volver a preguntar</b>, marcado, deja de hacer la pregunta para siempre; Propiedades
+de seguridad sigue protegiendo un documento cuando usted quiera.</li>
+</ul>
+<p><b>Lo que una contraseña no demuestra:</b> una contraseña de permisos pide a los programas PDF
+que no permitan cambios, pero no demuestra que nada haya cambiado. Una firma hecha con Proteger
+&gt; Firmar digitalmente con certificado... sí lo hace.</p>
 <h3 id="sign-1">Fecha</h3>
 <p class="shortcut">Ctrl+;</p>
 <p class="where">Proteger &gt; Fecha; pestaña Proteger &gt; Firmar</p>

@@ -3790,12 +3790,17 @@ my initials....</li>
 <li>Like any picture on the page, a placed signature can be moved or deleted with Edit objects
 (or Ctrl+Z right after placing it).</li>
 </ul>
-<p>The first signature in a document asks whether to protect it too. <b>Just sign</b> (Enter)
-leaves it as it is, which most signed documents need. <b>Protect with a password...</b> sets a
-permissions password when you save, as Protect &gt; Security properties (passwords &amp;
-permissions)... does at any time. Tick <b>Don't ask again</b> to stop the question. A
-permissions password asks PDF programs not to allow changes, but doesn't prove that nothing
-changed: a signature made with Protect &gt; Digitally sign with certificate... does.</p>
+<p>The first signature in a document asks whether to protect it too:</p>
+<ul>
+<li><b>Just sign</b> (Enter) leaves it as it is, which most signed documents need.</li>
+<li><b>Protect with a password...</b> sets a permissions password when you save, as Protect
+&gt; Security properties (passwords &amp; permissions)... does at any time.</li>
+<li><b>Don't ask again</b>, ticked, stops the question for good; Security properties still
+protects a document whenever you want.</li>
+</ul>
+<p><b>What a password doesn't prove:</b> a permissions password asks PDF programs not to allow
+changes, but doesn't prove that nothing changed. A signature made with Protect &gt; Digitally
+sign with certificate... does.</p>
 <h3 id="sign-1">Date</h3>
 <p class="shortcut">Ctrl+;</p>
 <p class="where">Protect &gt; Date; Protect tab &gt; Sign</p>
