@@ -71,6 +71,27 @@ class PageMatrix(unittest.TestCase):
                 self.assertTrue(near(link.normalize(), R(20, 500, 80, 520)))
 
 
+class MarkupBox(unittest.TestCase):
+    def test_annot_rect_is_the_whole_box(self):
+        """Annot.rect is the markup's whole box, as before PyMuPDF 2.3 (which made it the
+        shape inside a square's border, and warned for ink, lines and highlights): the
+        app's moves, hit tests and saved positions are written for that."""
+        import warnings
+        d = F.open()
+        p = d.new_page()
+        sq = p.add_rect_annot(R(10, 300, 100, 350))
+        sq.set_border(width=6)
+        sq.update()
+        ink = p.add_ink_annot([[(20, 20), (80, 90)]])
+        hi = p.add_highlight_annot(R(50, 400, 200, 420))
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")          # (no warning for markups without /RD)
+            for a in (sq, ink, hi):
+                raw = pdfcoords.array_numbers(d, a.xref, "Rect")
+                self.assertTrue(near(a.rect, R(raw) * pdfcoords.to_page(p), 0.01), a.type[1])
+        self.assertTrue(near(sq.rect, R(9, 299, 101, 351), 0.01))
+
+
 class CroppedPages(unittest.TestCase):
     def view(self, rot):
         """A sheet with /Rotate rot and a blue square shown at (300, 300)-(350, 350), cropped

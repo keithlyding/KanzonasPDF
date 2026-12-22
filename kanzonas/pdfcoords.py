@@ -8,7 +8,13 @@ PyMuPDF's page.transformation_matrix (PDF -> page) leaves out the CropBox offset
 rotated page, so on a page that is both rotated and cropped (a plotted sheet after Crop
 pages) everything placed through it landed elsewhere: PyMuPDF's own draw_*, insert_image,
 show_pdf_page and insert_link use it too. Importing this module (kanzonas/__init__ does)
-gives PyMuPDF the right matrix, the one MuPDF itself draws the page with."""
+gives PyMuPDF the right matrix, the one MuPDF itself draws the page with.
+
+It also keeps Annot.rect the markup's whole box (its /Rect, as MuPDF bounds it), as every
+PyMuPDF before 2.3 gave it and the app is written for: PyMuPDF 2.3 made it the shape's own
+box inside a square's or circle's border (the /Rect less its /RD), and for a markup with no
+such box (ink, lines, highlights) it raised inside and warned before giving the whole box.
+The whole box is Annot.bounds there."""
 
 import pymupdf
 
@@ -44,3 +50,7 @@ def to_pdf(page):
 
 
 pymupdf.Page.transformation_matrix = property(to_page, doc=_PYMUPDF_MATRIX.__doc__)
+
+
+if hasattr(pymupdf.Annot, "bounds"):        # (PyMuPDF 2.3 and later; see the docstring)
+    pymupdf.Annot.rect = pymupdf.Annot.bounds
