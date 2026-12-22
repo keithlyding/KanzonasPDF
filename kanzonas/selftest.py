@@ -40,17 +40,25 @@ def _memory_mb():
 
 
 def run(log_path):
-    lines, ok = [], True
+    ok = True
+    # (each check's line is written to the log as the check ends: a self-test stopped
+    # partway, or a check that never returns, still leaves the lines of the checks before
+    # it, and the check after the last line is the one it stopped in)
+    log = open(log_path, "w", encoding="utf-8")
+
+    def note(line):
+        log.write(line + "\n")
+        log.flush()
 
     def check(name, fn):
         nonlocal ok
         try:
             detail = fn()
             status = "SKIP" if isinstance(detail, str) and detail.startswith("(skipped:") else "PASS"
-            lines.append(f"{status} {name} {detail or ''}")
+            note(f"{status} {name} {detail or ''}")
         except Exception:
             ok = False
-            lines.append(f"FAIL {name}\n{traceback.format_exc()}")
+            note(f"FAIL {name}\n{traceback.format_exc()}")
 
     # ---- performance budget (runs first, while nothing else is loaded) -------------------
     # Generous limits so slow build machines pass; they catch real regressions (a heavy
@@ -1313,8 +1321,7 @@ def run(log_path):
         return build_contents.selftest_check()
     check("nothing unused in the build", t_nothing_unused)
 
-    with open(log_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+    log.close()
     return 0 if ok else 1
 
 
