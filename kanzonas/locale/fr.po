@@ -4086,6 +4086,10 @@ msgstr "Cette page contient des marques de caviardage pas encore appliquées. Ap
 msgid "Erased the content inside the box (Ctrl+Z undoes it)"
 msgstr "Contenu du cadre effacé (Ctrl+Z pour annuler)"
 
+#: document_view.py
+msgid "Erased the content inside the box, but a patterned fill crossing its edge couldn't be kept around it (Ctrl+Z undoes it)"
+msgstr "Contenu du cadre effacé, mais un remplissage à motif qui traverse son bord n'a pas pu être conservé autour (Ctrl+Z pour annuler)"
+
 #: document_view.py:8900 document_view.py:10971 document_view.py:10994
 msgid "Copying pictures or page content"
 msgstr "Copier des images ou du contenu de page"

@@ -3039,6 +3039,10 @@ msgstr "正在编辑段落：输入时文字会自动重排。按 Alt+双击可�
 msgid "Erased the content inside the box (Ctrl+Z undoes it)"
 msgstr "已擦除框内的内容（按 Ctrl+Z 可撤销）"
 
+#: document_view.py
+msgid "Erased the content inside the box, but a patterned fill crossing its edge couldn't be kept around it (Ctrl+Z undoes it)"
+msgstr "已擦除框内的内容，但穿过其边缘的图案填充无法在框外保留（按 Ctrl+Z 可撤销）"
+
 #: document_view.py:8748
 msgid "Captured: Ctrl+V pastes it into a page, as it is here (and as a picture into Word or email)"
 msgstr "已截取：按 Ctrl+V 可将其按原样粘贴到页面中（也可作为图片粘贴到 Word 或电子邮件中）"

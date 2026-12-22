@@ -1314,6 +1314,10 @@ msgstr "Esta página tiene marcas de censura que aún no se aplicaron. Aplíquel
 msgid "Erased the content inside the box (Ctrl+Z undoes it)"
 msgstr "Se borró el contenido dentro del cuadro (Ctrl+Z lo deshace)"
 
+#: document_view.py
+msgid "Erased the content inside the box, but a patterned fill crossing its edge couldn't be kept around it (Ctrl+Z undoes it)"
+msgstr "Se borró el contenido dentro del cuadro, pero un relleno con trama que cruza su borde no se pudo conservar alrededor (Ctrl+Z lo deshace)"
+
 #: document_view.py:3680 document_view.py:4036 document_view.py:4059
 msgid "Copying pictures or page content"
 msgstr "Copiar imágenes o contenido de la página"

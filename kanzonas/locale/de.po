@@ -4086,6 +4086,10 @@ msgstr "Auf dieser Seite gibt es Schwärzungsmarkierungen, die noch nicht angewe
 msgid "Erased the content inside the box (Ctrl+Z undoes it)"
 msgstr "Inhalt innerhalb des Rahmens gelöscht (Strg+Z macht es rückgängig)"
 
+#: document_view.py
+msgid "Erased the content inside the box, but a patterned fill crossing its edge couldn't be kept around it (Ctrl+Z undoes it)"
+msgstr "Inhalt innerhalb des Rahmens gelöscht, aber eine Musterfüllung über seinen Rand konnte drumherum nicht erhalten werden (Strg+Z macht es rückgängig)"
+
 #: document_view.py:8900 document_view.py:10971 document_view.py:10994
 msgid "Copying pictures or page content"
 msgstr "Kopieren von Bildern oder Seiteninhalt"
