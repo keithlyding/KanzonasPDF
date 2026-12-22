@@ -15,7 +15,9 @@ ignored, so here it is an .ini file in the folder instead. The tests never read 
 developer's real KanzonasPDF settings: a remembered CAD mouse mode or Snap to objects made two
 tests fail on a contributor's Windows machine (13 Nov 2026), and one of them on every other
 run, as each run saved the snap switch it had turned. Within a run the store is still shared,
-so a test that depends on a remembered option sets it."""
+so a test that depends on a remembered option sets it.
+
+Errors in Qt callbacks: see _note_callback_error below."""
 import atexit
 import gc
 import os
@@ -116,12 +118,33 @@ def _delete_closed_windows():
         QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
 
 
+# An error raised in a Qt callback (a slot, a timer, an event handler written in Python) is
+# not raised where the test can see it: PySide6 hands it to sys.excepthook, which prints it,
+# and the test passed anyway (a zoom signal reaching a deleted slider, 22 Dec 2026). Each one
+# is collected here and reported as an error of the test it happened in. A test that expects
+# such an error replaces sys.excepthook itself for that time.
+_callback_errors = []
+
+
+def _note_callback_error(kind, value, tb):
+    _callback_errors.append((kind, value, tb))
+    sys.__excepthook__(kind, value, tb)
+
+
+sys.excepthook = _note_callback_error
 _run_test = unittest.TestCase.run
 
 
 def _run_after_deleting_closed_windows(self, result=None):
     _delete_closed_windows()
-    return _run_test(self, result)
+    del _callback_errors[:]
+    if result is None:
+        result = self.defaultTestResult()
+    out = _run_test(self, result)
+    for err in _callback_errors:
+        result.addError(self, err)
+    del _callback_errors[:]
+    return out
 
 
 unittest.TestCase.run = _run_after_deleting_closed_windows

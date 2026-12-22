@@ -12,6 +12,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -173,14 +174,20 @@ class Window(unittest.TestCase):
     def test_the_bottom_bar_after_its_controls_are_gone(self):
         # a closing window's labels can be deleted before its bar is resized or fitted
         # (seen in the Linux build: "Internal C++ object (QLabel) already deleted")
+        # An error in a Qt callback is only printed (PySide6 hands it to sys.excepthook),
+        # so the test passed while a view's zoom signal hit the deleted slider: collect them.
         import shiboken6
-        sb = self.w.statusBar()
-        shiboken6.delete(self.w.pointer_label)
-        shiboken6.delete(self.w.zoom_slider)
-        sb.fit()
-        self.w.resize(500, 600)
-        pump()
+        raised = []
+        with mock.patch.object(sys, "excepthook", lambda t, e, tb: raised.append(e)):
+            sb = self.w.statusBar()
+            shiboken6.delete(self.w.pointer_label)
+            shiboken6.delete(self.w.zoom_slider)
+            sb.fit()
+            self.w.resize(500, 600)
+            self.w.view().zoomChanged.emit(2.0)     # (what a resize sends when fitting)
+            pump()
         self.assertTrue(all(shiboken6.isValid(c) for c in sb.squeeze))
+        self.assertEqual(raised, [])
 
     def test_the_fit_commands_in_the_zoom_boxs_list(self):
         box = self.w.zoom_box
