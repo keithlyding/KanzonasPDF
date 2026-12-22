@@ -4149,17 +4149,44 @@ class MainWindow(QMainWindow):
                                          else tr("Your signature is saved."), 4000)
 
     def _on_signed(self):
+        """The first signature in a document asks whether to protect it too: Just sign
+        (Enter, Escape) or Protect with a password..., and Don't ask again stops asking (the
+        owner, 22 Dec 2026: a Yes/No question didn't make signing without protecting
+        obvious; the question stays)."""
+        from PySide6.QtWidgets import QCheckBox
         v = self.sender()
-        if v is None or v.security is not None or getattr(v, "_asked_protect", False):
+        if v is None or v.security is not None or getattr(v, "_asked_protect", False) or \
+                self.settings.value("ask_protect_signed", "true") == "false":
             return
         v._asked_protect = True
-        r = QMessageBox.question(
-            self, tr("Protect signed document?"),
-            tr("Restrict editing of this document with a permissions password when you save it?\n\n"
-               "Anyone can still open, read and print it. You choose the password, so you can "
-               "unlock it later.\n\nTip: keep an unsigned copy if you may need to change it."))
-        if r == QMessageBox.Yes:
-            self.security_properties(preset_restrict=True)
+        box = QMessageBox(QMessageBox.Question, tr("Protect signed document?"), "", parent=self)
+        box.setText(tr("Signed. Do you also want to protect this document against changes?"))
+        box.setInformativeText(
+            tr("Most signed documents don't need it: choose Just sign.\n\nProtecting sets a "
+               "permissions password when you save. Anyone can still open, read and print it, "
+               "and you can unlock it later with the password. It asks PDF programs not to "
+               "allow changes, but doesn't prove that nothing changed: a digital signature "
+               "does (Protect > Digitally sign with certificate...).\n\nTip: keep an unsigned "
+               "copy if you may need to change it."))
+        just = box.addButton(tr("Just sign"), QMessageBox.AcceptRole)
+        protect = box.addButton(tr("Protect with a password..."), QMessageBox.ActionRole)
+        box.setDefaultButton(just)
+        box.setEscapeButton(just)
+        again = QCheckBox(tr("Don't ask again"))
+        box.setCheckBox(again)
+
+        def answered(_result):
+            if again.isChecked():
+                self.settings.setValue("ask_protect_signed", "false")
+            chosen = box.clickedButton() is protect
+            box.deleteLater()
+            if chosen:
+                self.security_properties(preset_restrict=True)
+        box.finished.connect(answered)
+        # (in front of the window until answered, without holding up the program: open(),
+        # not exec(), as _ask_outside)
+        box.open()
+        self._protect_box = box
 
     def _sign_field(self, index, xref):
         v = self.sender()

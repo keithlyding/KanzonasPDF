@@ -10,6 +10,42 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.10
+
+**New**
+- The Date tool shows today's date see-through under the pointer before you click, like a signature, so you can put it exactly where you want it.
+- After the first signature in a document, the question about protecting it now has a Just sign button (the default) and Protect with a password..., says that most signed documents don't need protecting, and has Don't ask again.
+
+## 1.23.10 (es)
+
+**Nuevo**
+- La herramienta Fecha muestra la fecha de hoy semitransparente bajo el puntero antes de hacer clic, como una firma, para que pueda ponerla justo donde quiere.
+- Después de la primera firma de un documento, la pregunta sobre protegerlo tiene ahora un botón Solo firmar (el predeterminado) y Proteger con una contraseña..., dice que la mayoría de los documentos firmados no necesitan protección, y tiene No volver a preguntar.
+
+## 1.23.10 (it)
+
+**Novità**
+- Lo strumento Data mostra la data di oggi semitrasparente sotto il puntatore prima del clic, come una firma, così puoi metterla esattamente dove vuoi.
+- Dopo la prima firma in un documento, la domanda sulla protezione ha ora un pulsante Solo firma (quello predefinito) e Proteggi con una password..., dice che la maggior parte dei documenti firmati non ha bisogno di protezione, e ha Non chiedere più.
+
+## 1.23.10 (zh_CN)
+
+**新增**
+- “日期”工具在单击之前会在指针下方以半透明方式显示今天的日期（与签名相同），方便您把它放在想要的位置。
+- 在文档中第一次签名后，询问是否保护文档的对话框现在有“仅签名”按钮（默认）和“用密码保护...”，说明大多数已签名的文档不需要保护，并提供“不再询问”。
+
+## 1.23.10 (de)
+
+**Neu**
+- Das Werkzeug Datum zeigt das heutige Datum vor dem Klick halbtransparent unter dem Mauszeiger, wie eine Unterschrift, damit Sie es genau dort platzieren, wo Sie es möchten.
+- Nach der ersten Unterschrift in einem Dokument hat die Frage, ob es geschützt werden soll, jetzt die Schaltfläche Nur unterschreiben (die Vorgabe) und Mit Kennwort schützen..., sagt, dass die meisten unterschriebenen Dokumente keinen Schutz brauchen, und bietet Nicht mehr fragen.
+
+## 1.23.10 (fr)
+
+**Nouveautés**
+- L'outil Date affiche la date du jour en transparence sous le pointeur avant le clic, comme une signature, pour la placer exactement où vous voulez.
+- Après la première signature d'un document, la question sur sa protection propose maintenant Signer seulement (par défaut) et Protéger par mot de passe..., indique que la plupart des documents signés n'ont pas besoin d'être protégés, et offre Ne plus demander.
+
 ## 1.23.9
 
 **Fixed**

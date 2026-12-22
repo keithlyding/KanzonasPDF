@@ -4119,6 +4119,13 @@ pulgadas para una firma y 0.75 pulgadas para las iniciales al principio).</li>
 <li>Como cualquier imagen de la página, una firma colocada se puede mover o eliminar con Editar
 objetos (o con Ctrl+Z justo después de colocarla).</li>
 </ul>
+<p>La primera firma de un documento pregunta si también quiere protegerlo. <b>Solo firmar</b>
+(Intro) lo deja como está, que es lo que necesitan la mayoría de los documentos firmados.
+<b>Proteger con una contraseña...</b> pone una contraseña de permisos al guardar, como hace en
+cualquier momento Proteger &gt; Propiedades de seguridad (contraseñas y permisos).... Marque
+<b>No volver a preguntar</b> para que no pregunte más. Una contraseña de permisos pide a los
+programas PDF que no permitan cambios, pero no demuestra que nada haya cambiado: una firma hecha
+con Proteger &gt; Firmar digitalmente con certificado... sí lo hace.</p>
 <h3 id="sign-1">Fecha</h3>
 <p class="shortcut">Ctrl+;</p>
 <p class="where">Proteger &gt; Fecha; pestaña Proteger &gt; Firmar</p>
@@ -4127,6 +4134,9 @@ objetos (o con Ctrl+Z justo después de colocarla).</li>
 <li>Haga clic donde va la fecha de hoy, por ejemplo junto a una firma o en el propio campo de
 fecha de un documento.</li>
 </ol>
+<p>Antes de hacer clic, la fecha de hoy se ve semitransparente bajo el puntero, justo donde el
+clic la escribe: el puntero marca dónde empiezan sus letras, sobre la línea en la que se
+apoyan.</p>
 <p>Es independiente de la firma, para que un formulario que ya imprime una fecha no tenga dos. El
 formato (como 10/08/2026 u October 08, 2026) se define en Archivo &gt; Preferencias &gt;
 Usted.</p>

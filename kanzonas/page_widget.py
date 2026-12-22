@@ -1218,6 +1218,12 @@ class PageWidget(QWidget):
                 p.drawPixmap(self.shown_rect(r), pm,
                              QRectF(pm.rect()))
                 p.setOpacity(1.0)
+        if self._ghost is not None and tool == "date":
+            # (today's date, see-through, where the click writes it: its baseline at the pointer)
+            pm, r = self.view.date_preview(self.index, self.to_pdf(self._ghost))
+            p.setOpacity(0.6)
+            p.drawPixmap(self.shown_rect(r), pm, QRectF(pm.rect()))
+            p.setOpacity(1.0)
         # a shape being dragged, or (CAD mode) one started with a click that follows the pointer
         shape = cad_draw.points(self) or (self._drag_start, self._drag_now)
         if shape[0] is not None and shape[1] is not None and tool in SHAPE_TOOLS:
@@ -3211,7 +3217,7 @@ class PageWidget(QWidget):
             if cad_draw.hover(self, e):
                 return                      # (CAD mode: a shape started with a click follows)
         if not e.buttons():
-            if tool in SIGN_TOOLS or tool == "stamp":
+            if tool in SIGN_TOOLS or tool in ("stamp", "date"):
                 self._ghost = pos
                 self.update()
                 return

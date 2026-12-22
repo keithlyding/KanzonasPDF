@@ -3790,6 +3790,12 @@ my initials....</li>
 <li>Like any picture on the page, a placed signature can be moved or deleted with Edit objects
 (or Ctrl+Z right after placing it).</li>
 </ul>
+<p>The first signature in a document asks whether to protect it too. <b>Just sign</b> (Enter)
+leaves it as it is, which most signed documents need. <b>Protect with a password...</b> sets a
+permissions password when you save, as Protect &gt; Security properties (passwords &amp;
+permissions)... does at any time. Tick <b>Don't ask again</b> to stop the question. A
+permissions password asks PDF programs not to allow changes, but doesn't prove that nothing
+changed: a signature made with Protect &gt; Digitally sign with certificate... does.</p>
 <h3 id="sign-1">Date</h3>
 <p class="shortcut">Ctrl+;</p>
 <p class="where">Protect &gt; Date; Protect tab &gt; Sign</p>
@@ -3798,6 +3804,8 @@ my initials....</li>
 <li>Click where today's date goes, for example next to a signature or in a document's own date
 field.</li>
 </ol>
+<p>Before you click, today's date shows see-through under the pointer, exactly where the click
+writes it: the pointer is where its letters start, on the line they sit on.</p>
 <p>It's separate from signing, so a form that already prints a date doesn't get two. The format
 (such as 10/08/2026 or October 08, 2026) is set in File &gt; Preferences &gt; You.</p>
 <p>Dating a form field (and signing a signature or initials field) works on a protected form that
