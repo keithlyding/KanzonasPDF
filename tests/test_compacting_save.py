@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -99,6 +100,45 @@ class Mechanism(unittest.TestCase):
         self.assertTrue(save_guard.guard(doc))
         self.assertEqual(save_guard.guard(doc), [])     # (once moved, there to stay)
         del held
+
+    def test_a_guard_that_fails_saves_without_renumbering(self):
+        # A guard that can't run (a PyMuPDF whose low-level calls changed, an entry it
+        # can't read) must not let the compacting save go ahead: it used to, the held
+        # streams then written empty.
+        data = placed_pdf()
+        for garbage, positional in ((3, False), (4, True), (2, False)):
+            doc = pymupdf.open("pdf", data)
+            held = held_streams(doc)
+            asked = []
+            real = save_guard._SAVE
+
+            def record(d, *a, **k):
+                asked.append(k.get("garbage", a[1] if len(a) > 1 else 0))
+                return real(d, *a, **k)
+
+            bio = __import__("io").BytesIO()
+            with mock.patch.object(save_guard, "guard", side_effect=RuntimeError("changed")), \
+                    mock.patch.object(save_guard, "_SAVE", record):
+                if positional:
+                    doc.save(bio, garbage, 0, 1)
+                else:
+                    doc.save(bio, garbage=garbage, deflate=True)
+            self.assertEqual(asked, [1])
+            self.assertEqual(look(bio.getvalue()), look(data), "garbage=%d" % garbage)
+            del held
+            doc.close()
+
+    def test_an_entry_it_cannot_read_stops_the_guard(self):
+        data = placed_pdf()
+        doc = pymupdf.open("pdf", data)
+        held = held_streams(doc)
+        with mock.patch.object(m, "ll_pdf_get_xref_entry_no_change",
+                               side_effect=RuntimeError("bad entry")):
+            with self.assertRaises(RuntimeError):
+                save_guard.guard(doc)
+            out = doc.tobytes(garbage=3, deflate=True)        # (and the save falls back)
+        del held
+        self.assertEqual(look(out), look(data))
 
     def test_quick(self):
         d = pymupdf.open()

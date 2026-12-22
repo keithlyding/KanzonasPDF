@@ -14,6 +14,11 @@ of changed objects first, the way MuPDF does it before any change, with its data
 and puts a copy of it there that nothing else holds: renumbering then rewrites it in place.
 Nothing else changes (the file written is the same, held or not). Importing this module
 (kanzonas/__init__ does) makes every Document.save and tobytes of a PDF do it.
+
+If the guard can't do its work (a PyMuPDF whose low-level calls changed, an entry it can't
+read), the save doesn't go ahead as asked: it is written without renumbering instead
+(garbage 1: objects nothing uses are still dropped), which can't lose a stream; the file is
+only less compact. (It used to go ahead, the risk it guards against with it.)
 """
 
 import pymupdf
@@ -25,19 +30,14 @@ def guard(doc):
     """Make doc safe for a compacting write (see the module's docstring). Returns the
     object numbers moved."""
     m = pymupdf.mupdf
-    try:
-        pdf = pymupdf._as_pdf_document(doc, required=0)
-    except Exception:
-        return []
+    pdf = pymupdf._as_pdf_document(doc, required=0)
     if pdf is None or pdf.m_internal is None:
         return []
     raw = pdf.m_internal
     moved = []
     for num in range(1, m.ll_pdf_xref_len(raw)):
-        try:
-            e = m.ll_pdf_get_xref_entry_no_change(raw, num)
-        except Exception:
-            continue
+        # (an entry that can't be read raises: the save then doesn't renumber, see save)
+        e = m.ll_pdf_get_xref_entry_no_change(raw, num)
         # (not loaded: nothing can hold it; not a stream: its copy keeps all there is)
         if e is None or e.obj is None or (not e.stm_ofs and e.stm_buf is None):
             continue
@@ -65,14 +65,23 @@ def _garbage(a, k):
     return int(g or 0)
 
 
+def _without_renumbering(a, k):
+    """The save's arguments with garbage 1 in place of 2 and up."""
+    if "garbage" in k or len(a) < 2:
+        return a, dict(k, garbage=1)
+    return (a[0], 1) + tuple(a[2:]), k
+
+
 def save(self, *a, **k):
     incremental = k.get("incremental") or (len(a) > 6 and a[6])
-    if not incremental and getattr(self, "is_pdf", False) and not self.is_closed:
+    if not incremental and getattr(self, "is_pdf", False) and not self.is_closed \
+            and _garbage(a, k) >= 2:
         try:
-            if _garbage(a, k) >= 2:
-                guard(self)
+            guard(self)
         except Exception:
-            pass                        # (another PyMuPDF: saved as it would be)
+            # (the guard couldn't run: written without renumbering, which can't lose a
+            # stream, rather than the save it guards; see the module's docstring)
+            a, k = _without_renumbering(a, k)
     return _SAVE(self, *a, **k)
 
 

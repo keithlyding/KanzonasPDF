@@ -10,6 +10,48 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.8
+
+**Fixed**
+- Erase content cuts curves exactly at the edge of the box instead of redrawing them as short straight pieces.
+- Erase content keeps hatch patterns around the box on more pages, and says so in the status bar when it can't.
+- Saving a smaller file can no longer lose part of a page if an internal safety check fails; the file is saved slightly larger instead.
+
+## 1.23.8 (es)
+
+**Corregido**
+- Borrar contenido corta las curvas exactamente en el borde del cuadro en lugar de redibujarlas con tramos rectos cortos.
+- Borrar contenido conserva las tramas alrededor del cuadro en más páginas, y lo indica en la barra de estado cuando no puede.
+- Guardar un archivo más pequeño ya no puede perder parte de una página si falla una comprobación interna; el archivo se guarda un poco más grande.
+
+## 1.23.8 (it)
+
+**Corretto**
+- Cancella area taglia le curve esattamente sul bordo del riquadro invece di ridisegnarle con brevi tratti dritti.
+- Cancella area mantiene i retini intorno al riquadro su più pagine, e lo dice nella barra di stato quando non può.
+- Salvare un file più piccolo non può più perdere parte di una pagina se un controllo interno fallisce; il file viene salvato un po' più grande.
+
+## 1.23.8 (zh_CN)
+
+**修复**
+- 擦除内容会在框的边缘精确切断曲线，而不是用短直线段重新绘制。
+- 擦除内容在更多页面上保留框周围的填充图案；无法保留时会在状态栏中说明。
+- 保存较小文件时，即使内部安全检查失败也不会再丢失页面的部分内容；文件会保存得稍大一些。
+
+## 1.23.8 (de)
+
+**Behoben**
+- Inhalt löschen schneidet Kurven genau am Rand des Rahmens, statt sie aus kurzen geraden Stücken neu zu zeichnen.
+- Inhalt löschen erhält Schraffuren um den Rahmen auf mehr Seiten und sagt es in der Statusleiste, wenn es nicht geht.
+- Beim Speichern einer kleineren Datei kann kein Teil einer Seite mehr verloren gehen, wenn eine interne Prüfung fehlschlägt; die Datei wird etwas größer gespeichert.
+
+## 1.23.8 (fr)
+
+**Corrections**
+- Effacer contenu coupe les courbes exactement au bord du cadre au lieu de les redessiner en petits segments droits.
+- Effacer contenu conserve les hachures autour du cadre sur plus de pages, et le signale dans la barre d'état quand il ne peut pas.
+- Enregistrer un fichier plus petit ne peut plus perdre une partie d'une page si une vérification interne échoue ; le fichier est enregistré un peu plus gros.
+
 ## 1.23.7
 
 **Fixed**
