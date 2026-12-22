@@ -2372,6 +2372,14 @@ class MainWindow(QMainWindow):
         self.a_save.setEnabled(v is not None and v.has_unsaved())
 
     def _update_ui(self):
+        import shiboken6
+        if not all(shiboken6.isValid(w) for w in (
+                self, self.tabs, self.zoom_slider, self.zoom_box, self.page_spin,
+                self.page_total, self.first_page_btn, self.prev_page_btn, self.next_page_btn,
+                self.last_page_btn)):
+            # (a closing window whose controls are already gone, while a view it showed
+            # still sends its zoom or page: "Internal C++ object (QSlider) already deleted")
+            return
         v = self.view()
         has = v is not None
         for a in (self.a_save, self.a_save_as, self.a_save_pdfa, self.a_check_pdfa,

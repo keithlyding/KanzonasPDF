@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.7
+
+**Fixed**
+- When GitHub's limit on update checks is reached, the update box says so instead of showing a program error.
+
+## 1.23.7 (es)
+
+**Corregido**
+- Cuando se alcanza el límite de GitHub para buscar actualizaciones, el cuadro de actualización lo dice en lugar de mostrar un error del programa.
+
+## 1.23.7 (it)
+
+**Corretto**
+- Quando si raggiunge il limite di GitHub per la ricerca di aggiornamenti, la finestra degli aggiornamenti lo dice invece di mostrare un errore del programma.
+
+## 1.23.7 (zh_CN)
+
+**修复**
+- 达到 GitHub 检查更新的次数限制时，更新窗口会说明这一点，而不是显示程序错误。
+
+## 1.23.7 (de)
+
+**Behoben**
+- Wenn GitHubs Grenze für Update-Prüfungen erreicht ist, sagt das Update-Fenster das, statt einen Programmfehler anzuzeigen.
+
+## 1.23.7 (fr)
+
+**Corrections**
+- Quand la limite de GitHub pour la recherche de mises à jour est atteinte, la fenêtre de mise à jour le dit au lieu d'afficher une erreur du programme.
+
 ## 1.23.6
 
 **Fixed**
