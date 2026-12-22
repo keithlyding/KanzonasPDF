@@ -312,19 +312,32 @@ class UpdateBox(unittest.TestCase):
         self.assertIsNone(w._update_problem)
 
     def test_failures_in_plain_words(self):
+        # a real QNetworkReply (not a mock taking anything): its rawHeader refuses a name
+        # of the wrong type, as in the app (GitHub's limit raised a TypeError)
+        from PySide6.QtCore import QByteArray
         from PySide6.QtNetwork import QNetworkReply, QNetworkRequest
+
+        class Reply(QNetworkReply):
+            def abort(self):
+                pass
+
+            def readData(self, size):
+                return b""
+
         cases = ((QNetworkReply.HostNotFoundError, None, b"", "no connection"),
                  (QNetworkReply.OperationCanceledError, None, b"", "didn't answer"),
                  (QNetworkReply.ContentAccessDenied, 403, b"0", "limit"),
                  (QNetworkReply.ContentAccessDenied, 403, b"12", "unexpected"),
+                 (QNetworkReply.ContentAccessDenied, 403, None, "unexpected"),
                  (QNetworkReply.UnknownContentError, 429, b"", "limit"),
                  (QNetworkReply.InternalServerError, 502, b"", "unexpected"))
         for error, status, left, words in cases:
-            reply = mock.Mock()
-            reply.error.return_value = error
-            reply.attribute.side_effect = lambda a, s=status: \
-                s if a == QNetworkRequest.HttpStatusCodeAttribute else None
-            reply.rawHeader.return_value = left
+            reply = Reply()
+            reply.setError(error, "")
+            if status is not None:
+                reply.setAttribute(QNetworkRequest.HttpStatusCodeAttribute, status)
+            if left is not None:
+                reply.setRawHeader(QByteArray(b"x-ratelimit-remaining"), QByteArray(left))
             text = updates.failure_text(reply)
             self.assertIn(words, text, (error, status))
             self.assertNotRegex(text, r"\d{3}|Error")
