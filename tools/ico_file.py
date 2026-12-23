@@ -2,8 +2,8 @@
 
 Each size below 256 px is a 32-bit bitmap (with its 1-bit mask), and only 256 px is PNG
 (as Microsoft's icon guidelines do it: https://learn.microsoft.com/en-us/windows/win32/
-uxguide/vis-icons). Some parts of Windows, the taskbar among them, read a small icon only
-from a bitmap and show a blank page for a PNG one (issue #247).
+uxguide/vis-icons). (All PNG, as Pillow writes them, was a suspect in issue #247, a blank
+taskbar icon; Windows read that as the artwork too, tools/check_exe_icon.py --png-copy.)
 
   python tools/ico_file.py assets/kanzonas.ico assets/kanzonas-setup.ico
 rewrites existing .ico files that way, keeping every picture exactly as it is.

@@ -13,42 +13,42 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 ## 1.23.11
 
 **Fixed**
-- The taskbar shows KanzonasPDF's own icon again instead of a blank one, on Windows and on Linux with Wayland (before you add KanzonasPDF to the applications menu).
+- Linux with Wayland: the taskbar and the dock show KanzonasPDF's icon instead of a blank one, also before you add KanzonasPDF to the applications menu.
 
 **Thanks** to @cloydcc-dev for reporting it (#247).
 
 ## 1.23.11 (es)
 
 **Corregido**
-- La barra de tareas vuelve a mostrar el icono de KanzonasPDF en lugar de uno en blanco, en Windows y en Linux con Wayland (antes de agregar KanzonasPDF al menú de aplicaciones).
+- Linux con Wayland: la barra de tareas y el dock muestran el icono de KanzonasPDF en lugar de uno en blanco, también antes de agregar KanzonasPDF al menú de aplicaciones.
 
 **Gracias** a @cloydcc-dev por informarlo (#247).
 
 ## 1.23.11 (it)
 
 **Corretto**
-- La barra delle applicazioni mostra di nuovo l'icona di KanzonasPDF invece di una vuota, su Windows e su Linux con Wayland (prima di aggiungere KanzonasPDF al menu delle applicazioni).
+- Linux con Wayland: la barra delle applicazioni e il dock mostrano l'icona di KanzonasPDF invece di una vuota, anche prima di aggiungere KanzonasPDF al menu delle applicazioni.
 
 **Grazie** a @cloydcc-dev per averlo segnalato (#247).
 
 ## 1.23.11 (zh_CN)
 
 **修复**
-- 任务栏重新显示 KanzonasPDF 自己的图标，而不是空白图标；适用于 Windows，以及使用 Wayland 的 Linux（在将 KanzonasPDF 添加到应用程序菜单之前）。
+- 使用 Wayland 的 Linux：任务栏和程序坞显示 KanzonasPDF 的图标，而不是空白图标；在将 KanzonasPDF 添加到应用程序菜单之前也是如此。
 
 **感谢** @cloydcc-dev 报告此问题（#247）。
 
 ## 1.23.11 (de)
 
 **Behoben**
-- Die Taskleiste zeigt wieder das Symbol von KanzonasPDF statt eines leeren, unter Windows und unter Linux mit Wayland (bevor Sie KanzonasPDF zum Anwendungsmenü hinzufügen).
+- Linux mit Wayland: Taskleiste und Dock zeigen das Symbol von KanzonasPDF statt eines leeren, auch bevor Sie KanzonasPDF zum Anwendungsmenü hinzufügen.
 
 **Danke** an @cloydcc-dev für die Meldung (#247).
 
 ## 1.23.11 (fr)
 
 **Corrections**
-- La barre des tâches affiche de nouveau l'icône de KanzonasPDF au lieu d'une icône vide, sous Windows et sous Linux avec Wayland (avant d'ajouter KanzonasPDF au menu des applications).
+- Linux avec Wayland : la barre des tâches et le dock affichent l'icône de KanzonasPDF au lieu d'une icône vide, même avant d'ajouter KanzonasPDF au menu des applications.
 
 **Merci** à @cloydcc-dev de l'avoir signalé (#247).
 

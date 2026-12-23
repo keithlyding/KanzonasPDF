@@ -1,4 +1,4 @@
-"""The program's and the installer's .ico files (issue #247: a blank taskbar icon on Windows).
+"""The program's and the installer's .ico files, and the program's icon as Windows shows it (#247).
 
 Every size below 256 px is a 32-bit bitmap with its mask, only 256 px is PNG (as Microsoft's
 icon guidelines do it); the pictures are the app's artwork. On Windows, Windows' own shell
