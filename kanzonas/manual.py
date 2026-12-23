@@ -4958,9 +4958,9 @@ KanzonasPDF's own is there, and comes back when you untick the option.</li>
 it.</li>
 </ul>
 <p class="tip">Some desktops show the new entry only after you sign out and in.</p>
-<p>Until you tick it, the AppImage keeps a hidden entry of that name, with the icon: no menu
+<p><b>The hidden entry:</b> while it's unticked, the AppImage keeps a hidden entry of that name, with the icon: no menu
 shows it and it opens no files. On Wayland the taskbar, the dock and the window switcher take a
-window's icon only from such an entry, and without it they showed a blank one. Ticking the
+window's icon only from such an entry, and without it they show a blank one. Ticking the
 option replaces it.</p>
 <h3 id="linux-2">Update</h3>
 <p class="where">Update now, in the update notice or in Help &gt; Check for updates...</p>
@@ -5013,7 +5013,7 @@ certificate store).</li>
 </ol>
 <p>To remove your settings and files too, delete ~/.config/KanzonasPDF and
 ~/.local/share/KanzonasPDF.</p>
-<p>The hidden entry the AppImage keeps (~/.local/share/applications/kanzonaspdf.desktop, with
+<p><b>The hidden entry</b> the AppImage keeps (~/.local/share/applications/kanzonaspdf.desktop, with
 its icon in ~/.local/share/icons/hicolor/256x256/apps) does nothing once the AppImage is gone:
 delete it too if you like.</p>
 

@@ -5416,10 +5416,10 @@ segue.</li>
 </ul>
 <p class="tip">Alcuni desktop mostrano la nuova voce solo dopo aver chiuso e riaperto la
 sessione.</p>
-<p>Finché non la spunti, l'AppImage tiene una voce nascosta con quel nome, con l'icona:
+<p><b>La voce nascosta:</b> finché non è spuntata, l'AppImage tiene una voce nascosta con quel nome, con l'icona:
 nessun menu la mostra e non apre nessun file. Su Wayland la barra delle applicazioni, il dock e
 il selettore delle finestre prendono l'icona di una finestra solo da una voce così, e senza
-mostravano un'icona vuota. Spuntando l'opzione, la voce viene sostituita.</p>
+mostrano un'icona vuota. Spuntando l'opzione, la voce viene sostituita.</p>
 <h3 id="linux-2">Aggiornare</h3>
 <p class="where">Aggiorna ora, nell'avviso di aggiornamento o in Guida &gt; Verifica
 aggiornamenti...</p>
@@ -5473,7 +5473,7 @@ certificati di Windows).</li>
 </ol>
 <p>Per rimuovere anche impostazioni e file, elimina ~/.config/KanzonasPDF e
 ~/.local/share/KanzonasPDF.</p>
-<p>La voce nascosta che l'AppImage tiene (~/.local/share/applications/kanzonaspdf.desktop,
+<p><b>La voce nascosta</b> che l'AppImage tiene (~/.local/share/applications/kanzonaspdf.desktop,
 con la sua icona in ~/.local/share/icons/hicolor/256x256/apps) non fa nulla una volta eliminato
 l'AppImage: eliminala pure, se vuoi.</p>
 

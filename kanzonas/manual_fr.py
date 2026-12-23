@@ -5026,10 +5026,10 @@ celle de KanzonasPDF est présente, et revient quand vous décochez l'option.</l
 suit.</li>
 </ul>
 <p class="tip">Certains bureaux n'affichent la nouvelle entrée qu'après une déconnexion et une reconnexion.</p>
-<p>Tant que vous ne la cochez pas, l'AppImage garde une entrée cachée de ce nom, avec
+<p><b>L'entrée cachée :</b> tant que l'option n'est pas cochée, l'AppImage garde une entrée cachée de ce nom, avec
 l'icône : aucun menu ne l'affiche et elle n'ouvre aucun fichier. Sous Wayland, la barre des
 tâches, le dock et le sélecteur de fenêtres ne prennent l'icône d'une fenêtre que dans une telle
-entrée, et sans elle ils affichaient une icône vide. Cocher l'option la remplace.</p>
+entrée, et sans elle ils affichent une icône vide. Cocher l'option la remplace.</p>
 <h3 id="linux-2">Mettre à jour</h3>
 <p class="where">Mettre à jour maintenant, dans l'avis de mise à jour ou dans Aide &gt; Rechercher des mises à jour...</p>
 <p><b>Mettre à jour maintenant</b> télécharge la nouvelle AppImage uniquement depuis GitHub, vérifie que son sha256 correspond à
@@ -5081,7 +5081,7 @@ certificats Windows).</li>
 </ol>
 <p>Pour supprimer aussi vos paramètres et fichiers, supprimez ~/.config/KanzonasPDF et
 ~/.local/share/KanzonasPDF.</p>
-<p>L'entrée cachée que garde l'AppImage (~/.local/share/applications/kanzonaspdf.desktop, avec
+<p><b>L'entrée cachée</b> que garde l'AppImage (~/.local/share/applications/kanzonaspdf.desktop, avec
 son icône dans ~/.local/share/icons/hicolor/256x256/apps) ne fait plus rien une fois l'AppImage
 supprimé : supprimez-la aussi si vous le souhaitez.</p>
 
