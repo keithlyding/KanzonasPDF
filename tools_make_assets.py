@@ -30,6 +30,8 @@ from PySide6.QtCore import QBuffer, QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QApplication
 
+from tools.ico_file import write_ico  # (small sizes as bitmaps: issue #247)
+
 app = QApplication(sys.argv)
 mark = QImage("assets/kanzonas-mark-source.png")
 
@@ -345,15 +347,13 @@ small.save("assets/kanzonas-icon-small-source.png")
 sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 frames = {s: (small if s <= 32 else big).resize((s, s), Image.LANCZOS) for s in sizes}
 frames[256].save("assets/kanzonas.png")
-frames[256].save("assets/kanzonas.ico", sizes=[(s, s) for s in sizes],
-                 append_images=[frames[s] for s in sizes[:-1]])
+write_ico([frames[s] for s in sizes], "assets/kanzonas.ico")
 
 TILE[:] = [BLUE_TOP, BLUE_BOTTOM]               # installer icon: same art, blue tile
 setup_big, setup_small = to_pil(big_icon()), to_pil(small_icon())
 TILE[:] = [RED_TOP, RED_BOTTOM]
 setup = {s: (setup_small if s <= 32 else setup_big).resize((s, s), Image.LANCZOS) for s in sizes}
-setup[256].save("assets/kanzonas-setup.ico", sizes=[(s, s) for s in sizes],
-                append_images=[setup[s] for s in sizes[:-1]])
+write_ico([setup[s] for s in sizes], "assets/kanzonas-setup.ico")
 
 
 def on_white(w, h, size, pos):

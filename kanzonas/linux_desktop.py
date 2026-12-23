@@ -11,6 +11,12 @@ desktop picks when nothing is set. ($XDG_DATA_HOME and $XDG_CONFIG_HOME are used
 The menu entry starts the AppImage at the place it was when it was added; an update puts
 the new version at that same place. If the AppImage is moved, the entry is pointed at the
 new place the next time it starts from there (refresh()).
+
+Until it's added, the AppImage writes a hidden entry of the same name at start-up, with the
+icon (ensure_icon_entry()): no menu shows it and it opens no files. On Wayland the taskbar,
+the dock and the window switcher take a window's icon only from the entry the window names,
+so without it they show a blank one (issue #247). Adding replaces it; an entry of that name
+this user made is left alone.
 """
 
 import os
@@ -27,6 +33,7 @@ MIME_TYPES = ("application/pdf",)
 MARK = "X-KanzonasPDF-Added=true"      # in the entries KanzonasPDF wrote (only those go)
 PREVIOUS = "X-KanzonasPDF-Previous-Default="  # the PDF app this user had chosen before
 USER_COPY = ".before-kanzonaspdf"      # a kanzonaspdf.desktop the user made, put aside
+ICON_ONLY = "X-KanzonasPDF-Icon-Only=true"    # in the hidden entry that only gives the icon
 
 
 def available():
@@ -134,9 +141,60 @@ def entry_text(cmd, version="", source_dir=None, previous=()):
     return "\n".join(lines) + "\n"
 
 
+def icon_entry_text(cmd):
+    """The hidden kanzonaspdf.desktop for running cmd: the window's name and icon only (no
+    menu shows it, no file type is opened with it)."""
+    return "\n".join([
+        "[Desktop Entry]",
+        "Type=Application",
+        "Version=1.0",
+        "Name=KanzonasPDF",
+        "Exec=" + " ".join(exec_quote(a) for a in cmd) + " %F",
+        "TryExec=" + _value(cmd[0]),
+        "Icon=" + ICON_NAME,
+        "NoDisplay=true",
+        "Terminal=false",
+        "StartupWMClass=KanzonasPDF",
+        ICON_ONLY,
+    ]) + "\n"
+
+
 def is_added():
     """KanzonasPDF's own menu entry is there."""
     return MARK in _entry_lines()
+
+
+def is_icon_only():
+    """The hidden entry that only gives the window's icon is there (not the menu entry)."""
+    return ICON_ONLY in _entry_lines()
+
+
+def ensure_icon_entry():
+    """At start-up, for the AppImage, while KanzonasPDF isn't in the applications menu: write
+    the hidden entry and its icon, or point the entry at this AppImage when it moved. True if
+    something was written. Reads one small file and touches nothing when all is in place;
+    leaves an entry of that name this user made alone."""
+    if not available():
+        return False
+    appimage = os.environ.get("APPIMAGE") or ""
+    if not appimage or not os.path.isfile(appimage) or "\n" in appimage or "\r" in appimage:
+        return False
+    lines = _entry_lines()
+    if os.path.exists(desktop_path()) and ICON_ONLY not in lines:
+        return False                    # the menu entry, or this user's own
+    text = icon_entry_text([os.path.abspath(appimage)])
+    wrote = False
+    try:
+        if not os.path.isfile(icon_path()):
+            _write(icon_path(), _icon_png())
+            wrote = True
+        if "\n".join(lines) + "\n" != text:
+            _write(desktop_path(), text)
+            os.chmod(desktop_path(), 0o755)     # (some desktops only trust executable entries)
+            wrote = True
+    except OSError:
+        return False                    # (a read-only home: the window just has no icon)
+    return wrote
 
 
 def _entry_lines():
@@ -284,7 +342,7 @@ def add(version="", runner=subprocess.run):
                 [x for x in _defaults_in_list(mimeapps_path(), MIME_TYPES[0])
                  if x != DESKTOP_ID])
     _write(icon_path(), _icon_png())
-    if os.path.exists(desktop_path()) and not is_added():
+    if os.path.exists(desktop_path()) and not is_added() and not is_icon_only():
         # a kanzonaspdf.desktop this user made: put aside (not a .desktop name, so no menu
         # shows it), and back when KanzonasPDF's own is taken away
         os.replace(desktop_path(), desktop_path() + USER_COPY)

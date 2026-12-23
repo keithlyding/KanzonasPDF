@@ -5147,6 +5147,11 @@ der eigene von KanzonasPDF vorhanden ist, und kehrt zurück, wenn Sie die Option
 ihm.</li>
 </ul>
 <p class="tip">Manche Desktops zeigen den neuen Eintrag erst, nachdem Sie sich ab- und wieder angemeldet haben.</p>
+<p><b>Der versteckte Eintrag:</b> Solange die Option nicht aktiviert ist, hält das AppImage einen versteckten Eintrag mit diesem
+Namen bereit, mit dem Symbol: Kein Menü zeigt ihn, und er öffnet keine Dateien. Unter Wayland
+nehmen Taskleiste, Dock und Fensterumschalter das Symbol eines Fensters nur aus einem solchen
+Eintrag, ohne ihn zeigen sie ein leeres Symbol. Wenn Sie die Option aktivieren, ersetzt sie
+ihn.</p>
 <h3 id="linux-2">Aktualisieren</h3>
 <p class="where">Jetzt aktualisieren, im Update-Hinweis oder unter Hilfe &gt; Nach Updates suchen...</p>
 <p><b>Jetzt aktualisieren</b> lädt das neue AppImage nur von GitHub herunter, prüft, ob sein sha256-Wert mit
@@ -5197,6 +5202,9 @@ Desktops).</li>
 </ol>
 <p>Um auch Ihre Einstellungen und Dateien zu entfernen, löschen Sie ~/.config/KanzonasPDF und
 ~/.local/share/KanzonasPDF.</p>
+<p><b>Der versteckte Eintrag</b> des AppImage (~/.local/share/applications/kanzonaspdf.desktop, mit
+seinem Symbol in ~/.local/share/icons/hicolor/256x256/apps) bewirkt nichts mehr, sobald das
+AppImage gelöscht ist: Löschen Sie ihn auch, wenn Sie möchten.</p>
 
 
 <h2 id="macos">KanzonasPDF unter macOS</h2>

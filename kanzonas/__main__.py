@@ -254,6 +254,15 @@ def end_on_sigterm(app, win):
     return notifier
 
 
+def _icon_entry():
+    """Linux, the AppImage: the hidden entry that gives Wayland's taskbar the window's icon."""
+    try:
+        from . import linux_desktop
+        linux_desktop.ensure_icon_entry()
+    except Exception:
+        _log_error("writing the window's icon entry")
+
+
 def _refresh_menu_entry():
     """Linux: the menu entry KanzonasPDF added follows the AppImage when it was moved."""
     try:
@@ -353,6 +362,8 @@ def main():
         app.installEventFilter(macos.file_open_filter(deliver, app))
     from .branding import app_icon
     app.setWindowIcon(app_icon())
+    if sys.platform.startswith("linux"):
+        _icon_entry()                   # (before the window shows: the taskbar looks it up then)
     from . import i18n, paths, theme
     i18n.install_qt(app)                 # Qt's own buttons and dialogs in the same language
     theme.apply(app, paths.stored_str(paths.settings(), "theme", "system"))

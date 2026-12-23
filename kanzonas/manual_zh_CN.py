@@ -3189,6 +3189,7 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 <li>如果移动了 AppImage，从新位置启动一次，菜单项就会随之更新。</li>
 </ul>
 <p class="tip">有些桌面环境需要注销并重新登录后才会显示新菜单项。</p>
+<p><b>隐藏条目：</b>在未勾选该选项时，AppImage 会保留一个同名的隐藏条目及其图标：任何菜单都不会显示它，它也不会打开任何文件。在 Wayland 上，任务栏、程序坞和窗口切换器只从这样的条目获取窗口图标，没有它时会显示空白图标。勾选该选项后，它会被菜单项取代。</p>
 <h3 id="linux-2">更新</h3>
 <p class="where">更新通知中或“帮助 &gt; 检查更新...”中的“立即更新”</p>
 <p><b>立即更新</b>只从 GitHub 下载新的 AppImage，检查其 sha256 是否与该版本发布的摘要一致，然后替换旧文件：名称和位置不变，因此菜单项和默认应用设置仍然有效。随后它会提示保存已打开的文档，然后关闭并启动新版本。</p>
@@ -3227,6 +3228,7 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 </ol>
 <p>若要同时删除您的设置和文件，请删除 ~/.config/KanzonasPDF 和
 ~/.local/share/KanzonasPDF。</p>
+<p><b>AppImage 保留的隐藏条目</b>（~/.local/share/applications/kanzonaspdf.desktop，图标位于 ~/.local/share/icons/hicolor/256x256/apps）在删除 AppImage 后不再起作用：如有需要，也可以将其删除。</p>
 
 
 <h2 id="macos">macOS 版 KanzonasPDF</h2>

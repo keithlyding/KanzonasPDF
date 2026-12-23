@@ -192,7 +192,19 @@ jobs:
           $p = Start-Process dist\KanzonasPDF\KanzonasPDF.exe -ArgumentList test.pdf -PassThru
           Start-Sleep -Seconds 15
           if ($p.HasExited) { throw "App exited early with code $($p.ExitCode)" }
+          # (its window's icons, the title bar's and the taskbar's: issue #247)
+          python tools/check_exe_icon.py --window $p.Id assets\kanzonas.ico
+          $icon = $LASTEXITCODE
           Stop-Process -Id $p.Id
+          if ($icon -ne 0) { throw "The window doesn't show the program's icon" }
+
+      - name: The program's icon as Windows shows it (Explorer, Start menu, taskbar; issue #247)
+        shell: pwsh
+        run: |
+          python tools/check_exe_icon.py dist\KanzonasPDF\KanzonasPDF.exe assets\kanzonas.ico
+          if ($LASTEXITCODE -ne 0) { throw "Windows doesn't show the program's icon" }
+          # (the same pictures with every size as PNG, as before #247: reported, not checked)
+          python tools/check_exe_icon.py --png-copy assets\kanzonas.ico
 
       - name: Self test (OCR, exports, signatures, forms inside the exe)
         shell: pwsh
