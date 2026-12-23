@@ -5409,6 +5409,10 @@ sigue.</li>
 </ul>
 <p class="tip">Algunos escritorios muestran la nueva entrada solo después de cerrar sesión y
 volver a iniciarla.</p>
+<p>Mientras no la marque, el AppImage mantiene una entrada oculta con ese nombre, con el
+icono: ningún menú la muestra y no abre ningún archivo. En Wayland, la barra de tareas, el dock
+y el selector de ventanas toman el icono de una ventana solo de una entrada así, y sin ella
+mostraban uno en blanco. Al marcar la opción, la entrada del menú la reemplaza.</p>
 <h3 id="linux-2">Actualizar</h3>
 <p class="where">Actualizar ahora, en el aviso de actualización o en Ayuda &gt; Buscar
 actualizaciones...</p>
@@ -5462,6 +5466,9 @@ certificados de Windows).</li>
 </ol>
 <p>Para quitar también su configuración y sus archivos, elimine ~/.config/KanzonasPDF y
 ~/.local/share/KanzonasPDF.</p>
+<p>La entrada oculta que mantiene el AppImage (~/.local/share/applications/kanzonaspdf.desktop,
+con su icono en ~/.local/share/icons/hicolor/256x256/apps) no hace nada una vez eliminado el
+AppImage: elimínela también si quiere.</p>
 
 
 <h2 id="macos">KanzonasPDF en macOS</h2>

@@ -384,6 +384,63 @@ class MenuEntry(unittest.TestCase):
         with open(linux_desktop.desktop_path(), encoding="utf-8") as f:
             self.assertIn("Exec=%s %%F\n" % moved, f.read())
 
+    @unittest.skipUnless(LINUX, "Linux paths in the menu entry")
+    def test_the_appimage_gives_its_window_an_icon_before_it_is_added(self):
+        # (issue #247: on Wayland the taskbar takes a window's icon only from the entry
+        # its window names, kanzonaspdf.desktop; without one it showed a blank icon)
+        desk, icon = linux_desktop.desktop_path(), linux_desktop.icon_path()
+        self.assertTrue(linux_desktop.ensure_icon_entry())
+        with open(desk, encoding="utf-8") as f:
+            text = f.read()
+        self.assertIn("Icon=kanzonaspdf\n", text)
+        self.assertIn("NoDisplay=true\n", text)               # in no menu
+        self.assertNotIn("MimeType", text)                      # opens no files
+        self.assertIn('Exec="%s" %%F\n' % self.appimage, text)
+        self.assertIn("StartupWMClass=KanzonasPDF\n", text)
+        self.assertFalse(linux_desktop.is_added())              # Preferences: not ticked
+        with open(icon, "rb") as f:
+            self.assertEqual(f.read(8), b"\x89PNG\r\n\x1a\n")
+        # the next start: nothing to write
+        self.assertFalse(linux_desktop.ensure_icon_entry())
+        # moved: the entry follows it
+        moved = appimage_in(tempfile.mkdtemp())
+        with mock.patch.dict(os.environ, {"APPIMAGE": moved}):
+            self.assertTrue(linux_desktop.ensure_icon_entry())
+        with open(desk, encoding="utf-8") as f:
+            self.assertIn("Exec=%s %%F\n" % moved, f.read())
+        # added to the menu: the menu entry replaces it (not put aside as the user's own)
+        with mock.patch.object(linux_desktop.shutil, "which", lambda name: None):
+            linux_desktop.add(runner=self.runner)
+        self.assertTrue(linux_desktop.is_added())
+        self.assertFalse(os.path.exists(desk + linux_desktop.USER_COPY))
+        self.assertFalse(linux_desktop.ensure_icon_entry())     # and is left as it is
+        self.assertTrue(linux_desktop.is_added())
+        linux_desktop.remove(runner=self.runner)
+        self.assertFalse(os.path.exists(desk))
+        # the next start after taking it out of the menu: the hidden entry again
+        self.assertTrue(linux_desktop.ensure_icon_entry())
+        self.assertTrue(linux_desktop.is_icon_only())
+
+    def test_the_icon_entry_leaves_an_entry_this_user_made_alone(self):
+        desk = linux_desktop.desktop_path()
+        os.makedirs(os.path.dirname(desk))
+        with open(desk, "w") as f:
+            f.write("[Desktop Entry]\nName=My own\n")
+        self.assertFalse(linux_desktop.ensure_icon_entry())
+        with open(desk) as f:
+            self.assertEqual(f.read(), "[Desktop Entry]\nName=My own\n")
+
+    def test_the_icon_entry_is_only_for_the_appimage(self):
+        env = dict(os.environ)
+        env.pop("APPIMAGE", None)
+        with mock.patch.dict(os.environ, env, clear=True):
+            self.assertFalse(linux_desktop.ensure_icon_entry())     # (run from source)
+        with mock.patch.dict(os.environ, {"APPIMAGE": os.path.join(self.home, "gone")}):
+            self.assertFalse(linux_desktop.ensure_icon_entry())
+        with mock.patch.object(linux_desktop, "available", lambda: False):
+            self.assertFalse(linux_desktop.ensure_icon_entry())     # (Windows, macOS)
+        self.assertFalse(os.path.exists(linux_desktop.desktop_path()))
+
     def test_exec_quoting(self):
         q = linux_desktop.exec_quote
         self.assertEqual(q("/opt/KanzonasPDF.AppImage"), "/opt/KanzonasPDF.AppImage")
