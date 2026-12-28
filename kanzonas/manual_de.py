@@ -4212,11 +4212,8 @@ kleinere Kopien oder Archivkopien speichern, Revisionen vergleichen und exportie
 aktiviert, damit Text nicht doppelt vorkommt).</li>
 <li>Wählen Sie die <b>Genauigkeit</b> (siehe unten).</li>
 </ol>
-<p>Macht gescannte Seiten durchsuchbar und markierbar. Erkannt werden die Sprachen in lateinischer
-Schrift mit ihren Akzenten (Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch,
-Niederländisch, die nordischen Sprachen, Polnisch, Tschechisch, Ungarisch...), Chinesisch und
-japanische Kana; Griechisch und Türkisch nur zum Teil, Kyrillisch, Koreanisch und Arabisch nicht.
-Jeder erkannte Buchstabe wird in die Seite geschrieben, sodass Suchen ihn findet.</p>
+<p>Macht gescannte Seiten durchsuchbar und markierbar. Jeder erkannte Buchstabe wird in die Seite geschrieben, sodass Suchen ihn findet.</p>
+<p>Die Genauigkeitsstufen:</p>
 <ul>
 <li><b>Schnell</b> (150 dpi): saubere Scans mit Text in normaler Größe.</li>
 <li><b>Normal</b> (300 dpi).</li>
@@ -4228,6 +4225,7 @@ Auflösung, wenn der Text klein oder undeutlich erkannt wurde.</li>
 <p>Höhere Genauigkeit dauert länger, und ein Scan wird nie schärfer gerendert, als er gescannt
 wurde (das würde nur Unschärfe hinzufügen); bei einem 200-dpi-Scan lesen Normal und Hoch daher mit
 200 dpi. Ihre Auswahl wird gespeichert.</p>
+<p><b>Sprachen:</b> Erkannt werden die Sprachen in lateinischer Schrift mit ihren Akzenten (Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Niederländisch, die nordischen Sprachen, Polnisch, Tschechisch, Ungarisch...), Chinesisch und japanische Kana; Griechisch und Türkisch nur zum Teil, Kyrillisch, Koreanisch und Arabisch nicht.</p>
 <p>Eine Seite wird kachelweise gelesen, und jede Kachel wird erst gezeichnet, wenn sie gelesen wird;
 so braucht selbst ein Blatt von 42 x 30 Zoll bei Hoch etwa so viel Speicher wie eine Letter-Seite.
 Den von der OCR belegten Speicher erhält das System zurück, sobald sie fertig ist, und den der

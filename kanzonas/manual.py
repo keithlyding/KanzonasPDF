@@ -4079,11 +4079,8 @@ save smaller or archival copies, compare revisions and export.</p>
 duplicated).</li>
 <li>Choose the <b>accuracy</b> (below).</li>
 </ol>
-<p>Makes scanned pages searchable and selectable. It reads the languages written in Latin letters,
-with their accents (English, Spanish, French, German, Italian, Portuguese, Dutch, the Nordic
-languages, Polish, Czech, Hungarian...), Chinese and Japanese kana; Greek and Turkish only
-partly, and not Cyrillic, Korean or Arabic. Every letter it reads goes into the page, so Find
-finds it.</p>
+<p>Makes scanned pages searchable and selectable. Every letter it reads goes into the page, so Find finds it.</p>
+<p>The accuracies:</p>
 <ul>
 <li><b>Fast</b> (150 dpi): clean scans with normal-size text.</li>
 <li><b>Normal</b> (300 dpi).</li>
@@ -4095,6 +4092,7 @@ text came out small or unclear.</li>
 <p>Higher accuracy takes longer, and it never renders a scan sharper than it was scanned (that
 only adds blur), so on a 200 dpi scan Normal and High read at 200 dpi. Your choice is
 remembered.</p>
+<p><b>Languages:</b> it reads the languages written in Latin letters, with their accents (English, Spanish, French, German, Italian, Portuguese, Dutch, the Nordic languages, Polish, Czech, Hungarian...), Chinese and Japanese kana; Greek and Turkish only partly, and not Cyrillic, Korean or Arabic.</p>
 <p>A page is read a tile at a time, each drawn only when it's read, so even a 42 x 30 inch sheet
 at High needs about as much memory as a letter page. The memory OCR used goes back to the system
 when it's done, and the OCR engine's own (about 65 MB) two minutes after the last page it
