@@ -4079,8 +4079,11 @@ save smaller or archival copies, compare revisions and export.</p>
 duplicated).</li>
 <li>Choose the <b>accuracy</b> (below).</li>
 </ol>
-<p>Makes scanned pages searchable and selectable. It reads English and Chinese; Chinese goes into
-the page as Chinese, so Find finds it.</p>
+<p>Makes scanned pages searchable and selectable. It reads the languages written in Latin letters,
+with their accents (English, Spanish, French, German, Italian, Portuguese, Dutch, the Nordic
+languages, Polish, Czech, Hungarian...), Chinese and Japanese kana; Greek and Turkish only
+partly, and not Cyrillic, Korean or Arabic. Every letter it reads goes into the page, so Find
+finds it.</p>
 <ul>
 <li><b>Fast</b> (150 dpi): clean scans with normal-size text.</li>
 <li><b>Normal</b> (300 dpi).</li>
@@ -4094,7 +4097,7 @@ only adds blur), so on a 200 dpi scan Normal and High read at 200 dpi. Your choi
 remembered.</p>
 <p>A page is read a tile at a time, each drawn only when it's read, so even a 42 x 30 inch sheet
 at High needs about as much memory as a letter page. The memory OCR used goes back to the system
-when it's done, and the OCR engine's own (about 45 MB) two minutes after the last page it
+when it's done, and the OCR engine's own (about 65 MB) two minutes after the last page it
 read.</p>
 <p>At every accuracy, a page scanned upside down is noticed and read turned upright, and lines
 that are upside down or standing up on the page get their text where their letters are, so Find

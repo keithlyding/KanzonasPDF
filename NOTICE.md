@@ -6,7 +6,8 @@ libraries below (the exact versions and their licenses are in `constraints.txt`)
 - PyMuPDF and MuPDF (Artifex), AGPL-3.0 - the PDF engine - https://github.com/pymupdf/PyMuPDF
 - Qt for Python (PySide6), LGPL-3.0 - https://www.qt.io/qt-for-python
 - RapidOCR (rapidocr_onnxruntime), Apache-2.0, with ONNX Runtime (MIT) and OpenCV (Apache-2.0) -
-  text recognition (OCR)
+  text recognition (OCR); its text-reading model PP-OCRv6 small (Apache-2.0, weights by Baidu
+  and the PaddleOCR authors, distributed by RapidOCR), taken from the rapidocr 3.10.1 package
 - pdf2docx, python-docx, openpyxl, python-pptx, MIT - exports to Word, Excel and PowerPoint
 - ezdxf, MIT - DXF import and export
 - pyHanko and pyhanko-certvalidator, MIT - digital signatures

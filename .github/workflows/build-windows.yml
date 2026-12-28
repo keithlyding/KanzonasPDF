@@ -100,6 +100,10 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -c "import cv2; print('OpenCV', cv2.__version__)"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # the OCR's text-reading model, which reads accented letters (pinned by SHA-256; the
+          # tests use it, and PyInstaller bundles it with kanzonas/)
+          python tools/ocr_model.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Regression tests (security, document preservation, efficiency budgets)
         if: needs.tested.outputs.windows != 'true'
@@ -650,6 +654,7 @@ jobs:
           python -m pip uninstall -y opencv-python opencv-python-headless
           python -m pip install --no-deps "opencv-python-headless==$v"
           python -c "import cv2; print('OpenCV', cv2.__version__)"
+          python tools/ocr_model.py     # (the OCR's text-reading model, as on Windows)
 
       - name: Regression tests (security, document preservation, efficiency budgets)
         if: needs.tested.outputs.linux != 'true'
@@ -827,6 +832,7 @@ jobs:
           python -m pip install --no-deps "opencv-python-headless==$v"
           python -c "import cv2; print('OpenCV', cv2.__version__)"
           python -c "import pymupdf, onnxruntime; print('PyMuPDF', pymupdf.__version__, 'MuPDF', pymupdf.mupdf_version, 'ONNX Runtime', onnxruntime.__version__)"
+          python tools/ocr_model.py     # (the OCR's text-reading model, as on Windows)
 
       - name: Regression tests (security, document preservation, efficiency budgets)
         if: needs.tested.outputs.macos != 'true'

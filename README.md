@@ -348,6 +348,8 @@ Qt ([PySide6](https://doc.qt.io/qtforpython-6/)). Project rules for changes are 
 **Run from source (Windows):** install Python 3.10+ from https://www.python.org/downloads/
 (tick "Add to PATH"), then double-click **`Start KanzonasPDF.bat`** (the first time, it installs
 the libraries it needs). Or: `pip install -r requirements.txt`, then `python run.py`.
+For OCR that reads accented letters (ñ, ç, ö, ß...), also run `python tools/ocr_model.py` once:
+it fetches the text-reading model the builds bundle (without it, OCR uses an older one).
 
 **Run from source (Linux):** `python3 -m pip install -r requirements.txt`, then
 `python3 run.py` (or `python3 -m kanzonas file.pdf`). The tests run offscreen:

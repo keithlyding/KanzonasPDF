@@ -1,7 +1,11 @@
 """OCR: recognize text on page images and add it as an invisible, searchable text layer.
 
-Uses RapidOCR (Apache-2.0) on ONNX Runtime (MIT). Models ship inside the pip package,
-so it works offline with nothing else to install.
+Uses RapidOCR (Apache-2.0) on ONNX Runtime (MIT), so it works offline with nothing else to
+install. The text is read with PP-OCRv6 small (REC_MODEL, fetched by tools/ocr_model.py and
+bundled with the app), which reads Chinese, English and the accented letters of Spanish,
+French, German, Portuguese and the Nordic languages; the model that comes with RapidOCR's
+package (PP-OCRv3) has no ñ, ç, ê, œ, ö, ß, ø or å, and is used only when running from source
+without the new one. RapidOCR's own models find the lines and turn them.
 
 Rendering and PDF edits must happen on the GUI thread (PyMuPDF is not thread-safe):
 recognize() renders each tile in the thread that calls it and hands it to a worker thread to
@@ -9,6 +13,7 @@ read (the engine, ONNX Runtime, no PyMuPDF).
 """
 
 import math
+import os
 import sys
 import threading
 import time
@@ -34,7 +39,10 @@ ACCURACY_LABELS = {"auto": tr("Auto (fast, redo sharper if needed)"),
 # taken as upside down on a page that reads the right way up (see _watch_turns)
 _TURN_MARGIN = 0.1
 
-ENGINE_IDLE_S = 120     # the engine (~45 MB) is let go this long after the last OCR job
+ENGINE_IDLE_S = 120     # the engine (~65 MB) is let go this long after the last OCR job
+
+REC_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ocr_models",
+                         "PP-OCRv6_rec_small.onnx")
 
 _engine = None
 _lock = threading.Lock()
@@ -50,9 +58,14 @@ def _get_engine():
             onnxruntime.disable_telemetry_events()
             _lean_sessions()
             from rapidocr_onnxruntime import RapidOCR
-            _engine = RapidOCR()
+            _engine = RapidOCR(**engine_options())
             _watch_turns(_engine)
         return _engine
+
+
+def engine_options():
+    """RapidOCR's options: the text-reading model (REC_MODEL) when it's there."""
+    return {"rec_model_path": REC_MODEL} if os.path.isfile(REC_MODEL) else {}
 
 
 def session_module():
@@ -879,9 +892,43 @@ def score(results):
     return sum(float(c) * len(t.strip()) for _, t, c in _good(results))
 
 
-def add_text_layer(page, results, rendering):
-    """Insert recognized lines as invisible text (render mode 3) exactly where they appear."""
-    from .text_edit import _winansi_ok
+def _gbk_ok(text):
+    """MuPDF's built-in Chinese font (china-s) writes text in the GBK character set: Chinese,
+    Japanese kana, Greek and Russian letters, pinyin's accented letters; anything else is
+    lost."""
+    try:
+        text.encode("gbk")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
+def _layer_font(page, text, embedded):
+    """(font name, Font or None) to write a line of the text layer with. Helvetica writes only
+    Western letters (anything else comes out as dots), and MuPDF's built-in Chinese font
+    (not embedded: the text is never shown) only GBK's (_gbk_ok), without most letters of
+    Polish, Czech, Hungarian or Turkish (Ł, ę, ř, ů, ő, ş, ğ...) or Greek's accented vowels:
+    such a line goes in with an installed font that has them all (text_edit.BROAD_FONTS),
+    embedded, and its name added to embedded (Save then keeps only the glyphs used)."""
+    from .text_edit import _broad_font, _winansi_ok
+    if _winansi_ok(text):
+        return "helv", None
+    if _gbk_ok(text):
+        return "china-s", None
+    got = _broad_font(page, text)
+    if got is None:
+        return "china-s", None          # (no installed font has them all: the most it can)
+    name, font, _source = got
+    embedded.append(name)
+    return name, font
+
+
+def add_text_layer(page, results, rendering, embedded=None):
+    """Insert recognized lines as invisible text (render mode 3) exactly where they appear.
+    embedded: a list that gets the name of each font embedded for letters the built-in fonts
+    don't have (the caller then has Save cut the fonts down: DocumentView._fonts_added)."""
+    if embedded is None:
+        embedded = []
     prot = page.rotation
     derot = page.derotation_matrix
     added = 0
@@ -901,11 +948,9 @@ def add_text_layer(page, results, rendering):
         angle = math.degrees(math.atan2(br.y - bl.y, br.x - bl.x))
         disp = int(round(angle / 90.0)) % 4 * 90
         fontsize = height * 0.8
-        # (Helvetica writes only Western letters, anything else as dots: the Chinese the
-        # engine reads goes in with MuPDF's built-in Chinese font, which has Latin, Greek and
-        # Cyrillic too; it's never shown, so it isn't embedded)
-        font = "helv" if _winansi_ok(text) else "china-s"
-        natural = pymupdf.get_text_length(text, fontname=font, fontsize=fontsize)
+        font, face = _layer_font(page, text, embedded)
+        natural = (face.text_length(text, fontsize=fontsize) if face is not None else
+                   pymupdf.get_text_length(text, fontname=font, fontsize=fontsize))
         if natural <= 0:
             continue
         stretch = length / natural

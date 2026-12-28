@@ -22,5 +22,9 @@ if errorlevel 1 (
     )
 )
 
+REM The OCR's text-reading model, which reads accented letters (once; without it, OCR uses
+REM an older model).
+python tools\ocr_model.py --check >nul 2>nul || python tools\ocr_model.py
+
 REM pythonw runs the app without leaving a console window open.
 start "" pythonw run.py %*

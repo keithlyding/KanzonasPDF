@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.13
+
+**Fixed**
+- Recognize text (OCR) now reads accented letters: ñ, ç, ê, œ, ö, ß, ø, å and the letters of Polish, Czech and Hungarian. Before, Spanish, French, German and other scans lost them (Muñoz came out as Munoz), so Find missed those words.
+
+## 1.23.13 (es)
+
+**Corregido**
+- Reconocer texto (OCR) ahora lee las letras con acentos: ñ, ç, ê, œ, ö, ß, ø, å y las del polaco, el checo y el húngaro. Antes, los escaneos en español, francés, alemán y otros idiomas las perdían (Muñoz salía como Munoz), así que Buscar no encontraba esas palabras.
+
+## 1.23.13 (it)
+
+**Corretto**
+- Riconosci testo (OCR) ora legge le lettere accentate: ñ, ç, ê, œ, ö, ß, ø, å e le lettere del polacco, del ceco e dell'ungherese. Prima le scansioni in spagnolo, francese, tedesco e altre lingue le perdevano (Muñoz diventava Munoz), quindi Trova non trovava quelle parole.
+
+## 1.23.13 (zh_CN)
+
+**修复**
+- 识别文本（OCR）现在能识别带重音的字母：ñ、ç、ê、œ、ö、ß、ø、å，以及波兰语、捷克语和匈牙利语的字母。以前，西班牙语、法语、德语等扫描件会丢失这些字母（Muñoz 变成 Munoz），因此“查找”找不到这些词。
+
+## 1.23.13 (de)
+
+**Behoben**
+- Text erkennen (OCR) liest jetzt Buchstaben mit Akzenten: ñ, ç, ê, œ, ö, ß, ø, å und die Buchstaben des Polnischen, Tschechischen und Ungarischen. Bisher gingen sie in spanischen, französischen, deutschen und anderen Scans verloren (aus Muñoz wurde Munoz), sodass Suchen diese Wörter nicht fand.
+
+## 1.23.13 (fr)
+
+**Corrections**
+- Reconnaître le texte (OCR) lit désormais les lettres accentuées : ñ, ç, ê, œ, ö, ß, ø, å et les lettres du polonais, du tchèque et du hongrois. Auparavant, les numérisations en espagnol, en français, en allemand et dans d'autres langues les perdaient (Muñoz devenait Munoz), si bien que Rechercher ne trouvait pas ces mots.
+
 ## 1.23.12
 
 **New**

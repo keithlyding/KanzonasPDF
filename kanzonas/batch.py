@@ -1148,9 +1148,13 @@ class Batch:
                 res, rendering = got
                 count = {}
 
-                def add(i=i, res=res, rendering=rendering, count=count):
-                    count["n"] = ocr.add_text_layer(view.doc[i], res, rendering)
+                embedded = []
+
+                def add(i=i, res=res, rendering=rendering, count=count, embedded=embedded):
+                    count["n"] = ocr.add_text_layer(view.doc[i], res, rendering, embedded)
                 view.modify(add, [i])
+                if embedded:
+                    view._fonts_added = True    # (Save keeps only the glyphs used)
                 lines += count["n"]
                 done += 1
                 yield (n + 1) / len(pages)
