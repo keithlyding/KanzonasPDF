@@ -10,3 +10,6 @@ data/
 
 # Explorer handlers built by shell_ext/build.ps1
 shell_ext/out/
+
+# The OCR text-reading model, fetched by tools/ocr_model.py (21 MB, not kept in git)
+kanzonas/ocr_models/*.onnx

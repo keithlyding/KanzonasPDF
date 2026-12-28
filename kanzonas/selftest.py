@@ -640,6 +640,19 @@ def run(log_path):
         res = ocr.recognize(ocr.Rendering(scan[0]))
         text = " ".join(r[1] for r in res)
         assert "Hello" in text, text
+        # the build bundles the model that reads accented letters (tools/ocr_model.py)
+        if getattr(sys, "frozen", False):
+            assert ocr.engine_options(), "the OCR model %s isn't bundled" % ocr.REC_MODEL
+        if ocr.engine_options():
+            words = pymupdf.open()
+            wp = words.new_page(width=420, height=80)
+            wp.insert_text((20, 45), "Señor Muñoz: garçon, Größe, forêt", fontsize=18)
+            accents = pymupdf.open()
+            ap = accents.new_page(width=420, height=80)
+            ap.insert_image(ap.rect, pixmap=wp.get_pixmap(dpi=200))
+            got = " ".join(r[1] for r in ocr.recognize(ocr.Rendering(accents[0])))
+            for word in ("Muñoz", "garçon", "Größe", "forêt"):
+                assert word in got, got
         return f"({len(res)} lines)"
     check("ocr", t_ocr)
     check("word", lambda: export.to_word(data, os.path.join(tmp, "t.docx")))

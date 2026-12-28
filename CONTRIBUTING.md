@@ -42,6 +42,7 @@ data that shows the problem.
 
 ```
 pip install -r requirements.txt
+python tools/ocr_model.py              # the OCR's text-reading model (the tests need it)
 python -m kanzonas                     # run the app
 QT_QPA_PLATFORM=offscreen python -m kanzonas --selftest selftest.log   # must exit 0
 ```

@@ -31,6 +31,10 @@ FILES = (
     # Qt's software OpenGL (Windows), for OpenGL on a computer without a graphics driver:
     # KanzonasPDF draws with Qt's own raster engine and never asks for OpenGL.
     ("PySide6", re.compile(r"^opengl32sw\.dll$", re.I)),
+    # RapidOCR's own text-reading model (PP-OCRv3, 11 MB): the build reads text with
+    # PP-OCRv6 small (ocr.REC_MODEL, which reads accented letters), and the self-test fails a
+    # build without that one. RapidOCR's models that find and turn the lines stay.
+    ("rapidocr_onnxruntime/models", re.compile(r"^ch_PP-OCRv3_rec_infer\.onnx$", re.I)),
 )
 
 # Qt's own translations: only the standard buttons' and dialogs' words are used

@@ -4074,8 +4074,8 @@ et exporter.</p>
 pour que le texte ne soit pas dupliqué).</li>
 <li>Choisissez la <b>précision</b> (ci-dessous).</li>
 </ol>
-<p>Rend les pages numérisées interrogeables et sélectionnables. La reconnaissance lit l'anglais et
-le chinois ; le chinois est inscrit dans la page en chinois, si bien que Rechercher le trouve.</p>
+<p>Rend les pages numérisées interrogeables et sélectionnables. Chaque lettre lue est inscrite dans la page, si bien que Rechercher la trouve.</p>
+<p>Les niveaux de précision :</p>
 <ul>
 <li><b>Rapide</b> (150 ppp) : numérisations propres avec un texte de taille normale.</li>
 <li><b>Normale</b> (300 ppp).</li>
@@ -4087,10 +4087,11 @@ résolution Élevée que si le texte obtenu est petit ou peu net.</li>
 <p>Une précision plus haute prend plus de temps, et la reconnaissance ne rend jamais une
 numérisation plus nette qu'elle n'a été numérisée (cela ne ferait qu'ajouter du flou) : sur une
 numérisation à 200 ppp, Normale et Élevée lisent donc à 200 ppp. Votre choix est mémorisé.</p>
+<p><b>Langues :</b> la reconnaissance lit les langues écrites en lettres latines, avec leurs accents (anglais, espagnol, français, allemand, italien, portugais, néerlandais, langues nordiques, polonais, tchèque, hongrois...), le chinois et les kana japonais ; le grec et le turc en partie seulement, et ni le cyrillique, ni le coréen, ni l'arabe.</p>
 <p>Une page est lue une mosaïque à la fois, chacune n'étant dessinée qu'au moment où elle est lue :
 même une feuille de 42 x 30 pouces en Élevée demande donc à peu près autant de mémoire qu'une page
 au format Letter. La mémoire utilisée par l'OCR est rendue au système une fois le travail terminé,
-et celle du moteur OCR lui-même (environ 45 Mo) deux minutes après la dernière page lue.</p>
+et celle du moteur OCR lui-même (environ 65 Mo) deux minutes après la dernière page lue.</p>
 <p>Quelle que soit la précision, une page numérisée à l'envers est détectée et lue remise à
 l'endroit, et les lignes à l'envers ou verticales sur la page reçoivent leur texte à
 l'emplacement de leurs lettres, afin que Rechercher et Rechercher et caviarder portent sur les bons

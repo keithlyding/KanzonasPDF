@@ -4458,8 +4458,8 @@ pagine, salva copie più piccole o d'archivio, confronta revisioni ed esporta.</
 predefinita, così il testo non viene duplicato).</li>
 <li>Scegli la <b>precisione</b> (sotto).</li>
 </ol>
-<p>Rende le pagine scansionate ricercabili e selezionabili. Legge inglese e cinese; il cinese entra
-nella pagina come cinese, quindi Trova lo trova.</p>
+<p>Rende le pagine scansionate ricercabili e selezionabili. Ogni lettera letta entra nella pagina, quindi Trova la trova.</p>
+<p>Le precisioni:</p>
 <ul>
 <li><b>Veloce</b> (150 dpi): scansioni pulite con testo di dimensioni normali.</li>
 <li><b>Normale</b> (300 dpi).</li>
@@ -4471,10 +4471,11 @@ rielabora ad alta risoluzione solo quando il testo risulta piccolo o poco chiaro
 <p>Una precisione maggiore richiede più tempo, e non rende mai una scansione più nitida di com'è
 stata acquisita (aggiungerebbe solo sfocatura), quindi su una scansione a 200 dpi Normale e Alta
 leggono a 200 dpi. La tua scelta viene ricordata.</p>
+<p><b>Lingue:</b> legge le lingue scritte in lettere latine, con i loro accenti (inglese, spagnolo, francese, tedesco, italiano, portoghese, olandese, le lingue nordiche, polacco, ceco, ungherese...), il cinese e i kana giapponesi; il greco e il turco solo in parte, e non il cirillico, il coreano o l'arabo.</p>
 <p>Una pagina viene letta una porzione alla volta, e ciascuna viene disegnata solo quando viene
 letta, quindi anche una tavola di 42 x 30 pollici in Alta richiede circa la stessa memoria di una
 pagina Letter. La memoria usata dall'OCR torna al sistema al termine, e quella del motore OCR
-stesso (circa 45 MB) due minuti dopo l'ultima pagina letta.</p>
+stesso (circa 65 MB) due minuti dopo l'ultima pagina letta.</p>
 <p>Con qualsiasi precisione, una pagina scansionata capovolta viene riconosciuta e letta
 raddrizzata, e le righe capovolte o in verticale sulla pagina ricevono il loro testo dove si
 trovano le lettere, così Trova e Cerca e oscura coprono le parole giuste.</p>

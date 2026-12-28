@@ -185,7 +185,7 @@ class AuditRegressions(unittest.TestCase):
         from kanzonas import ocr
         events = []
         runtime = types.SimpleNamespace(disable_telemetry_events=lambda: events.append('disable'))
-        recognizer = types.SimpleNamespace(RapidOCR=lambda: events.append('engine') or object())
+        recognizer = types.SimpleNamespace(RapidOCR=lambda **_options: events.append('engine') or object())
         with patch.object(ocr, '_engine', None), patch.dict(sys.modules, {'onnxruntime': runtime, 'rapidocr_onnxruntime': recognizer}):
             ocr._get_engine()
         self.assertEqual(events, ['disable', 'engine'])

@@ -13506,11 +13506,14 @@ class DocumentView(QScrollArea):
         if not results:
             return
         counts = {}
+        embedded = []
 
         def do():
             for i, (res, rendering) in results.items():
-                counts[i] = ocr.add_text_layer(self.doc[i], res, rendering)
+                counts[i] = ocr.add_text_layer(self.doc[i], res, rendering, embedded)
         self.modify(do, list(results))
+        if embedded:
+            self._fonts_added = True    # (Save keeps only the glyphs used)
         self.statusMessage.emit(tr("OCR added {lines} lines of text on {pages} page(s)").format(
             lines=sum(counts.values()), pages=len(results)))
 

@@ -67,6 +67,7 @@ jobs:
           test -n "$v"
           python -m pip uninstall -y opencv-python opencv-python-headless
           python -m pip install --no-deps "opencv-python-headless==$v"
+          python tools/ocr_model.py     # (the OCR's text-reading model, as every build has)
 
       - name: Seed
         id: seed

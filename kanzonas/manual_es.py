@@ -4445,8 +4445,8 @@ las páginas, guarde copias más pequeñas o de archivo, compare revisiones y ex
 predeterminada, para que el texto no se duplique).</li>
 <li>Elija la <b>precisión</b> (abajo).</li>
 </ol>
-<p>Hace que las páginas escaneadas se puedan buscar y seleccionar. Lee inglés y chino; el chino
-queda en la página como chino, así que Buscar lo encuentra.</p>
+<p>Hace que las páginas escaneadas se puedan buscar y seleccionar. Cada letra que lee queda en la página, así que Buscar la encuentra.</p>
+<p>Las precisiones:</p>
 <ul>
 <li><b>Rápida</b> (150 ppp): escaneos limpios con texto de tamaño normal.</li>
 <li><b>Normal</b> (300 ppp).</li>
@@ -4458,10 +4458,11 @@ resolución Alta solo cuando el texto salió pequeño o poco claro.</li>
 <p>Una precisión mayor tarda más, y nunca procesa un escaneo con más nitidez de la que se escaneó
 (eso solo agrega desenfoque), así que en un escaneo de 200 ppp Normal y Alta leen a 200 ppp. Su
 elección se recuerda.</p>
+<p><b>Idiomas:</b> lee los idiomas que se escriben con letras latinas, con sus acentos (inglés, español, francés, alemán, italiano, portugués, neerlandés, los idiomas nórdicos, polaco, checo, húngaro...), el chino y los kana japoneses; el griego y el turco solo en parte, y no el cirílico, el coreano ni el árabe.</p>
 <p>Una página se lee de a un mosaico por vez, cada uno dibujado solo cuando se lee, así que
 incluso un plano de 42 x 30 pulgadas en Alta necesita más o menos la misma memoria que una página
 carta. La memoria que usó el OCR vuelve al sistema cuando termina, y la del propio motor de OCR
-(unos 45 MB) dos minutos después de la última página que leyó.</p>
+(unos 65 MB) dos minutos después de la última página que leyó.</p>
 <p>Con cualquier precisión, una página escaneada al revés se detecta y se lee girada a la posición
 correcta, y las líneas que están al revés o en vertical en la página reciben su texto donde están
 sus letras, de modo que Buscar, así como Buscar y censurar, abarcan las palabras correctas.</p>
