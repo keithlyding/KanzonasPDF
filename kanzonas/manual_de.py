@@ -4351,11 +4351,16 @@ dem Änderungsdatum in die Datei.</p>
 <p><b>Ausfüllen</b> schlägt einen Titel aus der Überschrift der ersten Seite (oder dem
 Dateinamen) vor, Ihren Namen als Autor (den unter Bearbeiten &gt; Autorname für Markierungen) und
 die Art des Dokuments als Stichwort. Gespeichert wird erst, wenn Sie auf OK klicken.</p>
-<p><b>Was es ändert</b>: Ein leeres Feld oder eines mit einem nichtssagenden Wert, den ein
-Programm eingetragen hat (Untitled, "Microsoft Word - Document1.docx", Administrator), erhält den
-Vorschlag, als Vorgeschlagen markiert. Ein Feld mit einem eigenen Wert behält ihn, mit dem
-Vorschlag darunter: Klicken Sie darauf, um ihn zu übernehmen. Die Art des Dokuments wird zu den
-vorhandenen Stichwörtern hinzugefügt.</p>
+<p><b>Was es ändert</b>:</p>
+<ul>
+<li><b>Ein leeres Feld</b> oder eines mit einem nichtssagenden Wert, den ein Programm eingetragen
+hat (Untitled, "Microsoft Word - Document1.docx", Administrator), erhält den Vorschlag, als
+Vorgeschlagen markiert.</li>
+<li><b>Ein Feld mit einem eigenen Wert</b> behält ihn, mit dem Vorschlag darunter: Klicken Sie
+darauf, um ihn zu übernehmen.</li>
+<li><b>Stichwörter</b>: Die Art des Dokuments wird zu den vorhandenen Stichwörtern
+hinzugefügt.</li>
+</ul>
 <p><b>Arten von Dokumenten</b>: Rechnung, Quittung, Bestellung, Angebot, Kontoauszug, Vertrag,
 Brief, Visitenkarte, Zeichnung und Formular, erkannt an den Wörtern der ersten Seiten und an der
 Seitengröße (eine Visitenkarte an ihrer Größe, ein Kassenbon an seiner schmalen Seite, eine
@@ -4369,7 +4374,7 @@ PDF-Version, das Programm, mit dem sie erstellt wurde (<b>Anwendung</b>), und da
 geschrieben hat (<b>PDF-Produzent</b>), wann sie erstellt und zuletzt geändert wurde, ihr Schutz,
 ob sie angibt, PDF/A zu sein, und ob sie für Bildschirmleseprogramme getaggt ist.</p>
 <p>Um sie in vielen Dateien auf einmal zu ändern, verwenden Sie den Schritt Dokumenteigenschaften
-festlegen der <a href="#batch">Stapelverarbeitung</a>.</p>
+festlegen der <a href="#batch-properties">Stapelverarbeitung</a>.</p>
 <p class="tip">Ein gegen Änderungen geschütztes PDF zeigt seine Eigenschaften an, kann sie aber
 nicht ändern.</p>
 <h3 id="document-5">Dokumente vergleichen...</h3>
@@ -4746,12 +4751,7 @@ Bericht listet die gelöschten Seiten auf: Prüfen Sie sie.</li>
 <li><b>Kennwort hinzufügen</b> und <b>Kennwort entfernen</b>: wie Sicherheitseigenschaften. Um ein
 Berechtigungskennwort zu entfernen, geben Sie es ein.</li>
 <li><b>Dokumenteigenschaften festlegen</b>: Titel, Autor, Thema, Stichwörter; {name} ist der
-Name der Datei. <b>Wenn die Datei schon einen hat</b>: behalten und nur Fehlendes ausfüllen (ein
-nichtssagender Wert wie Untitled zählt als fehlend) oder ersetzen. Mit angehaktem
-<b>Vorschlagen...</b> erhalten leere Felder die Vorschläge von Ausfüllen in den
-Dokumenteigenschaften. Mit <b>Änderungen vor dem Speichern zeigen</b> kommt zuerst eine Liste
-aller Änderungen: Die angehakten werden gespeichert, und ein neuer Wert lässt sich per
-Doppelklick ändern.</li>
+Name der Datei. Siehe <a href="#batch-properties">Dokumenteigenschaften vieler Dateien</a>.</li>
 <li><b>Exportieren</b>: Word, Excel, PowerPoint, PNG- oder JPEG-Bilder oder Text, erstellt aus dem
 Dokument in dem Zustand, den die vorherigen Schritte hinterlassen haben, und neben dem PDF
 gespeichert. Der Schritt muss nach Suchen und schwärzen und Schwärzungen anwenden kommen, sonst
@@ -4792,6 +4792,18 @@ außerhalb der Seiten liegenden Markierungen jeder Datei (siehe <a href="#start-
 außerhalb der Seite</a>) entfernt, auch wenn nichts zum Schwärzen gefunden wurde. Ist es
 deaktiviert, bleiben angehängte Dateien erhalten und werden nicht durchsucht, und der Bericht
 warnt davor.</p>
+<h3 id="batch-properties">Dokumenteigenschaften vieler Dateien</h3>
+<p>Der Schritt <b>Dokumenteigenschaften festlegen</b> hat drei Optionen:</p>
+<ul>
+<li><b>Wenn die Datei schon einen hat</b>: behalten und nur Fehlendes ausfüllen (ein
+nichtssagender Wert wie Untitled zählt als fehlend) oder ersetzen.</li>
+<li><b>Einen Titel von der ersten Seite...</b>: angehakt erhalten leere Felder die Vorschläge von
+<a href="#document-props">Ausfüllen</a> in den Dokumenteigenschaften.</li>
+<li><b>Änderungen vor dem Speichern zeigen</b>: Zuerst kommt eine Liste aller Änderungen. Die
+angehakten werden gespeichert, und ein neuer Wert lässt sich per Doppelklick ändern.</li>
+</ul>
+<p><b>Sequenzen</b>, die vor Version 1.24 gespeichert wurden, ersetzen weiterhin, was da ist, ohne
+Vorschläge und ohne Liste.</p>
 <h3 id="batch-2">Sequenzen</h3>
 <p>Eine Sequenz speichert eine Liste von Schritten mit ihren Optionen unter einem Namen.</p>
 <ul>
