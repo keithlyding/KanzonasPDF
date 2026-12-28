@@ -14061,3 +14061,6 @@ msgstr "Signer seulement"
 
 msgid "Protect with a password..."
 msgstr "Protéger par mot de passe..."
+
+msgid "{what}: {percent}% of its usual size (Alt+wheel changes it)"
+msgstr "{what} : {percent} % de sa taille habituelle (Alt+molette la change)"

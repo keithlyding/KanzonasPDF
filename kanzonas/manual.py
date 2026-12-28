@@ -2122,6 +2122,7 @@ stamps group; CAD tab, Markup group</p>
 <li>Pick a stamp in Properties (APPROVED, DRAFT, ...), or type your own text.</li>
 <li>Click to place it.</li>
 </ol>
+<p><b>Alt+wheel</b> before you click makes the stamp larger or smaller, as for a signature.</p>
 <p>A stamp shows at most 200 characters of its text, and a fill-in stamp at most 20 rows.</p>
 <h3 id="stamps-1">Add my name</h3>
 <p><b>Add my name</b> and <b>Add the date</b> are separate checkboxes in Properties. Changing them
@@ -3783,7 +3784,10 @@ Sign (Initials under its arrow)</p>
 <p>Afterwards the mouse mode's own tool (Hand, Select, or Edit objects in CAD mode) is active
 again, so you don't place a second one by accident.</p>
 <ul>
-<li>To replace it later, use File &gt; Preferences &gt; You &gt; Set up my signature... or Set up
+<li><b>Alt+wheel</b> over the page before you click makes the see-through signature or initials
+larger or smaller, 10% a notch (from a quarter to four times the usual size), and the bottom
+bar shows how big. Each keeps its own size, in every document, until you close KanzonasPDF.</li>
+<li>To replace your signature or initials later, use File &gt; Preferences &gt; You &gt; Set up my signature... or Set up
 my initials....</li>
 <li>The size used for a click is set in File &gt; Preferences &gt; You (2 in for a signature and
 0.75 in for initials to start with).</li>
@@ -5150,6 +5154,7 @@ a Mac, the table shows the Mac's keys.</p>
 <tr><td>Shift+P</td><td>Capture area</td></tr>
 <tr><td>Ctrl+wheel</td><td>Zoom around the pointer (scroll up and down in the CAD mouse mode)</td></tr>
 <tr><td>Shift+wheel</td><td>Scroll left and right</td></tr>
+<tr><td>Alt+wheel</td><td>Make a signature, initials or stamp larger or smaller before placing it</td></tr>
 <tr><td>Shift (while drawing)</td><td>45&deg; lines, squares and circles</td></tr>
 <tr><td>Shift+click (drawing tool)</td><td>Start a new markup on top of an existing one</td></tr>
 <tr><td>Ctrl+click, Ctrl+drag</td><td>Select several markups</td></tr>

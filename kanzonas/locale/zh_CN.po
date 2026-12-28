@@ -13907,3 +13907,6 @@ msgstr "仅签名"
 
 msgid "Protect with a password..."
 msgstr "用密码保护..."
+
+msgid "{what}: {percent}% of its usual size (Alt+wheel changes it)"
+msgstr "{what}：常用大小的 {percent}%（Alt+滚轮可更改）"

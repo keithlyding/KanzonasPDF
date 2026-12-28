@@ -2398,6 +2398,12 @@ class DocumentView(QScrollArea):
             pix = e.pixelDelta()
             dy, dx = pix.y(), pix.x()
         mods = e.modifiers()
+        # Alt+wheel before the click: the see-through signature, initials or stamp grows or
+        # shrinks (the notch may come on either axis: Qt turns Alt+wheel sideways on some
+        # systems)
+        if mods & Qt.AltModifier and self.resize_preview(dy or dx):
+            e.accept()
+            return
         shift = bool(mods & Qt.ShiftModifier)
         ctrl = bool(mods & Qt.ControlModifier)
 
@@ -5782,6 +5788,45 @@ class DocumentView(QScrollArea):
         self.select_xref(index, xref)
         return True
 
+    # ---- the size of a signature, initials or stamp before it's placed ----------------
+    # (Alt+wheel over the page: kept for every document until KanzonasPDF closes, not saved;
+    # the usual size is File > Preferences > You for signatures, the stamp's own for stamps)
+    PREVIEW_SCALE = {"signature": 1.0, "initials": 1.0, "stamp": 1.0}
+    SCALE_MIN, SCALE_MAX, SCALE_STEP = 0.25, 4.0, 1.1
+
+    def resize_preview(self, step):
+        """Alt+wheel: grow (step > 0) or shrink the signature, initials or stamp under the
+        pointer, by SCALE_STEP a notch (a trackpad's small steps add up to notches). True when
+        the tool has such a preview (the wheel did this, nothing else)."""
+        kind = self.tool if self.tool in self.PREVIEW_SCALE else None
+        if kind is None:
+            return False
+        self._alt_wheel = getattr(self, "_alt_wheel", 0) + step
+        notches = int(self._alt_wheel / 120)
+        if notches:
+            self._alt_wheel -= notches * 120
+            scale = self.PREVIEW_SCALE[kind] * self.SCALE_STEP ** notches
+            scale = min(self.SCALE_MAX, max(self.SCALE_MIN, scale))
+            if abs(scale - 1) < 0.01:
+                scale = 1.0             # (back to the usual size exactly)
+            DocumentView.PREVIEW_SCALE[kind] = scale
+            for pw in self.pages:
+                if pw._ghost is not None:
+                    pw.update()
+            what = {"signature": tr("Signature"), "initials": tr("Initials"),
+                    "stamp": tr("Stamp")}[kind]
+            self.statusMessage.emit(tr("{what}: {percent}% of its usual size (Alt+wheel "
+                                       "changes it)").format(what=what,
+                                                             percent=round(scale * 100)))
+        # Qt's menu bar opens its menus when Alt is let go with only a wheel turn between
+        # (a mouse move or a click cancels that): a move where the pointer already is
+        # cancels it, so letting go of Alt after resizing opens nothing
+        here = self.mapFromGlobal(QCursor.pos())
+        QApplication.sendEvent(self, QMouseEvent(QEvent.MouseMove, QPointF(here),
+                                                 QPointF(QCursor.pos()), Qt.NoButton,
+                                                 Qt.NoButton, Qt.AltModifier))
+        return True
+
     # ---- stamps -----------------------------------------------------------------
     def stamp_preview(self):
         key = json.dumps(self.tool_props("stamp"), sort_keys=True) + annotations.author()
@@ -5799,7 +5844,8 @@ class DocumentView(QScrollArea):
         from . import stamps
         self.stamp_preview()
         page = self.doc[index]
-        w = stamps.default_width(self.tool_props("stamp").get("label") or "")
+        w = (stamps.default_width(self.tool_props("stamp").get("label") or "")
+             * self.PREVIEW_SCALE["stamp"])
         h = w * self._stamp_cache["aspect"]
         c = pymupdf.Point(pt) * page.rotation_matrix
         disp = pymupdf.Rect(c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2)
@@ -6434,7 +6480,7 @@ class DocumentView(QScrollArea):
         png, aspect = stamps.render_form(stamps.form_fields(label), values,
                                          props.get("stroke") or "#c00000")
         img = QImage.fromData(png)
-        w = img.width() / stamps.SCALE * 0.75
+        w = img.width() / stamps.SCALE * 0.75 * DocumentView.PREVIEW_SCALE["stamp"]
         h = w * aspect
         disp = pymupdf.Rect(center.x - w / 2, center.y - h / 2, center.x + w / 2, center.y + h / 2)
         return disp * page.derotation_matrix
@@ -11755,7 +11801,7 @@ class DocumentView(QScrollArea):
         p = pymupdf.Point(pt) * page.rotation_matrix
         if box is not None:
             return box
-        w = self.SIG_WIDTH[kind]
+        w = self.SIG_WIDTH[kind] * self.PREVIEW_SCALE[kind]
         return pymupdf.Rect(p.x - w / 2, p.y - w * aspect / 2, p.x + w / 2, p.y + w * aspect / 2)
 
     SIGNED_MARK = "KZSigned"    # on a signature field's widget: the picture it was signed with

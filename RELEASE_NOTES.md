@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.23.12
+
+**New**
+- Sign, Initials and Stamp: hold Alt and turn the mouse wheel before you click to make the see-through preview larger or smaller. The bottom bar shows its size, and it stays that size until you close KanzonasPDF.
+
+## 1.23.12 (es)
+
+**Nuevo**
+- Firmar, Iniciales y Sello: mantenga Alt y gire la rueda del ratón antes del clic para agrandar o reducir la vista previa semitransparente. La barra inferior muestra su tamaño, y lo conserva hasta que cierre KanzonasPDF.
+
+## 1.23.12 (it)
+
+**Novità**
+- Firma, Sigla e Timbro: tieni premuto Alt e gira la rotellina del mouse prima del clic per ingrandire o rimpicciolire l'anteprima semitrasparente. La barra in basso ne mostra la dimensione, che resta tale finché non chiudi KanzonasPDF.
+
+## 1.23.12 (zh_CN)
+
+**新增**
+- 签名、姓名缩写和图章：单击之前按住 Alt 并转动鼠标滚轮，可放大或缩小半透明预览。底部栏会显示其大小，在关闭 KanzonasPDF 之前一直保持该大小。
+
+## 1.23.12 (de)
+
+**Neu**
+- Unterschrift, Initialen und Stempel: Halten Sie vor dem Klick Alt gedrückt und drehen Sie das Mausrad, um die durchscheinende Vorschau zu vergrößern oder zu verkleinern. Die untere Leiste zeigt ihre Größe, und sie bleibt so, bis Sie KanzonasPDF schließen.
+
+## 1.23.12 (fr)
+
+**Nouveautés**
+- Signer, Initiales et Tampon : maintenez Alt et tournez la molette de la souris avant de cliquer pour agrandir ou réduire l'aperçu semi-transparent. La barre du bas indique sa taille, qu'il garde jusqu'à la fermeture de KanzonasPDF.
+
 ## 1.23.11
 
 **Fixed**
