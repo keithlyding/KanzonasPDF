@@ -2302,9 +2302,9 @@ Marcas, grupo Llamada y sellos; pestaña CAD, grupo Marcas</p>
 <ol>
 <li>Elija <b>Sello</b>.</li>
 <li>Elija un sello en Propiedades (APROBADO, BORRADOR, ...), o escriba su propio texto.</li>
-<li>Haga clic para colocarlo. Antes del clic, <b>Alt+rueda</b> lo agranda o lo reduce, como a
-una firma.</li>
+<li>Haga clic para colocarlo.</li>
 </ol>
+<p><b>Alt+rueda</b> antes del clic agranda o reduce el sello, como una firma.</p>
 <p>Un sello muestra como máximo 200 caracteres de su texto, y un sello para rellenar como máximo
 20 filas.</p>
 <h3 id="stamps-1">Agregar mi nombre</h3>
@@ -4113,10 +4113,11 @@ ancho que arrastre (la altura sigue sus proporciones).</li>
 <p>Después, la herramienta propia del modo del mouse (Mano, Seleccionar, o Editar objetos en el
 modo CAD) vuelve a estar activa, para que no coloque una segunda por accidente.</p>
 <ul>
-<li><b>Alt+rueda</b> sobre la página antes del clic agranda o reduce la firma semitransparente,
-un 10% por cada paso (de un cuarto a cuatro veces su tamaño habitual), y la barra inferior
-muestra su tamaño. Lo conserva, en todos los documentos, hasta que cierre KanzonasPDF.</li>
-<li>Para reemplazarlas más adelante, use Archivo &gt; Preferencias &gt; Usted &gt; Configurar mi
+<li><b>Alt+rueda</b> sobre la página antes del clic agranda o reduce la firma o las iniciales
+semitransparentes, un 10% por cada paso (de un cuarto a cuatro veces el tamaño habitual), y la
+barra inferior muestra su tamaño. Cada una conserva su propio tamaño, en todos los documentos,
+hasta que cierre KanzonasPDF.</li>
+<li>Para reemplazar su firma o sus iniciales más adelante, use Archivo &gt; Preferencias &gt; Usted &gt; Configurar mi
 firma... o Configurar mis iniciales....</li>
 <li>El tamaño que se usa con un clic se define en Archivo &gt; Preferencias &gt; Usted (2
 pulgadas para una firma y 0.75 pulgadas para las iniciales al principio).</li>

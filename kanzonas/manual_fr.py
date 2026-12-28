@@ -2114,9 +2114,9 @@ tampons ; onglet CAO, groupe Annoter</p>
 <ol>
 <li>Sélectionnez <b>Tampon</b>.</li>
 <li>Choisissez un tampon dans Propriétés (APPROUVÉ, BROUILLON, ...), ou saisissez votre propre texte.</li>
-<li>Cliquez pour le placer. Avant le clic, <b>Alt+molette</b> l'agrandit ou le réduit, comme une
-signature.</li>
+<li>Cliquez pour le placer.</li>
 </ol>
+<p><b>Alt+molette</b> avant le clic agrandit ou réduit le tampon, comme une signature.</p>
 <p>Un tampon affiche au plus 200 caractères de son texte, et un tampon à remplir au plus 20 lignes.</p>
 <h3 id="stamps-1">Ajouter mon nom</h3>
 <p><b>Ajouter mon nom</b> et <b>Ajouter la date</b> sont des cases à cocher distinctes dans Propriétés. Les modifier
@@ -3776,10 +3776,10 @@ Signer (Initiales sous sa flèche)</p>
 <p>Ensuite, l'outil propre au mode souris (Main, Sélection, ou Modifier les objets en mode CAO) redevient
 actif, pour que vous n'en placiez pas une deuxième par erreur.</p>
 <ul>
-<li><b>Alt+molette</b> sur la page avant le clic agrandit ou réduit la signature semi-transparente, de 10 % par cran
-(d'un quart à quatre fois sa taille habituelle), et la barre du bas indique sa taille. Elle garde cette taille, dans
-tous les documents, jusqu'à la fermeture de KanzonasPDF.</li>
-<li>Pour la remplacer plus tard, utilisez Fichier &gt; Préférences &gt; Vous &gt; Configurer ma signature... ou Configurer
+<li><b>Alt+molette</b> sur la page avant le clic agrandit ou réduit la signature ou les initiales semi-transparentes, de 10 % par cran
+(d'un quart à quatre fois la taille habituelle), et la barre du bas indique leur taille. Chacune garde sa propre taille,
+dans tous les documents, jusqu'à la fermeture de KanzonasPDF.</li>
+<li>Pour remplacer votre signature ou vos initiales plus tard, utilisez Fichier &gt; Préférences &gt; Vous &gt; Configurer ma signature... ou Configurer
 mes initiales....</li>
 <li>La taille utilisée pour un clic se règle dans Fichier &gt; Préférences &gt; Vous (2 in pour une signature et
 0.75 in pour les initiales au départ).</li>

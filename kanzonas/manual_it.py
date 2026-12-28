@@ -2323,9 +2323,9 @@ Annotazioni, gruppo Richiami e timbri; scheda CAD, gruppo Annotazioni</p>
 <ol>
 <li>Scegli <b>Timbro</b>.</li>
 <li>Scegli un timbro in Proprietà (APPROVATO, BOZZA, ...), o digita il tuo testo.</li>
-<li>Fai clic per posizionarlo. Prima del clic, <b>Alt+rotellina</b> lo ingrandisce o lo
-rimpicciolisce, come una firma.</li>
+<li>Fai clic per posizionarlo.</li>
 </ol>
+<p><b>Alt+rotellina</b> prima del clic ingrandisce o rimpicciolisce il timbro, come una firma.</p>
 <p>Un timbro mostra al massimo 200 caratteri del suo testo, e un timbro da compilare al massimo 20
 righe.</p>
 <h3 id="stamps-1">Aggiungi il mio nome</h3>
@@ -4132,11 +4132,11 @@ posizionata larga quanto il trascinamento (l'altezza segue le sue proporzioni).<
 <p>Dopo, torna attivo lo strumento della modalità mouse (Mano, Seleziona, o Modifica oggetti in
 modalità CAD), così non ne posizioni una seconda per sbaglio.</p>
 <ul>
-<li><b>Alt+rotellina</b> sulla pagina prima del clic ingrandisce o rimpicciolisce la firma
-semitrasparente, del 10% a scatto (da un quarto a quattro volte la dimensione abituale), e la
-barra in basso ne mostra la dimensione. La mantiene, in ogni documento, finché non chiudi
-KanzonasPDF.</li>
-<li>Per sostituirla in seguito, usa File &gt; Preferenze &gt; Utente &gt; Configura la mia
+<li><b>Alt+rotellina</b> sulla pagina prima del clic ingrandisce o rimpicciolisce la firma o la
+sigla semitrasparente, del 10% a scatto (da un quarto a quattro volte la dimensione abituale), e
+la barra in basso ne mostra la dimensione. Ognuna mantiene la propria, in ogni documento, finché
+non chiudi KanzonasPDF.</li>
+<li>Per sostituire la firma o la sigla in seguito, usa File &gt; Preferenze &gt; Utente &gt; Configura la mia
 firma... o Configura la mia sigla....</li>
 <li>La dimensione usata con un clic si imposta in File &gt; Preferenze &gt; Utente (all'inizio 2
 pollici per una firma e 0,75 pollici per la sigla).</li>

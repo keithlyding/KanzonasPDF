@@ -2246,9 +2246,9 @@ Stempel; Registerkarte CAD, Gruppe Markieren</p>
 <ol>
 <li>Wählen Sie <b>Stempel</b>.</li>
 <li>Wählen Sie in den Eigenschaften einen Stempel (GENEHMIGT, ENTWURF, ...), oder geben Sie Ihren eigenen Text ein.</li>
-<li>Klicken Sie, um ihn zu platzieren. Vor dem Klick macht <b>Alt+Mausrad</b> ihn größer oder kleiner, wie eine
-Unterschrift.</li>
+<li>Klicken Sie, um ihn zu platzieren.</li>
 </ol>
+<p><b>Alt+Mausrad</b> vor dem Klick macht den Stempel größer oder kleiner, wie eine Unterschrift.</p>
 <p>Ein Stempel zeigt höchstens 200 Zeichen seines Texts, ein ausfüllbarer Stempel höchstens 20 Zeilen.</p>
 <h3 id="stamps-1">Meinen Namen hinzufügen</h3>
 <p><b>Meinen Namen hinzufügen</b> und <b>Datum hinzufügen</b> sind getrennte Kontrollkästchen in den Eigenschaften. Werden sie
@@ -3916,10 +3916,10 @@ Unterschrift (Initialen unter dem Pfeil)</p>
 <p>Danach ist wieder das eigene Werkzeug des Mausmodus aktiv (Hand, Auswählen oder Objekte bearbeiten im CAD-Modus),
 damit Sie nicht versehentlich eine zweite platzieren.</p>
 <ul>
-<li><b>Alt+Mausrad</b> über der Seite vor dem Klick macht die durchscheinende Unterschrift größer oder kleiner, um 10 % je
-Raste (von einem Viertel bis zum Vierfachen ihrer üblichen Größe), und die untere Leiste zeigt, wie groß. Diese Größe
-bleibt in allen Dokumenten, bis Sie KanzonasPDF schließen.</li>
-<li>Um sie später zu ersetzen, verwenden Sie Datei &gt; Einstellungen &gt; Sie &gt; Meine Unterschrift einrichten... oder Meine
+<li><b>Alt+Mausrad</b> über der Seite vor dem Klick macht die durchscheinende Unterschrift oder die Initialen größer oder kleiner, um 10 % je
+Raste (von einem Viertel bis zum Vierfachen der üblichen Größe), und die untere Leiste zeigt, wie groß. Jede behält ihre
+eigene Größe, in allen Dokumenten, bis Sie KanzonasPDF schließen.</li>
+<li>Um Ihre Unterschrift oder Initialen später zu ersetzen, verwenden Sie Datei &gt; Einstellungen &gt; Sie &gt; Meine Unterschrift einrichten... oder Meine
 Initialen einrichten....</li>
 <li>Die Größe für einen Klick wird unter Datei &gt; Einstellungen &gt; Sie festgelegt (anfangs 2 in für eine Unterschrift und
 0.75 in für Initialen).</li>

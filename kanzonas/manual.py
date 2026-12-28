@@ -2120,9 +2120,9 @@ stamps group; CAD tab, Markup group</p>
 <ol>
 <li>Pick <b>Stamp</b>.</li>
 <li>Pick a stamp in Properties (APPROVED, DRAFT, ...), or type your own text.</li>
-<li>Click to place it. Before you click, <b>Alt+wheel</b> makes it larger or smaller, as for a
-signature.</li>
+<li>Click to place it.</li>
 </ol>
+<p><b>Alt+wheel</b> before you click makes the stamp larger or smaller, as for a signature.</p>
 <p>A stamp shows at most 200 characters of its text, and a fill-in stamp at most 20 rows.</p>
 <h3 id="stamps-1">Add my name</h3>
 <p><b>Add my name</b> and <b>Add the date</b> are separate checkboxes in Properties. Changing them
@@ -3784,10 +3784,10 @@ Sign (Initials under its arrow)</p>
 <p>Afterwards the mouse mode's own tool (Hand, Select, or Edit objects in CAD mode) is active
 again, so you don't place a second one by accident.</p>
 <ul>
-<li><b>Alt+wheel</b> over the page before you click makes the see-through signature larger or
-smaller, 10% a notch (from a quarter to four times its usual size), and the bottom bar shows
-how big. It keeps that size, in every document, until you close KanzonasPDF.</li>
-<li>To replace it later, use File &gt; Preferences &gt; You &gt; Set up my signature... or Set up
+<li><b>Alt+wheel</b> over the page before you click makes the see-through signature or initials
+larger or smaller, 10% a notch (from a quarter to four times the usual size), and the bottom
+bar shows how big. Each keeps its own size, in every document, until you close KanzonasPDF.</li>
+<li>To replace your signature or initials later, use File &gt; Preferences &gt; You &gt; Set up my signature... or Set up
 my initials....</li>
 <li>The size used for a click is set in File &gt; Preferences &gt; You (2 in for a signature and
 0.75 in for initials to start with).</li>
