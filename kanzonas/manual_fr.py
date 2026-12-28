@@ -4215,6 +4215,18 @@ documents, les gestionnaires de fichiers et les moteurs de recherche affichent p
 ce dans quoi ils recherchent. Séparez les mots-clés par des virgules.</p>
 <p><b>OK</b> les modifie en une seule étape, qu'Annuler défait. Enregistrer les écrit dans le
 fichier, avec la date de leur modification.</p>
+<p><b>Remplir</b> suggère un titre tiré du titre de la première page (ou du nom du
+fichier), votre nom comme auteur (celui d'Édition &gt; Nom d'auteur des annotations) et le type
+de document comme mot-clé. Rien n'est enregistré avant que vous cliquiez sur OK.</p>
+<p><b>Ce qu'il modifie</b> : une case vide, ou contenant une valeur vide de sens mise par un
+programme (Untitled, « Microsoft Word - Document1.docx », Administrator), reçoit la suggestion,
+marquée Suggéré. Une case qui a sa propre valeur la garde, avec la suggestion en dessous :
+cliquez dessus pour l'utiliser. Le type de document s'ajoute aux mots-clés déjà présents.</p>
+<p><b>Types de document</b> : facture, reçu, bon de commande, devis, relevé, contrat, lettre,
+carte de visite, plan et formulaire, reconnus d'après les mots des premières pages et la taille
+de la page (une carte de visite par sa taille, un ticket de caisse par sa page étroite, un plan
+par sa grande feuille). Si ce n'est pas clair, aucun n'est suggéré. Une numérisation a d'abord
+besoin de son texte (Outils &gt; Reconnaître le texte (OCR)...).</p>
 <p>Un fichier peut contenir ses propriétés deux fois : dans ses informations de document et dans
 ses métadonnées XMP (un fichier PDF/A y est tenu). Les deux sont modifiées, si bien qu'elles disent
 toujours la même chose.</p>
@@ -4608,8 +4620,13 @@ formulaire, un numéro de page ou quelques mots écrits est conservée, et un fi
 laissé sans pages. Le rapport répertorie les pages supprimées : vérifiez-les.</li>
 <li><b>Ajouter un mot de passe</b> et <b>Supprimer le mot de passe</b> : comme Propriétés de
 sécurité. Pour supprimer un mot de passe des autorisations, saisissez-le.</li>
-<li><b>Définir les propriétés du document</b> : titre, auteur, objet, mots-clés ; {name} est le nom
-du fichier.</li>
+<li><b>Définir les propriétés du document</b> : titre, auteur, objet, mots-clés ; {name} est
+le nom du fichier. <b>Si le fichier en a déjà un</b> : le garder et ne remplir que ce qui manque
+(une valeur vide de sens comme Untitled compte comme manquante), ou le remplacer. Avec
+<b>Suggérer...</b> coché, les cases vides reçoivent les suggestions de Remplir dans Propriétés du
+document. Avec <b>Afficher les modifications avant d'enregistrer</b>, la liste de toutes les
+modifications vient d'abord : celles qui sont cochées sont enregistrées, et une nouvelle valeur
+se modifie d'un double-clic.</li>
 <li><b>Exporter</b> : Word, Excel, PowerPoint, images PNG ou JPEG, ou texte, à partir du document
 tel que l'ont laissé les étapes précédentes, enregistré à côté du PDF. Cette étape doit venir après
 Rechercher et caviarder et Appliquer les caviardages, sinon la copie contiendrait encore les

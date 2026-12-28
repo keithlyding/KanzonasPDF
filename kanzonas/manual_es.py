@@ -4580,6 +4580,18 @@ bibliotecas de documentos, los exploradores de archivos y los buscadores muestra
 donde buscan. Separe las palabras clave con comas.</p>
 <p><b>Aceptar</b> los cambia en un solo paso, que Deshacer revierte. Guardar los escribe en el
 archivo, con la fecha en que se cambiaron.</p>
+<p><b>Completar</b> sugiere un título a partir del encabezado de la primera página (o del
+nombre del archivo), su nombre como autor (el de Editar &gt; Nombre del autor de las marcas) y el
+tipo de documento como palabra clave. No se guarda nada hasta que hace clic en Aceptar.</p>
+<p><b>Qué cambia</b>: un cuadro vacío, o con un valor sin sentido que puso un programa (Untitled,
+"Microsoft Word - Document1.docx", Administrator), recibe la sugerencia, marcada como Sugerido.
+Un cuadro con un valor propio lo conserva, con la sugerencia debajo: haga clic en ella para
+usarla. El tipo de documento se añade a las palabras clave que ya hay.</p>
+<p><b>Tipos de documento</b>: factura, recibo, orden de compra, presupuesto, estado de cuenta,
+contrato, carta, tarjeta de visita, plano y formulario, según las palabras de las primeras
+páginas y el tamaño de página (una tarjeta de visita por su tamaño, un ticket de caja por su
+página estrecha, un plano por su hoja grande). Si no está claro, no se sugiere ninguno. Un
+escaneo necesita antes su texto (Herramientas &gt; Reconocer texto (OCR)...).</p>
 <p>Un archivo puede guardar sus propiedades dos veces: en su información del documento y en sus
 metadatos XMP (un archivo PDF/A debe hacerlo). Se cambian las dos, así que siempre dicen lo
 mismo.</p>
@@ -4960,8 +4972,13 @@ página o unas pocas palabras escritas se conserva, y un archivo nunca se queda 
 informe lista las páginas eliminadas: revíselas.</li>
 <li><b>Agregar contraseña</b> y <b>Quitar contraseña</b>: como Propiedades de seguridad. Para
 quitar una contraseña de permisos, escríbala.</li>
-<li><b>Establecer propiedades del documento</b>: título, autor, asunto, palabras clave; {name} es
-el nombre del archivo.</li>
+<li><b>Establecer propiedades del documento</b>: título, autor, asunto, palabras clave;
+{name} es el nombre del archivo. <b>Si el archivo ya tiene uno</b>: conservarlo y completar solo
+lo que falta (un valor sin sentido como Untitled cuenta como vacío), o reemplazarlo. Con
+<b>Sugerir...</b> marcado, los cuadros vacíos reciben las sugerencias de Completar en
+Propiedades del documento. Con <b>Mostrar los cambios antes de guardar</b>, primero aparece una
+lista de todos los cambios: se guardan los marcados, y un valor nuevo se puede cambiar con doble
+clic.</li>
 <li><b>Exportar</b>: Word, Excel, PowerPoint, imágenes PNG o JPEG, o texto, hecho a partir del
 documento tal como lo dejaron los pasos anteriores, y guardado junto al PDF. Debe ir después de
 Buscar y censurar y de Aplicar censuras, o la copia aún tendría las palabras.</li>

@@ -4592,6 +4592,19 @@ archivi di documenti, gestori di file e motori di ricerca mostrano del file e in
 Separa le parole chiave con virgole.</p>
 <p><b>OK</b> li cambia in un solo passo, che Annulla annulla. Salva li scrive nel file, con la data
 in cui sono stati cambiati.</p>
+<p><b>Compila</b> suggerisce un titolo dall'intestazione della prima pagina (o dal nome del
+file), il tuo nome come autore (quello di Modifica &gt; Nome dell'autore delle annotazioni) e il
+tipo di documento come parola chiave. Niente viene salvato finché non fai clic su OK.</p>
+<p><b>Che cosa cambia</b>: una casella vuota, o con un valore inutile messo da un programma
+(Untitled, "Microsoft Word - Document1.docx", Administrator), riceve il suggerimento, indicato
+come Suggerito. Una casella con un valore proprio lo mantiene, con il suggerimento sotto: fai
+clic per usarlo. Il tipo di documento si aggiunge alle parole chiave già presenti.</p>
+<p><b>Tipi di documento</b>: fattura, ricevuta, ordine d'acquisto, preventivo, estratto conto,
+contratto, lettera, biglietto da visita, disegno e modulo, riconosciuti dalle parole delle prime
+pagine e dalle dimensioni della pagina (un biglietto da visita dalle dimensioni, uno scontrino
+dalla pagina stretta, un disegno dal foglio grande). Se non è chiaro, non ne viene suggerito
+nessuno. Una scansione ha bisogno prima del suo testo (Strumenti &gt; Riconosci testo
+(OCR)...).</p>
 <p>Un file può contenere le sue proprietà due volte: nelle informazioni del documento e nei
 metadati XMP (un file PDF/A deve farlo). Vengono cambiate entrambe, così dicono sempre la stessa
 cosa.</p>
@@ -4966,8 +4979,12 @@ poche parole scritte viene conservata, e un file non resta mai senza pagine. Il 
 le pagine eliminate: controllale.</li>
 <li><b>Aggiungi password</b> e <b>Rimuovi password</b>: come Proprietà di sicurezza. Per
 rimuovere una password delle autorizzazioni, digitala.</li>
-<li><b>Imposta proprietà documento</b>: titolo, autore, oggetto, parole chiave; {name} è il nome
-del file.</li>
+<li><b>Imposta proprietà documento</b>: titolo, autore, oggetto, parole chiave; {name} è il
+nome del file. <b>Se il file ne ha già uno</b>: mantenerlo e compilare solo ciò che manca (un
+valore inutile come Untitled conta come mancante), o sostituirlo. Con <b>Suggerisci...</b>
+spuntato, le caselle vuote ricevono i suggerimenti di Compila in Proprietà del documento. Con
+<b>Mostra le modifiche prima di salvare</b>, prima compare l'elenco di tutte le modifiche:
+vengono salvate quelle spuntate, e un nuovo valore si cambia con un doppio clic.</li>
 <li><b>Esporta</b>: Word, Excel, PowerPoint, immagini PNG o JPEG, o testo, creati dal documento
 così come l'hanno lasciato i passaggi precedenti, e salvati accanto al PDF. Deve venire dopo
 Cerca e oscura e Applica oscuramenti, altrimenti la copia conterrebbe ancora le parole.</li>

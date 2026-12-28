@@ -164,6 +164,39 @@ class Dialog(unittest.TestCase):
             self.assertFalse(doc_properties.show(None, v))
         self.assertEqual(v.doc.metadata["title"], OLD["title"])
 
+    def test_fill_in_suggests_where_empty_or_junk_and_offers_the_rest(self):
+        path = os.path.join(self.tmp, "Pump_Spec.pdf")
+        d = pymupdf.open()
+        page = d.new_page(width=612, height=792)
+        page.insert_text((72, 80), "PUMP STATION UPGRADE", fontsize=24)
+        for i in range(8):
+            page.insert_text((72, 120 + 14 * i), "Body text of the report.", fontsize=10)
+        d.set_metadata({"title": "Old title", "author": "Administrator"})
+        d.save(path)
+        d.close()
+        v = DocumentView(path)
+        self.views.append(v)
+        dlg = doc_properties.PropertiesDialog(None, v)
+        with mock.patch.object(doc_properties, "my_name", return_value="Keith L."):
+            dlg.fill_in()
+        # (its own title stays, the suggestion a click away; the junk author is replaced)
+        self.assertEqual(dlg.edits["title"].text(), "Old title")
+        self.assertIn("Pump Station Upgrade", dlg.notes["title"].text())
+        self.assertEqual(dlg.edits["author"].text(), "Keith L.")
+        dlg._take("title")
+        self.assertEqual(dlg.edits["title"].text(), "Pump Station Upgrade")
+        self.assertEqual(dlg.changed()["author"], "Keith L.")
+        dlg.deleteLater()
+
+    def test_fill_in_says_how_to_get_your_name_suggested(self):
+        v = self.view()
+        dlg = doc_properties.PropertiesDialog(None, v)
+        with mock.patch.object(doc_properties, "my_name", return_value=""):
+            dlg.fill_in()
+        self.assertIn("Author name for markups", dlg.fill_note.text())
+        self.assertEqual(dlg.edits["author"].text(), "Ann")
+        dlg.deleteLater()
+
 
 class Menu(unittest.TestCase):
     def test_in_the_file_menu(self):

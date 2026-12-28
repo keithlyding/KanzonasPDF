@@ -4348,6 +4348,19 @@ Dateimanager und Suchmaschinen für die Datei an und durchsuchen sie. Trennen Si
 Kommas.</p>
 <p><b>OK</b> ändert sie in einem Schritt, den Rückgängig zurücknimmt. Speichern schreibt sie mit
 dem Änderungsdatum in die Datei.</p>
+<p><b>Ausfüllen</b> schlägt einen Titel aus der Überschrift der ersten Seite (oder dem
+Dateinamen) vor, Ihren Namen als Autor (den unter Bearbeiten &gt; Autorname für Markierungen) und
+die Art des Dokuments als Stichwort. Gespeichert wird erst, wenn Sie auf OK klicken.</p>
+<p><b>Was es ändert</b>: Ein leeres Feld oder eines mit einem nichtssagenden Wert, den ein
+Programm eingetragen hat (Untitled, "Microsoft Word - Document1.docx", Administrator), erhält den
+Vorschlag, als Vorgeschlagen markiert. Ein Feld mit einem eigenen Wert behält ihn, mit dem
+Vorschlag darunter: Klicken Sie darauf, um ihn zu übernehmen. Die Art des Dokuments wird zu den
+vorhandenen Stichwörtern hinzugefügt.</p>
+<p><b>Arten von Dokumenten</b>: Rechnung, Quittung, Bestellung, Angebot, Kontoauszug, Vertrag,
+Brief, Visitenkarte, Zeichnung und Formular, erkannt an den Wörtern der ersten Seiten und an der
+Seitengröße (eine Visitenkarte an ihrer Größe, ein Kassenbon an seiner schmalen Seite, eine
+Zeichnung an ihrem großen Blatt). Ist es nicht eindeutig, wird keine vorgeschlagen. Ein Scan
+braucht zuerst seinen Text (Werkzeuge &gt; Text erkennen (OCR)...).</p>
 <p>Eine Datei kann ihre Eigenschaften zweimal enthalten: in ihren Dokumentinformationen und in
 ihren XMP-Metadaten (eine PDF/A-Datei muss das). Beide werden geändert, sodass sie immer
 übereinstimmen.</p>
@@ -4732,8 +4745,13 @@ oder ein paar geschriebenen Wörtern bleibt erhalten, und eine Datei bleibt nie 
 Bericht listet die gelöschten Seiten auf: Prüfen Sie sie.</li>
 <li><b>Kennwort hinzufügen</b> und <b>Kennwort entfernen</b>: wie Sicherheitseigenschaften. Um ein
 Berechtigungskennwort zu entfernen, geben Sie es ein.</li>
-<li><b>Dokumenteigenschaften festlegen</b>: Titel, Autor, Thema, Stichwörter; {name} ist der Name
-der Datei.</li>
+<li><b>Dokumenteigenschaften festlegen</b>: Titel, Autor, Thema, Stichwörter; {name} ist der
+Name der Datei. <b>Wenn die Datei schon einen hat</b>: behalten und nur Fehlendes ausfüllen (ein
+nichtssagender Wert wie Untitled zählt als fehlend) oder ersetzen. Mit angehaktem
+<b>Vorschlagen...</b> erhalten leere Felder die Vorschläge von Ausfüllen in den
+Dokumenteigenschaften. Mit <b>Änderungen vor dem Speichern zeigen</b> kommt zuerst eine Liste
+aller Änderungen: Die angehakten werden gespeichert, und ein neuer Wert lässt sich per
+Doppelklick ändern.</li>
 <li><b>Exportieren</b>: Word, Excel, PowerPoint, PNG- oder JPEG-Bilder oder Text, erstellt aus dem
 Dokument in dem Zustand, den die vorherigen Schritte hinterlassen haben, und neben dem PDF
 gespeichert. Der Schritt muss nach Suchen und schwärzen und Schwärzungen anwenden kommen, sonst

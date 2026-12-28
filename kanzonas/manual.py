@@ -4202,6 +4202,18 @@ file managers and search engines show for the file and search in. Separate keywo
 commas.</p>
 <p><b>OK</b> changes them in one step, which Undo takes back. Save writes them into the file, with
 the date they were changed.</p>
+<p><b>Fill in</b> suggests a title from the first page's heading (or the file's name), your
+name as author (the one in Edit &gt; Author name for markups) and what kind of document it is
+as a keyword. Nothing is saved until you click OK.</p>
+<p><b>What it changes</b>: a box that's empty, or holds junk a program put there (Untitled,
+"Microsoft Word - Document1.docx", Administrator), gets the suggestion, marked Suggested. A box
+with a value of its own keeps it, with the suggestion under it: click it to use it. The kind of
+document is added to the keywords already there.</p>
+<p><b>Kinds of document</b>: invoice, receipt, purchase order, quote, statement, contract, letter,
+business card, drawing and form, told from the words on the first pages and the page size (a
+business card by its size, a till receipt by its narrow page, a drawing by its large sheet).
+When it isn't clear, none is suggested. A scan needs its text first (Tools &gt; Recognize text
+(OCR)...).</p>
 <p>A file can hold its properties twice: in its document information and in its XMP metadata (a
 PDF/A file has to). Both are changed, so they always say the same.</p>
 <p>Below them: the file's name, folder and size, its pages and the first page's size, its PDF
@@ -4554,7 +4566,11 @@ and a file is never left without pages. The report lists the pages deleted: chec
 <li><b>Add password</b> and <b>Remove password</b>: as Security properties. To remove a
 permissions password, type it.</li>
 <li><b>Set document properties</b>: title, author, subject, keywords; {name} is the file's
-name.</li>
+name. <b>When a file has one</b>: keep it and fill in only what's missing (junk such as Untitled
+counts as missing), or replace it. With <b>Suggest...</b> ticked, empty boxes get the
+suggestions of Document properties' Fill in. With <b>Show the changes before saving</b>, a list
+of every change comes first: the ticked ones are saved, and a new value can be changed with a
+double-click.</li>
 <li><b>Export</b>: Word, Excel, PowerPoint, PNG or JPEG pictures, or text, made from the document
 as the steps before it left it, and saved next to the PDF. It must come after Search &amp; redact
 and Apply redactions, or the copy would still hold the words.</li>
