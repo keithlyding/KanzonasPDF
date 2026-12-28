@@ -12856,3 +12856,6 @@ msgstr "Solo firma"
 
 msgid "Protect with a password..."
 msgstr "Proteggi con una password..."
+
+msgid "{what}: {percent}% of its usual size (Alt+wheel changes it)"
+msgstr "{what}: {percent}% della dimensione abituale (Alt+rotellina la cambia)"

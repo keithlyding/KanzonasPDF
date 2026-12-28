@@ -2302,7 +2302,8 @@ Marcas, grupo Llamada y sellos; pestaña CAD, grupo Marcas</p>
 <ol>
 <li>Elija <b>Sello</b>.</li>
 <li>Elija un sello en Propiedades (APROBADO, BORRADOR, ...), o escriba su propio texto.</li>
-<li>Haga clic para colocarlo.</li>
+<li>Haga clic para colocarlo. Antes del clic, <b>Alt+rueda</b> lo agranda o lo reduce, como a
+una firma.</li>
 </ol>
 <p>Un sello muestra como máximo 200 caracteres de su texto, y un sello para rellenar como máximo
 20 filas.</p>
@@ -4112,6 +4113,9 @@ ancho que arrastre (la altura sigue sus proporciones).</li>
 <p>Después, la herramienta propia del modo del mouse (Mano, Seleccionar, o Editar objetos en el
 modo CAD) vuelve a estar activa, para que no coloque una segunda por accidente.</p>
 <ul>
+<li><b>Alt+rueda</b> sobre la página antes del clic agranda o reduce la firma semitransparente,
+un 10% por cada paso (de un cuarto a cuatro veces su tamaño habitual), y la barra inferior
+muestra su tamaño. Lo conserva, en todos los documentos, hasta que cierre KanzonasPDF.</li>
 <li>Para reemplazarlas más adelante, use Archivo &gt; Preferencias &gt; Usted &gt; Configurar mi
 firma... o Configurar mis iniciales....</li>
 <li>El tamaño que se usa con un clic se define en Archivo &gt; Preferencias &gt; Usted (2
@@ -5609,6 +5613,7 @@ tecla presionada. En un Mac, la tabla muestra las teclas del Mac.</p>
 <tr><td>Shift+P</td><td>Capturar área</td></tr>
 <tr><td>Ctrl+rueda</td><td>Acercar o alejar alrededor del puntero (desplazarse hacia arriba y hacia abajo en el modo del mouse CAD)</td></tr>
 <tr><td>Shift+rueda</td><td>Desplazarse a la izquierda y a la derecha</td></tr>
+<tr><td>Alt+rueda</td><td>Agrandar o reducir una firma, unas iniciales o un sello antes de colocarlos</td></tr>
 <tr><td>Shift (al dibujar)</td><td>Líneas a 45&deg;, cuadrados y círculos</td></tr>
 <tr><td>Shift+clic (herramienta de dibujo)</td><td>Empezar una marca nueva encima de una existente</td></tr>
 <tr><td>Ctrl+clic, Ctrl+arrastrar</td><td>Seleccionar varias marcas</td></tr>

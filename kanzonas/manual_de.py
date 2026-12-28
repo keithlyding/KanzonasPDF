@@ -2246,7 +2246,8 @@ Stempel; Registerkarte CAD, Gruppe Markieren</p>
 <ol>
 <li>Wählen Sie <b>Stempel</b>.</li>
 <li>Wählen Sie in den Eigenschaften einen Stempel (GENEHMIGT, ENTWURF, ...), oder geben Sie Ihren eigenen Text ein.</li>
-<li>Klicken Sie, um ihn zu platzieren.</li>
+<li>Klicken Sie, um ihn zu platzieren. Vor dem Klick macht <b>Alt+Mausrad</b> ihn größer oder kleiner, wie eine
+Unterschrift.</li>
 </ol>
 <p>Ein Stempel zeigt höchstens 200 Zeichen seines Texts, ein ausfüllbarer Stempel höchstens 20 Zeilen.</p>
 <h3 id="stamps-1">Meinen Namen hinzufügen</h3>
@@ -3915,6 +3916,9 @@ Unterschrift (Initialen unter dem Pfeil)</p>
 <p>Danach ist wieder das eigene Werkzeug des Mausmodus aktiv (Hand, Auswählen oder Objekte bearbeiten im CAD-Modus),
 damit Sie nicht versehentlich eine zweite platzieren.</p>
 <ul>
+<li><b>Alt+Mausrad</b> über der Seite vor dem Klick macht die durchscheinende Unterschrift größer oder kleiner, um 10 % je
+Raste (von einem Viertel bis zum Vierfachen ihrer üblichen Größe), und die untere Leiste zeigt, wie groß. Diese Größe
+bleibt in allen Dokumenten, bis Sie KanzonasPDF schließen.</li>
 <li>Um sie später zu ersetzen, verwenden Sie Datei &gt; Einstellungen &gt; Sie &gt; Meine Unterschrift einrichten... oder Meine
 Initialen einrichten....</li>
 <li>Die Größe für einen Klick wird unter Datei &gt; Einstellungen &gt; Sie festgelegt (anfangs 2 in für eine Unterschrift und
@@ -5338,6 +5342,7 @@ einem Mac zeigt die Tabelle die Tasten des Mac.</p>
 <tr><td>Umschalt+P</td><td>Bereich aufnehmen</td></tr>
 <tr><td>Strg+Mausrad</td><td>Um den Mauszeiger zoomen (im CAD-Mausmodus nach oben und unten blättern)</td></tr>
 <tr><td>Umschalt+Mausrad</td><td>Nach links und rechts blättern</td></tr>
+<tr><td>Alt+Mausrad</td><td>Eine Unterschrift, Initialen oder einen Stempel vor dem Platzieren vergrößern oder verkleinern</td></tr>
 <tr><td>Umschalt (beim Zeichnen)</td><td>Linien in 45&deg;-Schritten, Quadrate und Kreise</td></tr>
 <tr><td>Umschalt+Klick (Zeichenwerkzeug)</td><td>Eine neue Markierung über einer vorhandenen beginnen</td></tr>
 <tr><td>Strg+Klick, Strg+Ziehen</td><td>Mehrere Markierungen auswählen</td></tr>

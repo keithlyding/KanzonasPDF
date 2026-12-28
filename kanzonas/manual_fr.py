@@ -2114,7 +2114,8 @@ tampons ; onglet CAO, groupe Annoter</p>
 <ol>
 <li>Sélectionnez <b>Tampon</b>.</li>
 <li>Choisissez un tampon dans Propriétés (APPROUVÉ, BROUILLON, ...), ou saisissez votre propre texte.</li>
-<li>Cliquez pour le placer.</li>
+<li>Cliquez pour le placer. Avant le clic, <b>Alt+molette</b> l'agrandit ou le réduit, comme une
+signature.</li>
 </ol>
 <p>Un tampon affiche au plus 200 caractères de son texte, et un tampon à remplir au plus 20 lignes.</p>
 <h3 id="stamps-1">Ajouter mon nom</h3>
@@ -3775,6 +3776,9 @@ Signer (Initiales sous sa flèche)</p>
 <p>Ensuite, l'outil propre au mode souris (Main, Sélection, ou Modifier les objets en mode CAO) redevient
 actif, pour que vous n'en placiez pas une deuxième par erreur.</p>
 <ul>
+<li><b>Alt+molette</b> sur la page avant le clic agrandit ou réduit la signature semi-transparente, de 10 % par cran
+(d'un quart à quatre fois sa taille habituelle), et la barre du bas indique sa taille. Elle garde cette taille, dans
+tous les documents, jusqu'à la fermeture de KanzonasPDF.</li>
 <li>Pour la remplacer plus tard, utilisez Fichier &gt; Préférences &gt; Vous &gt; Configurer ma signature... ou Configurer
 mes initiales....</li>
 <li>La taille utilisée pour un clic se règle dans Fichier &gt; Préférences &gt; Vous (2 in pour une signature et
@@ -5218,6 +5222,7 @@ un Mac, le tableau affiche les touches du Mac.</p>
 <tr><td>Maj+P</td><td>Capturer une zone</td></tr>
 <tr><td>Ctrl+molette</td><td>Zoomer autour du pointeur (défilement vers le haut et vers le bas dans le mode de souris CAO)</td></tr>
 <tr><td>Maj+molette</td><td>Défilement vers la gauche et vers la droite</td></tr>
+<tr><td>Alt+molette</td><td>Agrandir ou réduire une signature, des initiales ou un tampon avant de les placer</td></tr>
 <tr><td>Maj (pendant le dessin)</td><td>Lignes à 45&deg;, carrés et cercles</td></tr>
 <tr><td>Maj+clic (outil de dessin)</td><td>Commencer une nouvelle annotation par-dessus une annotation existante</td></tr>
 <tr><td>Ctrl+clic, Ctrl+glisser</td><td>Sélectionner plusieurs annotations</td></tr>
