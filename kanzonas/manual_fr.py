@@ -4215,6 +4215,22 @@ documents, les gestionnaires de fichiers et les moteurs de recherche affichent p
 ce dans quoi ils recherchent. Séparez les mots-clés par des virgules.</p>
 <p><b>OK</b> les modifie en une seule étape, qu'Annuler défait. Enregistrer les écrit dans le
 fichier, avec la date de leur modification.</p>
+<p><b>Remplir</b> suggère un titre tiré du titre de la première page (ou du nom du
+fichier), votre nom comme auteur (celui d'Édition &gt; Nom d'auteur des annotations) et le type
+de document comme mot-clé. Rien n'est enregistré avant que vous cliquiez sur OK.</p>
+<p><b>Ce qu'il modifie</b> :</p>
+<ul>
+<li><b>Une case vide</b>, ou contenant une valeur vide de sens mise par un programme (Untitled,
+« Microsoft Word - Document1.docx », Administrator), reçoit la suggestion, marquée Suggéré.</li>
+<li><b>Une case qui a sa propre valeur</b> la garde, avec la suggestion en dessous : cliquez
+dessus pour l'utiliser.</li>
+<li><b>Mots-clés</b> : le type de document s'ajoute aux mots-clés déjà présents.</li>
+</ul>
+<p><b>Types de document</b> : facture, reçu, bon de commande, devis, relevé, contrat, lettre,
+carte de visite, plan et formulaire, reconnus d'après les mots des premières pages et la taille
+de la page (une carte de visite par sa taille, un ticket de caisse par sa page étroite, un plan
+par sa grande feuille). Si ce n'est pas clair, aucun n'est suggéré. Une numérisation a d'abord
+besoin de son texte (Outils &gt; Reconnaître le texte (OCR)...).</p>
 <p>Un fichier peut contenir ses propriétés deux fois : dans ses informations de document et dans
 ses métadonnées XMP (un fichier PDF/A y est tenu). Les deux sont modifiées, si bien qu'elles disent
 toujours la même chose.</p>
@@ -4223,7 +4239,7 @@ page, sa version de PDF, le programme avec lequel il a été créé (<b>Applicat
 écrit le PDF (<b>Producteur PDF</b>), ses dates de création et de dernière modification, sa
 protection, s'il se déclare PDF/A et s'il est balisé pour les lecteurs d'écran.</p>
 <p>Pour les modifier dans de nombreux fichiers à la fois, utilisez l'étape Définir les propriétés
-du document du <a href="#batch">Traitement par lots</a>.</p>
+du document du <a href="#batch-properties">Traitement par lots</a>.</p>
 <p class="tip">Un PDF protégé contre les modifications affiche ses propriétés mais ne permet pas de
 les modifier.</p>
 <h3 id="document-5">Comparer des documents...</h3>
@@ -4608,8 +4624,8 @@ formulaire, un numéro de page ou quelques mots écrits est conservée, et un fi
 laissé sans pages. Le rapport répertorie les pages supprimées : vérifiez-les.</li>
 <li><b>Ajouter un mot de passe</b> et <b>Supprimer le mot de passe</b> : comme Propriétés de
 sécurité. Pour supprimer un mot de passe des autorisations, saisissez-le.</li>
-<li><b>Définir les propriétés du document</b> : titre, auteur, objet, mots-clés ; {name} est le nom
-du fichier.</li>
+<li><b>Définir les propriétés du document</b> : titre, auteur, objet, mots-clés ; {name} est
+le nom du fichier. Voir <a href="#batch-properties">Propriétés de nombreux documents</a>.</li>
 <li><b>Exporter</b> : Word, Excel, PowerPoint, images PNG ou JPEG, ou texte, à partir du document
 tel que l'ont laissé les étapes précédentes, enregistré à côté du PDF. Cette étape doit venir après
 Rechercher et caviarder et Appliquer les caviardages, sinon la copie contiendrait encore les
@@ -4649,6 +4665,19 @@ les métadonnées, les fichiers joints, le texte masqué, les scripts et les ann
 situées hors des pages (voir <a href="#start-12">Annotations hors de la page</a>) de chaque fichier
 sont supprimés, même si rien n'a été trouvé à caviarder. Si l'option est décochée, les fichiers
 joints restent et ne sont pas examinés, et le rapport le signale.</p>
+<h3 id="batch-properties">Propriétés de nombreux documents</h3>
+<p>L'étape <b>Définir les propriétés du document</b> a trois options :</p>
+<ul>
+<li><b>Si le fichier en a déjà un</b> : le garder et ne remplir que ce qui manque (une valeur vide
+de sens comme Untitled compte comme manquante), ou le remplacer.</li>
+<li><b>Suggérer...</b> : cochée, les cases vides reçoivent les suggestions de
+<a href="#document-props">Remplir</a> dans Propriétés du document.</li>
+<li><b>Afficher les modifications avant d'enregistrer</b> : la liste de toutes les modifications
+vient d'abord. Celles qui sont cochées sont enregistrées, et une nouvelle valeur se modifie d'un
+double-clic.</li>
+</ul>
+<p><b>Les séquences</b> enregistrées avant la version 1.24 continuent de remplacer ce qui est là,
+sans suggestions ni liste.</p>
 <h3 id="batch-2">Séquences</h3>
 <p>Une séquence conserve une liste d'étapes avec leurs options sous un nom.</p>
 <ul>

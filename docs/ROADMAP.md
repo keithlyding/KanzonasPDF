@@ -337,6 +337,18 @@ a decision changes or a piece of work lands. Details of each version are in
   page stays one click with the current page's size, then Page size changes it (a size
   question on every Insert blank page would slow the usual case); no Slide 16:9 preset (the
   owner dropped it on 10 Dec 2026, as slide-making). In the random battery (op_page_size).
+- 1.24 (the owner, 28 Dec 2026: "automatically add certain properties if they don't exist.
+  And even offer to overwrite them", "determine like, oh, this is a receipt ... or this is a
+  business card because look at the size"; a middle-number release, his call): **Fill in
+  document properties**. File > Document properties... > Fill in (a button in that window,
+  not on the ribbon) suggests a title from the first page, the author from Edit > Author name
+  for markups, and the kind of document as a keyword; junk is replaced, real values are kept
+  and offered. Batch's Set document properties: fill in only what's missing or replace, the
+  same suggestions, and a review list before saving. The kind is told by rules (page size and
+  words), never a model or a new library; it suggests nothing when unsure. Showing the
+  properties in File Explorer (a property handler next to the thumbnail one) is not built: it
+  waits on checking whether Windows reads property handlers registered for one user only
+  (the just-me install), as the Preview pane handler found it doesn't for Outlook.
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.

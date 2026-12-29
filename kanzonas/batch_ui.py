@@ -12,7 +12,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QC
                                QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox,
                                QFileDialog, QFormLayout, QGridLayout, QGroupBox, QHBoxLayout,
                                QHeaderView, QInputDialog, QLabel, QLineEdit, QListWidget,
-                               QMenu, QMessageBox, QPlainTextEdit, QProgressBar, QPushButton,
+                               QMenu, QMessageBox, QPlainTextEdit, QProgressBar,
+                               QProgressDialog, QPushButton,
                                QRadioButton, QScrollArea, QSpinBox, QSplitter, QToolButton,
                                QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
@@ -85,6 +86,73 @@ class PasswordDialog(QDialog):
         skip.clicked.connect(self.reject)
         skip_all.clicked.connect(lambda: (setattr(self, "skip_all", True), self.reject()))
         lay.addWidget(btns)
+
+
+class ReviewDialog(QDialog):
+    """Set document properties' changes, file by file, before the run: ticked ones are
+    saved; a new value can be changed (double-click)."""
+
+    def __init__(self, parent, plan):
+        super().__init__(parent)
+        self.setWindowTitle(tr("Document properties to save"))
+        self.resize(900, 480)
+        lay = QVBoxLayout(self)
+        n = sum(len(rows) for rows in plan.values())
+        top = QLabel(tr("{changes} changes in {files} files. The ticked ones are saved; "
+                        "untick one to leave the file as it is. Unticked ones are values the "
+                        "file has of its own. Double-click a new value to change it.").format(
+            changes=n, files=sum(1 for rows in plan.values() if rows)))
+        top.setWordWrap(True)
+        lay.addWidget(top)
+        self.tree = QTreeWidget()
+        self.tree.setRootIsDecorated(False)
+        self.tree.setHeaderLabels([tr("File"), tr("Property"), tr("Now"), tr("New")])
+        for col, w in ((0, 220), (1, 90), (2, 240)):
+            self.tree.setColumnWidth(col, w)
+        self.tree.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.tree.itemDoubleClicked.connect(
+            lambda it, col: self.tree.editItem(it, 3) if col == 3 else None)
+        labels = {"title": tr("Title"), "author": tr("Author"), "subject": tr("Subject"),
+                  "keywords": tr("Keywords")}
+        for path, rows in plan.items():
+            for key, now, new, apply in rows:
+                it = QTreeWidgetItem([os.path.basename(path), labels[key], now, new])
+                it.setFlags(it.flags() | Qt.ItemIsUserCheckable | Qt.ItemIsEditable)
+                it.setCheckState(0, Qt.Checked if apply else Qt.Unchecked)
+                it.setToolTip(0, path)
+                it.setToolTip(2, now)
+                it.setData(0, Qt.UserRole, (path, key))
+                self.tree.addTopLevelItem(it)
+        lay.addWidget(self.tree)
+        row = QHBoxLayout()
+        for text, state in ((tr("Tick all"), Qt.Checked), (tr("Untick all"), Qt.Unchecked)):
+            b = QPushButton(text)
+            b.clicked.connect(lambda _c=False, st=state: self._tick_all(st))
+            row.addWidget(b)
+        row.addStretch(1)
+        bb = QDialogButtonBox()
+        bb.addButton(tr("Save these and run"), QDialogButtonBox.AcceptRole)
+        bb.addButton(QDialogButtonBox.Cancel)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        row.addWidget(bb)
+        lay.addLayout(row)
+        self.paths = list(plan)
+
+    def _tick_all(self, state):
+        for i in range(self.tree.topLevelItemCount()):
+            self.tree.topLevelItem(i).setCheckState(0, state)
+
+    def chosen(self):
+        """{path: {key: value}} of the ticked changes (every file reviewed is listed, with {}
+        when nothing is to change in it)."""
+        out = {p: {} for p in self.paths}
+        for i in range(self.tree.topLevelItemCount()):
+            it = self.tree.topLevelItem(i)
+            if it.checkState(0) == Qt.Checked:
+                path, key = it.data(0, Qt.UserRole)
+                out[path][key] = it.text(3).strip()
+        return out
 
 
 class ReportDialog(QDialog):
@@ -717,12 +785,19 @@ class BatchWindow(QDialog):
                     "another folder or file name, or tick Allow replacing the original "
                     "files.").format(name=os.path.basename(clash.path)))
                 return
+        reviewed = None
+        props = next((st["options"] for st in probe.steps
+                      if st["kind"] == "properties" and st["options"].get("review")), None)
+        if props is not None:
+            reviewed = self._review_properties(items, props)
+            if reviewed is None:
+                return
         self._remember()
         from .main_window import MainWindow
         self._batch = B.Batch(items, self.steps, out, ask_password=self._ask_password,
                               ask_overwrite=self._ask_overwrite,
                               is_open=lambda path: bool(MainWindow._tabs_showing(path)),
-                              pump=QApplication.processEvents)
+                              pump=QApplication.processEvents, reviewed=reviewed)
         self._total = len(items) + (1 if self._batch.combine is not None else 0)
         for it in self._items_widgets():
             it.setText(2, "")
@@ -732,6 +807,31 @@ class BatchWindow(QDialog):
         self.file_bar.setValue(0)
         self.all_bar.setValue(0)
         self._timer.start(0)
+
+    def _review_properties(self, items, o):
+        """Read each file's properties and what Set document properties would change, show
+        them (ReviewDialog) and return {path: {key: value}} to write, or None when canceled.
+        Files that need a password aren't listed: they're done as the step's options say."""
+        progress = QProgressDialog(tr("Reading the files' properties..."), tr("Cancel"), 0,
+                                   len(items), self)
+        progress.setWindowTitle(tr("Batch processing"))
+        progress.setMinimumDuration(400)
+        plan = {}
+        for i, it in enumerate(items):
+            if progress.wasCanceled():
+                return None
+            progress.setValue(i)
+            QApplication.processEvents()
+            rows = B.review_rows(it.path, o)
+            if rows is not None:
+                plan[it.path] = rows
+        progress.setValue(len(items))
+        if not any(plan.values()):
+            return {p: {} for p in plan}
+        dlg = ReviewDialog(self, plan)
+        if not dlg.exec():
+            return None
+        return dlg.chosen()
 
     def _set_running(self, on):
         for w in (self.files.parentWidget(), self.step_list.parentWidget(),

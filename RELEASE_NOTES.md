@@ -10,6 +10,42 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.24
+
+**New**
+- File > Document properties... has a Fill in button: it suggests a title from the first page, your name as author and what kind of document it is (invoice, receipt, business card, drawing...) as a keyword. Empty boxes and junk such as "Untitled" get the suggestion; your own values stay, with the suggestion a click away.
+- Batch processing's Set document properties step can fill in only what's missing, use the same suggestions, and show every change in a list before saving, so you tick what to keep. Add a folder with its subfolders to do a whole set of PDFs.
+
+## 1.24 (es)
+
+**Novedades**
+- Archivo > Propiedades del documento... tiene un botón Completar: sugiere un título a partir de la primera página, su nombre como autor y el tipo de documento (factura, recibo, tarjeta de visita, plano...) como palabra clave. Los cuadros vacíos y los valores sin sentido como "Untitled" reciben la sugerencia; sus propios valores se conservan, con la sugerencia a un clic.
+- El paso Establecer propiedades del documento de Procesamiento por lotes puede completar solo lo que falta, usar las mismas sugerencias y mostrar todos los cambios en una lista antes de guardar, para que marque cuáles conservar. Añada una carpeta con sus subcarpetas para procesar todo un conjunto de PDF.
+
+## 1.24 (it)
+
+**Novità**
+- File > Proprietà del documento... ha un pulsante Compila: suggerisce un titolo dalla prima pagina, il tuo nome come autore e il tipo di documento (fattura, ricevuta, biglietto da visita, disegno...) come parola chiave. Le caselle vuote e i valori inutili come "Untitled" ricevono il suggerimento; i tuoi valori restano, con il suggerimento a un clic.
+- Il passo Imposta proprietà documento di Elaborazione batch può compilare solo ciò che manca, usare gli stessi suggerimenti e mostrare tutte le modifiche in un elenco prima di salvare, così spunti quelle da tenere. Aggiungi una cartella con le sue sottocartelle per elaborare un intero gruppo di PDF.
+
+## 1.24 (zh_CN)
+
+**新功能**
+- “文件 > 文档属性...”新增“自动填写”按钮：根据第一页建议标题，以您的姓名作为作者，并将文档类型（发票、收据、名片、图纸等）作为关键词。空白的框和“Untitled”这类无意义值会填入建议；您自己的值会保留，建议只需点击即可采用。
+- 批处理的“设置文档属性”步骤可以只填写缺失的内容，使用同样的建议，并在保存前列出所有更改，由您勾选要保留的。添加文件夹并包含子文件夹，即可处理一整批 PDF。
+
+## 1.24 (de)
+
+**Neu**
+- Datei > Dokumenteigenschaften... hat eine Schaltfläche Ausfüllen: Sie schlägt einen Titel von der ersten Seite, Ihren Namen als Autor und die Art des Dokuments (Rechnung, Quittung, Visitenkarte, Zeichnung...) als Stichwort vor. Leere Felder und nichtssagende Werte wie "Untitled" erhalten den Vorschlag; Ihre eigenen Werte bleiben, mit dem Vorschlag einen Klick entfernt.
+- Der Schritt Dokumenteigenschaften festlegen der Stapelverarbeitung kann nur Fehlendes ausfüllen, dieselben Vorschläge verwenden und vor dem Speichern alle Änderungen in einer Liste zeigen, in der Sie anhaken, was bleiben soll. Fügen Sie einen Ordner samt Unterordnern hinzu, um eine ganze Reihe von PDFs zu bearbeiten.
+
+## 1.24 (fr)
+
+**Nouveautés**
+- Fichier > Propriétés du document... a un bouton Remplir : il suggère un titre tiré de la première page, votre nom comme auteur et le type de document (facture, reçu, carte de visite, plan...) comme mot-clé. Les cases vides et les valeurs vides de sens comme « Untitled » reçoivent la suggestion ; vos propres valeurs restent, avec la suggestion à un clic.
+- L'étape Définir les propriétés du document du Traitement par lots peut ne remplir que ce qui manque, utiliser les mêmes suggestions et afficher toutes les modifications dans une liste avant d'enregistrer, pour que vous cochiez celles à garder. Ajoutez un dossier avec ses sous-dossiers pour traiter tout un ensemble de PDF.
+
 ## 1.23.13
 
 **Fixed**

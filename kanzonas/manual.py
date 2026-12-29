@@ -4202,6 +4202,22 @@ file managers and search engines show for the file and search in. Separate keywo
 commas.</p>
 <p><b>OK</b> changes them in one step, which Undo takes back. Save writes them into the file, with
 the date they were changed.</p>
+<p><b>Fill in</b> suggests a title from the first page's heading (or the file's name), your
+name as author (the one in Edit &gt; Author name for markups) and what kind of document it is
+as a keyword. Nothing is saved until you click OK.</p>
+<p><b>What it changes</b>:</p>
+<ul>
+<li><b>An empty box</b>, or one with junk a program put there (Untitled, "Microsoft Word -
+Document1.docx", Administrator), gets the suggestion, marked Suggested.</li>
+<li><b>A box with a value of its own</b> keeps it, with the suggestion under it: click it to use
+it.</li>
+<li><b>Keywords</b>: the kind of document is added to the keywords already there.</li>
+</ul>
+<p><b>Kinds of document</b>: invoice, receipt, purchase order, quote, statement, contract, letter,
+business card, drawing and form, told from the words on the first pages and the page size (a
+business card by its size, a till receipt by its narrow page, a drawing by its large sheet).
+When it isn't clear, none is suggested. A scan needs its text first (Tools &gt; Recognize text
+(OCR)...).</p>
 <p>A file can hold its properties twice: in its document information and in its XMP metadata (a
 PDF/A file has to). Both are changed, so they always say the same.</p>
 <p>Below them: the file's name, folder and size, its pages and the first page's size, its PDF
@@ -4209,7 +4225,7 @@ version, the program it was made with (<b>Application</b>) and the one that wrot
 (<b>PDF producer</b>), when it was created and last changed, its protection, whether it says it
 is PDF/A and whether it is tagged for screen readers.</p>
 <p>To change them in many files at once, use the Set document properties step of
-<a href="#batch">Batch processing</a>.</p>
+<a href="#batch-properties">Batch processing</a>.</p>
 <p class="tip">A PDF protected against changes shows its properties but can't change them.</p>
 <h3 id="document-5">Compare documents...</h3>
 <p class="where">File &gt; Compare documents...; Document &gt; Compare documents...; Pages tab
@@ -4554,7 +4570,7 @@ and a file is never left without pages. The report lists the pages deleted: chec
 <li><b>Add password</b> and <b>Remove password</b>: as Security properties. To remove a
 permissions password, type it.</li>
 <li><b>Set document properties</b>: title, author, subject, keywords; {name} is the file's
-name.</li>
+name. See <a href="#batch-properties">Document properties in many files</a>.</li>
 <li><b>Export</b>: Word, Excel, PowerPoint, PNG or JPEG pictures, or text, made from the document
 as the steps before it left it, and saved next to the PDF. It must come after Search &amp; redact
 and Apply redactions, or the copy would still hold the words.</li>
@@ -4590,6 +4606,18 @@ file's metadata, attached files, hidden text, scripts and the markups kept wholl
 pages (see <a href="#start-12">Markups outside the page</a>) are removed, even when nothing was
 found to redact. Unticked, attached files stay and aren't searched, and the report warns of
 them.</p>
+<h3 id="batch-properties">Document properties in many files</h3>
+<p>The <b>Set document properties</b> step has three options:</p>
+<ul>
+<li><b>When a file has one</b>: keep it and fill in only what's missing (junk such as Untitled
+counts as missing), or replace it.</li>
+<li><b>Suggest...</b>: ticked, empty boxes get the suggestions of Document properties'
+<a href="#document-props">Fill in</a>.</li>
+<li><b>Show the changes before saving</b>: a list of every change comes first. The ticked ones are
+saved, and a new value can be changed with a double-click.</li>
+</ul>
+<p><b>Recipes</b> saved before version 1.24 keep replacing what's there, with no suggestions and no
+list.</p>
 <h3 id="batch-2">Recipes</h3>
 <p>A recipe keeps a list of steps with their options under a name.</p>
 <ul>

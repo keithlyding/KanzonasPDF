@@ -185,9 +185,17 @@ def _step_table():
             "a permissions password needs that password."), [
             _f("password", "password", tr("Permissions password"), "")]),
         "properties": (tr("Set document properties"), tr(
-            "{name} is the file's name. Empty boxes leave the property as it is."), [
+            "{name} is the file's name. An empty box is suggested (when ticked below) or left "
+            "as it is. A value that's junk a program put there, such as Untitled or "
+            "Administrator, counts as missing."), [
             _f("title", "text", tr("Title"), ""), _f("author", "text", tr("Author"), ""),
-            _f("subject", "text", tr("Subject"), ""), _f("keywords", "text", tr("Keywords"), "")]),
+            _f("subject", "text", tr("Subject"), ""), _f("keywords", "text", tr("Keywords"), ""),
+            _f("mode", "choice", tr("When a file has one"), "missing",
+               [("missing", tr("Keep it (fill in only what's missing)")),
+                ("replace", tr("Replace it"))]),
+            _f("suggest", "bool", tr("Suggest a title from the first page, your name as "
+                                     "author and the kind of document as a keyword"), True),
+            _f("review", "bool", tr("Show the changes before saving"), True)]),
         "export": (tr("Export"), tr(
             "Saves a copy in another format next to the PDF, as File > Export to does, from the "
             "document as the steps before it left it."), [
@@ -261,6 +269,9 @@ def summary(st):
     return "%s: %s" % (name, extra) if extra else name
 
 
+_NEW_PROPERTY_OPTIONS = ("mode", "suggest", "review")
+
+
 def normalized(steps):
     """steps as read from settings or a file (not trusted): unknown kinds left out, each
     option of the right type (else its default), unknown options dropped."""
@@ -272,6 +283,9 @@ def normalized(steps):
                 st["kind"] not in table:
             continue
         given = st.get("options") if isinstance(st.get("options"), dict) else {}
+        if st["kind"] == "properties" and not any(k in given for k in _NEW_PROPERTY_OPTIONS):
+            # (a recipe saved before 1.24 replaced what was there: it still does)
+            given = dict(given, mode="replace", suggest=False, review=False)
         opts = {}
         for f in table[st["kind"]][2]:
             v = given.get(f.key, f.default)
@@ -384,7 +398,7 @@ def check_steps(steps):
                 step=name))
         elif kind == "page_numbers" and not (o.get("text") or "").strip():
             problems.append(tr("{step}: type the text.").format(step=name))
-        elif kind == "properties" and not any(
+        elif kind == "properties" and not o.get("suggest") and not any(
                 (o.get(k) or "").strip() for k in ("title", "author", "subject", "keywords")):
             problems.append(tr("{step}: type at least one property.").format(step=name))
         elif kind == "combine" and not _safe_name(o.get("name") or ""):
@@ -770,7 +784,7 @@ class Batch:
     cancel: finish the current file, then stop; stop: drop the current file now."""
 
     def __init__(self, files, steps, output, ask_password=None, ask_overwrite=None,
-                 is_open=None, pump=None):
+                 is_open=None, pump=None, reviewed=None):
         self.files = [f if isinstance(f, Item) else Item(f, os.path.dirname(os.path.abspath(f)))
                       for f in files]
         self.steps = normalized(steps)
@@ -781,6 +795,10 @@ class Batch:
         self.ask_overwrite = ask_overwrite
         self.is_open = is_open
         self.pump = pump
+        # Set document properties after a review: {_key(path): {key: value}} to write for
+        # each file listed (a file not listed, one that needed a password, is done as if
+        # unreviewed)
+        self.reviewed = {self._key(p): v for p, v in (reviewed or {}).items()}
         self.cancel = False
         self.stop = False
         self.results = []
@@ -1508,12 +1526,17 @@ class Batch:
         view.set_security("", "", -1)
 
     def _do_properties(self, f, k, o):
+        from . import doc_properties as P
         view = f.view
-        base = os.path.splitext(os.path.basename(f.item.path))[0]
-        meta = {key: o[key].replace("{name}", base)
-                for key in ("title", "author", "subject", "keywords") if (o.get(key) or "").strip()}
-        if meta:
-            view.modify(lambda: view.doc.set_metadata(meta), [])
+        chosen = self.reviewed.get(self._key(f.item.path))
+        if chosen is None:
+            chosen = {key: new for key, _now, new, apply in property_changes(
+                view.doc, f.item.path, o) if apply}
+        if chosen:
+            meta = view.doc.metadata or {}
+            props = {key: meta.get(key) or "" for key in P.EDITABLE}
+            props.update(chosen)
+            view.modify(lambda: P.write(view.doc, props), [])
 
     def _do_export(self, f, k, o):
         from . import export
@@ -1583,6 +1606,32 @@ class Batch:
             res.status, res.reason = SKIPPED, str(ex)
         except Exception as ex:
             res.status, res.reason = FAILED, str(ex) or ex.__class__.__name__
+
+
+def property_changes(doc, path, o):
+    """Set document properties' changes to doc (opened from path) with the step's options o:
+    [(key, now, new, apply)] (doc_properties.changes)."""
+    from . import doc_properties as P
+    base = os.path.splitext(os.path.basename(path))[0]
+    typed = {key: o[key].replace("{name}", base) for key in P.EDITABLE
+             if (o.get(key) or "").strip()}
+    suggested = P.suggestions(doc, path) if o.get("suggest") else {}
+    return P.changes(doc.metadata or {}, typed, o.get("mode") or "missing", suggested)
+
+
+def review_rows(path, o):
+    """For the review before a run: the changes to the file at path ([(key, now, new,
+    apply)]), or None when it can't be read without a password (it's done unreviewed)."""
+    try:
+        doc = pymupdf.open(path)
+    except Exception:
+        return None                     # (not a PDF it can open: the run reports it)
+    try:
+        if doc.needs_pass:
+            return None
+        return property_changes(doc, path, o)
+    finally:
+        doc.close()
 
 
 def _page_numbers(indices):

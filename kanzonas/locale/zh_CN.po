@@ -13910,3 +13910,99 @@ msgstr "用密码保护..."
 
 msgid "{what}: {percent}% of its usual size (Alt+wheel changes it)"
 msgstr "{what}：常用大小的 {percent}%（Alt+滚轮可更改）"
+
+# ---- Document properties: Fill in, and Batch's Set document properties (1.24)
+msgid "{name} is the file's name. An empty box is suggested (when ticked below) or left as it is. A value that's junk a program put there, such as Untitled or Administrator, counts as missing."
+msgstr "{name} 为文件名。空白的框会给出建议（勾选下方选项时）或保持原样。程序填入的无意义值（如 Untitled 或 Administrator）视为缺失。"
+
+msgid "When a file has one"
+msgstr "文件已有值时"
+
+msgid "Keep it (fill in only what's missing)"
+msgstr "保留（只填写缺失的）"
+
+msgid "Suggest a title from the first page, your name as author and the kind of document as a keyword"
+msgstr "根据第一页建议标题，以您的姓名作为作者，并将文档类型作为关键词"
+
+msgid "Show the changes before saving"
+msgstr "保存前显示更改"
+
+msgid "Fill in"
+msgstr "自动填写"
+
+msgid "Suggests a title from the first page, your name as author and the kind of document as a keyword"
+msgstr "根据第一页建议标题，以您的姓名作为作者，并将文档类型作为关键词"
+
+msgid "Suggested"
+msgstr "建议值"
+
+msgid "Suggested: {value}"
+msgstr "建议：{value}"
+
+msgid "Nothing to suggest: the first page has no heading and the file's name is no title."
+msgstr "无可建议：第一页没有标题，文件名也不适合作标题。"
+
+msgid "For your name as author, set Edit > Author name for markups."
+msgstr "要以您的姓名作为作者，请设置“编辑 > 标注作者名称”。"
+
+msgid "Document properties to save"
+msgstr "要保存的文档属性"
+
+msgid "{changes} changes in {files} files. The ticked ones are saved; untick one to leave the file as it is. Unticked ones are values the file has of its own. Double-click a new value to change it."
+msgstr "{files} 个文件中有 {changes} 处更改。勾选的会被保存；取消勾选则该文件保持原样。未勾选的是文件自己已有的值。双击新值可修改。"
+
+msgid "Property"
+msgstr "属性"
+
+msgid "Now"
+msgstr "当前"
+
+msgid "New"
+msgstr "新值"
+
+msgid "Save these and run"
+msgstr "保存这些并运行"
+
+msgid "Reading the files' properties..."
+msgstr "正在读取文件属性..."
+
+# (the kinds of document, as they go into Keywords: Letter is one written, not the paper size)
+msgctxt "kind"
+msgid "Invoice"
+msgstr "发票"
+
+msgctxt "kind"
+msgid "Receipt"
+msgstr "收据"
+
+msgctxt "kind"
+msgid "Purchase order"
+msgstr "采购订单"
+
+msgctxt "kind"
+msgid "Quote"
+msgstr "报价单"
+
+msgctxt "kind"
+msgid "Statement"
+msgstr "对账单"
+
+msgctxt "kind"
+msgid "Contract"
+msgstr "合同"
+
+msgctxt "kind"
+msgid "Letter"
+msgstr "信函"
+
+msgctxt "kind"
+msgid "Business card"
+msgstr "名片"
+
+msgctxt "kind"
+msgid "Drawing"
+msgstr "图纸"
+
+msgctxt "kind"
+msgid "Form"
+msgstr "表单"

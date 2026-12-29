@@ -12795,3 +12795,99 @@ msgstr "Proteger con una contraseña..."
 
 msgid "{what}: {percent}% of its usual size (Alt+wheel changes it)"
 msgstr "{what}: {percent}% de su tamaño habitual (Alt+rueda lo cambia)"
+
+# ---- Document properties: Fill in, and Batch's Set document properties (1.24)
+msgid "{name} is the file's name. An empty box is suggested (when ticked below) or left as it is. A value that's junk a program put there, such as Untitled or Administrator, counts as missing."
+msgstr "{name} es el nombre del archivo. Un cuadro vacío se sugiere (si está marcado abajo) o se deja como está. Un valor sin sentido que puso un programa, como Untitled o Administrator, cuenta como vacío."
+
+msgid "When a file has one"
+msgstr "Si el archivo ya tiene uno"
+
+msgid "Keep it (fill in only what's missing)"
+msgstr "Conservarlo (completar solo lo que falta)"
+
+msgid "Suggest a title from the first page, your name as author and the kind of document as a keyword"
+msgstr "Sugerir un título de la primera página, su nombre como autor y el tipo de documento como palabra clave"
+
+msgid "Show the changes before saving"
+msgstr "Mostrar los cambios antes de guardar"
+
+msgid "Fill in"
+msgstr "Completar"
+
+msgid "Suggests a title from the first page, your name as author and the kind of document as a keyword"
+msgstr "Sugiere un título de la primera página, su nombre como autor y el tipo de documento como palabra clave"
+
+msgid "Suggested"
+msgstr "Sugerido"
+
+msgid "Suggested: {value}"
+msgstr "Sugerido: {value}"
+
+msgid "Nothing to suggest: the first page has no heading and the file's name is no title."
+msgstr "Nada que sugerir: la primera página no tiene encabezado y el nombre del archivo no sirve de título."
+
+msgid "For your name as author, set Edit > Author name for markups."
+msgstr "Para que se sugiera su nombre como autor, use Editar > Nombre del autor de las marcas."
+
+msgid "Document properties to save"
+msgstr "Propiedades del documento que se guardarán"
+
+msgid "{changes} changes in {files} files. The ticked ones are saved; untick one to leave the file as it is. Unticked ones are values the file has of its own. Double-click a new value to change it."
+msgstr "{changes} cambios en {files} archivos. Se guardan los marcados; desmarque uno para dejar el archivo como está. Los desmarcados son valores propios del archivo. Haga doble clic en un valor nuevo para cambiarlo."
+
+msgid "Property"
+msgstr "Propiedad"
+
+msgid "Now"
+msgstr "Ahora"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "Save these and run"
+msgstr "Guardar estos y ejecutar"
+
+msgid "Reading the files' properties..."
+msgstr "Leyendo las propiedades de los archivos..."
+
+# (the kinds of document, as they go into Keywords: Letter is one written, not the paper size)
+msgctxt "kind"
+msgid "Invoice"
+msgstr "Factura"
+
+msgctxt "kind"
+msgid "Receipt"
+msgstr "Recibo"
+
+msgctxt "kind"
+msgid "Purchase order"
+msgstr "Orden de compra"
+
+msgctxt "kind"
+msgid "Quote"
+msgstr "Presupuesto"
+
+msgctxt "kind"
+msgid "Statement"
+msgstr "Estado de cuenta"
+
+msgctxt "kind"
+msgid "Contract"
+msgstr "Contrato"
+
+msgctxt "kind"
+msgid "Letter"
+msgstr "Carta"
+
+msgctxt "kind"
+msgid "Business card"
+msgstr "Tarjeta de visita"
+
+msgctxt "kind"
+msgid "Drawing"
+msgstr "Plano"
+
+msgctxt "kind"
+msgid "Form"
+msgstr "Formulario"

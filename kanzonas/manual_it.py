@@ -4592,6 +4592,23 @@ archivi di documenti, gestori di file e motori di ricerca mostrano del file e in
 Separa le parole chiave con virgole.</p>
 <p><b>OK</b> li cambia in un solo passo, che Annulla annulla. Salva li scrive nel file, con la data
 in cui sono stati cambiati.</p>
+<p><b>Compila</b> suggerisce un titolo dall'intestazione della prima pagina (o dal nome del
+file), il tuo nome come autore (quello di Modifica &gt; Nome dell'autore delle annotazioni) e il
+tipo di documento come parola chiave. Niente viene salvato finché non fai clic su OK.</p>
+<p><b>Che cosa cambia</b>:</p>
+<ul>
+<li><b>Una casella vuota</b>, o con un valore inutile messo da un programma (Untitled, "Microsoft
+Word - Document1.docx", Administrator), riceve il suggerimento, indicato come Suggerito.</li>
+<li><b>Una casella con un valore proprio</b> lo mantiene, con il suggerimento sotto: fai clic per
+usarlo.</li>
+<li><b>Parole chiave</b>: il tipo di documento si aggiunge alle parole chiave già presenti.</li>
+</ul>
+<p><b>Tipi di documento</b>: fattura, ricevuta, ordine d'acquisto, preventivo, estratto conto,
+contratto, lettera, biglietto da visita, disegno e modulo, riconosciuti dalle parole delle prime
+pagine e dalle dimensioni della pagina (un biglietto da visita dalle dimensioni, uno scontrino
+dalla pagina stretta, un disegno dal foglio grande). Se non è chiaro, non ne viene suggerito
+nessuno. Una scansione ha bisogno prima del suo testo (Strumenti &gt; Riconosci testo
+(OCR)...).</p>
 <p>Un file può contenere le sue proprietà due volte: nelle informazioni del documento e nei
 metadati XMP (un file PDF/A deve farlo). Vengono cambiate entrambe, così dicono sempre la stessa
 cosa.</p>
@@ -4600,7 +4617,7 @@ la versione PDF, il programma con cui è stato creato (<b>Applicazione</b>) e qu
 scritto il PDF (<b>Produttore PDF</b>), quando è stato creato e modificato l'ultima volta, la sua
 protezione, se dichiara di essere PDF/A e se ha i tag per i lettori di schermo.</p>
 <p>Per cambiarle in molti file insieme, usa il passo Imposta proprietà documento di
-<a href="#batch">Elaborazione batch</a>.</p>
+<a href="#batch-properties">Elaborazione batch</a>.</p>
 <p class="tip">Un PDF protetto dalle modifiche mostra le sue proprietà ma non si possono
 cambiare.</p>
 <h3 id="document-5">Confronta documenti...</h3>
@@ -4966,8 +4983,8 @@ poche parole scritte viene conservata, e un file non resta mai senza pagine. Il 
 le pagine eliminate: controllale.</li>
 <li><b>Aggiungi password</b> e <b>Rimuovi password</b>: come Proprietà di sicurezza. Per
 rimuovere una password delle autorizzazioni, digitala.</li>
-<li><b>Imposta proprietà documento</b>: titolo, autore, oggetto, parole chiave; {name} è il nome
-del file.</li>
+<li><b>Imposta proprietà documento</b>: titolo, autore, oggetto, parole chiave; {name} è il
+nome del file. Vedi <a href="#batch-properties">Proprietà del documento in molti file</a>.</li>
 <li><b>Esporta</b>: Word, Excel, PowerPoint, immagini PNG o JPEG, o testo, creati dal documento
 così come l'hanno lasciato i passaggi precedenti, e salvati accanto al PDF. Deve venire dopo
 Cerca e oscura e Applica oscuramenti, altrimenti la copia conterrebbe ancora le parole.</li>
@@ -5005,6 +5022,18 @@ selezionato all'inizio), i metadati, gli allegati, il testo nascosto, gli script
 conservate del tutto fuori dalle loro pagine (vedi <a href="#start-12">Annotazioni fuori dalla
 pagina</a>) di ogni file vengono rimossi, anche se non è stato trovato nulla da oscurare. Se è
 deselezionato, gli allegati restano e non vengono analizzati, e il rapporto lo segnala.</p>
+<h3 id="batch-properties">Proprietà del documento in molti file</h3>
+<p>Il passo <b>Imposta proprietà documento</b> ha tre opzioni:</p>
+<ul>
+<li><b>Se il file ne ha già uno</b>: mantenerlo e compilare solo ciò che manca (un valore inutile
+come Untitled conta come mancante), o sostituirlo.</li>
+<li><b>Suggerisci...</b>: se spuntato, le caselle vuote ricevono i suggerimenti di
+<a href="#document-props">Compila</a> in Proprietà del documento.</li>
+<li><b>Mostra le modifiche prima di salvare</b>: prima compare l'elenco di tutte le modifiche.
+Vengono salvate quelle spuntate, e un nuovo valore si cambia con un doppio clic.</li>
+</ul>
+<p><b>Le sequenze</b> salvate prima della versione 1.24 continuano a sostituire ciò che c'è,
+senza suggerimenti né elenco.</p>
 <h3 id="batch-2">Sequenze</h3>
 <p>Una sequenza conserva un elenco di passaggi con le loro opzioni sotto un nome.</p>
 <ul>
