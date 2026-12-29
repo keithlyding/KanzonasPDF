@@ -498,6 +498,11 @@ The owner sets this list; nothing below is promised until it's here.
   UTC (midnight EST), 2,000 steps per run with seeds new each night from the date: three runs
   on Linux (one tagged), one on Windows, one on macOS. A failure goes into one open issue
   labeled "battery", with the seed and step: a known bug, fixed like any other.
+- **PDF Editor Arena** (owner, 29 Dec 2026): an open, MIT-licensed set of tests for PDF
+  editors, graded on the files they save, in its own repository
+  (https://github.com/pdf-editor-arena/PDF_Editor_Arena). KanzonasPDF is graded there like
+  every other editor, through `tools/arena_adapter.py` (the app's own steps; its test is
+  tests/test_arena_adapter.py). A failure there is a bug here, fixed like any other.
 - **No slop** (owner, 13 Nov: "please add a search for slop in future testing"; what AI tools
   leave behind): `tools/slop_check.py`, its hard rules in every build (tests/test_slop.py), its
   soft report read before each release (see AGENTS.md).
