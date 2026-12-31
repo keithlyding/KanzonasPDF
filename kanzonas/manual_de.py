@@ -1623,7 +1623,7 @@ Seite. Rückgängig holt sie zurück.</p>
 <h3 id="review-10">Kommentare reduzieren</h3>
 <p class="where">Überprüfen &gt; Kommentare reduzieren...; Registerkarte Überprüfen &gt; Verwalten</p>
 <p>Macht Kommentare und Markierungen zu einem dauerhaften Teil der Seite, während Formularfelder ausfüllbar bleiben.
-(<b>Dokument &gt; Reduzieren...</b> reduziert auch Formularfelder.) Text in einem reduzierten Textfeld oder
+(<b>Dokument &gt; Reduzieren...</b> reduziert auch Formularfelder, mit den Markierungen oder ohne sie.) Text in einem reduzierten Textfeld oder
 Legendenfeld lässt sich, in jeder Sprache, weiterhin wie eingegeben kopieren und durchsuchen.</p>
 <p>Noch nicht angewendete Schwärzungsmarkierungen werden nie reduziert: Eingebrannt sähen sie aus wie eine
 Schwärzung, unter der der Text noch liegt. Gibt es welche, wird zuerst nachgefragt:</p>
@@ -4288,7 +4288,27 @@ Seitenzeichnung und Text, Anlagen und alles Übrige, und fragt, ob die kleinere 
 werden soll.</p>
 <h3 id="document-flatten">Reduzieren</h3>
 <p class="where">Dokument &gt; Reduzieren...; Werkzeuge &gt; Reduzieren...; Registerkarte Seiten &gt; Konvertieren</p>
-<p><b>Reduzieren</b> macht Markierungen zum Bestandteil der Seite.</p>
+<p><b>Reduzieren</b> macht Markierungen, Formularfelder oder beides zum festen Bestandteil der
+Seite. Sie sehen gleich aus, aber kein PDF-Programm erkennt sie mehr als Markierungen oder
+Felder.</p>
+<ul>
+<li><b>Markierungen und Formularfelder</b>: alle Kommentare und Markierungen und alles, was im
+Formular eingegeben, angekreuzt oder ausgewählt wurde.</li>
+<li><b>Nur Formularfelder (Markierungen bleiben Markierungen)</b>: Die Antworten im Formular werden
+Teil der Seite, Kommentare und Markierungen bleiben bearbeitbar. Damit verschicken Sie ein
+ausgefülltes Formular, dessen Antworten sich im Formular nicht mehr ändern lassen.</li>
+<li><b>Seiten</b>: alle Seiten oder nur die aktuelle Seite. Mit nur der aktuellen Seite bleiben die
+Felder der anderen Seiten ausfüllbar.</li>
+</ul>
+<p><b>Schwärzungsmarkierungen</b>, die noch nicht angewendet sind, werden nie reduziert: Es fragt,
+ob sie zuerst angewendet oder als Markierungen behalten werden sollen.</p>
+<p><b>Rückgängig</b> funktioniert, bis Sie die Datei schließen. Wenn Sie das Formular vielleicht
+noch einmal ausfüllen, speichern Sie zuerst eine Kopie (Datei &gt; Speichern unter...).</p>
+<p><b>Nur Kommentare und Markierungen</b>, mit weiter ausfüllbarem Formular:
+<a href="#review-10">Kommentare reduzieren</a>. Dort steht auch, warum Reduzieren keine Sperre
+ist.</p>
+<p><b>Viele Dateien</b>: Werkzeuge &gt; Stapelverarbeitung..., Schritt Formularfelder reduzieren
+(siehe <a href="#batch-1">Schritte</a>).</p>
 <h3 id="document-3">Als PDF/A speichern</h3>
 <p class="where">Datei &gt; Als PDF/A speichern...</p>
 <p>Speichert eine Archivkopie nach PDF/A-2b (ISO 19005-2, Stufe B), dem Standard, der ein Dokument

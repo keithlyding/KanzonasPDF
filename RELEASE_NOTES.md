@@ -10,6 +10,84 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.24.2
+
+**New**
+- Print can print at a custom scale: choose Custom scale under Size and type a percentage, such as 100%, 99.5% or 101%. The page prints at exactly that size, never fitted, so drawings and templates keep their scale. (Thanks to @Stab-Rabbit-coding for asking, #253.)
+
+## 1.24.2 (es)
+
+**Novedades**
+- Imprimir puede imprimir a una escala personalizada: elija Escala personalizada en Tamaño y escriba un porcentaje, como 100%, 99,5% o 101%. La página se imprime exactamente a ese tamaño, nunca ajustada, de modo que los planos y las plantillas conservan su escala. (Gracias a @Stab-Rabbit-coding por pedirlo, #253.)
+
+## 1.24.2 (it)
+
+**Novità**
+- Stampa può stampare a una scala personalizzata: scegli Scala personalizzata in Dimensioni e scrivi una percentuale, come 100%, 99,5% o 101%. La pagina viene stampata esattamente a quella dimensione, mai adattata, così disegni e modelli mantengono la loro scala. (Grazie a @Stab-Rabbit-coding per la richiesta, #253.)
+
+## 1.24.2 (zh_CN)
+
+**新功能**
+- 打印可以按自定义比例打印：在“大小”中选择“自定义比例”并输入百分比，例如 100%、99.5% 或 101%。页面严格按该大小打印，从不缩放，因此图纸和模板保持其比例。（感谢 @Stab-Rabbit-coding 提出，#253。）
+
+## 1.24.2 (de)
+
+**Neu**
+- Drucken kann mit einem benutzerdefinierten Maßstab drucken: Wählen Sie unter Größe Benutzerdefinierter Maßstab und geben Sie einen Prozentwert ein, etwa 100%, 99,5% oder 101%. Die Seite wird genau in dieser Größe gedruckt, nie angepasst, sodass Zeichnungen und Vorlagen maßstabsgetreu bleiben. (Danke an @Stab-Rabbit-coding für die Anregung, #253.)
+
+## 1.24.2 (fr)
+
+**Nouveautés**
+- Imprimer peut imprimer à une échelle personnalisée : choisissez Échelle personnalisée sous Taille et saisissez un pourcentage, comme 100 %, 99,5 % ou 101 %. La page s'imprime exactement à cette taille, jamais ajustée, pour que les plans et les gabarits gardent leur échelle. (Merci à @Stab-Rabbit-coding pour la demande, #253.)
+
+## 1.24.1
+
+**New**
+- Document > Flatten... can flatten form fields only: what was typed, ticked or picked becomes part of the page, and comments and markups stay editable. On the current page only, the other pages' fields stay fillable.
+
+**Fixed**
+- The user manual's Flatten section now says that Flatten also flattens form fields, and what each choice does.
+
+## 1.24.1 (es)
+
+**Novedades**
+- Documento > Acoplar... puede acoplar solo los campos de formulario: lo escrito, marcado o elegido pasa a formar parte de la página, y los comentarios y las marcas siguen siendo editables. Con solo la página actual, los campos de las demás páginas se pueden seguir rellenando.
+
+**Corregido**
+- La sección Acoplar del manual de usuario ahora dice que Acoplar también acopla los campos de formulario, y qué hace cada opción.
+
+## 1.24.1 (it)
+
+**Novità**
+- Documento > Appiattisci... può appiattire solo i campi modulo: ciò che è stato scritto, spuntato o scelto diventa parte della pagina, e commenti e annotazioni restano modificabili. Con solo la pagina corrente, i campi delle altre pagine restano compilabili.
+
+**Corretto**
+- La sezione Appiattisci del manuale utente ora dice che Appiattisci appiattisce anche i campi modulo, e cosa fa ogni scelta.
+
+## 1.24.1 (zh_CN)
+
+**新功能**
+- “文档 > 拼合...”可以仅拼合表单域：输入、勾选或选择的内容成为页面的一部分，注释和标注仍可编辑。选择仅当前页面时，其他页面上的表单域仍可填写。
+
+**修复**
+- 用户手册的“拼合”部分现在说明“拼合”也会拼合表单域，以及每个选项的作用。
+
+## 1.24.1 (de)
+
+**Neu**
+- Dokument > Reduzieren... kann nur die Formularfelder reduzieren: Was eingegeben, angekreuzt oder ausgewählt wurde, wird Teil der Seite, Kommentare und Markierungen bleiben bearbeitbar. Mit nur der aktuellen Seite bleiben die Felder der anderen Seiten ausfüllbar.
+
+**Behoben**
+- Der Abschnitt Reduzieren im Benutzerhandbuch sagt jetzt, dass Reduzieren auch Formularfelder reduziert, und was jede Wahl bewirkt.
+
+## 1.24.1 (fr)
+
+**Nouveautés**
+- Document > Aplatir... peut n'aplatir que les champs de formulaire : ce qui a été saisi, coché ou choisi fait partie de la page, et les commentaires et les annotations restent modifiables. Avec la page actuelle seulement, les champs des autres pages restent remplissables.
+
+**Corrections**
+- La section Aplatir du manuel utilisateur dit maintenant qu'Aplatir aplatit aussi les champs de formulaire, et ce que fait chaque choix.
+
 ## 1.24
 
 **New**

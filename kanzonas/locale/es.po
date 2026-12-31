@@ -3529,32 +3529,6 @@ msgstr "Las páginas elegidas ya tienen texto, así que no hay nada que reconoce
 msgid "Current page only"
 msgstr "Solo la página actual"
 
-#: main_window.py:2290
-msgid ""
-"Flatten annotations and form fields into the page.\n"
-"They'll look the same, but no PDF program sees them as markups or fields any\n"
-"more: they can't be edited, moved or filled in as such.\n"
-"\n"
-"Not a security lock: programs that edit page content (Acrobat, PDF-XChange)\n"
-"can still change the page. To make changes detectable, digitally sign it\n"
-"with the lock against changes (certify).\n"
-"\n"
-"(Undo works until you close the file.)\n"
-"\n"
-"Which pages?"
-msgstr ""
-"Acoplar las anotaciones y los campos de formulario en la página.\n"
-"Se verán igual, pero ningún programa de PDF los reconocerá como marcas o campos:\n"
-"no se podrán editar, mover ni rellenar como tales.\n"
-"\n"
-"No es un bloqueo de seguridad: los programas que editan el contenido de la página\n"
-"(Acrobat, PDF-XChange) aún pueden cambiarla. Para que los cambios se puedan detectar,\n"
-"fírmelo digitalmente con el bloqueo contra cambios (certificar).\n"
-"\n"
-"(Deshacer funciona hasta que cierre el archivo.)\n"
-"\n"
-"¿Qué páginas?"
-
 #: main_window.py:2303
 msgid "Flattened"
 msgstr "Acoplado"
@@ -12899,3 +12873,35 @@ msgstr "Escala personalizada"
 #: print_dialog.py
 msgid "The page printed at exactly this size, never fitted: 100% is its true size. What doesn't fit the paper is cut off. To check a printer, print a ruler or a known length and measure it; if it comes out 1% short, print at 101%."
 msgstr "La página se imprime exactamente a este tamaño, nunca ajustada: 100% es su tamaño real. Lo que no cabe en el papel se corta. Para comprobar una impresora, imprima una regla o una longitud conocida y mídala; si sale un 1% corta, imprima al 101%."
+
+#: main_window.py
+msgid "Markups and form fields"
+msgstr "Marcas y campos de formulario"
+
+#: main_window.py
+msgid "Form fields only (markups stay markups)"
+msgstr "Solo campos de formulario (las marcas siguen siendo marcas)"
+
+#: main_window.py
+msgid "Flatten:"
+msgstr "Acoplar:"
+
+#: main_window.py
+msgid "What was typed, ticked or picked in the form becomes part of the page; comments and markups stay editable"
+msgstr "Lo escrito, marcado o elegido en el formulario pasa a formar parte de la página; los comentarios y las marcas siguen siendo editables"
+
+#: main_window.py
+msgid "This document has no form fields"
+msgstr "Este documento no tiene campos de formulario"
+
+#: main_window.py
+msgid "This page has no form fields to flatten."
+msgstr "Esta página no tiene campos de formulario que acoplar."
+
+#: main_window.py
+msgid "What you flatten becomes part of the page. It looks the same, but no PDF program sees it as a markup or a field any more: it can't be edited, moved or filled in as one."
+msgstr "Lo que acopla pasa a formar parte de la página. Se ve igual, pero ningún programa de PDF lo reconoce ya como una marca o un campo: no se puede editar, mover ni rellenar como tal."
+
+#: main_window.py
+msgid "Not a security lock: programs that edit page content (Acrobat, PDF-XChange) can still change the page. To make changes detectable, digitally sign it with the lock against changes (certify). Undo works until you close the file."
+msgstr "No es un bloqueo de seguridad: los programas que editan el contenido de la página (Acrobat, PDF-XChange) aún pueden cambiarla. Para que los cambios se puedan detectar, fírmelo digitalmente con el bloqueo contra cambios (certificar). Deshacer funciona hasta que cierre el archivo."

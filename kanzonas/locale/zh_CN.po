@@ -6639,32 +6639,6 @@ msgstr "识别"
 msgid "Current page only"
 msgstr "仅当前页"
 
-#: main_window.py:3851
-msgid ""
-"Flatten annotations and form fields into the page.\n"
-"They'll look the same, but no PDF program sees them as markups or fields any\n"
-"more: they can't be edited, moved or filled in as such.\n"
-"\n"
-"Not a security lock: programs that edit page content (Acrobat, PDF-XChange)\n"
-"can still change the page. To make changes detectable, digitally sign it\n"
-"with the lock against changes (certify).\n"
-"\n"
-"(Undo works until you close the file.)\n"
-"\n"
-"Which pages?"
-msgstr ""
-"将注释和表单域拼合到页面中。\n"
-"它们看起来不变，但任何 PDF 程序都不再将其视为标注或表单域：\n"
-"无法再对其进行编辑、移动或填写。\n"
-"\n"
-"这不是安全锁定：能编辑页面内容的程序（Acrobat、PDF-XChange）\n"
-"仍可更改页面。若要使更改可被检测到，请使用禁止更改锁定\n"
-"对其进行数字签名（认证）。\n"
-"\n"
-"（关闭文件前均可撤销。）\n"
-"\n"
-"哪些页面？"
-
 #: main_window.py:3864
 msgid "Flattened"
 msgstr "已拼合"
@@ -14014,3 +13988,35 @@ msgstr "自定义比例"
 #: print_dialog.py
 msgid "The page printed at exactly this size, never fitted: 100% is its true size. What doesn't fit the paper is cut off. To check a printer, print a ruler or a known length and measure it; if it comes out 1% short, print at 101%."
 msgstr "页面严格按此大小打印，从不缩放：100% 即实际尺寸。纸张容纳不下的部分会被裁掉。若要检查打印机，请打印一把尺子或一段已知长度并测量；如果短了 1%，请按 101% 打印。"
+
+#: main_window.py
+msgid "Markups and form fields"
+msgstr "标注和表单域"
+
+#: main_window.py
+msgid "Form fields only (markups stay markups)"
+msgstr "仅表单域（标注仍为标注）"
+
+#: main_window.py
+msgid "Flatten:"
+msgstr "拼合："
+
+#: main_window.py
+msgid "What was typed, ticked or picked in the form becomes part of the page; comments and markups stay editable"
+msgstr "表单中输入、勾选或选择的内容会成为页面的一部分；注释和标注仍可编辑"
+
+#: main_window.py
+msgid "This document has no form fields"
+msgstr "此文档没有表单域"
+
+#: main_window.py
+msgid "This page has no form fields to flatten."
+msgstr "此页面没有可拼合的表单域。"
+
+#: main_window.py
+msgid "What you flatten becomes part of the page. It looks the same, but no PDF program sees it as a markup or a field any more: it can't be edited, moved or filled in as one."
+msgstr "拼合的内容会成为页面的一部分。外观不变，但任何 PDF 程序都不再将其识别为标注或表单域：无法再作为标注或表单域编辑、移动或填写。"
+
+#: main_window.py
+msgid "Not a security lock: programs that edit page content (Acrobat, PDF-XChange) can still change the page. To make changes detectable, digitally sign it with the lock against changes (certify). Undo works until you close the file."
+msgstr "这不是安全锁定：能编辑页面内容的程序（Acrobat、PDF-XChange）仍可更改页面。若要使更改可被检测到，请使用禁止更改锁定对其进行数字签名（认证）。关闭文件前均可撤销。"

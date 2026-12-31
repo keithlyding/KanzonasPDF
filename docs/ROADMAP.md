@@ -349,6 +349,15 @@ a decision changes or a piece of work lands. Details of each version are in
   properties in File Explorer (a property handler next to the thumbnail one) is not built: it
   waits on checking whether Windows reads property handlers registered for one user only
   (the just-me install), as the Preview pane handler found it doesn't for Outlook.
+- 1.24.1 (the owner, 30 Dec 2026: "Once I use form fields, can I flatten what I wrote in
+  them?", then "Yes, fix the manual and add the fields-only choice"): **Document > Flatten...**
+  offers Form fields only (markups stay markups) beside Markups and form fields, for all pages
+  or the current page (the other pages' fields stay fillable). A choice in the existing window,
+  no new button. The manual's Flatten section now says it flattens form fields too.
+- 1.24.2 (#253, @Stab-Rabbit-coding; the owner asked for it on 30 Dec 2026): **Print** gets
+  Custom scale beside Fit to paper and Actual size, with a percent box (two decimals): the page
+  prints at exactly that size, centered and never fitted, cut where it doesn't fit. A choice in
+  the existing Size list, no new button.
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.

@@ -13794,11 +13794,17 @@ class DocumentView(QScrollArea):
                 self.doc.xref_set_key(target, "T", pymupdf.get_pdf_str(name))
                 renamed.add(target)
 
-    def flatten(self, pages=None, widgets=True):
+    def flatten(self, pages=None, widgets=True, annots=True):
         """Burn annotations (and form fields unless widgets=False) into the page content
         (pages=None: all pages). Redaction marks not applied yet stay marks: burned in, they
-        would look like a redaction with the text still under them. Undo works until the
-        file is closed."""
+        would look like a redaction with the text still under them. annots=False burns in
+        the form fields only, and the markups stay markups. Undo works until the file is
+        closed."""
+        if not annots:
+            if widgets:
+                self.clear_selection()
+                self.modify(lambda: self._flatten_fields(pages), structural=True)
+            return
         def do():
             # a page PyMuPDF still holds in a reference cycle (an Annot and its Page) stays
             # loaded through the bake and keeps its old list of markups: free those first
@@ -13881,6 +13887,79 @@ class DocumentView(QScrollArea):
                                         "page": ln["page"], "to": ln.get("to", pymupdf.Point(0, 0))})
         self.clear_selection()
         self.modify(do, structural=True)
+
+    def _flatten_fields(self, pages=None):
+        """Burn the form fields of these pages (None: all) into the page content; markups,
+        and the fields of the other pages, stay as they are. MuPDF's bake works on the
+        whole document and drops the form (/AcroForm) along with the fields: the other
+        pages' fields are kept out of its sight (off their page's /Annots for the moment),
+        and the form is put back with the fields left."""
+        doc = self.doc
+        fields = smart_forms.read_form(doc)
+        chosen = set(range(doc.page_count) if pages is None else pages)
+        hidden = {}                 # page xref: its /Annots as it was
+        burned = set()              # widget xrefs burned in
+        for i in range(doc.page_count):
+            page = doc[i]
+            items = page.annot_xrefs()
+            xref = page.xref
+            del page
+            ws = [x for x, k, *_ in items if k == pymupdf.PDF_ANNOT_WIDGET]
+            if not ws:
+                continue
+            if i in chosen:
+                burned.update(ws)
+                continue
+            hidden[xref] = doc.xref_get_key(xref, "Annots")
+            keep = " ".join(f"{x} 0 R" for x, k, *_ in items if k != pymupdf.PDF_ANNOT_WIDGET)
+            doc.xref_set_key(xref, "Annots", f"[{keep}]")
+        if not burned:
+            for xref, (typ, val) in hidden.items():
+                doc.xref_set_key(xref, "Annots", val)
+            return
+        cat = doc.pdf_catalog()
+        typ, form = doc.xref_get_key(cat, "AcroForm")
+        _collect_all()
+        try:
+            doc.bake(annots=False, widgets=True)
+        finally:
+            for xref, (t, val) in hidden.items():
+                doc.xref_set_key(xref, "Annots", val)
+        if hidden and typ in ("dict", "xref"):
+            doc.xref_set_key(cat, "AcroForm", form)
+            self._drop_fields(burned)
+        smart_forms.forget_removed(doc, fields)
+
+    def _drop_fields(self, gone):
+        """Take these widgets out of the form: out of /AcroForm /Fields, and out of their
+        parent's /Kids (a parent with no kids left goes too, from its own parent's /Kids
+        or from /Fields)."""
+        doc = self.doc
+        gone = set(gone)
+
+        def refs(text):
+            return [int(r) for r in re.findall(r"(\d+) 0 R", text)]
+
+        parents = {p for x in gone if (p := self._parent_xref(x)) is not None}
+        while parents:
+            above = set()
+            for p in parents:
+                typ, kids = doc.xref_get_key(p, "Kids")
+                if typ != "array":
+                    continue
+                left = [k for k in refs(kids) if k not in gone]
+                doc.xref_set_key(p, "Kids", "[" + " ".join(f"{k} 0 R" for k in left) + "]")
+                if not left:
+                    gone.add(p)
+                    if (q := self._parent_xref(p)) is not None:
+                        above.add(q)
+            parents = above
+        cat = doc.pdf_catalog()
+        typ, arr = doc.xref_get_key(cat, "AcroForm/Fields")
+        if typ == "array":
+            left = [r for r in refs(arr) if r not in gone]
+            doc.xref_set_key(cat, "AcroForm/Fields",
+                             "[" + " ".join(f"{r} 0 R" for r in left) + "]")
 
     LINK_KEYS = ("KZGroup", "KZLook", "KZUnder", "KZText", "KZOn", "BS", "C", "Border")
 

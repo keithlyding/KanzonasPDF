@@ -1497,7 +1497,7 @@ page. Undo brings them back.</p>
 <h3 id="review-10">Flatten comments</h3>
 <p class="where">Review &gt; Flatten comments...; Review tab &gt; Manage</p>
 <p>Makes comments and markups a permanent part of the page while form fields stay fillable.
-(<b>Document &gt; Flatten...</b> flattens form fields too.) Text in a flattened text box or
+(<b>Document &gt; Flatten...</b> flattens form fields too, with the markups or without them.) Text in a flattened text box or
 callout, in any language, still copies and searches as typed.</p>
 <p>Redaction marks that aren't applied yet are never flattened: burned in, they would look like a
 redaction with the text still under them. If there are any, it asks first:</p>
@@ -4148,7 +4148,25 @@ drawing and text, attachments, and everything else, and asks whether to open the
 now.</p>
 <h3 id="document-flatten">Flatten</h3>
 <p class="where">Document &gt; Flatten...; Tools &gt; Flatten...; Pages tab &gt; Convert</p>
-<p><b>Flatten</b> makes markups part of the page.</p>
+<p><b>Flatten</b> makes markups, form fields or both a permanent part of the page. They look the
+same, but no PDF program sees them as markups or fields any more.</p>
+<ul>
+<li><b>Markups and form fields</b>: every comment and markup, and what was typed, ticked or picked
+in the form.</li>
+<li><b>Form fields only (markups stay markups)</b>: the form's answers become part of the page, and
+comments and markups stay editable. Use it to send a filled-in form whose answers can no longer
+be changed in the form.</li>
+<li><b>Pages</b>: all pages, or the current page only. With the current page only, the fields on
+the other pages stay fillable.</li>
+</ul>
+<p><b>Redaction marks</b> that aren't applied yet are never flattened: it asks whether to apply
+them first or keep them as marks.</p>
+<p><b>Undo</b> works until you close the file. If you might fill in the form again, keep a copy
+first (File &gt; Save As...).</p>
+<p><b>Comments and markups only</b>, with the form still fillable: <a href="#review-10">Flatten
+comments</a>. That section also says why flattening isn't a lock.</p>
+<p><b>Many files</b>: Tools &gt; Batch processing..., step Flatten form fields (see
+<a href="#batch-1">Steps</a>).</p>
 <h3 id="document-3">Save as PDF/A</h3>
 <p class="where">File &gt; Save as PDF/A...</p>
 <p>Saves an archival copy that follows PDF/A-2b (ISO 19005-2, level B), the standard for keeping a

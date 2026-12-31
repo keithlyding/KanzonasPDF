@@ -3538,32 +3538,6 @@ msgstr "Le pagine scelte hanno già testo, quindi non c'è nulla da riconoscere.
 msgid "Current page only"
 msgstr "Solo la pagina corrente"
 
-#: main_window.py:2290
-msgid ""
-"Flatten annotations and form fields into the page.\n"
-"They'll look the same, but no PDF program sees them as markups or fields any\n"
-"more: they can't be edited, moved or filled in as such.\n"
-"\n"
-"Not a security lock: programs that edit page content (Acrobat, PDF-XChange)\n"
-"can still change the page. To make changes detectable, digitally sign it\n"
-"with the lock against changes (certify).\n"
-"\n"
-"(Undo works until you close the file.)\n"
-"\n"
-"Which pages?"
-msgstr ""
-"Appiattisci annotazioni e campi modulo nella pagina.\n"
-"Avranno lo stesso aspetto, ma nessun programma PDF li vedrà più come annotazioni\n"
-"o campi: non si potranno modificare, spostare o compilare come tali.\n"
-"\n"
-"Non è un blocco di sicurezza: i programmi che modificano il contenuto della pagina\n"
-"(Acrobat, PDF-XChange) possono ancora cambiarla. Per rendere rilevabili le modifiche,\n"
-"firmalo digitalmente con il blocco contro le modifiche (certifica).\n"
-"\n"
-"(Annulla funziona finché non chiudi il file.)\n"
-"\n"
-"Quali pagine?"
-
 #: main_window.py:2303
 msgid "Flattened"
 msgstr "Appiattito"
@@ -12963,3 +12937,35 @@ msgstr "Scala personalizzata"
 #: print_dialog.py
 msgid "The page printed at exactly this size, never fitted: 100% is its true size. What doesn't fit the paper is cut off. To check a printer, print a ruler or a known length and measure it; if it comes out 1% short, print at 101%."
 msgstr "La pagina viene stampata esattamente a questa dimensione, mai adattata: 100% è la sua dimensione reale. Ciò che non entra nel foglio viene tagliato. Per controllare una stampante, stampa un righello o una lunghezza nota e misurala; se risulta più corta dell'1%, stampa al 101%."
+
+#: main_window.py
+msgid "Markups and form fields"
+msgstr "Annotazioni e campi modulo"
+
+#: main_window.py
+msgid "Form fields only (markups stay markups)"
+msgstr "Solo campi modulo (le annotazioni restano annotazioni)"
+
+#: main_window.py
+msgid "Flatten:"
+msgstr "Appiattisci:"
+
+#: main_window.py
+msgid "What was typed, ticked or picked in the form becomes part of the page; comments and markups stay editable"
+msgstr "Ciò che è stato scritto, spuntato o scelto nel modulo diventa parte della pagina; commenti e annotazioni restano modificabili"
+
+#: main_window.py
+msgid "This document has no form fields"
+msgstr "Questo documento non ha campi modulo"
+
+#: main_window.py
+msgid "This page has no form fields to flatten."
+msgstr "Questa pagina non ha campi modulo da appiattire."
+
+#: main_window.py
+msgid "What you flatten becomes part of the page. It looks the same, but no PDF program sees it as a markup or a field any more: it can't be edited, moved or filled in as one."
+msgstr "Ciò che appiattisci diventa parte della pagina. Ha lo stesso aspetto, ma nessun programma PDF lo riconosce più come annotazione o campo: non si può modificare, spostare o compilare come tale."
+
+#: main_window.py
+msgid "Not a security lock: programs that edit page content (Acrobat, PDF-XChange) can still change the page. To make changes detectable, digitally sign it with the lock against changes (certify). Undo works until you close the file."
+msgstr "Non è un blocco di sicurezza: i programmi che modificano il contenuto della pagina (Acrobat, PDF-XChange) possono ancora cambiarla. Per rendere rilevabili le modifiche, firmalo digitalmente con il blocco contro le modifiche (certifica). Annulla funziona finché non chiudi il file."
