@@ -1622,7 +1622,7 @@ o en la página actual. Deshacer los recupera.</p>
 <p class="where">Revisar &gt; Acoplar comentarios...; pestaña Revisar &gt; Administrar</p>
 <p>Convierte los comentarios y las marcas en parte permanente de la página, mientras que los campos
 de formulario siguen pudiendo rellenarse. (<b>Documento &gt; Acoplar...</b> también acopla los
-campos de formulario). El texto de un cuadro de texto o de una llamada acoplados, en cualquier
+campos de formulario, con las marcas o sin ellas). El texto de un cuadro de texto o de una llamada acoplados, en cualquier
 idioma, se sigue copiando y buscando tal como se escribió.</p>
 <p>Las marcas de censura que aún no se han aplicado nunca se acoplan: incrustadas, parecerían una
 censura con el texto todavía debajo. Si hay alguna, pregunta primero:</p>
@@ -4514,7 +4514,24 @@ pequeña.</p>
 <h3 id="document-flatten">Acoplar</h3>
 <p class="where">Documento &gt; Acoplar...; Herramientas &gt; Acoplar...; pestaña Páginas &gt;
 Convertir</p>
-<p><b>Acoplar</b> convierte las marcas en parte de la página.</p>
+<p><b>Acoplar</b> convierte las marcas, los campos de formulario o ambos en parte permanente de la
+página. Se ven igual, pero ningún programa de PDF los reconoce ya como marcas o campos.</p>
+<ul>
+<li><b>Marcas y campos de formulario</b>: todos los comentarios y las marcas, y lo escrito, marcado
+o elegido en el formulario. Las marcas de censura que aún no se han aplicado nunca se acoplan:
+pregunta si aplicarlas primero o dejarlas como marcas.</li>
+<li><b>Solo campos de formulario (las marcas siguen siendo marcas)</b>: las respuestas del formulario
+pasan a formar parte de la página, y los comentarios y las marcas siguen siendo editables. Sirve
+para enviar un formulario relleno cuyas respuestas no se puedan cambiar rellenándolo de nuevo.</li>
+<li><b>Páginas</b>: todas las páginas o solo la página actual. Con solo la página actual, los
+campos de las demás páginas se pueden seguir rellenando.</li>
+</ul>
+<p><b>Deshacer</b> funciona hasta que cierre el archivo. Si quizá vuelva a rellenar el formulario,
+guarde antes una copia (Archivo &gt; Guardar como...).</p>
+<p><b>Solo comentarios y marcas</b>, con el formulario aún rellenable: <a href="#review-10">Acoplar
+comentarios</a>. Esa sección explica también por qué acoplar no es un bloqueo.</p>
+<p><b>Muchos archivos</b>: Herramientas &gt; Procesamiento por lotes..., paso Acoplar campos de
+formulario (vea <a href="#batch-1">Pasos</a>).</p>
 <h3 id="document-3">Guardar como PDF/A</h3>
 <p class="where">Archivo &gt; Guardar como PDF/A...</p>
 <p>Guarda una copia de archivo que cumple PDF/A-2b (ISO 19005-2, nivel B), la norma para conservar

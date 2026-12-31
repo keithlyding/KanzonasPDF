@@ -807,6 +807,48 @@ class _StatusBar(QStatusBar):
         return super().event(e)
 
 
+class FlattenDialog(QDialog):
+    """Document > Flatten...: what to make part of the page, and on which pages."""
+
+    def __init__(self, parent, has_fields=True):
+        super().__init__(parent)
+        self.setWindowTitle(tr("Flatten"))
+        lay = QVBoxLayout(self)
+        intro = QLabel(tr("What you flatten becomes part of the page. It looks the same, but no "
+                          "PDF program sees it as a markup or a field any more: it can't be "
+                          "edited, moved or filled in as one."))
+        intro.setWordWrap(True)
+        lay.addWidget(intro)
+        form = QFormLayout()
+        what = QVBoxLayout()
+        self.rb_all_kinds = QRadioButton(tr("Markups and form fields"))
+        self.rb_fields = QRadioButton(tr("Form fields only (markups stay markups)"))
+        self.rb_fields.setToolTip(tr("What was typed, ticked or picked in the form becomes part "
+                                     "of the page; comments and markups stay editable"))
+        self.rb_fields.setEnabled(has_fields)
+        if not has_fields:
+            self.rb_fields.setToolTip(tr("This document has no form fields"))
+        self.rb_all_kinds.setChecked(True)
+        what.addWidget(self.rb_all_kinds)
+        what.addWidget(self.rb_fields)
+        form.addRow(tr("Flatten:"), what)
+        self.pages = QComboBox()
+        self.pages.addItems([tr("All pages"), tr("Current page only")])
+        form.addRow(tr("Pages:"), self.pages)
+        lay.addLayout(form)
+        note = QLabel(tr("Not a security lock: programs that edit page content (Acrobat, "
+                         "PDF-XChange) can still change the page. To make changes detectable, "
+                         "digitally sign it with the lock against changes (certify). Undo works "
+                         "until you close the file."))
+        note.setWordWrap(True)
+        lay.addWidget(note)
+        btns = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        btns.button(QDialogButtonBox.Ok).setText(tr("Flatten"))
+        btns.accepted.connect(self.accept)
+        btns.rejected.connect(self.reject)
+        lay.addWidget(btns)
+
+
 class MainWindow(QMainWindow):
     def __init__(self, primary=None):
         """primary (the default): the app's main window, which owns the session (closing it
@@ -4033,24 +4075,26 @@ class MainWindow(QMainWindow):
         BatchWindow.open_for(self)
 
     def flatten(self):
+        """Document > Flatten...: markups and form fields, or the form fields only, of all
+        pages or the current one, made part of the page."""
         v = self.view()
         if not v:
             return
-        choices = [tr("All pages"), tr("Current page only")]
-        pick, ok = QInputDialog.getItem(
-            self, tr("Flatten"), tr("Flatten annotations and form fields into the page.\n"
-                                    "They'll look the same, but no PDF program sees them as markups or fields any\n"
-                                    "more: they can't be edited, moved or filled in as such.\n\n"
-                                    "Not a security lock: programs that edit page content (Acrobat, PDF-XChange)\n"
-                                    "can still change the page. To make changes detectable, digitally sign it\n"
-                                    "with the lock against changes (certify).\n"
-                                    "\n(Undo works until you close the file.)\n\nWhich pages?"), choices, 0, False)
-        if not ok:
+        has_fields = any(True for page in v.doc for _w in page.widgets())
+        dlg = FlattenDialog(self, has_fields)
+        if not dlg.exec():
             return
-        pages = None if pick == choices[0] else [v.current_page()]
-        if not self._flatten_redactions_first(v, pages):
-            return
-        v.flatten(pages)
+        pages = None if dlg.pages.currentIndex() == 0 else [v.current_page()]
+        if dlg.rb_fields.isChecked():
+            if pages and not any(True for _w in v.doc[pages[0]].widgets()):
+                QMessageBox.information(self, tr("Flatten"),
+                                        tr("This page has no form fields to flatten."))
+                return
+            v.flatten(pages, annots=False)
+        else:
+            if not self._flatten_redactions_first(v, pages):
+                return
+            v.flatten(pages)
         self.statusBar().showMessage(tr("Flattened"), 4000)
 
     def _flatten_redactions_first(self, v, pages):

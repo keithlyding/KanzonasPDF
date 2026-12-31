@@ -1493,7 +1493,7 @@ page actuelle. Annuler les rétablit.</p>
 <h3 id="review-10">Aplatir les commentaires</h3>
 <p class="where">Révision &gt; Aplatir les commentaires... ; onglet Révision &gt; Gérer</p>
 <p>Intègre définitivement les commentaires et annotations à la page, tandis que les champs de formulaire restent remplissables.
-(<b>Document &gt; Aplatir...</b> aplatit aussi les champs de formulaire.) Le texte d'une zone de texte ou d'une
+(<b>Document &gt; Aplatir...</b> aplatit aussi les champs de formulaire, avec les annotations ou sans elles.) Le texte d'une zone de texte ou d'une
 bulle d'appel aplatie, dans n'importe quelle langue, se copie et se recherche toujours tel qu'il a été tapé.</p>
 <p>Les marques de caviardage pas encore appliquées ne sont jamais aplaties : incrustées, elles ressembleraient à un
 caviardage avec le texte toujours en dessous. S'il y en a, une question est posée d'abord :</p>
@@ -4143,7 +4143,28 @@ résolution), les polices, le dessin et le texte des pages, les pièces jointes 
 puis demande s'il faut ouvrir la copie plus petite tout de suite.</p>
 <h3 id="document-flatten">Aplatir</h3>
 <p class="where">Document &gt; Aplatir...; Outils &gt; Aplatir...; onglet Pages &gt; Convertir</p>
-<p><b>Aplatir</b> intègre les annotations à la page.</p>
+<p><b>Aplatir</b> intègre définitivement à la page les annotations, les champs de formulaire ou
+les deux. Ils ont le même aspect, mais aucun programme PDF ne les reconnaît plus comme des
+annotations ou des champs.</p>
+<ul>
+<li><b>Annotations et champs de formulaire</b> : tous les commentaires et les annotations, et ce
+qui a été saisi, coché ou choisi dans le formulaire. Les marques de caviardage pas encore
+appliquées ne sont jamais aplaties : il demande s'il faut d'abord les appliquer ou les garder
+comme marques.</li>
+<li><b>Champs de formulaire seulement (les annotations restent des annotations)</b> : les réponses
+du formulaire font partie de la page, et les commentaires et les annotations restent
+modifiables. Pour envoyer un formulaire rempli dont les réponses ne peuvent pas être changées en
+le remplissant à nouveau.</li>
+<li><b>Pages</b> : toutes les pages, ou la page actuelle seulement. Avec la page actuelle
+seulement, les champs des autres pages restent remplissables.</li>
+</ul>
+<p><b>L'annulation</b> fonctionne jusqu'à la fermeture du fichier. Si vous risquez de remplir à
+nouveau le formulaire, gardez d'abord une copie (Fichier &gt; Enregistrer sous...).</p>
+<p><b>Commentaires et annotations seulement</b>, avec le formulaire toujours remplissable :
+<a href="#review-10">Aplatir les commentaires</a>. Cette section explique aussi pourquoi aplatir
+n'est pas un verrou.</p>
+<p><b>Plusieurs fichiers</b> : Outils &gt; Traitement par lots..., étape Aplatir les champs de
+formulaire (voir <a href="#batch-1">Étapes</a>).</p>
 <h3 id="document-3">Enregistrer en PDF/A</h3>
 <p class="where">Fichier &gt; Enregistrer en PDF/A...</p>
 <p>Enregistre une copie d'archivage conforme à PDF/A-2b (ISO 19005-2, niveau B), la norme qui

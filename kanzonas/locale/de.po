@@ -7797,32 +7797,6 @@ msgstr "Die gewählten Seiten enthalten bereits Text, daher gibt es nichts zu er
 msgid "Current page only"
 msgstr "Nur aktuelle Seite"
 
-#: main_window.py:4004
-msgid ""
-"Flatten annotations and form fields into the page.\n"
-"They'll look the same, but no PDF program sees them as markups or fields any\n"
-"more: they can't be edited, moved or filled in as such.\n"
-"\n"
-"Not a security lock: programs that edit page content (Acrobat, PDF-XChange)\n"
-"can still change the page. To make changes detectable, digitally sign it\n"
-"with the lock against changes (certify).\n"
-"\n"
-"(Undo works until you close the file.)\n"
-"\n"
-"Which pages?"
-msgstr ""
-"Anmerkungen und Formularfelder auf die Seite reduzieren.\n"
-"Sie sehen gleich aus, aber kein PDF-Programm erkennt sie mehr als Markierungen\n"
-"oder Felder: Sie lassen sich als solche nicht mehr bearbeiten, verschieben oder ausfüllen.\n"
-"\n"
-"Kein Sicherheitsschutz: Programme, die Seiteninhalte bearbeiten (Acrobat, PDF-XChange),\n"
-"können die Seite weiterhin ändern. Damit Änderungen erkennbar sind, signieren Sie das Dokument\n"
-"digital mit der Sperre gegen Änderungen (zertifizieren).\n"
-"\n"
-"(Rückgängig funktioniert, bis Sie die Datei schließen.)\n"
-"\n"
-"Welche Seiten?"
-
 #: main_window.py:4017
 msgid "Flattened"
 msgstr "Reduziert"
@@ -14160,3 +14134,35 @@ msgstr "Zeichnung"
 msgctxt "kind"
 msgid "Form"
 msgstr "Formular"
+
+#: main_window.py
+msgid "Markups and form fields"
+msgstr "Markierungen und Formularfelder"
+
+#: main_window.py
+msgid "Form fields only (markups stay markups)"
+msgstr "Nur Formularfelder (Markierungen bleiben Markierungen)"
+
+#: main_window.py
+msgid "Flatten:"
+msgstr "Reduzieren:"
+
+#: main_window.py
+msgid "What was typed, ticked or picked in the form becomes part of the page; comments and markups stay editable"
+msgstr "Was im Formular eingegeben, angekreuzt oder ausgewählt wurde, wird Teil der Seite; Kommentare und Markierungen bleiben bearbeitbar"
+
+#: main_window.py
+msgid "This document has no form fields"
+msgstr "Dieses Dokument hat keine Formularfelder"
+
+#: main_window.py
+msgid "This page has no form fields to flatten."
+msgstr "Diese Seite hat keine Formularfelder zum Reduzieren."
+
+#: main_window.py
+msgid "What you flatten becomes part of the page. It looks the same, but no PDF program sees it as a markup or a field any more: it can't be edited, moved or filled in as one."
+msgstr "Was Sie reduzieren, wird Teil der Seite. Es sieht gleich aus, aber kein PDF-Programm erkennt es mehr als Markierung oder Feld: Es lässt sich als solches nicht mehr bearbeiten, verschieben oder ausfüllen."
+
+#: main_window.py
+msgid "Not a security lock: programs that edit page content (Acrobat, PDF-XChange) can still change the page. To make changes detectable, digitally sign it with the lock against changes (certify). Undo works until you close the file."
+msgstr "Kein Sicherheitsschutz: Programme, die Seiteninhalte bearbeiten (Acrobat, PDF-XChange), können die Seite weiterhin ändern. Damit Änderungen erkennbar sind, signieren Sie das Dokument digital mit der Sperre gegen Änderungen (zertifizieren). Rückgängig funktioniert, bis Sie die Datei schließen."
