@@ -3573,7 +3573,7 @@ such as PDF/X.</p>
 <p>Marks at the corners of each page's trim box, outside it, and the drawing printed out to the
 bleed box. A page without a trim box is marked at its edges.</p>
 <p>They are on the paper only: the file isn't changed. The trim box with room for the marks is
-fitted to the paper (Fit to paper, Actual size or Custom scale, as set there).</p>
+printed at the size set there (Fit to paper, Actual size or Custom scale).</p>
 
 
 <h2 id="forms">Forms</h2>
@@ -4036,7 +4036,7 @@ thin as they are;</li>
 <li><b>Crop marks</b> (see <a href="#printprod">Print production</a>);</li>
 <li><b>Markups outside pages</b> (only offered when a page has markups beside it, in the gray):
 <b>Leave them out</b> (only the page prints, as in every PDF program), <b>On the same sheet</b>
-(the sheet takes in the page and what's beside it, so the page prints smaller), or <b>On an extra
+(the sheet takes in the page and what's beside it, so the page prints smaller; at Custom scale it keeps its scale and what doesn't fit is cut off), or <b>On an extra
 sheet after the page</b> (the page prints at its size, so a drawing stays at scale, and the next
 sheet shows it faint with what's beside it in place).</li>
 </ul>

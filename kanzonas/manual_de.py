@@ -3706,7 +3706,7 @@ wie PDF/X.</p>
 <p>Marken an den Ecken des Endformat-Rahmens jeder Seite, außerhalb davon, und die Zeichnung bis zum
 Anschnitt-Rahmen gedruckt. Eine Seite ohne Endformat-Rahmen wird an ihren Rändern markiert.</p>
 <p>Sie stehen nur auf dem Papier: Die Datei wird nicht geändert. Der Endformat-Rahmen samt Platz für die Marken wird
-an das Papier angepasst (An Papier anpassen, Originalgröße oder Benutzerdefinierter Maßstab, wie dort eingestellt).</p>
+in der dort eingestellten Größe gedruckt (An Papier anpassen, Originalgröße oder Benutzerdefinierter Maßstab).</p>
 
 
 <h2 id="forms">Formulare</h2>
@@ -4170,7 +4170,7 @@ dünn gedruckt, wie sie sind;</li>
 <li><b>Schnittmarken</b> (siehe <a href="#printprod">Druckproduktion</a>);</li>
 <li><b>Markierungen außerhalb der Seiten</b> (nur angeboten, wenn eine Seite Markierungen daneben hat, im grauen Bereich):
 <b>Weglassen</b> (nur die Seite wird gedruckt, wie in jedem PDF-Programm), <b>Auf demselben Blatt</b>
-(das Blatt umfasst die Seite und was daneben liegt, daher wird die Seite kleiner gedruckt) oder <b>Auf einem zusätzlichen
+(das Blatt umfasst die Seite und was daneben liegt, daher wird die Seite kleiner gedruckt; mit Benutzerdefiniertem Maßstab behält sie ihren Maßstab, und was nicht passt, wird abgeschnitten) oder <b>Auf einem zusätzlichen
 Blatt nach der Seite</b> (die Seite wird in ihrer Größe gedruckt, sodass eine Zeichnung maßstabsgetreu bleibt, und das nächste
 Blatt zeigt sie blass mit dem, was daneben liegt, an seinem Platz).</li>
 </ul>

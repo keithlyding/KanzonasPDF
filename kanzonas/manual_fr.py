@@ -3565,7 +3565,7 @@ comme PDF/X.</p>
 <p>Des repères aux coins de la zone de rognage de chaque page, à l'extérieur de celle-ci, et le dessin imprimé jusqu'à la
 zone de fond perdu. Une page sans zone de rognage est marquée à ses bords.</p>
 <p>Ils figurent uniquement sur le papier : le fichier n'est pas modifié. La zone de rognage, avec la place pour les repères, est
-ajustée au papier (Ajuster au papier, Taille réelle ou Échelle personnalisée, selon le réglage choisi).</p>
+imprimée à la taille réglée (Ajuster au papier, Taille réelle ou Échelle personnalisée).</p>
 
 
 <h2 id="forms">Formulaires</h2>
@@ -4031,7 +4031,7 @@ fines qu'elles le sont ;</li>
 <li><b>Traits de coupe</b> (voir <a href="#printprod">Production d'impression</a>) ;</li>
 <li><b>Annotations hors des pages</b> (proposé uniquement lorsqu'une page a des annotations à côté d'elle, dans le gris) :
 <b>Les omettre</b> (seule la page s'imprime, comme dans tous les programmes PDF), <b>Sur la même feuille</b>
-(la feuille englobe la page et ce qui est à côté, si bien que la page s'imprime plus petite), ou <b>Sur une feuille
+(la feuille englobe la page et ce qui est à côté, si bien que la page s'imprime plus petite ; en Échelle personnalisée, elle garde son échelle et ce qui ne tient pas est coupé), ou <b>Sur une feuille
 supplémentaire après la page</b> (la page s'imprime à sa taille, si bien qu'un dessin reste à l'échelle, et la feuille suivante
 la montre en pâle avec ce qui est à côté à sa place).</li>
 </ul>

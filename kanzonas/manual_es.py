@@ -3887,7 +3887,7 @@ norma de impresión como PDF/X.</p>
 impreso hasta el cuadro de sangrado. Una página sin cuadro de recorte final se marca en sus
 bordes.</p>
 <p>Están solo en el papel: el archivo no cambia. El cuadro de recorte final, con espacio para las
-marcas, se ajusta al papel (Ajustar al papel, Tamaño real o Escala personalizada, como se elija allí).</p>
+marcas, se imprime al tamaño elegido allí (Ajustar al papel, Tamaño real o Escala personalizada).</p>
 
 
 <h2 id="forms">Formularios</h2>
@@ -4398,7 +4398,7 @@ cortadas; desactivado, las líneas se imprimen exactamente tan finas como son;</
 <li><b>Marcas fuera de las páginas</b> (solo se ofrece cuando una página tiene marcas junto a
 ella, en el gris): <b>Dejarlas fuera</b> (solo se imprime la página, como en cualquier programa de
 PDF), <b>En la misma hoja</b> (la hoja abarca la página y lo que está junto a ella, así que la
-página se imprime más pequeña) o <b>En una hoja extra después de la página</b> (la página se
+página se imprime más pequeña; con Escala personalizada conserva su escala y lo que no cabe se corta) o <b>En una hoja extra después de la página</b> (la página se
 imprime a su tamaño, así que un plano conserva su escala, y la hoja siguiente la muestra tenue con
 lo que está junto a ella en su lugar).</li>
 </ul>

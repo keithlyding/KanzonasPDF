@@ -3908,7 +3908,7 @@ standard di stampa come PDF/X.</p>
 fino al riquadro di abbondanza. Una pagina senza riquadro di rifilo riceve i segni ai suoi
 bordi.</p>
 <p>Sono solo sulla carta: il file non cambia. Il riquadro di rifilo, con lo spazio per i segni,
-viene adattato alla carta (Adatta alla carta, Dimensioni reali o Scala personalizzata, come impostato lì).</p>
+viene stampato alla dimensione impostata lì (Adatta alla carta, Dimensioni reali o Scala personalizzata).</p>
 
 
 <h2 id="forms">Moduli</h2>
@@ -4410,7 +4410,7 @@ sono;</li>
 <li><b>Annotazioni fuori dalle pagine</b> (proposto solo quando una pagina ha annotazioni accanto,
 nel grigio): <b>Escludile</b> (viene stampata solo la pagina, come in qualsiasi programma PDF),
 <b>Sullo stesso foglio</b> (il foglio comprende la pagina e ciò che le sta accanto, quindi la
-pagina viene stampata più piccola) oppure <b>Su un foglio aggiuntivo dopo la pagina</b> (la pagina
+pagina viene stampata più piccola; con Scala personalizzata mantiene la sua scala e ciò che non entra viene tagliato) oppure <b>Su un foglio aggiuntivo dopo la pagina</b> (la pagina
 viene stampata alla sua dimensione, così un disegno resta in scala, e il foglio successivo la
 mostra sbiadita con ciò che le sta accanto al suo posto).</li>
 </ul>
