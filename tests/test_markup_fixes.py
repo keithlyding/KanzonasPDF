@@ -354,7 +354,11 @@ class Flatten(Base):
         self.assertIn("redaction mark", asked[0])
         self.assertEqual(v.pending_redactions(), 1)
         self.assertEqual(len(v._undo), steps)                  # nothing done
-        with pick, answer("Keep them as marks"):
+        # Document > Flatten...: its window answered with what it starts on (markups and
+        # form fields, all pages)
+        from kanzonas.main_window import FlattenDialog
+        with mock.patch.object(FlattenDialog, "exec", lambda dlg: 1), \
+                answer("Keep them as marks"):
             w.flatten()
         self.assertEqual(v.pending_redactions(), 1)
         self.assertIn("123-45", v.doc[0].get_text())

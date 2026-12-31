@@ -2361,7 +2361,14 @@ class Battery:
         v = self.v
         if self.rnd.random() < 0.7:
             return "none"              # (rare: it makes the markups part of the page)
-        v.flatten([self.page()], widgets=False)
+        i = self.page()
+        if self.rnd.random() < 0.5:
+            # Flatten's "Form fields only": the page's fields burned in, markups kept
+            if not any(True for _w in v.doc[i].widgets()):
+                return "none"
+            v.flatten([i], annots=False)
+            return
+        v.flatten([i], widgets=False)
 
     def op_redact(self):
         v = self.v

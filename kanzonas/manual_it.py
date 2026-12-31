@@ -1639,7 +1639,7 @@ sulla pagina corrente. Annulla li riporta.</p>
 <h3 id="review-10">Appiattisci commenti</h3>
 <p class="where">Revisione &gt; Appiattisci commenti...; scheda Revisione &gt; Gestisci</p>
 <p>Rende i commenti e le annotazioni parte permanente della pagina, mentre i campi modulo restano
-compilabili. (<b>Documento &gt; Appiattisci...</b> appiattisce anche i campi modulo.) Il testo di
+compilabili. (<b>Documento &gt; Appiattisci...</b> appiattisce anche i campi modulo, con le annotazioni o senza.) Il testo di
 una casella di testo o di un richiamo appiattiti, in qualsiasi lingua, si copia e si cerca ancora
 così come è stato scritto.</p>
 <p>I segni di oscuramento non ancora applicati non vengono mai appiattiti: impressi nella pagina,
@@ -4527,7 +4527,26 @@ piccola.</p>
 <h3 id="document-flatten">Appiattisci</h3>
 <p class="where">Documento &gt; Appiattisci...; Strumenti &gt; Appiattisci...; scheda Pagine &gt;
 Converti</p>
-<p><b>Appiattisci</b> rende le annotazioni parte della pagina.</p>
+<p><b>Appiattisci</b> rende le annotazioni, i campi modulo o entrambi parte permanente della
+pagina. Hanno lo stesso aspetto, ma nessun programma PDF li riconosce più come annotazioni o
+campi.</p>
+<ul>
+<li><b>Annotazioni e campi modulo</b>: tutti i commenti e le annotazioni, e ciò che è stato scritto,
+spuntato o scelto nel modulo.</li>
+<li><b>Solo campi modulo (le annotazioni restano annotazioni)</b>: le risposte del modulo diventano
+parte della pagina, e commenti e annotazioni restano modificabili. Serve per inviare un modulo
+compilato le cui risposte non si possono più cambiare nel modulo.</li>
+<li><b>Pagine</b>: tutte le pagine o solo la pagina corrente. Con solo la pagina corrente, i campi
+delle altre pagine restano compilabili.</li>
+</ul>
+<p><b>I segni di oscuramento</b> non ancora applicati non vengono mai appiattiti: chiede se
+applicarli prima o lasciarli come segni.</p>
+<p><b>Annulla</b> funziona finché non chiudi il file. Se potresti compilare di nuovo il modulo,
+salvane prima una copia (File &gt; Salva con nome...).</p>
+<p><b>Solo commenti e annotazioni</b>, con il modulo ancora compilabile: <a href="#review-10">Appiattisci
+commenti</a>. Quella sezione spiega anche perché appiattire non è un blocco.</p>
+<p><b>Molti file</b>: Strumenti &gt; Elaborazione batch..., passaggio Appiattisci campi modulo (vedi
+<a href="#batch-1">Passaggi</a>).</p>
 <h3 id="document-3">Salva come PDF/A</h3>
 <p class="where">File &gt; Salva come PDF/A...</p>
 <p>Salva una copia d'archivio conforme a PDF/A-2b (ISO 19005-2, livello B), lo standard per

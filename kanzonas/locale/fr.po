@@ -7797,32 +7797,6 @@ msgstr "Les pages choisies contiennent déjà du texte : il n'y a donc rien à r
 msgid "Current page only"
 msgstr "Page actuelle uniquement"
 
-#: main_window.py:4004
-msgid ""
-"Flatten annotations and form fields into the page.\n"
-"They'll look the same, but no PDF program sees them as markups or fields any\n"
-"more: they can't be edited, moved or filled in as such.\n"
-"\n"
-"Not a security lock: programs that edit page content (Acrobat, PDF-XChange)\n"
-"can still change the page. To make changes detectable, digitally sign it\n"
-"with the lock against changes (certify).\n"
-"\n"
-"(Undo works until you close the file.)\n"
-"\n"
-"Which pages?"
-msgstr ""
-"Aplatir les annotations et les champs de formulaire dans la page.\n"
-"Ils auront le même aspect, mais aucun programme PDF ne les verra plus comme des annotations\n"
-"ou des champs : ils ne pourront plus être modifiés, déplacés ou remplis en tant que tels.\n"
-"\n"
-"Ce n'est pas un verrou de sécurité : les programmes qui modifient le contenu des pages (Acrobat, PDF-XChange)\n"
-"peuvent toujours modifier la page. Pour rendre les modifications détectables, signez le document\n"
-"numériquement avec le verrou contre les modifications (certifier).\n"
-"\n"
-"(L'annulation fonctionne jusqu'à la fermeture du fichier.)\n"
-"\n"
-"Quelles pages ?"
-
 #: main_window.py:4017
 msgid "Flattened"
 msgstr "Aplati"
@@ -14160,3 +14134,35 @@ msgstr "Plan"
 msgctxt "kind"
 msgid "Form"
 msgstr "Formulaire"
+
+#: main_window.py
+msgid "Markups and form fields"
+msgstr "Annotations et champs de formulaire"
+
+#: main_window.py
+msgid "Form fields only (markups stay markups)"
+msgstr "Champs de formulaire seulement (les annotations restent des annotations)"
+
+#: main_window.py
+msgid "Flatten:"
+msgstr "Aplatir :"
+
+#: main_window.py
+msgid "What was typed, ticked or picked in the form becomes part of the page; comments and markups stay editable"
+msgstr "Ce qui a été saisi, coché ou choisi dans le formulaire fait partie de la page ; les commentaires et les annotations restent modifiables"
+
+#: main_window.py
+msgid "This document has no form fields"
+msgstr "Ce document n'a pas de champs de formulaire"
+
+#: main_window.py
+msgid "This page has no form fields to flatten."
+msgstr "Cette page n'a pas de champs de formulaire à aplatir."
+
+#: main_window.py
+msgid "What you flatten becomes part of the page. It looks the same, but no PDF program sees it as a markup or a field any more: it can't be edited, moved or filled in as one."
+msgstr "Ce que vous aplatissez fait partie de la page. Il a le même aspect, mais aucun programme PDF ne le reconnaît plus comme une annotation ou un champ : il ne peut plus être modifié, déplacé ni rempli comme tel."
+
+#: main_window.py
+msgid "Not a security lock: programs that edit page content (Acrobat, PDF-XChange) can still change the page. To make changes detectable, digitally sign it with the lock against changes (certify). Undo works until you close the file."
+msgstr "Ce n'est pas un verrou de sécurité : les programmes qui modifient le contenu des pages (Acrobat, PDF-XChange) peuvent toujours modifier la page. Pour rendre les modifications détectables, signez le document numériquement avec le verrou contre les modifications (certifier). L'annulation fonctionne jusqu'à la fermeture du fichier."
