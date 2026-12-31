@@ -12,6 +12,7 @@ from PySide6.QtPrintSupport import QPageSetupDialog, QPrinter, QPrinterInfo
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QDialog,
                                QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QMessageBox, QProgressDialog, QPushButton, QRadioButton, QSpinBox,
+                               QDoubleSpinBox,
                                QToolButton, QVBoxLayout, QWidget)
 
 from .i18n import tr
@@ -230,8 +231,25 @@ class PrintDialog(QDialog):
                                    tr("Landscape")])
         left.addRow(tr("Orientation"), self.orientation)
         self.size = QComboBox()
-        self.size.addItems([tr("Fit to paper"), tr("Actual size (shrink pages that are too big)")])
-        left.addRow(tr("Size"), self.size)
+        self.size.addItems([tr("Fit to paper"), tr("Actual size (shrink pages that are too big)"),
+                            tr("Custom scale")])
+        # issue #253: a drawing or template printed at an exact scale (100%, 101%, 99.5%...),
+        # never fitted; what doesn't fit the paper is cut off, centered as previewed
+        self.scale = QDoubleSpinBox()
+        self.scale.setRange(1.0, 1000.0)
+        self.scale.setDecimals(2)
+        self.scale.setSingleStep(0.5)
+        self.scale.setValue(100.0)
+        self.scale.setSuffix("%")
+        self.scale.setToolTip(tr("The page printed at exactly this size, never fitted: 100% "
+                                 "is its true size. What doesn't fit the paper is cut off. "
+                                 "To check a printer, print a ruler or a known length and "
+                                 "measure it; if it comes out 1% short, print at 101%."))
+        size_row = QHBoxLayout()
+        size_row.setContentsMargins(0, 0, 0, 0)
+        size_row.addWidget(self.size, 1)
+        size_row.addWidget(self.scale)
+        left.addRow(tr("Size"), self._wrap(size_row))
         self.markups = QCheckBox(tr("Print markups and form fields"))
         self.markups.setChecked(True)
         left.addRow("", self.markups)
@@ -305,15 +323,22 @@ class PrintDialog(QDialog):
         self._fill_papers(self._wanted_paper)
         for sig in (self.all_pages.toggled, self.current.toggled, self.some.toggled,
                     self.orientation.currentIndexChanged, self.size.currentIndexChanged,
+                    self.scale.valueChanged,
                     self.markups.toggled, self.marks.toggled, self.dark_lines.toggled,
                     self.beside.currentIndexChanged,
                     self.printer_box.currentIndexChanged):
             sig.connect(self._changed)
         self.printer_box.currentIndexChanged.connect(self._printer_changed)
+        self.size.currentIndexChanged.connect(self._size_changed)
+        self._size_changed()
         self.paper.currentIndexChanged.connect(self._paper_changed)
         self.range_text.textChanged.connect(lambda _t: (self.some.setChecked(True),
                                                         self._changed()))
         self._changed()
+
+    def _size_changed(self, *_):
+        """The scale box only means something with Custom scale."""
+        self.scale.setEnabled(self.size.currentIndex() == 2)
 
     @staticmethod
     def _wrap(layout):
@@ -399,6 +424,7 @@ class PrintDialog(QDialog):
                 "range": self.range_text.text(),
                 "orientation": self.orientation.currentIndex(),
                 "size": self.size.currentIndex(),
+                "scale": self.scale.value(),
                 "markups": self.markups.isChecked(),
                 "dark_lines": self.dark_lines.isChecked(),
                 "marks": self.marks.isChecked(),
@@ -431,6 +457,9 @@ class PrintDialog(QDialog):
             k = st.get(key)
             if isinstance(k, int) and 0 <= k < combo.count():
                 combo.setCurrentIndex(k)
+        scale = st.get("scale")
+        if isinstance(scale, (int, float)):
+            self.scale.setValue(float(scale))
         for box, key in ((self.markups, "markups"), (self.dark_lines, "dark_lines"),
                          (self.marks, "marks")):
             if key in st:
@@ -484,6 +513,8 @@ class PrintDialog(QDialog):
         k = min(area.width() / pw, area.height() / ph)
         if self.size.currentIndex() == 1:
             k = min(1.0, k)                                # actual size, unless too big
+        elif self.size.currentIndex() == 2:
+            k = self.scale.value() / 100.0                 # exactly this scale, cut if too big
         bw, bh = pw * k, ph * k
         ebox = QRectF(area.x() + (area.width() - bw) / 2, area.y() + (area.height() - bh) / 2,
                       bw, bh)
@@ -643,6 +674,7 @@ class PrintDialog(QDialog):
             p.fillRect(QRectF(ox + 3, oy + 3, paper.width() * k, paper.height() * k),
                        QColor(0, 0, 0, 60))
             p.fillRect(QRectF(ox, oy, paper.width() * k, paper.height() * k), Qt.white)
+            p.setClipRect(QRectF(ox, oy, paper.width() * k, paper.height() * k))
             lay = None if extra else self._marks_layout(i)
             if lay is not None:
                 p.save()

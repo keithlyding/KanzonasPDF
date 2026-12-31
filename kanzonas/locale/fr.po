@@ -14135,6 +14135,14 @@ msgctxt "kind"
 msgid "Form"
 msgstr "Formulaire"
 
+#: print_dialog.py
+msgid "Custom scale"
+msgstr "Échelle personnalisée"
+
+#: print_dialog.py
+msgid "The page printed at exactly this size, never fitted: 100% is its true size. What doesn't fit the paper is cut off. To check a printer, print a ruler or a known length and measure it; if it comes out 1% short, print at 101%."
+msgstr "La page s'imprime exactement à cette taille, jamais ajustée : 100 % est sa taille réelle. Ce qui ne tient pas sur le papier est coupé. Pour vérifier une imprimante, imprimez une règle ou une longueur connue et mesurez-la ; si elle est 1 % trop courte, imprimez à 101 %."
+
 #: main_window.py
 msgid "Markups and form fields"
 msgstr "Annotations et champs de formulaire"

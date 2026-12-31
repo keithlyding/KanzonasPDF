@@ -3573,7 +3573,7 @@ such as PDF/X.</p>
 <p>Marks at the corners of each page's trim box, outside it, and the drawing printed out to the
 bleed box. A page without a trim box is marked at its edges.</p>
 <p>They are on the paper only: the file isn't changed. The trim box with room for the marks is
-fitted to the paper (Fit to paper or Actual size, as set there).</p>
+printed at the size set there (Fit to paper, Actual size or Custom scale).</p>
 
 
 <h2 id="forms">Forms</h2>
@@ -4022,7 +4022,11 @@ the arrows under the preview to see each sheet. In it, choose:</p>
 <li>the printer and copies;</li>
 <li>which pages: All, Current page, or a list such as 1-3, 5;</li>
 <li>the orientation: Auto turns each sheet to fit its page;</li>
-<li>the size: Fit to paper, or Actual size, which only shrinks pages that are too big;</li>
+<li>the size: Fit to paper, Actual size (which only shrinks pages that are too big), or Custom
+scale;</li>
+<li><b>Custom scale</b>: the page prints at exactly the percentage typed beside the size, such as
+100% (its true size), 99.5% or 101%, centered and never fitted, so a drawing or template keeps its
+scale. What doesn't fit the paper is cut off, as the preview shows;</li>
 <li><b>Paper</b>: the printer's paper sizes (without a printer, the office sizes and the ANSI and
 Architect drawing sizes); <b>Page setup...</b> sets the margins;</li>
 <li>whether markups and form fields print;</li>
@@ -4032,12 +4036,15 @@ thin as they are;</li>
 <li><b>Crop marks</b> (see <a href="#printprod">Print production</a>);</li>
 <li><b>Markups outside pages</b> (only offered when a page has markups beside it, in the gray):
 <b>Leave them out</b> (only the page prints, as in every PDF program), <b>On the same sheet</b>
-(the sheet takes in the page and what's beside it, so the page prints smaller), or <b>On an extra
+(the sheet takes in the page and what's beside it, so the page prints smaller; at Custom scale it keeps its scale and what doesn't fit is cut off), or <b>On an extra
 sheet after the page</b> (the page prints at its size, so a drawing stays at scale, and the next
 sheet shows it faint with what's beside it in place).</li>
 </ul>
 <p>Each document remembers what it was last printed with (printer, paper, copies, pages and the
 rest) and opens the Print window with it.</p>
+<p class="tip"><b>A printer that prints a little small or large</b>: print a ruler or a known length
+at Custom scale 100%, measure it, and change the scale to make up the difference (1% short: print
+at 101%).</p>
 <p>Pages print at the printer's resolution up to 600 dpi, rendered a strip at a time so even large
 drawings print sharp without using much memory. Markups and form fields follow their own print
 setting, as in Acrobat: one made to show on screen only doesn't print, and one made to print but

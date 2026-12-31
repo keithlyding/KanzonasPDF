@@ -3908,7 +3908,7 @@ standard di stampa come PDF/X.</p>
 fino al riquadro di abbondanza. Una pagina senza riquadro di rifilo riceve i segni ai suoi
 bordi.</p>
 <p>Sono solo sulla carta: il file non cambia. Il riquadro di rifilo, con lo spazio per i segni,
-viene adattato alla carta (Adatta alla carta o Dimensioni reali, come impostato lì).</p>
+viene stampato alla dimensione impostata lì (Adatta alla carta, Dimensioni reali o Scala personalizzata).</p>
 
 
 <h2 id="forms">Moduli</h2>
@@ -4393,8 +4393,12 @@ come verrà stampato. Usa le frecce sotto l'anteprima per vedere ogni foglio. L�
 <li>la stampante e le copie;</li>
 <li>quali pagine: Tutte, Pagina corrente o un elenco come 1-3, 5;</li>
 <li>l'orientamento: Automatico ruota ogni foglio per adattarlo alla sua pagina;</li>
-<li>le dimensioni: Adatta alla carta, oppure Dimensioni reali, che riduce solo le pagine troppo
-grandi;</li>
+<li>le dimensioni: Adatta alla carta, Dimensioni reali (che riduce solo le pagine troppo grandi)
+oppure Scala personalizzata;</li>
+<li><b>Scala personalizzata</b>: la pagina viene stampata esattamente alla percentuale scritta
+accanto alle dimensioni, come 100% (le sue dimensioni reali), 99,5% o 101%, centrata e mai
+adattata, così un disegno o un modello mantiene la sua scala. Ciò che non entra nel foglio viene
+tagliato, come mostra l'anteprima;</li>
 <li><b>Carta</b>: i formati di carta della stampante (senza stampante, i formati da ufficio e
 quelli per disegni ANSI e Architettura); <b>Imposta pagina...</b> imposta i margini;</li>
 <li>se stampare le annotazioni e i campi modulo;</li>
@@ -4406,12 +4410,15 @@ sono;</li>
 <li><b>Annotazioni fuori dalle pagine</b> (proposto solo quando una pagina ha annotazioni accanto,
 nel grigio): <b>Escludile</b> (viene stampata solo la pagina, come in qualsiasi programma PDF),
 <b>Sullo stesso foglio</b> (il foglio comprende la pagina e ciò che le sta accanto, quindi la
-pagina viene stampata più piccola) oppure <b>Su un foglio aggiuntivo dopo la pagina</b> (la pagina
+pagina viene stampata più piccola; con Scala personalizzata mantiene la sua scala e ciò che non entra viene tagliato) oppure <b>Su un foglio aggiuntivo dopo la pagina</b> (la pagina
 viene stampata alla sua dimensione, così un disegno resta in scala, e il foglio successivo la
 mostra sbiadita con ciò che le sta accanto al suo posto).</li>
 </ul>
 <p>Ogni documento ricorda con cosa è stato stampato l'ultima volta (stampante, carta, copie,
 pagine e il resto) e apre la finestra Stampa così.</p>
+<p class="tip"><b>Una stampante che stampa un po' più piccolo o più grande</b>: stampa un righello o
+una lunghezza nota con Scala personalizzata al 100%, misurala e cambia la scala per compensare la
+differenza (1% più corta: stampa al 101%).</p>
 <p>Le pagine vengono stampate alla risoluzione della stampante fino a 600 dpi, elaborate una
 striscia alla volta, così anche i disegni grandi escono nitidi senza usare molta memoria.
 Annotazioni e campi modulo seguono la propria impostazione di stampa, come in Acrobat: quelli fatti

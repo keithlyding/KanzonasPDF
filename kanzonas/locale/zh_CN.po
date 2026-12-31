@@ -13981,6 +13981,14 @@ msgctxt "kind"
 msgid "Form"
 msgstr "表单"
 
+#: print_dialog.py
+msgid "Custom scale"
+msgstr "自定义比例"
+
+#: print_dialog.py
+msgid "The page printed at exactly this size, never fitted: 100% is its true size. What doesn't fit the paper is cut off. To check a printer, print a ruler or a known length and measure it; if it comes out 1% short, print at 101%."
+msgstr "页面严格按此大小打印，从不缩放：100% 即实际尺寸。纸张容纳不下的部分会被裁掉。若要检查打印机，请打印一把尺子或一段已知长度并测量；如果短了 1%，请按 101% 打印。"
+
 #: main_window.py
 msgid "Markups and form fields"
 msgstr "标注和表单域"

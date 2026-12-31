@@ -3565,7 +3565,7 @@ comme PDF/X.</p>
 <p>Des repères aux coins de la zone de rognage de chaque page, à l'extérieur de celle-ci, et le dessin imprimé jusqu'à la
 zone de fond perdu. Une page sans zone de rognage est marquée à ses bords.</p>
 <p>Ils figurent uniquement sur le papier : le fichier n'est pas modifié. La zone de rognage, avec la place pour les repères, est
-ajustée au papier (Ajuster au papier ou Taille réelle, selon le réglage choisi).</p>
+imprimée à la taille réglée (Ajuster au papier, Taille réelle ou Échelle personnalisée).</p>
 
 
 <h2 id="forms">Formulaires</h2>
@@ -4016,7 +4016,12 @@ les flèches sous l'aperçu pour voir chaque feuille. Dans cette fenêtre, chois
 <li>l'imprimante et le nombre de copies ;</li>
 <li>les pages : Toutes, Page actuelle, ou une liste comme 1-3, 5 ;</li>
 <li>l'orientation : Automatique fait pivoter chaque feuille pour l'adapter à sa page ;</li>
-<li>la taille : Ajuster au papier, ou Taille réelle, qui ne réduit que les pages trop grandes ;</li>
+<li>la taille : Ajuster au papier, Taille réelle (qui ne réduit que les pages trop grandes) ou
+Échelle personnalisée ;</li>
+<li><b>Échelle personnalisée</b> : la page s'imprime exactement au pourcentage saisi à côté de la
+taille, comme 100 % (sa taille réelle), 99,5 % ou 101 %, centrée et jamais ajustée, pour qu'un
+plan ou un gabarit garde son échelle. Ce qui ne tient pas sur le papier est coupé, comme le montre
+l'aperçu ;</li>
 <li><b>Papier</b> : les formats de papier de l'imprimante (sans imprimante, les formats de bureau et les formats de dessin ANSI et
 Architect) ; <b>Mise en page...</b> règle les marges ;</li>
 <li>si les annotations et les champs de formulaire s'impriment ;</li>
@@ -4026,12 +4031,15 @@ fines qu'elles le sont ;</li>
 <li><b>Traits de coupe</b> (voir <a href="#printprod">Production d'impression</a>) ;</li>
 <li><b>Annotations hors des pages</b> (proposé uniquement lorsqu'une page a des annotations à côté d'elle, dans le gris) :
 <b>Les omettre</b> (seule la page s'imprime, comme dans tous les programmes PDF), <b>Sur la même feuille</b>
-(la feuille englobe la page et ce qui est à côté, si bien que la page s'imprime plus petite), ou <b>Sur une feuille
+(la feuille englobe la page et ce qui est à côté, si bien que la page s'imprime plus petite ; en Échelle personnalisée, elle garde son échelle et ce qui ne tient pas est coupé), ou <b>Sur une feuille
 supplémentaire après la page</b> (la page s'imprime à sa taille, si bien qu'un dessin reste à l'échelle, et la feuille suivante
 la montre en pâle avec ce qui est à côté à sa place).</li>
 </ul>
 <p>Chaque document mémorise les réglages de sa dernière impression (imprimante, papier, copies, pages et le
 reste) et ouvre la fenêtre Imprimer avec ceux-ci.</p>
+<p class="tip"><b>Une imprimante qui imprime un peu trop petit ou trop grand</b> : imprimez une règle
+ou une longueur connue en Échelle personnalisée à 100 %, mesurez-la et changez l'échelle pour
+compenser l'écart (1 % trop court : imprimez à 101 %).</p>
 <p>Les pages s'impriment à la résolution de l'imprimante jusqu'à 600 ppp, rendues une bande à la fois, si bien que même les grands
 dessins s'impriment nets sans utiliser beaucoup de mémoire. Les annotations et les champs de formulaire suivent leur propre réglage
 d'impression, comme dans Acrobat : un élément conçu pour s'afficher uniquement à l'écran ne s'imprime pas, et un élément conçu pour s'imprimer sans
