@@ -72,7 +72,7 @@ class PrintScale(unittest.TestCase):
         dlg._draw_preview()                             # (drawn cut at the paper's edge)
         # the other two sizes still fit it
         dlg.size.setCurrentIndex(1)
-        self.assertLess(dlg.sheet(0)[1].width(), paper.width())
+        self.assertLessEqual(dlg.sheet(0)[1].width(), paper.width())  # (no margins: equal)
 
     def test_each_document_remembers_its_scale(self):
         dlg = self.dialog(300, 200, "plan.pdf")
