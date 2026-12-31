@@ -3706,7 +3706,7 @@ wie PDF/X.</p>
 <p>Marken an den Ecken des Endformat-Rahmens jeder Seite, außerhalb davon, und die Zeichnung bis zum
 Anschnitt-Rahmen gedruckt. Eine Seite ohne Endformat-Rahmen wird an ihren Rändern markiert.</p>
 <p>Sie stehen nur auf dem Papier: Die Datei wird nicht geändert. Der Endformat-Rahmen samt Platz für die Marken wird
-an das Papier angepasst (An Papier anpassen oder Originalgröße, wie dort eingestellt).</p>
+an das Papier angepasst (An Papier anpassen, Originalgröße oder Benutzerdefinierter Maßstab, wie dort eingestellt).</p>
 
 
 <h2 id="forms">Formulare</h2>
@@ -4155,7 +4155,12 @@ die Pfeile unter der Vorschau, um jedes Blatt anzusehen. Wählen Sie darin:</p>
 <li>den Drucker und die Kopien;</li>
 <li>welche Seiten: Alle, Aktuelle Seite oder eine Liste wie 1-3, 5;</li>
 <li>die Ausrichtung: Automatisch dreht jedes Blatt passend zu seiner Seite;</li>
-<li>die Größe: An Papier anpassen oder Originalgröße, wobei nur zu große Seiten verkleinert werden;</li>
+<li>die Größe: An Papier anpassen, Originalgröße (nur zu große Seiten werden verkleinert) oder
+Benutzerdefinierter Maßstab;</li>
+<li><b>Benutzerdefinierter Maßstab</b>: Die Seite wird genau mit dem Prozentwert gedruckt, der neben
+der Größe steht, etwa 100% (ihre wahre Größe), 99,5% oder 101%, zentriert und nie angepasst, damit
+eine Zeichnung oder Vorlage maßstabsgetreu bleibt. Was nicht aufs Papier passt, wird abgeschnitten,
+wie die Vorschau zeigt;</li>
 <li><b>Papier</b>: die Papierformate des Druckers (ohne Drucker die Büroformate sowie die ANSI- und
 Architektur-Zeichnungsformate); <b>Seite einrichten...</b> legt die Ränder fest;</li>
 <li>ob Markierungen und Formularfelder gedruckt werden;</li>
@@ -4171,6 +4176,9 @@ Blatt zeigt sie blass mit dem, was daneben liegt, an seinem Platz).</li>
 </ul>
 <p>Jedes Dokument merkt sich, womit es zuletzt gedruckt wurde (Drucker, Papier, Kopien, Seiten und der
 Rest), und öffnet das Druckfenster damit.</p>
+<p class="tip"><b>Ein Drucker, der etwas zu klein oder zu groß druckt</b>: Drucken Sie ein Lineal oder
+eine bekannte Länge mit Benutzerdefiniertem Maßstab 100%, messen Sie nach und gleichen Sie den
+Unterschied mit dem Maßstab aus (1% zu kurz: mit 101% drucken).</p>
 <p>Seiten werden mit der Auflösung des Druckers bis zu 600 dpi gedruckt, streifenweise gerendert, sodass auch große
 Zeichnungen scharf gedruckt werden, ohne viel Speicher zu verwenden. Markierungen und Formularfelder folgen ihrer eigenen Druckeinstellung,
 wie in Acrobat: Eines, das nur auf dem Bildschirm erscheinen soll, wird nicht gedruckt, und eines, das gedruckt, aber

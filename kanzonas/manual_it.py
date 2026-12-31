@@ -3908,7 +3908,7 @@ standard di stampa come PDF/X.</p>
 fino al riquadro di abbondanza. Una pagina senza riquadro di rifilo riceve i segni ai suoi
 bordi.</p>
 <p>Sono solo sulla carta: il file non cambia. Il riquadro di rifilo, con lo spazio per i segni,
-viene adattato alla carta (Adatta alla carta o Dimensioni reali, come impostato lì).</p>
+viene adattato alla carta (Adatta alla carta, Dimensioni reali o Scala personalizzata, come impostato lì).</p>
 
 
 <h2 id="forms">Moduli</h2>
@@ -4393,8 +4393,12 @@ come verrà stampato. Usa le frecce sotto l'anteprima per vedere ogni foglio. L�
 <li>la stampante e le copie;</li>
 <li>quali pagine: Tutte, Pagina corrente o un elenco come 1-3, 5;</li>
 <li>l'orientamento: Automatico ruota ogni foglio per adattarlo alla sua pagina;</li>
-<li>le dimensioni: Adatta alla carta, oppure Dimensioni reali, che riduce solo le pagine troppo
-grandi;</li>
+<li>le dimensioni: Adatta alla carta, Dimensioni reali (che riduce solo le pagine troppo grandi)
+oppure Scala personalizzata;</li>
+<li><b>Scala personalizzata</b>: la pagina viene stampata esattamente alla percentuale scritta
+accanto alle dimensioni, come 100% (le sue dimensioni reali), 99,5% o 101%, centrata e mai
+adattata, così un disegno o un modello mantiene la sua scala. Ciò che non entra nel foglio viene
+tagliato, come mostra l'anteprima;</li>
 <li><b>Carta</b>: i formati di carta della stampante (senza stampante, i formati da ufficio e
 quelli per disegni ANSI e Architettura); <b>Imposta pagina...</b> imposta i margini;</li>
 <li>se stampare le annotazioni e i campi modulo;</li>
@@ -4412,6 +4416,9 @@ mostra sbiadita con ciò che le sta accanto al suo posto).</li>
 </ul>
 <p>Ogni documento ricorda con cosa è stato stampato l'ultima volta (stampante, carta, copie,
 pagine e il resto) e apre la finestra Stampa così.</p>
+<p class="tip"><b>Una stampante che stampa un po' più piccolo o più grande</b>: stampa un righello o
+una lunghezza nota con Scala personalizzata al 100%, misurala e cambia la scala per compensare la
+differenza (1% più corta: stampa al 101%).</p>
 <p>Le pagine vengono stampate alla risoluzione della stampante fino a 600 dpi, elaborate una
 striscia alla volta, così anche i disegni grandi escono nitidi senza usare molta memoria.
 Annotazioni e campi modulo seguono la propria impostazione di stampa, come in Acrobat: quelli fatti

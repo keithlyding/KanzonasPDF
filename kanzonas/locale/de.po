@@ -14160,3 +14160,11 @@ msgstr "Zeichnung"
 msgctxt "kind"
 msgid "Form"
 msgstr "Formular"
+
+#: print_dialog.py
+msgid "Custom scale"
+msgstr "Benutzerdefinierter Maßstab"
+
+#: print_dialog.py
+msgid "The page printed at exactly this size, never fitted: 100% is its true size. What doesn't fit the paper is cut off. To check a printer, print a ruler or a known length and measure it; if it comes out 1% short, print at 101%."
+msgstr "Die Seite wird genau in dieser Größe gedruckt, nie angepasst: 100% ist ihre wahre Größe. Was nicht aufs Papier passt, wird abgeschnitten. Um einen Drucker zu prüfen, drucken Sie ein Lineal oder eine bekannte Länge und messen nach; ist sie 1% zu kurz, drucken Sie mit 101%."

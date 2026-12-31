@@ -3887,7 +3887,7 @@ norma de impresión como PDF/X.</p>
 impreso hasta el cuadro de sangrado. Una página sin cuadro de recorte final se marca en sus
 bordes.</p>
 <p>Están solo en el papel: el archivo no cambia. El cuadro de recorte final, con espacio para las
-marcas, se ajusta al papel (Ajustar al papel o Tamaño real, como se elija allí).</p>
+marcas, se ajusta al papel (Ajustar al papel, Tamaño real o Escala personalizada, como se elija allí).</p>
 
 
 <h2 id="forms">Formularios</h2>
@@ -4382,8 +4382,12 @@ elija:</p>
 <li>la impresora y las copias;</li>
 <li>qué páginas: Todas, Página actual o una lista como 1-3, 5;</li>
 <li>la orientación: Automática gira cada hoja para ajustarla a su página;</li>
-<li>el tamaño: Ajustar al papel, o Tamaño real, que solo reduce las páginas demasiado
-grandes;</li>
+<li>el tamaño: Ajustar al papel, Tamaño real (que solo reduce las páginas demasiado grandes) o
+Escala personalizada;</li>
+<li><b>Escala personalizada</b>: la página se imprime exactamente al porcentaje escrito junto al
+tamaño, como 100% (su tamaño real), 99,5% o 101%, centrada y nunca ajustada, de modo que un plano
+o una plantilla conserva su escala. Lo que no cabe en el papel se corta, como muestra la vista
+previa;</li>
 <li><b>Papel</b>: los tamaños de papel de la impresora (sin impresora, los tamaños de oficina y
 los de planos ANSI y Arquitectura); <b>Configurar página…</b> define los márgenes;</li>
 <li>si se imprimen las marcas y los campos de formulario;</li>
@@ -4400,6 +4404,9 @@ lo que está junto a ella en su lugar).</li>
 </ul>
 <p>Cada documento recuerda con qué se imprimió la última vez (impresora, papel, copias, páginas y
 lo demás) y abre la ventana Imprimir con ello.</p>
+<p class="tip"><b>Una impresora que imprime un poco más pequeño o más grande</b>: imprima una regla o
+una longitud conocida con Escala personalizada al 100%, mídala y cambie la escala para compensar la
+diferencia (un 1% corta: imprima al 101%).</p>
 <p>Las páginas se imprimen con la resolución de la impresora, hasta 600 ppp, y se procesan por
 franjas, de modo que incluso los planos grandes se imprimen nítidos sin usar mucha memoria. Las
 marcas y los campos de formulario siguen su propia opción de impresión, como en Acrobat: una hecha
