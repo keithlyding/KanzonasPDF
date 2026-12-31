@@ -4148,16 +4148,16 @@ les deux. Ils ont le même aspect, mais aucun programme PDF ne les reconnaît pl
 annotations ou des champs.</p>
 <ul>
 <li><b>Annotations et champs de formulaire</b> : tous les commentaires et les annotations, et ce
-qui a été saisi, coché ou choisi dans le formulaire. Les marques de caviardage pas encore
-appliquées ne sont jamais aplaties : il demande s'il faut d'abord les appliquer ou les garder
-comme marques.</li>
+qui a été saisi, coché ou choisi dans le formulaire.</li>
 <li><b>Champs de formulaire seulement (les annotations restent des annotations)</b> : les réponses
 du formulaire font partie de la page, et les commentaires et les annotations restent
-modifiables. Pour envoyer un formulaire rempli dont les réponses ne peuvent pas être changées en
-le remplissant à nouveau.</li>
+modifiables. Pour envoyer un formulaire rempli dont les réponses ne peuvent plus être changées
+dans le formulaire.</li>
 <li><b>Pages</b> : toutes les pages, ou la page actuelle seulement. Avec la page actuelle
 seulement, les champs des autres pages restent remplissables.</li>
 </ul>
+<p><b>Les marques de caviardage</b> pas encore appliquées ne sont jamais aplaties : il demande
+s'il faut d'abord les appliquer ou les garder comme marques.</p>
 <p><b>L'annulation</b> fonctionne jusqu'à la fermeture du fichier. Si vous risquez de remplir à
 nouveau le formulaire, gardez d'abord une copie (Fichier &gt; Enregistrer sous...).</p>
 <p><b>Commentaires et annotations seulement</b>, avec le formulaire toujours remplissable :

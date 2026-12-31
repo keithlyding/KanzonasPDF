@@ -4145,14 +4145,15 @@ now.</p>
 same, but no PDF program sees them as markups or fields any more.</p>
 <ul>
 <li><b>Markups and form fields</b>: every comment and markup, and what was typed, ticked or picked
-in the form. Redaction marks that aren't applied yet are never flattened: it asks whether to apply
-them first or keep them as marks.</li>
+in the form.</li>
 <li><b>Form fields only (markups stay markups)</b>: the form's answers become part of the page, and
-comments and markups stay editable. Use it to send a filled-in form whose answers can't be changed
-by filling it in again.</li>
+comments and markups stay editable. Use it to send a filled-in form whose answers can no longer
+be changed in the form.</li>
 <li><b>Pages</b>: all pages, or the current page only. With the current page only, the fields on
 the other pages stay fillable.</li>
 </ul>
+<p><b>Redaction marks</b> that aren't applied yet are never flattened: it asks whether to apply
+them first or keep them as marks.</p>
 <p><b>Undo</b> works until you close the file. If you might fill in the form again, keep a copy
 first (File &gt; Save As...).</p>
 <p><b>Comments and markups only</b>, with the form still fillable: <a href="#review-10">Flatten

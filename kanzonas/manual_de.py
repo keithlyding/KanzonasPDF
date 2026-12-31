@@ -4285,15 +4285,15 @@ Seite. Sie sehen gleich aus, aber kein PDF-Programm erkennt sie mehr als Markier
 Felder.</p>
 <ul>
 <li><b>Markierungen und Formularfelder</b>: alle Kommentare und Markierungen und alles, was im
-Formular eingegeben, angekreuzt oder ausgewählt wurde. Noch nicht angewendete Schwärzungsmarkierungen
-werden nie reduziert: Es fragt, ob sie zuerst angewendet oder als Markierungen behalten werden
-sollen.</li>
+Formular eingegeben, angekreuzt oder ausgewählt wurde.</li>
 <li><b>Nur Formularfelder (Markierungen bleiben Markierungen)</b>: Die Antworten im Formular werden
 Teil der Seite, Kommentare und Markierungen bleiben bearbeitbar. Damit verschicken Sie ein
-ausgefülltes Formular, dessen Antworten sich durch erneutes Ausfüllen nicht ändern lassen.</li>
+ausgefülltes Formular, dessen Antworten sich im Formular nicht mehr ändern lassen.</li>
 <li><b>Seiten</b>: alle Seiten oder nur die aktuelle Seite. Mit nur der aktuellen Seite bleiben die
 Felder der anderen Seiten ausfüllbar.</li>
 </ul>
+<p><b>Schwärzungsmarkierungen</b>, die noch nicht angewendet sind, werden nie reduziert: Es fragt,
+ob sie zuerst angewendet oder als Markierungen behalten werden sollen.</p>
 <p><b>Rückgängig</b> funktioniert, bis Sie die Datei schließen. Wenn Sie das Formular vielleicht
 noch einmal ausfüllen, speichern Sie zuerst eine Kopie (Datei &gt; Speichern unter...).</p>
 <p><b>Nur Kommentare und Markierungen</b>, mit weiter ausfüllbarem Formular:

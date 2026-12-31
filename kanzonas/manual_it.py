@@ -4532,14 +4532,15 @@ pagina. Hanno lo stesso aspetto, ma nessun programma PDF li riconosce più come 
 campi.</p>
 <ul>
 <li><b>Annotazioni e campi modulo</b>: tutti i commenti e le annotazioni, e ciò che è stato scritto,
-spuntato o scelto nel modulo. I segni di oscuramento non ancora applicati non vengono mai
-appiattiti: chiede se applicarli prima o lasciarli come segni.</li>
+spuntato o scelto nel modulo.</li>
 <li><b>Solo campi modulo (le annotazioni restano annotazioni)</b>: le risposte del modulo diventano
 parte della pagina, e commenti e annotazioni restano modificabili. Serve per inviare un modulo
-compilato le cui risposte non si possono cambiare compilandolo di nuovo.</li>
+compilato le cui risposte non si possono più cambiare nel modulo.</li>
 <li><b>Pagine</b>: tutte le pagine o solo la pagina corrente. Con solo la pagina corrente, i campi
 delle altre pagine restano compilabili.</li>
 </ul>
+<p><b>I segni di oscuramento</b> non ancora applicati non vengono mai appiattiti: chiede se
+applicarli prima o lasciarli come segni.</p>
 <p><b>Annulla</b> funziona finché non chiudi il file. Se potresti compilare di nuovo il modulo,
 salvane prima una copia (File &gt; Salva con nome...).</p>
 <p><b>Solo commenti e annotazioni</b>, con il modulo ancora compilabile: <a href="#review-10">Appiattisci

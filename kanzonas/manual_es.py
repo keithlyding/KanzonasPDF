@@ -4518,14 +4518,15 @@ Convertir</p>
 página. Se ven igual, pero ningún programa de PDF los reconoce ya como marcas o campos.</p>
 <ul>
 <li><b>Marcas y campos de formulario</b>: todos los comentarios y las marcas, y lo escrito, marcado
-o elegido en el formulario. Las marcas de censura que aún no se han aplicado nunca se acoplan:
-pregunta si aplicarlas primero o dejarlas como marcas.</li>
+o elegido en el formulario.</li>
 <li><b>Solo campos de formulario (las marcas siguen siendo marcas)</b>: las respuestas del formulario
 pasan a formar parte de la página, y los comentarios y las marcas siguen siendo editables. Sirve
-para enviar un formulario relleno cuyas respuestas no se puedan cambiar rellenándolo de nuevo.</li>
+para enviar un formulario relleno cuyas respuestas ya no se puedan cambiar en el formulario.</li>
 <li><b>Páginas</b>: todas las páginas o solo la página actual. Con solo la página actual, los
 campos de las demás páginas se pueden seguir rellenando.</li>
 </ul>
+<p><b>Las marcas de censura</b> que aún no se han aplicado nunca se acoplan: pregunta si
+aplicarlas primero o dejarlas como marcas.</p>
 <p><b>Deshacer</b> funciona hasta que cierre el archivo. Si quizá vuelva a rellenar el formulario,
 guarde antes una copia (Archivo &gt; Guardar como...).</p>
 <p><b>Solo comentarios y marcas</b>, con el formulario aún rellenable: <a href="#review-10">Acoplar
