@@ -104,6 +104,13 @@ libpango-1.0.so.0
 libpangocairo-1.0.so.0
 libpangoft2-1.0.so.0
 libpixman-1.so.0
+# GLib's own libraries (util-linux, SELinux, PCRE2): only the computer's GLib uses them, and a
+# newer GLib needs their newer versions (Debian 13's libgio: "version `MOUNT_2_40' not found"
+# in the bundled libmount, and Qt's GTK look and GLib network plugins failed to load)
+libblkid.so.1
+libmount.so.1
+libpcre2-8.so.0
+libselinux.so.1
 
 # Wayland client libraries: the graphics driver's EGL loads them too and may need the
 # computer's newer version
