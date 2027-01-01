@@ -17,6 +17,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 
 **Fixed**
 - The Linux help said the AppImage needs libfuse2. It doesn't: it needs FUSE 3, which most desktops have.
+- On Debian 13 and other new Linux systems, KanzonasPDF now has the desktop's GTK look and file dialogs again (a library the program carried was older than the system's GLib needed).
 
 ## 1.25 (es)
 
@@ -25,6 +26,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 
 **Corregido**
 - La ayuda de Linux decía que la AppImage necesita libfuse2. No lo necesita: necesita FUSE 3, que tienen la mayoría de los escritorios.
+- En Debian 13 y otros sistemas Linux recientes, KanzonasPDF vuelve a tener el aspecto GTK del escritorio y sus diálogos de archivos (una biblioteca incluida en el programa era más antigua de lo que necesita la GLib del sistema).
 
 ## 1.25 (it)
 
@@ -33,6 +35,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 
 **Corretto**
 - La guida di Linux diceva che l'AppImage richiede libfuse2. Non è così: richiede FUSE 3, presente nella maggior parte dei desktop.
+- Su Debian 13 e altri sistemi Linux recenti, KanzonasPDF ha di nuovo l'aspetto GTK del desktop e i suoi dialoghi dei file (una libreria inclusa nel programma era più vecchia di quanto richiede la GLib del sistema).
 
 ## 1.25 (zh_CN)
 
@@ -41,6 +44,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 
 **修复**
 - Linux 帮助曾说 AppImage 需要 libfuse2。其实不需要：它需要大多数桌面都已有的 FUSE 3。
+- 在 Debian 13 等较新的 Linux 系统上，KanzonasPDF 重新使用桌面的 GTK 外观和文件对话框（程序自带的一个库比系统 GLib 所需的版本旧）。
 
 ## 1.25 (de)
 
@@ -49,6 +53,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 
 **Behoben**
 - Die Linux-Hilfe sagte, das AppImage brauche libfuse2. Das stimmt nicht: Es braucht FUSE 3, das die meisten Desktops haben.
+- Unter Debian 13 und anderen neuen Linux-Systemen hat KanzonasPDF wieder das GTK-Aussehen des Desktops und dessen Dateidialoge (eine mitgelieferte Bibliothek war älter, als die GLib des Systems sie braucht).
 
 ## 1.25 (fr)
 
@@ -57,6 +62,7 @@ Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French
 
 **Corrections**
 - L'aide Linux disait que l'AppImage a besoin de libfuse2. Ce n'est pas le cas : elle a besoin de FUSE 3, présent sur la plupart des bureaux.
+- Sous Debian 13 et d'autres systèmes Linux récents, KanzonasPDF retrouve l'apparence GTK du bureau et ses boîtes de dialogue de fichiers (une bibliothèque fournie avec le programme était plus ancienne que ce qu'exige la GLib du système).
 
 ## 1.24.2
 
