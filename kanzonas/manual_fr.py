@@ -5058,7 +5058,7 @@ signatures) ont leur propre formulaire privé sur cette page.</p>
 
 
 <h2 id="linux">KanzonasPDF sous Linux</h2>
-<p class="intro">Sous Linux, KanzonasPDF existe sous deux formes, avec le même programme : un <b>paquet .deb</b> pour Debian, Ubuntu et Linux Mint, installé dans le menu des applications, et une <b>AppImage</b>, un seul fichier qui s'exécute sur la plupart des distributions sans être installé. Ce chapitre décrit ce qui diffère de Windows.</p>
+<p class="intro">Sous Linux, KanzonasPDF existe sous deux formes, avec le même programme : un <b>paquet .deb</b> pour Debian, Ubuntu et Linux Mint, qui l'ajoute au menu des applications, et une <b>AppImage</b>, un seul fichier qui s'exécute sur la plupart des distributions sans être installé. Ce chapitre décrit ce qui diffère de Windows.</p>
 <h3 id="linux-0">Installer</h3>
 <p><b>Le paquet .deb</b> est pour Debian 12, Ubuntu 22.04, Linux Mint 21 ou plus récents, et les systèmes basés sur eux :</p>
 <ol>
@@ -5077,6 +5077,7 @@ comme un programme, ou <code>chmod +x KanzonasPDF-x86_64.AppImage</code>.</li>
 <h3 id="linux-1">Menu des applications et application PDF par défaut</h3>
 <p class="where">Fichier &gt; Préférences... &gt; Général</p>
 <p><b>Le paquet .deb :</b> KanzonasPDF est déjà dans le menu des applications, et l'option s'appelle <b>Ouvrir les PDF avec KanzonasPDF</b>. Cochez-la pour que KanzonasPDF soit l'application qui ouvre les fichiers PDF pour vous ; décochez-la pour les rendre à l'application que choisit votre bureau.</p>
+<p><b>En passant de l'AppImage au .deb :</b> décochez d'abord l'option de l'AppImage, sinon le menu des applications affiche KanzonasPDF deux fois.</p>
 <p><b>L'AppImage :</b> cochez <b>Ajouter KanzonasPDF au menu des applications et ouvrir les PDF avec</b>. Cela ajoute une entrée
 de menu et une icône pour votre utilisateur uniquement (dans ~/.local/share) et fait de KanzonasPDF l'application qui ouvre
 les fichiers PDF.</p>
@@ -5099,6 +5100,7 @@ entrée, et sans elle ils affichent une icône vide. Cocher l'option la remplace
 <ul>
 <li>Si l'installation ne se termine pas (le mot de passe n'a pas été donné, ou un autre programme installait des logiciels), KanzonasPDF le dit au prochain démarrage, avec la commande pour l'installer vous-même.</li>
 <li>Si vous gardez un document ouvert, rien n'est installé.</li>
+<li>Si votre ordinateur n'a pas pkexec ou apt-get, il n'y a pas de Mettre à jour maintenant : l'avis vous informe seulement, et Télécharger ouvre la page de la version.</li>
 </ul>
 <p><b>L'AppImage :</b> Mettre à jour maintenant télécharge la nouvelle AppImage uniquement depuis GitHub, vérifie que son sha256 correspond à
 l'empreinte publiée avec la version et la met à la place de l'ancien fichier : même nom et même

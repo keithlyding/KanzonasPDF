@@ -229,6 +229,12 @@ was installing software), KanzonasPDF says so the next time it starts, with the 
 install it yourself. Or install the new .deb the same way as the first one. Your settings are
 kept.
 
+If you used the AppImage before and ticked its **Add KanzonasPDF to the applications menu**
+option, untick it there first, or the menu shows KanzonasPDF twice.
+
+Without `pkexec` or `apt-get` on the computer there's no Update now: KanzonasPDF only tells you
+about the new version, and **Download** opens the release page.
+
 **Removing:** `sudo apt remove kanzonaspdf`. Your settings and personal files stay in the
 folders under **Where your things are** below; delete them to remove those too.
 

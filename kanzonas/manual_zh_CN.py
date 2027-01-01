@@ -3215,6 +3215,7 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 <h3 id="linux-1">应用程序菜单和默认 PDF 应用</h3>
 <p class="where">文件 &gt; 首选项... &gt; 常规</p>
 <p><b>.deb 软件包：</b>KanzonasPDF 已在应用程序菜单中，该选项显示为<b>用 KanzonasPDF 打开 PDF</b>。勾选它可将 KanzonasPDF 设为您打开 PDF 文件的应用；取消勾选则交还给桌面选择的应用。</p>
+<p><b>从 AppImage 换用 .deb：</b>请先在 AppImage 中取消勾选该选项，否则应用程序菜单会显示两个 KanzonasPDF。</p>
 <p><b>AppImage：</b>勾选<b>将 KanzonasPDF 添加到应用程序菜单，并用它打开 PDF</b>。这会仅为您的用户添加菜单项和图标（位于 ~/.local/share），并将 KanzonasPDF 设为打开 PDF 文件的应用。</p>
 <ul>
 <li>取消勾选可将其再次移除；之前打开 PDF 的应用会重新成为默认应用。</li>
@@ -3229,6 +3230,7 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 <ul>
 <li>如果安装未完成（未输入密码，或另一个程序正在安装软件），KanzonasPDF 会在下次启动时告知，并给出自行安装的命令。</li>
 <li>如果您保留某个文档不关闭，则不会安装任何内容。</li>
+<li>如果计算机上没有 pkexec 或 apt-get，则没有“立即更新”：通知只会告知您，“下载”会打开该版本的发布页面。</li>
 </ul>
 <p><b>AppImage：</b>“立即更新”只从 GitHub 下载新的 AppImage，检查其 sha256 是否与该版本发布的摘要一致，然后替换旧文件：名称和位置不变，因此菜单项和默认应用设置仍然有效。随后它会提示保存已打开的文档，然后关闭并启动新版本。</p>
 <ul>

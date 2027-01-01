@@ -4985,7 +4985,7 @@ signatures) have their own private form there.</p>
 
 
 <h2 id="linux">KanzonasPDF on Linux</h2>
-<p class="intro">On Linux, KanzonasPDF comes in two forms with the same program: a <b>.deb package</b> for Debian, Ubuntu and Linux Mint, installed in the applications menu, and an <b>AppImage</b>, one file that runs on most distributions without being installed. This chapter covers what is different from Windows.</p>
+<p class="intro">On Linux, KanzonasPDF comes in two forms with the same program: a <b>.deb package</b> for Debian, Ubuntu and Linux Mint, which adds it to the applications menu, and an <b>AppImage</b>, one file that runs on most distributions without being installed. This chapter covers what is different from Windows.</p>
 <h3 id="linux-0">Install</h3>
 <p><b>The .deb package</b> is for Debian 12, Ubuntu 22.04, Linux Mint 21 or newer, and systems built on them:</p>
 <ol>
@@ -5004,6 +5004,7 @@ as program, or <code>chmod +x KanzonasPDF-x86_64.AppImage</code>.</li>
 <h3 id="linux-1">Applications menu and default PDF app</h3>
 <p class="where">File &gt; Preferences... &gt; General</p>
 <p><b>The .deb package:</b> KanzonasPDF is already in the applications menu, and the option reads <b>Open PDFs with KanzonasPDF</b>. Tick it to make KanzonasPDF the app that opens PDF files for you; untick it to give them back to the app your desktop picks.</p>
+<p><b>Moving from the AppImage to the .deb:</b> untick the AppImage's option first, or the applications menu shows KanzonasPDF twice.</p>
 <p><b>The AppImage:</b> tick <b>Add KanzonasPDF to the applications menu and open PDFs with it</b>. It adds a menu
 entry and icon for your user only (in ~/.local/share) and makes KanzonasPDF the app that opens
 PDF files.</p>
@@ -5026,6 +5027,7 @@ option replaces it.</p>
 <ul>
 <li>If the install doesn't finish (the password wasn't given, or another program was installing software), KanzonasPDF says so the next time it starts, with the command to install it yourself.</li>
 <li>If you keep a document open, nothing is installed.</li>
+<li>If your computer lacks pkexec or apt-get, there's no Update now: the notice only tells you, and Download opens the release page.</li>
 </ul>
 <p><b>The AppImage:</b> Update now downloads the new AppImage only from GitHub, checks that its sha256 matches
 the digest published with the release, and puts it in place of the old file: same name and
