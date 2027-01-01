@@ -12,6 +12,12 @@ The menu entry starts the AppImage at the place it was when it was added; an upd
 the new version at that same place. If the AppImage is moved, the entry is pointed at the
 new place the next time it starts from there (refresh()).
 
+Installed from the .deb package (installed_package()), KanzonasPDF is already in every
+user's applications menu (/usr/share/applications/io.github.keithlyding.kanzonaspdf.desktop,
+a different name from the AppImage's, so an entry the AppImage wrote for this user doesn't
+hide it): the option only makes it this user's default PDF app, or takes that away
+(is_default_pdf_app, set_default_pdf_app).
+
 Until it's added, the AppImage writes a hidden entry of the same name at start-up, with the
 icon (ensure_icon_entry()): no menu shows it and it opens no files. On Wayland the taskbar,
 the dock and the window switcher take a window's icon only from the entry the window names,
@@ -34,11 +40,59 @@ MARK = "X-KanzonasPDF-Added=true"      # in the entries KanzonasPDF wrote (only 
 PREVIOUS = "X-KanzonasPDF-Previous-Default="  # the PDF app this user had chosen before
 USER_COPY = ".before-kanzonaspdf"      # a kanzonaspdf.desktop the user made, put aside
 ICON_ONLY = "X-KanzonasPDF-Icon-Only=true"    # in the hidden entry that only gives the icon
+# the .deb package (packaging/linux/make_deb.py): its program folder, the list dpkg keeps of
+# its files, and its menu entry
+DEB_DIR = "/usr/lib/kanzonaspdf"
+DPKG_LIST = "/var/lib/dpkg/info/kanzonaspdf.list"
+DEB_DESKTOP_ID = "io.github.keithlyding.kanzonaspdf.desktop"
 
 
 def available():
     """The option is offered on Linux only."""
     return sys.platform.startswith("linux")
+
+
+def installed_package(executable=None, dpkg_list=DPKG_LIST):
+    """KanzonasPDF runs from its .deb package: the built program in /usr/lib/kanzonaspdf,
+    which dpkg lists as installed (not the AppImage, not the source code)."""
+    if not available() or os.environ.get("APPIMAGE"):
+        return False
+    if executable is None:
+        if not getattr(sys, "frozen", False):
+            return False
+        executable = sys.executable
+    return (os.path.dirname(os.path.realpath(executable)) == DEB_DIR
+            and os.path.isfile(dpkg_list))
+
+
+def desktop_file_name():
+    """The menu entry this KanzonasPDF's windows belong to, without .desktop (Wayland shows
+    that entry's name and icon for them)."""
+    return (DEB_DESKTOP_ID if installed_package() else DESKTOP_ID)[:-len(".desktop")]
+
+
+def is_default_pdf_app(runner=subprocess.run):
+    """Installed from the .deb: it's this user's default app for PDF files."""
+    try:
+        r = runner(["xdg-mime", "query", "default", MIME_TYPES[0]], capture_output=True,
+                   text=True, stdin=subprocess.DEVNULL, timeout=20) \
+            if shutil.which("xdg-mime") else None
+    except (OSError, subprocess.SubprocessError):
+        r = None
+    if r is not None and r.returncode == 0:
+        return r.stdout.strip() == DEB_DESKTOP_ID
+    return _defaults_in_list(mimeapps_path(), MIME_TYPES[0])[:1] == [DEB_DESKTOP_ID]
+
+
+def set_default_pdf_app(on, runner=subprocess.run):
+    """Installed from the .deb: make it this user's default PDF app (on), or take that away
+    (PDFs then open with whatever the desktop picks). Raises OSError when mimeapps.list
+    can't be written."""
+    if on:
+        if not _run(["xdg-mime", "default", DEB_DESKTOP_ID] + list(MIME_TYPES), runner):
+            _set_default_in_list(mimeapps_path(), DEB_DESKTOP_ID, MIME_TYPES, True)
+    else:
+        _set_default_in_list(mimeapps_path(), DEB_DESKTOP_ID, MIME_TYPES, False)
 
 
 def _home():

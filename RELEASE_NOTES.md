@@ -10,6 +10,54 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.25
+
+**New**
+- A .deb package for Debian, Ubuntu and Linux Mint: install it with `sudo apt install ./kanzonaspdf_1.25_amd64.deb` and KanzonasPDF is in the applications menu. Update now installs new versions (your computer asks for your password). The AppImage stays as it was.
+
+**Fixed**
+- The Linux help said the AppImage needs libfuse2. It doesn't: it needs FUSE 3, which most desktops have.
+
+## 1.25 (es)
+
+**Novedades**
+- Un paquete .deb para Debian, Ubuntu y Linux Mint: instálelo con `sudo apt install ./kanzonaspdf_1.25_amd64.deb` y KanzonasPDF queda en el menú de aplicaciones. Actualizar ahora instala las nuevas versiones (su equipo le pide su contraseña). La AppImage sigue como estaba.
+
+**Corregido**
+- La ayuda de Linux decía que la AppImage necesita libfuse2. No lo necesita: necesita FUSE 3, que tienen la mayoría de los escritorios.
+
+## 1.25 (it)
+
+**Novità**
+- Un pacchetto .deb per Debian, Ubuntu e Linux Mint: installalo con `sudo apt install ./kanzonaspdf_1.25_amd64.deb` e KanzonasPDF è nel menu delle applicazioni. Aggiorna ora installa le nuove versioni (il computer ti chiede la password). L'AppImage resta com'era.
+
+**Corretto**
+- La guida di Linux diceva che l'AppImage richiede libfuse2. Non è così: richiede FUSE 3, presente nella maggior parte dei desktop.
+
+## 1.25 (zh_CN)
+
+**新功能**
+- 新增适用于 Debian、Ubuntu 和 Linux Mint 的 .deb 软件包：用 `sudo apt install ./kanzonaspdf_1.25_amd64.deb` 安装后，KanzonasPDF 会出现在应用程序菜单中。“立即更新”会安装新版本（计算机会要求输入您的密码）。AppImage 保持不变。
+
+**修复**
+- Linux 帮助曾说 AppImage 需要 libfuse2。其实不需要：它需要大多数桌面都已有的 FUSE 3。
+
+## 1.25 (de)
+
+**Neu**
+- Ein .deb-Paket für Debian, Ubuntu und Linux Mint: Installieren Sie es mit `sudo apt install ./kanzonaspdf_1.25_amd64.deb`, und KanzonasPDF ist im Anwendungsmenü. Jetzt aktualisieren installiert neue Versionen (Ihr Computer fragt nach Ihrem Passwort). Das AppImage bleibt, wie es war.
+
+**Behoben**
+- Die Linux-Hilfe sagte, das AppImage brauche libfuse2. Das stimmt nicht: Es braucht FUSE 3, das die meisten Desktops haben.
+
+## 1.25 (fr)
+
+**Nouveautés**
+- Un paquet .deb pour Debian, Ubuntu et Linux Mint : installez-le avec `sudo apt install ./kanzonaspdf_1.25_amd64.deb` et KanzonasPDF est dans le menu des applications. Mettre à jour maintenant installe les nouvelles versions (votre ordinateur vous demande votre mot de passe). L'AppImage reste telle quelle.
+
+**Corrections**
+- L'aide Linux disait que l'AppImage a besoin de libfuse2. Ce n'est pas le cas : elle a besoin de FUSE 3, présent sur la plupart des bureaux.
+
 ## 1.24.2
 
 **New**

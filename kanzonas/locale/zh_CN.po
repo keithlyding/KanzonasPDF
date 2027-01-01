@@ -14020,3 +14020,47 @@ msgstr "拼合的内容会成为页面的一部分。外观不变，但任何 PD
 #: main_window.py
 msgid "Not a security lock: programs that edit page content (Acrobat, PDF-XChange) can still change the page. To make changes detectable, digitally sign it with the lock against changes (certify). Undo works until you close the file."
 msgstr "这不是安全锁定：能编辑页面内容的程序（Acrobat、PDF-XChange）仍可更改页面。若要使更改可被检测到，请使用禁止更改锁定对其进行数字签名（认证）。关闭文件前均可撤销。"
+
+#: preferences.py
+msgid "Open PDFs with KanzonasPDF"
+msgstr "用 KanzonasPDF 打开 PDF"
+
+#: preferences.py
+msgid "KanzonasPDF was installed from its .deb package, so it is in the applications menu. Tick this to make it the app that opens PDF files for you; untick it to give them back to the app your desktop picks."
+msgstr "KanzonasPDF 是通过其 .deb 软件包安装的，因此已在应用程序菜单中。勾选此项可将它设为您打开 PDF 文件的应用；取消勾选则交还给桌面选择的应用。"
+
+#: preferences.py
+msgid ""
+"Couldn't change the app that opens PDF files:\n"
+"{error}"
+msgstr ""
+"无法更改打开 PDF 文件的应用：\n"
+"{error}"
+
+#: main_window.py
+msgid "Update now downloads the new .deb package, checks it, closes KanzonasPDF (after asking to save your work) and installs it: your computer asks for your password to install it. KanzonasPDF starts again when it's done. Your settings are kept."
+msgstr "“立即更新”会下载新的 .deb 软件包并进行检查，关闭 KanzonasPDF（会先提示保存您的工作），然后安装：安装时计算机会要求输入您的密码。完成后 KanzonasPDF 会重新启动。您的设置会保留。"
+
+#: main_window.py
+msgid "The update to KanzonasPDF {new} didn't finish: this is still {old}. The password may not have been given, or another program was installing software at the time."
+msgstr "更新到 KanzonasPDF {new} 未完成：当前仍是 {old}。可能未输入密码，或当时另一个程序正在安装软件。"
+
+#: main_window.py
+msgid "What apt-get said: {path}"
+msgstr "apt-get 的输出：{path}"
+
+#: main_window.py
+msgid "To install it yourself, run this in a terminal:"
+msgstr "要自行安装，请在终端中运行："
+
+#: main_window.py
+msgid "Download the .deb package from the release page and install it."
+msgstr "请从该版本的发布页面下载 .deb 软件包并安装。"
+
+#: main_window.py
+msgid "You can still download the .deb package from the release page and install it."
+msgstr "您仍可以从该版本的发布页面下载 .deb 软件包并安装。"
+
+#: updates.py
+msgid "The download isn't a KanzonasPDF .deb package."
+msgstr "下载的文件不是 KanzonasPDF 的 .deb 软件包。"

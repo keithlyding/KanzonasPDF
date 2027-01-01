@@ -284,8 +284,10 @@ def main():
     app.setApplicationName(APP_NAME)
     app.setOrganizationName(APP_NAME)
     if sys.platform.startswith("linux"):
-        # the menu entry it belongs to (Wayland shows that entry's name and icon for it)
-        app.setDesktopFileName("kanzonaspdf")
+        # the menu entry it belongs to (Wayland shows that entry's name and icon for it:
+        # kanzonaspdf, or the .deb package's io.github.keithlyding.kanzonaspdf)
+        from . import linux_desktop
+        app.setDesktopFileName(linux_desktop.desktop_file_name())
     args = sys.argv[1:]
     if sys.platform.startswith("linux"):
         # (Qt's own options, like -platform xcb on Wayland, aren't files to open)

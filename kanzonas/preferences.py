@@ -111,7 +111,20 @@ class PreferencesDialog(QDialog):
         form.addRow(note)
         self.desktop = None
         from . import linux_desktop
-        if linux_desktop.available():
+        self._deb = linux_desktop.installed_package()
+        if self._deb:
+            # installed from the .deb: in everyone's menu already; only the default PDF app
+            self.desktop = QCheckBox(tr("Open PDFs with KanzonasPDF"))
+            self.desktop.setChecked(linux_desktop.is_default_pdf_app())
+            form.addRow(self.desktop)
+            lab = QLabel(tr("KanzonasPDF was installed from its .deb package, so it is in the "
+                            "applications menu. Tick this to make it the app that opens PDF "
+                            "files for you; untick it to give them back to the app your "
+                            "desktop picks."))
+            lab.setWordWrap(True)
+            lab.setIndent(22)
+            form.addRow(lab)
+        elif linux_desktop.available():
             # Linux: the menu entry and default PDF app (Windows: the setup does it)
             self.desktop = QCheckBox(tr("Add KanzonasPDF to the applications menu and open "
                                         "PDFs with it"))
@@ -653,6 +666,16 @@ class PreferencesDialog(QDialog):
         """Linux: add or take away the menu entry and default PDF app, as ticked."""
         from . import linux_desktop, __version__
         want = self.desktop.isChecked()
+        if self._deb:
+            if want == linux_desktop.is_default_pdf_app():
+                return
+            try:
+                linux_desktop.set_default_pdf_app(want)
+            except OSError as e:
+                QMessageBox.warning(self, tr("Preferences"), tr(
+                    "Couldn't change the app that opens PDF files:\n{error}").format(error=e))
+                self.desktop.setChecked(linux_desktop.is_default_pdf_app())
+            return
         if want == linux_desktop.is_added():
             return
         try:

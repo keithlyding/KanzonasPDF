@@ -161,7 +161,7 @@ before it's published, and every release lists the SHA-256 checksum of each down
 
 ### Checking a download
 
-From 1.15.16 on, each file a release offers (the installer, the zips, the AppImage,
+From 1.15.16 on, each file a release offers (the installer, the zips, the AppImage, the .deb from 1.25 on,
 the disk image and `SHA256SUMS.txt`) also has a build-provenance attestation: a signed record,
 kept by GitHub, that the file was built by this repository's own workflow from a given commit.
 With the [GitHub CLI](https://cli.github.com/) installed, sign in once (it asks GitHub for the
@@ -193,10 +193,46 @@ signature. The attestations are listed under the repository's Actions > Attestat
   signatures, stamps and tool chest.
 - To uninstall, use Windows Settings > Apps.
 
-### Linux (AppImage)
+### Linux (.deb package or AppImage)
 
-KanzonasPDF also runs on Linux (64-bit x86 PCs) as a single file that needs no installation and
-no administrator rights:
+KanzonasPDF runs on Linux on 64-bit x86 PCs, in two forms with the same program:
+
+- **The .deb package** for Debian 12, Ubuntu 22.04, Linux Mint 21 or newer, and systems built
+  on them: installed for everyone on the computer, in the applications menu.
+- **The AppImage** for any distribution as new as Ubuntu 22.04 (glibc 2.35 or newer, such as
+  Debian 12 or Fedora 36): a single file that needs no installation and no administrator
+  rights.
+
+#### The .deb package (Debian, Ubuntu, Linux Mint)
+
+1. Download **`kanzonaspdf_<version>_amd64.deb`** from the newest release on the
+   [Releases page](https://github.com/keithlyding/KanzonasPDF/releases).
+2. Install it from the folder you downloaded it to (apt also installs the system libraries it
+   needs):
+
+   ```sh
+   sudo apt install ./kanzonaspdf_*_amd64.deb
+   ```
+
+3. Start **KanzonasPDF** from the applications menu, or run `kanzonaspdf` (add PDF files after
+   it to open them).
+
+**Default PDF app:** in KanzonasPDF, open File > Preferences > General and tick **Open PDFs
+with KanzonasPDF**. It's for your user only; untick it to give PDFs back to the app your desktop
+picks.
+
+**Updating:** when a new version is out, KanzonasPDF tells you (Help > Check for updates...).
+**Update now** downloads the new .deb, checks its SHA-256 against the release, asks you to save
+your work, closes KanzonasPDF and installs it (your computer asks for your password), then
+starts it again. If the install doesn't finish (the password wasn't given, or another program
+was installing software), KanzonasPDF says so the next time it starts, with the command to
+install it yourself. Or install the new .deb the same way as the first one. Your settings are
+kept.
+
+**Removing:** `sudo apt remove kanzonaspdf`. Your settings and personal files stay in the
+folders under **Where your things are** below; delete them to remove those too.
+
+#### The AppImage
 
 1. Download **`KanzonasPDF-x86_64.AppImage`** from the newest release on the
    [Releases page](https://github.com/keithlyding/KanzonasPDF/releases). Put it where you keep
@@ -210,11 +246,11 @@ no administrator rights:
 
 3. Double-click it, or run `./KanzonasPDF-x86_64.AppImage` (add PDF files after it to open them).
 
-**If it doesn't start ("FUSE" / "libfuse.so.2" error):** AppImages need FUSE 2, which newer
-distributions don't install by default. On Ubuntu 22.04 and Debian 12:
-`sudo apt install libfuse2`; on Ubuntu 24.04 and later: `sudo apt install libfuse2t64`; on
-Fedora: `sudo dnf install fuse-libs`. Or, without installing anything, run it as
-`./KanzonasPDF-x86_64.AppImage --appimage-extract-and-run` (it starts a little slower).
+**If it doesn't start and says it can't mount itself (a FUSE error):** the AppImage needs
+FUSE's `fusermount3` (or the older `fusermount`), which most desktops have. Install it with
+`sudo apt install fuse3` on Debian and Ubuntu, or `sudo dnf install fuse3` on Fedora. Or, without
+installing anything, run it as `./KanzonasPDF-x86_64.AppImage --appimage-extract-and-run` (it
+starts a little slower). It doesn't need `libfuse2`.
 
 **Applications menu and default PDF app:** in KanzonasPDF, open File > Preferences > General
 and tick **Add KanzonasPDF to the applications menu and open PDFs with it**. This adds a menu
@@ -237,7 +273,8 @@ stamp pictures, your certificate and backups in `~/.local/share/KanzonasPDF/Kanz
 `~/.local/share/icons/hicolor/256x256/apps/kanzonaspdf.png`), then delete the AppImage. To
 remove your settings and personal files too, delete the two folders above.
 
-Check a download against the release's `SHA256SUMS.txt` with `sha256sum KanzonasPDF-x86_64.AppImage`.
+Check a download against the release's `SHA256SUMS.txt` with `sha256sum KanzonasPDF-x86_64.AppImage`
+(or `sha256sum kanzonaspdf_<version>_amd64.deb`).
 
 ### macOS (disk image)
 
@@ -308,7 +345,7 @@ Applications to the Trash (and delete those two to remove your settings and file
 
 ## Known limitations
 
-- Windows, Linux on 64-bit x86 PCs (AppImage) and macOS 14.4 or newer on Apple silicon (M1 or
+- Windows, Linux on 64-bit x86 PCs (.deb package or AppImage) and macOS 14.4 or newer on Apple silicon (M1 or
   newer); no version for Intel Macs yet.
   On Linux and macOS, signing with certificates from the Windows certificate store isn't
   available (use a personal certificate or a .pfx/.p12 file; the macOS keychain isn't used), and

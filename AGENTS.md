@@ -5,8 +5,8 @@ and by people. `CLAUDE.md` just points here. Read all of it before editing.
 
 A free PDF reader/editor in Python (PySide6 + PyMuPDF) for Windows and Linux, built by
 `.github/workflows/build-windows.yml` into a Windows .exe (job `build`) and a Linux AppImage
-(job `linux`, packaging/linux/), each running its own `--selftest`; job `publish` releases both,
-and only when both are green.
+and .deb package (job `linux`, packaging/linux/), each running its own `--selftest`; job
+`publish` releases both, and only when both are green.
 
 ## Branches and merging (several agents work here at once)
 - Start every task from the latest `main`, on a new branch of your own named
@@ -174,9 +174,12 @@ checks: it merged 1.17.10 before its builds ended).
 ## Conventions
 - Windows and Linux: anything platform-specific goes behind `sys.platform` and keeps the other
   platform's behavior identical (Linux desktop integration: `linux_desktop.py`; AppImage
-  updates: `updates.py`). The AppImage builds on Ubuntu 22.04 (glibc 2.35); the build fails if
+  and .deb updates: `updates.py`). The AppImage builds on Ubuntu 22.04 (glibc 2.35); the build fails if
   a bundled file needs a newer glibc/libstdc++. appimagetool is pinned by SHA-256 in the
-  workflow, and the AppImage runtime is cut from it (pinned too): update both together.
+  workflow, and the AppImage runtime is cut from it (pinned too): update both together. The
+  .deb (`packaging/linux/make_deb.py`) holds the same files as the AppImage, in
+  /usr/lib/kanzonaspdf; the build installs, starts and removes it, and installs it on Debian 12,
+  Debian 13 and Ubuntu 24.04 (`packaging/linux/check_installed.sh`).
 - Windows File Explorer's thumbnails for PDFs are `shell_ext/`
   (KanzonasPDFShell.dll, C++, built by `shell_ext/build.ps1` in the Windows job and tested there
   by `shell_ext/kzshell_test.cpp`). It draws with PyMuPDF's own MuPDF (the wheel's

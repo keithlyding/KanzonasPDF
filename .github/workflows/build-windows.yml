@@ -616,6 +616,8 @@ jobs:
       MAX_LIBGCC: "12.0.0"
       # an AppImage much bigger than this means something unexpected got bundled
       MAX_APPIMAGE_MB: "400"
+      # the same for the .deb package (xz: smaller than the AppImage)
+      MAX_DEB_MB: "350"
     steps:
       - uses: actions/checkout@v5
 
@@ -763,10 +765,49 @@ jobs:
       - name: Smoke test (the AppImage starts and opens a PDF)
         run: packaging/linux/smoke_test.sh ./KanzonasPDF-x86_64.AppImage --appimage-extract-and-run
 
+      # the .deb package: the AppImage's program files (the AppDir just tested), installed
+      # in /usr/lib/kanzonaspdf (packaging/linux/make_deb.py)
+      - name: Make the .deb package
+        run: |
+          deb="kanzonaspdf_${{ steps.ver.outputs.version }}_amd64.deb"
+          python packaging/linux/make_deb.py AppDir --version "${{ steps.ver.outputs.version }}" --output "$deb"
+          size=$(stat -c %s "$deb")
+          if [ "$size" -gt $((MAX_DEB_MB * 1000000)) ]; then
+            echo "::error::The .deb is bigger than $MAX_DEB_MB MB"; exit 1
+          fi
+          dpkg-deb --info "$deb"
+
+      - name: Install the .deb, start it, remove it
+        run: |
+          deb="./kanzonaspdf_${{ steps.ver.outputs.version }}_amd64.deb"
+          sudo apt-get install -y -q "$deb"
+          sudo packaging/linux/check_installed.sh
+          desktop-file-validate /usr/share/applications/io.github.keithlyding.kanzonaspdf.desktop
+          appstreamcli validate --no-net /usr/share/metainfo/io.github.keithlyding.kanzonaspdf.metainfo.xml
+          packaging/linux/smoke_test.sh kanzonaspdf
+          sudo apt-get remove -y -q kanzonaspdf
+          if [ -e /usr/lib/kanzonaspdf ] || [ -e /usr/bin/kanzonaspdf ]; then
+            echo "::error::Removing the package left its files"; exit 1
+          fi
+
+      - name: The .deb installs on Debian 12, Debian 13 and Ubuntu 24.04
+        run: |
+          deb="kanzonaspdf_${{ steps.ver.outputs.version }}_amd64.deb"
+          # (apt-get works out and installs what the package depends on; on the newer
+          # systems, under their new package names)
+          for image in debian:12 debian:13 ubuntu:24.04; do
+            docker run --rm -e DEBIAN_FRONTEND=noninteractive -v "$PWD:/work:ro" "$image" sh -c \
+              "apt-get update -qq && apt-get install -y -qq /work/$deb > /tmp/apt.log 2>&1 \
+               || { tail -30 /tmp/apt.log; exit 1; }; sh /work/packaging/linux/check_installed.sh" \
+              || { echo "::error::The .deb doesn't install or run on $image"; exit 1; }
+          done
+
       - uses: actions/upload-artifact@v6
         with:
           name: KanzonasPDF-v${{ steps.ver.outputs.version }}-linux
-          path: KanzonasPDF-x86_64.AppImage
+          path: |
+            KanzonasPDF-x86_64.AppImage
+            kanzonaspdf_${{ steps.ver.outputs.version }}_amd64.deb
           compression-level: 0
           if-no-files-found: error
 
@@ -1097,7 +1138,7 @@ jobs:
           mac=""
           if [ "${{ steps.mac.outputs.built }}" = true ]; then mac=KanzonasPDF-macos-arm64.dmg; fi
           sha256sum "KanzonasPDF-v$VERSION-setup.exe" KanzonasPDF-portable.zip KanzonasPDF-windows.zip \
-            KanzonasPDF-x86_64.AppImage $mac \
+            KanzonasPDF-x86_64.AppImage "kanzonaspdf_${VERSION}_amd64.deb" $mac \
             winget-manifests.zip > ../SHA256SUMS.txt
           cat ../SHA256SUMS.txt
           { echo "text<<KZSUMS"; cat ../SHA256SUMS.txt; echo "KZSUMS"; } >> "$GITHUB_OUTPUT"
@@ -1134,6 +1175,7 @@ jobs:
             release/KanzonasPDF-portable.zip
             release/KanzonasPDF-windows.zip
             release/KanzonasPDF-x86_64.AppImage
+            release/kanzonaspdf_${{ env.VERSION }}_amd64.deb
             release/KanzonasPDF-macos-arm64.dm[g]
             release/winget-manifests.zip
 
@@ -1158,6 +1200,8 @@ jobs:
             **Linux (64-bit PC; Ubuntu 22.04, Debian 12, Fedora 36 or newer):** download `KanzonasPDF-x86_64.AppImage`,
             make it executable (`chmod +x KanzonasPDF-x86_64.AppImage`, or Properties > Allow executing) and run it.
             To update, replace the file with the new one.
+            **Debian, Ubuntu, Linux Mint (installed, in the applications menu):** download `kanzonaspdf_${{ env.VERSION }}_amd64.deb`
+            and install it: `sudo apt install ./kanzonaspdf_${{ env.VERSION }}_amd64.deb`. Help > Check for updates installs new versions.
             ${{ steps.mac.outputs.text }}
 
             ${{ steps.notes.outputs.notes }}
@@ -1177,5 +1221,6 @@ jobs:
             release/KanzonasPDF-portable.zip
             release/KanzonasPDF-windows.zip
             release/KanzonasPDF-x86_64.AppImage
+            release/kanzonaspdf_${{ env.VERSION }}_amd64.deb
             release/KanzonasPDF-macos-arm64.dm[g]
             release/winget-manifests.zip
