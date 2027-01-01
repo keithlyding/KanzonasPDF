@@ -397,7 +397,9 @@ class Workflow(unittest.TestCase):
             # (a name may be a pattern of one letter, the disk image's ".dm[g]")
             name = re.sub(r"\[(.)\]", r"\1", os.path.basename(line.strip()))
             if name != "SHA256SUMS.txt":
-                self.assertIn(name.replace("${{ env.VERSION }}", "$VERSION"), sums["run"], name)
+                # ($VERSION in the shell; ${VERSION} where a name goes on after it)
+                forms = {name.replace("${{ env.VERSION }}", v) for v in ("$VERSION", "${VERSION}")}
+                self.assertTrue(any(f in sums["run"] for f in forms), name)
 
     def test_every_release_file_is_attested_before_it_is_uploaded(self):
         # (the owner, 21 Nov 2026: GitHub's build-provenance attestations, so anyone can

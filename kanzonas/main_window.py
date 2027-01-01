@@ -7562,6 +7562,8 @@ class MainWindow(QMainWindow):
             return updates.asset_url(upd.release)
         if updates.can_install_update():
             return updates.asset_url(upd.release, updates.setup_name(self._new_version()))
+        if updates.can_update_deb():
+            return updates.asset_url(upd.release, updates.deb_name(self._new_version()))
         if updates.can_update_appimage():
             return updates.asset_url(upd.release, updates.APPIMAGE)
         return None
@@ -7575,6 +7577,11 @@ class MainWindow(QMainWindow):
         if updates.can_self_update():
             return tr("Update now downloads it, closes KanzonasPDF, replaces the program files "
                       "in this folder (your data folder is kept) and starts it again.")
+        if updates.can_update_deb():
+            return tr("Update now downloads the new .deb package, checks it, closes "
+                      "KanzonasPDF (after asking to save your work) and installs it: your "
+                      "computer asks for your password to install it. KanzonasPDF starts "
+                      "again when it's done. Your settings are kept.")
         if updates.can_update_appimage():
             return tr("Update now downloads the new AppImage, checks it, closes KanzonasPDF "
                       "(after asking to save your work), puts it in place of {name} and starts "
@@ -7595,6 +7602,8 @@ class MainWindow(QMainWindow):
             self.update_portable()
         elif updates.can_install_update():
             self.update_installed()
+        elif updates.can_update_deb():
+            self.update_deb()
         elif updates.can_update_appimage():
             self.update_appimage()
 
@@ -7605,6 +7614,9 @@ class MainWindow(QMainWindow):
         from . import __version__, updates
         out = updates.update_outcome(self.settings)
         if out is None or out["ok"]:
+            return
+        if out["setup"].endswith(".deb"):          # (the .deb package's Update now)
+            self._deb_update_outcome(out)
             return
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Warning)
@@ -7627,6 +7639,29 @@ class MainWindow(QMainWindow):
         if run is not None and box.clickedButton() is run:
             import subprocess
             subprocess.Popen([out["setup"]], close_fds=True)
+
+    def _deb_update_outcome(self, out):
+        """The .deb's Update now didn't install the new version (the password wasn't given,
+        or apt-get failed: what it said is in the log): say so, and how to install it."""
+        from . import __version__
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Warning)
+        box.setWindowTitle(tr("Update"))
+        text = tr("The update to KanzonasPDF {new} didn't finish: this is still {old}. The "
+                  "password may not have been given, or another program was installing "
+                  "software at the time.").format(new=out["version"], old=__version__)
+        if out["log"] and os.path.exists(out["log"]):
+            text += "\n\n" + tr("What apt-get said: {path}").format(path=out["log"])
+        box.setText(text)
+        if out["setup"] and os.path.exists(out["setup"]):
+            box.setInformativeText(tr("To install it yourself, run this in a terminal:")
+                                   + "\nsudo apt install " + out["setup"])
+        else:
+            box.setInformativeText(tr("Download the .deb package from the release page and "
+                                      "install it."))
+        box.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        box.addButton(QMessageBox.Close)
+        box.exec()
 
     def _close_all_for_update(self):
         """Close every window before an update (asking about unsaved changes in all of them,
@@ -7670,6 +7705,54 @@ class MainWindow(QMainWindow):
                 return
             updates.remember_update(self.settings, version, setup)
             subprocess.Popen(updates.installer_command(setup, paths.app_dir()), close_fds=True)
+            QApplication.quit()
+        dl.progress.connect(progress)
+        dl.failed.connect(failed)
+        dl.ready.connect(ready)
+        dl.start()
+
+    def update_deb(self):
+        """Installed from the .deb package: download the new one and check it, close (saving
+        first), and let apt-get install it (the computer asks for the password); KanzonasPDF
+        starts again when it's done."""
+        from PySide6.QtWidgets import QProgressDialog
+        from . import updates
+        url = self._self_update_url()
+        if not url:
+            return
+        version = self._new_version()
+        dl = updates.DebUpdater(url, version, self, expected_sha256=updates.asset_digest(
+            self._upd.release, updates.deb_name(version)))
+        prog = QProgressDialog(tr("Downloading the new KanzonasPDF..."), tr("Cancel"), 0, 0, self)
+        prog.setWindowTitle(tr("Update"))
+        prog.setMinimumDuration(0)
+        prog.canceled.connect(dl.cancel)
+
+        def progress(got, total):
+            if total > 0:
+                prog.setMaximum(total)
+                prog.setValue(got)
+
+        def failed(msg):
+            prog.close()
+            QMessageBox.warning(self, tr("Update"), msg + "\n\n" + tr(
+                "You can still download the .deb package from the release page and install "
+                "it."))
+
+        def ready(deb):
+            import shutil
+            import subprocess
+            prog.close()
+            if not self._close_all_for_update():    # a document kept open: not now
+                shutil.rmtree(os.path.dirname(deb), ignore_errors=True)
+                return
+            updates.remember_update(self.settings, version, deb)
+            # (started once this process has ended: a new KanzonasPDF started while this
+            # one still runs would hand its files to this one and quit)
+            subprocess.Popen(updates.deb_install_command(deb), env=updates.restart_env(),
+                             cwd=os.path.expanduser("~"), close_fds=True,
+                             start_new_session=True, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             QApplication.quit()
         dl.progress.connect(progress)
         dl.failed.connect(failed)

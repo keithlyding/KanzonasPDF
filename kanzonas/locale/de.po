@@ -14174,3 +14174,47 @@ msgstr "Was Sie reduzieren, wird Teil der Seite. Es sieht gleich aus, aber kein 
 #: main_window.py
 msgid "Not a security lock: programs that edit page content (Acrobat, PDF-XChange) can still change the page. To make changes detectable, digitally sign it with the lock against changes (certify). Undo works until you close the file."
 msgstr "Kein Sicherheitsschutz: Programme, die Seiteninhalte bearbeiten (Acrobat, PDF-XChange), können die Seite weiterhin ändern. Damit Änderungen erkennbar sind, signieren Sie das Dokument digital mit der Sperre gegen Änderungen (zertifizieren). Rückgängig funktioniert, bis Sie die Datei schließen."
+
+#: preferences.py
+msgid "Open PDFs with KanzonasPDF"
+msgstr "PDFs mit KanzonasPDF öffnen"
+
+#: preferences.py
+msgid "KanzonasPDF was installed from its .deb package, so it is in the applications menu. Tick this to make it the app that opens PDF files for you; untick it to give them back to the app your desktop picks."
+msgstr "KanzonasPDF wurde mit seinem .deb-Paket installiert und ist daher im Anwendungsmenü. Aktivieren Sie dies, damit es für Sie PDF-Dateien öffnet; deaktivieren Sie es, um sie der App zurückzugeben, die Ihr Desktop wählt."
+
+#: preferences.py
+msgid ""
+"Couldn't change the app that opens PDF files:\n"
+"{error}"
+msgstr ""
+"Die App, die PDF-Dateien öffnet, konnte nicht geändert werden:\n"
+"{error}"
+
+#: main_window.py
+msgid "Update now downloads the new .deb package, checks it, closes KanzonasPDF (after asking to save your work) and installs it: your computer asks for your password to install it. KanzonasPDF starts again when it's done. Your settings are kept."
+msgstr "Jetzt aktualisieren lädt das neue .deb-Paket herunter, prüft es, schließt KanzonasPDF (nachdem es gefragt hat, ob Ihre Arbeit gespeichert werden soll) und installiert es: Ihr Computer fragt dafür nach Ihrem Passwort. KanzonasPDF startet danach neu. Ihre Einstellungen bleiben erhalten."
+
+#: main_window.py
+msgid "The update to KanzonasPDF {new} didn't finish: this is still {old}. The password may not have been given, or another program was installing software at the time."
+msgstr "Das Update auf KanzonasPDF {new} wurde nicht fertig: Dies ist noch {old}. Vielleicht wurde das Passwort nicht eingegeben, oder ein anderes Programm installierte gerade Software."
+
+#: main_window.py
+msgid "What apt-get said: {path}"
+msgstr "Was apt-get gemeldet hat: {path}"
+
+#: main_window.py
+msgid "To install it yourself, run this in a terminal:"
+msgstr "Um es selbst zu installieren, führen Sie dies in einem Terminal aus:"
+
+#: main_window.py
+msgid "Download the .deb package from the release page and install it."
+msgstr "Laden Sie das .deb-Paket von der Seite der Version herunter und installieren Sie es."
+
+#: main_window.py
+msgid "You can still download the .deb package from the release page and install it."
+msgstr "Sie können das .deb-Paket trotzdem von der Seite der Version herunterladen und installieren."
+
+#: updates.py
+msgid "The download isn't a KanzonasPDF .deb package."
+msgstr "Der Download ist kein .deb-Paket von KanzonasPDF."

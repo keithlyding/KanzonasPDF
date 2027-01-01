@@ -71,6 +71,14 @@ class LibrariesLeftToTheComputer(unittest.TestCase):
                     "libEGL.so.1", "libfontconfig.so.1", "libstdc++.so.6", "libglib-2.0.so.0"):
             self.assertIn(lib, names)
 
+    def test_glibs_own_libraries_are_the_computers(self):
+        # the computer's GLib loads them, and a newer one needs their newer versions: the
+        # bundled libmount from the build machine broke Qt's GTK plugin on Debian 13
+        names = excluded()
+        for lib in ("libmount.so.1", "libblkid.so.1", "libselinux.so.1", "libpcre2-8.so.0"):
+            self.assertIn(lib, names)
+        self.assertNotIn("libffi.so.8", names)     # Python's ctypes needs the bundled one
+
     def test_speech_client_is_the_computers(self):
         # Read aloud: libspeechd goes with the computer's speech-dispatcher service; Qt's
         # plugin for it is bundled, and may find it missing without failing the build

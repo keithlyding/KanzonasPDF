@@ -25,7 +25,12 @@ start (remember_update, update_outcome).
 On Linux, the AppImage updates itself (AppImageUpdater): the release's
 KanzonasPDF-x86_64.AppImage is downloaded next to the running one ($APPIMAGE), checked the
 same way, and once KanzonasPDF has closed (saving first) it takes the old file's place in one
-step (a rename on the same disk) and is started again. Run from source, Linux only tells.
+step (a rename on the same disk) and is started again. Installed from the .deb package
+(DebUpdater), the release's kanzonaspdf_<version>_amd64.deb is downloaded into a folder of
+this user's and checked the same way; once KanzonasPDF has closed (saving first), apt-get
+installs it, with the computer asking for the password (pkexec), and KanzonasPDF starts
+again; an update that didn't take is said at the next start, as on Windows. Run from source,
+Linux only tells.
 """
 
 import hashlib
@@ -354,6 +359,48 @@ def can_install_update(app_dir=None):
     if os.name != "nt" or not getattr(sys, "frozen", False) or paths.is_portable():
         return False
     return os.path.exists(os.path.join(app_dir or paths.app_dir(), "unins000.exe"))
+
+
+def deb_name(version):
+    """The release's .deb package for version: kanzonaspdf_1.25_amd64.deb
+    (packaging/linux/make_deb.py deb_name)."""
+    return "kanzonaspdf_%s_amd64.deb" % version
+
+
+DEB_LAUNCHER = "/usr/bin/kanzonaspdf"     # what the .deb installs to start KanzonasPDF
+APT_GET = "/usr/bin/apt-get"
+
+
+def can_update_deb():
+    """True when KanzonasPDF was installed from its .deb package and this computer can ask
+    for the password to install the new one (pkexec) with apt-get: Update now does it."""
+    import sys
+    from . import linux_desktop
+    if not sys.platform.startswith("linux") or not linux_desktop.installed_package():
+        return False
+    return shutil.which("pkexec") is not None and os.path.isfile(APT_GET)
+
+
+def is_deb_file(path):
+    """The file at path is a Debian package (an ar archive that starts with debian-binary)."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+    except OSError:
+        return False
+    return head[:8] == b"!<arch>\n" and head[8:21] == b"debian-binary"
+
+
+def deb_install_command(deb, pid=None, launcher=DEB_LAUNCHER):
+    """How Update now installs the checked .deb: once this process (pid) has ended, apt-get
+    installs it as root, the computer asking for the password (pkexec), its output in the
+    log beside it (setup_log); then KanzonasPDF starts again, the new version or, when the
+    password wasn't given or apt-get failed, this one, which then says so (update_outcome)."""
+    pid = os.getpid() if pid is None else pid
+    script = ('i=0; while kill -0 "$1" 2>/dev/null && [ "$i" -lt 150 ]; do sleep 0.2; '
+              'i=$((i+1)); done; pkexec "$2" install -y "$3" > "$4" 2>&1; exec "$5"')
+    return ["/bin/sh", "-c", script, "kz-update", str(pid), APT_GET, deb, setup_log(deb),
+            launcher]
 
 
 # the setup's AppId (installer/KanzonasPDF.iss): its uninstall entry says who it was installed for
@@ -805,6 +852,22 @@ class InstallerUpdater(PortableUpdater):
         if not getattr(self, "_good", False):
             super()._cleanup()          # a failed or wrong download goes, with its folder
             shutil.rmtree(os.path.dirname(self.path), ignore_errors=True)
+
+
+class DebUpdater(InstallerUpdater):
+    """Downloads the new .deb package into a fresh folder only this user can write to, and
+    checks its sha256 against the release and that it is a Debian package. ready(path of
+    the package)."""
+
+    def _target(self):
+        import tempfile
+        return os.path.join(tempfile.mkdtemp(prefix="kzsetup"), deb_name(self.version))
+
+    def _finish(self):
+        if not is_deb_file(self.path):
+            raise ValueError(tr("The download isn't a KanzonasPDF .deb package."))
+        self._good = True               # checked: kept for installing
+        return self.path
 
 
 class AppImageUpdater(PortableUpdater):

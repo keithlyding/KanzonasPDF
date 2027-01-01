@@ -358,6 +358,12 @@ a decision changes or a piece of work lands. Details of each version are in
   Custom scale beside Fit to paper and Actual size, with a percent box (two decimals): the page
   prints at exactly that size, centered and never fitted, cut where it doesn't fit. A choice in
   the existing Size list, no new button.
+- 1.25 (the owner, 1 Jan 2027: "Apparently there's a Deb distro out there. I think we need to
+  make one"): a **.deb package** for Debian, Ubuntu and Linux Mint beside the AppImage, with the
+  same program files; in the applications menu, updated by Update now through apt-get (pkexec
+  asks for the password). Also fixed: the AppImage doesn't need libfuse2 (FUSE 3 only). Later,
+  if asked: an apt repository (system updates would include KanzonasPDF), which needs a signing
+  key kept as a repository secret.
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.

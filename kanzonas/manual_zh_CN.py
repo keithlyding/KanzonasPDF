@@ -3197,23 +3197,26 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 
 
 <h2 id="linux">Linux 版 KanzonasPDF</h2>
-<p class="intro">在 Linux 上，KanzonasPDF 是一个 AppImage 文件，无需安装即可运行。本章介绍与 Windows 版的不同之处。</p>
+<p class="intro">在 Linux 上，KanzonasPDF 有两种形式，程序相同：适用于 Debian、Ubuntu 和 Linux Mint 的 <b>.deb 软件包</b>，安装后出现在应用程序菜单中；以及 <b>AppImage</b>，一个无需安装即可在大多数发行版上运行的文件。本章介绍与 Windows 版的不同之处。</p>
 <h3 id="linux-0">安装</h3>
+<p><b>.deb 软件包</b>适用于 Debian 12、Ubuntu 22.04、Linux Mint 21 或更高版本，以及基于它们的系统：</p>
+<ol>
+<li>从 Releases 页面下载 <b>kanzonaspdf_&lt;版本&gt;_amd64.deb</b>。</li>
+<li>在终端中，进入下载它的文件夹，运行 <code>sudo apt install ./kanzonaspdf_*_amd64.deb</code>。apt 也会安装它所需的系统库。</li>
+<li>从应用程序菜单启动 KanzonasPDF，或运行 <code>kanzonaspdf</code>。</li>
+</ol>
+<p><b>AppImage</b> 可在任何不早于 Ubuntu 22.04 的发行版（glibc 2.35 或更高版本）上运行，无需安装，也无需管理员权限：</p>
 <ol>
 <li>从 Releases 页面下载 <b>KanzonasPDF-x86_64.AppImage</b>。</li>
 <li>使其可执行：右键单击 &gt; 属性 &gt; 权限 &gt; 允许作为程序执行文件，或运行 <code>chmod +x KanzonasPDF-x86_64.AppImage</code>。</li>
 <li>双击该文件。</li>
 </ol>
-<p>无需安装，也无需管理员权限。</p>
-<p>如果无法启动并提到 FUSE 或 libfuse.so.2，请安装 FUSE 2，或使用<code>--appimage-extract-and-run</code> 启动：</p>
-<ul>
-<li>Ubuntu 22.04 和 Debian 12：<code>sudo apt install libfuse2</code></li>
-<li>Ubuntu 24.04 及更高版本：<code>sudo apt install libfuse2t64</code></li>
-<li>Fedora：<code>sudo dnf install fuse-libs</code></li>
-</ul>
+<p><b>FUSE 错误：</b>如果 AppImage 无法启动并提示无法挂载，请安装 FUSE 3（Debian 和 Ubuntu 上为 <code>sudo apt install fuse3</code>，Fedora 上为 <code>sudo dnf install fuse3</code>），或使用 <code>--appimage-extract-and-run</code> 启动。它不需要 libfuse2。</p>
 <h3 id="linux-1">应用程序菜单和默认 PDF 应用</h3>
 <p class="where">文件 &gt; 首选项... &gt; 常规</p>
-<p>勾选<b>将 KanzonasPDF 添加到应用程序菜单，并用它打开 PDF</b>。这会仅为您的用户添加菜单项和图标（位于 ~/.local/share），并将 KanzonasPDF 设为打开 PDF 文件的应用。</p>
+<p><b>.deb 软件包：</b>KanzonasPDF 已在应用程序菜单中，该选项显示为<b>用 KanzonasPDF 打开 PDF</b>。勾选它可将 KanzonasPDF 设为您打开 PDF 文件的应用；取消勾选则交还给桌面选择的应用。</p>
+<p><b>从 AppImage 换用 .deb：</b>请先在 AppImage 中取消勾选该选项，否则应用程序菜单会显示两个 KanzonasPDF。</p>
+<p><b>AppImage：</b>勾选<b>将 KanzonasPDF 添加到应用程序菜单，并用它打开 PDF</b>。这会仅为您的用户添加菜单项和图标（位于 ~/.local/share），并将 KanzonasPDF 设为打开 PDF 文件的应用。</p>
 <ul>
 <li>取消勾选可将其再次移除；之前打开 PDF 的应用会重新成为默认应用。</li>
 <li>如果您自己创建过名为 kanzonaspdf.desktop 的菜单项，在 KanzonasPDF 自己的菜单项存在期间，您的菜单项会被暂时移开，取消勾选该选项后会恢复。</li>
@@ -3223,7 +3226,13 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 <p><b>隐藏条目：</b>在未勾选该选项时，AppImage 会保留一个同名的隐藏条目及其图标：任何菜单都不会显示它，它也不会打开任何文件。在 Wayland 上，任务栏、程序坞和窗口切换器只从这样的条目获取窗口图标，没有它时会显示空白图标。勾选该选项后，它会被菜单项取代。</p>
 <h3 id="linux-2">更新</h3>
 <p class="where">更新通知中或“帮助 &gt; 检查更新...”中的“立即更新”</p>
-<p><b>立即更新</b>只从 GitHub 下载新的 AppImage，检查其 sha256 是否与该版本发布的摘要一致，然后替换旧文件：名称和位置不变，因此菜单项和默认应用设置仍然有效。随后它会提示保存已打开的文档，然后关闭并启动新版本。</p>
+<p><b>.deb 软件包：</b>“立即更新”只从 GitHub 下载新的 .deb，并检查其 sha256 是否与该版本发布的摘要一致。随后它会提示保存已打开的文档，然后关闭并安装（计算机会要求输入您的密码），再启动新版本。</p>
+<ul>
+<li>如果安装未完成（未输入密码，或另一个程序正在安装软件），KanzonasPDF 会在下次启动时告知，并给出自行安装的命令。</li>
+<li>如果您保留某个文档不关闭，则不会安装任何内容。</li>
+<li>如果计算机上没有 pkexec 或 apt-get，则没有“立即更新”：通知只会告知您，“下载”会打开该版本的发布页面。</li>
+</ul>
+<p><b>AppImage：</b>“立即更新”只从 GitHub 下载新的 AppImage，检查其 sha256 是否与该版本发布的摘要一致，然后替换旧文件：名称和位置不变，因此菜单项和默认应用设置仍然有效。随后它会提示保存已打开的文档，然后关闭并启动新版本。</p>
 <ul>
 <li>如果您保留某个文档不关闭，新版本会在您下次打开 KanzonasPDF 时启动。</li>
 <li>如果 AppImage 位于您无权更改的文件夹中，则会改为打开发布页面：请下载新文件，自行替换旧文件。</li>
@@ -3253,6 +3262,8 @@ Acrobat 的“添加文本”相同：PDF 阅读器无法修改它，而“编�
 <li>“打开”和“保存”窗口使用桌面环境自带的窗口或 Qt 的窗口。</li>
 </ul>
 <h3 id="linux-6">移除</h3>
+<p><b>.deb 软件包：</b>运行 <code>sudo apt remove kanzonaspdf</code>。</p>
+<p><b>AppImage</b> 分两步移除：</p>
 <ol>
 <li>在“文件 &gt; 首选项... &gt; 常规”中取消勾选该选项（请参阅<a href="#linux-1">应用程序菜单和默认 PDF 应用</a>）。</li>
 <li>删除 AppImage 文件。</li>

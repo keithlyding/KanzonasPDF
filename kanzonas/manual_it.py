@@ -5445,26 +5445,27 @@ password, firme) hanno lì un loro modulo privato.</p>
 
 
 <h2 id="linux">KanzonasPDF su Linux</h2>
-<p class="intro">Su Linux, KanzonasPDF è un unico file, un'AppImage, che funziona senza essere
-installato. Questo capitolo descrive ciò che è diverso da Windows.</p>
+<p class="intro">Su Linux, KanzonasPDF è disponibile in due forme, con lo stesso programma: un <b>pacchetto .deb</b> per Debian, Ubuntu e Linux Mint, che lo aggiunge al menu delle applicazioni, e un'<b>AppImage</b>, un unico file che funziona sulla maggior parte delle distribuzioni senza essere installato. Questo capitolo descrive ciò che è diverso da Windows.</p>
 <h3 id="linux-0">Installare</h3>
+<p><b>Il pacchetto .deb</b> è per Debian 12, Ubuntu 22.04, Linux Mint 21 o successivi, e i sistemi basati su di essi:</p>
+<ol>
+<li>Scarica <b>kanzonaspdf_&lt;versione&gt;_amd64.deb</b> dalla pagina Releases.</li>
+<li>In un terminale, nella cartella in cui l'hai scaricato, esegui <code>sudo apt install ./kanzonaspdf_*_amd64.deb</code>. apt installa anche le librerie di sistema che gli servono.</li>
+<li>Avvia KanzonasPDF dal menu delle applicazioni, oppure con <code>kanzonaspdf</code>.</li>
+</ol>
+<p><b>L'AppImage</b> funziona su qualsiasi distribuzione recente quanto Ubuntu 22.04 (glibc 2.35 o successiva), senza installazione né diritti di amministratore:</p>
 <ol>
 <li>Scarica <b>KanzonasPDF-x86_64.AppImage</b> dalla pagina Releases.</li>
 <li>Rendilo eseguibile: clic destro &gt; Proprietà &gt; Permessi &gt; Consenti l'esecuzione del
 file come programma, oppure <code>chmod +x KanzonasPDF-x86_64.AppImage</code>.</li>
 <li>Fai doppio clic su di esso.</li>
 </ol>
-<p>Non servono installazione né diritti di amministratore.</p>
-<p>Se non si avvia e cita FUSE o libfuse.so.2, installa FUSE 2, oppure avvialo con
-<code>--appimage-extract-and-run</code>:</p>
-<ul>
-<li>Ubuntu 22.04 e Debian 12: <code>sudo apt install libfuse2</code></li>
-<li>Ubuntu 24.04 e successivi: <code>sudo apt install libfuse2t64</code></li>
-<li>Fedora: <code>sudo dnf install fuse-libs</code></li>
-</ul>
+<p><b>Un errore di FUSE:</b> se l'AppImage non si avvia e dice che non può montarsi, installa FUSE 3 (<code>sudo apt install fuse3</code> su Debian e Ubuntu, <code>sudo dnf install fuse3</code> su Fedora), oppure avviala con <code>--appimage-extract-and-run</code>. Non le serve libfuse2.</p>
 <h3 id="linux-1">Menu delle applicazioni e app PDF predefinita</h3>
 <p class="where">File &gt; Preferenze... &gt; Generale</p>
-<p>Spunta <b>Aggiungi KanzonasPDF al menu delle applicazioni e usalo per aprire i PDF</b>.
+<p><b>Il pacchetto .deb:</b> KanzonasPDF è già nel menu delle applicazioni, e l'opzione si chiama <b>Apri i PDF con KanzonasPDF</b>. Spuntala per rendere KanzonasPDF l'app che apre i file PDF per te; togli la spunta per restituirli all'app scelta dal tuo desktop.</p>
+<p><b>Passando dall'AppImage al .deb:</b> togli prima la spunta all'opzione dell'AppImage, altrimenti il menu delle applicazioni mostra KanzonasPDF due volte.</p>
+<p><b>L'AppImage:</b> spunta <b>Aggiungi KanzonasPDF al menu delle applicazioni e usalo per aprire i PDF</b>.
 Aggiunge una voce di menu e un'icona solo per il tuo utente (in ~/.local/share) e rende
 KanzonasPDF l'app che apre i file PDF.</p>
 <ul>
@@ -5484,7 +5485,13 @@ mostrano un'icona vuota. Spuntando l'opzione, la voce viene sostituita.</p>
 <h3 id="linux-2">Aggiornare</h3>
 <p class="where">Aggiorna ora, nell'avviso di aggiornamento o in Guida &gt; Verifica
 aggiornamenti...</p>
-<p><b>Aggiorna ora</b> scarica la nuova AppImage solo da GitHub, controlla che il suo sha256
+<p><b>Il pacchetto .deb:</b> Aggiorna ora scarica il nuovo .deb solo da GitHub e controlla che il suo sha256 corrisponda all'impronta pubblicata con la versione. Poi chiede di salvare i documenti aperti, si chiude, lo installa (il computer ti chiede la password) e avvia la nuova versione.</p>
+<ul>
+<li>Se l'installazione non termina (la password non è stata data, oppure un altro programma stava installando software), KanzonasPDF lo dice al prossimo avvio, con il comando per installarlo da te.</li>
+<li>Se lasci un documento aperto, non viene installato nulla.</li>
+<li>Se il computer non ha pkexec o apt-get, non c'è Aggiorna ora: l'avviso ti informa soltanto, e Scarica apre la pagina della versione.</li>
+</ul>
+<p><b>L'AppImage:</b> Aggiorna ora scarica la nuova AppImage solo da GitHub, controlla che il suo sha256
 corrisponda all'impronta pubblicata con la versione e la mette al posto del vecchio file: stesso
 nome e stessa posizione, così la voce di menu e l'app predefinita continuano a funzionare. Poi
 chiede di salvare i documenti aperti, si chiude e avvia la nuova versione.</p>
@@ -5527,6 +5534,8 @@ certificati di Windows).</li>
 <li>Le finestre Apri e Salva sono quelle del desktop o quelle di Qt.</li>
 </ul>
 <h3 id="linux-6">Rimuovere</h3>
+<p><b>Il pacchetto .deb:</b> esegui <code>sudo apt remove kanzonaspdf</code>.</p>
+<p><b>L'AppImage</b> si rimuove in due passi:</p>
 <ol>
 <li>Togli la spunta all'opzione di File &gt; Preferenze... &gt; Generale (vedi
 <a href="#linux-1">Menu delle applicazioni e app PDF predefinita</a>).</li>
