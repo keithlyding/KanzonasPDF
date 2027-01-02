@@ -10,6 +10,36 @@ translation under `## <version> (it)` is shown to Italian users (since 1.13), a 
 Chinese one under `(zh_CN)` to Chinese users (since 1.18), and German and French ones under
 `(de)` and `(fr)` to German and French users (since 1.22); without one they see the English.
 
+## 1.25.1
+
+**Fixed**
+- Security update: Pillow, a picture library that some export, OCR and signing features use, is now version 13.1.0, which fixes known security problems in reading pictures.
+
+## 1.25.1 (es)
+
+**Corregido**
+- Actualización de seguridad: Pillow, una biblioteca de imágenes que usan algunas funciones de exportación, OCR y firma, pasa a la versión 13.1.0, que corrige problemas de seguridad conocidos al leer imágenes.
+
+## 1.25.1 (it)
+
+**Corretto**
+- Aggiornamento di sicurezza: Pillow, una libreria di immagini usata da alcune funzioni di esportazione, OCR e firma, passa alla versione 13.1.0, che corregge problemi di sicurezza noti nella lettura delle immagini.
+
+## 1.25.1 (zh_CN)
+
+**修复**
+- 安全更新：部分导出、OCR 和签名功能使用的图像库 Pillow 已更新到 13.1.0 版，修复了读取图片时的已知安全问题。
+
+## 1.25.1 (de)
+
+**Behoben**
+- Sicherheitsupdate: Pillow, eine Bildbibliothek, die einige Export-, OCR- und Signaturfunktionen verwenden, ist jetzt Version 13.1.0, die bekannte Sicherheitsprobleme beim Lesen von Bildern behebt.
+
+## 1.25.1 (fr)
+
+**Corrections**
+- Mise à jour de sécurité : Pillow, une bibliothèque d'images utilisée par certaines fonctions d'exportation, d'OCR et de signature, passe à la version 13.1.0, qui corrige des problèmes de sécurité connus dans la lecture des images.
+
 ## 1.25
 
 **New**

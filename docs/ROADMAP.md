@@ -364,6 +364,8 @@ a decision changes or a piece of work lands. Details of each version are in
   asks for the password). Also fixed: the AppImage doesn't need libfuse2 (FUSE 3 only). Later,
   if asked: an apt repository (system updates would include KanzonasPDF), which needs a signing
   key kept as a repository secret.
+- 1.25.1 (#250): security update, Pillow pinned to 13.1.0 (it was unpinned, so builds took the
+  newest; 1.25 had 13.0.0 with CVE-2026-137940).
 
 ## Next
 The owner sets this list; nothing below is promised until it's here.
